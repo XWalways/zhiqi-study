@@ -32,40 +32,124 @@
   ],
   "mindmap": [
     {
-      "label": "入侵检测模型、告警指标与部署",
+      "label": "入侵检测模型",
       "target": "intrusion-detection",
       "children": [
         {
-          "label": "从数据到告警",
-          "target": "intrusion-detection"
+          "label": "检测方法",
+          "target": "intrusion-detection",
+          "children": [
+            {
+              "label": "误用检测匹配已知特征，依赖规则覆盖",
+              "target": "intrusion-detection"
+            },
+            {
+              "label": "异常检测比较行为基线，可发现偏离且需控制误报",
+              "target": "intrusion-detection"
+            },
+            {
+              "label": "IDS 负责监测和告警，IPS 串联时可阻断",
+              "target": "intrusion-detection"
+            }
+          ]
+        },
+        {
+          "label": "检测闭环",
+          "target": "intrusion-detection",
+          "children": [
+            {
+              "label": "采集 → 预处理 → 检测 → 告警 → 人工研判",
+              "target": "intrusion-detection"
+            },
+            {
+              "label": "确认后关联资产与主机证据，再响应",
+              "target": "intrusion-detection"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "Snort 模式与 IDS 验收",
+      "label": "Snort 工作模式与指标",
       "target": "ids-operations",
       "children": [
         {
-          "label": "Snort 模式与检测流程",
-          "target": "ids-operations"
+          "label": "Snort 三种模式",
+          "target": "ids-operations",
+          "children": [
+            {
+              "label": "嗅探模式查看获准观察的报文",
+              "target": "ids-operations"
+            },
+            {
+              "label": "记录模式保存流量证据",
+              "target": "ids-operations"
+            },
+            {
+              "label": "IDS 模式按规则检测并发出告警",
+              "target": "ids-operations"
+            }
+          ]
         },
         {
-          "label": "告警数量和防护效果的区别",
-          "target": "ids-operations"
+          "label": "指标与验收",
+          "target": "ids-operations",
+          "children": [
+            {
+              "label": "检出率 TP÷(TP+FN)",
+              "target": "ids-operations"
+            },
+            {
+              "label": "误报率 FP÷(FP+TN)",
+              "target": "ids-operations"
+            },
+            {
+              "label": "告警准确率 TP÷(TP+FP)",
+              "target": "ids-operations"
+            },
+            {
+              "label": "用获准样本核验规则，同时检查镜像丢包与时钟",
+              "target": "ids-operations"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "探针布点与分布式关联",
+      "label": "探针部署与集中关联",
       "target": "ids-placement",
       "children": [
         {
-          "label": "从数据源到研判",
-          "target": "ids-placement"
+          "label": "布点范围",
+          "target": "ids-placement",
+          "children": [
+            {
+              "label": "NIDS 看网络流量，HIDS 看主机日志或文件变化",
+              "target": "ids-placement"
+            },
+            {
+              "label": "镜像部署观察流量，串联部署还须考虑故障时通断",
+              "target": "ids-placement"
+            },
+            {
+              "label": "加密内容从受控终止点或主机侧补充证据",
+              "target": "ids-placement"
+            }
+          ]
         },
         {
-          "label": "从轮廓模型到集中态势",
-          "target": "ids-placement"
+          "label": "告警关联",
+          "target": "ids-placement",
+          "children": [
+            {
+              "label": "统一资产、告警字段和时间基准",
+              "target": "ids-placement"
+            },
+            {
+              "label": "按同一会话、资产或账号关联多点事件",
+              "target": "ids-placement"
+            }
+          ]
         }
       ]
     }

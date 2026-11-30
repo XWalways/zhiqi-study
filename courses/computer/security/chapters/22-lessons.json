@@ -32,36 +32,146 @@
   ],
   "mindmap": [
     {
-      "label": "Web 应用安全、缓冲区溢出与 WAF",
+      "label": "Web 漏洞与防护",
       "target": "web-security",
       "children": [
         {
-          "label": "按输入、输出和访问状态选择防护",
-          "target": "web-security"
+          "label": "输入与输出",
+          "target": "web-security",
+          "children": [
+            {
+              "label": "SQL 注入用参数化查询、最小数据库权限",
+              "target": "web-security"
+            },
+            {
+              "label": "反射型、存储型与 DOM 型 XSS 按输出上下文编码，以 CSP 补充",
+              "target": "web-security"
+            },
+            {
+              "label": "HttpOnly 限制脚本读取 Cookie",
+              "target": "web-security"
+            },
+            {
+              "label": "上传文件核验类型和大小并隔离存放",
+              "target": "web-security"
+            }
+          ]
+        },
+        {
+          "label": "请求与会话",
+          "target": "web-security",
+          "children": [
+            {
+              "label": "CSRF 使用令牌或来源检查，配合 SameSite",
+              "target": "web-security"
+            },
+            {
+              "label": "每次访问在服务端按动作与对象授权",
+              "target": "web-security"
+            },
+            {
+              "label": "WAF 在应用层提供监测与补充过滤",
+              "target": "web-security"
+            }
+          ]
+        },
+        {
+          "label": "内存缺陷",
+          "target": "web-security",
+          "children": [
+            {
+              "label": "长度与边界检查处理越界根因",
+              "target": "web-security"
+            },
+            {
+              "label": "DEP/NX、ASLR 与栈保护减轻影响",
+              "target": "web-security"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "网络服务器架构与常见端口加固",
+      "label": "服务器、协议与端口加固",
       "target": "server-hardening",
       "children": [
         {
-          "label": "把加固做成可审核的变更",
-          "target": "server-hardening"
+          "label": "协议替换",
+          "target": "server-hardening",
+          "children": [
+            {
+              "label": "HTTP 80 转 HTTPS 443，校验证书和上游链路",
+              "target": "server-hardening"
+            },
+            {
+              "label": "FTP 21 核查匿名访问；SFTP 基于 SSH，FTPS 基于 TLS",
+              "target": "server-hardening"
+            },
+            {
+              "label": "用 SSH 22 替换明文 Telnet 23",
+              "target": "server-hardening"
+            },
+            {
+              "label": "DNS TCP 或 UDP 53，限制区域传送范围",
+              "target": "server-hardening"
+            }
+          ]
         },
         {
-          "label": "在变更窗口验收",
-          "target": "server-hardening"
+          "label": "按运行状态验收",
+          "target": "server-hardening",
+          "children": [
+            {
+              "label": "Apache、Nginx、IIS 均减少模块、收敛监听和目录权限",
+              "target": "server-hardening"
+            },
+            {
+              "label": "低权限服务账号、补丁和可回退的变更窗口",
+              "target": "server-hardening"
+            },
+            {
+              "label": "检查实际监听、登录、监控与备份恢复",
+              "target": "server-hardening"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "网站的分层部署与监测",
+      "label": "网站分层部署与监测",
       "target": "web-protection-design",
       "children": [
         {
-          "label": "网站工程中的证据",
-          "target": "web-protection-design"
+          "label": "逐层设防",
+          "target": "web-protection-design",
+          "children": [
+            {
+              "label": "公开入口由反向代理和 WAF 控制",
+              "target": "web-protection-design"
+            },
+            {
+              "label": "源站只接收批准的后端访问",
+              "target": "web-protection-design"
+            },
+            {
+              "label": "应用核验对象授权，数据层采用最小权限",
+              "target": "web-protection-design"
+            }
+          ]
+        },
+        {
+          "label": "从运行证据验收",
+          "target": "web-protection-design",
+          "children": [
+            {
+              "label": "核对配置版本、访问日志与证书轮换",
+              "target": "web-protection-design"
+            },
+            {
+              "label": "高风险操作结合 MFA 和事后审计",
+              "target": "web-protection-design"
+            }
+          ]
         }
       ]
     }

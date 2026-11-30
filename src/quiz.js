@@ -18,19 +18,6 @@
     return node;
   };
 
-  function renderSource(card, source) {
-    if (!source) return;
-    const row = el('p', 'quiz-source muted', `${source.date} 历年真题 · 第 ${source.number} 题`);
-    if (source.url) {
-      const link = el('a', '', '查看原题');
-      link.href = source.url;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      row.append(' · ', link);
-    }
-    card.append(row);
-  }
-
   function renderCase(card, q, stem, value, readOnly) {
     if (q.material) {
       const wrap = el('div', 'table-wrap lesson-body');
@@ -313,7 +300,6 @@
       const favorite = button(s.favorites.includes(q.id) ? '★ 已收藏' : '☆ 收藏此题', 'favorite', 'button button-secondary quiz-favorite');
       favorite.setAttribute('aria-pressed', String(s.favorites.includes(q.id))); head.append(favorite); card.append(head);
       const stem = el('h3', 'quiz-stem', q.stem); stem.id = 'quiz-current-stem'; card.append(stem);
-      renderSource(card, q.source);
       const selected = chosen(q, s);
       const show = revealed(q, s);
       if (q.type === 'case') {
@@ -526,7 +512,6 @@
       const stem = el('h4', 'quiz-stem inline-quiz-stem', q.stem);
       stem.id = `inline-stem-${sectionId}-${q.id}`;
       card.append(stem);
-      renderSource(card, q.source);
 
       const selected = chosen(q, s);
       const show = revealed(q, s);

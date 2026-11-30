@@ -32,36 +32,124 @@
   ],
   "mindmap": [
     {
-      "label": "访问控制模型（DAC/MAC/RBAC）与安全审计",
+      "label": "访问控制模型",
       "target": "access-control",
       "children": [
         {
-          "label": "授权的工作模型",
-          "target": "access-control"
+          "label": "按授权主体区分",
+          "target": "access-control",
+          "children": [
+            {
+              "label": "DAC：对象所有者决定访问权限",
+              "target": "access-control"
+            },
+            {
+              "label": "MAC：系统依据安全标签强制授权",
+              "target": "access-control"
+            },
+            {
+              "label": "RBAC：用户加入角色，角色取得权限",
+              "target": "access-control"
+            },
+            {
+              "label": "ABAC：按主体、客体、动作与环境属性判断",
+              "target": "access-control"
+            }
+          ]
+        },
+        {
+          "label": "权限记录与审计",
+          "target": "access-control",
+          "children": [
+            {
+              "label": "访问矩阵的列对应 ACL，行对应能力表",
+              "target": "access-control"
+            },
+            {
+              "label": "记录操作主体、客体、行为、结果和时间",
+              "target": "access-control"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "认证凭据与访问控制策略",
+      "label": "访问策略与执行",
       "target": "access-policy",
       "children": [
         {
-          "label": "写清规则范围、冲突和执行点",
-          "target": "access-policy"
+          "label": "规则设计",
+          "target": "access-policy",
+          "children": [
+            {
+              "label": "认证证明身份，授权决定可以访问什么",
+              "target": "access-policy"
+            },
+            {
+              "label": "最小权限、默认拒绝、职责分离",
+              "target": "access-policy"
+            },
+            {
+              "label": "写清主体、资源、动作、条件及冲突处理",
+              "target": "access-policy"
+            }
+          ]
         },
         {
-          "label": "变更后怎么确认",
-          "target": "access-policy"
+          "label": "执行与回归",
+          "target": "access-policy",
+          "children": [
+            {
+              "label": "同时验证站点、接口和对象权限",
+              "target": "access-policy"
+            },
+            {
+              "label": "测试允许、拒绝、越权和回收后访问",
+              "target": "access-policy"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "4A 与账号授权生命周期",
+      "label": "4A 与账号生命周期",
       "target": "account-governance",
       "children": [
         {
-          "label": "4A、网关和应用授权如何分工",
-          "target": "account-governance"
+          "label": "4A 的职责",
+          "target": "account-governance",
+          "children": [
+            {
+              "label": "账号 Account、认证 Authentication",
+              "target": "account-governance"
+            },
+            {
+              "label": "授权 Authorization、审计 Audit",
+              "target": "account-governance"
+            },
+            {
+              "label": "网关核验登录，应用核验具体业务动作",
+              "target": "account-governance"
+            }
+          ]
+        },
+        {
+          "label": "权限的授予与回收",
+          "target": "account-governance",
+          "children": [
+            {
+              "label": "申请和审批 → 开通 → 定期复核 → 回收",
+              "target": "account-governance"
+            },
+            {
+              "label": "特权临时授予，离职和转岗及时回收",
+              "target": "account-governance"
+            },
+            {
+              "label": "按审批、变更与操作记录追踪",
+              "target": "account-governance"
+            }
+          ]
         }
       ]
     }

@@ -32,56 +32,176 @@
   ],
   "mindmap": [
     {
-      "label": "Windows 系统安全与域管理",
+      "label": "Windows 身份、权限与加固",
       "target": "windows-security",
       "children": [
         {
-          "label": "身份、进程权限与对象 ACL",
-          "target": "windows-security"
+          "label": "账号与访问控制",
+          "target": "windows-security",
+          "children": [
+            {
+              "label": "本机 SAM 保存本地账号，AD 管理域账号",
+              "target": "windows-security"
+            },
+            {
+              "label": "令牌携带用户和组 SID、特权与完整性级别",
+              "target": "windows-security"
+            },
+            {
+              "label": "DACL 决定访问，SACL 指定审计",
+              "target": "windows-security"
+            },
+            {
+              "label": "网络共享同时满足共享权限和 NTFS 权限",
+              "target": "windows-security"
+            }
+          ]
         },
         {
-          "label": "加固要验证应用结果",
-          "target": "windows-security"
+          "label": "配置与命令",
+          "target": "windows-security",
+          "children": [
+            {
+              "label": "gpedit.msc 编辑本地组策略，域策略可能覆盖本地项",
+              "target": "windows-security"
+            },
+            {
+              "label": "Get-NetFirewallProfile 查防火墙配置，Get-NetFirewallRule 查生效规则",
+              "target": "windows-security"
+            },
+            {
+              "label": "Get-NetTCPConnection -State Listen 查监听，Get-HotFix 查补丁",
+              "target": "windows-security"
+            },
+            {
+              "label": "退役 SMBv1 前核对旧设备依赖并安排窗口",
+              "target": "windows-security"
+            }
+          ]
         },
         {
-          "label": "PowerShell 安全配置与验收",
-          "target": "windows-security"
-        },
-        {
-          "label": "把 Windows 安全对象和日志对起来",
-          "target": "windows-security"
+          "label": "日志与验收",
+          "target": "windows-security",
+          "children": [
+            {
+              "label": "auditpol /get /category:* 查询审计策略",
+              "target": "windows-security"
+            },
+            {
+              "label": "安全日志 4624 为登录成功，4625 为登录失败",
+              "target": "windows-security"
+            },
+            {
+              "label": "以普通账号和管理员分别验证登录、访问和审计",
+              "target": "windows-security"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "Linux 目录结构、文件权限与常用安全命令",
+      "label": "Linux 权限、认证与命令",
       "target": "linux-security",
       "children": [
         {
-          "label": "文件、目录与安全模块",
-          "target": "linux-security"
+          "label": "路径与权限",
+          "target": "linux-security",
+          "children": [
+            {
+              "label": "/etc 存配置，/dev 存设备文件",
+              "target": "linux-security"
+            },
+            {
+              "label": "/etc/hosts 查本地映射，/etc/resolv.conf 查解析器",
+              "target": "linux-security"
+            },
+            {
+              "label": "/etc/services 是端口名录，ss -lntup 查实际监听",
+              "target": "linux-security"
+            },
+            {
+              "label": "/etc/passwd 存账号元数据，/etc/shadow 保护口令散列",
+              "target": "linux-security"
+            },
+            {
+              "label": "chmod 750 对应属主 rwx、属组 r-x、其他无权限",
+              "target": "linux-security"
+            }
+          ]
         },
         {
-          "label": "从身份到执行边界",
-          "target": "linux-security"
+          "label": "身份与执行边界",
+          "target": "linux-security",
+          "children": [
+            {
+              "label": "目录 r 列目录项，w 改目录项，x 允许遍历",
+              "target": "linux-security"
+            },
+            {
+              "label": "PAM 组织认证与会话，sudo 按规则提权并记录",
+              "target": "linux-security"
+            },
+            {
+              "label": "SELinux 用标签策略，AppArmor 用程序配置文件",
+              "target": "linux-security"
+            }
+          ]
         },
         {
-          "label": "Linux 安全配置与验收",
-          "target": "linux-security"
-        },
-        {
-          "label": "检查传统服务配置与当前生效项",
-          "target": "linux-security"
+          "label": "核查命令",
+          "target": "linux-security",
+          "children": [
+            {
+              "label": "stat 查权限位和属主，getfacl 查扩展 ACL",
+              "target": "linux-security"
+            },
+            {
+              "label": "sshd -t 校验服务端配置，journalctl 查服务日志",
+              "target": "linux-security"
+            },
+            {
+              "label": "iptables -L -n 查看主机过滤规则",
+              "target": "linux-security"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "系统安全基线与上线核查",
+      "label": "上线基线检查",
       "target": "os-security-baseline",
       "children": [
         {
-          "label": "建立可验收的控制",
-          "target": "os-security-baseline"
+          "label": "基线内容",
+          "target": "os-security-baseline",
+          "children": [
+            {
+              "label": "补丁、最少服务、账号权限和日志",
+              "target": "os-security-baseline"
+            },
+            {
+              "label": "检查远程入口、防火墙活动规则和实际监听",
+              "target": "os-security-baseline"
+            },
+            {
+              "label": "验证备份恢复和管理员回退路径",
+              "target": "os-security-baseline"
+            }
+          ]
+        },
+        {
+          "label": "按结果验收",
+          "target": "os-security-baseline",
+          "children": [
+            {
+              "label": "分别用授权账号和未授权账号测试",
+              "target": "os-security-baseline"
+            },
+            {
+              "label": "记录当前生效项、例外审批和复核日期",
+              "target": "os-security-baseline"
+            }
+          ]
         }
       ]
     }

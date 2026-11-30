@@ -32,40 +32,120 @@
   ],
   "mindmap": [
     {
-      "label": "漏洞识别、影响评估与修复验证",
+      "label": "漏洞识别与闭环",
       "target": "vulnerability-management",
       "children": [
         {
-          "label": "区分标识、严重度与处置优先级",
-          "target": "vulnerability-management"
+          "label": "从标识到实际影响",
+          "target": "vulnerability-management",
+          "children": [
+            {
+              "label": "CVE 是漏洞标识，CVSS 描述技术严重度",
+              "target": "vulnerability-management"
+            },
+            {
+              "label": "核对产品版本、配置、暴露和业务依赖",
+              "target": "vulnerability-management"
+            },
+            {
+              "label": "区分已证实、疑似和误报",
+              "target": "vulnerability-management"
+            }
+          ]
         },
         {
-          "label": "从发现到复测关闭",
-          "target": "vulnerability-management"
+          "label": "跟踪处置",
+          "target": "vulnerability-management",
+          "children": [
+            {
+              "label": "登记 → 影响评估 → 指派整改 → 复测 → 关闭",
+              "target": "vulnerability-management"
+            },
+            {
+              "label": "补丁前验证兼容性，保留回退计划",
+              "target": "vulnerability-management"
+            },
+            {
+              "label": "例外情形设补偿控制、责任人和复审日期",
+              "target": "vulnerability-management"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "资产、配置与漏洞核查工具",
+      "label": "核查工具与治理用途",
       "target": "vulnerability-tools",
       "children": [
         {
-          "label": "常见工具与治理用途",
-          "target": "vulnerability-tools"
+          "label": "工具分类",
+          "target": "vulnerability-tools",
+          "children": [
+            {
+              "label": "资产盘点核对服务监听与资产清单",
+              "target": "vulnerability-tools"
+            },
+            {
+              "label": "Nessus 与 Greenbone/OpenVAS 用于漏洞或配置核查",
+              "target": "vulnerability-tools"
+            },
+            {
+              "label": "Wireshark 或 tcpdump 核对获准采集的报文证据",
+              "target": "vulnerability-tools"
+            }
+          ]
         },
         {
-          "label": "比较扫描器、服务平台和缓解网关",
-          "target": "vulnerability-tools"
+          "label": "结果落入治理流程",
+          "target": "vulnerability-tools",
+          "children": [
+            {
+              "label": "扫描器提供发现，服务平台登记与跟踪响应",
+              "target": "vulnerability-tools"
+            },
+            {
+              "label": "把版本、暴露条件和厂商公告相互印证",
+              "target": "vulnerability-tools"
+            },
+            {
+              "label": "临时虚拟补丁有覆盖边界和有效期",
+              "target": "vulnerability-tools"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "漏洞处置优先级与修复验证",
+      "label": "整改优先级与复测",
       "target": "vulnerability-priority",
       "children": [
         {
-          "label": "做完修复还需复核",
-          "target": "vulnerability-priority"
+          "label": "先修什么",
+          "target": "vulnerability-priority",
+          "children": [
+            {
+              "label": "公网可达、关键资产及已知遭利用情形优先",
+              "target": "vulnerability-priority"
+            },
+            {
+              "label": "同时考虑影响、暴露与已有隔离控制",
+              "target": "vulnerability-priority"
+            }
+          ]
+        },
+        {
+          "label": "何时关闭",
+          "target": "vulnerability-priority",
+          "children": [
+            {
+              "label": "复查版本、配置和暴露变化",
+              "target": "vulnerability-priority"
+            },
+            {
+              "label": "验证风险已降低、业务仍正常并保留证据",
+              "target": "vulnerability-priority"
+            }
+          ]
         }
       ]
     }

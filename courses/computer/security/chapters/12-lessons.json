@@ -32,12 +32,44 @@
   ],
   "mindmap": [
     {
-      "label": "网络安全审计与日志保护",
+      "label": "审计采集、分析与存储",
       "target": "security-audit",
       "children": [
         {
-          "label": "采集、分析、存储与保护",
-          "target": "security-audit"
+          "label": "审计事件",
+          "target": "security-audit",
+          "children": [
+            {
+              "label": "从网络设备、主机、应用、数据库采集关键事件",
+              "target": "security-audit"
+            },
+            {
+              "label": "记录时间、主体、对象、动作和结果",
+              "target": "security-audit"
+            },
+            {
+              "label": "把多点事件串成同一业务或会话链",
+              "target": "security-audit"
+            }
+          ]
+        },
+        {
+          "label": "日志保护",
+          "target": "security-audit",
+          "children": [
+            {
+              "label": "时钟同步并保留时区",
+              "target": "security-audit"
+            },
+            {
+              "label": "集中归档、校验完整性、限制删除和查询",
+              "target": "security-audit"
+            },
+            {
+              "label": "按法规、合规要求和业务需求确定留存",
+              "target": "security-audit"
+            }
+          ]
         }
       ]
     },
@@ -46,18 +78,74 @@
       "target": "audit-evidence",
       "children": [
         {
-          "label": "审计证据的采集与保护",
-          "target": "audit-evidence"
+          "label": "证据可验证",
+          "target": "audit-evidence",
+          "children": [
+            {
+              "label": "保存原始记录、校验值和访问记录",
+              "target": "audit-evidence"
+            },
+            {
+              "label": "注明采集时间、方式、责任人及保管交接",
+              "target": "audit-evidence"
+            }
+          ]
+        },
+        {
+          "label": "运维可追溯",
+          "target": "audit-evidence",
+          "children": [
+            {
+              "label": "堡垒机记录运维账号、目标和会话操作",
+              "target": "audit-evidence"
+            },
+            {
+              "label": "实名接入并将共享目标账号操作关联个人",
+              "target": "audit-evidence"
+            },
+            {
+              "label": "避免把堡垒机日志当成数据库审计的全部证据",
+              "target": "audit-evidence"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "审计采集、留存与审阅",
+      "label": "事件审计方案",
       "target": "audit-design",
       "children": [
         {
-          "label": "按事件设计闭环",
-          "target": "audit-design"
+          "label": "确定可见范围",
+          "target": "audit-design",
+          "children": [
+            {
+              "label": "从高风险动作出发定义必采字段和日志源",
+              "target": "audit-design"
+            },
+            {
+              "label": "记录采集失败、时间偏差和告警传递",
+              "target": "audit-design"
+            },
+            {
+              "label": "对日志中的敏感信息限制可见性",
+              "target": "audit-design"
+            }
+          ]
+        },
+        {
+          "label": "落地与复查",
+          "target": "audit-design",
+          "children": [
+            {
+              "label": "区分告警研判、审计取证与权限批准",
+              "target": "audit-design"
+            },
+            {
+              "label": "按计划抽样复查，演练检索和恢复",
+              "target": "audit-design"
+            }
+          ]
         }
       ]
     }

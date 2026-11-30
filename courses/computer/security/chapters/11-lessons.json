@@ -32,16 +32,40 @@
   ],
   "mindmap": [
     {
-      "label": "隔离技术与交换边界",
+      "label": "跨安全域隔离方式",
       "target": "network-isolation",
       "children": [
         {
-          "label": "物理隔离与交换边界",
-          "target": "network-isolation"
+          "label": "断开与逻辑分区",
+          "target": "network-isolation",
+          "children": [
+            {
+              "label": "物理断开要求网络没有直连或旁路",
+              "target": "network-isolation"
+            },
+            {
+              "label": "逻辑分区依赖 VLAN、访问策略和审计",
+              "target": "network-isolation"
+            }
+          ]
         },
         {
-          "label": "四种跨安全域方案",
-          "target": "network-isolation"
+          "label": "能交换时怎样控流",
+          "target": "network-isolation",
+          "children": [
+            {
+              "label": "网闸在两端终止协议，检查数据后重建传输",
+              "target": "network-isolation"
+            },
+            {
+              "label": "信息摆渡先缓存再切换，同一时点不接通两侧",
+              "target": "network-isolation"
+            },
+            {
+              "label": "物理单向导入只允许固定方向",
+              "target": "network-isolation"
+            }
+          ]
         }
       ]
     },
@@ -50,22 +74,74 @@
       "target": "isolation-products",
       "children": [
         {
-          "label": "部署与检验",
-          "target": "isolation-products"
+          "label": "按设备选控制",
+          "target": "isolation-products",
+          "children": [
+            {
+              "label": "隔离终端检查安全域切换是否互斥",
+              "target": "isolation-products"
+            },
+            {
+              "label": "网闸控制协议、内容、方向和审批",
+              "target": "isolation-products"
+            },
+            {
+              "label": "单向设备用物理链路限制方向",
+              "target": "isolation-products"
+            }
+          ]
         },
         {
-          "label": "终端切换与跨域交换",
-          "target": "isolation-products"
+          "label": "交换区与数据",
+          "target": "isolation-products",
+          "children": [
+            {
+              "label": "文件中转先扫描、核验格式并审批",
+              "target": "isolation-products"
+            },
+            {
+              "label": "定义失败默认状态、中间缓存清除和审计",
+              "target": "isolation-products"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "隔离系统的业务验收",
+      "label": "隔离系统验收",
       "target": "isolation-acceptance",
       "children": [
         {
-          "label": "验证边界",
-          "target": "isolation-acceptance"
+          "label": "正常与异常用例",
+          "target": "isolation-acceptance",
+          "children": [
+            {
+              "label": "批准的数据按指定方向传送并记录",
+              "target": "isolation-acceptance"
+            },
+            {
+              "label": "非法格式、逆向传输与绕行路径应被拦截",
+              "target": "isolation-acceptance"
+            },
+            {
+              "label": "断电、设备重启和缓存异常时验证边界",
+              "target": "isolation-acceptance"
+            }
+          ]
+        },
+        {
+          "label": "核查真实连接",
+          "target": "isolation-acceptance",
+          "children": [
+            {
+              "label": "检查备用口、双网卡、无线和移动介质",
+              "target": "isolation-acceptance"
+            },
+            {
+              "label": "核对审批记录、传输日志和数据完整性",
+              "target": "isolation-acceptance"
+            }
+          ]
         }
       ]
     }

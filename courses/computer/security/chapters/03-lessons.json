@@ -77,130 +77,434 @@
   ],
   "mindmap": [
     {
-      "label": "密码体制基础与对称/非对称对比",
+      "label": "密码体制与安全目标",
       "target": "crypto-basics",
       "children": [
         {
-          "label": "从密码系统的要素识别题意",
-          "target": "crypto-basics"
+          "label": "体制要素",
+          "target": "crypto-basics",
+          "children": [
+            {
+              "label": "明文经算法和密钥生成密文",
+              "target": "crypto-basics"
+            },
+            {
+              "label": "公开算法也需要保护密钥",
+              "target": "crypto-basics"
+            },
+            {
+              "label": "安全性还受密钥生成、存储和轮换约束",
+              "target": "crypto-basics"
+            }
+          ]
         },
         {
-          "label": "威胁假设与算法用途",
-          "target": "crypto-basics"
+          "label": "按目的选机制",
+          "target": "crypto-basics",
+          "children": [
+            {
+              "label": "对称密码用共享密钥处理大量数据",
+              "target": "crypto-basics"
+            },
+            {
+              "label": "公钥密码使用密钥对，承担加密、签名或协商",
+              "target": "crypto-basics"
+            },
+            {
+              "label": "哈希生成摘要，消息鉴别需要密钥或可信签名",
+              "target": "crypto-basics"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "对称密码：DES、3DES、IDEA、AES、RC4、RC5、SM4 与 ZUC",
+      "label": "对称密码与工作模式",
       "target": "symmetric-crypto",
       "children": [
         {
-          "label": "分组密码与流密码的参数",
-          "target": "symmetric-crypto"
+          "label": "分组密码",
+          "target": "symmetric-crypto",
+          "children": [
+            {
+              "label": "DES：64 位分组，有效密钥 56 位，16 轮",
+              "target": "symmetric-crypto"
+            },
+            {
+              "label": "3DES：64 位分组，密钥材料 112 或 168 位",
+              "target": "symmetric-crypto"
+            },
+            {
+              "label": "IDEA：64 位分组，128 位密钥",
+              "target": "symmetric-crypto"
+            },
+            {
+              "label": "AES：128 位分组，密钥 128、192 或 256 位",
+              "target": "symmetric-crypto"
+            },
+            {
+              "label": "RC5：字长、轮数和密钥长度可配置，分组为字长的两倍",
+              "target": "symmetric-crypto"
+            },
+            {
+              "label": "SM1：128 位分组与密钥，算法细节不公开",
+              "target": "symmetric-crypto"
+            },
+            {
+              "label": "SM4：128 位分组、128 位密钥、32 轮",
+              "target": "symmetric-crypto"
+            }
+          ]
         },
         {
-          "label": "DES 的一轮与 S 盒读法",
-          "target": "symmetric-crypto"
+          "label": "流密码",
+          "target": "symmetric-crypto",
+          "children": [
+            {
+              "label": "RC4：历史字节流密码，TLS 已禁用",
+              "target": "symmetric-crypto"
+            },
+            {
+              "label": "ZUC-128：祖冲之算法，128 位密钥和初始化向量",
+              "target": "symmetric-crypto"
+            }
+          ]
         },
         {
-          "label": "分组密码的工作模式",
-          "target": "symmetric-crypto"
+          "label": "DES 轮结构",
+          "target": "symmetric-crypto",
+          "children": [
+            {
+              "label": "Feistel 结构每轮左右半部按规则更新",
+              "target": "symmetric-crypto"
+            },
+            {
+              "label": "S 盒以首尾位选行，中间四位选列",
+              "target": "symmetric-crypto"
+            }
+          ]
         },
         {
-          "label": "DES 和 3DES 的密钥记法",
-          "target": "symmetric-crypto"
+          "label": "分组工作模式",
+          "target": "symmetric-crypto",
+          "children": [
+            {
+              "label": "ECB 各块独立，相同明文块暴露重复模式",
+              "target": "symmetric-crypto"
+            },
+            {
+              "label": "CBC 将前块密文与本块明文异或，首块用 IV",
+              "target": "symmetric-crypto"
+            },
+            {
+              "label": "CFB 反馈密文，OFB 反馈密钥流",
+              "target": "symmetric-crypto"
+            },
+            {
+              "label": "CTR 加密计数器生成密钥流，同一密钥下计数输入不可复用",
+              "target": "symmetric-crypto"
+            },
+            {
+              "label": "GCM 和 CCM 同时提供加密与认证",
+              "target": "symmetric-crypto"
+            },
+            {
+              "label": "XTS 用于存储扇区，KW 与 KWP 包装密钥，FF1 保持格式",
+              "target": "symmetric-crypto"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "公钥密码、RSA 手算与数字信封",
+      "label": "公钥密码与数字信封",
       "target": "asymmetric-crypto",
       "children": [
         {
-          "label": "对比公钥算法的用途",
-          "target": "asymmetric-crypto"
+          "label": "加密与签名算法",
+          "target": "asymmetric-crypto",
+          "children": [
+            {
+              "label": "RSA 可用 OAEP 加密、PSS 签名，安全性与分解大整数的难度有关",
+              "target": "asymmetric-crypto"
+            },
+            {
+              "label": "ElGamal 公钥体制基于离散对数问题",
+              "target": "asymmetric-crypto"
+            },
+            {
+              "label": "ECC 是算法族，ECDSA 用于签名、ECDH 用于协商",
+              "target": "asymmetric-crypto"
+            },
+            {
+              "label": "SM2 支持签名、加密和密钥交换",
+              "target": "asymmetric-crypto"
+            },
+            {
+              "label": "SM9 使用标识公钥，私钥由可信生成机构派发",
+              "target": "asymmetric-crypto"
+            }
+          ]
         },
         {
-          "label": "书面 RSA 计算",
-          "target": "asymmetric-crypto"
+          "label": "密钥协商",
+          "target": "asymmetric-crypto",
+          "children": [
+            {
+              "label": "DH 和 ECDH 建立共享秘密",
+              "target": "asymmetric-crypto"
+            },
+            {
+              "label": "共享秘密经 KDF 派生会话密钥",
+              "target": "asymmetric-crypto"
+            },
+            {
+              "label": "协商需要预共享密钥或签名等方式认证对端",
+              "target": "asymmetric-crypto"
+            }
+          ]
         },
         {
-          "label": "数字信封怎样保护正文",
-          "target": "asymmetric-crypto"
+          "label": "RSA 书面计算",
+          "target": "asymmetric-crypto",
+          "children": [
+            {
+              "label": "RSA 教学计算用 n=pq 和 φ(n)=(p−1)(q−1)",
+              "target": "asymmetric-crypto"
+            },
+            {
+              "label": "公开指数 e 与 φ(n) 互素，私有指数 d 满足 ed≡1 mod φ(n)",
+              "target": "asymmetric-crypto"
+            }
+          ]
+        },
+        {
+          "label": "数字信封",
+          "target": "asymmetric-crypto",
+          "children": [
+            {
+              "label": "正文用随机会话密钥加密",
+              "target": "asymmetric-crypto"
+            },
+            {
+              "label": "会话密钥用收件人公钥保护，收件人用私钥解封",
+              "target": "asymmetric-crypto"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "MD5、SHA-1/2/3、SM3 与消息鉴别",
+      "label": "哈希、HMAC 与口令派生",
       "target": "hash-sm",
       "children": [
         {
-          "label": "摘要长度、消息块与构造",
-          "target": "hash-sm"
+          "label": "常见哈希",
+          "target": "hash-sm",
+          "children": [
+            {
+              "label": "MD5 输出 128 位，SHA-1 输出 160 位，均已不适合抗碰撞用途",
+              "target": "hash-sm"
+            },
+            {
+              "label": "SHA-2 包括 SHA-224、SHA-256、SHA-384 和 SHA-512",
+              "target": "hash-sm"
+            },
+            {
+              "label": "SHA-3 使用海绵构造，SHA3-256 输出 256 位",
+              "target": "hash-sm"
+            },
+            {
+              "label": "SM3 输出 256 位，按 512 位消息块处理",
+              "target": "hash-sm"
+            }
+          ]
         },
         {
-          "label": "摘要、HMAC、口令派生和数字签名",
-          "target": "hash-sm"
+          "label": "认证与口令保护",
+          "target": "hash-sm",
+          "children": [
+            {
+              "label": "裸哈希可核对摘要，摘要需要可信来源",
+              "target": "hash-sm"
+            },
+            {
+              "label": "HMAC 使用共享密钥验证完整性与来源",
+              "target": "hash-sm"
+            },
+            {
+              "label": "密码存储用独立随机盐和慢速 KDF",
+              "target": "hash-sm"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "数字签名与双重加解密流程",
+      "label": "数字签名",
       "target": "digital-signature",
       "children": [
         {
-          "label": "签名及验签的职责",
-          "target": "digital-signature"
+          "label": "签名与验签",
+          "target": "digital-signature",
+          "children": [
+            {
+              "label": "发送方用自己的私钥签名",
+              "target": "digital-signature"
+            },
+            {
+              "label": "验证方使用发送方公钥验签",
+              "target": "digital-signature"
+            },
+            {
+              "label": "签名可检验完整性和来源，机密性由加密提供",
+              "target": "digital-signature"
+            }
+          ]
         },
         {
-          "label": "可信时间和第三方验证",
-          "target": "digital-signature"
+          "label": "证据与组合",
+          "target": "digital-signature",
+          "children": [
+            {
+              "label": "保密时用收件方公钥保护会话密钥",
+              "target": "digital-signature"
+            },
+            {
+              "label": "不可否认性还取决于私钥控制、证书状态和可信时间",
+              "target": "digital-signature"
+            },
+            {
+              "label": "时间戳可证明数据在指定时间已经存在",
+              "target": "digital-signature"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "PKI 公钥基础设施与 X.509 数字证书",
+      "label": "PKI 与 X.509 证书",
       "target": "pki-ca",
       "children": [
         {
-          "label": "从注册到吊销",
-          "target": "pki-ca"
+          "label": "签发与信任",
+          "target": "pki-ca",
+          "children": [
+            {
+              "label": "RA 核验申请者身份，CA 用自身私钥签发证书",
+              "target": "pki-ca"
+            },
+            {
+              "label": "证书绑定主体与主体公钥，私钥由主体控制",
+              "target": "pki-ca"
+            },
+            {
+              "label": "从终端证书经中间 CA 验至可信根",
+              "target": "pki-ca"
+            }
+          ]
+        },
+        {
+          "label": "证书验证与失效",
+          "target": "pki-ca",
+          "children": [
+            {
+              "label": "校验签名、有效期、名称和密钥用途",
+              "target": "pki-ca"
+            },
+            {
+              "label": "通过 CRL 或 OCSP 检查吊销状态",
+              "target": "pki-ca"
+            },
+            {
+              "label": "TLS 还需要证明对端持有证书对应私钥",
+              "target": "pki-ca"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "密钥协商、管理与协议选型",
+      "label": "密钥协商与管理",
       "target": "key-agreement",
       "children": [
         {
-          "label": "从共享秘密到会话密钥",
-          "target": "key-agreement"
+          "label": "从协商到会话",
+          "target": "key-agreement",
+          "children": [
+            {
+              "label": "DH 或 ECDH 生成共享秘密，KDF 派生不同用途的密钥",
+              "target": "key-agreement"
+            },
+            {
+              "label": "互认凭据、绑定会话上下文并防重放",
+              "target": "key-agreement"
+            },
+            {
+              "label": "临时密钥交换可支持前向保密",
+              "target": "key-agreement"
+            }
+          ]
         },
         {
-          "label": "密钥怎样管理",
-          "target": "key-agreement"
-        },
-        {
-          "label": "密钥用途决定备份和恢复策略",
-          "target": "key-agreement"
+          "label": "生命周期",
+          "target": "key-agreement",
+          "children": [
+            {
+              "label": "生成 → 分发 → 存储 → 使用 → 轮换或销毁",
+              "target": "key-agreement"
+            },
+            {
+              "label": "加密密钥按策略备份恢复，签名密钥保护专有控制",
+              "target": "key-agreement"
+            },
+            {
+              "label": "权限分离和审计覆盖关键密钥操作",
+              "target": "key-agreement"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "网络传输加密的三种方式",
+      "label": "传输加密的信任边界",
       "target": "transmission-crypto",
       "children": [
         {
-          "label": "保护从哪里开始，到哪里结束",
-          "target": "transmission-crypto"
+          "label": "三种保护范围",
+          "target": "transmission-crypto",
+          "children": [
+            {
+              "label": "链路加密逐链路保护，中间节点可解密再加密",
+              "target": "transmission-crypto"
+            },
+            {
+              "label": "节点加密在中转安全模块内转换密钥，路由字段仍可见",
+              "target": "transmission-crypto"
+            },
+            {
+              "label": "端到端加密在发送端加密，由最终接收端解密",
+              "target": "transmission-crypto"
+            }
+          ]
         },
         {
-          "label": "识别代理所在的信任边界",
-          "target": "transmission-crypto"
-        },
-        {
-          "label": "邮件内容保护与传输保护",
-          "target": "transmission-crypto"
+          "label": "代理与邮件",
+          "target": "transmission-crypto",
+          "children": [
+            {
+              "label": "TLS 在代理终止时，分别核对两段连接",
+              "target": "transmission-crypto"
+            },
+            {
+              "label": "邮件链路用 TLS，S/MIME 等保护邮件内容",
+              "target": "transmission-crypto"
+            },
+            {
+              "label": "按密钥持有者、解密位置和可见报文头判断",
+              "target": "transmission-crypto"
+            }
+          ]
         }
       ]
     }

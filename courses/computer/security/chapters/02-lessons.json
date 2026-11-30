@@ -41,62 +41,226 @@
   ],
   "mindmap": [
     {
-      "label": "主动威胁与被动威胁的分类",
+      "label": "主动威胁与被动威胁",
       "target": "attack-taxonomy",
       "children": [
         {
-          "label": "将威胁模型转成检测与控制",
-          "target": "attack-taxonomy"
+          "label": "被动威胁",
+          "target": "attack-taxonomy",
+          "children": [
+            {
+              "label": "窃听获取报文内容，优先采用加密",
+              "target": "attack-taxonomy"
+            },
+            {
+              "label": "流量分析观察方向、体量和时序",
+              "target": "attack-taxonomy"
+            }
+          ]
         },
         {
-          "label": "从告警还原可验证的事件",
-          "target": "attack-taxonomy"
+          "label": "主动威胁",
+          "target": "attack-taxonomy",
+          "children": [
+            {
+              "label": "伪造、篡改影响真实性和完整性",
+              "target": "attack-taxonomy"
+            },
+            {
+              "label": "重放可用随机数、序号或时间窗口识别",
+              "target": "attack-taxonomy"
+            },
+            {
+              "label": "拒绝服务影响可用性，按瓶颈做容量和隔离",
+              "target": "attack-taxonomy"
+            }
+          ]
         },
         {
-          "label": "定向威胁的观察点",
-          "target": "attack-taxonomy"
+          "label": "定向威胁",
+          "target": "attack-taxonomy",
+          "children": [
+            {
+              "label": "跨网络、主机和身份日志关联长期异常",
+              "target": "attack-taxonomy"
+            },
+            {
+              "label": "区分告警信号、证据和实际影响",
+              "target": "attack-taxonomy"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "典型网络威胁与 APT 高级持续性威胁",
+      "label": "网络威胁与端口状态",
       "target": "network-threats",
       "children": [
         {
-          "label": "从现象定位受影响的层",
-          "target": "network-threats"
+          "label": "从现象定位瓶颈",
+          "target": "network-threats",
+          "children": [
+            {
+              "label": "流量型拒绝服务看带宽，协议型看半开连接和状态表",
+              "target": "network-threats"
+            },
+            {
+              "label": "DNS 或 ICMP 反射看流量来源与响应，UDP 洪泛看带宽",
+              "target": "network-threats"
+            },
+            {
+              "label": "应用型拒绝服务看接口、数据库与队列占用",
+              "target": "network-threats"
+            },
+            {
+              "label": "ARP 欺骗线索是网关 MAC 变化，可用绑定校验",
+              "target": "network-threats"
+            },
+            {
+              "label": "证书异常或请求重复时查会话终止点和重放信号",
+              "target": "network-threats"
+            }
+          ]
         },
         {
-          "label": "端口扫描方式与结果解读",
-          "target": "network-threats"
+          "label": "授权核查与防守观察",
+          "target": "network-threats",
+          "children": [
+            {
+              "label": "TCP 全连接与 SYN 观察分别关联短连接和半开连接",
+              "target": "network-threats"
+            },
+            {
+              "label": "异常标志位探测常只能区分关闭与开放或过滤",
+              "target": "network-threats"
+            },
+            {
+              "label": "ACK 类探测侧重过滤状态，依赖协议栈的推断需复核",
+              "target": "network-threats"
+            },
+            {
+              "label": "UDP 无响应可能是开放、过滤或 ICMP 限速",
+              "target": "network-threats"
+            },
+            {
+              "label": "资产清单、主机监听、补丁与观测点相互印证",
+              "target": "network-threats"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "网络体系、协议与无线防护",
+      "label": "分层、协议与服务端口",
       "target": "network-protocol-basics",
       "children": [
         {
-          "label": "以报文边界定位线索",
-          "target": "network-protocol-basics"
+          "label": "按层理解转发和会话",
+          "target": "network-protocol-basics",
+          "children": [
+            {
+              "label": "二层交换看 MAC，IP 路由看网络地址",
+              "target": "network-protocol-basics"
+            },
+            {
+              "label": "ARP 解析 IPv4 局域网地址，IPv6 用邻居发现",
+              "target": "network-protocol-basics"
+            },
+            {
+              "label": "TCP 三次握手，UDP 无连接，DNS 解析资源记录",
+              "target": "network-protocol-basics"
+            },
+            {
+              "label": "ICMP 报告网络差错并辅助诊断",
+              "target": "network-protocol-basics"
+            }
+          ]
         },
         {
-          "label": "分层与无线安全",
-          "target": "network-protocol-basics"
+          "label": "应用与管理端口",
+          "target": "network-protocol-basics",
+          "children": [
+            {
+              "label": "FTP 21，SSH 或 SFTP 22，Telnet 23",
+              "target": "network-protocol-basics"
+            },
+            {
+              "label": "SMTP 25、POP3 110、IMAP 143",
+              "target": "network-protocol-basics"
+            },
+            {
+              "label": "DNS TCP 或 UDP 53，DHCP UDP 67 与 68",
+              "target": "network-protocol-basics"
+            },
+            {
+              "label": "HTTP 80，HTTPS 443，HTTP/3 使用 UDP 上的 QUIC",
+              "target": "network-protocol-basics"
+            },
+            {
+              "label": "SMB 445、RDP 3389、MySQL 3306、SNMP 161 与 162",
+              "target": "network-protocol-basics"
+            }
+          ]
         },
         {
-          "label": "常见服务端口",
-          "target": "network-protocol-basics"
+          "label": "无线与应用安全",
+          "target": "network-protocol-basics",
+          "children": [
+            {
+              "label": "WEP 已淘汰，WPA2 或 WPA3 按兼容性和策略选用",
+              "target": "network-protocol-basics"
+            },
+            {
+              "label": "802.1X 绑定企业接入身份",
+              "target": "network-protocol-basics"
+            },
+            {
+              "label": "HTTPS 核对证书链与目标主机名",
+              "target": "network-protocol-basics"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "越界访问与防护检查",
+      "label": "内存安全与防护证据",
       "target": "memory-safety",
       "children": [
         {
-          "label": "内存安全和防守证据",
-          "target": "memory-safety"
+          "label": "缺陷和根因",
+          "target": "memory-safety",
+          "children": [
+            {
+              "label": "越界读可能泄露数据，越界写可能破坏状态",
+              "target": "memory-safety"
+            },
+            {
+              "label": "长度、边界和整数计算需要在使用前校验",
+              "target": "memory-safety"
+            },
+            {
+              "label": "修复或替换有缺陷组件，优先使用内存安全实现",
+              "target": "memory-safety"
+            }
+          ]
+        },
+        {
+          "label": "缓解与核查",
+          "target": "memory-safety",
+          "children": [
+            {
+              "label": "ASLR 增加地址布局的不确定性",
+              "target": "memory-safety"
+            },
+            {
+              "label": "DEP 或 NX 禁止数据区执行，栈保护检测部分写越界",
+              "target": "memory-safety"
+            },
+            {
+              "label": "以崩溃记录、组件版本和修复证据复核",
+              "target": "memory-safety"
+            }
+          ]
         }
       ]
     }

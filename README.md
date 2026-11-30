@@ -1,28 +1,39 @@
 # 斯文攸归（zhiqi-study）
 
-零依赖多学科个人在线学习平台，采用单一源码仓库 + GitHub Actions 自动构建部署到 GitHub Pages，并内置 PWA 自动离线缓存。
+斯文攸归是一个零 npm 依赖的多学科个人学习站。站点从同一仓库生成静态页面，通过 GitHub Actions 部署到 GitHub Pages，并支持离线学习。
 
 ## 学科目录结构
 
-- **`/economy/`（经济基础）**：17 章完整内容（含 21 张交互/静态图解）
-- **`/finance/`（金融基础）**：8 章完整内容（含 10 张交互/静态图解）
-- **`/insurance/`（保险基础）**：6 章完整内容（含 10 张交互/静态图解）
-- **`/computer/`（计算机科学）**：
-  - `/computer/security/`（信息与网络安全，9 章，含历年真题与案例练习）
-  - `/computer/database/`（数据库原理与实践，目录框架已就绪）
-  - `/computer/network/`（计算机网络，目录框架已就绪）
+| 课程 | 路由 | 当前内容 |
+| --- | --- | --- |
+| 经济基础 | `/economy/` | 17 章，21 幅图解 |
+| 金融基础 | `/finance/` | 8 章，10 幅图解 |
+| 保险基础 | `/insurance/` | 6 章，10 幅图解 |
+| 信息与网络安全 | `/computer/security/` | 26 章，90 个知识点，31 幅图解，668 道题 |
+| 数据库原理与实践 | `/computer/database/` | 目录已就绪 |
+| 计算机网络 | `/computer/network/` | 目录已就绪 |
+
+信息与网络安全按章号分为五组。防火墙、VPN、入侵检测、物理隔离、恶意代码和各行业安全主题各自成章。
+
+| 章号 | 分组 |
+| --- | --- |
+| 01–05 | 安全基础与模型 |
+| 06–11 | 身份与网络防护 |
+| 12–18 | 安全运营与响应 |
+| 19–22 | 系统、设备与网站 |
+| 23–26 | 云与行业安全 |
 
 ## 核心特性
 
-- **按学科独立路由 + 共享资源**：静态 CSS/JS 与图解脚本抽离至 `/assets/` 按需加载，彻底移除重复离线 HTML。
-- **PWA 自动离线缓存**：内置 `manifest.webmanifest` 与 `sw.js`，访问过的章节断网也能直接打开学习。
-- **章首思维导图 + 图文结合 + 即学即练**：每章开头提供可缩放思维导图，正文内嵌交互式/静态 SVG 图解与代码块一键复制，每个知识点后紧跟即学即练，并保留整章测试与错题复盘。
-- **跨学科学习记录与旧版无缝迁移**：按 `zhiqi-study:v2:<course>:<chapter>` 命名空间保存进度，自动兼容迁移旧版 `zhiqi-study-v1` 记录，支持全站学习记录一键导出/导入。
-- **旧链接平滑兼容**：构建时自动为原 `chapter01.html` ~ `chapter31.html` 生成轻量重定向页，老书签不会 404。
+- **图文精讲**。章首提供可缩放的思维导图，正文按需使用交互图解、SVG、表格和可复制的代码块。
+- **练习与复盘**。有配套题的知识点提供「即学即练」，同一题库也用于「本章测试」。支持选择题判分、案例草稿、错题复习和收藏。
+- **浏览器学习记录**。支持全站导入与导出备份。信息与网络安全使用独立的 `computer/security-26` 记录命名空间。
+- **离线访问**。PWA 使用 Service Worker 缓存访问过的章节与相关资源。
+- **静态构建**。页面输出到 `dist/`，共享 CSS、JS 和图解脚本输出到 `dist/assets/`。经济、金融、保险的原章节入口由 `legacyId` 生成重定向。
 
 ## 本地开发与新增课程
 
-需 Node.js 22 及以上（无第三方依赖）：
+构建和测试使用 Node.js 22 及以上，预览使用 Python 3。
 
 ```sh
 npm run build
@@ -30,4 +41,8 @@ npm test
 npm run preview
 ```
 
-新增课程只需在 `courses/` 下创建对应目录（如 `courses/computer/os/`）放入 `course.json` 与 `chapters/`，并在 `courses/site.json` 中注册路由，推送到 `main` 分支后 GitHub Actions 会自动构建并部署到 GitHub Pages。
+预览地址为 `http://localhost:4173/`。构建后再运行测试，测试会读取 `dist/` 中的生成页面。
+
+新增课程时，在 `courses/` 下创建课程目录和 `course.json`，在 `courses/site.json` 中注册路由。对标记为 `ready` 的章节，在 `chapters/` 中提供 `<id>-lessons.json` 与 `<id>-questions.json`。章节构建逻辑见 [scripts/build.mjs](scripts/build.mjs)。
+
+推送到 `main` 后，GitHub Actions 会构建站点、运行测试，并在测试通过后将 `dist/` 部署到 GitHub Pages。 [部署工作流](.github/workflows/deploy.yml)

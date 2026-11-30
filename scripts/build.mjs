@@ -159,23 +159,24 @@ function rootPrefixFor(relHtmlPath) {
 function publishQuestions(questions) {
   return questions.map(question => {
     if (!question.source) return question;
-    const source = { ...question.source };
-    for (const field of ['url', 'basisUrl']) {
-      if (!source[field]) continue;
-      const host = new URL(source[field]).hostname.replace(/\.$/, '');
-      if (host === 'ruankaoba.com' || host.endsWith('.ruankaoba.com')) delete source[field];
+    let { basis, basisUrl } = question.source;
+    const published = { ...question, group: question.group?.replace(/\s*·\s*历年真题$/, '') };
+    delete published.source;
+    if (!basis || /^(?:课程教材与本节|《信息安全工程师 .*试题分析与解答》)/.test(basis)) {
+      return published;
     }
-    if (/^(?:课程教材与本节|《信息安全工程师 .*试题分析与解答》)/.test(source.basis || '')) {
-      delete source.basis;
-      delete source.basisUrl;
+    if (/\b\d{4}\s*年\s*第\s*\d+\s*题/.test(basis)) basis = '公开题解';
+    if (basisUrl) {
+      const host = new URL(basisUrl).hostname.replace(/\.$/, '');
+      if (host === 'ruankaoba.com' || host.endsWith('.ruankaoba.com')) basisUrl = undefined;
     }
-    return { ...question, source };
+    return { ...published, source: { basis, basisUrl } };
   });
 }
 
 function renderPage(relHtmlPath, pageType, payload, visuals = []) {
   const rootPrefix = rootPrefixFor(relHtmlPath);
-  const securityVersion = pageType === 'chapter' && payload.course.route === 'computer/security' ? '?v=security-26' : '';
+  const securityVersion = pageType === 'chapter' && payload.course.route === 'computer/security' ? '?v=security-26-2' : '';
   const inlineTemplates = visuals
     .filter(v => diagramTemplates[v.type])
     .map(v => `<template data-visual-template="${v.type}">${diagramTemplates[v.type]}</template>`)

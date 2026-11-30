@@ -41,58 +41,170 @@
   ],
   "mindmap": [
     {
-      "label": "入侵检测（IDS/IPS）、漏洞评估与主动防御",
+      "label": "监测、阻断与主动防护",
       "target": "active-defense",
       "children": [
         {
-          "label": "保护点、监测点与处置点",
-          "target": "active-defense"
+          "label": "检测和干预",
+          "target": "active-defense",
+          "children": [
+            {
+              "label": "IDS 负责监测和告警，常采用旁路",
+              "target": "active-defense"
+            },
+            {
+              "label": "IPS 可串联阻断，需验证误阻和故障行为",
+              "target": "active-defense"
+            },
+            {
+              "label": "流量清洗用于维持正常业务的可用性",
+              "target": "active-defense"
+            }
+          ]
         },
         {
-          "label": "蜜罐、可信计算和容错",
-          "target": "active-defense"
+          "label": "核查和诱捕",
+          "target": "active-defense",
+          "children": [
+            {
+              "label": "漏洞评估核对资产范围与暴露条件",
+              "target": "active-defense"
+            },
+            {
+              "label": "诱捕设施用于发现异常，须隔离并受控采集",
+              "target": "active-defense"
+            },
+            {
+              "label": "容错、冗余和切换减少单点故障影响",
+              "target": "active-defense"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "主动防护、可信计算与诱捕",
+      "label": "可信计算与异常处置",
       "target": "proactive-protection",
       "children": [
         {
-          "label": "从发现异常到降低影响",
-          "target": "proactive-protection"
+          "label": "测量与证明",
+          "target": "proactive-protection",
+          "children": [
+            {
+              "label": "可信启动依次度量启动组件并记录结果",
+              "target": "proactive-protection"
+            },
+            {
+              "label": "远程证明让验证端核对度量证据",
+              "target": "proactive-protection"
+            },
+            {
+              "label": "对照可信基线与预期软件状态",
+              "target": "proactive-protection"
+            }
+          ]
         },
         {
-          "label": "可信启动与远程证明",
-          "target": "proactive-protection"
-        },
-        {
-          "label": "可信计算的三类根",
-          "target": "proactive-protection"
+          "label": "三类可信根",
+          "target": "proactive-protection",
+          "children": [
+            {
+              "label": "度量根负责可信度量",
+              "target": "proactive-protection"
+            },
+            {
+              "label": "存储根保护度量结果或密钥",
+              "target": "proactive-protection"
+            },
+            {
+              "label": "报告根为对外出示的状态提供可信证明",
+              "target": "proactive-protection"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "隐私保护、数字水印与同态计算",
+      "label": "隐私、水印与密文计算",
       "target": "privacy-watermark",
       "children": [
         {
-          "label": "根据要解决的问题选择技术",
-          "target": "privacy-watermark"
+          "label": "隐私技术",
+          "target": "privacy-watermark",
+          "children": [
+            {
+              "label": "最小收集与脱敏缩小直接识别范围",
+              "target": "privacy-watermark"
+            },
+            {
+              "label": "共享数据还要评估与外部信息关联后的重识别",
+              "target": "privacy-watermark"
+            },
+            {
+              "label": "同态加密允许对密文执行支持的计算",
+              "target": "privacy-watermark"
+            }
+          ]
         },
         {
-          "label": "数字水印的嵌入域和检验",
-          "target": "privacy-watermark"
+          "label": "水印用途与实现",
+          "target": "privacy-watermark",
+          "children": [
+            {
+              "label": "鲁棒水印用于标识和溯源",
+              "target": "privacy-watermark"
+            },
+            {
+              "label": "易碎水印用于提示内容是否被篡改",
+              "target": "privacy-watermark"
+            },
+            {
+              "label": "可在空域或变换域嵌入并验证",
+              "target": "privacy-watermark"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "新兴领域安全挑战（云、物联网、AI 与区块链）",
+      "label": "新兴系统的信任边界",
       "target": "emerging-security",
       "children": [
         {
-          "label": "为不同系统识别信任边界",
-          "target": "emerging-security"
+          "label": "云与物联网",
+          "target": "emerging-security",
+          "children": [
+            {
+              "label": "云平台和租户按服务模式共担责任",
+              "target": "emerging-security"
+            },
+            {
+              "label": "物联网分感知、网络和应用层",
+              "target": "emerging-security"
+            },
+            {
+              "label": "设备凭据、升级和网络分区共同约束风险",
+              "target": "emerging-security"
+            }
+          ]
+        },
+        {
+          "label": "AI 与区块链",
+          "target": "emerging-security",
+          "children": [
+            {
+              "label": "AI 系统核对训练数据、模型接口和访问边界",
+              "target": "emerging-security"
+            },
+            {
+              "label": "区块链风险来自共识、私钥保管和合约逻辑",
+              "target": "emerging-security"
+            },
+            {
+              "label": "不可篡改的记录仍需验证输入真实性",
+              "target": "emerging-security"
+            }
+          ]
         }
       ]
     }

@@ -32,32 +32,124 @@
   ],
   "mindmap": [
     {
-      "label": "Android 安全机制与移动应用工程",
+      "label": "移动系统与安全机制",
       "target": "mobile-security",
       "children": [
         {
-          "label": "从操作系统到接口",
-          "target": "mobile-security"
+          "label": "Android 与 iOS",
+          "target": "mobile-security",
+          "children": [
+            {
+              "label": "Android 分内核、系统库与运行时、应用框架和应用层",
+              "target": "mobile-security"
+            },
+            {
+              "label": "iOS 分核心操作系统、核心服务、媒体和应用框架",
+              "target": "mobile-security"
+            },
+            {
+              "label": "两者均结合应用沙箱、代码签名和受保护存储",
+              "target": "mobile-security"
+            }
+          ]
+        },
+        {
+          "label": "Android 组件与边界",
+          "target": "mobile-security",
+          "children": [
+            {
+              "label": "Activity、Service、BroadcastReceiver、ContentProvider",
+              "target": "mobile-security"
+            },
+            {
+              "label": "对外导出组件需要检查调用者权限与输入",
+              "target": "mobile-security"
+            },
+            {
+              "label": "服务端独立检查身份、动作与数据范围",
+              "target": "mobile-security"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "移动应用上线与安全测试",
+      "label": "设计、上线与运营",
       "target": "mobile-release",
       "children": [
         {
-          "label": "设计、发布、运营三个检查点",
-          "target": "mobile-release"
+          "label": "设计与发布",
+          "target": "mobile-release",
+          "children": [
+            {
+              "label": "最小化权限和缓存，凭据使用平台密钥库",
+              "target": "mobile-release"
+            },
+            {
+              "label": "发布前核对签名、依赖、证书校验与调试配置",
+              "target": "mobile-release"
+            },
+            {
+              "label": "结合静态检查、授权动态观察和后端验证",
+              "target": "mobile-release"
+            }
+          ]
+        },
+        {
+          "label": "运营与支付",
+          "target": "mobile-release",
+          "children": [
+            {
+              "label": "可撤销会话、限制敏感动作和下线旧接口",
+              "target": "mobile-release"
+            },
+            {
+              "label": "支付后端校验账户、订单、金额与幂等性",
+              "target": "mobile-release"
+            },
+            {
+              "label": "客户端保护输入、提示与本地数据",
+              "target": "mobile-release"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "Android 权限与安全机制",
+      "label": "Android 权限、签名与沙箱",
       "target": "android-permissions",
       "children": [
         {
-          "label": "Android 权限与应用行为",
-          "target": "android-permissions"
+          "label": "权限与使用",
+          "target": "android-permissions",
+          "children": [
+            {
+              "label": "SEND_SMS 控制发送短信，RECORD_AUDIO 控制录音",
+              "target": "android-permissions"
+            },
+            {
+              "label": "核对声明、运行时授权和实际调用",
+              "target": "android-permissions"
+            },
+            {
+              "label": "撤回权限后验证功能可安全降级",
+              "target": "android-permissions"
+            }
+          ]
+        },
+        {
+          "label": "系统机制",
+          "target": "android-permissions",
+          "children": [
+            {
+              "label": "应用签名标识发布者并参与更新验证",
+              "target": "android-permissions"
+            },
+            {
+              "label": "应用沙箱和 SELinux 限制访问，ASLR 随机化地址布局",
+              "target": "android-permissions"
+            }
+          ]
         }
       ]
     }

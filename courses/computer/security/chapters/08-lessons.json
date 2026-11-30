@@ -41,16 +41,44 @@
   ],
   "mindmap": [
     {
-      "label": "防火墙分类、工作模式与监控指标",
+      "label": "防火墙分类与模式",
       "target": "firewall-tech",
       "children": [
         {
-          "label": "规则匹配方式与边界",
-          "target": "firewall-tech"
+          "label": "按判定依据分类",
+          "target": "firewall-tech",
+          "children": [
+            {
+              "label": "包过滤检查地址、协议与端口等头部信息",
+              "target": "firewall-tech"
+            },
+            {
+              "label": "状态检测跟踪连接及双向状态",
+              "target": "firewall-tech"
+            },
+            {
+              "label": "应用代理终止再建立连接，可观察应用层数据",
+              "target": "firewall-tech"
+            }
+          ]
         },
         {
-          "label": "策略与设备验收",
-          "target": "firewall-tech"
+          "label": "按部署与性能检查",
+          "target": "firewall-tech",
+          "children": [
+            {
+              "label": "路由模式按三层转发，透明模式常按二层桥接",
+              "target": "firewall-tech"
+            },
+            {
+              "label": "看吞吐、并发连接、新建连接速率与延迟",
+              "target": "firewall-tech"
+            },
+            {
+              "label": "规则验收覆盖允许、拒绝、日志和故障切换",
+              "target": "firewall-tech"
+            }
+          ]
         }
       ]
     },
@@ -59,40 +87,170 @@
       "target": "firewall-packet-flow",
       "children": [
         {
-          "label": "先确定报文走哪条链",
-          "target": "firewall-packet-flow"
+          "label": "链按报文路径确定",
+          "target": "firewall-packet-flow",
+          "children": [
+            {
+              "label": "INPUT 接收发往本机的报文",
+              "target": "firewall-packet-flow"
+            },
+            {
+              "label": "OUTPUT 处理本机进程发出的报文",
+              "target": "firewall-packet-flow"
+            },
+            {
+              "label": "FORWARD 处理网关双向转发",
+              "target": "firewall-packet-flow"
+            },
+            {
+              "label": "做 DNAT 后，过滤链匹配改写后的目标",
+              "target": "firewall-packet-flow"
+            }
+          ]
         },
         {
-          "label": "连接状态、规则顺序和默认动作",
-          "target": "firewall-packet-flow"
+          "label": "首包、回包与异常",
+          "target": "firewall-packet-flow",
+          "children": [
+            {
+              "label": "TCP 或 UDP 首包按目的端口和 NEW 放行",
+              "target": "firewall-packet-flow"
+            },
+            {
+              "label": "回包进入对应链，按 ESTABLISHED 放行",
+              "target": "firewall-packet-flow"
+            },
+            {
+              "label": "RELATED 包含相关连接和可关联的 ICMP 差错",
+              "target": "firewall-packet-flow"
+            },
+            {
+              "label": "INVALID 丢弃，终止规则按顺序匹配",
+              "target": "firewall-packet-flow"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "本机、网关与 ACL 命令示例",
+      "label": "本机服务、网关转发与 ACL",
       "target": "firewall-rule-examples",
       "children": [
         {
-          "label": "例一：服务运行在本机",
-          "target": "firewall-rule-examples"
+          "label": "本机放行规则",
+          "target": "firewall-rule-examples",
+          "children": [
+            {
+              "label": "Web TCP/80、443 与 SSH TCP/22：首包 INPUT，回包 OUTPUT",
+              "target": "firewall-rule-examples"
+            },
+            {
+              "label": "本机作 DNS 客户端：TCP 或 UDP/53 首包 OUTPUT，回包 INPUT",
+              "target": "firewall-rule-examples"
+            },
+            {
+              "label": "本机作 DNS 服务端：TCP 或 UDP/53 首包 INPUT，回包 OUTPUT",
+              "target": "firewall-rule-examples"
+            },
+            {
+              "label": "主动 Ping：请求走 OUTPUT，回包走 INPUT",
+              "target": "firewall-rule-examples"
+            },
+            {
+              "label": "被 Ping：请求走 INPUT，回包走 OUTPUT",
+              "target": "firewall-rule-examples"
+            }
+          ]
         },
         {
-          "label": "例二：服务在网关后面",
-          "target": "firewall-rule-examples"
+          "label": "网关放行规则",
+          "target": "firewall-rule-examples",
+          "children": [
+            {
+              "label": "转发首包限定入出接口、来源、目标和服务目的端口",
+              "target": "firewall-rule-examples"
+            },
+            {
+              "label": "返回路径交换入出接口，仍查 FORWARD",
+              "target": "firewall-rule-examples"
+            },
+            {
+              "label": "从服务端返回可按服务源端口和 ESTABLISHED 匹配",
+              "target": "firewall-rule-examples"
+            },
+            {
+              "label": "NAT 负责地址转换，过滤表负责授权",
+              "target": "firewall-rule-examples"
+            }
+          ]
         },
         {
-          "label": "核查规则和设备 ACL",
-          "target": "firewall-rule-examples"
+          "label": "命令与核查",
+          "target": "firewall-rule-examples",
+          "children": [
+            {
+              "label": "iptables -S 查看规则，-L -n -v 查看计数",
+              "target": "firewall-rule-examples"
+            },
+            {
+              "label": "iptables-restore --test 检查规则加载，nft list ruleset 查看策略",
+              "target": "firewall-rule-examples"
+            },
+            {
+              "label": "ACL 入方向只看进入该接口的流量",
+              "target": "firewall-rule-examples"
+            },
+            {
+              "label": "变更后用新连接验证首包与回包计数",
+              "target": "firewall-rule-examples"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "DMZ 非军事区与边界访问策略",
+      "label": "DMZ 与外部访问",
       "target": "dmz-architecture",
       "children": [
         {
-          "label": "三类边界结构",
-          "target": "dmz-architecture"
+          "label": "三段边界",
+          "target": "dmz-architecture",
+          "children": [
+            {
+              "label": "内网级别最高，DMZ 居中，外网最低",
+              "target": "dmz-architecture"
+            },
+            {
+              "label": "外网只访问 DMZ 中批准的公开服务",
+              "target": "dmz-architecture"
+            },
+            {
+              "label": "DMZ 主动访问内网默认拒绝，业务例外按服务精确放行",
+              "target": "dmz-architecture"
+            }
+          ]
+        },
+        {
+          "label": "部署形式",
+          "target": "dmz-architecture",
+          "children": [
+            {
+              "label": "双宿主主机用两张网卡隔开网络，经应用或代理通信",
+              "target": "dmz-architecture"
+            },
+            {
+              "label": "屏蔽主机用过滤路由器保护堡垒主机",
+              "target": "dmz-architecture"
+            },
+            {
+              "label": "屏蔽子网用独立 DMZ，可由双防火墙或三接口防火墙实现",
+              "target": "dmz-architecture"
+            },
+            {
+              "label": "边界规则分别验证外到内和内到外",
+              "target": "dmz-architecture"
+            }
+          ]
         }
       ]
     }

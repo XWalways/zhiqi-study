@@ -41,46 +41,174 @@
   ],
   "mindmap": [
     {
-      "label": "身份认证、多因素认证与 Kerberos",
+      "label": "多因素认证与 Kerberos",
       "target": "auth-factors",
       "children": [
         {
-          "label": "凭据、认证方向和抗重放",
-          "target": "auth-factors"
+          "label": "认证因素",
+          "target": "auth-factors",
+          "children": [
+            {
+              "label": "所知：口令或 PIN",
+              "target": "auth-factors"
+            },
+            {
+              "label": "所有：令牌或安全密钥",
+              "target": "auth-factors"
+            },
+            {
+              "label": "所是：指纹或其他生物特征",
+              "target": "auth-factors"
+            },
+            {
+              "label": "双因素要组合两种不同类型的证明",
+              "target": "auth-factors"
+            }
+          ]
         },
         {
-          "label": "典型协议与工作边界",
-          "target": "auth-factors"
+          "label": "Kerberos 票据",
+          "target": "auth-factors",
+          "children": [
+            {
+              "label": "AS 完成初始认证并颁发 TGT",
+              "target": "auth-factors"
+            },
+            {
+              "label": "TGS 根据 TGT 颁发服务票据",
+              "target": "auth-factors"
+            },
+            {
+              "label": "客户端向服务出示服务票据",
+              "target": "auth-factors"
+            },
+            {
+              "label": "依赖对称密码、票据有效期和时间同步",
+              "target": "auth-factors"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "网络接入、Web 与动态口令认证",
+      "label": "接入、Web 与动态口令",
       "target": "authentication-protocols",
       "children": [
         {
-          "label": "常见认证协议如何选",
-          "target": "authentication-protocols"
+          "label": "接入与集中运维",
+          "target": "authentication-protocols",
+          "children": [
+            {
+              "label": "802.1X 分申请者、认证者与后端认证服务器",
+              "target": "authentication-protocols"
+            },
+            {
+              "label": "802.1X 承载 EAP，常用 RADIUS 做后端",
+              "target": "authentication-protocols"
+            },
+            {
+              "label": "RADIUS 常用 UDP 1812 认证、1813 计费",
+              "target": "authentication-protocols"
+            },
+            {
+              "label": "TACACS+ 常用 TCP 49，面向集中设备运维",
+              "target": "authentication-protocols"
+            }
+          ]
+        },
+        {
+          "label": "Web 与 OTP",
+          "target": "authentication-protocols",
+          "children": [
+            {
+              "label": "HTTP Basic 用 Base64 编码，保密依赖可信 TLS",
+              "target": "authentication-protocols"
+            },
+            {
+              "label": "Digest 使用挑战与摘要",
+              "target": "authentication-protocols"
+            },
+            {
+              "label": "HOTP 依赖计数器，TOTP 依赖时间步",
+              "target": "authentication-protocols"
+            },
+            {
+              "label": "服务端做限速、同步和重复使用检查",
+              "target": "authentication-protocols"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "认证方向、票据与失效",
+      "label": "认证方向、重放与失效",
       "target": "authentication-assurance",
       "children": [
         {
-          "label": "把认证流程拆成三个动作",
-          "target": "authentication-assurance"
+          "label": "三个认证动作",
+          "target": "authentication-assurance",
+          "children": [
+            {
+              "label": "声明身份 → 出示凭据 → 验证凭据",
+              "target": "authentication-assurance"
+            },
+            {
+              "label": "单向只验证一端，双向由双方验证对端",
+              "target": "authentication-assurance"
+            },
+            {
+              "label": "随机挑战、计数器或时间窗口用于防重放",
+              "target": "authentication-assurance"
+            }
+          ]
+        },
+        {
+          "label": "票据生命周期",
+          "target": "authentication-assurance",
+          "children": [
+            {
+              "label": "签发时绑定主体、用途和时效",
+              "target": "authentication-assurance"
+            },
+            {
+              "label": "退出或风险事件时处理票据或会话失效",
+              "target": "authentication-assurance"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "基于证书的身份认证",
+      "label": "证书认证与持钥验证",
       "target": "certificate-authentication",
       "children": [
         {
-          "label": "分开核验证书和会话",
-          "target": "certificate-authentication"
+          "label": "证书核验",
+          "target": "certificate-authentication",
+          "children": [
+            {
+              "label": "验证可信链、名称、有效期和允许用途",
+              "target": "certificate-authentication"
+            },
+            {
+              "label": "检查吊销状态和信任锚",
+              "target": "certificate-authentication"
+            }
+          ]
+        },
+        {
+          "label": "会话与密钥",
+          "target": "certificate-authentication",
+          "children": [
+            {
+              "label": "以签名或挑战响应验证持有对应私钥",
+              "target": "certificate-authentication"
+            },
+            {
+              "label": "双向 TLS 中客户端与服务器各自出示证明",
+              "target": "certificate-authentication"
+            }
+          ]
         }
       ]
     }

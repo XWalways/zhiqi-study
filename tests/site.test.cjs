@@ -88,6 +88,7 @@ test('computer/security builds 26 grouped chapters and preserves the previous qu
     assert.equal(data.questions.length, originalQuestions.length);
     assert.ok((data.chapter.visuals || []).length >= 1, `computer/security/${id} should have at least 1 visual`);
     assert.ok(html.includes('assets/visuals/security-visuals.js'), `computer/security/${id} should load security-visuals.js`);
+    assert.doesNotMatch(html, /历年真题|\d{4}\s*年\s*第\s*\d+\s*题/);
     totalVisuals += data.chapter.visuals.length;
     const sectionIds = new Set(data.lessons.sections.map(section => section.id));
     concepts.set(id, sectionIds);
@@ -99,10 +100,19 @@ test('computer/security builds 26 grouped chapters and preserves the previous qu
       assert.ok(!allConcepts.has(section), section);
       allConcepts.add(section);
     }
-    for (const branch of data.lessons.mindmap) {
-      assert.ok(sectionIds.has(branch.target));
-      for (const child of branch.children || []) assert.ok(sectionIds.has(child.target));
+    const mapTargets = new Set();
+    function checkMapNodes(nodes, depth) {
+      assert.ok(nodes.length > 0, `chapter ${id} has an empty map branch`);
+      for (const node of nodes) {
+        assert.ok(node.label?.trim(), `chapter ${id} has an unlabeled map node`);
+        assert.ok(sectionIds.has(node.target), `chapter ${id}: ${node.label} has invalid target ${node.target}`);
+        mapTargets.add(node.target);
+        if (node.children?.length) checkMapNodes(node.children, depth + 1);
+        else assert.ok(depth >= 3, `chapter ${id}: ${node.label} needs a specific study point`);
+      }
     }
+    checkMapNodes(data.lessons.mindmap, 1);
+    assert.deepEqual(mapTargets, sectionIds, `chapter ${id} should link every lesson from the map`);
     for (const section of data.lessons.sections) {
       assert.match(section.bodyHtml, /<h4>/, section.id);
       assert.ok(section.keyTakeaway && section.example && section.pitfall, section.id);
@@ -114,19 +124,23 @@ test('computer/security builds 26 grouped chapters and preserves the previous qu
       assert.equal(question.number, index + 1);
       ids.add(question.id);
       if (quiz.isScored(question)) assert.ok(quiz.grade(question, question.answer), question.id);
-      if (question.source) {
+      const originalSource = originalQuestions[index].source;
+      assert.equal(question.id, originalQuestions[index].id);
+      assert.equal(question.source?.date, undefined);
+      assert.equal(question.source?.number, undefined);
+      assert.equal(question.source?.url, undefined);
+      if (originalSource) {
         exams.add(question.id.split('-')[1]);
-        assert.match(question.source.date, /^\d{4}-\d{2}$/);
-        assert.match(question.source.number, /^\d+(?:-\d+)?$/);
-        const originalSource = originalQuestions[index].source;
-        assert.equal(question.id, originalQuestions[index].id);
+        assert.match(originalSource.date, /^\d{4}-\d{2}$/);
+        assert.match(originalSource.number, /^\d+(?:-\d+)?$/);
         assert.match(originalSource.url, /^https:\/\/www\.ruankaoba\.com\/paper\/paperId\/[a-f\d]+\/chiefId\/[a-f\d]+$/);
-        assert.equal(question.source.url, undefined);
         if (/^(?:课程教材与本节|《信息安全工程师 .*试题分析与解答》)/.test(originalSource.basis)) {
-          assert.equal(question.source.basis, undefined);
-          assert.equal(question.source.basisUrl, undefined);
+          assert.equal(question.source, undefined);
         } else if (originalSource.basisUrl && !/ruankaoba\.com/i.test(originalSource.basisUrl)) {
           assert.equal(question.source.basisUrl, originalSource.basisUrl);
+          if (/\d{4}\s*年\s*第\s*\d+\s*题/.test(originalSource.basis)) {
+            assert.equal(question.source.basis, '公开题解');
+          }
         }
         if (question.type === 'case') {
           cases++;

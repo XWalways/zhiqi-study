@@ -32,32 +32,120 @@
   ],
   "mindmap": [
     {
-      "label": "云计算安全、租户隔离与等保扩展",
+      "label": "云服务模式与共担责任",
       "target": "cloud-security",
       "children": [
         {
-          "label": "服务模式和责任边界",
-          "target": "cloud-security"
+          "label": "三种服务模式",
+          "target": "cloud-security",
+          "children": [
+            {
+              "label": "IaaS：服务商管基础设施，租户管操作系统和应用",
+              "target": "cloud-security"
+            },
+            {
+              "label": "PaaS：服务商管运行环境，租户管应用代码、身份和数据",
+              "target": "cloud-security"
+            },
+            {
+              "label": "SaaS：服务商运维应用，租户管身份、数据权限及共享",
+              "target": "cloud-security"
+            }
+          ]
+        },
+        {
+          "label": "部署与责任",
+          "target": "cloud-security",
+          "children": [
+            {
+              "label": "公有云、私有云、社区云、混合云",
+              "target": "cloud-security"
+            },
+            {
+              "label": "按合同核对控制责任，混合云还查双方身份和数据位置",
+              "target": "cloud-security"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "多租户边界与管理平面",
+      "label": "租户隔离、管理面与云等保",
       "target": "cloud-boundaries",
       "children": [
         {
-          "label": "保护租户、管理平面与镜像",
-          "target": "cloud-boundaries"
+          "label": "保护边界",
+          "target": "cloud-boundaries",
+          "children": [
+            {
+              "label": "云平台和租户业务分别确定定级对象",
+              "target": "cloud-boundaries"
+            },
+            {
+              "label": "安全管理中心协调通信网络、区域边界和计算环境",
+              "target": "cloud-boundaries"
+            },
+            {
+              "label": "隔离租户的网络、计算、数据、控制权限与配额",
+              "target": "cloud-boundaries"
+            }
+          ]
+        },
+        {
+          "label": "管理面与镜像",
+          "target": "cloud-boundaries",
+          "children": [
+            {
+              "label": "最小化管理角色，实例优先用短期凭据",
+              "target": "cloud-boundaries"
+            },
+            {
+              "label": "校验镜像签名、仓库权限和供应链",
+              "target": "cloud-boundaries"
+            },
+            {
+              "label": "对象存储、快照和备份限制公开及跨账号共享",
+              "target": "cloud-boundaries"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "云平台控制选型与验收",
+      "label": "云平台控制与实际验收",
       "target": "cloud-controls",
       "children": [
         {
-          "label": "云平台的典型控制选型",
-          "target": "cloud-controls"
+          "label": "典型控制",
+          "target": "cloud-controls",
+          "children": [
+            {
+              "label": "虚拟网络与子网分段，安全组限制实例流量",
+              "target": "cloud-controls"
+            },
+            {
+              "label": "私有连接保护服务路径，密钥由受控角色管理",
+              "target": "cloud-controls"
+            },
+            {
+              "label": "在网关及管理平面集中审计",
+              "target": "cloud-controls"
+            }
+          ]
+        },
+        {
+          "label": "隔离与恢复测试",
+          "target": "cloud-controls",
+          "children": [
+            {
+              "label": "验证跨账号、跨租户和未授权路径",
+              "target": "cloud-controls"
+            },
+            {
+              "label": "演练跨故障域恢复和管理面不可用",
+              "target": "cloud-controls"
+            }
+          ]
         }
       ]
     }

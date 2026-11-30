@@ -32,40 +32,128 @@
   ],
   "mindmap": [
     {
-      "label": "数据库安全机制、审计与备份",
+      "label": "数据库访问、加密与审计",
       "target": "database-security",
       "children": [
         {
-          "label": "从应用到数据库的分层控制",
-          "target": "database-security"
+          "label": "访问边界",
+          "target": "database-security",
+          "children": [
+            {
+              "label": "应用角色与运维角色分离",
+              "target": "database-security"
+            },
+            {
+              "label": "用视图、库表权限、行列权限最小化访问",
+              "target": "database-security"
+            },
+            {
+              "label": "参数化查询隔离输入与语句逻辑",
+              "target": "database-security"
+            }
+          ]
         },
         {
-          "label": "区分数据库加密方案与查询风险",
-          "target": "database-security"
-        },
-        {
-          "label": "不同数据库的共同验收项",
-          "target": "database-security"
+          "label": "不同保护层次",
+          "target": "database-security",
+          "children": [
+            {
+              "label": "传输加密保护连接，透明数据加密保护文件或介质",
+              "target": "database-security"
+            },
+            {
+              "label": "字段加密减少可见明文，需要评估索引和查询",
+              "target": "database-security"
+            },
+            {
+              "label": "数据库审计记录访问、变更及导出",
+              "target": "database-security"
+            },
+            {
+              "label": "数据库防火墙提供监测和补充阻断",
+              "target": "database-security"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "数据库备份链与时点恢复",
+      "label": "备份链与时间点恢复",
       "target": "database-recovery",
       "children": [
         {
-          "label": "恢复到指定时点",
-          "target": "database-recovery"
+          "label": "备份类型",
+          "target": "database-recovery",
+          "children": [
+            {
+              "label": "完整备份覆盖整个选定范围",
+              "target": "database-recovery"
+            },
+            {
+              "label": "差异备份相对对应完整备份",
+              "target": "database-recovery"
+            },
+            {
+              "label": "增量备份相对选定前次备份",
+              "target": "database-recovery"
+            }
+          ]
+        },
+        {
+          "label": "时间点恢复",
+          "target": "database-recovery",
+          "children": [
+            {
+              "label": "SQL Server 事务日志、MySQL 二进制日志、Oracle 归档重做日志",
+              "target": "database-recovery"
+            },
+            {
+              "label": "结合产品恢复模式、可用备份和连续日志",
+              "target": "database-recovery"
+            },
+            {
+              "label": "从空环境演练并核对数据及业务一致性",
+              "target": "database-recovery"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "数据库脱敏与查询保护",
+      "label": "脱敏与查询保护",
       "target": "database-masking",
       "children": [
         {
-          "label": "按角色控制暴露",
-          "target": "database-masking"
+          "label": "按使用者划分",
+          "target": "database-masking",
+          "children": [
+            {
+              "label": "静态脱敏生成测试或分析副本",
+              "target": "database-masking"
+            },
+            {
+              "label": "动态脱敏按身份限制在线查询结果",
+              "target": "database-masking"
+            },
+            {
+              "label": "核对基础表、视图、导出和日志读权限",
+              "target": "database-masking"
+            }
+          ]
+        },
+        {
+          "label": "统计与披露控制",
+          "target": "database-masking",
+          "children": [
+            {
+              "label": "小样本和多次组合查询可能推断个人值",
+              "target": "database-masking"
+            },
+            {
+              "label": "按业务限制明细、组合条件和查询频次",
+              "target": "database-masking"
+            }
+          ]
         }
       ]
     }

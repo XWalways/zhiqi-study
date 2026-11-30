@@ -32,44 +32,236 @@
   ],
   "mindmap": [
     {
-      "label": "恶意代码分类、典型事件与防护",
+      "label": "恶意代码类型与传播",
       "target": "malware-types",
       "children": [
         {
-          "label": "识别传播方式与危害目的",
-          "target": "malware-types"
+          "label": "按传播和载体区分",
+          "target": "malware-types",
+          "children": [
+            {
+              "label": "病毒依附文件、宏或引导区",
+              "target": "malware-types"
+            },
+            {
+              "label": "蠕虫可在网络或消息渠道自传播",
+              "target": "malware-types"
+            },
+            {
+              "label": "木马伪装或被植入，可交付后门",
+              "target": "malware-types"
+            }
+          ]
         },
         {
-          "label": "传播行为与分析线索",
-          "target": "malware-types"
+          "label": "按目的与影响区分",
+          "target": "malware-types",
+          "children": [
+            {
+              "label": "后门绕过正常访问控制，Rootkit 可隐藏迹象",
+              "target": "malware-types"
+            },
+            {
+              "label": "勒索软件利用加密或泄露威胁索取赎金",
+              "target": "malware-types"
+            },
+            {
+              "label": "僵尸网络可集中或分布式协调受控终端",
+              "target": "malware-types"
+            },
+            {
+              "label": "间谍软件重点是秘密监控，逻辑炸弹按条件触发",
+              "target": "malware-types"
+            },
+            {
+              "label": "一个样本可同时具备传播、勒索或持久化能力",
+              "target": "malware-types"
+            }
+          ]
         },
         {
-          "label": "病毒阶段与防护产品验收",
-          "target": "malware-types"
+          "label": "从日志辨识传播模式",
+          "target": "malware-types",
+          "children": [
+            {
+              "label": "随机扫描常表现为目的地址分散、失败连接增加",
+              "target": "malware-types"
+            },
+            {
+              "label": "顺序或局部扫描在相邻地址或单一网段出现密集连接",
+              "target": "malware-types"
+            },
+            {
+              "label": "选择性随机扫描集中在部分网段，但内部仍呈随机性",
+              "target": "malware-types"
+            }
+          ]
+        },
+        {
+          "label": "病毒阶段与防护",
+          "target": "malware-types",
+          "children": [
+            {
+              "label": "可按潜伏、传播、触发、执行辨析行为",
+              "target": "malware-types"
+            },
+            {
+              "label": "同时检测文件改写、启动项异常和连接变化",
+              "target": "malware-types"
+            },
+            {
+              "label": "验收检测、隔离、更新和恢复能力",
+              "target": "malware-types"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "典型恶意代码的时间、组件与影响",
+      "label": "恶意代码时间线",
       "target": "malware-timeline",
       "children": [
         {
-          "label": "恶意代码历史案例",
-          "target": "malware-timeline"
+          "label": "1980 至 1990 年代",
+          "target": "malware-timeline",
+          "children": [
+            {
+              "label": "1986 Brain：DOS 软盘引导区感染",
+              "target": "malware-timeline"
+            },
+            {
+              "label": "1988 Morris：Unix 蠕虫，涉及 fingerd 缓冲区溢出和 Sendmail 调试功能缺陷",
+              "target": "malware-timeline"
+            },
+            {
+              "label": "1980 年代末中国小球：PC 引导区病毒",
+              "target": "malware-timeline"
+            },
+            {
+              "label": "1998 发现、1999 广泛触发 CIH：Windows 可执行文件感染与破坏",
+              "target": "malware-timeline"
+            },
+            {
+              "label": "1999 Melissa：Word 宏经 Outlook 邮件传播",
+              "target": "malware-timeline"
+            },
+            {
+              "label": "1990 年代末冰河：Windows 远程控制木马",
+              "target": "malware-timeline"
+            }
+          ]
+        },
+        {
+          "label": "2000 至 2001 年",
+          "target": "malware-timeline",
+          "children": [
+            {
+              "label": "2000 ILOVEYOU：VBScript 邮件蠕虫，可覆盖文件",
+              "target": "malware-timeline"
+            },
+            {
+              "label": "2001 OnTheFly：把 VBScript 附件伪装成照片",
+              "target": "malware-timeline"
+            },
+            {
+              "label": "2001 前后灰鸽子：远程控制与设备权限风险",
+              "target": "malware-timeline"
+            },
+            {
+              "label": "2001 Code Red：IIS 索引扩展缓冲区溢出",
+              "target": "malware-timeline"
+            },
+            {
+              "label": "2001 Nimda：邮件与文件传播，涉及 IIS 目录遍历和旧 MIME 处理缺陷",
+              "target": "malware-timeline"
+            }
+          ]
+        },
+        {
+          "label": "2003 至 2017 年",
+          "target": "malware-timeline",
+          "children": [
+            {
+              "label": "2003 Slammer：SQL Server 解析服务缓冲区溢出",
+              "target": "malware-timeline"
+            },
+            {
+              "label": "2003 Blaster：Windows DCOM/RPC 缓冲区溢出",
+              "target": "malware-timeline"
+            },
+            {
+              "label": "2004 Sasser：Windows LSASS 缓冲区溢出",
+              "target": "malware-timeline"
+            },
+            {
+              "label": "2006 末至 2007 熊猫烧香：Windows 文件感染",
+              "target": "malware-timeline"
+            },
+            {
+              "label": "2010 Stuxnet：Windows 快捷方式与打印服务缺陷，影响工控工程环境",
+              "target": "malware-timeline"
+            },
+            {
+              "label": "2017 WannaCry：SMBv1 缓冲区溢出，蠕虫传播并勒索；补丁 MS17-010",
+              "target": "malware-timeline"
+            }
+          ]
+        },
+        {
+          "label": "时间判读",
+          "target": "malware-timeline",
+          "children": [
+            {
+              "label": "漏洞修补日期、最初发现和大规模暴发分开对照",
+              "target": "malware-timeline"
+            },
+            {
+              "label": "早期样本首发日期不一致时保留可核对的年代",
+              "target": "malware-timeline"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "恶意代码分析、检测与处置",
+      "label": "分析、隔离与恢复",
       "target": "malware-response",
       "children": [
         {
-          "label": "分析与处置",
-          "target": "malware-response"
+          "label": "分析证据",
+          "target": "malware-response",
+          "children": [
+            {
+              "label": "静态看哈希、签名、文件类型和字符串",
+              "target": "malware-response"
+            },
+            {
+              "label": "动态在隔离条件下观察进程、文件、注册表及网络变化",
+              "target": "malware-response"
+            },
+            {
+              "label": "隐藏行为可用独立采集来源交叉核验",
+              "target": "malware-response"
+            }
+          ]
         },
         {
-          "label": "隐藏行为的识别",
-          "target": "malware-response"
+          "label": "处置顺序",
+          "target": "malware-response",
+          "children": [
+            {
+              "label": "隔离受影响主机，保全易失证据",
+              "target": "malware-response"
+            },
+            {
+              "label": "修补根因、撤换受影响凭据并验证可信备份",
+              "target": "malware-response"
+            },
+            {
+              "label": "分步恢复，继续监控同类告警",
+              "target": "malware-response"
+            }
+          ]
         }
       ]
     }

@@ -32,32 +32,120 @@
   ],
   "mindmap": [
     {
-      "label": "交换机、路由器与隔离边界",
+      "label": "设备平面与管理安全",
       "target": "network-device-security",
       "children": [
         {
-          "label": "设备平面与管理权限",
-          "target": "network-device-security"
+          "label": "三个设备平面",
+          "target": "network-device-security",
+          "children": [
+            {
+              "label": "数据平面转发业务报文",
+              "target": "network-device-security"
+            },
+            {
+              "label": "控制平面维护路由、邻居与协议状态",
+              "target": "network-device-security"
+            },
+            {
+              "label": "管理平面承担配置操作和审计",
+              "target": "network-device-security"
+            }
+          ]
+        },
+        {
+          "label": "管理面基线",
+          "target": "network-device-security",
+          "children": [
+            {
+              "label": "独立管理网，采用 SSH、安全配置的 SNMPv3 和集中 AAA",
+              "target": "network-device-security"
+            },
+            {
+              "label": "校验固件来源，配置可备份和回退",
+              "target": "network-device-security"
+            },
+            {
+              "label": "统一设备时钟并集中收集日志",
+              "target": "network-device-security"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "交换机接入、分段与监测",
+      "label": "交换机接入与分段",
       "target": "switch-security",
       "children": [
         {
-          "label": "交换机的验收项",
-          "target": "switch-security"
+          "label": "接入边界",
+          "target": "switch-security",
+          "children": [
+            {
+              "label": "关闭闲置接口，核对终端认证及 VLAN 归属",
+              "target": "switch-security"
+            },
+            {
+              "label": "干道仅允许所需 VLAN",
+              "target": "switch-security"
+            },
+            {
+              "label": "对照接入端口及用途验证分区",
+              "target": "switch-security"
+            }
+          ]
+        },
+        {
+          "label": "运行核查",
+          "target": "switch-security",
+          "children": [
+            {
+              "label": "监测 MAC 转发表异常，核查环路防护",
+              "target": "switch-security"
+            },
+            {
+              "label": "验证独立管理路径、日志和配置恢复",
+              "target": "switch-security"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "路由器的控制面与管理面",
+      "label": "路由器控制面与 ACL",
       "target": "router-security",
       "children": [
         {
-          "label": "从设备职责选控制",
-          "target": "router-security"
+          "label": "路由与转发",
+          "target": "router-security",
+          "children": [
+            {
+              "label": "邻居认证检查通告来自谁，前缀策略约束可发布哪些网段",
+              "target": "router-security"
+            },
+            {
+              "label": "数据面 ACL 按流量方向和允许范围配置",
+              "target": "router-security"
+            },
+            {
+              "label": "监测异常路由变化并限制管理来源",
+              "target": "router-security"
+            }
+          ]
+        },
+        {
+          "label": "设备运维",
+          "target": "router-security",
+          "children": [
+            {
+              "label": "分别演练配置恢复和升级回退",
+              "target": "router-security"
+            },
+            {
+              "label": "升级前确认固件签名及设备型号",
+              "target": "router-security"
+            }
+          ]
         }
       ]
     }

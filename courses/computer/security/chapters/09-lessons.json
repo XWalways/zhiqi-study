@@ -32,36 +32,176 @@
   ],
   "mindmap": [
     {
-      "label": "VPN 原理、协议与部署",
+      "label": "VPN 类型与协议",
       "target": "security-protocols",
       "children": [
         {
-          "label": "虚拟专用网解决什么问题",
-          "target": "security-protocols"
+          "label": "按接入对象",
+          "target": "security-protocols",
+          "children": [
+            {
+              "label": "远程接入连接用户或设备与组织资源",
+              "target": "security-protocols"
+            },
+            {
+              "label": "站点互联连接两个网络",
+              "target": "security-protocols"
+            },
+            {
+              "label": "Intranet 面向同组织，Extranet 为合作方开放限定网络",
+              "target": "security-protocols"
+            }
+          ]
+        },
+        {
+          "label": "按协议功能",
+          "target": "security-protocols",
+          "children": [
+            {
+              "label": "IPsec 在网络层保护 IP 流量",
+              "target": "security-protocols"
+            },
+            {
+              "label": "TLS VPN 可代理指定应用或提供客户端隧道",
+              "target": "security-protocols"
+            },
+            {
+              "label": "GRE 负责封装，MPLS L3VPN 用 VRF 和标签隔离转发",
+              "target": "security-protocols"
+            },
+            {
+              "label": "L2TP 承载 PPP，组合 L2TP/IPsec 时由 IPsec 保护",
+              "target": "security-protocols"
+            },
+            {
+              "label": "PPTP 用 TCP/1723 控制，数据由 GRE 承载",
+              "target": "security-protocols"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "IPsec 封装、协商与安全关联",
+      "label": "IPsec 保护与 IKEv2",
       "target": "ipsec-encapsulation",
       "children": [
         {
-          "label": "IPsec 如何协商、封装和验收",
-          "target": "ipsec-encapsulation"
+          "label": "AH 与 ESP",
+          "target": "ipsec-encapsulation",
+          "children": [
+            {
+              "label": "AH 提供来源认证和完整性，可用抗重放",
+              "target": "ipsec-encapsulation"
+            },
+            {
+              "label": "AH 不加密，并验证部分 IP 头字段",
+              "target": "ipsec-encapsulation"
+            },
+            {
+              "label": "ESP 可加密，也可使用认证、完整性及抗重放服务",
+              "target": "ipsec-encapsulation"
+            }
+          ]
+        },
+        {
+          "label": "传输和隧道模式",
+          "target": "ipsec-encapsulation",
+          "children": [
+            {
+              "label": "传输模式保留原 IP 头，主要保护上层内容",
+              "target": "ipsec-encapsulation"
+            },
+            {
+              "label": "隧道模式封装完整原 IP 包，外加新的 IP 头",
+              "target": "ipsec-encapsulation"
+            },
+            {
+              "label": "网关互联时外层为网关地址，内层为原通信地址",
+              "target": "ipsec-encapsulation"
+            }
+          ]
+        },
+        {
+          "label": "密钥协商与安全关联",
+          "target": "ipsec-encapsulation",
+          "children": [
+            {
+              "label": "IKE_SA_INIT 协商算法并交换密钥材料",
+              "target": "ipsec-encapsulation"
+            },
+            {
+              "label": "IKE_AUTH 认证对端并建立首组 CHILD_SA",
+              "target": "ipsec-encapsulation"
+            },
+            {
+              "label": "IPsec SA 按方向维护 SPI、算法、密钥和寿命",
+              "target": "ipsec-encapsulation"
+            },
+            {
+              "label": "IKE 常用 UDP/500，NAT 穿越常用 UDP/4500",
+              "target": "ipsec-encapsulation"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "远程接入、站点互联与验收",
+      "label": "部署、授权与验收",
       "target": "vpn-deployment",
       "children": [
         {
-          "label": "TLS 远程接入与选型",
-          "target": "vpn-deployment"
+          "label": "远程接入",
+          "target": "vpn-deployment",
+          "children": [
+            {
+              "label": "浏览器门户按应用授权，客户端隧道按路由和策略授权",
+              "target": "vpn-deployment"
+            },
+            {
+              "label": "证书、MFA 和终端状态联合校验",
+              "target": "vpn-deployment"
+            },
+            {
+              "label": "受管终端的分流或全隧道策略按需要配置",
+              "target": "vpn-deployment"
+            }
+          ]
         },
         {
-          "label": "VPN 产品验收的三个维度",
-          "target": "vpn-deployment"
+          "label": "站点互联",
+          "target": "vpn-deployment",
+          "children": [
+            {
+              "label": "核对流量选择器、双向路由和重叠网段",
+              "target": "vpn-deployment"
+            },
+            {
+              "label": "检查 MTU、边界规则、时效和重协商",
+              "target": "vpn-deployment"
+            },
+            {
+              "label": "用获准与未获准两类访问验证边界",
+              "target": "vpn-deployment"
+            }
+          ]
+        },
+        {
+          "label": "产品验收",
+          "target": "vpn-deployment",
+          "children": [
+            {
+              "label": "功能测认证、访问授权与日志",
+              "target": "vpn-deployment"
+            },
+            {
+              "label": "性能按实际加密和日志配置测吞吐、并发和时延",
+              "target": "vpn-deployment"
+            },
+            {
+              "label": "可靠性测网关切换、重协商和访问撤销",
+              "target": "vpn-deployment"
+            }
+          ]
         }
       ]
     }
