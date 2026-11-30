@@ -10,8 +10,10 @@
  const questionIds=new Set(C.questions?.map(q=>q.id));
  const STORAGE_PREFIX='zhiqi-study:v2:';
  const LAST_KEY='zhiqi-study:v2:last-visited';
- const chapterKey=(route,id)=>`${STORAGE_PREFIX}${route}:${id}`;
- const KEY=chapter?chapterKey(course.route,chapter.id):null;
+ const chapterKey=(entry,id)=>`${STORAGE_PREFIX}${entry.recordNamespace || entry.route}:${id}`;
+ const KEY=chapter?chapterKey(course,chapter.id):null;
+ const recordKeys=new Set(site.courses.flatMap(entry=>entry.chapters
+  .filter(ch=>ch.ready).map(ch=>chapterKey(entry,ch.id))));
  const bankSize=course?.route==='computer/security'?C.questions?.length:undefined;
  const scoredBankSize=bankSize===undefined?undefined:C.questions.filter(window.StudyQuiz.isScored).length;
  const empty=()=>({version:1,answers:{},drafts:{},caseDrafts:{},favorites:[],reading:{seen:[],lastConcept:'',scrollY:0},test:{drafts:{},caseDrafts:{},submitted:false,bankSize,scoredBankSize}});
@@ -74,10 +76,8 @@
    }
    localStorage.setItem(LAST_KEY, JSON.stringify({
     route: course.route,
-    courseTitle: course.title,
     chapterId: chapter.id,
     chapterTitle: chapter.title,
-    href: `${course.route}/${chapter.id}.html`,
     at: new Date().toISOString(),
    }));
    const probe=KEY+'-probe';
@@ -110,9 +110,9 @@
  $('#modal').addEventListener('click',e=>{if(e.target===$('#modal')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}});
  function syncInlineQuizzes(){inlineQuizzes.forEach(item=>item.render());}
 
- function readChapterRecord(route, chapterId, legacyId){
+ function readChapterRecord(entry, chapterId, legacyId){
   try {
-   const raw = localStorage.getItem(chapterKey(route, chapterId)) || readLegacyKey(legacyId);
+   const raw = localStorage.getItem(chapterKey(entry, chapterId)) || readLegacyKey(legacyId);
    if (!raw) return null;
    const parsed = JSON.parse(raw);
    const seen = Array.isArray(parsed?.reading?.seen) ? parsed.reading.seen.length : 0;
@@ -125,7 +125,7 @@
  function readCourseStats(courseEntry){
   let started=0, answered=0;
   for(const ch of courseEntry.chapters||[]){
-   const rec=readChapterRecord(courseEntry.route, ch.id, ch.legacyId);
+   const rec=readChapterRecord(courseEntry, ch.id, ch.legacyId);
    if(rec){ started++; answered+=rec.answered; }
   }
   return { started, answered, total: (courseEntry.chapters||[]).length };
@@ -212,12 +212,15 @@
    </div>`;
   try {
    const last=JSON.parse(localStorage.getItem(LAST_KEY)||'null');
-   if(last?.href){
+   const lastCourse=site.courses.find(entry=>entry.route===last?.route);
+   const lastChapter=lastCourse?.chapters.find(entry=>entry.id===last.chapterId && entry.title===last.chapterTitle);
+   if(lastChapter){
     const banner=el('div','continue-banner');
-    banner.innerHTML=`<span>上次学到：<strong>${last.courseTitle} · 第 ${last.chapterId} 章 ${last.chapterTitle}</strong></span>`;
+    const label=el('span','','上次学到：');
+    label.append(el('strong','',`${lastCourse.title} · 第 ${lastChapter.id} 章 ${lastChapter.title}`));
     const go=el('a','button button-primary','继续学习 →');
-    go.href=`${rootPrefix}${last.href}`;
-    banner.append(go);
+    go.href=`${rootPrefix}${lastCourse.route}/${lastChapter.id}.html`;
+    banner.append(label,go);
     hero.append(banner);
    }
   } catch {}
@@ -355,19 +358,14 @@
    return;
   }
 
-  const sec=el('section','catalog-section');
-  const heading=el('div','catalog-heading');
-  heading.append(el('h2','','全部章节'));
-  sec.append(heading);
-  const grid=el('div','catalog-grid');
-  course.chapters.forEach(entry=>{
+  function chapterCard(entry){
    const row=el(entry.ready?'a':'div','catalog-card'+(entry.ready?' ready':''));
    row.dataset.searchText=`${entry.id} ${entry.title}`.toLowerCase();
    row.append(el('span','chapter-no',entry.id), el('h3','',entry.title));
    const meta=el('span','catalog-meta');
    if(entry.ready){
     row.href=`${rootPrefix}${course.route}/${entry.id}.html`;
-    const prog=readChapterRecord(course.route, entry.id, entry.legacyId);
+    const prog=readChapterRecord(course, entry.id, entry.legacyId);
     if(prog){
      const parts=[];
      if(prog.seen)parts.push(`已读 ${prog.seen}`);
@@ -379,15 +377,27 @@
     meta.append(el('span','catalog-status','待开放'));
    }
    row.append(meta);
-   grid.append(row);
+   return row;
+  }
+  const chaptersById=new Map(course.chapters.map(entry=>[entry.id,entry]));
+  const groups=course.chapterGroups || [{title:'全部章节',chapters:[...chaptersById.keys()]}];
+  const sections=groups.map(group=>{
+   const sec=el('section','catalog-section');
+   const heading=el('div','catalog-heading');
+   heading.append(el('h2','',group.title));
+   const grid=el('div','catalog-grid');
+   const cards=group.chapters.map(id=>chapterCard(chaptersById.get(id)));
+   grid.append(...cards);
+   sec.append(heading,grid);
+   root.append(sec);
+   return {sec,cards};
   });
-  sec.append(grid);
-  root.append(sec);
 
   $('#home-search')?.addEventListener('input', event=>{
    const q=event.target.value.trim().toLowerCase();
-   $$('.catalog-card', grid).forEach(card=>{
-    card.hidden=Boolean(q && !card.dataset.searchText.includes(q));
+   sections.forEach(({sec,cards})=>{
+    cards.forEach(card=>{card.hidden=Boolean(q && !card.dataset.searchText.includes(q));});
+    sec.hidden=cards.every(card=>card.hidden);
    });
   });
  }
@@ -488,7 +498,7 @@
    readBadge.dataset.readBadge = section.id;
    badges.append(readBadge);
    if (sectionQuestions.length) badges.append(el('span', 'status-pill', `配套 ${sectionQuestions.length} 题`));
-   if (hasVisual) badges.append(el('span', 'status-pill is-visual', '含交互图解'));
+   if (hasVisual) badges.append(el('span', 'status-pill is-visual', '含图解'));
    heading.append(badges);
 
    const favorite = button('☆', 'icon-button', () => toggleFavorite('concept:' + section.id));
@@ -667,8 +677,7 @@
   view=next;
   $$('.content-view').forEach(v=>v.hidden=v.id!=='view-'+next);
   $$('[data-view]').forEach(b=>{
-   const matchKey = requested === 'map' ? 'map' : next;
-   const active = b.closest('#mobile-bottom-nav') ? b.dataset.view === matchKey : b.dataset.view === next;
+   const active = b.dataset.view === next;
    b.classList.toggle('active',active);
    if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
   });
@@ -695,7 +704,7 @@
   try{
    for(let i=0;i<localStorage.length;i++){
     const k=localStorage.key(i);
-    if(k && k.startsWith(STORAGE_PREFIX) && k!==LAST_KEY){
+    if(recordKeys.has(k)){
      records[k]=JSON.parse(localStorage.getItem(k));
     }
    }
@@ -734,19 +743,19 @@
     if(f.size>5*1024*1024)throw Error('备份文件过大');
     const parsed=JSON.parse(await f.text());
     if(parsed?.app==='zhiqi-study-all' && parsed.records && typeof parsed.records==='object'){
-     const entries=Object.entries(parsed.records).filter(([k])=>k.startsWith(STORAGE_PREFIX));
+     const entries=Object.entries(parsed.records).filter(([k])=>recordKeys.has(k));
      for(const [k,v] of entries) localStorage.setItem(k, JSON.stringify(v));
      toast(`已恢复全站 ${entries.length} 章学习记录，刷新生效`);
      location.reload();
      return;
     }
-    if(chapter){
+    if(chapter && !course.recordNamespace){
      const next=validateState(parsed?.app==='zhiqi-study'?parsed.state:parsed);
      store.update(record=>Object.assign(record,next));
      mountQuiz();syncInlineQuizzes();recordsModal();toast('本章学习记录已恢复');
      return;
     }
-    throw Error('请选择全站备份文件，或在对应章节中导入单章备份');
+    throw Error(course?.recordNamespace ? '请选择全站学习记录备份' : '请选择全站备份文件，或在对应章节中导入单章备份');
    }catch(e){status.textContent='无法导入：'+e.message;}
    finally{file.value='';}
   });
@@ -809,7 +818,6 @@
 
  if(pageType==='chapter' && chapter){
   $('#chapter-view').hidden=false;
-  $('#mobile-bottom-nav').hidden=false;
   document.title=`${chapter.title} · ${course.title} · ${site.siteTitle}`;
   const bc=$('#chapter-breadcrumb');
   bc.innerHTML = course.route.startsWith('computer/')

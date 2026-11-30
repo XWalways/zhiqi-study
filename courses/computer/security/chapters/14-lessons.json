@@ -1,0 +1,77 @@
+{
+  "title": "恶意代码防范技术原理",
+  "subtitle": "恶意代码分类、典型事件与防护 · 典型恶意代码的时间、组件与影响 · 恶意代码分析、检测与处置",
+  "sections": [
+    {
+      "id": "malware-types",
+      "title": "恶意代码分类、典型事件与防护",
+      "summary": "根据寄生、自主传播、伪装和破坏目的辨别类型，按时间线复习 CIH、Melissa、Slammer、Stuxnet、WannaCry 等事件。",
+      "bodyHtml": "<h4>识别传播方式与危害目的</h4><table><thead><tr><th scope=\"col\">类别</th><th scope=\"col\">判别标准</th><th scope=\"col\">常见证据与防护</th></tr></thead><tbody><tr><td>文件、引导区、宏病毒</td><td>依附宿主文件、引导区或文档，宿主运行或打开时可能复制</td><td>可信应用来源、默认限制宏、文件完整性监控</td></tr><tr><td>蠕虫</td><td>具备独立复制、自行跨主机传播的能力</td><td>短时间多台相似设备告警，结合网络流量和终端进程核实；分段、打补丁、关闭不用的服务</td></tr><tr><td>木马与后门</td><td>木马强调伪装或诱导运行，后门强调绕过正常的授权入口</td><td>核验签名、允许清单、权限变更和异常远程连接</td></tr><tr><td>逻辑炸弹</td><td>按时间、事件或给定状态触发破坏</td><td>代码复核、双人审批、变更审计及隔离备份</td></tr><tr><td>僵尸网络</td><td>一批受控制的终端接收或协调任务，控制可集中或分布</td><td>集中记录终端、DNS 和流量证据，发现异常群体行为后隔离受影响主机</td></tr><tr><td>间谍软件与勒索软件</td><td>前者以秘密监控或窃取为主，后者以加密或泄露威胁索取赎金</td><td>数据外发告警、权限最小化、离线或不可变备份和恢复演练</td></tr><tr><td>Rootkit</td><td>为隐藏系统中的程序、账户或其他改变而设计的组件</td><td>借助可信环境核实开机链、内核和文件，必要时从可信介质重建</td></tr></tbody></table><p>不同类别可叠加。WannaCry 同时以勒索为目的，并具备蠕虫传播特征。判断“病毒”与“蠕虫”先看是否依附宿主及是否自主跨主机复制。</p><h4>传播行为与分析线索</h4><p>同一类载体可被不同家族使用。Word 文档可携带宏，照片名称可用于伪装脚本，“求职信”是邮件诱饵主题，网页也可能承载恶意内容。检测时记录实际文件类型、父子进程、签名与连接证据。IRC 相关样本可涉及聊天渠道的传播、诱导或控制，具体看样本行为。</p><table><thead><tr><th scope=\"col\">蠕虫扫描类型</th><th scope=\"col\">从日志中如何辨认</th><th scope=\"col\">典型观察</th></tr></thead><tbody><tr><td>随机扫描</td><td>目的地址分散、失败连接占比上升</td><td>Slammer 的暴发记录呈现大量随机探测</td></tr><tr><td>顺序或局部扫描</td><td>某子网或相邻目的地址出现密集连续连接</td><td>Blaster 兼有顺序推进的扫描特征</td></tr><tr><td>选择性随机扫描</td><td>目标在某些网段或地址群更集中，再在选定范围内呈现随机性</td><td>Code Red 的部分变体、Sasser 的部分变体表现出局部偏向，须结合版本与日志</td></tr></tbody></table><p>静态分析主要看文件标识、字串、脚本结构与反汇编／反编译结果。动态分析对照隔离分析设施记录的进程、文件、网络和注册表变化，必要时由分析人员结合调试或内存证据确认。应急关联可按异常进入、权限变化、隐藏或持续控制、破坏等阶段组织证据。对木马要同时检查隐藏的进程或连接，以及常见协议中偏离业务基线的活动。</p><h4>病毒阶段与防护产品验收</h4><p>传统病毒常用潜伏、传播、触发、执行四阶段解释。具体样本可以省略某阶段。验收终端防护可分别测试已知样本检出、正常文件误报、隔离与恢复、更新及集中告警、扫描引起的资源消耗。可疑对象应按组织流程保全证据后再处置，在干净副本中验证业务数据完整性。</p>",
+      "keyTakeaway": "区分发现、暴发、补丁和破坏触发日期。一个样本可能同时携带蠕虫、后门、勒索等特征。",
+      "pitfall": "“永恒之蓝”是利用技术的名称，WannaCry 是恶意软件。SMBv1 漏洞与 MS17-010 是受影响组件和公告口径。",
+      "example": "资料把 Slammer 写成 2002 年。微软在 2002 年发布修复公告，Slammer 的大规模扩散出现在 2003-01-25（UTC）。"
+    },
+    {
+      "id": "malware-timeline",
+      "title": "典型恶意代码的时间、组件与影响",
+      "summary": "按年代、传播、受影响组件和防护区分历史样本。",
+      "bodyHtml": "<h4>恶意代码历史案例</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">时间与案例</th><th scope=\"col\">类型、载体或受影响组件</th><th scope=\"col\">影响、漏洞与防护线索</th></tr></thead><tbody><tr><td>1986 年 · Brain</td><td>DOS 软盘引导区病毒</td><td>受感染的软盘引导区可导致后续软盘受感染。重点是可移动介质与启动流程</td></tr><tr><td><time datetime=\"1988-11-02\">1988-11-02</time> · Morris</td><td>Unix 网络蠕虫，涉及 Sendmail 邮件服务的调试功能缺陷、fingerd 的缓冲区溢出以及弱凭据等</td><td>大量重复感染导致主机负载与服务中断。侧重服务暴露、过载告警和跨机构应急协作</td></tr><tr><td>20 世纪 80 年代末 · 中国小球</td><td>早期 PC 引导区病毒</td><td>按早期个人计算机、可移动磁盘与引导区防护来记忆，具体首发日期因史料口径而异</td></tr><tr><td>1998 年 6 月发现，<time datetime=\"1999-04-26\">1999-04-26</time> 广泛触发 · CIH</td><td>Windows 9x 可执行文件病毒</td><td>以受感染的 Windows 可执行文件扩散，可随软盘、光盘或软件下载携带；部分版本破坏磁盘数据和可写 Flash BIOS。1999 年是代表性触发年份</td></tr><tr><td><time datetime=\"1999-03-26\">1999-03-26</time> · Melissa</td><td>Word 宏病毒，通过 Outlook 邮件附件扩散</td><td>影响 Office 文档和邮件客户端，邮件服务器出现过载。重点是宏、邮件隔离和附件来源</td></tr><tr><td>1990 年代末 · 冰河</td><td>Windows 远程控制木马</td><td>关注未经批准的远程控制、持久化和凭据风险；具体首发日期存在不同记载</td></tr><tr><td><time datetime=\"2000-05-04\">2000-05-04</time> · ILOVEYOU</td><td>VBScript 蠕虫，通过 Outlook 邮件附件传播，载体为脚本</td><td>脚本附件和信任链使其蔓延，可干扰或覆盖用户文件。重点是脚本附件控制及恢复</td></tr><tr><td>2001 年前后 · 灰鸽子</td><td>Windows 远程控制程序被用于植入木马</td><td>可出现未经授权的摄像头、键盘、桌面或文件访问。核查终端审计、设备权限和异常会话</td></tr><tr><td>2001 年 2 月 · Anna Kournikova（OnTheFly）</td><td>伪装成名人照片的 VBScript 邮件蠕虫</td><td>靠附件伪装和社交诱导扩散。按附件实际类型与发件上下文检查，限制脚本附件</td></tr><tr><td>2001 年 7 月 · Code Red</td><td>网络蠕虫，针对 IIS 4.0/5.0 的 Indexing Service 扩展（HTTP，通常为 TCP/80）</td><td>请求处理时的缓冲区溢出 CVE-2001-0500，对应 MS01-033。可能导致页面异常或流量激增</td></tr><tr><td><time datetime=\"2001-09-18\">2001-09-18</time> · Nimda</td><td>多渠道蠕虫，涉及邮件、文件和 IIS</td><td>不同传播途径关联不同漏洞，包括 IIS 目录遍历漏洞（MS00-078）和旧邮件组件的 MIME 附件处理缺陷（MS01-020）。应结合邮件、文件和网关证据</td></tr><tr><td><time datetime=\"2003-01-25\">2003-01-25</time>（UTC）· SQL Slammer</td><td>网络蠕虫，SQL Server 2000／MSDE 的 Resolution Service（UDP/1434）发生缓冲区溢出</td><td>CVE-2002-0649，MS02-039。快速扩散造成网络拥塞。2002 年是漏洞公告年份</td></tr><tr><td>2003 年 8 月 · Blaster</td><td>网络蠕虫，利用 Windows DCOM/RPC 服务（通常 TCP/135）的缓冲区溢出</td><td>CVE-2003-0352，MS03-026。可能出现 RPC 服务异常与系统反复重启</td></tr><tr><td>2004 年 4 月底至 5 月初 · Sasser</td><td>网络蠕虫，利用 Windows LSASS（本地安全机构子系统服务）的缓冲区溢出</td><td>CVE-2003-0533，MS04-011。影响系统可用性，常见异常重启。补丁发布在主要暴发之前</td></tr><tr><td>2006 年末至 2007 年 · 熊猫烧香（Fujacks）</td><td>Windows 文件感染型恶意代码，可经共享或可移动介质传播</td><td>以改写可执行文件、图标异常与传播扩散为典型现象。2007 年是集中暴发及处置年份</td></tr><tr><td>2010 年 6 月起发现 · Stuxnet</td><td>含蠕虫传播的工控恶意代码，涉及 Windows 主机、WinCC/STEP 7 工程环境与 PLC</td><td>部分版本利用 Windows 快捷方式解析及打印后台处理服务的远程代码执行缺陷，例如 CVE-2010-2568、CVE-2010-2729。对工程站、程序变更和介质传递同时监测</td></tr><tr><td><time datetime=\"2017-05-12\">2017-05-12</time> · WannaCry</td><td>带蠕虫传播能力的勒索软件，利用 SMBv1 服务（TCP/445）处理请求时的缓冲区溢出</td><td>微软公告 MS17-010 修复该组 SMBv1 远程代码执行漏洞，包括常用于标识 EternalBlue 的 CVE-2017-0144。隔离受感染端、落实更新、退役 SMBv1 并从干净备份恢复</td></tr></tbody></table><p>按 F-Secure 的<a href=\"https://www.f-secure.com/v-descs/brain\">Brain</a>和<a href=\"https://www.f-secure.com/v-descs/cih\">CIH</a>样本记录、FBI 的<a href=\"https://www.fbi.gov/history/cases-and-criminals/morris-worm\">Morris</a>和<a href=\"https://www.fbi.gov/history/cases-and-criminals/melissa-virus\">Melissa</a>档案、<a href=\"https://insights.sei.cmu.edu/documents/507/2000_019_001_496188.pdf\">CERT 2000 年公告</a>、<a href=\"https://www-old.caida.org/publications/papers/2003/sapphire/sapphire.html\">Slammer 原始观测</a>与微软 <a href=\"https://learn.microsoft.com/en-us/security-updates/securitybulletins/2001/ms01-033\">MS01-033</a>、<a href=\"https://learn.microsoft.com/en-us/troubleshoot/windows-server/security-and-malware/blaster-worm-virus-alert\">Blaster 公告</a>、<a href=\"https://learn.microsoft.com/de-de/security-updates/securitybulletins/2004/ms04-011\">MS04-011</a>、<a href=\"https://learn.microsoft.com/en-us/security-updates/securitybulletins/2017/ms17-010\">MS17-010</a>、赛门铁克的<a href=\"https://docs.broadcom.com/doc/stuxnet-missing-link-13-en\">Stuxnet 版本研究</a>以及微软的<a href=\"https://www.microsoft.com/en-us/security/blog/2017/05/12/wannacrypt-ransomware-worm-targets-out-of-date-systems/\">WannaCry 事件记录</a>核对。较早案例的首发日期存在不同记载，表中保留到可确认的年代。</p><p>“IRC 蠕虫”是可能涉及 IRC 聊天渠道的一类样本的统称。该称呼可指不同家族和年份，按题目所给样本及证据判断传播途径。</p>",
+      "keyTakeaway": "补丁发布日、最先发现与大规模暴发是不同时间。",
+      "pitfall": "恶意软件家族名称和其利用的漏洞标识应分别记。",
+      "example": "2002 年是 Slammer 漏洞公告年份，2003 年是暴发年份。"
+    },
+    {
+      "id": "malware-response",
+      "title": "恶意代码分析、检测与处置",
+      "summary": "从行为和证据组织分析与处置。",
+      "bodyHtml": "<h4>分析与处置</h4><p>静态分析检查文件摘要、签名、格式和可疑字串等，无需运行样本。动态分析依据专门受控环境中的行为遥测，例如进程树、文件变更、权限请求和通信。特征检测适合已知样本，行为与异常检测有助于发现新变种。初判时保护日志和样本、隔离受影响范围、换掉受威胁的凭据，再于干净环境恢复并确认无持续控制迹象。</p><h4>隐藏行为的识别</h4><p>防守重点包括连接在主机视图中被隐藏、控制流混在正常业务中。KIS 和 Loki 分别是早期隐藏网络连接、网络隐蔽通信的命名例子。可用独立网络遥测核对终端记录，检查未批准的远程管理、意外的设备权限和长时间偏离基线的会话。</p>",
+      "keyTakeaway": "静态判断文件属性，动态观察行为与系统变化。",
+      "pitfall": "文件名与图标不足以确认文件类型或来源。",
+      "example": "出现异常远控时，结合账号、进程和网络记录判定影响。"
+    }
+  ],
+  "mindmap": [
+    {
+      "label": "恶意代码分类、典型事件与防护",
+      "target": "malware-types",
+      "children": [
+        {
+          "label": "识别传播方式与危害目的",
+          "target": "malware-types"
+        },
+        {
+          "label": "传播行为与分析线索",
+          "target": "malware-types"
+        },
+        {
+          "label": "病毒阶段与防护产品验收",
+          "target": "malware-types"
+        }
+      ]
+    },
+    {
+      "label": "典型恶意代码的时间、组件与影响",
+      "target": "malware-timeline",
+      "children": [
+        {
+          "label": "恶意代码历史案例",
+          "target": "malware-timeline"
+        }
+      ]
+    },
+    {
+      "label": "恶意代码分析、检测与处置",
+      "target": "malware-response",
+      "children": [
+        {
+          "label": "分析与处置",
+          "target": "malware-response"
+        },
+        {
+          "label": "隐藏行为的识别",
+          "target": "malware-response"
+        }
+      ]
+    }
+  ]
+}

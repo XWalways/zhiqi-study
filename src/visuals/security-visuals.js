@@ -507,7 +507,115 @@
       </svg>`);
   }
 
+  function mountPacketFlow(root) {
+    mountSequence(root, '首包和回包走哪条链', '先找服务进程在哪台机器上，再判断转发方向。', [
+      ['本机服务', '请求 → INPUT，回复 → OUTPUT'],
+      ['本机客户端', '请求 → OUTPUT，回复 → INPUT'],
+      ['网关转发', '请求和回复都走 FORWARD'],
+      ['状态放行', '新连接看目标，回包识别状态'],
+    ]);
+  }
+
+  function mountVpnEncapsulation(root) {
+    const packets = [
+      { label: '原始 IP 包', parts: [['原 IP 头', 105], ['传输层与数据', 273]] },
+      { label: 'ESP 传输模式', parts: [['原 IP 头', 105], ['ESP', 52], ['受保护的上层内容', 221]] },
+      { label: 'ESP 隧道模式', parts: [['新 IP 头', 105], ['ESP', 52], ['受保护的原 IP 包', 221]] },
+    ];
+    const stripes = packets.map(({ label, parts }, i) => {
+      const y = i * 62;
+      let x = 16;
+      const cells = parts.map(([text, width], j) => {
+        const cell = `<rect x="${x}" y="${y + 26}" width="${width}" height="32" rx="4" fill="${j === parts.length - 1 && i > 0 ? 'var(--accent-soft)' : 'var(--surface)'}" stroke="var(--line)"/>
+          <text x="${x + width / 2}" y="${y + 47}" text-anchor="middle" fill="var(--heading)" font-size="14">${text}</text>`;
+        x += width;
+        return cell;
+      }).join('');
+      return `<text x="16" y="${y + 18}" fill="var(--muted)" font-size="15">${label}</text>${cells}`;
+    }).join('');
+    root.innerHTML = wrapStatic('ESP 的两种封装模式', '外层 IP 头用于转发。图中省略 ESP 尾部和鉴别数据字段。', `
+      <svg viewBox="0 0 410 188" role="img" aria-label="传输模式保留原 IP 头并保护上层内容，隧道模式新增 IP 头并保护整个原 IP 包">${stripes}</svg>`);
+  }
+
+  const chapterDiagrams = {
+    'sec-threat-evidence': ['从异常流量到响应', '先关联证据，再确定影响范围与防护。', [
+      ['网络信号', '连接变化、失败率、目的分布'], ['系统信号', '服务异常、登录、配置变更'],
+      ['关联确认', '统一资产标识与时间'], ['选择防护', '分段、限流、修复或隔离'],
+    ]],
+    'sec-facility': ['机房可用性的依赖', '沿供电、线路和环境追踪共同故障点。', [
+      ['供电链路', '外部供电 → UPS → 用电设备'], ['通信线路', '不同路由和独立入室路径'],
+      ['环境控制', '通风、消防、温湿度与告警'], ['恢复验收', '切换演练和年度停机预算'],
+    ]],
+    'sec-authentication': ['认证如何建立会话', '以接入认证为例区分角色和判断顺序。', [
+      ['申请者', '声明身份并响应挑战'], ['接入设备', '控制端口并转发认证信息'],
+      ['验证端', '验证凭据、会话与时间'], ['授权落实', '按结果开放指定访问范围'],
+    ]],
+    'sec-authorization': ['访问控制的判断链', '访问决定使用主体、对象和上下文。', [
+      ['请求主体', '用户、设备或服务身份'], ['目标对象', '资源、动作与敏感等级'],
+      ['策略判定', '角色、属性或安全标记'], ['执行与审计', '允许或拒绝并保留记录'],
+    ]],
+    'sec-ids-signals': ['主机与网络探针如何互证', '用共同的时间和资产标识关联告警。', [
+      ['HIDS', '进程、文件和身份事件'], ['NIDS', '连接、报文和流量模式'],
+      ['DIDS', '汇聚多个探针并关联'], ['验证', '核对丢包、误报与检出率'],
+    ]],
+    'sec-isolation-boundary': ['两个安全域怎样交换数据', '对照线路连接、方向和交换条件。', [
+      ['物理断开', '无跨域网络通路'], ['协议隔离', '两侧终止连接后重建协议'],
+      ['信息摆渡', '缓存与两侧轮流连接'], ['物理单向', '只允许指定方向传输'],
+    ]],
+    'sec-audit-chain': ['从业务动作到审计证据', '让结论能够追溯到原始事件。', [
+      ['采集', '身份、时间、对象、结果'], ['汇聚', '标识归一、时钟校对'],
+      ['保全', '访问控制、完整性和留存'], ['复核', '事件与原始记录相互对应'],
+    ]],
+    'sec-malware-history': ['四种典型恶意代码的传播场景', '从载体和受影响组件理解防护的变化。', [
+      ['1986 Brain', '软盘引导区'], ['1999 Melissa', '文档宏和邮件附件'],
+      ['2003 Slammer', '数据库解析服务'], ['2017 WannaCry', 'SMBv1 与勒索处置'],
+    ]],
+    'sec-risk-analysis': ['从弱点推导业务风险', '沿证据链判断控制前后的风险变化。', [
+      ['资产', '确认业务、责任与依赖'], ['威胁与弱点', '描述可能发生的事件'],
+      ['影响与控制', '估计后果和控制效果'], ['剩余风险', '处置、批准并安排复核'],
+    ]],
+    'sec-recovery-point': ['灾难恢复的两个时间尺度', '数据回退看 RPO，业务恢复看 RTO。', [
+      ['备份与日志', '确定最近可恢复的时间点'], ['事件前', '回看数据损失窗口（RPO）'],
+      ['事件后', '计算业务恢复时长（RTO）'], ['验收', '在替代环境验证一致性'],
+    ]],
+    'sec-assessment': ['从测评准备到复测', '把测评结论落到有边界的控制证据。', [
+      ['准备', '确定对象和依据'], ['方案', '规定证据及验证场景'],
+      ['现场', '访谈、检查和验证'], ['复测', '按验收标准验证整改'],
+    ]],
+    'sec-os-baseline': ['操作系统的安全配置基线', '在实际生效状态核对主机控制。', [
+      ['登录入口', '核验账号、凭据及授权'],
+      ['进程与文件', '最小权限和安全模块'],
+      ['运行状态', '监听、补丁与审计日志'],
+    ]],
+    'sec-database-restore': ['如何构成数据库恢复链', '沿副本与日志定位目标时间点。', [
+      ['完整备份', '重建基准数据库'], ['差异或增量', '依备份类型选择所需副本'],
+      ['事务日志', '重放到目标时间'], ['检查', '核对一致性、权限与业务'],
+    ]],
+    'sec-device-planes': ['网络设备的三个平面', '按职责分配访问控制和记录。', [
+      ['数据平面', '转发与流量策略'], ['控制平面', '邻居、协议和路由策略'],
+      ['管理平面', '运维身份、配置和审计'],
+    ]],
+    'sec-web-boundaries': ['网站的信任边界', '每跨一层，分别验证对方及允许的资源。', [
+      ['公开入口', 'TLS、代理与请求检查'], ['应用层', '业务授权与输入处理'],
+      ['数据层', '限定查询、权限与备份'], ['管理层', '独立入口、审批和审计'],
+    ]],
+    'sec-cloud-responsibility': ['云安全责任如何划分', '以合同和实际服务模式确定每层责任。', [
+      ['基础设施', '机房与底层网络'], ['服务平台', '虚拟化或托管基础能力'],
+      ['租户配置', '身份、网络、密钥和数据'], ['共同验证', '按合同检查证据与灾备'],
+    ]],
+    'sec-industrial-zones': ['工业网络的业务分区', '将控制、遥测与维护路径分别授权。', [
+      ['企业域', '承载计划与管理业务'], ['工业隔离区', '交换、审批和审计'],
+      ['控制域', '控制器、工程站与操作站'], ['验收', '核对时序、联锁与回退'],
+    ]],
+    'sec-mobile-trust': ['移动业务的三道信任边界', '从安装、运行到服务端操作分别检查。', [
+      ['安装与更新', '代码签名和分发渠道'], ['本地执行', '沙箱、权限、安全存储'],
+      ['远程接口', 'TLS、身份与服务端授权'],
+    ]],
+  };
+
   const registry = {
+    'sec-packet-flow': mountPacketFlow,
+    'sec-vpn-encapsulation': mountVpnEncapsulation,
     'sec-cia-layers': container => { container.innerHTML = renderCIALayers(); },
     'sec-hybrid-crypto': mountHybridCrypto,
     'sec-transmission-crypto': container => { container.innerHTML = renderTransmissionCrypto(); },
@@ -537,7 +645,9 @@
   };
 
   document.querySelectorAll('[data-micro-visual]').forEach(container => {
-    const fn = registry[container.dataset.microVisual];
+    const type = container.dataset.microVisual;
+    const fn = registry[type];
     if (fn) fn(container);
+    else if (Object.hasOwn(chapterDiagrams, type)) mountSequence(container, ...chapterDiagrams[type]);
   });
 })();

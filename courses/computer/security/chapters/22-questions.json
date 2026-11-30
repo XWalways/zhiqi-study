@@ -1,0 +1,380 @@
+[
+  {
+    "id": "sec-05-q11",
+    "number": 1,
+    "group": "Web 应用安全、缓冲区溢出与 WAF",
+    "type": "single",
+    "stem": "Web 应用产生 SQL 注入漏洞的根本原因是（　　），而开发阶段最有效的根治措施是（　　）。",
+    "options": {
+      "A": "数据库版本过旧；更换更大的硬盘",
+      "B": "将未经严格过滤的用户输入直接拼接进 SQL 语句执行；采用参数化查询（预编译语句）",
+      "C": "网页未使用 Flash 动画；禁用浏览器 JavaScript",
+      "D": "服务器未安装杀毒软件；重启 Web 服务"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "SQL 注入本质是「数据与指令未分离」。参数化查询（PreparedStatement）先将 SQL 结构预编译，再将用户输入严格作为纯数据参数绑定，从根源阻断注入。",
+    "optionExplanations": {
+      "A": "升级硬盘无法修复代码拼接缺陷。",
+      "B": "准确指出了 SQL 注入的成因与根治方案。",
+      "C": "SQL 注入发生在服务端数据库交互，与前端 JS 无关。",
+      "D": "重启服务或安装终端杀软不能修补代码注入漏洞。"
+    },
+    "conceptId": "web-security"
+  },
+  {
+    "id": "sec-05-q12",
+    "number": 2,
+    "group": "Web 应用安全、缓冲区溢出与 WAF",
+    "type": "single",
+    "stem": "关于 SQL 注入漏洞可能造成的危害，下列说法中不属于 SQL 注入直接后果的是（　　）。",
+    "options": {
+      "A": "未经授权读取数据库中的敏感用户信息（拖库）",
+      "B": "恶意篡改或删除数据库表中的业务记录",
+      "C": "在特定高权限配置下利用数据库扩展功能执行系统命令",
+      "D": "直接在其他正常用户的浏览器端弹出跨站脚本（XSS）弹窗窃取本地 DOM"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "SQL 注入直接作用于后端数据库，可造成数据泄露、篡改、删除或提权；而在其他用户浏览器端执行恶意脚本属于 XSS（跨站脚本）的典型危害。",
+    "optionExplanations": {
+      "A": "属于 SQL 注入最常见的机密性破坏后果。",
+      "B": "属于 SQL 注入的完整性破坏后果。",
+      "C": "如 SQL Server 开启 xp_cmdshell 或高权限写文件可导致服务器沦陷。",
+      "D": "属于 XSS 跨站脚本的危害，而非 SQL 注入的直接后果。"
+    },
+    "conceptId": "web-security"
+  },
+  {
+    "id": "sec-05-q13",
+    "number": 3,
+    "group": "Web 应用安全、缓冲区溢出与 WAF",
+    "type": "single",
+    "stem": "针对跨站脚本（XSS）利用前端 JavaScript 窃取用户登录会话 Cookie 的风险，服务端在签发 Cookie 时应重点配置哪一安全属性？（　　）",
+    "options": {
+      "A": "HttpOnly",
+      "B": "AutoPlay",
+      "C": "PublicRead",
+      "D": "NoCache"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "为会话 Cookie 添加 HttpOnly 属性后，浏览器仅在 HTTP 请求头中自动携带该 Cookie，禁止前端 JavaScript 通过 document.cookie 读取，显著降低 XSS 劫持会话风险。",
+    "optionExplanations": {
+      "A": "HttpOnly 专门用于阻止前端脚本访问敏感 Cookie。",
+      "B": "并非 Cookie 安全属性。",
+      "C": "并非 Cookie 安全属性。",
+      "D": "与缓存控制相关，不阻止脚本读取 Cookie。"
+    },
+    "conceptId": "web-security"
+  },
+  {
+    "id": "sec-05-q14",
+    "number": 4,
+    "group": "Web 应用安全、缓冲区溢出与 WAF",
+    "type": "single",
+    "stem": "程序向内存缓冲区写入数据时，由于未对输入长度进行严格边界检查，导致超出部分覆盖了相邻内存区域甚至函数返回地址，这类安全缺陷称为（　　）。",
+    "options": {
+      "A": "缓冲区溢出",
+      "B": "路由环路",
+      "C": "DNS 缓存污染",
+      "D": "广播风暴"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "缓冲区溢出是 C/C++ 等底层语言中最经典的内存安全漏洞，可导致程序崩溃（破坏可用性）或被植入恶意代码执行任意指令。",
+    "optionExplanations": {
+      "A": "准确对应未做边界检查导致的缓冲区溢出成因。",
+      "B": "属于网络层路由配置异常。",
+      "C": "属于域名解析层欺骗。",
+      "D": "属于二层局域网广播泛洪。"
+    },
+    "conceptId": "web-security"
+  },
+  {
+    "id": "sec-05-q15",
+    "number": 5,
+    "group": "Web 应用安全、缓冲区溢出与 WAF",
+    "type": "single",
+    "stem": "专门工作在应用层、通过深度解析 HTTP/HTTPS 请求内容来防护 SQL 注入、XSS、网页篡改与 Webshell 上传的安全设备是（　　）。",
+    "options": {
+      "A": "WAF（Web 应用防火墙）",
+      "B": "二层以太网交换机",
+      "C": "DNS 递归服务器",
+      "D": "静态包过滤路由器"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "WAF（Web Application Firewall）聚焦 Web 应用层协议语义分析，弥补传统网络层防火墙无法深度识别 HTTP 恶意载荷的短板。",
+    "optionExplanations": {
+      "A": "准确对应 WAF 的应用层 Web 防护定位。",
+      "B": "二层交换机仅按 MAC 地址转发帧。",
+      "C": "DNS 服务器负责域名解析。",
+      "D": "包过滤路由器不解析 HTTP 应用层载荷。"
+    },
+    "conceptId": "web-security"
+  },
+  {
+    "id": "rkb-b1c6354b31f56e6ddb32ba2b5cbd363f",
+    "group": "网站的分层部署与监测 · 历年真题",
+    "conceptId": "web-protection-design",
+    "type": "case",
+    "stem": "政务门户部署外网代理、DMZ 应用和内网数据服务。团队拟验收定级、系统端口、访问隔离和入侵检测。",
+    "prompts": [
+      "说明政务网站如何定级并安排测评。",
+      "列举适合核验的测评方法。",
+      "如何核验暴露服务并减少注入风险？",
+      "选择哪一种边界防御结构？",
+      "把检测点和镜像流量布置在哪里？"
+    ],
+    "explanationSupplement": "按适用定级指引和业务影响确定等级和周期；结合功能、管理、代码和授权测试；对照端口与业务白名单，采用参数化查询；使用屏蔽子网；在关键边界采集可见流量并结合主机日志。",
+    "source": {
+      "date": "2021-11",
+      "number": "1-5",
+      "url": "https://www.ruankaoba.com/paper/paperId/627f92f9dc0fe2c33fadaa4b97a522d9/chiefId/b1c6354b31f56e6ddb32ba2b5cbd363f",
+      "basis": "课程教材与本节所列资料"
+    },
+    "material": {
+      "headers": [
+        "区域",
+        "组件"
+      ],
+      "rows": [
+        [
+          "互联网侧",
+          "公开服务访问"
+        ],
+        [
+          "隔离区",
+          "Web 代理与应用"
+        ],
+        [
+          "内网",
+          "数据服务与运维"
+        ]
+      ]
+    },
+    "number": 6
+  },
+  {
+    "id": "rkb-8699e49505171a8951a335d83ca4d9ec",
+    "group": "网站的分层部署与监测 · 历年真题",
+    "conceptId": "web-protection-design",
+    "type": "single",
+    "stem": "对照网站防护的工作面，哪项说法把 WAF 的处理范围说得过窄？",
+    "source": {
+      "date": "2021-11",
+      "number": "37",
+      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/8699e49505171a8951a335d83ca4d9ec",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 7,
+    "options": {
+      "A": "WAF 只能检查固定端口 80 和 443 上的应用",
+      "B": "包过滤可根据网络与运输层头部信息拦截流量",
+      "C": "监测网页文件变动可发现部分未经授权的篡改",
+      "D": "流量清洗可分离异常流量与合法业务"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "WAF 针对 HTTP 类应用通信，不以两个常见端口作为唯一条件。"
+  },
+  {
+    "id": "rkb-cbf2b18eb7c7e63b3449916513e5428b",
+    "group": "Web 应用安全、缓冲区溢出与 WAF · 历年真题",
+    "conceptId": "web-security",
+    "type": "single",
+    "stem": "如果弱点来自 HTTP 协议设计本身，而非服务端一处编码错误，按产生阶段怎样分类？",
+    "source": {
+      "date": "2020-11",
+      "number": "47",
+      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/cbf2b18eb7c7e63b3449916513e5428b",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 8,
+    "options": {
+      "A": "设计型漏洞",
+      "B": "开发阶段引入的漏洞",
+      "C": "运行配置漏洞",
+      "D": "单处源代码错误"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "问题起源于设计规则。具体实现即便符合协议也可能受其约束。"
+  },
+  {
+    "id": "rkb-01c4aed1084d00aeec1c122a676058aa",
+    "group": "网站的分层部署与监测 · 历年真题",
+    "conceptId": "web-protection-design",
+    "type": "single",
+    "stem": "关于历史 SET 支付安全协议，哪种说法不成立？",
+    "source": {
+      "date": "2019-05",
+      "number": "59",
+      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/01c4aed1084d00aeec1c122a676058aa",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 9,
+    "options": {
+      "A": "规定各参与方处理的消息",
+      "B": "支持多方身份认证",
+      "C": "通过直接问答替代可信证书获取对端公钥",
+      "D": "可组合签名、数字信封和对称密码"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "SET 的信任依赖证书体系，不能靠未经认证的临时问答建立。"
+  },
+  {
+    "id": "rkb-2df6409109eb290f208d8ea3d27591ce",
+    "group": "网站的分层部署与监测 · 历年真题",
+    "conceptId": "web-protection-design",
+    "type": "single",
+    "stem": "历史支付协议 SET 的设计目标较完整的一项是哪组？",
+    "source": {
+      "date": "2018-05",
+      "number": "59",
+      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/2df6409109eb290f208d8ea3d27591ce",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 10,
+    "options": {
+      "A": "只向参与者发验证码",
+      "B": "取消所有证书和信任机构",
+      "C": "交易安全、应用互通及广泛可接受性",
+      "D": "只对界面文字进行加密"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "SET 以多方安全交易为目标，同时考虑支付互操作和行业采用。"
+  },
+  {
+    "id": "rkb-3e1f9933276e48bf04fd87f0c1037f4c",
+    "group": "Web 应用安全、缓冲区溢出与 WAF · 历年真题",
+    "conceptId": "web-security",
+    "type": "single",
+    "stem": "对跨站脚本问题的描述哪项错误？",
+    "source": {
+      "date": "2017-05",
+      "number": "42",
+      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/3e1f9933276e48bf04fd87f0c1037f4c",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 11,
+    "options": {
+      "A": "常因不可信内容被当成代码处理",
+      "B": "常用缩写是 XSS",
+      "C": "与叫作 CSS 的样式表技术是同一个概念",
+      "D": "可以让浏览器执行未经授权的内容"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "CSS 是层叠样式表，与 XSS 的含义不同。应按输出上下文编码并限制可执行内容。"
+  },
+  {
+    "id": "rkb-ea3917676cad2d66d7aac29efd731b0d",
+    "group": "网站的分层部署与监测 · 历年真题",
+    "conceptId": "web-protection-design",
+    "type": "single",
+    "stem": "哪项符合历史 SET 安全电子交易协议的目标？",
+    "source": {
+      "date": "2016-11",
+      "number": "59",
+      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/ea3917676cad2d66d7aac29efd731b0d",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 12,
+    "options": {
+      "A": "只采用流密码",
+      "B": "不依赖可信认证体系",
+      "C": "保护支付并兼顾互操作和市场采用",
+      "D": "用公共验证码代替证书体系"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "SET 为多方交易定义安全机制和互操作规范。"
+  },
+  {
+    "id": "sec-06-q10",
+    "number": 13,
+    "group": "网络服务器架构与常见端口加固",
+    "type": "single",
+    "stem": "关于传统文件传输协议 FTP 的默认端口与安全特性，下列说法正确的是（　　）。",
+    "options": {
+      "A": "FTP 默认控制端口为 21，账号口令与数据均以明文传输，且应防范 anonymous 匿名访问风险",
+      "B": "FTP 默认端口为 443，全程采用 AES-256 强制加密",
+      "C": "FTP 只能传输纯文本文件，无法传输二进制程序",
+      "D": "开启 anonymous 匿名上传能够提高服务器安全性"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "传统 FTP 控制端口为 21、数据端口为 20，采用明文传输易被嗅探，且开启 anonymous 匿名登录易导致未授权访问与恶意文件上传，生产环境建议改用 SFTP/FTPS。",
+    "optionExplanations": {
+      "A": "准确概括了 FTP 端口、明文隐患及匿名风险。",
+      "B": "443 是 HTTPS 端口，传统 FTP 默认不加密。",
+      "C": "FTP 支持 ASCII 与二进制两种传输模式。",
+      "D": "匿名上传极易被利用植入恶意文件，严重降低安全性。"
+    },
+    "conceptId": "server-hardening"
+  },
+  {
+    "id": "sec-06-q11",
+    "number": 14,
+    "group": "网络服务器架构与常见端口加固",
+    "type": "single",
+    "stem": "常见的开源 Web 服务器经典组合架构 LAMP 中，四个字母依次代表（　　）。",
+    "options": {
+      "A": "Linux + Apache + MySQL + PHP",
+      "B": "LDAP + AES + MAC + PKI",
+      "C": "LAN + ARP + MPLS + PPP",
+      "D": "Linux + Android + MongoDB + Python"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "LAMP 是最经典的开源 Web 应用服务栈：Linux（操作系统）+ Apache（Web 服务器）+ MySQL（关系型数据库）+ PHP（脚本语言，有时也指 Perl/Python）。",
+    "optionExplanations": {
+      "A": "准确对应 LAMP 架构的四个核心组件。",
+      "B": "列出的均为密码与目录安全术语。",
+      "C": "列出的均为网络底层协议术语。",
+      "D": "并非经典 LAMP 组合定义。"
+    },
+    "conceptId": "server-hardening"
+  },
+  {
+    "id": "rkb-f286278f8860b4b32958416bafa758db",
+    "group": "网络服务器架构与常见端口加固 · 历年真题",
+    "conceptId": "server-hardening",
+    "type": "single",
+    "stem": "在传统 Apache HTTP Server 的拆分配置中，哪份文件主要用于基本访问控制？",
+    "source": {
+      "date": "2021-11",
+      "number": "69",
+      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/f286278f8860b4b32958416bafa758db",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 15,
+    "options": {
+      "A": "httpd.conf",
+      "B": "srm.conf",
+      "C": "access.conf",
+      "D": "mime.conf"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "早期拆分配置可用 access.conf 管理访问规则。现代部署可通过主配置和 Include 文件组织规则。"
+  }
+]

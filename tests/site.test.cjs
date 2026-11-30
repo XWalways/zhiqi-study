@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const { createHash } = require('node:crypto');
 
 const root = path.resolve(__dirname, '..');
 const dist = path.join(root, 'dist');
@@ -57,22 +58,32 @@ test('all 31 migrated chapters exist in economy/finance/insurance with 41 visual
   assert.equal(totalVisuals, 41);
 });
 
-test('computer/security builds nine chapters and covers the catalog and previous question bank', () => {
+test('computer/security builds 26 grouped chapters and preserves the previous question bank', () => {
   const coverage = require('../courses/computer/security/source-coverage.json');
+  const course = require('../courses/computer/security/course.json');
+  const chapterIds = Array.from({ length: 26 }, (_, i) => String(i + 1).padStart(2, '0'));
+  assert.deepEqual(course.chapters.map(chapter => chapter.id), chapterIds);
+  assert.equal(course.chapterGroups.length, 5);
+  assert.deepEqual(course.chapterGroups.flatMap(group => group.chapters), chapterIds);
+  assert.ok(course.recordNamespace && course.recordNamespace !== course.route);
   const concepts = new Map();
+  const allConcepts = new Set();
+  const crossLinks = [];
   const pdfPages = new Map(coverage.pdfs.map(pdf => [pdf.chapter ?? pdf.title, pdf.pages]));
   const ids = new Set();
   const exams = new Set();
+  const visuals = new Set();
   let totalVisuals = 0;
   let choices = 0;
   let cases = 0;
   let casePrompts = 0;
-  for (let i = 1; i <= 9; i++) {
-    const id = String(i).padStart(2, '0');
+  for (const id of chapterIds) {
     const file = path.join(dist, 'computer/security', `${id}.html`);
     assert.ok(fs.existsSync(file), `Missing computer/security/${id}.html`);
     const html = fs.readFileSync(file, 'utf8');
     const data = JSON.parse(html.match(/<script>window\.STUDY_CONTENT=(.*);<\/script>/)[1]);
+    assert.equal(data.chapter.number, Number(id));
+    assert.equal(data.chapter.title, coverage.pdfs.find(pdf => pdf.chapter === Number(id)).title.replace(/^第\d+章\s*/, ''));
     const originalQuestions = require(`../courses/computer/security/chapters/${id}-questions.json`);
     assert.equal(data.questions.length, originalQuestions.length);
     assert.ok((data.chapter.visuals || []).length >= 1, `computer/security/${id} should have at least 1 visual`);
@@ -80,14 +91,22 @@ test('computer/security builds nine chapters and covers the catalog and previous
     totalVisuals += data.chapter.visuals.length;
     const sectionIds = new Set(data.lessons.sections.map(section => section.id));
     concepts.set(id, sectionIds);
-    for (const visual of data.chapter.visuals) assert.ok(sectionIds.has(visual.sectionId));
+    for (const visual of data.chapter.visuals) {
+      assert.ok(sectionIds.has(visual.sectionId));
+      visuals.add(visual.type);
+    }
     for (const section of sectionIds) {
-      assert.ok(data.questions.some(question => question.conceptId === section), section);
+      assert.ok(!allConcepts.has(section), section);
+      allConcepts.add(section);
+    }
+    for (const branch of data.lessons.mindmap) {
+      assert.ok(sectionIds.has(branch.target));
+      for (const child of branch.children || []) assert.ok(sectionIds.has(child.target));
     }
     for (const section of data.lessons.sections) {
       assert.match(section.bodyHtml, /<h4>/, section.id);
-      assert.match(section.bodyHtml, /资料索引/, section.id);
       assert.ok(section.keyTakeaway && section.example && section.pitfall, section.id);
+      crossLinks.push(...section.bodyHtml.matchAll(/href="\.\/(\d{2})\.html#([\w-]+)"/g));
     }
     for (const [index, question] of data.questions.entries()) {
       assert.ok(!ids.has(question.id), question.id);
@@ -103,7 +122,10 @@ test('computer/security builds nine chapters and covers the catalog and previous
         assert.equal(question.id, originalQuestions[index].id);
         assert.match(originalSource.url, /^https:\/\/www\.ruankaoba\.com\/paper\/paperId\/[a-f\d]+\/chiefId\/[a-f\d]+$/);
         assert.equal(question.source.url, undefined);
-        if (originalSource.basisUrl && !/ruankaoba\.com/i.test(originalSource.basisUrl)) {
+        if (/^(?:课程教材与本节|《信息安全工程师 .*试题分析与解答》)/.test(originalSource.basis)) {
+          assert.equal(question.source.basis, undefined);
+          assert.equal(question.source.basisUrl, undefined);
+        } else if (originalSource.basisUrl && !/ruankaoba\.com/i.test(originalSource.basisUrl)) {
           assert.equal(question.source.basisUrl, originalSource.basisUrl);
         }
         if (question.type === 'case') {
@@ -121,13 +143,14 @@ test('computer/security builds nine chapters and covers the catalog and previous
         }
       }
     }
-    if (i <= 6) {
-      for (let number = 1; number <= 16; number++) {
-        assert.ok(ids.has(`sec-${id}-q${String(number).padStart(2, '0')}`));
-      }
-    }
   }
-  assert.equal(totalVisuals, 11);
+  assert.equal(totalVisuals, 31);
+  assert.equal(visuals.size, totalVisuals);
+  for (const [, chapter, anchor] of crossLinks) assert.ok(concepts.get(chapter)?.has(anchor), anchor);
+  assert.equal(ids.size, 668);
+  // Check the identities of all questions in the pre-split bank.
+  assert.equal(createHash('sha256').update(JSON.stringify([...ids].sort())).digest('hex'),
+    '6a0ba8af9877f6a5db2b61653706de6e36138dc20feb0f9b70b0ba9d11c22751');
   assert.equal(coverage.sections.filter(section => section.flag).length, 203);
   assert.equal(coverage.pdfs.length, 27);
   assert.equal(exams.size, 523);
@@ -191,6 +214,40 @@ test('published pages and assets omit the retired exam wording and source domain
     const published = fs.readFileSync(file, 'utf8');
     assert.ok(!published.includes(retired), path.relative(dist, file));
     assert.doesNotMatch(published, /ruankaoba\.com/i, path.relative(dist, file));
+  }
+});
+
+test('published security chapters omit private study references', () => {
+  const security = path.join(dist, 'computer/security');
+  const { pdfs } = require('../courses/computer/security/source-coverage.json');
+  for (const file of fs.readdirSync(security)) {
+    const html = fs.readFileSync(path.join(security, file), 'utf8');
+    assert.doesNotMatch(html, /资料索引|讲义|教材|错题整理|试题分析与解答|第\s*[\d–、,-]+\s*页/, file);
+    for (const { title } of pdfs) assert.ok(!html.includes(`${title}.pdf`), file);
+  }
+});
+
+test('firewall lesson distinguishes local traffic and both directions of forwarding', () => {
+  const html = fs.readFileSync(path.join(dist, 'computer/security/08.html'), 'utf8');
+  const data = JSON.parse(html.match(/<script>window\.STUDY_CONTENT=(.*);<\/script>/)[1]);
+  const body = data.lessons.sections.filter(section => section.id.startsWith('firewall-'))
+    .map(section => section.bodyHtml).join('\n');
+  assert.match(body, /首包在哪条链/);
+  assert.match(body, /回包在哪条链/);
+  assert.match(body, /-A INPUT .*--ctstate ESTABLISHED,RELATED/);
+  assert.match(body, /-A OUTPUT .*--ctstate ESTABLISHED,RELATED/);
+  assert.match(body, /-A FORWARD -i eth0 -o eth1 .*--dport 443 .*--ctstate NEW,ESTABLISHED/);
+  assert.match(body, /-A FORWARD -i eth1 -o eth0 .*--sport 443 .*--ctstate ESTABLISHED/);
+  assert.doesNotMatch(body, /iptables -f filter|--sports? 443 .*--ctstate NEW/);
+});
+
+test('chapter pages omit the footer shortcuts and retain the main tabs', () => {
+  for (const file of ['computer/security/01.html', 'economy/01.html']) {
+    const html = fs.readFileSync(path.join(dist, file), 'utf8');
+    assert.doesNotMatch(html, /id="mobile-bottom-nav"/);
+    assert.match(html, /data-view="learn"/);
+    assert.match(html, /data-view="practice"/);
+    assert.match(html, /data-action="records"/);
   }
 });
 

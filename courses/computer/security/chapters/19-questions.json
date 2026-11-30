@@ -1,0 +1,655 @@
+[
+  {
+    "id": "sec-06-q01",
+    "number": 1,
+    "group": "Windows 系统安全与域管理",
+    "type": "single",
+    "stem": "在 Windows 系统中，若要通过命令行创建一个名为 student、初始密码为 1234 的本地用户账号，正确的命令是（　　）。",
+    "options": {
+      "A": "net user student 1234 /add",
+      "B": "net user student 1234 /delete",
+      "C": "ipconfig /add student 1234",
+      "D": "ping student 1234"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "Windows 命令行下使用 net user <用户名> <密码> /add 创建本地用户；/delete 则用于删除指定用户。",
+    "optionExplanations": {
+      "A": "语法与参数完全正确。",
+      "B": "/delete 用于删除用户，而非创建。",
+      "C": "ipconfig 用于查看和管理网络接口 IP 配置。",
+      "D": "ping 用于测试网络连通性。"
+    },
+    "conceptId": "windows-security"
+  },
+  {
+    "id": "sec-06-q02",
+    "number": 2,
+    "group": "Windows 系统安全与域管理",
+    "type": "single",
+    "stem": "在 Windows 操作系统中，用于打开「注册表编辑器」和「本地组策略编辑器」的命令分别是（　　）。",
+    "options": {
+      "A": "gpedit.msc 和 regedit.exe",
+      "B": "regedit.exe 和 gpedit.msc",
+      "C": "msconfig 和 notepad.exe",
+      "D": "cmd.exe 和 calc.exe"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "regedit.exe（Registry Editor）用于编辑 Windows 注册表；gpedit.msc（Group Policy Editor）用于配置本地组策略（含密码策略、账户锁定策略与安全审核策略）。",
+    "optionExplanations": {
+      "A": "两者顺序颠倒。",
+      "B": "准确对应注册表编辑器与本地组策略编辑器。",
+      "C": "msconfig 为系统启动项配置，notepad 为记事本。",
+      "D": "分别为命令提示符与计算器。"
+    },
+    "conceptId": "windows-security"
+  },
+  {
+    "id": "sec-06-q03",
+    "number": 3,
+    "group": "Windows 系统安全与域管理",
+    "type": "single",
+    "stem": "为了有效防范针对 Windows 登录账号的在线口令暴力破解，管理员应在安全策略中重点启用（　　）。",
+    "options": {
+      "A": "账户锁定策略（设置失败尝试阈值与锁定时间）",
+      "B": "允许空密码远程登录",
+      "C": "关闭所有安全审核日志",
+      "D": "将所有普通用户加入 Administrators 组"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "账户锁定策略可在连续多次登录失败后暂时锁定账号，大幅拖慢并阻断自动化暴力破解脚本。",
+    "optionExplanations": {
+      "A": "直接限制单位时间内的口令试错次数，有效防暴力破解。",
+      "B": "允许空密码会彻底丧失登录防护。",
+      "C": "关闭日志会导致无法发现暴力破解行为。",
+      "D": "违背最小权限原则，扩大系统失陷风险。"
+    },
+    "conceptId": "windows-security"
+  },
+  {
+    "id": "sec-06-q04",
+    "number": 4,
+    "group": "Windows 系统安全与域管理",
+    "type": "single",
+    "stem": "在 Windows NTFS 文件系统权限设置中，当某个用户同时属于两个用户组，一个组对该文件夹拥有「允许读取」权限，另一个组被明确设置为「拒绝读取」权限时，该用户的最终有效权限是（　　）。",
+    "options": {
+      "A": "允许读取",
+      "B": "拒绝读取",
+      "C": "自动升级为完全控制",
+      "D": "由用户登录时自行选择"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "NTFS 权限遵循「累加原则 + 拒绝优先」：来自不同组的允许权限会合并累加，但只要存在显式「拒绝（Deny）」，拒绝权限永远优先于允许权限。",
+    "optionExplanations": {
+      "A": "忽略了拒绝优先规则。",
+      "B": "显式拒绝优先级最高，最终结果是拒绝读取。",
+      "C": "不存在自动提权机制。",
+      "D": "权限由系统内核强制裁决，不可由用户自选。"
+    },
+    "conceptId": "windows-security"
+  },
+  {
+    "id": "sec-06-q05",
+    "number": 5,
+    "group": "Linux 目录结构、文件权限与常用安全命令",
+    "type": "single",
+    "stem": "在 Linux 系统的树形目录结构中，用于存放硬件设备文件的目录是（　　），用于存放系统及服务配置文件的目录是（　　）。",
+    "options": {
+      "A": "/etc，/dev",
+      "B": "/dev，/etc",
+      "C": "/home，/tmp",
+      "D": "/bin，/var"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "Linux 中 /dev（device）存放磁盘、终端等设备文件；/etc（etcetera）存放系统及各类网络服务的配置文件。",
+    "optionExplanations": {
+      "A": "两个目录的用途顺序颠倒。",
+      "B": "/dev 为设备文件目录，/etc 为配置文件目录，完全正确。",
+      "C": "/home 为普通用户家目录，/tmp 为临时文件目录。",
+      "D": "/bin 为基础命令目录，/var 存放日志等经常变化的文件。"
+    },
+    "conceptId": "linux-security"
+  },
+  {
+    "id": "sec-06-q06",
+    "number": 6,
+    "group": "Linux 目录结构、文件权限与常用安全命令",
+    "type": "single",
+    "stem": "在 Linux 系统中，记录网络服务名称与标准端口号（如 http 80/tcp、ssh 22/tcp）对应关系的配置文件是（　　）。",
+    "options": {
+      "A": "/etc/hosts",
+      "B": "/etc/services",
+      "C": "/etc/resolv.conf",
+      "D": "/etc/hostname"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "/etc/services 保存常见网络服务名与端口号及传输协议的映射表；/etc/hosts 保存本地静态 IP 与主机名映射；/etc/resolv.conf 配置 DNS 服务器；/etc/hostname 保存本机主机名。",
+    "optionExplanations": {
+      "A": "/etc/hosts 用于本地 IP 与主机名静态解析。",
+      "B": "/etc/services 专门记录服务与端口映射。",
+      "C": "/etc/resolv.conf 用于指定 DNS 服务器地址。",
+      "D": "/etc/hostname 仅记录当前主机名称。"
+    },
+    "conceptId": "linux-security"
+  },
+  {
+    "id": "sec-06-q07",
+    "number": 7,
+    "group": "Linux 目录结构、文件权限与常用安全命令",
+    "type": "single",
+    "stem": "在 Linux 命令行中，若要立即安全重启操作系统，正确的命令是（　　）。",
+    "options": {
+      "A": "shutdown -r now",
+      "B": "shutdown -h now",
+      "C": "halt",
+      "D": "history"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "shutdown 命令中，-r 表示 reboot（重启），-h 表示 halt（关机）。因此立即重启应使用 shutdown -r now 或 reboot。",
+    "optionExplanations": {
+      "A": "-r 代表 reboot，now 代表立即执行重启。",
+      "B": "-h 代表 halt，执行的是立即关机。",
+      "C": "halt 用于关闭系统电源/停机，而非重启。",
+      "D": "history 用于查看历史执行过的命令列表。"
+    },
+    "conceptId": "linux-security"
+  },
+  {
+    "id": "sec-06-q08",
+    "number": 8,
+    "group": "Linux 目录结构、文件权限与常用安全命令",
+    "type": "single",
+    "stem": "Linux 管理员执行命令 chmod 750 deploy.sh 后，该脚本文件对应的符号权限表示为（　　）。",
+    "options": {
+      "A": "rwxr-xr-x",
+      "B": "rwxr-x---",
+      "C": "rw-r-----",
+      "D": "rwx------"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "Linux 八进制权限按 r=4、w=2、x=1 累加：7=4+2+1（rwx，所有者），5=4+0+1（r-x，所属组），0=0+0+0（---，其他用户），合起来为 rwxr-x---。",
+    "optionExplanations": {
+      "A": "对应八进制权限 755。",
+      "B": "7(rwx) 5(r-x) 0(---)，完全正确。",
+      "C": "对应八进制权限 640。",
+      "D": "对应八进制权限 700。"
+    },
+    "conceptId": "linux-security"
+  },
+  {
+    "id": "sec-06-q09",
+    "number": 9,
+    "group": "Linux 目录结构、文件权限与常用安全命令",
+    "type": "single",
+    "stem": "在 Linux 系统中，用于查看当前登录用户近期在终端执行过的历史命令记录（常用于安全事件应急排查）的命令是（　　）。",
+    "options": {
+      "A": "iptables",
+      "B": "history",
+      "C": "chmod",
+      "D": "mkdir"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "history 命令可列出当前 Shell 会话保存的历史命令列表，在入侵排查中常用来追溯异常操作痕迹。",
+    "optionExplanations": {
+      "A": "iptables 用于配置 Linux 内核数据包过滤防火墙。",
+      "B": "history 用于查看历史执行命令。",
+      "C": "chmod 用于修改文件或目录权限。",
+      "D": "mkdir 用于新建目录。"
+    },
+    "conceptId": "linux-security"
+  },
+  {
+    "id": "sec-06-q16",
+    "number": 10,
+    "group": "Windows 系统安全与域管理",
+    "type": "multiple",
+    "stem": "关于 Windows 与 Linux 操作系统的日常安全管理，下列说法正确的有（　　）。",
+    "options": {
+      "A": "当某岗位运维人员离职或更换交接时，应立即修改其掌握的系统管理员口令",
+      "B": "Linux 内置的 iptables 可用于配置基于规则的数据包过滤防火墙",
+      "C": "及时为操作系统安装官方发布的安全补丁是防范已知漏洞利用的关键手段",
+      "D": "在 Windows 中配置磁盘配额有助于防止单一用户耗尽服务器磁盘空间"
+    },
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "explanationSupplement": "人员变动及时改密、合理配置 Linux iptables、及时更新系统安全补丁以及启用磁盘配额，均是操作系统日常安全运维的标准最佳实践。",
+    "optionExplanations": {
+      "A": "防范前员工留存凭证引发越权风险。",
+      "B": "iptables 是 Linux 经典主机防火墙管理工具。",
+      "C": "补丁管理是消除已知操作系统漏洞的根本措施。",
+      "D": "磁盘配额可保障存储资源可用性。"
+    },
+    "conceptId": "windows-security"
+  },
+  {
+    "id": "rkb-caaa763578fd9f7e2b1baa5ea655a2de",
+    "group": "Windows 系统安全与域管理 · 历年真题",
+    "conceptId": "windows-security",
+    "type": "single",
+    "stem": "Windows 安全基线列出口令复杂度、锁定阈值、历史口令和登录审计。哪项属于审计策略？",
+    "options": {
+      "A": "登录审计",
+      "B": "口令复杂度",
+      "C": "锁定阈值",
+      "D": "历史口令限制"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "审计记录事件，账户策略则涵盖密码和账户锁定。",
+    "source": {
+      "date": "2022-11",
+      "number": "64",
+      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/caaa763578fd9f7e2b1baa5ea655a2de",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 11
+  },
+  {
+    "id": "rkb-3a98649cadd2b475f5347b40ec081ad8",
+    "group": "Windows 系统安全与域管理 · 历年真题",
+    "conceptId": "windows-security",
+    "type": "single",
+    "stem": "Windows 里，记录账户登录审核等安全事件的是哪种事件日志？",
+    "options": {
+      "A": "普通服务访问日志",
+      "B": "安全日志",
+      "C": "应用程序日志",
+      "D": "安装日志"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "按事件源区分，登录审计属于安全日志。",
+    "source": {
+      "date": "2022-11",
+      "number": "47",
+      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/3a98649cadd2b475f5347b40ec081ad8",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 12
+  },
+  {
+    "id": "rkb-91d52060d3f57b56579ecc72a65331fa",
+    "group": "Windows 系统安全与域管理 · 历年真题",
+    "conceptId": "windows-security",
+    "type": "single",
+    "stem": "给操作系统安装厂商安全补丁，属于哪项加固操作？",
+    "options": {
+      "A": "关闭证书链验证",
+      "B": "替代事件留存",
+      "C": "修补已知漏洞",
+      "D": "变更用户的角色属性"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "补丁针对已知缺陷，安装后需要验证。",
+    "source": {
+      "date": "2021-11",
+      "number": "63",
+      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/91d52060d3f57b56579ecc72a65331fa",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 13
+  },
+  {
+    "id": "rkb-091f88d600f2f9c79fa9a0c9493cfe0e",
+    "group": "Windows 系统安全与域管理 · 历年真题",
+    "conceptId": "windows-security",
+    "type": "single",
+    "stem": "现代 Windows 的安全事件日志常见文件名是什么？",
+    "options": {
+      "A": "Application.evtx",
+      "B": "System.evtx",
+      "C": "Setup.evtx",
+      "D": "Security.evtx"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "常见事件通道与归档文件相对应。",
+    "source": {
+      "date": "2021-11",
+      "number": "64",
+      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/091f88d600f2f9c79fa9a0c9493cfe0e",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 14
+  },
+  {
+    "id": "rkb-bb70cf5a268b3f61c10da2ae138f26b9",
+    "group": "Windows 系统安全与域管理 · 历年真题",
+    "conceptId": "windows-security",
+    "type": "case",
+    "stem": "管理员用 Windows 主机防火墙约束入站 ICMP，并保留已批准的诊断流量。",
+    "prompts": [
+      "从系统哪个管理入口可配置高级规则？",
+      "异常 ICMP 流量可能损害哪个基本属性？",
+      "为什么需要针对入站方向建立规则？",
+      "怎样按协议、类型和来源缩小匹配范围？",
+      "为什么 ICMP 规则无需填写 TCP 或 UDP 端口？"
+    ],
+    "explanationSupplement": "通过高级安全防火墙管理入站规则；服务中断影响可用性；分别控制入站与出站，限定 ICMP 的类型、代码或范围；ICMP 不使用运输层端口。",
+    "source": {
+      "date": "2020-11",
+      "number": "3-7",
+      "url": "https://www.ruankaoba.com/paper/paperId/ab4f61947582107908a2d4284a9d3349/chiefId/bb70cf5a268b3f61c10da2ae138f26b9",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 15
+  },
+  {
+    "id": "rkb-e47ce663115d3bbcd796ef5ee9bc66dc",
+    "group": "Windows 系统安全与域管理 · 历年真题",
+    "conceptId": "windows-security",
+    "type": "single",
+    "stem": "Windows 用户配置中，口令长度和账户锁定阈值属于哪一类设置？",
+    "options": {
+      "A": "审计策略",
+      "B": "文件备份",
+      "C": "网络地址转换",
+      "D": "账户策略"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "密码策略和账户锁定属于账户策略。",
+    "source": {
+      "date": "2019-05",
+      "number": "49",
+      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/e47ce663115d3bbcd796ef5ee9bc66dc",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 16
+  },
+  {
+    "id": "rkb-15dd6ecc4de8237615e5c54614c02443",
+    "group": "Windows 系统安全与域管理 · 历年真题",
+    "conceptId": "windows-security",
+    "type": "single",
+    "stem": "Windows 中为 NTFS 上的文件提供透明加密的机制是什么？",
+    "options": {
+      "A": "组播转发",
+      "B": "EFS",
+      "C": "DNSSEC",
+      "D": "VPN"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "EFS 用于文件级加密，BitLocker 更常用于卷级保护。",
+    "source": {
+      "date": "2019-05",
+      "number": "19",
+      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/15dd6ecc4de8237615e5c54614c02443",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 17
+  },
+  {
+    "id": "rkb-968a2da69f477e913d8f6b741ff7ca29",
+    "group": "Windows 系统安全与域管理 · 历年真题",
+    "conceptId": "windows-security",
+    "type": "case",
+    "stem": "管理员检查 Windows 密码长度、复杂性、重用历史与锁定阈值。",
+    "prompts": [
+      "这些设置属于哪类安全策略？",
+      "怎样核验弱口令和账户锁定策略是否符合组织基线？"
+    ],
+    "explanationSupplement": "账号策略包括密码策略和账号锁定策略；核对有效组策略和授权测试结果，也需考虑长口令、泄露检测、多因素和恢复流程。",
+    "source": {
+      "date": "2017-05",
+      "number": "2-3",
+      "url": "https://www.ruankaoba.com/paper/paperId/f1d251c45cf7b606843d5fac97cb6945/chiefId/968a2da69f477e913d8f6b741ff7ca29",
+      "basis": "课程教材与本节所列资料"
+    },
+    "material": {
+      "headers": [
+        "基线项目",
+        "判断对象"
+      ],
+      "rows": [
+        [
+          "密码历史",
+          "是否允许重复使用"
+        ],
+        [
+          "锁定阈值",
+          "什么情况下拒绝后续登录"
+        ],
+        [
+          "策略生效",
+          "本机实际采用何种策略"
+        ]
+      ]
+    },
+    "number": 18
+  },
+  {
+    "id": "rkb-81c84467c06e693042e22886d46259cb",
+    "group": "Windows 系统安全与域管理 · 历年真题",
+    "conceptId": "windows-security",
+    "type": "single",
+    "stem": "Windows 运维人员检查系统当前监听的端口及关联进程，哪个工具具备相应观察功能？",
+    "source": {
+      "date": "2020-11",
+      "number": "15",
+      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/81c84467c06e693042e22886d46259cb",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 19,
+    "options": {
+      "A": "ipconfig",
+      "B": "tracert",
+      "C": "netstat",
+      "D": "nslookup"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "netstat 能显示网络连接和监听信息，并可展示关联进程标识。"
+  },
+  {
+    "id": "rkb-17a4690445b662b3b3a5247094c5f87a",
+    "group": "Linux 目录结构、文件权限与常用安全命令 · 历年真题",
+    "conceptId": "linux-security",
+    "type": "case",
+    "stem": "Linux 控制台显示当前提示符为 #。清单里有 -rw-r----- 的 audit.log，drwxr-x--- 的 reports，以及 lrwxrwxrwx 的 latest。",
+    "prompts": [
+      "结合有效用户 ID 判断身份，提示符能否单独证明？",
+      "判断三个条目的类型。",
+      "用自己的话解释符号链接的作用。",
+      "目标移动后怎样检查链接是否仍然有效？",
+      "audit.log 的数字权限与三个主体的权限分别是什么？"
+    ],
+    "explanationSupplement": "UID 0 表示超级用户，提示符可定制；分别为普通文件、目录、符号链接；链接引用目标路径，检查目标能否解析；640 分别为读写、只读、无权。",
+    "source": {
+      "date": "2022-11",
+      "number": "2-6",
+      "url": "https://www.ruankaoba.com/paper/paperId/a3dd2e06d897109268c3160478ff6f85/chiefId/17a4690445b662b3b3a5247094c5f87a",
+      "basis": "课程教材与本节所列资料"
+    },
+    "material": {
+      "headers": [
+        "名称",
+        "类型与权限字段"
+      ],
+      "rows": [
+        [
+          "audit.log",
+          "-rw-r-----"
+        ],
+        [
+          "reports",
+          "drwxr-x---"
+        ],
+        [
+          "latest",
+          "lrwxrwxrwx"
+        ]
+      ]
+    },
+    "number": 20
+  },
+  {
+    "id": "rkb-a4eb07b9086ce0f3cbf39ea45a77e0ed",
+    "group": "Linux 目录结构、文件权限与常用安全命令 · 历年真题",
+    "conceptId": "linux-security",
+    "type": "single",
+    "stem": "Linux 的 lastlog 记录通常保存什么？",
+    "options": {
+      "A": "每次失败登录的完整历史",
+      "B": "系统应用日志",
+      "C": "用户最近一次登录的信息",
+      "D": "所有用户口令"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "lastlog 关注最近登录状态，其他登录历史或失败记录由相应日志记录。",
+    "source": {
+      "date": "2021-11",
+      "number": "45",
+      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/a4eb07b9086ce0f3cbf39ea45a77e0ed",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 21
+  },
+  {
+    "id": "rkb-5fbeb45fe1673a7084d59b40603ac67a",
+    "group": "Linux 目录结构、文件权限与常用安全命令 · 历年真题",
+    "conceptId": "linux-security",
+    "type": "single",
+    "stem": "实现 Linux 最小服务基线时，优先采取何种做法？",
+    "options": {
+      "A": "把所有服务统一开放",
+      "B": "删除事件日志",
+      "C": "允许未认证远程管理",
+      "D": "关闭并验证业务不需要的监听服务"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "只保留业务所需服务可减少受攻击面。",
+    "source": {
+      "date": "2021-11",
+      "number": "65",
+      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/5fbeb45fe1673a7084d59b40603ac67a",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 22
+  },
+  {
+    "id": "rkb-4b6675da20d1222ab866aea8c0b4b369",
+    "group": "Linux 目录结构、文件权限与常用安全命令 · 历年真题",
+    "conceptId": "linux-security",
+    "type": "case",
+    "stem": "系统维护人员正在审查 Linux 用户文件和影子口令文件。示例账号有一项仅供内部服务，登录 Shell 为 nologin。",
+    "prompts": [
+      "普通用户通常能读哪个账号文件？",
+      "怎样从 UID、组和授权规则判断账号权限？",
+      "说明 passwd 记录的七个字段。",
+      "如何核验可能交互登录的账号？",
+      "影子口令文件路径是什么？",
+      "制定影子文件权限基线时要核对哪些条件？"
+    ],
+    "explanationSupplement": "通常 /etc/passwd 可读；结合 UID、组、sudo 和访问策略判断；字段依次是用户名、标记、UID、GID、备注、主目录、Shell；核对 Shell 与认证策略；/etc/shadow 权限应按发行版基线严格限制。",
+    "source": {
+      "date": "2020-11",
+      "number": "1-6",
+      "url": "https://www.ruankaoba.com/paper/paperId/ab4f61947582107908a2d4284a9d3349/chiefId/4b6675da20d1222ab866aea8c0b4b369",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 23
+  },
+  {
+    "id": "rkb-7dd5fde0ea214e681761bd9a5e9e3173",
+    "group": "Linux 目录结构、文件权限与常用安全命令 · 历年真题",
+    "conceptId": "linux-security",
+    "type": "single",
+    "stem": "在常见 Linux 文件层级中，服务或系统日志通常保存在哪个目录？",
+    "options": {
+      "A": "/bin",
+      "B": "/etc/skel",
+      "C": "/dev",
+      "D": "/var/log"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "具体日志可能由 journald 等管理，传统文件多见于 /var/log。",
+    "source": {
+      "date": "2018-05",
+      "number": "24",
+      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/7dd5fde0ea214e681761bd9a5e9e3173",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 24
+  },
+  {
+    "id": "rkb-7c88967cf834c3aaf358b55872331961",
+    "group": "Linux 目录结构、文件权限与常用安全命令 · 历年真题",
+    "conceptId": "linux-security",
+    "type": "case",
+    "stem": "账号规范要求账号元数据供系统组件查找，口令验证材料只能由受控组件读取。",
+    "prompts": [
+      "Linux 通常分别用哪些文件存放这两类数据？",
+      "解释一条账户记录中 UID、GID、主目录和 Shell 的含义。",
+      "比较两个文件的典型读取要求。"
+    ],
+    "explanationSupplement": "元数据在 /etc/passwd，口令散列等在 /etc/shadow；UID/GID 表示身份和组，主目录和 Shell 指定环境；shadow 的具体模式按发行版基线，只授予必要读取。",
+    "source": {
+      "date": "2018-05",
+      "number": "3-5",
+      "url": "https://www.ruankaoba.com/paper/paperId/3e5853345790aec277f0a109fe7b34b3/chiefId/7c88967cf834c3aaf358b55872331961",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 25
+  },
+  {
+    "id": "rkb-dba6c26357ef78aea56f80b9753e60de",
+    "group": "系统安全基线与上线核查 · 历年真题",
+    "conceptId": "os-security-baseline",
+    "type": "single",
+    "stem": "在操作系统安全控制的分类中，哪项通常另列为密码基础设施职责，而不是和鉴别、访问控制、审计并列的核心项？",
+    "source": {
+      "date": "2020-11",
+      "number": "23",
+      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/dba6c26357ef78aea56f80b9753e60de",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 26,
+    "options": {
+      "A": "主体标识和鉴别",
+      "B": "访问控制",
+      "C": "密钥生命周期管理",
+      "D": "安全审计"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "本题按主要防护职责分类。具体操作系统本身仍可提供密钥环和加密存储等能力。"
+  }
+]

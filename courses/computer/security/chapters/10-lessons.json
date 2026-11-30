@@ -1,0 +1,73 @@
+{
+  "title": "入侵检测技术原理与应用",
+  "subtitle": "入侵检测模型、告警指标与部署 · Snort 模式与 IDS 验收 · 探针布点与分布式关联",
+  "sections": [
+    {
+      "id": "intrusion-detection",
+      "title": "入侵检测模型、告警指标与部署",
+      "summary": "区分误用与异常检测，比较 HIDS、NIDS 及串联 IPS。",
+      "bodyHtml": "<p>入侵检测可以抽象为采集数据、分析事件、形成告警和响应。误用检测比对已知特征，异常检测识别与基线偏离的行为。按数据源分，HIDS 使用主机日志、文件或进程事件，NIDS 使用网络流量；IPS 在合适的链路上可对符合策略的流量实施阻断。</p><table><thead><tr><th>现象</th><th>判定</th></tr></thead><tbody><tr><td>正常流量被告警</td><td>误报</td></tr><tr><td>真实攻击未告警</td><td>漏报</td></tr><tr><td>合法流量被串联设备误拦</td><td>误报引起的业务影响</td></tr></tbody></table><p>Snort 常以嗅探、数据包记录、网络入侵检测三种工作模式考查。部署时还应评估镜像点覆盖、加密后的可见性、时间关联和告警处置责任。</p><h4>从数据到告警</h4><p>采集器获取主机或链路事件，处理引擎归一化并匹配规则、基线或状态序列，分析结果进入告警和响应。误报是正常活动被报为攻击，漏报是实际攻击未被报出。基线调校时用带标签的样本同时观察检出率、误报和实际处理量。</p><table><thead><tr><th scope=\"col\">部署</th><th scope=\"col\">可见信息</th><th scope=\"col\">边界</th></tr></thead><tbody><tr><td>HIDS</td><td>进程、文件完整性、系统调用、账户、主机日志</td><td>需要主体覆盖与可靠时间，对主机本身有资源负担</td></tr><tr><td>NIDS</td><td>链路中的报文、流量行为与可解析协议</td><td>加密载荷和未镜像的链路限制视野</td></tr><tr><td>DIDS</td><td>分布式采集点和集中关联结果</td><td>跨源去重、时钟同步、可靠传输与分区授权很重要</td></tr></tbody></table><p>将探针放在暴露边界与业务关键通路，可比较防火墙前后的尝试和实际通过情况。部署前检查镜像采样、峰值吞吐和可丢包指标。旁路告警与联动阻断具有不同的业务影响。</p>",
+      "keyTakeaway": "误用看已知特征，异常看基线偏离；IDS 重监测，IPS 可阻断。",
+      "example": "网络探针只看到加密会话的元数据，主机日志可补足解密后应用的安全事件。",
+      "pitfall": "高告警数量不等于高检测质量。要结合误报、漏报与影响范围验证。"
+    },
+    {
+      "id": "ids-operations",
+      "title": "Snort 模式与 IDS 验收",
+      "summary": "比较采集模式和告警质量指标。",
+      "bodyHtml": "<h4>Snort 模式与检测流程</h4><p>嗅探模式用于查看有权限观察的网络报文，数据包记录模式用于保存流量证据，网络 IDS 模式按配置和规则匹配并告警。Snort 各版本的命令选项不同，下面按 Snort 3 演示配置语法检查和在已获准采集的离线文件上核验规则。</p><pre><code class=\"language-bash\">snort -T -c /etc/snort/snort.lua\nsnort -c /etc/snort/snort.lua -r evidence.pcap -A alert_fast</code></pre><p>NIDS 观察网络流量，例如 Snort 和传统网络探针；HIDS 观察主机日志或文件，例如 SWATCH 日志监测和 Tripwire 文件完整性检查。截取的流量资料可能含业务或身份信息，限制留存与访问。</p><h4>告警数量和防护效果的区别</h4><p>检出率可按 TP/(TP+FN) 计算，误报率按 FP/(FP+TN) 计算，告警准确率按 TP/(TP+FP) 计算。异常检测需要基线更新，特征检测依赖覆盖和及时性；实际验收还须考虑镜像丢包、加密流量的可见边界及各探针时钟一致性。</p>",
+      "keyTakeaway": "检出率分母为真实攻击，误报率分母为正常样本。",
+      "example": "镜像口因过载丢包会降低实际检出率。",
+      "pitfall": "告警多不代表覆盖好，应结合验证集和基线。"
+    },
+    {
+      "id": "ids-placement",
+      "title": "探针布点与分布式关联",
+      "summary": "按观察目标选择主机和网络探针。",
+      "keyTakeaway": "部署位置决定能观察到哪些证据。",
+      "example": "边界内外各有监测视角，分别判断尝试和实际通过。",
+      "pitfall": "加密载荷可见性由部署方式和权限决定。",
+      "bodyHtml": "<h4>从数据源到研判</h4><p>HIDS 可收集主机进程、文件与登录事件，NIDS 可观察网络报文和连接，DIDS 将分布节点的信息集中分析。关联前统一时间基准、资产标识和规则版本。</p><h4>从轮廓模型到集中态势</h4><p>早期行为检测从审计记录抽取主体、客体、动作、时间等字段，建立正常活动轮廓。规则检测可以说明匹配的已知条件，轮廓检测提供偏离基线的线索。集中态势平台要把探针、资产表、告警和处置工单关联起来，地图或告警计数仅是汇总视图。</p>"
+    }
+  ],
+  "mindmap": [
+    {
+      "label": "入侵检测模型、告警指标与部署",
+      "target": "intrusion-detection",
+      "children": [
+        {
+          "label": "从数据到告警",
+          "target": "intrusion-detection"
+        }
+      ]
+    },
+    {
+      "label": "Snort 模式与 IDS 验收",
+      "target": "ids-operations",
+      "children": [
+        {
+          "label": "Snort 模式与检测流程",
+          "target": "ids-operations"
+        },
+        {
+          "label": "告警数量和防护效果的区别",
+          "target": "ids-operations"
+        }
+      ]
+    },
+    {
+      "label": "探针布点与分布式关联",
+      "target": "ids-placement",
+      "children": [
+        {
+          "label": "从数据源到研判",
+          "target": "ids-placement"
+        },
+        {
+          "label": "从轮廓模型到集中态势",
+          "target": "ids-placement"
+        }
+      ]
+    }
+  ]
+}

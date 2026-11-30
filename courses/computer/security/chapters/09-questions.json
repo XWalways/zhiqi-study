@@ -1,592 +1,746 @@
 [
   {
-    "id": "rkb-f3d3e04179197cbf07fada1eb90cac5e",
-    "group": "数据库安全机制、审计与备份 · 历年真题",
-    "conceptId": "database-security",
+    "id": "sec-05-q07",
+    "number": 1,
+    "group": "VPN 原理、协议与部署",
     "type": "single",
-    "stem": "为数据库配置安全角色、维护安全功能并分配安全管理职责，属于哪个机制？",
+    "stem": "下列网络安全协议与所处 TCP/IP（或 OSI）协议层次对应完全正确的一组是（　　）。",
     "options": {
-      "A": "日志留存",
-      "B": "事务恢复",
-      "C": "安全管理",
-      "D": "数据加密"
+      "A": "L2TP — 网络层；IPSec — 传输层；SSL/TLS — 数据链路层",
+      "B": "L2TP/PPTP — 数据链路层；IPSec — 网络层；SSL/TLS — 传输层",
+      "C": "IPSec — 应用层；SSH — 数据链路层；PGP — 网络层",
+      "D": "SSL/TLS — 网络层；PGP — 数据链路层；L2TP — 应用层"
     },
     "answer": [
-      "C"
+      "B"
     ],
-    "explanationSupplement": "角色和控制的配置属于管理；加密和审计负责各自的数据保护任务。",
-    "source": {
-      "date": "2022-11",
-      "number": "67",
-      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/f3d3e04179197cbf07fada1eb90cac5e",
-      "basis": "课程教材与本节所列资料"
+    "explanationSupplement": "PPTP 与 L2TP 工作在数据链路层（二层隧道），IPSec 工作在网络层（三层 IP 加密），SSL/TLS 工作在传输层与应用层之间（通常归为传输层安全），SSH 与 PGP 工作在应用层。",
+    "optionExplanations": {
+      "A": "三者的协议层次全部错位。",
+      "B": "完全符合各协议的标准分层位置。",
+      "C": "IPSec 在网络层、SSH 和 PGP 在应用层。",
+      "D": "层次对应全部错误。"
     },
-    "number": 1
+    "conceptId": "security-protocols"
   },
   {
-    "id": "rkb-551b6b599880f3a12d6298adc0256139",
-    "group": "数据库安全机制、审计与备份 · 历年真题",
-    "conceptId": "database-security",
+    "id": "sec-05-q08",
+    "number": 2,
+    "group": "VPN 原理、协议与部署",
     "type": "single",
-    "stem": "攻击者以被冒用的账户身份进入数据库。哪一种风险最直接？",
+    "stem": "HTTPS 是在 HTTP 基础上引入 SSL/TLS 安全层形成的加密 Web 协议，其默认使用的 TCP 端口号是（　　）。",
     "options": {
-      "A": "布线失效",
-      "B": "时间同步故障",
-      "C": "备份介质退化",
-      "D": "身份冒用"
+      "A": "21",
+      "B": "22",
+      "C": "80",
+      "D": "443"
     },
     "answer": [
       "D"
     ],
-    "explanationSupplement": "这种威胁利用了真实主体与宣称身份之间的差异。",
-    "source": {
-      "date": "2022-11",
-      "number": "65",
-      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/551b6b599880f3a12d6298adc0256139",
-      "basis": "课程教材与本节所列资料"
+    "explanationSupplement": "HTTP 默认使用 80 端口，HTTPS（HTTP over SSL/TLS）默认使用 443 端口。",
+    "optionExplanations": {
+      "A": "21 是 FTP 控制连接默认端口。",
+      "B": "22 是 SSH 远程安全登录默认端口。",
+      "C": "80 是明文 HTTP 默认端口。",
+      "D": "443 是 HTTPS（SSL/TLS）默认端口。"
     },
-    "number": 2
+    "conceptId": "security-protocols"
   },
   {
-    "id": "rkb-5243f8436fc508c26587e5b6a4d1f233",
-    "group": "数据库安全机制、审计与备份 · 历年真题",
-    "conceptId": "database-security",
+    "id": "sec-05-q09",
+    "number": 3,
+    "group": "VPN 原理、协议与部署",
     "type": "single",
-    "stem": "数据库恢复若使用备份和事务日志，事务日志主要发挥什么作用？",
+    "stem": "为了替代明文传输账号密码的 Telnet 协议，管理员通常使用（　　）协议对 Linux 服务器或网络设备进行加密远程登录管理。",
     "options": {
-      "A": "重放或回滚事务以重建一致状态",
-      "B": "删除数据库用户角色",
-      "C": "生成网络地址",
-      "D": "验证 TLS 对端证书"
+      "A": "SSH",
+      "B": "FTP",
+      "C": "ICMP",
+      "D": "ARP"
     },
     "answer": [
       "A"
     ],
-    "explanationSupplement": "事务日志记录数据库变更，为恢复一致性提供依据。",
-    "source": {
-      "date": "2020-11",
-      "number": "39",
-      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/5243f8436fc508c26587e5b6a4d1f233",
-      "basis": "课程教材与本节所列资料"
+    "explanationSupplement": "SSH（Secure Shell，默认端口 22）通过非对称认证与对称加密通道保护远程登录命令与口令，彻底取代明文 Telnet。",
+    "optionExplanations": {
+      "A": "SSH 提供加密远程终端与安全文件传输（SFTP）。",
+      "B": "传统 FTP 明文传输账号密码与文件。",
+      "C": "ICMP 用于网络连通性诊断（ping）。",
+      "D": "ARP 用于局域网 IP 到 MAC 解析。"
     },
-    "number": 3
+    "conceptId": "security-protocols"
   },
   {
-    "id": "rkb-43c497fd1e5aa5eed064ad295a95f855",
-    "group": "数据库安全机制、审计与备份 · 历年真题",
-    "conceptId": "database-security",
+    "id": "sec-05-q10",
+    "number": 4,
+    "group": "VPN 原理、协议与部署",
     "type": "single",
-    "stem": "设置 MySQL 管理账号时，哪项最不符合安全基线？",
+    "stem": "主要用于保护电子邮件端到端机密性与数字签名（基于混合加密和信任网机制）的应用层安全工具/协议是（　　）。",
     "options": {
-      "A": "采取唯一强凭据",
-      "B": "核验口令及认证插件设置",
-      "C": "长期保留可远程使用的空口令",
-      "D": "限制可访问来源"
+      "A": "PGP",
+      "B": "DHCP",
+      "C": "SNMP",
+      "D": "NTP"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "PGP（Pretty Good Privacy）利用对称加密保护邮件正文、公钥加密保护会话密钥、私钥对摘要签名，实现安全电子邮件通信。",
+    "optionExplanations": {
+      "A": "PGP 是经典的电子邮件加密与签名方案。",
+      "B": "DHCP 用于动态分配 IP 配置。",
+      "C": "SNMP 用于网络设备监控管理。",
+      "D": "NTP 用于网络时间同步。"
+    },
+    "conceptId": "security-protocols"
+  },
+  {
+    "id": "rkb-aad9ad240a2a7282b74ce7d64ebbc58b",
+    "group": "远程接入、站点互联与验收 · 历年真题",
+    "conceptId": "vpn-deployment",
+    "type": "single",
+    "stem": "IPsec 在网络层建立受保护通信，以下哪项由应用自身实现？",
+    "options": {
+      "A": "保护传输内容的完整性",
+      "B": "按安全关联保护数据机密性",
+      "C": "执行业务角色与订单权限审批",
+      "D": "校验 IP 层数据来源"
     },
     "answer": [
       "C"
     ],
-    "explanationSupplement": "默认和空口令是风险，实际基线应结合账户用途与部署方式。",
-    "source": {
-      "date": "2018-05",
-      "number": "19",
-      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/43c497fd1e5aa5eed064ad295a95f855",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 4
-  },
-  {
-    "id": "rkb-2040bfe849a9e68e08fb6c48a1b1c6b2",
-    "group": "数据库安全机制、审计与备份 · 历年真题",
-    "conceptId": "database-security",
-    "type": "single",
-    "stem": "在早期 Oracle 安全教材列举的产品配置示例中，哪个名称被用作保存内部口令的文件？",
+    "explanationSupplement": "IPsec 不替代应用的业务授权。",
     "source": {
       "date": "2022-11",
-      "number": "66",
-      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/2040bfe849a9e68e08fb6c48a1b1c6b2",
-      "basis": "历史资料 Securing Database Servers",
-      "basisUrl": "https://pdfs.semanticscholar.org/54f3/d783aa03dec378e9968798a6caeb59866dfd.pdf"
+      "number": "38",
+      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/aad9ad240a2a7282b74ce7d64ebbc58b",
+      "basis": "课程教材与本节所列资料"
     },
-    "number": 5,
-    "options": {
-      "A": "listener.ora",
-      "B": "strXXX.cmd",
-      "C": "key.ora",
-      "D": "paswrd.cmd"
-    },
-    "answer": [
-      "B"
-    ],
-    "explanationSupplement": "历史资料列出的文件名是 strXXX.cmd。题目只考旧版案例，不能将其视为现行 Oracle 的存储规则；迁移时应核验并轮换明文凭据。"
+    "number": 5
   },
   {
-    "id": "rkb-e93271b11ad1084a72401030f7f2e811",
-    "group": "数据库安全机制、审计与备份 · 历年真题",
-    "conceptId": "database-security",
+    "id": "rkb-35def67e954d16f7d3c020866897e9f7",
+    "group": "VPN 原理、协议与部署 · 历年真题",
+    "conceptId": "security-protocols",
     "type": "single",
-    "stem": "关于 Oracle 数据库的身份与数据保护，下列判断哪项错误？",
+    "stem": "哪种常用 VPN 实现在 IP 网络层提供保护？",
+    "options": {
+      "A": "PPTP 的链路封装",
+      "B": "应用层远程门户",
+      "C": "普通二层 VLAN",
+      "D": "IPsec"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "IPsec 为 IP 数据提供网络层保护。",
     "source": {
-      "date": "2021-11",
-      "number": "67",
-      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/e93271b11ad1084a72401030f7f2e811",
-      "basis": "课程教材与本节参考资料"
+      "date": "2022-11",
+      "number": "35",
+      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/35def67e954d16f7d3c020866897e9f7",
+      "basis": "课程教材与本节所列资料"
     },
-    "number": 6,
-    "options": {
-      "A": "可以针对本地账号使用口令认证",
-      "B": "仅能在数据库自身完成认证，无法接入外部身份机制",
-      "C": "支持口令管理与复杂度校验",
-      "D": "可按安全策略细化数据访问条件"
-    },
-    "answer": [
-      "B"
-    ],
-    "explanationSupplement": "Oracle 支持多种身份认证方案，包括外部或集中式认证。"
+    "number": 6
   },
   {
-    "id": "rkb-6cf3d10d52f4498653d3e4266966e3c3",
-    "group": "数据库安全机制、审计与备份 · 历年真题",
-    "conceptId": "database-security",
+    "id": "rkb-32b8bdb30f3890eed7c7210a01ba2b79",
+    "group": "IPsec 封装、协商与安全关联 · 历年真题",
+    "conceptId": "ipsec-encapsulation",
     "type": "single",
-    "stem": "数据库审计正在评估查询注入后的暴露面。如果应用的查询在其服务账号权限下执行，哪个字段反映执行身份，可用于核对最小权限？",
+    "stem": "传统 TLS/SSL 体系中，负责封装和保护上层记录的部分是什么？",
+    "options": {
+      "A": "记录协议",
+      "B": "对端身份注册流程",
+      "C": "域名解析",
+      "D": "网络路由"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "握手建立连接的密码参数，之后由记录层保护数据。",
     "source": {
-      "date": "2016-11",
-      "number": "19",
-      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/6cf3d10d52f4498653d3e4266966e3c3",
-      "basis": "课程教材与本节参考资料"
+      "date": "2022-11",
+      "number": "37",
+      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/32b8bdb30f3890eed7c7210a01ba2b79",
+      "basis": "课程教材与本节所列资料"
     },
-    "number": 7,
-    "options": {
-      "A": "已注册的用户总数",
-      "B": "当前会话使用的数据库用户名",
-      "C": "当前账号的明文口令",
-      "D": "服务器所在业务域名"
-    },
-    "answer": [
-      "B"
-    ],
-    "explanationSupplement": "会话执行主体有自己的身份。为服务账号限制权限、采用参数化查询并审计异常操作可减少风险。"
+    "number": 7
   },
   {
-    "id": "sec-extra-database-security",
+    "id": "rkb-27160fb8ba9dc5894f2b10fdbbd7828c",
+    "group": "VPN 原理、协议与部署 · 历年真题",
+    "conceptId": "security-protocols",
     "type": "single",
-    "stem": "备份任务显示成功。哪项活动最能证明受保护数据库可在目标时间内恢复？",
+    "stem": "下列哪项不能由 VPN 的隧道与密码机制本身证明？",
     "options": {
-      "A": "缩短日志留存期",
-      "B": "在隔离环境恢复并验证应用一致性与耗时",
-      "C": "截图保存备份任务名称",
-      "D": "仅核对数据库账号名称"
+      "A": "内容在传输中具有机密性",
+      "B": "业务已经满足全部合规义务",
+      "C": "通信数据获得完整性保护",
+      "D": "双方身份经过鉴别"
     },
     "answer": [
       "B"
     ],
-    "explanationSupplement": "成功生成备份与能恢复到业务可用状态是不同证据。",
-    "group": "数据库安全机制、审计与备份",
-    "conceptId": "database-security",
+    "explanationSupplement": "合规要结合业务义务、管理流程和证据，安全隧道仅是技术控制。",
+    "source": {
+      "date": "2022-11",
+      "number": "34",
+      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/27160fb8ba9dc5894f2b10fdbbd7828c",
+      "basis": "课程教材与本节所列资料"
+    },
     "number": 8
   },
   {
-    "id": "rkb-e52990d4f95bb4da8ca153f79d09c03d",
-    "group": "数据分级、脱敏与大数据安全 · 历年真题",
-    "conceptId": "data-security",
-    "type": "case",
-    "stem": "企业审查发现过度采集位置、账户属性及乘客行为数据，团队正在建立合规、分级和脱敏机制。",
-    "prompts": [
-      "哪些规范适用于网络、数据和个人信息安全？",
-      "按数据敏感程度和影响如何分级？",
-      "薪酬记录属于哪类隐私？",
-      "把具体薪资转换为一个区间是什么方法？",
-      "怎样为个人信息记录设计加密保护？"
+    "id": "rkb-109dd4107e834966cf5d28bc27748b94",
+    "group": "IPsec 封装、协商与安全关联 · 历年真题",
+    "conceptId": "ipsec-encapsulation",
+    "type": "single",
+    "stem": "下列哪项将 IPsec 错放到了别的协议层？",
+    "options": {
+      "A": "把 IPsec 视为应用层邮件签名协议",
+      "B": "AH 可提供来源认证与完整性保护",
+      "C": "ESP 可按配置保护机密性",
+      "D": "隧道模式封装原始 IP 包"
+    },
+    "answer": [
+      "A"
     ],
-    "explanationSupplement": "依次考虑网络安全法、数据安全法、个人信息保护法；结合影响分级；薪酬属于属性隐私；用区间替代精确值是泛化；使用合适的认证加密并分离密钥和访问权限。",
+    "explanationSupplement": "IPsec 工作于网络层，邮件签名有独立机制。",
     "source": {
       "date": "2022-11",
-      "number": "4-8",
-      "url": "https://www.ruankaoba.com/paper/paperId/a3dd2e06d897109268c3160478ff6f85/chiefId/e52990d4f95bb4da8ca153f79d09c03d",
+      "number": "36",
+      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/109dd4107e834966cf5d28bc27748b94",
       "basis": "课程教材与本节所列资料"
     },
     "number": 9
   },
   {
-    "id": "rkb-ac74f0f4735b0eab88074ae0313b316d",
-    "group": "数据分级、脱敏与大数据安全 · 历年真题",
-    "conceptId": "data-security",
+    "id": "rkb-a3637b5ec0199fabe62f3cf088d6bff8",
+    "group": "VPN 原理、协议与部署 · 历年真题",
+    "conceptId": "security-protocols",
     "type": "single",
-    "stem": "哪一种操作限制谁能看到原值，但没有对字段值执行脱敏变换？",
+    "stem": "把 VPN 放在网络层时典型选用哪个机制？",
     "options": {
-      "A": "访问控制",
-      "B": "掩码屏蔽",
-      "C": "数据替换",
-      "D": "字段变形"
+      "A": "TCP 流量整形",
+      "B": "二层 MAC 认证",
+      "C": "HTTP 代理缓存",
+      "D": "IPsec"
     },
     "answer": [
-      "A"
+      "D"
     ],
-    "explanationSupplement": "脱敏改变内容或显示形态，访问控制规定访问主体和操作。",
+    "explanationSupplement": "IPsec 在 IP 层提供安全服务。",
     "source": {
       "date": "2021-11",
-      "number": "66",
-      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/ac74f0f4735b0eab88074ae0313b316d",
+      "number": "39",
+      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/a3637b5ec0199fabe62f3cf088d6bff8",
       "basis": "课程教材与本节所列资料"
     },
     "number": 10
   },
   {
-    "id": "rkb-81cc3ba69f7e03c8c7d52e1d5f931fbf",
-    "group": "数据分级、脱敏与大数据安全 · 历年真题",
-    "conceptId": "data-security",
+    "id": "rkb-710421737b104f3926b17a67b020a1b0",
+    "group": "IPsec 封装、协商与安全关联 · 历年真题",
+    "conceptId": "ipsec-encapsulation",
     "type": "single",
-    "stem": "若目标是避免从已获准的数据分析结果中推出个体隐私，哪项单独使用通常不解决该问题？",
-    "source": {
-      "date": "2017-05",
-      "number": "69",
-      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/81cc3ba69f7e03c8c7d52e1d5f931fbf",
-      "basis": "课程教材与本节参考资料"
-    },
-    "number": 11,
+    "stem": "在 IPsec 中，哪项可以为数据提供来源认证及完整性保护？",
     "options": {
-      "A": "数据扰动",
-      "B": "匿名化",
-      "C": "对查询与分析做输出控制",
-      "D": "只给原始记录加密"
+      "A": "无密钥的普通校验和",
+      "B": "普通 IP 分组转发",
+      "C": "DNS 转发",
+      "D": "AH"
     },
     "answer": [
       "D"
     ],
-    "explanationSupplement": "授权计算后仍可能产生推断泄露；需要输出层保护和相应评估。"
+    "explanationSupplement": "AH 提供认证，不提供内容机密性；具备认证的 ESP 配置也可提供认证。",
+    "source": {
+      "date": "2021-11",
+      "number": "40",
+      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/710421737b104f3926b17a67b020a1b0",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 11
   },
   {
-    "id": "sec-extra-data-security",
+    "id": "rkb-82bb753ef137a5a1a105157b8d1bf211",
+    "group": "IPsec 封装、协商与安全关联 · 历年真题",
+    "conceptId": "ipsec-encapsulation",
     "type": "single",
-    "stem": "生产中的敏感姓名应保留，普通客服只需看首字。需要按查询者身份改变显示结果，优先采用什么？",
+    "stem": "浏览器通过 HTTPS 访问站点时，HTTP 通信通常获得哪类保护？",
     "options": {
-      "A": "撤除登录认证",
-      "B": "仅用本地压缩",
-      "C": "动态脱敏",
-      "D": "把全库永久改成假数据"
+      "A": "数据库记录必然加密落盘",
+      "B": "TLS 提供认证、机密性与完整性保护",
+      "C": "网卡驱动隐藏网站路径",
+      "D": "访问控制由浏览器绝对接管"
     },
     "answer": [
-      "C"
+      "B"
     ],
-    "explanationSupplement": "动态脱敏在查询时按授权改变返回给操作员的内容。",
-    "group": "数据分级、脱敏与大数据安全",
-    "conceptId": "data-security",
+    "explanationSupplement": "HTTPS 在 HTTP 与底层传输间提供 TLS 安全。",
+    "source": {
+      "date": "2020-11",
+      "number": "54",
+      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/82bb753ef137a5a1a105157b8d1bf211",
+      "basis": "课程教材与本节所列资料"
+    },
     "number": 12
   },
   {
-    "id": "rkb-62c853dc55bee56409c043a92edda4bf",
-    "group": "云计算安全、租户隔离与等保扩展 · 历年真题",
-    "conceptId": "cloud-security",
+    "id": "rkb-12059fcbedca278ca531ef6c7be506e2",
+    "group": "IPsec 封装、协商与安全关联 · 历年真题",
+    "conceptId": "ipsec-encapsulation",
     "type": "single",
-    "stem": "在等保框架中，“一个中心”指什么？",
+    "stem": "消息认证码与普通杂凑的核心区别是什么？",
     "options": {
-      "A": "产品采购中心",
-      "B": "身份注册中心",
-      "C": "安全管理中心",
-      "D": "网络通信中心"
+      "A": "消息认证码必须可逆",
+      "B": "消息认证码使用密钥提供认证保护",
+      "C": "普通杂凑必须用接收者私钥",
+      "D": "两者总是使用身份证明证书"
     },
     "answer": [
-      "C"
+      "B"
     ],
-    "explanationSupplement": "其余三项防护是安全通信网络、区域边界、计算环境。",
+    "explanationSupplement": "消息认证码的密钥绑定真实性和完整性。",
     "source": {
-      "date": "2021-11",
-      "number": "6",
-      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/62c853dc55bee56409c043a92edda4bf",
+      "date": "2020-11",
+      "number": "16",
+      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/12059fcbedca278ca531ef6c7be506e2",
       "basis": "课程教材与本节所列资料"
     },
     "number": 13
   },
   {
-    "id": "sec-extra-cloud-security",
+    "id": "rkb-e4c34d8f58b9ff26390da8d6a14b5ffc",
+    "group": "IPsec 封装、协商与安全关联 · 历年真题",
+    "conceptId": "ipsec-encapsulation",
     "type": "single",
-    "stem": "企业租用 IaaS 虚拟机。按通常责任边界，谁负责及时修补来宾操作系统？",
+    "stem": "IPsec 是针对哪一网络层级的安全方案？",
     "options": {
-      "A": "所有情况下都只由云平台负责",
-      "B": "只由硬件品牌商负责",
-      "C": "由访问应用的客户负责",
-      "D": "租户或其委托的运维方"
+      "A": "应用层邮件",
+      "B": "应用层数据库查询",
+      "C": "IP 网络层",
+      "D": "物理层"
     },
     "answer": [
-      "D"
+      "C"
     ],
-    "explanationSupplement": "服务类型和合约决定分工；IaaS 中来宾操作系统通常由租户管理。",
-    "group": "云计算安全、租户隔离与等保扩展",
-    "conceptId": "cloud-security",
+    "explanationSupplement": "它保护 IP 数据包并根据安全关联处理传输。",
+    "source": {
+      "date": "2019-05",
+      "number": "55",
+      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/e4c34d8f58b9ff26390da8d6a14b5ffc",
+      "basis": "课程教材与本节所列资料"
+    },
     "number": 14
   },
   {
-    "id": "rkb-a0b32fd4a664c9c088788f32fefa4437",
-    "group": "工业控制系统的分区与安全保护 · 历年真题",
-    "conceptId": "industrial-security",
+    "id": "rkb-92d026be821256d351627dfadcd9876a",
+    "group": "VPN 原理、协议与部署 · 历年真题",
+    "conceptId": "security-protocols",
     "type": "single",
-    "stem": "“震网”案例说明哪一领域的专用设备也可能受到恶意代码影响？",
+    "stem": "关于 VPN 的表述，哪项正确？",
     "options": {
-      "A": "工业控制和 PLC",
-      "B": "纯离线电话线",
-      "C": "普通邮件签名",
-      "D": "图像压缩"
+      "A": "可在共享网络上构建受控的逻辑通信通道",
+      "B": "必须租用物理专用线才能建立",
+      "C": "只允许用于同一机房",
+      "D": "能够替代终端补丁管理"
     },
     "answer": [
       "A"
     ],
-    "explanationSupplement": "Stuxnet 属于典型工控安全历史案例。",
+    "explanationSupplement": "VPN 能在共享网络部署，提供的服务取决于协议和配置。",
     "source": {
-      "date": "2021-11",
-      "number": "2",
-      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/a0b32fd4a664c9c088788f32fefa4437",
+      "date": "2018-05",
+      "number": "61",
+      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/92d026be821256d351627dfadcd9876a",
       "basis": "课程教材与本节所列资料"
     },
     "number": 15
   },
   {
-    "id": "rkb-b48d9bb112994c8a42e0b2009c875a57",
-    "group": "工业控制系统的分区与安全保护 · 历年真题",
-    "conceptId": "industrial-security",
+    "id": "rkb-3023f7ebc7fe33c73d9b45a6754a299b",
+    "group": "IPsec 封装、协商与安全关联 · 历年真题",
+    "conceptId": "ipsec-encapsulation",
     "type": "single",
-    "stem": "用风险评估术语给工控风险分类。哪项首先描述系统自身的脆弱点，其他选项可描述威胁事件？",
-    "source": {
-      "date": "2020-11",
-      "number": "59",
-      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/b48d9bb112994c8a42e0b2009c875a57",
-      "basis": "课程教材与本节参考资料"
-    },
-    "number": 16,
+    "stem": "在不同网络之间建立 IP 层安全通信，应怎样理解 IPsec？",
     "options": {
-      "A": "产品中存在未处置的漏洞",
-      "B": "遭遇未经授权的网络操作",
-      "C": "关键设备发生故障",
-      "D": "恶意程序导致业务中断"
+      "A": "可用安全关联配合 AH 或 ESP 提供多种数据保护",
+      "B": "只能用于应用层密码登录",
+      "C": "只能透露原始数据内容",
+      "D": "完全不支持认证保护"
     },
     "answer": [
       "A"
     ],
-    "explanationSupplement": "漏洞是脆弱性，设备故障或恶意行为都可能成为威胁事件。分类与企业的风险口径有关。"
-  },
-  {
-    "id": "rkb-8b515e307a5098759fcaeac8ac12962f",
-    "group": "工业控制系统的分区与安全保护 · 历年真题",
-    "conceptId": "industrial-security",
-    "type": "single",
-    "stem": "对照工控安全威胁的教材分类，哪项主要描述一般设备老化，而其他几项可直接表示安全威胁？",
+    "explanationSupplement": "IPsec 主要在网络层工作；协议与配置决定具体服务。",
     "source": {
-      "date": "2017-05",
-      "number": "20",
-      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/8b515e307a5098759fcaeac8ac12962f",
-      "basis": "课程教材与本节参考资料"
+      "date": "2018-05",
+      "number": "55",
+      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/3023f7ebc7fe33c73d9b45a6754a299b",
+      "basis": "课程教材与本节所列资料"
     },
-    "number": 17,
-    "options": {
-      "A": "内部人员滥用权限",
-      "B": "外部非法入侵",
-      "C": "普通部件磨损",
-      "D": "恶意代码破坏"
-    },
-    "answer": [
-      "C"
-    ],
-    "explanationSupplement": "磨损首先是设备可靠性问题，同时也可能带来可用性风险。"
+    "number": 16
   },
   {
-    "id": "sec-extra-industrial-security",
+    "id": "rkb-e1bb4b9909e00e211e452d092c7b3c60",
+    "group": "IPsec 封装、协商与安全关联 · 历年真题",
+    "conceptId": "ipsec-encapsulation",
     "type": "single",
-    "stem": "办公区希望调阅生产报表，怎样同时保护工控区连续运行？",
+    "stem": "两个站点由 IPsec 路由器连接，且宜封装整个内部 IP 数据报，应选哪种模式？",
     "options": {
-      "A": "经批准的受控通道只传输必要报表",
-      "B": "办公区和工控区互通所有管理协议",
-      "C": "绕过变更验证升级控制器",
-      "D": "直接把控制台暴露到互联网"
-    },
-    "answer": [
-      "A"
-    ],
-    "explanationSupplement": "按区域和通道实施最小通信兼顾生产可用性。",
-    "group": "工业控制系统的分区与安全保护",
-    "conceptId": "industrial-security",
-    "number": 18
-  },
-  {
-    "id": "rkb-f2374b68913e7c4879e51c37643c614e",
-    "group": "Android 安全机制与移动应用工程 · 历年真题",
-    "conceptId": "mobile-security",
-    "type": "single",
-    "stem": "Android 的硬件显示驱动通常归在哪一层？",
-    "options": {
-      "A": "应用程序层",
-      "B": "Java 应用框架层",
-      "C": "应用签名工具层",
-      "D": "Linux 内核及驱动层"
+      "A": "IPsec 仅传输模式",
+      "B": "单独请求转发",
+      "C": "无状态二层桥接",
+      "D": "IPsec 隧道模式"
     },
     "answer": [
       "D"
     ],
-    "explanationSupplement": "驱动直接使用内核提供的硬件和设备能力。",
+    "explanationSupplement": "隧道模式可封装完整的原始 IP 分组。",
     "source": {
-      "date": "2021-11",
+      "date": "2017-05",
+      "number": "33",
+      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/e1bb4b9909e00e211e452d092c7b3c60",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 17
+  },
+  {
+    "id": "rkb-d571236a2670f38e4285d28c76866c7f",
+    "group": "远程接入、站点互联与验收 · 历年真题",
+    "conceptId": "vpn-deployment",
+    "type": "single",
+    "stem": "公司总部与异地分公司需要网络到网络的连接，哪种 VPN 最符合用途？",
+    "options": {
+      "A": "普通主机防火墙",
+      "B": "文件摘要协议",
+      "C": "站点到站点 VPN",
+      "D": "单用户仅访问应用的远程接入 VPN"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "站点到站点 VPN 可连接两个网络分区的边界网关。",
+    "source": {
+      "date": "2017-05",
       "number": "62",
-      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/f2374b68913e7c4879e51c37643c614e",
+      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/d571236a2670f38e4285d28c76866c7f",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 18
+  },
+  {
+    "id": "rkb-59e8787135af6892fefbea792b7a5609",
+    "group": "VPN 原理、协议与部署 · 历年真题",
+    "conceptId": "security-protocols",
+    "type": "single",
+    "stem": "在历史 VPN 协议中，哪项是第二层隧道协议？",
+    "options": {
+      "A": "IPsec AH",
+      "B": "BGP",
+      "C": "HTTPS",
+      "D": "PPTP"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "PPTP 通过隧道运送 PPP 帧，属于旧式方案。",
+    "source": {
+      "date": "2017-05",
+      "number": "58",
+      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/59e8787135af6892fefbea792b7a5609",
       "basis": "课程教材与本节所列资料"
     },
     "number": 19
   },
   {
-    "id": "rkb-e311a18d62345fa1466ad7476a814843",
-    "group": "Android 安全机制与移动应用工程 · 历年真题",
-    "conceptId": "mobile-security",
+    "id": "rkb-5ab73a1b14683d3d7ad23294ffd79336",
+    "group": "IPsec 封装、协商与安全关联 · 历年真题",
+    "conceptId": "ipsec-encapsulation",
     "type": "single",
-    "stem": "通过增加无关结构改变程序静态表现以增加阅读难度，属于什么措施？",
+    "stem": "关于 IPsec 的工作位置及服务，哪项表述正确？",
     "options": {
-      "A": "代码混淆",
-      "B": "数字签名",
-      "C": "端口镜像",
-      "D": "多因素认证"
+      "A": "可在 IP 层提供认证、完整性和按配置的机密性",
+      "B": "只在物理层工作",
+      "C": "只能给普通邮件做数字签名",
+      "D": "必须使用明文隧道"
     },
     "answer": [
       "A"
     ],
-    "explanationSupplement": "混淆可提高静态分析成本，没有替代签名与服务端校验。",
+    "explanationSupplement": "IPsec 通过 AH、ESP 与安全关联提供不同保护。",
     "source": {
-      "date": "2021-11",
-      "number": "14",
-      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/e311a18d62345fa1466ad7476a814843",
+      "date": "2016-11",
+      "number": "55",
+      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/5ab73a1b14683d3d7ad23294ffd79336",
       "basis": "课程教材与本节所列资料"
     },
     "number": 20
   },
   {
-    "id": "rkb-72b93b5dbf57f0d55e81e6f00036aba3",
-    "group": "Android 安全机制与移动应用工程 · 历年真题",
-    "conceptId": "mobile-security",
-    "type": "case",
-    "stem": "一个出行 App 要采集位置和账户资料。团队需核验 Android 平台分层、组件权限与本地数据存储。",
-    "prompts": [
-      "说明内核、系统运行、框架、应用各层可用的保护。",
-      "应用如何声明权限，何时需要运行时授权？",
-      "四大应用组件分别承担什么功能？",
-      "对配置、结构化记录和敏感凭据分别选择合适的存储机制。"
+    "id": "rkb-498e1b1357518cb35b67413761a11965",
+    "group": "VPN 原理、协议与部署 · 历年真题",
+    "conceptId": "security-protocols",
+    "type": "single",
+    "stem": "哪项描述符合 VPN 的基本用途？",
+    "options": {
+      "A": "替代身份审计和日志",
+      "B": "保证所有应用默认安全",
+      "C": "在共享基础设施上建立逻辑隔离的安全通信",
+      "D": "永久关闭远程网络"
+    },
+    "answer": [
+      "C"
     ],
-    "explanationSupplement": "沙箱、应用身份、签名、权限和 SELinux 共同保护系统；清单声明并按级别请求授权；Activity、Service、BroadcastReceiver、ContentProvider 分别负责界面、后台、广播、数据接口；敏感密钥优先采用平台专用能力。",
+    "explanationSupplement": "VPN 的保护取决于协议、认证与访问策略。",
     "source": {
-      "date": "2021-11",
-      "number": "4-7",
-      "url": "https://www.ruankaoba.com/paper/paperId/627f92f9dc0fe2c33fadaa4b97a522d9/chiefId/72b93b5dbf57f0d55e81e6f00036aba3",
+      "date": "2016-11",
+      "number": "61",
+      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/498e1b1357518cb35b67413761a11965",
       "basis": "课程教材与本节所列资料"
     },
     "number": 21
   },
   {
-    "id": "rkb-d79ecc60be190c2d85ffa9eab949d314",
-    "group": "Android 安全机制与移动应用工程 · 历年真题",
-    "conceptId": "mobile-security",
+    "id": "rkb-ed2e3d1e55953900950b178e3c852ced",
+    "group": "VPN 原理、协议与部署 · 历年真题",
+    "conceptId": "security-protocols",
     "type": "single",
-    "stem": "按教材四层 Android 架构，由上到下正确顺序是什么？",
-    "options": {
-      "A": "系统运行库、应用、内核、框架",
-      "B": "应用、内核、框架、系统运行库",
-      "C": "应用、框架、系统运行库、Linux 内核",
-      "D": "内核、应用、框架、系统运行库"
-    },
-    "answer": [
-      "C"
-    ],
-    "explanationSupplement": "框架提供上层服务，系统库和内核支撑平台。",
-    "source": {
-      "date": "2019-05",
-      "number": "18",
-      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/d79ecc60be190c2d85ffa9eab949d314",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 22
-  },
-  {
-    "id": "rkb-3a9022cb391f4b8fad8c9e01f0e0f747",
-    "group": "Android 安全机制与移动应用工程 · 历年真题",
-    "conceptId": "mobile-security",
-    "type": "single",
-    "stem": "Android 的文件对象访问控制主要由哪个层级实现？",
-    "options": {
-      "A": "Linux 内核层",
-      "B": "仅由应用商店决定",
-      "C": "显示层",
-      "D": "应用图标层"
-    },
-    "answer": [
-      "A"
-    ],
-    "explanationSupplement": "内核通过进程凭据、文件权限和安全策略执行底层隔离。",
-    "source": {
-      "date": "2017-05",
-      "number": "30",
-      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/3a9022cb391f4b8fad8c9e01f0e0f747",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 23
-  },
-  {
-    "id": "rkb-5629b584f39b6075fbf3b675dd5b8588",
-    "group": "Android 安全机制与移动应用工程 · 历年真题",
-    "conceptId": "mobile-security",
-    "type": "single",
-    "stem": "依移动应用最小必要权限草案所列参考范围，下列哪组业务的特定功能更常直接依赖位置，因而需要按具体功能核验位置权限？",
+    "stem": "只考虑 VPN 的安全通信通道，哪项能力通常还要通过独立的分区或授权规则实现？",
     "source": {
       "date": "2021-11",
-      "number": "54",
-      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/5629b584f39b6075fbf3b675dd5b8588",
+      "number": "38",
+      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/ed2e3d1e55953900950b178e3c852ced",
       "basis": "课程教材与本节参考资料"
     },
-    "number": 24,
+    "number": 22,
     "options": {
-      "A": "网络支付、金融借贷",
-      "B": "网上购物、即时通信",
-      "C": "餐饮外卖、运动健身",
-      "D": "问诊挂号、求职招聘"
-    },
-    "answer": [
-      "C"
-    ],
-    "explanationSupplement": "配送定位和运动轨迹是典型位置功能。只能按对应功能实际所需请求权限。"
-  },
-  {
-    "id": "rkb-771f95d93aa966844e4fc2a56cd88755",
-    "group": "Android 安全机制与移动应用工程 · 历年真题",
-    "conceptId": "mobile-security",
-    "type": "single",
-    "stem": "Android 应用可以使用偏好设置、文件、SQLite、内容提供程序和网络数据服务中的哪些方式处理持久数据？",
-    "source": {
-      "date": "2020-11",
-      "number": "19",
-      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/771f95d93aa966844e4fc2a56cd88755",
-      "basis": "课程教材与本节参考资料"
-    },
-    "number": 25,
-    "options": {
-      "A": "五种都可用",
-      "B": "只有偏好、SQLite 和网络",
-      "C": "只有偏好、文件、内容提供程序和网络",
-      "D": "只有文件、SQLite 和网络"
-    },
-    "answer": [
-      "A"
-    ],
-    "explanationSupplement": "各方式适用数据类型和访问路径不同；内容提供程序可包装底层存储，网络存储位于设备之外。"
-  },
-  {
-    "id": "sec-extra-mobile-security",
-    "type": "single",
-    "stem": "某 Android 应用完成签名和代码加固后，有人尝试从其他账户读取订单。哪项控制应阻止？",
-    "options": {
-      "A": "仅对图像做混淆",
-      "B": "服务端按用户、租户和资源校验访问权限",
-      "C": "只检查应用图标颜色",
-      "D": "在安装包内硬编码通用权限"
+      "A": "通信保密",
+      "B": "安全域隔离",
+      "C": "数据完整性校验",
+      "D": "通信实体鉴别"
     },
     "answer": [
       "B"
     ],
-    "explanationSupplement": "客户端保护不能替代后端的对象授权。",
-    "group": "Android 安全机制与移动应用工程",
-    "conceptId": "mobile-security",
-    "number": 26
+    "explanationSupplement": "隧道保护通信。哪些区域能够互相访问仍需由分区和访问控制策略决定。"
+  },
+  {
+    "id": "rkb-0b2be7390889d7f77c74099e1e16d77d",
+    "group": "VPN 原理、协议与部署 · 历年真题",
+    "conceptId": "security-protocols",
+    "type": "single",
+    "stem": "以下哪项把旧式隧道中的加密机制误归作身份鉴别？",
+    "source": {
+      "date": "2020-11",
+      "number": "17",
+      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/0b2be7390889d7f77c74099e1e16d77d",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 23,
+    "options": {
+      "A": "VPN 可使用隧道承载通信",
+      "B": "L2TP 的角色可包括 LAC 和 LNS",
+      "C": "适当配置的 IPsec 可提供机密性",
+      "D": "MPPE 是 PPTP 场景中的身份鉴别协议"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "MPPE 用于加密 PPP 数据，本身不负责鉴别。"
+  },
+  {
+    "id": "rkb-90b1d8bd052717b1372b9353d8d0bacb",
+    "group": "IPsec 封装、协商与安全关联 · 历年真题",
+    "conceptId": "ipsec-encapsulation",
+    "type": "single",
+    "stem": "部署 IPsec 时，需要协商安全关联并认证对端，哪一协议承担这一任务？",
+    "source": {
+      "date": "2019-05",
+      "number": "40",
+      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/90b1d8bd052717b1372b9353d8d0bacb",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 24,
+    "options": {
+      "A": "IKE",
+      "B": "ESP",
+      "C": "AH",
+      "D": "SKIP"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "IKE 用来交换密钥和建立安全关联。ESP 和 AH 用于保护 IP 数据。"
+  },
+  {
+    "id": "rkb-699bdc03864243a76dedb772ff6d19dd",
+    "group": "IPsec 封装、协商与安全关联 · 历年真题",
+    "conceptId": "ipsec-encapsulation",
+    "type": "single",
+    "stem": "古典 SSL/TLS 组合通常运行于可靠字节流之上。若应用使用 UDP 数据报，哪项不能由这一组合直接提供？",
+    "source": {
+      "date": "2019-05",
+      "number": "54",
+      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/699bdc03864243a76dedb772ff6d19dd",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 25,
+    "options": {
+      "A": "服务器鉴别",
+      "B": "传输保密",
+      "C": "记录完整性",
+      "D": "面向 UDP 的直接保护"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "UDP 场景可选适合数据报的协议，例如 DTLS。常规 TLS 以可靠传输为基础。"
+  },
+  {
+    "id": "rkb-3492eb0e4620ef9e7513b80530fb9776",
+    "group": "VPN 原理、协议与部署 · 历年真题",
+    "conceptId": "security-protocols",
+    "type": "single",
+    "stem": "部署 VPN 时，哪个说法错误？",
+    "source": {
+      "date": "2019-05",
+      "number": "61",
+      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/3492eb0e4620ef9e7513b80530fb9776",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 26,
+    "options": {
+      "A": "兼有 VPN 功能的防火墙也无法终止 VPN",
+      "B": "有些 VPN 在链路层实现",
+      "C": "有些 VPN 保护 IP 层流量",
+      "D": "合理配置的 VPN 能保护传输机密性"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "多功能防火墙或安全网关常可同时承担 VPN 终止。"
+  },
+  {
+    "id": "rkb-18e18ef9d8b7fd6b89fe0b8d81bce5c5",
+    "group": "IPsec 封装、协商与安全关联 · 历年真题",
+    "conceptId": "ipsec-encapsulation",
+    "type": "single",
+    "stem": "基于网络隧道的安全通信通常包含封装、密钥管理和鉴别。哪项不是本题所指的典型 VPN 组成机制？",
+    "source": {
+      "date": "2019-05",
+      "number": "17",
+      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/18e18ef9d8b7fd6b89fe0b8d81bce5c5",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 27,
+    "options": {
+      "A": "隧道",
+      "B": "信息隐藏",
+      "C": "密钥管理",
+      "D": "身份认证"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "信息隐藏关注信息存在与可感知性，并非 VPN 建立安全通道的基础机制。"
+  },
+  {
+    "id": "rkb-874a7515eec9ca11afb943184854f3f6",
+    "group": "IPsec 封装、协商与安全关联 · 历年真题",
+    "conceptId": "ipsec-encapsulation",
+    "type": "single",
+    "stem": "仅靠 SSL/TLS 会话保护，哪项属性仍需容量、冗余和恢复措施来保障？",
+    "source": {
+      "date": "2018-05",
+      "number": "40",
+      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/874a7515eec9ca11afb943184854f3f6",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 28,
+    "options": {
+      "A": "可用性",
+      "B": "完整性",
+      "C": "机密性",
+      "D": "对端认证"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "协议可保护通信内容和鉴别对端，服务是否持续可用还取决于可用性控制。"
+  },
+  {
+    "id": "rkb-d3216bfb8f6e1400812347b1ef4ef332",
+    "group": "IPsec 封装、协商与安全关联 · 历年真题",
+    "conceptId": "ipsec-encapsulation",
+    "type": "single",
+    "stem": "经过正确配置的 SSL/TLS 能保护会话上的数据。下列哪项不是它单独提供的安全服务？",
+    "source": {
+      "date": "2017-05",
+      "number": "32",
+      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/d3216bfb8f6e1400812347b1ef4ef332",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 29,
+    "options": {
+      "A": "机密性",
+      "B": "业务可用性",
+      "C": "完整性",
+      "D": "对端认证"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "通道安全不能保证服务有足够容量或故障后可恢复。"
+  },
+  {
+    "id": "rkb-a0cc63c501c1461e7ee2d9dab399a3c0",
+    "group": "IPsec 封装、协商与安全关联 · 历年真题",
+    "conceptId": "ipsec-encapsulation",
+    "type": "single",
+    "stem": "以下哪项对 SSL/TLS 的工作位置描述错误？",
+    "source": {
+      "date": "2016-11",
+      "number": "52",
+      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/a0cc63c501c1461e7ee2d9dab399a3c0",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 30,
+    "options": {
+      "A": "它只是根据网页业务逻辑工作的应用认证协议",
+      "B": "可保护运行在 TCP 上的应用数据",
+      "C": "可用于验证服务器身份",
+      "D": "提供传输中的保密和完整性服务"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "SSL/TLS 常为应用提供底层安全通道，机制不局限于网页业务。"
+  },
+  {
+    "id": "rkb-a025bdb8422a141e016a8dfc33e21ec6",
+    "group": "IPsec 封装、协商与安全关联 · 历年真题",
+    "conceptId": "ipsec-encapsulation",
+    "type": "single",
+    "stem": "关于隧道技术，哪项叙述错误？",
+    "source": {
+      "date": "2016-11",
+      "number": "58",
+      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/a025bdb8422a141e016a8dfc33e21ec6",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 31,
+    "options": {
+      "A": "可承载本来不能直接在中间网络传输的分组",
+      "B": "可用外层协议封装内层协议",
+      "C": "IPsec 不存在隧道模式",
+      "D": "VPN 可采用隧道"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "IPsec 支持隧道模式，能够封装原始 IP 分组。"
   }
 ]

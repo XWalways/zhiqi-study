@@ -72,20 +72,44 @@ const visualsMap = {
   ],
   'insurance/06': [{ type: 'life-interest', sectionId: 'interest' }],
   'computer/security/01': [{ type: 'sec-cia-layers', sectionId: 'cia-properties' }],
-  'computer/security/02': [
+  'computer/security/02': [{ type: 'sec-threat-evidence', sectionId: 'attack-taxonomy' }],
+  'computer/security/03': [
     { type: 'sec-hybrid-crypto', sectionId: 'asymmetric-crypto' },
     { type: 'sec-transmission-crypto', sectionId: 'transmission-crypto' },
+    { type: 'sec-signature-pki', sectionId: 'digital-signature' },
   ],
-  'computer/security/03': [{ type: 'sec-signature-pki', sectionId: 'digital-signature' }],
-  'computer/security/04': [{ type: 'sec-defense-topology', sectionId: 'active-defense' }],
-  'computer/security/05': [{ type: 'sec-dmz-policy', sectionId: 'dmz-architecture' }],
-  'computer/security/06': [{ type: 'sec-chmod-calc', sectionId: 'linux-security' }],
-  'computer/security/07': [
-    { type: 'sec-information-flow', sectionId: 'security-models' },
+  'computer/security/04': [{ type: 'sec-information-flow', sectionId: 'security-models' }],
+  'computer/security/05': [{ type: 'sec-facility', sectionId: 'facility-redundancy' }],
+  'computer/security/06': [{ type: 'sec-authentication', sectionId: 'auth-factors' }],
+  'computer/security/07': [{ type: 'sec-authorization', sectionId: 'access-control' }],
+  'computer/security/08': [
+    { type: 'sec-packet-flow', sectionId: 'firewall-packet-flow' },
+    { type: 'sec-dmz-policy', sectionId: 'dmz-architecture' },
+  ],
+  'computer/security/09': [{ type: 'sec-vpn-encapsulation', sectionId: 'ipsec-encapsulation' }],
+  'computer/security/10': [{ type: 'sec-ids-signals', sectionId: 'intrusion-detection' }],
+  'computer/security/11': [{ type: 'sec-isolation-boundary', sectionId: 'network-isolation' }],
+  'computer/security/12': [{ type: 'sec-audit-chain', sectionId: 'audit-evidence' }],
+  'computer/security/13': [{ type: 'sec-vulnerability-cycle', sectionId: 'vulnerability-management' }],
+  'computer/security/14': [{ type: 'sec-malware-history', sectionId: 'malware-timeline' }],
+  'computer/security/15': [{ type: 'sec-defense-topology', sectionId: 'active-defense' }],
+  'computer/security/16': [{ type: 'sec-risk-analysis', sectionId: 'risk-assessment' }],
+  'computer/security/17': [
     { type: 'sec-incident-response', sectionId: 'incident-response' },
+    { type: 'sec-recovery-point', sectionId: 'disaster-recovery' },
   ],
-  'computer/security/08': [{ type: 'sec-vulnerability-cycle', sectionId: 'vulnerability-management' }],
-  'computer/security/09': [{ type: 'sec-data-lifecycle', sectionId: 'data-security' }],
+  'computer/security/18': [{ type: 'sec-assessment', sectionId: 'security-assessment' }],
+  'computer/security/19': [
+    { type: 'sec-chmod-calc', sectionId: 'linux-security' },
+    { type: 'sec-os-baseline', sectionId: 'os-security-baseline' },
+  ],
+  'computer/security/20': [{ type: 'sec-database-restore', sectionId: 'database-recovery' }],
+  'computer/security/21': [{ type: 'sec-device-planes', sectionId: 'network-device-security' }],
+  'computer/security/22': [{ type: 'sec-web-boundaries', sectionId: 'web-protection-design' }],
+  'computer/security/23': [{ type: 'sec-cloud-responsibility', sectionId: 'cloud-security' }],
+  'computer/security/24': [{ type: 'sec-industrial-zones', sectionId: 'industrial-segmentation' }],
+  'computer/security/25': [{ type: 'sec-mobile-trust', sectionId: 'mobile-security' }],
+  'computer/security/26': [{ type: 'sec-data-lifecycle', sectionId: 'data-security' }],
 };
 
 const templateHtml = read('src/template.html');
@@ -107,11 +131,9 @@ const bundleMembership = {
   macroFin: new Set(['is-lm', 'ad-as', 'phillips', 'trilemma', 'bond', 'multiplier', 'deductible', 'liability-timeline']),
   static: new Set(['money-layers', 'financing-flow', 'bill-chain', 'bank-balance', 'basel-pillars', 'proximate-cause', 'contract-timeline', 'pension-pyramid', 'life-interest']),
   extra: new Set(['tu-mu', 'lac-envelope', 'prisoners-matrix', 'lorenz-gini', 'labour-supply', 'externality', 'keynes-cross', 'lm-regions', 'solow', 'bop-structure', 'repression-gap', 'risk-matrix']),
-  security: new Set([
-    'sec-cia-layers', 'sec-hybrid-crypto', 'sec-transmission-crypto', 'sec-signature-pki',
-    'sec-defense-topology', 'sec-dmz-policy', 'sec-chmod-calc', 'sec-information-flow',
-    'sec-incident-response', 'sec-vulnerability-cycle', 'sec-data-lifecycle',
-  ]),
+  security: new Set(Object.entries(visualsMap)
+    .filter(([key]) => key.startsWith('computer/security/'))
+    .flatMap(([, visuals]) => visuals.map(visual => visual.type))),
 };
 
 const siteConfig = readJson('courses/site.json');
@@ -143,13 +165,17 @@ function publishQuestions(questions) {
       const host = new URL(source[field]).hostname.replace(/\.$/, '');
       if (host === 'ruankaoba.com' || host.endsWith('.ruankaoba.com')) delete source[field];
     }
+    if (/^(?:课程教材与本节|《信息安全工程师 .*试题分析与解答》)/.test(source.basis || '')) {
+      delete source.basis;
+      delete source.basisUrl;
+    }
     return { ...question, source };
   });
 }
 
 function renderPage(relHtmlPath, pageType, payload, visuals = []) {
   const rootPrefix = rootPrefixFor(relHtmlPath);
-  const securityVersion = pageType === 'chapter' && payload.course.route === 'computer/security' ? '?v=security-practice-3' : '';
+  const securityVersion = pageType === 'chapter' && payload.course.route === 'computer/security' ? '?v=security-26' : '';
   const inlineTemplates = visuals
     .filter(v => diagramTemplates[v.type])
     .map(v => `<template data-visual-template="${v.type}">${diagramTemplates[v.type]}</template>`)
@@ -169,6 +195,7 @@ function renderPage(relHtmlPath, pageType, payload, visuals = []) {
     ? templateHtml.replace(/assets\/(styles\.css|quiz\.js|app\.js)"/g, `assets/$1${securityVersion}"`)
     : templateHtml;
   return template
+    .replace('assets/app.js"', 'assets/app.js?v=chapter-groups-1"')
     .replaceAll('<!--ROOT-->', rootPrefix)
     .replaceAll('<!--REPO_URL-->', siteConfig.repoUrl)
     .replace('<body>', `<body data-page="${pageType}" data-root="${rootPrefix}">`)

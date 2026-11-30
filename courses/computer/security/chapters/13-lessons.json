@@ -1,0 +1,73 @@
+{
+  "title": "网络安全漏洞防护技术原理与应用",
+  "subtitle": "漏洞识别、影响评估与修复验证 · 资产、配置与漏洞核查工具 · 漏洞处置优先级与修复验证",
+  "sections": [
+    {
+      "id": "vulnerability-management",
+      "title": "漏洞识别、影响评估与修复验证",
+      "summary": "把漏洞编号、严重程度和组织修复优先级区分开。",
+      "bodyHtml": "<p>漏洞可来自代码、配置、依赖组件、默认设置和运维流程。漏洞管理按资产识别、受权检查、结果确认、风险排序、修复或缓解、复测及关闭追踪。扫描结果需要与版本、配置、业务暴露面和可观测证据交叉验证。</p><table><thead><tr><th>术语</th><th>用途</th></tr></thead><tbody><tr><td>CVE</td><td>为已记录的漏洞提供通用编号</td></tr><tr><td>CVSS</td><td>描述漏洞技术严重度，阅读分值时确认版本与向量</td></tr><tr><td>CNVD/CNNVD</td><td>我国常见的漏洞共享与信息平台</td></tr><tr><td>修复优先级</td><td>结合可达性、在野利用和业务影响排定</td></tr></tbody></table><p>修复可通过补丁、下线受影响功能、隔离、配置变更或临时控制。记下资产、影响范围、责任人、时限和复测证据。</p><h4>区分标识、严重度与处置优先级</h4><p>CVE 是公开漏洞标识，CNVD、CNNVD 为国内漏洞信息渠道。CVSS 描述技术严重度。企业优先级还应考虑实际部署版本、影响范围、联网暴露、现有缓解以及业务中断代价。组件清单、供应商公告、本地配置与变更记录共同支持受影响判定。</p><h4>从发现到复测关闭</h4><p>建立资产和负责人清单，核对发现结果和适用版本，创建工单。无法马上升级时，可按业务条件减少可访问范围或停用脆弱组件，记录临时措施有效期。在验证环境测试升级与回退，按窗口灰度上线，再检查漏洞条件已消除、服务正常及补偿措施状态。报告流程见第 01 章法规。扫描结果按规则和证据确认，生产环境影响应在检测前评估。</p>",
+      "keyTakeaway": "先核定是否受影响，再根据暴露与业务影响排序，修复后要复测。",
+      "example": "同一个漏洞在互联网网关与离线测试设备上可有不同的修复优先级。",
+      "pitfall": "漏洞扫描能提示可疑项，单凭版本匹配不能断言漏洞已可被触发。"
+    },
+    {
+      "id": "vulnerability-tools",
+      "title": "资产、配置与漏洞核查工具",
+      "summary": "认识不同工具的输出与证据边界。",
+      "bodyHtml": "<h4>常见工具与治理用途</h4><table><thead><tr><th scope=\"col\">用途</th><th scope=\"col\">常见工具</th><th scope=\"col\">结果如何验证</th></tr></thead><tbody><tr><td>资产和服务清点</td><td>Nmap；SuperScan 或 X-Scan 是早期常见工具</td><td>按资产清单、服务监听和接入策略核实范围</td></tr><tr><td>漏洞与配置核查</td><td>Nessus、Greenbone/OpenVAS；COPS、Tiger 和 MBSA 属于早期主机核查工具</td><td>确认组件、受影响条件、补丁与补偿控制。OpenVAS 属于开源生态，当前 Nessus 按其产品许可使用</td></tr><tr><td>报文与日志取证</td><td>Wireshark、tcpdump、libpcap；dsniff 是早期工具集合</td><td>审查采集范围、协议解析、数据留存和误判</td></tr><tr><td>凭据强度与受控评估</td><td>John the Ripper、L0phtCrack 用于口令强度审计；Metasploit、BackTrack 是安全评估框架或发行环境的例子</td><td>分辨工具目的、证据类型和授权边界，审计结论回到口令策略或配置整改</td></tr><tr><td>远程访问与连接核查</td><td>冰河、灰鸽子、NetSpy 是早期远程控制样本的常见例子，Netcat 是通用网络诊断工具</td><td>根据可执行文件身份、监听清单和使用审批区分正常软件与未授权控制</td></tr></tbody></table><h4>比较扫描器、服务平台和缓解网关</h4><p>扫描器按核查范围、支持的组件、识别准确性和业务影响验收。漏洞服务平台负责登记、协调报告和跟踪响应。网关外层规则或虚拟补丁可以临时减轻暴露，应记录覆盖和时限，并验证正式修复。</p>",
+      "keyTakeaway": "把版本、暴露条件和补丁公告联合判断。",
+      "example": "同版本的组件若没有启用受影响功能，可记录条件并复核。",
+      "pitfall": "扫描告警不足以单独确认生产影响。"
+    },
+    {
+      "id": "vulnerability-priority",
+      "title": "漏洞处置优先级与修复验证",
+      "summary": "区分漏洞披露、严重度与资产风险。",
+      "keyTakeaway": "排序需同时考虑攻击面、业务关键性和补偿控制。",
+      "example": "对外入口优先采取缓解，再安排补丁和复测。",
+      "pitfall": "业务影响不同的资产不必沿用同一个优先级。",
+      "bodyHtml": "<h4>做完修复还需复核</h4><p>逐项记录受影响版本、所有者、截止时间与复测证据。无法及时修复时，记录隔离或配置缓解的覆盖范围和复查期限。关闭工单前验证正式补丁已经生效。</p>"
+    }
+  ],
+  "mindmap": [
+    {
+      "label": "漏洞识别、影响评估与修复验证",
+      "target": "vulnerability-management",
+      "children": [
+        {
+          "label": "区分标识、严重度与处置优先级",
+          "target": "vulnerability-management"
+        },
+        {
+          "label": "从发现到复测关闭",
+          "target": "vulnerability-management"
+        }
+      ]
+    },
+    {
+      "label": "资产、配置与漏洞核查工具",
+      "target": "vulnerability-tools",
+      "children": [
+        {
+          "label": "常见工具与治理用途",
+          "target": "vulnerability-tools"
+        },
+        {
+          "label": "比较扫描器、服务平台和缓解网关",
+          "target": "vulnerability-tools"
+        }
+      ]
+    },
+    {
+      "label": "漏洞处置优先级与修复验证",
+      "target": "vulnerability-priority",
+      "children": [
+        {
+          "label": "做完修复还需复核",
+          "target": "vulnerability-priority"
+        }
+      ]
+    }
+  ]
+}

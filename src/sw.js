@@ -7,7 +7,7 @@ self.addEventListener('install', event => {
       './',
       './index.html',
       './assets/styles.css',
-      './assets/app.js',
+      './assets/app.js?v=chapter-groups-1',
       './assets/quiz.js',
       './manifest.webmanifest',
     ]).catch(() => {}))

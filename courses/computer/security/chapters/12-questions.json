@@ -1,0 +1,379 @@
+[
+  {
+    "id": "rkb-e189e615bda9541e9b2d4a75fb717c40",
+    "group": "网络安全审计与日志保护 · 历年真题",
+    "conceptId": "security-audit",
+    "type": "single",
+    "stem": "一条传统文本型系统日志应能识别什么时候、哪台主机、哪个子系统发生了什么。哪组字段满足要求？",
+    "options": {
+      "A": "用户名、时区、端口、备注",
+      "B": "时间、主机名、生成消息的子系统、消息正文",
+      "C": "主机名、消息、备注、行尾",
+      "D": "时间、用户名、文件后缀、备注"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "四个字段提供时间线、来源和事件本身。不同日志格式还可能包含其他结构化字段。",
+    "source": {
+      "date": "2022-11",
+      "number": "63",
+      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/e189e615bda9541e9b2d4a75fb717c40",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 1
+  },
+  {
+    "id": "rkb-c2e09cc4c51a2ee41a4e5d55a3f5eb3a",
+    "group": "审计证据与堡垒机 · 历年真题",
+    "conceptId": "audit-evidence",
+    "type": "single",
+    "stem": "审计数据留存时，哪种措施会削弱日志安全性？",
+    "options": {
+      "A": "允许被审计账户修改原始日志",
+      "B": "校验日志完整性",
+      "C": "限制访问范围",
+      "D": "异地保留副本"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "审计原件应单独受控，相关被审计账号无权改写。",
+    "source": {
+      "date": "2022-11",
+      "number": "48",
+      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/c2e09cc4c51a2ee41a4e5d55a3f5eb3a",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 2
+  },
+  {
+    "id": "rkb-98d840f671906958ce12d0332a411bc3",
+    "group": "网络安全审计与日志保护 · 历年真题",
+    "conceptId": "security-audit",
+    "type": "single",
+    "stem": "以下哪项更适合由漏洞管理扫描确认，而非把 NIDS 的告警作为直接证明？",
+    "options": {
+      "A": "网络连接模式突然发生变化",
+      "B": "报文出现已知流量特征",
+      "C": "检测点观察到可疑通信",
+      "D": "某主机是否安装了缺失特定补丁的版本"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "探针能发现经过它的行为，但无法直接证明主机所有组件的版本和补丁状态。",
+    "source": {
+      "date": "2022-11",
+      "number": "49",
+      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/98d840f671906958ce12d0332a411bc3",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 3
+  },
+  {
+    "id": "rkb-3981cd278299cbff9dd46db021a4bda8",
+    "group": "网络安全审计与日志保护 · 历年真题",
+    "conceptId": "security-audit",
+    "type": "single",
+    "stem": "GB 17859 历史五级中，第一级对应哪个名称？",
+    "options": {
+      "A": "安全标记保护级",
+      "B": "结构化保护级",
+      "C": "用户自主保护级",
+      "D": "系统审计保护级"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "第一级以自主保护为基础，自第二级起名称强调系统审计。",
+    "source": {
+      "date": "2022-11",
+      "number": "46",
+      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/3981cd278299cbff9dd46db021a4bda8",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 4
+  },
+  {
+    "id": "rkb-85636bf9e64649bddecd97c25f8ce32e",
+    "group": "网络安全审计与日志保护 · 历年真题",
+    "conceptId": "security-audit",
+    "type": "case",
+    "stem": "服务器审计发现大量失败登录。日志归档名使用 Windows 原生扩展名，事件 ID 为 4625，抓包发现对远程桌面服务的 TLS 连接。",
+    "prompts": [
+      "应查看哪类 Windows 日志？",
+      "原生日志归档的扩展名是什么？",
+      "哪个 Windows 管理工具负责查看这些事件？",
+      "4625 对应什么现象？",
+      "远程桌面常用什么端口？",
+      "如何让抓包视图只显示与该端口有关的数据？",
+      "TLS 握手哪个阶段处理证书？",
+      "持续异常登录可以归入哪类事件？",
+      "攻击若耗尽服务资源，影响哪个基本属性？"
+    ],
+    "explanationSupplement": "核对安全日志和 .evtx 文件。用事件查看器关联 4625 登录失败与账号、来源、时间；远程桌面默认 3389，按端口过滤。证书属于认证握手；关联日志判定网络攻击，资源耗尽影响可用性。",
+    "source": {
+      "date": "2022-11",
+      "number": "3-11",
+      "url": "https://www.ruankaoba.com/paper/paperId/a3dd2e06d897109268c3160478ff6f85/chiefId/85636bf9e64649bddecd97c25f8ce32e",
+      "basis": "课程教材与本节所列资料"
+    },
+    "material": {
+      "headers": [
+        "证据",
+        "已知特征"
+      ],
+      "rows": [
+        [
+          "登录审计",
+          "事件 ID 4625；连续失败"
+        ],
+        [
+          "网络观察",
+          "远程桌面服务；TLS"
+        ],
+        [
+          "影响",
+          "需结合重复频率和服务可用性判断"
+        ]
+      ]
+    },
+    "number": 5
+  },
+  {
+    "id": "rkb-9736f28c6504f7169177adbc77e8f4e2",
+    "group": "审计证据与堡垒机 · 历年真题",
+    "conceptId": "audit-evidence",
+    "type": "single",
+    "stem": "审计经典 FTP 文件传输时，首先应识别什么协议？",
+    "options": {
+      "A": "FTP",
+      "B": "SMTP",
+      "C": "Telnet",
+      "D": "DHCP"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "FTP 服务传送文件；SMTP 发送邮件，Telnet 用作远程会话。",
+    "source": {
+      "date": "2021-11",
+      "number": "47",
+      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/9736f28c6504f7169177adbc77e8f4e2",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 6
+  },
+  {
+    "id": "rkb-77892bf5685aace12d0fe414df34e8ec",
+    "group": "审计证据与堡垒机 · 历年真题",
+    "conceptId": "audit-evidence",
+    "type": "single",
+    "stem": "审计员、安全员与操作员分离时，哪项安排破坏职责分离？",
+    "options": {
+      "A": "审计员查核安全事件",
+      "B": "操作员可清除与自己有关的独立审计日志",
+      "C": "操作员按工单执行业务",
+      "D": "安全员维护授权规则"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "独立审计记录应由受控审计权限管理。",
+    "source": {
+      "date": "2021-11",
+      "number": "46",
+      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/77892bf5685aace12d0fe414df34e8ec",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 7
+  },
+  {
+    "id": "rkb-dcd6dabdcbc2d4f2315043933f94ea92",
+    "group": "审计证据与堡垒机 · 历年真题",
+    "conceptId": "audit-evidence",
+    "type": "single",
+    "stem": "在 SMTP 事务中，通知服务器接下来发送邮件内容的命令是什么？",
+    "options": {
+      "A": "HELO",
+      "B": "RCPT TO",
+      "C": "DATA",
+      "D": "QUIT"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "DATA 阶段提交邮件头和正文；RCPT TO 指定收件人。",
+    "source": {
+      "date": "2020-11",
+      "number": "28",
+      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/dcd6dabdcbc2d4f2315043933f94ea92",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 8
+  },
+  {
+    "id": "rkb-fdaac18c83a3796f4df16ab819b721b6",
+    "group": "网络安全审计与日志保护 · 历年真题",
+    "conceptId": "security-audit",
+    "type": "single",
+    "stem": "多个组件先后发生异常，调查员如何找出它们之间的时间与因果联系？",
+    "options": {
+      "A": "按统一时钟做跨组件日志关联",
+      "B": "删除最早记录",
+      "C": "逐个系统只看单条告警",
+      "D": "按数据库密码长度排序"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "时间线和事件关联支持多组件事件调查。",
+    "source": {
+      "date": "2019-05",
+      "number": "38",
+      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/fdaac18c83a3796f4df16ab819b721b6",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 9
+  },
+  {
+    "id": "rkb-23c9b73e929d23cebeda62cf6cbbbf87",
+    "group": "审计证据与堡垒机 · 历年真题",
+    "conceptId": "audit-evidence",
+    "type": "single",
+    "stem": "传统 SMTP 事务中，可发送客户端主机标识启动会话的命令是哪个？",
+    "options": {
+      "A": "DATA",
+      "B": "QUIT",
+      "C": "RCPT TO",
+      "D": "HELO"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "HELO 标识 SMTP 客户端，扩展 SMTP 常用 EHLO。",
+    "source": {
+      "date": "2019-05",
+      "number": "28",
+      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/23c9b73e929d23cebeda62cf6cbbbf87",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 10
+  },
+  {
+    "id": "rkb-35dd11321de05b9f1c3274eeea5f0229",
+    "group": "网络安全审计与日志保护 · 历年真题",
+    "conceptId": "security-audit",
+    "type": "single",
+    "stem": "按 GB 17859-1999，哪个级别要求可信计算基满足访问监控器的条件？",
+    "source": {
+      "date": "2020-11",
+      "number": "48",
+      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/35dd11321de05b9f1c3274eeea5f0229",
+      "basis": "GB 17859-1999 第 4.5 条",
+      "basisUrl": "https://zjic.zj.gov.cn/ywdh/szfg/202104/P020220711448085717700.pdf"
+    },
+    "number": 11,
+    "options": {
+      "A": "系统审计保护级",
+      "B": "安全标记保护级",
+      "C": "结构化保护级",
+      "D": "访问验证保护级"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "访问验证保护级对作为访问监控器的可信计算基提出抗篡改、始终调用和可验证等要求。"
+  },
+  {
+    "id": "rkb-2779526aeffbcc3a95472fa0629257ad",
+    "group": "网络安全审计与日志保护 · 历年真题",
+    "conceptId": "security-audit",
+    "type": "single",
+    "stem": "操作系统审计从获取事件到告警的主要组件，哪组覆盖完整？",
+    "source": {
+      "date": "2018-05",
+      "number": "45",
+      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/2779526aeffbcc3a95472fa0629257ad",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 12,
+    "options": {
+      "A": "挖掘、记录查询、分析报警",
+      "B": "特征提取、特征匹配、报警",
+      "C": "事件收集过滤、记录查询、分析响应报警",
+      "D": "日志采集挖掘、事件记录、报警"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "通用审计流程涵盖采集与过滤、持久存储与查询、分析和后续处置。"
+  },
+  {
+    "id": "rkb-d2734f0012811c5fb328fea9e0f80533",
+    "group": "网络安全审计与日志保护 · 历年真题",
+    "conceptId": "security-audit",
+    "type": "single",
+    "stem": "操作系统审计需要哪一组职能才能从事件产生走到响应？",
+    "source": {
+      "date": "2017-05",
+      "number": "40",
+      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/d2734f0012811c5fb328fea9e0f80533",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 13,
+    "options": {
+      "A": "采集与过滤、记录与查询、分析与告警",
+      "B": "挖掘、记录、通知",
+      "C": "采集与挖掘、记录、只做告警",
+      "D": "特征提取、模式匹配、发出报警"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "应能取得事件、可靠留存和调阅，再分析、告警及响应。"
+  },
+  {
+    "id": "rkb-8f2456ef7e3d4710b5306a29bda5fcb8",
+    "group": "网络安全审计与日志保护 · 历年真题",
+    "conceptId": "security-audit",
+    "type": "single",
+    "stem": "每天检查既有日志并发现违背策略的事件，主要属于哪类控制？",
+    "source": {
+      "date": "2017-05",
+      "number": "21",
+      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/8f2456ef7e3d4710b5306a29bda5fcb8",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 14,
+    "options": {
+      "A": "预防性",
+      "B": "检测性",
+      "C": "威慑性",
+      "D": "纠正性"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "日志审计帮助找出已经发生的操作或问题，额外处置才属于纠正。"
+  },
+  {
+    "id": "sec-extra-security-audit",
+    "type": "single",
+    "stem": "审计平台要证明日志未被被审计人员删除或改写。哪项方案最直接？",
+    "options": {
+      "A": "只记录设备型号",
+      "B": "将日志持续发送到受控仓库并校验完整性",
+      "C": "让各运维员保管自己的唯一副本",
+      "D": "事件发生后统一覆盖日志"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "独立存储、访问控制与完整性校验使证据可追溯。",
+    "group": "网络安全审计与日志保护",
+    "conceptId": "security-audit",
+    "number": 15
+  }
+]

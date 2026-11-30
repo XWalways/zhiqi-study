@@ -1,0 +1,69 @@
+{
+  "title": "网站安全需求分析与安全保护工程",
+  "subtitle": "Web 应用安全、缓冲区溢出与 WAF · 网络服务器架构与常见端口加固 · 网站的分层部署与监测",
+  "sections": [
+    {
+      "id": "web-security",
+      "title": "Web 应用安全、缓冲区溢出与 WAF",
+      "summary": "掌握 SQL 注入与 XSS 的成因和根治方案，理解缓冲区溢出原理、WAF 与防病毒网关职责。",
+      "bodyHtml": "<p>随着业务全面 Web 化，应用层漏洞已成为最主要的外部入侵入口：</p><ul><li><strong>SQL 注入（SQL Injection）</strong>：因后端直接将未经校验的用户输入拼接进 SQL 语句，导致输入内容被数据库当作 SQL 指令执行（如经典判断/报错探测或 <code>' OR '1'='1</code>），可造成拖库、篡改数据甚至执行系统命令。<strong>根治手段</strong>：<mark>使用参数化查询（预编译语句 PreparedStatement）</mark>、合理使用存储过程、严格输入白名单校验与数据库最小权限。</li><li><strong>XSS（跨站脚本）</strong>：恶意脚本（JavaScript）被注入网页并在其他用户浏览器中执行（分反射型、存储型、DOM 型），常用于窃取用户会话 Cookie 或伪造页面操作。<strong>防护手段</strong>：对输出到 HTML/JS 的内容做严格转义编码、启用 CSP 内容安全策略，并为敏感 Cookie 设置 <mark>HttpOnly</mark> 属性禁止前端脚本读取。</li><li><strong>缓冲区溢出（Buffer Overflow）</strong>：程序（尤其是 C/C++）向固定长度内存缓冲区写入超长数据时未做边界检查，覆盖相邻栈帧或函数返回地址，从而劫持程序执行流。防护依靠安全边界函数、堆栈不可执行（DEP/NX）与地址空间随机化（ASLR）。</li><li><strong>WAF 与防病毒网关</strong>：<strong>WAF（Web 应用防火墙）</strong>专门工作在<strong>应用层</strong>，深度解析 HTTP/HTTPS 请求，精准拦截 SQL 注入、XSS、Webshell 上传与暴力破解；<strong>防病毒网关</strong>则在网络出口实时查杀 <code>HTTP / FTP / SMTP / IMAP</code> 等明文传输协议中的恶意附件与病毒。</li></ul><pre><code class=\"language-sql\">-- 危险写法：字符串直接拼接（存在 SQL 注入隐患）\nSELECT * FROM users WHERE name = '\" + userInput + \"';\n\n-- 安全写法：参数化查询 / 预编译占位符（将代码与数据彻底隔离）\nSELECT * FROM users WHERE name = ?;</code></pre><p>Web 加固包括参数化查询、按上下文编码输出、跨站请求防护、服务端鉴权、组件补丁、日志与监测。Apache/IIS 使用最小服务权限和最小模块集，反向代理和 WAF 提供附加监测与策略。历史题可依据出题版本记忆 OWASP Top 10；OWASP 已发布 2025 版，分类和顺序随版本变化。</p><p><a href=\"https://top10.owasp.org/\">OWASP Top 10</a></p><h4>按输入、输出和访问状态选择防护</h4><table><thead><tr><th scope=\"col\">问题</th><th scope=\"col\">主要防护</th><th scope=\"col\">验证材料</th></tr></thead><tbody><tr><td>SQL 注入</td><td>参数化查询、授权范围最小化，动态标识符用允许列表</td><td>数据访问层与数据库账号权限</td></tr><tr><td>XSS</td><td>按 HTML、属性、URL 或脚本等上下文编码，富文本严格清洗，以 CSP 补充</td><td>模板和浏览器策略</td></tr><tr><td>CSRF</td><td>对有副作用的请求校验令牌或来源，设置适当的 SameSite Cookie</td><td>请求方法、令牌范围和会话设计</td></tr><tr><td>不安全文件上传</td><td>核验类型和大小，存放在隔离位置且禁止执行</td><td>上传服务配置和对象存储权限</td></tr><tr><td>越权读写</td><td>每次按用户、动作和资源做服务端授权</td><td>同类对象不同所有者、低权限角色和审计记录</td></tr></tbody></table><p>结合业务划分开发、部署、运行控制。最低基线包括安全的依赖升级、私密配置管理、安全头部、错误输出控制、会话生命周期和恢复演练。反向代理或 WAF 提供补充监测与过滤，应用代码仍承担根因修复。</p>",
+      "keyTakeaway": "防 SQL 注入首选「参数化预编译」；防 XSS 窃取 Cookie 靠「输出转义 + HttpOnly」；WAF 专守 Web 应用层。",
+      "pitfall": "真题易错辨析：SQL 注入作用于后端数据库（可拖库、改数据、甚至借助 xp_cmdshell 等拿服务器权限），它本身不会直接在受害者浏览器端弹出 XSS 脚本弹窗——那是 XSS 跨站脚本的典型危害。",
+      "example": "将登录态会话标识写入 Cookie 时加上 Set-Cookie: sid=xxx; HttpOnly; Secure，即便页面不慎存在 XSS 漏洞，恶意脚本也无法通过 document.cookie 读走会话凭证。"
+    },
+    {
+      "id": "server-hardening",
+      "title": "网络服务器架构与常见端口加固",
+      "summary": "熟悉 IIS 与 LAMP 架构，牢记常见服务默认端口及 FTP 明文/匿名访问等典型风险。",
+      "bodyHtml": "<p>常见 Web 与网络服务部署组合包括 Windows 平台的 <strong>IIS</strong> 与开源生态的 <strong>LAMP</strong>（Linux + Apache + MySQL + PHP）。服务器加固首要原则是最小化暴露面并替换不安全明文协议：</p><table><thead><tr><th>协议 / 服务</th><th>默认端口</th><th>典型安全隐患与加固建议</th></tr></thead><tbody><tr><td><strong>HTTP / HTTPS</strong></td><td>80 / 443</td><td>HTTP 全程明文易遭窃听篡改，应强制跳转 HTTPS（TLS 1.2/1.3）</td></tr><tr><td><strong>FTP</strong></td><td><strong>21（控制）</strong> / 20（数据）</td><td>默认<strong>明文传输</strong>账号口令与文件，且若误开 <code>anonymous</code> 匿名登录会导致文件任意下载或上传；应改用 <strong>SFTP / FTPS</strong></td></tr><tr><td><strong>SSH</strong></td><td>22</td><td>替代明文 Telnet（23 端口）；加固应禁止 root 直接口令登录、改用公钥认证并限制源 IP</td></tr><tr><td><strong>DNS</strong></td><td>53（UDP/TCP）</td><td>防范 DNS 区域传送泄露与缓存投毒</td></tr><tr><td><strong>SMTP / POP3 / IMAP</strong></td><td>25 / 110 / 143</td><td>邮件收发协议，生产环境应启用加密端口（SMTPS/IMAPS）防凭证泄露</td></tr></tbody></table><p>Apache、Nginx 和 IIS 的共同加固步骤是减少不必要模块，收敛监听与管理接口，定期更新，按业务最小权限设置目录，并保留可核验的安全日志。反向代理终止 TLS 后，与上游的链路仍应按信任边界保护。</p><h4>把加固做成可审核的变更</h4><p>盘点系统版本、服务、运行身份、外部依赖和已开放端口，建立可回退的基线。停用不需要的服务和样例内容，使用低权限服务账号和专用密钥，限制目录可写范围。Apache 与 IIS 都需分别核验 TLS、虚拟主机或站点边界、模块和目录授权。SFTP 由 SSH 提供，FTPS 是用 TLS 保护 FTP。</p><h4>在变更窗口验收</h4><p>以灰度方式更新兼容性敏感的主机，再检查登录、关键接口、监测项和备份恢复。对过期版本设定迁移期限。临时例外记录适用范围、审批人、补偿措施和到期日。配置前确认操作系统与服务版本。</p>",
+      "keyTakeaway": "FTP（21）和 Telnet（23）、HTTP（80）都是明文协议；FTP 还要特别留意关闭 anonymous 匿名访问。",
+      "pitfall": "不要以为 FTP 只用 21 端口——21 是控制连接端口，20 是主动模式下的数据传输端口。",
+      "example": "安全基线核查发现某文件服务器开放了 21 端口且允许 anonymous 匿名上传，应立即关闭匿名登录并将服务迁移至基于 SSH 的 SFTP（22 端口）。"
+    },
+    {
+      "id": "web-protection-design",
+      "title": "网站的分层部署与监测",
+      "summary": "将入口、应用、数据与运维分区。",
+      "keyTakeaway": "代理、WAF、应用鉴权和数据权限在不同信任边界生效。",
+      "example": "政务入口只把必要路径交给后端，管理操作走独立通道。",
+      "pitfall": "边界代理和应用自身的输入检查都需要验收。",
+      "bodyHtml": "<h4>网站工程中的证据</h4><p>检查公开入口、源站访问限制、配置版本、日志、证书轮换和恢复演练。高风险操作结合多因素认证、最小授权和事后审计。</p><p>边界流量参考 <a href=\"./08.html#dmz-architecture\">DMZ 与边界策略</a>。</p>"
+    }
+  ],
+  "mindmap": [
+    {
+      "label": "Web 应用安全、缓冲区溢出与 WAF",
+      "target": "web-security",
+      "children": [
+        {
+          "label": "按输入、输出和访问状态选择防护",
+          "target": "web-security"
+        }
+      ]
+    },
+    {
+      "label": "网络服务器架构与常见端口加固",
+      "target": "server-hardening",
+      "children": [
+        {
+          "label": "把加固做成可审核的变更",
+          "target": "server-hardening"
+        },
+        {
+          "label": "在变更窗口验收",
+          "target": "server-hardening"
+        }
+      ]
+    },
+    {
+      "label": "网站的分层部署与监测",
+      "target": "web-protection-design",
+      "children": [
+        {
+          "label": "网站工程中的证据",
+          "target": "web-protection-design"
+        }
+      ]
+    }
+  ]
+}

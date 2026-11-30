@@ -1,0 +1,89 @@
+{
+  "title": "操作系统安全保护",
+  "subtitle": "Windows 系统安全与域管理 · Linux 目录结构、文件权限与常用安全命令 · 系统安全基线与上线核查",
+  "sections": [
+    {
+      "id": "windows-security",
+      "title": "Windows 系统安全与域管理",
+      "summary": "掌握活动目录 AD、账户分类与锁定策略、NTFS 权限及注册表/组策略常用管理命令。",
+      "bodyHtml": "<p>企业内网大量终端与服务器运行 Windows 系统，其集中安全管理核心是<strong>域（Domain）与活动目录（Active Directory, AD）</strong>。账户分为本地账户、域账户与组账户，安全配置重点如下：</p><ul><li><strong>账号口令与锁定策略</strong>：开启<mark>账户锁定策略</mark>（如连续输错 5 次锁定 15 分钟）可有效抵御在线暴力破解；岗位交接或运维人员离职时，必须<strong>立即修改交接账号口令或禁用离职账号</strong>；遵循最小权限原则，日常办公不使用 Administrator 特权账户。</li><li><strong>NTFS 权限与磁盘配额</strong>：NTFS 文件系统支持精细的自主访问控制（DAC）列表，当用户同属多个组时权限取<strong>累加</strong>，实际授权按 DACL 中条目顺序和请求权限判定；配合<strong>磁盘配额</strong>可防止个别用户写满磁盘引发系统拒绝服务。</li><li><strong>系统补丁与高频管理工具</strong>：操作系统存在安全漏洞时，最根本的修复方式是及时安装官方安全补丁。牢记三个高频命令行/运行工具：</li></ul><pre><code class=\"language-powershell\"># Windows 安全管理高频命令与工具\nnet user student * /add      # 创建演示用户，由系统交互提示输入口令\nregedit.exe                  # 打开「注册表编辑器」（修改底层系统配置）\ngpedit.msc                   # 打开「本地组策略编辑器」（配置密码复杂度、账户锁定、审核策略）</code></pre><p>Windows 安全机制包括访问令牌、对象 ACL、审计策略与组策略。系统基线应覆盖服务、凭据、补丁、日志和远程管理。</p><h4>身份、进程权限与对象 ACL</h4><p>Windows 登录后为会话生成访问令牌，通常包含用户与组 SID、特权和完整性级别等。系统用令牌和对象安全描述符检查权限。DACL 判断允许的访问，SACL 配置需要审计的访问。文件共享场景要同时满足共享权限和 NTFS 权限。判断冲突要看请求权限以及 ACE 的显式、继承和实际顺序；基础题常假定规则采用规范顺序并考显式拒绝。</p><h4>加固要验证应用结果</h4><p>按职责分离本地、域和应用账号，及时清理过期管理员。配置账户策略、日志、主机防火墙、补丁、受信执行和备份。用普通用户和管理员分别验证登录与应用权限，从集中日志核实登录失败、服务安装和关键对象的访问记录。Windows 2000 的工具和界面用于理解历史机制，配置应在受支持的版本上验证。</p><h4>PowerShell 安全配置与验收</h4><p>先检查活动网络配置文件、防火墙和服务监听。审计以有效策略为准，域策略可以覆盖本地设置。</p><pre><code class=\"language-powershell\">Get-NetFirewallProfile -PolicyStore ActiveStore\nGet-NetFirewallRule -PolicyStore ActiveStore -Enabled True\nGet-NetTCPConnection -State Listen\nGet-LocalUser\nGet-HotFix\nGet-WinEvent -FilterHashtable @{LogName=&#x27;Security&#x27;; Id=4624,4625} -MaxEvents 20\nGet-WindowsOptionalFeature -Online -FeatureName SMB1Protocol</code></pre><p>示例开启所有配置文件防火墙，并启用被丢弃流量的日志；已配置好的环境先核对有效策略、日志路径及组策略。保留可用的管理路径。退役 SMBv1 前核对旧设备依赖，安排维护窗口。</p><pre><code class=\"language-powershell\">Set-NetFirewallProfile -Profile Domain,Private,Public -Enabled True -LogBlocked True\nDisable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol</code></pre><p>命令说明参见 <a href=\"https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/configure-with-command-line\">Windows 防火墙命令行管理</a>。</p><h4>把 Windows 安全对象和日志对起来</h4><p>SAM 保存本机账户安全信息，域账户由目录服务管理。LSASS 参与本地安全策略和认证，访问令牌表达登录主体和权限。安全审计应结合类别配置和对象的 SACL，例查 <code>auditpol /get /category:*</code>。常见的 4624、4625 分别记录成功和失败登录，调查时还要结合登录类型、账号、来源和时间。</p>",
+      "keyTakeaway": "访问令牌表达请求者身份与权限，DACL 控制访问，SACL 指定审计。创建策略后要从实际账号验证效果。",
+      "pitfall": "切勿把 regedit.exe（注册表编辑器）与 gpedit.msc（本地组策略编辑器）张冠李戴；net user 添加用户必须带 /add 参数。",
+      "example": "某部门新接手一台共用测试机，前任管理员调离后，第一步安全操作不是重装系统，而是立即重置管理员口令并核查是否存在多余隐藏账号。"
+    },
+    {
+      "id": "linux-security",
+      "title": "Linux 目录结构、文件权限与常用安全命令",
+      "summary": "熟记 /etc、/dev 等关键目录及网络配置文件，掌握 chmod 权限计算、iptables 防火墙与关机重启命令。",
+      "bodyHtml": "<p>Linux 采用单一根目录（<code>/</code>）的树形文件系统，一切皆文件。考试极常考查核心目录、网络配置文件与常用管理命令：</p><table><thead><tr><th>路径 / 命令</th><th>核心含义与高频考点</th></tr></thead><tbody><tr><td><code>/etc</code></td><td>存放系统与服务的<strong>配置文件</strong>（最常考目录）</td></tr><tr><td><code>/dev</code></td><td>存放<strong>硬件设备文件</strong>（如磁盘 <code>/dev/sda</code>、终端设备）</td></tr><tr><td><code>/bin</code> 与 <code>/sbin</code></td><td><code>/bin</code> 存所有用户可用的基本命令；<code>/sbin</code> 存<strong>超级用户（root）</strong>专用系统管理命令</td></tr><tr><td><code>/etc/hosts</code></td><td>本地静态<strong>IP 地址与主机名</strong>映射表（优先级通常高于 DNS）</td></tr><tr><td><code>/etc/services</code></td><td>记录网络<strong>服务名称与默认端口号/协议</strong>对应关系</td></tr><tr><td><code>/etc/resolv.conf</code></td><td>配置本机使用的 <strong>DNS 域名服务器</strong> IP 地址</td></tr><tr><td><code>/etc/hostname</code></td><td>保存当前系统的<strong>主机名</strong></td></tr></tbody></table><pre><code class=\"language-bash\"># Linux 高频安全与运维命令\nchmod 750 app.sh          # 权限计算：r=4, w=2, x=1 → 所有者 rwx(7), 属组 r-x(5), 其他 ---(0)\niptables -L -n            # 查看 Linux 内核防火墙（Netfilter）过滤规则\nhistory                   # 查看当前用户历史执行过的命令记录（审计排查常用）\nshutdown -r now           # 立即安全重启系统（等价于 reboot；关机为 shutdown -h now 或 halt）</code></pre><p>目录的 x 权限控制遍历，目录的读权限控制列出条目，目录写入通常还需遍历权限。SUID/SGID、粘滞位和 ACL 属于扩展约束；强化策略可结合强制访问控制。最小权限需要同时检查文件、进程运行身份、服务能力和管理授权。</p><h4>文件、目录与安全模块</h4><p>普通文件的 r/w/x 对应读取、写入、执行。目录的 r 列目录项，w 修改目录记录，x 允许穿过目录。即使文件自身有读权限，缺少父目录的 x 也无法循路径读取。共享目录的粘滞位可限制删除他人的文件。Unix 所有者、组、其他人权限之外，还可以配置文件 ACL。</p><h4>从身份到执行边界</h4><p>PAM 为支持它的服务组织认证、账户、密码和会话流程。sudo 以规则控制允许提升为谁、可执行什么，并记录行为。SELinux 用标签与策略约束访问，AppArmor 按配置文件约束程序，二者可补充传统文件权限。服务端同时检查监听范围、防火墙、认证日志、软件来源完整性和补丁。</p><h4>Linux 安全配置与验收</h4><p>核对实际启用的服务、账号、文件权限和远程入口，确定变更是否已由系统自动加载。发行版的 SSH 单元可能叫 <code>ssh.service</code> 或 <code>sshd.service</code>。</p><pre><code class=\"language-bash\">ss -lntup\nsystemctl list-unit-files --type=service --state=enabled\nstat -c &#x27;%A %a %U:%G %n&#x27; /etc/passwd /etc/shadow /etc/services\ngetent passwd\nsudo journalctl -u sshd -u ssh --since today\nsudo sshd -t</code></pre><table><thead><tr><th scope=\"col\">文件</th><th scope=\"col\">用途与安全判断</th></tr></thead><tbody><tr><td>/etc/passwd</td><td>账户元数据；许多发行版采用 root 属主和 0644，口令散列存放在独立受保护文件</td></tr><tr><td>/etc/shadow</td><td>口令散列和密码期限，避免非授权读写；常见 0600，也有按发行版和受控组设置的 0640 等基线</td></tr><tr><td>/etc/services</td><td>服务名与端口的静态映射，通常 root 属主、0644。它不代表端口当前已监听</td></tr><tr><td>/etc/inetd.conf</td><td>旧式 inetd 超级服务器配置，只在安装相应服务时存在；按发行版基线限制写权限和不必要的服务</td></tr></tbody></table><p>调整服务前检查依赖，测试新配置并留存恢复入口。普通服务以最小权限运行，口令与密钥分别撤销，管理账户保留独立审计。文件模式用 <code>stat</code> 核对，按当前系统规定修复；切勿对系统目录批量改权限。</p><h4>检查传统服务配置与当前生效项</h4><p>旧式 TCP Wrappers 用 <code>hosts.allow</code> 和 <code>hosts.deny</code> 约束明确支持该机制的服务。现代系统须按软件确认是否仍使用它，可从服务自身配置、监听地址和主机防火墙核对。文件权限可用 <code>getfacl</code> 检查扩展 ACL，在演示目录用 <code>chmod 750</code> 验证属主、同组与其他用户的差异，服务端配置修改后先用 <code>sshd -t</code> 等受支持的测试方式核对。</p>",
+      "keyTakeaway": "配置在 /etc，设备在 /dev；端口映射查 /etc/services，本地解析查 /etc/hosts，DNS 查 /etc/resolv.conf；权限 r=4、w=2、x=1。",
+      "pitfall": "区分 shutdown -r now（-r = reboot 重启）与 shutdown -h now（-h = halt 关机）；rm -rf 强制递归删除不可逆，运维须极其谨慎。",
+      "example": "给某敏感配置文件执行 chmod 600 secret.key（即 rw-------），确保只有文件所有者能读写，同组用户与其他任何用户均无权查看。"
+    },
+    {
+      "id": "os-security-baseline",
+      "title": "系统安全基线与上线核查",
+      "summary": "把账户、权限、审计、补丁、服务和恢复纳入基线。",
+      "keyTakeaway": "从实际生效状态验证配置。",
+      "example": "重启服务之前在验证环境检查配置，留下受控恢复入口。",
+      "pitfall": "本地策略的设置值可能被集中管理策略覆盖。",
+      "bodyHtml": "<h4>建立可验收的控制</h4><p>盘点批准的服务和启动项、管理账号、软件来源、权限边界、审计和安全更新。复核时观察实际监听、执行身份与日志。对国产操作系统同样按版本与维护条件验证。</p>"
+    }
+  ],
+  "mindmap": [
+    {
+      "label": "Windows 系统安全与域管理",
+      "target": "windows-security",
+      "children": [
+        {
+          "label": "身份、进程权限与对象 ACL",
+          "target": "windows-security"
+        },
+        {
+          "label": "加固要验证应用结果",
+          "target": "windows-security"
+        },
+        {
+          "label": "PowerShell 安全配置与验收",
+          "target": "windows-security"
+        },
+        {
+          "label": "把 Windows 安全对象和日志对起来",
+          "target": "windows-security"
+        }
+      ]
+    },
+    {
+      "label": "Linux 目录结构、文件权限与常用安全命令",
+      "target": "linux-security",
+      "children": [
+        {
+          "label": "文件、目录与安全模块",
+          "target": "linux-security"
+        },
+        {
+          "label": "从身份到执行边界",
+          "target": "linux-security"
+        },
+        {
+          "label": "Linux 安全配置与验收",
+          "target": "linux-security"
+        },
+        {
+          "label": "检查传统服务配置与当前生效项",
+          "target": "linux-security"
+        }
+      ]
+    },
+    {
+      "label": "系统安全基线与上线核查",
+      "target": "os-security-baseline",
+      "children": [
+        {
+          "label": "建立可验收的控制",
+          "target": "os-security-baseline"
+        }
+      ]
+    }
+  ]
+}

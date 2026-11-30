@@ -1,0 +1,866 @@
+[
+  {
+    "id": "sec-04-q02",
+    "number": 1,
+    "group": "恶意代码分类、典型事件与防护",
+    "type": "single",
+    "stem": "与传统计算机病毒相比，网络蠕虫（Worm）最显著的区别在于（　　）。",
+    "options": {
+      "A": "必须寄生在 Word 文档中才能传播",
+      "B": "不需要依附宿主文件，可作为独立程序利用网络漏洞自动复制扩散",
+      "C": "绝对不会消耗网络带宽和主机 CPU 资源",
+      "D": "只能在单机无网络环境下触发"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "病毒必须寄生在宿主程序或文档中依赖人工操作触发传播；蠕虫则是独立的恶意程序，可自动扫描漏洞并在网络中主动自我复制扩散。",
+    "optionExplanations": {
+      "A": "寄生在 Word 文档中属于宏病毒特征。",
+      "B": "独立运行与网络漏洞自传播是蠕虫的核心定义。",
+      "C": "蠕虫高速扫描扩散往往会严重拥堵网络带宽。",
+      "D": "蠕虫正是依赖网络实现快速传播。"
+    },
+    "conceptId": "malware-types"
+  },
+  {
+    "id": "sec-04-q03",
+    "number": 2,
+    "group": "典型恶意代码的时间、组件与影响",
+    "type": "single",
+    "stem": "经典的恶意代码 Macro.Melissa 主要感染 Microsoft Word 文档并通过邮件快速传播，按病毒分类它属于（　　）。",
+    "options": {
+      "A": "引导区病毒",
+      "B": "宏病毒",
+      "C": "硬件固件木马",
+      "D": "网络协议嗅探器"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "名称前缀 Macro 即表明它是利用办公软件（Word/Excel）宏语言编写的宏病毒，寄生在文档模板或数据文件中。",
+    "optionExplanations": {
+      "A": "引导区病毒寄生在磁盘主引导记录（MBR）。",
+      "B": "Macro.Melissa 是历史上极具代表性的 Word 宏病毒。",
+      "C": "并非烧录在主板固件中的木马。",
+      "D": "嗅探器用于网络监听抓包，并非文档寄生病毒。"
+    },
+    "conceptId": "malware-timeline"
+  },
+  {
+    "id": "sec-04-q04",
+    "number": 3,
+    "group": "恶意代码分类、典型事件与防护",
+    "type": "single",
+    "stem": "现代远控木马常采用「反向连接」机制（由内网受感染主机主动向外部控制端发起连接），其主要目的是（　　）。",
+    "options": {
+      "A": "提高本地硬盘读写速度",
+      "B": "绕过边界防火墙对外部主动入站连接的拦截策略",
+      "C": "协助管理员自动修复系统漏洞",
+      "D": "增强本地操作系统的加密强度"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "企业防火墙通常严格禁止外网主动访问内网，但对内网主动访问外网（如 80/443 端口）较为宽松；木马利用反向连接即可借助合法出站策略穿墙。",
+    "optionExplanations": {
+      "A": "与磁盘性能无关。",
+      "B": "准确揭示了反向连接穿透防火墙的原理。",
+      "C": "木马用于窃密和远控，而非修复漏洞。",
+      "D": "与增强系统加密无关。"
+    },
+    "conceptId": "malware-types"
+  },
+  {
+    "id": "sec-04-q05",
+    "number": 4,
+    "group": "恶意代码分类、典型事件与防护",
+    "type": "single",
+    "stem": "某段潜伏在业务系统中的恶意代码平时毫无异常，唯独在每年特定日期或某员工离职账号被删除时自动触发并清空核心表数据，这属于（　　）。",
+    "options": {
+      "A": "逻辑炸弹",
+      "B": "ARP 欺骗",
+      "C": "缓冲区溢出",
+      "D": "端口扫描"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "逻辑炸弹（Logic Bomb）是嵌入合法程序中的恶意代码段，在满足预设的时间、事件或逻辑条件时触发破坏行为。",
+    "optionExplanations": {
+      "A": "按预设条件潜伏触发，完全符合逻辑炸弹定义。",
+      "B": "ARP 欺骗属于局域网链路层地址欺骗。",
+      "C": "缓冲区溢出属于内存边界校验缺陷。",
+      "D": "端口扫描属于前期信息探测。"
+    },
+    "conceptId": "malware-types"
+  },
+  {
+    "id": "sec-04-q06",
+    "number": 5,
+    "group": "典型恶意代码的时间、组件与影响",
+    "type": "multiple",
+    "stem": "为了有效防范类似 WannaCry 勒索软件（利用 Windows SMB 漏洞传播并加密文件）的危害，下列措施中行之有效的有（　　）。",
+    "options": {
+      "A": "及时安装操作系统官方安全补丁（修复 SMB 漏洞）",
+      "B": "在防火墙与主机策略中关闭不必要的 445 等高危端口",
+      "C": "对重要业务数据定期实施离线、异地备份",
+      "D": "一旦中招立即向勒索方支付赎金并保持系统现状不打补丁"
+    },
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "explanationSupplement": "防范勒索软件须坚持「补漏洞 + 关端口 + 离线备份」三位一体；支付赎金不仅无法保证恢复数据，且不打补丁会导致二次感染。",
+    "optionExplanations": {
+      "A": "打补丁从根源封堵「永恒之蓝」等漏洞。",
+      "B": "封禁 445 端口可阻断 SMB 蠕虫横向扩散。",
+      "C": "离线备份是遭遇文件加密后最可靠的最后底线。",
+      "D": "支付赎金风险极高且不解决系统漏洞。"
+    },
+    "conceptId": "malware-timeline"
+  },
+  {
+    "id": "rkb-984230a392e0f6ef00f47e428354538a",
+    "group": "恶意代码分类、典型事件与防护 · 历年真题",
+    "conceptId": "malware-types",
+    "type": "single",
+    "stem": "以下哪一类恶意代码通常可自主从一台易受影响的主机传播到其他主机？",
+    "options": {
+      "A": "网络蠕虫",
+      "B": "纯文档诱饵",
+      "C": "单独的跟踪像素",
+      "D": "必须依赖宿主传播的文件型病毒"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "蠕虫显著特征是可独立复制传播。",
+    "source": {
+      "date": "2022-11",
+      "number": "53",
+      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/984230a392e0f6ef00f47e428354538a",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 6
+  },
+  {
+    "id": "rkb-7dbdb5fc1888f680b2455fa551987773",
+    "group": "恶意代码分类、典型事件与防护 · 历年真题",
+    "conceptId": "malware-types",
+    "type": "single",
+    "stem": "文件型病毒最典型的宿主是哪类文件？",
+    "options": {
+      "A": "未用的数据块",
+      "B": "可执行程序",
+      "C": "纯文本样式说明",
+      "D": "只读纸质记录"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "按题设分类，文件型病毒主要寄生在可执行文件等宿主。",
+    "source": {
+      "date": "2022-11",
+      "number": "54",
+      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/7dbdb5fc1888f680b2455fa551987773",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 7
+  },
+  {
+    "id": "rkb-0cc4d1d1da1fc595858ecfd3a8b6d360",
+    "group": "恶意代码分类、典型事件与防护 · 历年真题",
+    "conceptId": "malware-types",
+    "type": "single",
+    "stem": "一款软件外观正常，但隐藏控制行为。它最符合哪类恶意代码？",
+    "options": {
+      "A": "特洛伊木马",
+      "B": "仅限启动区的引导病毒",
+      "C": "完整性校验程序",
+      "D": "网络分层设备"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "木马以良性外观或其他掩盖方式承载恶意行为。",
+    "source": {
+      "date": "2022-11",
+      "number": "56",
+      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/0cc4d1d1da1fc595858ecfd3a8b6d360",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 8
+  },
+  {
+    "id": "rkb-2cc3023d0083eae225e4c636f7bdef0b",
+    "group": "恶意代码分类、典型事件与防护 · 历年真题",
+    "conceptId": "malware-types",
+    "type": "single",
+    "stem": "从依附位置看，“磁盘杀手”典型归为哪类病毒？",
+    "options": {
+      "A": "数据加密标准",
+      "B": "引导型病毒",
+      "C": "文档宏病毒",
+      "D": "纯网络路由故障"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "引导型病毒重点影响启动区或相关引导机制。",
+    "source": {
+      "date": "2021-11",
+      "number": "50",
+      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/2cc3023d0083eae225e4c636f7bdef0b",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 9
+  },
+  {
+    "id": "rkb-799e9324cc9f4321ed49aa1df3e4a83e",
+    "group": "恶意代码分类、典型事件与防护 · 历年真题",
+    "conceptId": "malware-types",
+    "type": "single",
+    "stem": "以下哪个术语描述凭据猜测方法，本身并不代表僵尸程序触达和感染新终端的传播载体？",
+    "options": {
+      "A": "字典攻击",
+      "B": "含恶意内容的网页",
+      "C": "携带恶意软件的邮件",
+      "D": "利用未加固服务扩散"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "区分传播载体、侵入条件和用于取得凭据的方式。",
+    "source": {
+      "date": "2020-11",
+      "number": "21",
+      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/799e9324cc9f4321ed49aa1df3e4a83e",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 10
+  },
+  {
+    "id": "rkb-57336b6913e66c72149f7d4ea2e52705",
+    "group": "恶意代码分类、典型事件与防护 · 历年真题",
+    "conceptId": "malware-types",
+    "type": "single",
+    "stem": "一组受控终端可被按同一指令集中调度。这种网络叫什么？",
+    "options": {
+      "A": "加密隧道",
+      "B": "僵尸网络",
+      "C": "主机访问列表",
+      "D": "证书链"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "许多受控节点组成可集体操作的僵尸网络。",
+    "source": {
+      "date": "2019-05",
+      "number": "21",
+      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/57336b6913e66c72149f7d4ea2e52705",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 11
+  },
+  {
+    "id": "rkb-2d154292ec163a4c6b1d9d699636f519",
+    "group": "恶意代码分类、典型事件与防护 · 历年真题",
+    "conceptId": "malware-types",
+    "type": "single",
+    "stem": "降低网页恶意程序风险时，以下哪项不合适？",
+    "options": {
+      "A": "限制不必要的插件",
+      "B": "通过可信途径获取扩展",
+      "C": "允许来源不明的浏览器扩展拥有全部权限",
+      "D": "及时更新浏览器"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "扩展权限与来源需要受控。",
+    "source": {
+      "date": "2019-05",
+      "number": "41",
+      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/2d154292ec163a4c6b1d9d699636f519",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 12
+  },
+  {
+    "id": "rkb-cca5610010cfd4aa6afc8de5890716f6",
+    "group": "恶意代码分类、典型事件与防护 · 历年真题",
+    "conceptId": "malware-types",
+    "type": "single",
+    "stem": "木马以正常程序的外观隐藏未授权行为。对系统威胁的性质是什么？",
+    "options": {
+      "A": "自然灾害",
+      "B": "不改变状态的被动观察",
+      "C": "主动威胁",
+      "D": "单纯的物理老化"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "木马会执行未授权行为并可能改变系统状态。",
+    "source": {
+      "date": "2018-05",
+      "number": "38",
+      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/cca5610010cfd4aa6afc8de5890716f6",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 13
+  },
+  {
+    "id": "rkb-9e829f4917913b9cf91d0a3963caa0f3",
+    "group": "恶意代码分类、典型事件与防护 · 历年真题",
+    "conceptId": "malware-types",
+    "type": "single",
+    "stem": "防病毒软件的典型目标是什么？",
+    "options": {
+      "A": "创建所有网络用户的角色",
+      "B": "发现、阻止或隔离恶意代码",
+      "C": "为所有文件签发身份证书",
+      "D": "替代备份与业务恢复"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "可以依赖签名、行为等方法识别并处置恶意代码。",
+    "source": {
+      "date": "2018-05",
+      "number": "41",
+      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/9e829f4917913b9cf91d0a3963caa0f3",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 14
+  },
+  {
+    "id": "rkb-86b4df9ef11c710596ee3a33d439644a",
+    "group": "恶意代码分类、典型事件与防护 · 历年真题",
+    "conceptId": "malware-types",
+    "type": "single",
+    "stem": "按病毒所依附的宿主划分，下列哪项不是普通文件型病毒的典型宿主？",
+    "options": {
+      "A": "无可执行内容的纯文本文件",
+      "B": "本地可执行程序",
+      "C": "能执行指令的二进制宿主",
+      "D": "受感染后仍可被执行的程序文件"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "传统文件型病毒寄生在被执行的文件中。",
+    "source": {
+      "date": "2018-05",
+      "number": "49",
+      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/86b4df9ef11c710596ee3a33d439644a",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 15
+  },
+  {
+    "id": "rkb-c7e519909cbe30534e9a69b4380a4fc8",
+    "group": "恶意代码分类、典型事件与防护 · 历年真题",
+    "conceptId": "malware-types",
+    "type": "case",
+    "stem": "一次勒索软件事件影响了若干 Windows 终端，并通过存在缺陷的文件共享服务扩散。",
+    "prompts": [
+      "从行为和传播能力两个维度给恶意软件分类。",
+      "哪些终端和 Windows 服务需要优先排查？",
+      "说明恶意代码的典型共同特征。",
+      "如何用隔离、补丁、服务限制和恢复降低影响？"
+    ],
+    "explanationSupplement": "数据加密索赎属于勒索，自动扩散具备蠕虫特征；盘点易受影响的 Windows 文件共享服务；隔离已感染终端，限制非必要的 SMB，修补并验证备份恢复。",
+    "source": {
+      "date": "2018-05",
+      "number": "1-4",
+      "url": "https://www.ruankaoba.com/paper/paperId/3e5853345790aec277f0a109fe7b34b3/chiefId/c7e519909cbe30534e9a69b4380a4fc8",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 16
+  },
+  {
+    "id": "rkb-4545a5e8ef0740850e5050dc59b0a3fd",
+    "group": "恶意代码分类、典型事件与防护 · 历年真题",
+    "conceptId": "malware-types",
+    "type": "single",
+    "stem": "如果一个文件没有可执行内容，只以静态字符供人读取，传统分类通常怎样判断它？",
+    "options": {
+      "A": "是典型的本机可执行程序",
+      "B": "是引导扇区保留指令",
+      "C": "必然是网络蠕虫",
+      "D": "不是普通文件型病毒的典型宿主"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "判断类型要考虑宿主所处位置和宿主是否可执行。",
+    "source": {
+      "date": "2017-05",
+      "number": "38",
+      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/4545a5e8ef0740850e5050dc59b0a3fd",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 17
+  },
+  {
+    "id": "rkb-43d743a566dff0862e590fa2c879754e",
+    "group": "恶意代码分类、典型事件与防护 · 历年真题",
+    "conceptId": "malware-types",
+    "type": "single",
+    "stem": "常规防杀病毒软件应执行哪项任务？",
+    "options": {
+      "A": "签发网站证书",
+      "B": "检测并处置恶意文件或程序行为",
+      "C": "替换设备的物理门禁",
+      "D": "选择数据中心楼层"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "终端防护落实扫描、监测、隔离和相关控制。",
+    "source": {
+      "date": "2016-11",
+      "number": "41",
+      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/43d743a566dff0862e590fa2c879754e",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 18
+  },
+  {
+    "id": "rkb-07b1adc32145688913bfa364c1d7973a",
+    "group": "恶意代码分类、典型事件与防护 · 历年真题",
+    "conceptId": "malware-types",
+    "type": "single",
+    "stem": "通过软件伪装执行未授权动作的特洛伊木马属于哪类威胁？",
+    "options": {
+      "A": "主动威胁",
+      "B": "仅被动分析",
+      "C": "自然毁损",
+      "D": "单独的线路老化"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "木马会执行程序动作，造成系统状态或数据变化。",
+    "source": {
+      "date": "2016-11",
+      "number": "38",
+      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/07b1adc32145688913bfa364c1d7973a",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 19
+  },
+  {
+    "id": "rkb-86b61cbf483f17ffe6b9101964f37207",
+    "group": "恶意代码分类、典型事件与防护 · 历年真题",
+    "conceptId": "malware-types",
+    "type": "single",
+    "stem": "复习历史蠕虫案例时，哪一个常用来说明按地址逐个尝试的顺序传播特征？",
+    "source": {
+      "date": "2022-11",
+      "number": "55",
+      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/86b61cbf483f17ffe6b9101964f37207",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 20,
+    "options": {
+      "A": "Slammer",
+      "B": "Nimda",
+      "C": "Lion",
+      "D": "Blaster"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "冲击波蠕虫的传播案例常用于讲解顺序扫描。安全监测可关注连续地址访问这一行为信号。"
+  },
+  {
+    "id": "rkb-4c5d36a5dff03a4e606022a6b376640e",
+    "group": "恶意代码分类、典型事件与防护 · 历年真题",
+    "conceptId": "malware-types",
+    "type": "single",
+    "stem": "安全团队调查未授权访问。哪种证据直接指向流量监听，而将其单独使用无法证明主机上保有后门？",
+    "source": {
+      "date": "2022-11",
+      "number": "7",
+      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/4c5d36a5dff03a4e606022a6b376640e",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 21,
+    "options": {
+      "A": "关键目录权限被放宽",
+      "B": "发现未获授权的网络报文监听工具",
+      "C": "管理员凭据被异常修改",
+      "D": "发现未在资产清册登记的通信路径"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "监听工具主要提供观测能力。判断后门需另查未授权访问入口及其持续性。"
+  },
+  {
+    "id": "rkb-fa3b20bc5cbe8bdbd180ae11205ad658",
+    "group": "恶意代码分类、典型事件与防护 · 历年真题",
+    "conceptId": "malware-types",
+    "type": "single",
+    "stem": "从防护角度分析，一个能独立运行和自动扩散的蠕虫通常可按哪四项功能理解？",
+    "source": {
+      "date": "2021-11",
+      "number": "51",
+      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/fa3b20bc5cbe8bdbd180ae11205ad658",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 22,
+    "options": {
+      "A": "探测、通信加密、备份、负载",
+      "B": "探测、传播、蠕虫运行引擎、负载",
+      "C": "口令审计、传播、操作系统、销毁",
+      "D": "探测、传播、负载、单列的破坏模块"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "典型模型将发现目标、扩散、控制运行及实际负载分别建模。不同负载未必具有破坏功能。"
+  },
+  {
+    "id": "rkb-9c0eaab50fe276599ec63b23c1f59c23",
+    "group": "恶意代码分类、典型事件与防护 · 历年真题",
+    "conceptId": "malware-types",
+    "type": "single",
+    "stem": "按题设的恶意代码命名约定，哪一前缀表示脚本类恶意代码？",
+    "source": {
+      "date": "2020-11",
+      "number": "24",
+      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/9c0eaab50fe276599ec63b23c1f59c23",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 23,
+    "options": {
+      "A": "Worm",
+      "B": "Trojan",
+      "C": "Binder",
+      "D": "Script"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "Script 表示脚本类别。实际厂商命名体系可能不同。"
+  },
+  {
+    "id": "rkb-547273943a4019335e8037d074a909d5",
+    "group": "恶意代码分类、典型事件与防护 · 历年真题",
+    "conceptId": "malware-types",
+    "type": "single",
+    "stem": "哪个历史样本以文档宏作为传播或执行载体？",
+    "source": {
+      "date": "2020-11",
+      "number": "62",
+      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/547273943a4019335e8037d074a909d5",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 24,
+    "options": {
+      "A": "Trojan.Bank",
+      "B": "Macro.Melissa",
+      "C": "Worm.Blaster",
+      "D": "Trojan.Huigezi"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "Melissa 是通过文档宏传播的代表性历史样本。"
+  },
+  {
+    "id": "rkb-1e2fc6c3214c033ede0659dc54978500",
+    "group": "恶意代码分类、典型事件与防护 · 历年真题",
+    "conceptId": "malware-types",
+    "type": "single",
+    "stem": "按主要功能分类，以下哪一名称明确对应勒索而非远程控制类木马？",
+    "source": {
+      "date": "2020-11",
+      "number": "38",
+      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/1e2fc6c3214c033ede0659dc54978500",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 25,
+    "options": {
+      "A": "冰河",
+      "B": "彩虹桥",
+      "C": "PCShare",
+      "D": "Trojan-Ransom"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "Ransom 表示以勒索为主要负载，远程控制类的分类依据则是控制能力。"
+  },
+  {
+    "id": "rkb-08bbf1a72131cbd872768008f9c9c52d",
+    "group": "恶意代码分类、典型事件与防护 · 历年真题",
+    "conceptId": "malware-types",
+    "type": "single",
+    "stem": "四种历史蠕虫名称中，哪一个按聊天室渠道命名，而其他三个通常按利用服务缺陷传播的案例讲解？",
+    "source": {
+      "date": "2020-11",
+      "number": "41",
+      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/08bbf1a72131cbd872768008f9c9c52d",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 26,
+    "options": {
+      "A": "Code Red",
+      "B": "Slammer",
+      "C": "MSBlaster",
+      "D": "IRC-worm"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "IRC 表示相关通信和传播渠道。历史分类以样本主要行为为依据。"
+  },
+  {
+    "id": "rkb-57bfcf4aa2c255aa3a4990e8d3024c46",
+    "group": "恶意代码分类、典型事件与防护 · 历年真题",
+    "conceptId": "malware-types",
+    "type": "single",
+    "stem": "按题设样本命名约定，哪一个标签最直接指向脚本类病毒？",
+    "source": {
+      "date": "2019-05",
+      "number": "24",
+      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/57bfcf4aa2c255aa3a4990e8d3024c46",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 27,
+    "options": {
+      "A": "Worm.Sasser",
+      "B": "Trojan.Huigezi",
+      "C": "Harm.formatC",
+      "D": "Script.Redlof"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "Script 前缀在该分类表示以脚本为载体的恶意代码。"
+  },
+  {
+    "id": "rkb-a8aa5df65a4d708e68f106857dffb3e0",
+    "group": "恶意代码分类、典型事件与防护 · 历年真题",
+    "conceptId": "malware-types",
+    "type": "single",
+    "stem": "系统允许按纯文本或按网页格式呈现未知来源邮件。若只需要阅读正文，哪个方式可减少主动内容的风险？",
+    "source": {
+      "date": "2018-05",
+      "number": "25",
+      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/a8aa5df65a4d708e68f106857dffb3e0",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 28,
+    "options": {
+      "A": "交给附件默认应用执行",
+      "B": "以纯文本呈现",
+      "C": "自动渲染并执行全部网页内容",
+      "D": "允许邮件自动调取第三方脚本"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "纯文本模式缩小邮件渲染与执行面，附件仍需独立判断。"
+  },
+  {
+    "id": "rkb-94252f44d9bfcb3c63420f9b3c4d854b",
+    "group": "恶意代码分类、典型事件与防护 · 历年真题",
+    "conceptId": "malware-types",
+    "type": "single",
+    "stem": "访问可信程度不同的网站时，哪种浏览器侧措施能针对网页内容执行权限，降低恶意内容的影响？",
+    "source": {
+      "date": "2018-05",
+      "number": "22",
+      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/94252f44d9bfcb3c63420f9b3c4d854b",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 29,
+    "options": {
+      "A": "按信任级别隔离站点并限制主动内容",
+      "B": "仅使用加密连接",
+      "C": "进口一个任意站点的证书",
+      "D": "改用另一种 IP 传输"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "可信分区、站点隔离与执行限制处理网页内容风险；加密通道不会判断内容是否恶意。"
+  },
+  {
+    "id": "rkb-07eba2fb814be8e2d8c02f5828528dbf",
+    "group": "恶意代码分类、典型事件与防护 · 历年真题",
+    "conceptId": "malware-types",
+    "type": "single",
+    "stem": "按历史样本分类，Android 恶意软件可按远控、扣费等主要行为归类，哪一组符合当年的四类口径？",
+    "source": {
+      "date": "2018-05",
+      "number": "10",
+      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/07eba2fb814be8e2d8c02f5828528dbf",
+      "basis": "《信息安全工程师 2016 至 2018 年试题分析与解答》",
+      "basisUrl": "https://wqxuetang.oss-cn-beijing.aliyuncs.com/upload/source/e9/e9852771b25733ad4027480238be7a59"
+    },
+    "number": 30,
+    "options": {
+      "A": "远控、扣费、隐私窃取、系统破坏",
+      "B": "远控、扣费、系统破坏、硬件资源消耗",
+      "C": "远控、扣费、隐私窃取、恶意推广",
+      "D": "远控、扣费、系统破坏、恶意推广"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "当年试题分析使用远控、恶意扣费、窃取隐私、系统破坏四种主要表现，描述的是历史分类。"
+  },
+  {
+    "id": "rkb-c0bdfda54f4d98bbd069a529c6e161fe",
+    "group": "恶意代码分类、典型事件与防护 · 历年真题",
+    "conceptId": "malware-types",
+    "type": "single",
+    "stem": "以下哪一恶意代码样本以文档宏而闻名？",
+    "source": {
+      "date": "2017-05",
+      "number": "28",
+      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/c0bdfda54f4d98bbd069a529c6e161fe",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 31,
+    "options": {
+      "A": "Melissa",
+      "B": "灰鸽子木马",
+      "C": "Blaster",
+      "D": "Agobot"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "Melissa 是宏病毒的代表案例，其他选项的主要类型不同。"
+  },
+  {
+    "id": "rkb-9c54c83108a7858be3a32fa910a68cf7",
+    "group": "恶意代码分析、检测与处置 · 历年真题",
+    "conceptId": "malware-response",
+    "type": "single",
+    "stem": "静态分析通常不必运行目标。下列哪种活动观察的是进程运行状态？",
+    "source": {
+      "date": "2017-05",
+      "number": "64",
+      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/9c54c83108a7858be3a32fa910a68cf7",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 32,
+    "options": {
+      "A": "检查运行时进程内存",
+      "B": "在源码中匹配可疑模式",
+      "C": "用证明器检查程序属性",
+      "D": "对抽象模型做模型检测"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "进程内存是实际执行状态，属于运行时观察。"
+  },
+  {
+    "id": "rkb-3d4425addc814ddc1d7302d2c1a5723c",
+    "group": "恶意代码分类、典型事件与防护 · 历年真题",
+    "conceptId": "malware-types",
+    "type": "single",
+    "stem": "常将病毒运行过程分哪四个阶段？",
+    "source": {
+      "date": "2017-05",
+      "number": "41",
+      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/3d4425addc814ddc1d7302d2c1a5723c",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 33,
+    "options": {
+      "A": "开发、传播、发现、清除",
+      "B": "开发、潜伏、传播、清除",
+      "C": "潜伏、传播、发现、清除",
+      "D": "潜伏、传播、触发、发作"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "潜伏和传播可先于满足触发条件后的发作，发现与清除是防守方的处置。"
+  },
+  {
+    "id": "rkb-d953e733ac9b79d6c477c498d8a4efe4",
+    "group": "恶意代码分类、典型事件与防护 · 历年真题",
+    "conceptId": "malware-types",
+    "type": "single",
+    "stem": "从防护角度检查引导型恶意代码，哪种判断错误地把一种破坏结果当成所有样本必有的运行阶段？",
+    "source": {
+      "date": "2016-11",
+      "number": "49",
+      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/d953e733ac9b79d6c477c498d8a4efe4",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 34,
+    "options": {
+      "A": "受影响的系统仍可能表面正常",
+      "B": "异常程序可能占用部分内存",
+      "C": "启动组件可能被未经授权地改写",
+      "D": "任何引导型样本都会删除引导扇区"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "引导型样本可能改变引导路径，不必然删除引导区。"
+  },
+  {
+    "id": "rkb-5dc2fa39d2f15841e16ab4e1d410005d",
+    "group": "恶意代码分类、典型事件与防护 · 历年真题",
+    "conceptId": "malware-types",
+    "type": "single",
+    "stem": "读未知来源的邮件时，希望先看文字，同时减少与主动网页内容交互。哪种模式合适？",
+    "source": {
+      "date": "2016-11",
+      "number": "25",
+      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/5dc2fa39d2f15841e16ab4e1d410005d",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 35,
+    "options": {
+      "A": "自动显示完整网页",
+      "B": "纯文本阅读",
+      "C": "默认运行附件",
+      "D": "让邮件脚本自行加载"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "纯文本减少渲染端主动内容，仍须另外判断链接和附件。"
+  },
+  {
+    "id": "rkb-24492b418cc3ee5d20f2fc5960c2cf4a",
+    "group": "恶意代码分类、典型事件与防护 · 历年真题",
+    "conceptId": "malware-types",
+    "type": "single",
+    "stem": "防止未知站点中的恶意内容影响终端，下列哪项主要约束网页内容运行权限？",
+    "source": {
+      "date": "2016-11",
+      "number": "22",
+      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/24492b418cc3ee5d20f2fc5960c2cf4a",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 36,
+    "options": {
+      "A": "对不同可信站点采用隔离与分区权限",
+      "B": "安装不相关的数字证书",
+      "C": "仅改用另一种 IP 层协议",
+      "D": "只把连接改为加密"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "通道认证和加密保护数据传输。站点隔离与执行策略更直接地限制内容影响。"
+  }
+]

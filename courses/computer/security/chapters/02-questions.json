@@ -1,2953 +1,1720 @@
 [
   {
-    "id": "sec-02-q01",
+    "id": "sec-04-q01",
     "number": 1,
-    "group": "密码体制基础",
+    "group": "主动威胁与被动威胁的分类",
     "type": "single",
-    "stem": "与对称加密算法相比，非对称加密算法的主要特点是（　　）。",
+    "stem": "按照威胁行为是否修改系统数据或干扰正常通信划分，下列哪一项属于被动威胁？（　　）",
     "options": {
-      "A": "加解密速度更快，适合加密大文件",
-      "B": "加解密使用同一把密钥，密钥分发困难",
-      "C": "运算速度相对较慢，但密钥分发方便且支持数字签名",
-      "D": "完全不需要保护任何密钥的机密性"
+      "A": "消息篡改",
+      "B": "拒绝服务（DoS）",
+      "C": "流量分析",
+      "D": "重放旧认证报文"
     },
     "answer": [
       "C"
     ],
-    "explanationSupplement": "非对称加密涉及大数模幂或椭圆曲线点乘运算，速度远慢于对称加密，但其公钥可公开传播，彻底缓解了密钥分发难题并可实现数字签名。",
+    "explanationSupplement": "被动威胁仅窃听或分析网络通信模式而不改动数据，主要包括消息内容窃听和流量分析两类；篡改、重放、伪造与拒绝服务均属于主动威胁。",
     "optionExplanations": {
-      "A": "速度快、适合大文件加密是对称加密的优势。",
-      "B": "同一把密钥是对称加密的特征。",
-      "C": "准确概括了非对称加密的优缺点。",
-      "D": "非对称加密中私钥必须严格保密。"
+      "A": "篡改直接修改数据内容，属于主动威胁。",
+      "B": "拒绝服务破坏系统可用性，属于主动威胁。",
+      "C": "流量分析仅静默观察报文频率与长度，属于被动威胁。",
+      "D": "重放向网络重新注入报文，属于主动威胁。"
     },
-    "conceptId": "crypto-basics"
+    "conceptId": "attack-taxonomy"
   },
   {
-    "id": "sec-02-q02",
+    "id": "sec-04-q07",
     "number": 2,
-    "group": "对称加密算法",
+    "group": "典型网络威胁与 APT 高级持续性威胁",
     "type": "single",
-    "stem": "经典对称分组密码算法 DES 的分组长度和有效密钥长度分别是（　　）。",
+    "stem": "TCP SYN Flood 拒绝服务威胁主要是利用了 TCP 协议三次握手中的哪一机制缺陷？（　　）",
     "options": {
-      "A": "64 位，64 位",
-      "B": "64 位，56 位",
-      "C": "128 位，128 位",
-      "D": "128 位，56 位"
+      "A": "伪造源地址发送海量 SYN 包而不回复最后的 ACK，耗尽服务器半连接队列资源",
+      "B": "不断发送 ICMP 回显请求填满局域网 MAC 表",
+      "C": "直接篡改 DNS 根服务器的域名解析记录",
+      "D": "利用 HTTP Cookie 窃取用户登录态"
     },
     "answer": [
-      "B"
+      "A"
     ],
-    "explanationSupplement": "DES 的分组长度为 64 位，输入密钥虽为 64 位，但其中每 8 位有 1 位作为奇偶校验位（共 8 位），真正参与加密的有效密钥长度仅为 56 位。",
+    "explanationSupplement": "服务器收到 SYN 后会分配资源建立半连接并回复 SYN+ACK 等待客户端 ACK；恶意方伪造不存在的源 IP 发送海量 SYN，使半连接队列迅速占满导致正常用户无法建立连接。",
     "optionExplanations": {
-      "A": "忽略了 8 位奇偶校验位，有效密钥不是 64 位。",
-      "B": "分组 64 位、有效密钥 56 位，完全正确。",
-      "C": "这是 AES-128 或 SM4 的参数规格。",
-      "D": "DES 分组长度为 64 位而非 128 位。"
+      "A": "准确描述了 SYN Flood 耗尽半连接队列的原理。",
+      "B": "描述的是 ICMP 泛洪或 MAC 泛洪，非 SYN Flood。",
+      "C": "描述的是 DNS 劫持/投毒。",
+      "D": "描述的是 Web 会话劫持或 XSS。"
     },
-    "conceptId": "symmetric-crypto"
+    "conceptId": "network-threats"
   },
   {
-    "id": "sec-02-q03",
+    "id": "sec-04-q08",
     "number": 3,
-    "group": "对称加密算法",
+    "group": "典型网络威胁与 APT 高级持续性威胁",
     "type": "single",
-    "stem": "下列关于高级加密标准 AES 的描述中，正确的是（　　）。",
+    "stem": "在局域网环境中，恶意主机不断发送伪造的 ARP 响应报文，将默认网关的 IP 地址映射到自己的 MAC 地址，从而截获全网流量，这种威胁称为（　　）。",
     "options": {
-      "A": "AES 属于非对称公钥密码算法",
-      "B": "AES 的分组长度固定为 128 位，支持 128、192、256 位三种密钥长度",
-      "C": "AES 与 DES 一样采用 64 位分组长度",
-      "D": "AES 只能用于计算文件哈希摘要，不能解密"
+      "A": "SQL 注入",
+      "B": "ARP 欺骗",
+      "C": "跨站脚本（XSS）",
+      "D": "字典暴力猜测"
     },
     "answer": [
       "B"
     ],
-    "explanationSupplement": "AES（Rijndael）是国际通用的对称分组加密标准，分组长度固定为 128 位，密钥长度可选 128、192 或 256 位。",
+    "explanationSupplement": "ARP 协议在局域网内解析 IP 对应的 MAC 地址且无身份认证，伪造 ARP 应答污染主机缓存即可实施 ARP 欺骗和中间人拦截。",
     "optionExplanations": {
-      "A": "AES 是对称加密算法。",
-      "B": "分组与密钥长度规格表述准确。",
-      "C": "AES 分组长度为 128 位，是 DES 的两倍。",
-      "D": "哈希摘要才是不可逆的，AES 可正常加密和解密。"
+      "A": "SQL 注入发生在 Web 与数据库交互层。",
+      "B": "准确对应伪造 IP-MAC 映射的 ARP 欺骗。",
+      "C": "XSS 发生在浏览器端执行恶意脚本。",
+      "D": "暴力猜测用于尝试破解账号口令。"
     },
-    "conceptId": "symmetric-crypto"
+    "conceptId": "network-threats"
   },
   {
-    "id": "sec-02-q04",
+    "id": "sec-04-q09",
     "number": 4,
-    "group": "对称加密算法",
+    "group": "典型网络威胁与 APT 高级持续性威胁",
     "type": "single",
-    "stem": "下列算法中，属于对称加密算法的是（　　）。",
+    "stem": "关于防病毒软件与分布式拒绝服务（DDoS）防护的关系，下列说法正确的是（　　）。",
     "options": {
-      "A": "RSA",
-      "B": "MD5",
-      "C": "AES",
-      "D": "ECC"
+      "A": "只要在 Web 服务器上安装最新版杀毒软件，就能彻底抵御外部 DDoS 流量洪泛",
+      "B": "防病毒软件主要查杀终端或网关恶意代码，无法有效抵御来自外部海量主机的 DDoS 带宽耗尽型流量",
+      "C": "DDoS 只会影响客户端电脑，不会影响服务器可用性",
+      "D": "关闭服务器所有防火墙即可自然消除 DDoS"
     },
     "answer": [
-      "C"
+      "B"
     ],
-    "explanationSupplement": "AES 是典型的对称分组密码算法；RSA 和 ECC 属于非对称公钥密码算法；MD5 属于哈希摘要算法。",
+    "explanationSupplement": "DDoS 通过海量分布式流量直接塞满出口带宽或连接表，终端杀毒软件无法在链路入口清洗外部大流量，需依靠运营商/云端高防清洗与流量牵引。",
     "optionExplanations": {
-      "A": "RSA 为非对称加密算法。",
-      "B": "MD5 为单向哈希摘要算法。",
-      "C": "AES 为对称加密算法。",
-      "D": "ECC 为基于椭圆曲线的非对称算法。"
+      "A": "杀毒软件无法阻挡外部海量泛洪流量塞满带宽。",
+      "B": "准确区分了防病毒与抗 DDoS 的防护边界。",
+      "C": "DDoS 主要目标正是瘫痪对外服务的服务器和链路。",
+      "D": "关闭防火墙只会让服务器更加暴露。"
     },
-    "conceptId": "symmetric-crypto"
+    "conceptId": "network-threats"
   },
   {
-    "id": "sec-02-q05",
+    "id": "sec-04-q10",
     "number": 5,
-    "group": "非对称与混合加密",
+    "group": "典型网络威胁与 APT 高级持续性威胁",
     "type": "single",
-    "stem": "RSA 公钥密码算法的安全性主要基于以下哪一数学难题？（　　）",
+    "stem": "为了防止局域网内某台异常终端引发的广播风暴蔓延至整个园区网并精细控制网段间互访，最常用的网络架构治理手段是（　　）。",
     "options": {
-      "A": "大整数素因子分解难题",
-      "B": "矩阵求逆难题",
-      "C": "线性方程组求解难题",
-      "D": "最短路径搜索难题"
+      "A": "将所有主机全部接入同一个集线器（Hub）",
+      "B": "划分 VLAN 隔离广播域，并配合 ACL（访问控制列表）限制网段互访",
+      "C": "取消所有主机的 IP 地址",
+      "D": "关闭交换机的全部指示灯"
     },
     "answer": [
-      "A"
+      "B"
     ],
-    "explanationSupplement": "RSA 将两个大素数相乘得到模数 n 非常容易，但已知 n 反推其素因子 p 和 q 在计算上极其困难，这是其安全性的数学基础。",
+    "explanationSupplement": "VLAN 可在数据链路层将大广播域切分为多个隔离的小广播域，遏制广播风暴扩散；ACL 则可在三层接口按策略过滤不必要的跨网段流量。",
     "optionExplanations": {
-      "A": "准确对应 RSA 的数学难题基础。",
-      "B": "矩阵求逆存在多项式时间算法，不构成密码难题。",
-      "C": "高斯消元法可高效求解线性方程组。",
-      "D": "图论最短路径问题并非 RSA 安全基础。"
+      "A": "集线器处于同一冲突域和广播域，反而加剧风暴。",
+      "B": "VLAN + ACL 是隔离广播域与治理内网流量的经典方案。",
+      "C": "无 IP 地址无法正常进行网络通信。",
+      "D": "与网络风暴治理毫无关系。"
     },
-    "conceptId": "asymmetric-crypto"
+    "conceptId": "network-threats"
   },
   {
-    "id": "sec-02-q06",
+    "id": "sec-04-q11",
     "number": 6,
-    "group": "非对称与混合加密",
+    "group": "典型网络威胁与 APT 高级持续性威胁",
     "type": "single",
-    "stem": "在 RSA 公钥密码体制中，若选取素数 p = 5、q = 7，公钥指数 e = 5，则对应的私钥指数 d 为（　　）。",
+    "stem": "关于 APT（高级持续性威胁）的特点，下列说法不正确的是（　　）。",
     "options": {
-      "A": "5",
-      "B": "7",
-      "C": "11",
-      "D": "29"
-    },
-    "answer": [
-      "A"
-    ],
-    "explanationSupplement": "计算欧拉函数 φ(n) = (5−1)×(7−1) = 24。私钥 d 须满足 e×d ≡ 1 (mod 24)，即 5d ≡ 1 (mod 24)。代入 d = 5，5×5 = 25 ≡ 1 (mod 24)，故 d = 5（在 1 < d < 24 范围内唯一解）。",
-    "optionExplanations": {
-      "A": "5×5 = 25 = 1×24 + 1，满足模 24 同余 1。",
-      "B": "5×7 = 35 ≡ 11 (mod 24) ≠ 1。",
-      "C": "5×11 = 55 ≡ 7 (mod 24) ≠ 1。",
-      "D": "29 > φ(n)=24，虽同余 1 但标准私钥取小于 φ(n) 的正整数 5。"
-    },
-    "conceptId": "asymmetric-crypto"
-  },
-  {
-    "id": "sec-02-q07",
-    "number": 7,
-    "group": "非对称与混合加密",
-    "type": "single",
-    "stem": "在实际网络通信（如 HTTPS、PGP）中普遍采用混合加密体制，其核心做法是（　　）。",
-    "options": {
-      "A": "用非对称密码加密全部正文数据，用对称密钥加密公钥",
-      "B": "用对称会话密钥加密明文数据，用接收方公钥加密该对称会话密钥",
-      "C": "用哈希函数加密明文数据，接收方再用哈希函数解密还原",
-      "D": "连续使用两种相同的对称密钥对明文加密两次"
-    },
-    "answer": [
-      "B"
-    ],
-    "explanationSupplement": "混合加密兼顾效率与密钥分发安全：大数据正文交给高速的对称密钥加密，短小的对称会话密钥交给接收方公钥封装成「数字信封」。",
-    "optionExplanations": {
-      "A": "顺序完全颠倒，且公钥本身公开无需加密。",
-      "B": "准确描述了混合加密的标准机制。",
-      "C": "哈希函数单向不可逆，无法解密还原明文。",
-      "D": "仍未解决对称密钥的安全分发问题。"
-    },
-    "conceptId": "asymmetric-crypto"
-  },
-  {
-    "id": "sec-02-q08",
-    "number": 8,
-    "group": "非对称与混合加密",
-    "type": "single",
-    "stem": "在采用 RSA 密钥交换的 SSL/TLS 握手过程中，用于加密本次通信的对称会话密钥材料通常由（　　）生成并用服务器公钥加密发送。",
-    "options": {
-      "A": "CA 认证中心",
-      "B": "客户端（浏览器）",
-      "C": "中间路由器",
-      "D": "DNS 服务器"
-    },
-    "answer": [
-      "B"
-    ],
-    "explanationSupplement": "在传统 SSL/TLS（RSA 模式）中，客户端验证服务器证书后生成随机预主密钥，用证书中的服务器公钥加密后发给服务器，双方据此派生相同的对称会话密钥。",
-    "optionExplanations": {
-      "A": "CA 仅签发数字证书，不参与每次会话密钥生成。",
-      "B": "由客户端生成并利用服务器公钥加密传送。",
-      "C": "中间路由器不参与端到端 TLS 握手。",
-      "D": "DNS 负责域名解析，不生成会话密钥。"
-    },
-    "conceptId": "asymmetric-crypto"
-  },
-  {
-    "id": "sec-02-q09",
-    "number": 9,
-    "group": "哈希摘要与国密算法",
-    "type": "single",
-    "stem": "关于密码学哈希函数（如 SHA-256、SM3）的特性，下列说法错误的是（　　）。",
-    "options": {
-      "A": "可将任意长度的输入映射为固定长度的摘要输出",
-      "B": "具有单向性，难以从摘要值反推出原始输入",
-      "C": "输入数据哪怕改动 1 个比特，输出摘要也会发生显著变化",
-      "D": "拥有对应的解密密钥即可将摘要完整还原为原始明文"
-    },
-    "answer": [
-      "D"
-    ],
-    "explanationSupplement": "哈希函数是单向压缩映射，不存在「解密密钥」，无法从定长摘要反向还原出原始明文。",
-    "optionExplanations": {
-      "A": "压缩定长输出是哈希函数的基本特性。",
-      "B": "单向性（抗原像攻击）是核心安全要求。",
-      "C": "这是哈希函数的雪崩效应。",
-      "D": "哈希函数不可逆，不存在解密还原过程，故该项错误。"
-    },
-    "conceptId": "hash-sm"
-  },
-  {
-    "id": "sec-02-q10",
-    "number": 10,
-    "group": "哈希摘要与国密算法",
-    "type": "single",
-    "stem": "我国国家密码管理局发布的商用密码算法中，属于对称分组加密算法且算法公开、密钥长度为 128 位的是（　　）。",
-    "options": {
-      "A": "SM1",
-      "B": "SM2",
-      "C": "SM3",
-      "D": "SM4"
-    },
-    "answer": [
-      "D"
-    ],
-    "explanationSupplement": "SM4 是我国公开的对称分组密码标准（原名 SMS4），分组长度和密钥长度均为 128 位，广泛应用于无线局域网（WAPI）及各类数据加密场景。",
-    "optionExplanations": {
-      "A": "SM1 虽然也是对称分组密码，但算法不公开，仅封装在加密芯片中。",
-      "B": "SM2 是基于椭圆曲线的非对称密码算法。",
-      "C": "SM3 是输出 256 位的密码杂凑（哈希）算法。",
-      "D": "SM4 公开、对称分组、密钥 128 位，完全符合。"
-    },
-    "conceptId": "hash-sm"
-  },
-  {
-    "id": "sec-02-q11",
-    "number": 11,
-    "group": "哈希摘要与国密算法",
-    "type": "single",
-    "stem": "我国商用密码体系中，用于替代 RSA 实现数字签名与公钥加密的椭圆曲线非对称算法是（　　），用于数据完整性校验的杂凑算法是（　　）。",
-    "options": {
-      "A": "SM1，SM4",
-      "B": "SM2，SM3",
-      "C": "SM3，SM2",
-      "D": "SM4，SM9"
-    },
-    "answer": [
-      "B"
-    ],
-    "explanationSupplement": "国密体系中，SM2 为椭圆曲线公钥（非对称）算法，SM3 为 256 位密码杂凑（摘要）算法，两者常组合使用完成国密数字签名。",
-    "optionExplanations": {
-      "A": "SM1 和 SM4 均为对称分组加密算法。",
-      "B": "SM2（非对称）+ SM3（哈希摘要）完全对应。",
-      "C": "两者顺序颠倒。",
-      "D": "SM4 为对称算法，SM9 为标识密码算法。"
-    },
-    "conceptId": "hash-sm"
-  },
-  {
-    "id": "sec-02-q12",
-    "number": 12,
-    "group": "哈希摘要与国密算法",
-    "type": "single",
-    "stem": "软件官方发布页面常随安装包附带一段 SHA-256 或 SM3 校验值，用户下载后重新计算并比对，主要目的是验证软件的（　　）。",
-    "options": {
-      "A": "运行速度",
-      "B": "完整性（是否被篡改或损坏）",
-      "C": "机密性",
-      "D": "并发承载能力"
-    },
-    "answer": [
-      "B"
-    ],
-    "explanationSupplement": "利用哈希函数的抗碰撞性与雪崩效应，只要安装包在下载或镜像分发中被植入木马或损坏，计算出的哈希值就会与官方公布值完全不同，从而确保软件完整性。",
-    "optionExplanations": {
-      "A": "哈希校验不反映程序执行性能。",
-      "B": "用于检测文件在传输或存储过程中是否被篡改。",
-      "C": "软件安装包本身公开下载，无需保密。",
-      "D": "与服务器并发能力无关。"
-    },
-    "conceptId": "hash-sm"
-  },
-  {
-    "id": "sec-02-q13",
-    "number": 13,
-    "group": "网络传输加密",
-    "type": "single",
-    "stem": "在链路加密、节点加密和端到端加密三种网络加密方式中，能够连同路由报文头一起加密、从而有效防止中间链路流量分析的是（　　）。",
-    "options": {
-      "A": "链路加密",
-      "B": "节点加密",
-      "C": "端到端加密",
-      "D": "应用层明文传输"
-    },
-    "answer": [
-      "A"
-    ],
-    "explanationSupplement": "链路加密在相邻节点间的物理/链路层对整个数据帧（含报头和载荷）全部加密，外部窃听者无法识别源和目的地址，可有效抵御流量分析。",
-    "optionExplanations": {
-      "A": "唯一同时加密报文头与载荷的方式。",
-      "B": "节点加密须保留报头明文以供路由寻址。",
-      "C": "端到端加密的 IP/TCP 报头均为明文。",
-      "D": "明文传输无任何抗流量分析能力。"
-    },
-    "conceptId": "transmission-crypto"
-  },
-  {
-    "id": "sec-02-q14",
-    "number": 14,
-    "group": "网络传输加密",
-    "type": "single",
-    "stem": "关于端到端加密的特点，下列说法正确的是（　　）。",
-    "options": {
-      "A": "数据在每个中间路由器上都需要先解密再重新加密",
-      "B": "数据从源主机加密后一直以密文形式传输到目的主机，中间节点不解密",
-      "C": "能够彻底隐藏通信双方的 IP 地址和通信频次",
-      "D": "必须在每一段物理链路上配置专用硬件加密机"
-    },
-    "answer": [
-      "B"
-    ],
-    "explanationSupplement": "端到端加密仅在通信起点加密、终点解密，中间转发节点始终只看到密文载荷，无需信任中间节点。",
-    "optionExplanations": {
-      "A": "这是链路加密的行为特征。",
-      "B": "准确描述了端到端加密的核心优势。",
-      "C": "由于报头明文用于路由，无法隐藏源/目的 IP 与通信频次。",
-      "D": "硬件链路加密机是链路加密的部署特征。"
-    },
-    "conceptId": "transmission-crypto"
-  },
-  {
-    "id": "sec-02-q15",
-    "number": 15,
-    "group": "密码体制基础",
-    "type": "multiple",
-    "stem": "下列关于密码学应用的说法中，正确的有（　　）。",
-    "options": {
-      "A": "ECB 分组工作模式中相同的明文分组会加密成相同的密文分组，安全性较弱",
-      "B": "对称加密算法加解密效率高于非对称加密算法",
-      "C": "节点加密在中间节点通过专用硬件安全模块完成密钥转换，避免明文暴露在主机内存中",
-      "D": "在现代密码系统中，只要加密算法本身严格保密，密钥长度可以随意缩短"
-    },
-    "answer": [
-      "A",
-      "B",
-      "C"
-    ],
-    "explanationSupplement": "ECB 缺乏随机化链接易泄露明文规律；对称算法速度快于非对称；节点加密依赖硬件安全模块消除明文暴露。根据柯克霍夫原则，安全性不能依赖算法保密，而必须依靠足够强度的密钥。",
-    "optionExplanations": {
-      "A": "正确指出了 ECB 模式的典型缺陷。",
-      "B": "对称加密计算开销远低于非对称加密。",
-      "C": "准确描述了节点加密对链路加密的改进。",
-      "D": "违背柯克霍夫原则，密钥过短极易遭暴力破解。"
-    },
-    "conceptId": "crypto-basics"
-  },
-  {
-    "id": "sec-02-q16",
-    "number": 16,
-    "group": "哈希摘要与国密算法",
-    "type": "multiple",
-    "stem": "下列选项中，属于我国自主设计的商用密码算法的有（　　）。",
-    "options": {
-      "A": "SM2",
-      "B": "SM3",
-      "C": "SM4",
-      "D": "祖冲之算法（ZUC）"
-    },
-    "answer": [
-      "A",
-      "B",
-      "C",
-      "D"
-    ],
-    "explanationSupplement": "SM2（非对称）、SM3（杂凑）、SM4（对称分组）以及祖冲之流密码算法（ZUC，被纳入 3GPP 国际移动通信加密标准）均是我国自主设计的商用密码算法。",
-    "optionExplanations": {
-      "A": "我国椭圆曲线公钥密码标准。",
-      "B": "我国密码杂凑算法标准。",
-      "C": "我国公开对称分组密码标准。",
-      "D": "我国自主设计的流密码算法，应用于 4G/5G 通信加密。"
-    },
-    "conceptId": "hash-sm"
-  },
-  {
-    "id": "rkb-fb6e167dc9d6ff3572f416c6ce297f8f",
-    "group": "密码体制基础与对称/非对称对比 · 历年真题",
-    "conceptId": "crypto-basics",
-    "type": "single",
-    "stem": "加密方案公开后，按柯克霍夫原则，哪些信息必须保密来保护通信？",
-    "options": {
-      "A": "明文格式名称",
-      "B": "使用的通用协议规范",
-      "C": "密钥",
-      "D": "加密算法名称"
+      "A": "通常具有明确的特定高价值目标（如金融、能源、科研机构）",
+      "B": "往往采用定制化工具、多阶段渗透并在目标内网长期隐蔽潜伏",
+      "C": "行动周期极短，一般在几分钟内高调炫耀破坏后即自动彻底清除自身",
+      "D": "传统仅依赖已知特征库的单一防护设备难以全面发现"
     },
     "answer": [
       "C"
     ],
-    "explanationSupplement": "方案应在设计可公开的假设下依赖密钥保密。",
+    "explanationSupplement": "APT 的核心在于「Persistent（持续性）」与高度隐蔽，往往潜伏数月甚至数年持续窃取高价值情报，绝非几分钟高调炫耀的短期行为。",
+    "optionExplanations": {
+      "A": "高度定向是 APT 的典型特征。",
+      "B": "长期潜伏与多阶段社工/0-day 组合是 APT 常见手法。",
+      "C": "与 APT 隐蔽潜伏、长期持续的特征完全相反，故该项不正确。",
+      "D": "APT 常使用未知漏洞与免杀载荷，需要纵深检测与威胁狩猎。"
+    },
+    "conceptId": "network-threats"
+  },
+  {
+    "id": "rkb-0d08f03525459e9781fbd9189db3968d",
+    "group": "主动威胁与被动威胁的分类 · 历年真题",
+    "conceptId": "attack-taxonomy",
+    "type": "single",
+    "stem": "分析一个安全目标能否通过多个条件组合影响时，攻击树的根表示什么？",
+    "options": {
+      "A": "唯一可行的防护措施",
+      "B": "叶节点的排序结果",
+      "C": "风险负责人名单",
+      "D": "要分析的总体目标"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "树从目标向下组织和分解条件。",
+    "source": {
+      "date": "2022-11",
+      "number": "6",
+      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/0d08f03525459e9781fbd9189db3968d",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 7
+  },
+  {
+    "id": "rkb-03ef2cd3137e3bf5dcbcffc0248c22a5",
+    "group": "主动威胁与被动威胁的分类 · 历年真题",
+    "conceptId": "attack-taxonomy",
+    "type": "single",
+    "stem": "协议监测设备需要将网卡接收到的可见以太网帧交给分析程序。哪种工作状态对应此目标？",
+    "options": {
+      "A": "只收广播",
+      "B": "只收单一组播",
+      "C": "混杂模式",
+      "D": "只收本机单播"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "混杂模式减少网卡按目的 MAC 丢弃可见帧的限制。",
     "source": {
       "date": "2020-11",
-      "number": "65",
-      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/fb6e167dc9d6ff3572f416c6ce297f8f",
+      "number": "10",
+      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/03ef2cd3137e3bf5dcbcffc0248c22a5",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 8
+  },
+  {
+    "id": "rkb-b4692f65838f16447e231bf1eb888662",
+    "group": "主动威胁与被动威胁的分类 · 历年真题",
+    "conceptId": "attack-taxonomy",
+    "type": "single",
+    "stem": "分类一次网络欺骗事件时，哪一项把 DNS 异常和网站内容异常混为一谈？",
+    "source": {
+      "date": "2019-05",
+      "number": "57",
+      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/b4692f65838f16447e231bf1eb888662",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 9,
+    "options": {
+      "A": "仿冒网页可以是社会工程的载体",
+      "B": "DNS 欺骗指通过修改服务器上的网页正文来冒充站点",
+      "C": "域名解析结果异常可使客户端连接到非预期地址",
+      "D": "地址映射核验可辅助发现局域网欺骗"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "DNS 欺骗作用于解析或信任链，篡改网页内容另属网站完整性问题。"
+  },
+  {
+    "id": "rkb-7a79068a4299a46a835e9d777d188f3b",
+    "group": "主动威胁与被动威胁的分类 · 历年真题",
+    "conceptId": "attack-taxonomy",
+    "type": "single",
+    "stem": "关于计算机犯罪的证据，哪项陈述错误？",
+    "source": {
+      "date": "2018-05",
+      "number": "46",
+      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/7a79068a4299a46a835e9d777d188f3b",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 10,
+    "options": {
+      "A": "行为人可能掌握技术手段",
+      "B": "可能给系统或业务造成破坏",
+      "C": "不存在可以调查的现场或电子证据",
+      "D": "操作行为可能具有隐蔽性"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "物理设备、终端、日志、云资源及网络记录均可能构成调查现场和证据。"
+  },
+  {
+    "id": "rkb-c24556820a5937c3b5e7d3139d11fba9",
+    "group": "主动威胁与被动威胁的分类 · 历年真题",
+    "conceptId": "attack-taxonomy",
+    "type": "single",
+    "stem": "某旧系统只按连接的源 IP 判定信任。安全评估发现源地址可能被冒用，哪项改动最直接降低这类风险？",
+    "source": {
+      "date": "2017-05",
+      "number": "47",
+      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/c24556820a5937c3b5e7d3139d11fba9",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 11,
+    "options": {
+      "A": "仅增加一个信任地址",
+      "B": "对通信对端实施密码学身份鉴别，并限制不可信来源",
+      "C": "延长连接存活时间",
+      "D": "减少日志记录"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "网络地址可受伪装，可信通信还要验证对端身份并限制不应出现的来源。"
+  },
+  {
+    "id": "rkb-df545ba2d87ca223653f82afac1edcaa",
+    "group": "主动威胁与被动威胁的分类 · 历年真题",
+    "conceptId": "attack-taxonomy",
+    "type": "single",
+    "stem": "区分凭据猜测和已发生的信息泄露。哪项首先描述尝试获得访问能力的过程，而不能单独证明秘密已经泄露？",
+    "source": {
+      "date": "2016-11",
+      "number": "13",
+      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/df545ba2d87ca223653f82afac1edcaa",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 12,
+    "options": {
+      "A": "数据内容被窃听获得",
+      "B": "旁观者通过流量推断敏感关系",
+      "C": "账号资料被他人窃取",
+      "D": "反复尝试猜测口令"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "猜测活动可能失败。只有凭据或敏感信息被获得才能确认相应泄露。"
+  },
+  {
+    "id": "rkb-cefbe9248fbc5500af275b2c87d6651d",
+    "group": "主动威胁与被动威胁的分类 · 历年真题",
+    "conceptId": "attack-taxonomy",
+    "type": "single",
+    "stem": "对计算机犯罪及其调查现场，下列判断哪项错误？",
+    "source": {
+      "date": "2016-11",
+      "number": "44",
+      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/cefbe9248fbc5500af275b2c87d6651d",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 13,
+    "options": {
+      "A": "操作可能有较强隐蔽性",
+      "B": "行为人可能掌握复杂技术",
+      "C": "可能导致明显业务破坏",
+      "D": "没有可定位、可检查的现场或电子痕迹"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "本地、网络和云环境可能保有可供调查的数字证据。"
+  },
+  {
+    "id": "rkb-acf0351280fc44351a1c0376216656aa",
+    "group": "主动威胁与被动威胁的分类 · 历年真题",
+    "conceptId": "attack-taxonomy",
+    "type": "single",
+    "stem": "按较早的服务攻击、非服务攻击、渗入威胁和评估原则的分类，下列哪项说法不准确？",
+    "source": {
+      "date": "2016-11",
+      "number": "23",
+      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/acf0351280fc44351a1c0376216656aa",
+      "basis": "计算机网络安全课程的威胁分类",
+      "basisUrl": "https://ftp.utcluj.ro/pub/users/dadarlat/master-I-IVA-engleza/prez1-sec.pdf"
+    },
+    "number": 14,
+    "options": {
+      "A": "服务攻击以特定网络应用为对象",
+      "B": "渗入威胁包括木马和陷阱",
+      "C": "非服务攻击可以针对协议本身，而不是某项具体网络应用",
+      "D": "在线业务评估应尽量减少对生产的影响"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "经典分类把木马和后门归为植入威胁。假冒、绕过控制与滥用授权是典型的渗入威胁。"
+  },
+  {
+    "id": "rkb-912b75403a4f106ecff6311f85f5980a",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
+    "type": "single",
+    "stem": "哪一种经典拒绝服务现象与错误处理重叠的 IP 分片有关？",
+    "options": {
+      "A": "口令猜测",
+      "B": "DNS 缓存污染",
+      "C": "会话冒用",
+      "D": "泪滴攻击"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "泪滴攻击考查错误的分片重组与可用性。",
+    "source": {
+      "date": "2022-11",
+      "number": "11",
+      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/912b75403a4f106ecff6311f85f5980a",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 15
+  },
+  {
+    "id": "rkb-641107bcf573656c08dcb3559ffb5dd1",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
+    "type": "single",
+    "stem": "哪一种行为属于被动威胁？",
+    "options": {
+      "A": "阻断连接",
+      "B": "监听通信内容但不干预通信",
+      "C": "改写在途消息",
+      "D": "伪造请求"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "被动威胁只观察，不向通信流注入变化。",
+    "source": {
+      "date": "2022-11",
+      "number": "8",
+      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/641107bcf573656c08dcb3559ffb5dd1",
+      "basis": "课程教材与本节所列资料"
+    },
+    "number": 16
+  },
+  {
+    "id": "rkb-566cb0cab1c992e8e1bd79c4172b2978",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
+    "type": "single",
+    "stem": "伪装为熟悉的服务诱导用户在仿冒页面交出凭据，属于哪类威胁？",
+    "options": {
+      "A": "拒绝服务",
+      "B": "磁盘损坏",
+      "C": "网络钓鱼",
+      "D": "分片重组异常"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "网络钓鱼利用欺骗促使用户主动披露敏感信息。",
+    "source": {
+      "date": "2022-11",
+      "number": "10",
+      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/566cb0cab1c992e8e1bd79c4172b2978",
       "basis": "课程教材与本节所列资料"
     },
     "number": 17
   },
   {
-    "id": "rkb-deed3bd2fa17d04ab455010c90ed18a4",
-    "group": "密码体制基础与对称/非对称对比 · 历年真题",
-    "conceptId": "crypto-basics",
+    "id": "rkb-0832583bea4a1ea74bc4e9adc691800b",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
     "type": "single",
-    "stem": "关于认证和加密，哪项描述错误？",
+    "stem": "大量连接停留在 TCP 建立中间状态，服务端连接队列耗尽。最符合哪一类威胁？",
     "options": {
-      "A": "认证加密可同时保护完整性与机密性",
-      "B": "使用加密本身即可证明对方真实身份",
-      "C": "身份认证核实所声称身份",
-      "D": "加密保护未经授权读取"
+      "A": "DNS 缓存到期",
+      "B": "内网密码轮换",
+      "C": "SYN 洪泛",
+      "D": "邮件签名故障"
     },
     "answer": [
-      "B"
+      "C"
     ],
-    "explanationSupplement": "加密要结合对端身份验证才能为通信提供身份保障。",
+    "explanationSupplement": "该现象首先表现为连接状态资源耗尽和服务不可用。",
     "source": {
-      "date": "2020-11",
-      "number": "7",
-      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/deed3bd2fa17d04ab455010c90ed18a4",
+      "date": "2022-11",
+      "number": "57",
+      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/0832583bea4a1ea74bc4e9adc691800b",
       "basis": "课程教材与本节所列资料"
     },
     "number": 18
   },
   {
-    "id": "rkb-b6a612165b39dca4f89fc1e475e613ac",
-    "group": "密码体制基础与对称/非对称对比 · 历年真题",
-    "conceptId": "crypto-basics",
+    "id": "rkb-b843e6799398629c7399864cd6587f82",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
     "type": "single",
-    "stem": "使用向后移动六个字母的循环移位规则加密 SEC，结果是什么？",
+    "stem": "只记录一段通信的流量规律，既不发送新数据也不改写消息，属于哪类行为？",
     "options": {
-      "A": "YKE",
-      "B": "UFE",
-      "C": "YKI",
-      "D": "WIG"
+      "A": "应答伪造",
+      "B": "协议状态干扰",
+      "C": "被动流量分析",
+      "D": "消息篡改"
     },
     "answer": [
       "C"
     ],
-    "explanationSupplement": "S、E、C 各向字母表后方移动六位，得到 Y、K、I。",
+    "explanationSupplement": "不对在途数据施加干预的流量分析属于被动威胁。",
     "source": {
-      "date": "2020-11",
-      "number": "69",
-      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/b6a612165b39dca4f89fc1e475e613ac",
+      "date": "2021-11",
+      "number": "10",
+      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/b843e6799398629c7399864cd6587f82",
       "basis": "课程教材与本节所列资料"
     },
     "number": 19
   },
   {
-    "id": "rkb-1ab5fa717a35dad0ab8bb0a30abfec84",
-    "group": "密码体制基础与对称/非对称对比 · 历年真题",
-    "conceptId": "crypto-basics",
+    "id": "rkb-28669561fe7921911a8ca7eb19a5330f",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
     "type": "single",
-    "stem": "区分四类常见密码分析条件时，哪类条件允许分析者选择一些明文并获得对应密文？",
+    "stem": "网络取证时，要检查抓取文件里的协议解析结果，应选哪类工具？",
     "options": {
-      "A": "唯密文条件",
-      "B": "仅已知明文条件",
-      "C": "只有公开算法而无样本",
-      "D": "选择明文条件"
+      "A": "数据库备份工具",
+      "B": "固件签名工具",
+      "C": "网络协议分析器",
+      "D": "口令修改工具"
     },
     "answer": [
-      "D"
+      "C"
     ],
-    "explanationSupplement": "是否能选取输入是区分已知明文和选择明文的要点。",
+    "explanationSupplement": "协议分析器可解释抓包中的层次与字段。",
     "source": {
-      "date": "2020-11",
-      "number": "6",
-      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/1ab5fa717a35dad0ab8bb0a30abfec84",
+      "date": "2021-11",
+      "number": "13",
+      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/28669561fe7921911a8ca7eb19a5330f",
       "basis": "课程教材与本节所列资料"
     },
     "number": 20
   },
   {
-    "id": "rkb-2bbfe80e38fbdad97bad46882beb6f05",
-    "group": "密码体制基础与对称/非对称对比 · 历年真题",
-    "conceptId": "crypto-basics",
+    "id": "rkb-f8940802ae001ee8b9c0627b1d1647ba",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
     "type": "single",
-    "stem": "把英文字母各向后移三位，以循环规则加密 MATH，会得到什么？",
+    "stem": "服务收到此前有效消息的复制品。哪项措施本身不能确保它检测到重复？",
     "options": {
-      "A": "PDWK",
-      "B": "KXQE",
-      "C": "PDWL",
-      "D": "PDUK"
+      "A": "只加密原消息且允许密文再次提交",
+      "B": "检查带身份绑定的单次挑战",
+      "C": "核验由认证保护且不重复的序列号",
+      "D": "按认证时间戳及已见消息记录校验"
     },
     "answer": [
       "A"
     ],
-    "explanationSupplement": "M→P、A→D、T→W、H→K。",
+    "explanationSupplement": "机密性不提供新鲜性，需要校验重复或时效。",
     "source": {
-      "date": "2019-05",
-      "number": "69",
-      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/2bbfe80e38fbdad97bad46882beb6f05",
+      "date": "2020-11",
+      "number": "50",
+      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/f8940802ae001ee8b9c0627b1d1647ba",
       "basis": "课程教材与本节所列资料"
     },
     "number": 21
   },
   {
-    "id": "rkb-65bee7bccbb64e515a44322c4d707d43",
-    "group": "密码体制基础与对称/非对称对比 · 历年真题",
-    "conceptId": "crypto-basics",
-    "type": "case",
-    "stem": "仿射密码采用 A=0 至 Z=25，解密必须能求出乘数的模逆。用题设的字符映射演算小型对称密码。",
-    "prompts": [
-      "列出机密性、完整性和可用性的含义。",
-      "若 E(x)=(3x+5) mod 26，算出 C 的密文字母。",
-      "若 B→I、D→O，反推同一仿射密码的两个参数。"
+    "id": "rkb-6b55e23514594e235597fd33304cd698",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
+    "type": "single",
+    "stem": "哪种流量观察不改变网络传输，因此属于被动攻击？",
+    "options": {
+      "A": "窃听已有通信",
+      "B": "追加伪造数据",
+      "C": "拒绝服务",
+      "D": "替换合法响应"
+    },
+    "answer": [
+      "A"
     ],
-    "explanationSupplement": "保护未授权读取、变更和可达性；C=2，E(2)=11，对应 L；a=3、b=5，因为 2a≡6 mod 26，在 3 与 16 中只有 3 与 26 互素。",
+    "explanationSupplement": "仅获取信息属于被动威胁。",
     "source": {
-      "date": "2019-05",
-      "number": "2-4",
-      "url": "https://www.ruankaoba.com/paper/paperId/66bbb1e0025a541e4ea90760eceb825c/chiefId/65bee7bccbb64e515a44322c4d707d43",
+      "date": "2020-11",
+      "number": "57",
+      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/6b55e23514594e235597fd33304cd698",
       "basis": "课程教材与本节所列资料"
     },
     "number": 22
   },
   {
-    "id": "rkb-bc291ae4dc82d4f0309a8205a78abeff",
-    "group": "密码体制基础与对称/非对称对比 · 历年真题",
-    "conceptId": "crypto-basics",
+    "id": "rkb-d7a168eda93f235692037e21c7911327",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
     "type": "single",
-    "stem": "破译一个方案的工作量超出现实资源，这体现哪种安全概念？",
+    "stem": "下列哪项只观察通信，不改变系统状态？",
     "options": {
-      "A": "无需假设即可永久保密",
-      "B": "物理访问控制",
-      "C": "可用性保证",
-      "D": "计算安全"
+      "A": "阻断合法会话",
+      "B": "流量分析",
+      "C": "修改数据包",
+      "D": "向服务器发伪造请求"
     },
     "answer": [
-      "D"
+      "B"
     ],
-    "explanationSupplement": "计算安全利用现实计算与时间条件下的不可行性。",
+    "explanationSupplement": "被动行为获取信息而不修改通信。",
     "source": {
-      "date": "2018-05",
-      "number": "68",
-      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/bc291ae4dc82d4f0309a8205a78abeff",
+      "date": "2019-05",
+      "number": "13",
+      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/d7a168eda93f235692037e21c7911327",
       "basis": "课程教材与本节所列资料"
     },
     "number": 23
   },
   {
-    "id": "rkb-51e82f22710fd270762ba9098e13dc65",
-    "group": "密码体制基础与对称/非对称对比 · 历年真题",
-    "conceptId": "crypto-basics",
+    "id": "rkb-c95cf34448aeadcb05392fc13cebf722",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
     "type": "single",
-    "stem": "针对题设的一般可逆加密，如果 C=E(M)，下列哪项成立？",
+    "stem": "多个不同来源同时消耗一个目标服务的资源，使合法用户失去访问能力，通常称为什么？",
     "options": {
-      "A": "任意密钥均能恢复原文",
-      "B": "正确解密密文得回 M",
-      "C": "始终 E(C)=M",
-      "D": "C 必然等于 M"
+      "A": "数字签名",
+      "B": "安全审计",
+      "C": "分布式拒绝服务",
+      "D": "被动流量分析"
     },
     "answer": [
-      "B"
+      "C"
     ],
-    "explanationSupplement": "输入相应密钥且数据有效时，解密恢复正确的明文。",
+    "explanationSupplement": "多个来源共同造成服务不可用，属于 DDoS。",
     "source": {
-      "date": "2018-05",
-      "number": "6",
-      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/51e82f22710fd270762ba9098e13dc65",
+      "date": "2019-05",
+      "number": "67",
+      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/c95cf34448aeadcb05392fc13cebf722",
       "basis": "课程教材与本节所列资料"
     },
     "number": 24
   },
   {
-    "id": "rkb-ebadee0f1d432b5afee774f471e53b68",
-    "group": "密码体制基础与对称/非对称对比 · 历年真题",
-    "conceptId": "crypto-basics",
+    "id": "rkb-603d5b8c24f0cbbb9d65a5583ba08b6f",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
     "type": "single",
-    "stem": "《保密系统的通信理论》与哪位密码学先驱有关？",
+    "stem": "只允许一次使用且每次验证后更新状态的口令，主要缓解哪一类问题？",
     "options": {
-      "A": "惠特菲尔德·迪菲",
-      "B": "莱昂纳德·阿德曼",
-      "C": "菲利普·齐默尔曼",
-      "D": "克劳德·香农"
+      "A": "用户无意修改文件",
+      "B": "重放旧口令",
+      "C": "硬盘失效",
+      "D": "网络供电中断"
     },
     "answer": [
-      "D"
+      "B"
     ],
-    "explanationSupplement": "香农 1949 年的工作为现代密码理论奠定基础。",
+    "explanationSupplement": "已消费的口令不应再次被接受。",
     "source": {
-      "date": "2017-05",
-      "number": "3",
-      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/ebadee0f1d432b5afee774f471e53b68",
+      "date": "2019-05",
+      "number": "7",
+      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/603d5b8c24f0cbbb9d65a5583ba08b6f",
       "basis": "课程教材与本节所列资料"
     },
     "number": 25
   },
   {
-    "id": "rkb-e5a1c5e59f2185c57ace6cbb9969e4c7",
-    "group": "密码体制基础与对称/非对称对比 · 历年真题",
-    "conceptId": "crypto-basics",
+    "id": "rkb-091f0d888f1d3c4f22a7f01c7e0b999d",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
     "type": "single",
-    "stem": "假设凯撒移位为 +3，明文 ZHONGGUO 的输出是什么？",
+    "stem": "通信双方未经验证地连接到了一个可分别与两端建立会话的中介。这最接近哪一类风险？",
     "options": {
-      "A": "CKRQJJWP",
-      "B": "CKRQJJXR",
-      "C": "YGNMFFTN",
-      "D": "CKRPJJXR"
+      "A": "数据重复备份",
+      "B": "物理线路断开",
+      "C": "磁盘空间不足",
+      "D": "中间人风险"
     },
     "answer": [
-      "B"
+      "D"
     ],
-    "explanationSupplement": "沿字母表逐字循环移动，Z 跨越末尾变成 C。",
+    "explanationSupplement": "核验对端身份和密码材料可防止将未授权中介作为对端信任。",
     "source": {
-      "date": "2017-05",
-      "number": "5",
-      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/e5a1c5e59f2185c57ace6cbb9969e4c7",
+      "date": "2019-05",
+      "number": "50",
+      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/091f0d888f1d3c4f22a7f01c7e0b999d",
       "basis": "课程教材与本节所列资料"
     },
     "number": 26
   },
   {
-    "id": "rkb-19053560234dd655fcabf44c930e055d",
-    "group": "密码体制基础与对称/非对称对比 · 历年真题",
-    "conceptId": "crypto-basics",
+    "id": "rkb-004be488675b6224bae2d1105b253359",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
     "type": "single",
-    "stem": "如果分析条件允许选择一条密文并获得对应的解密结果，这被称为什么？",
+    "stem": "一条转账消息被录下后再次送入系统。什么能支持拒绝这种重复？",
     "options": {
-      "A": "已知明文",
-      "B": "唯密文",
-      "C": "选择密文",
-      "D": "选择明文"
+      "A": "只加密消息而接收方不做状态检查",
+      "B": "压缩消息",
+      "C": "删除网络日志",
+      "D": "认证消息中绑定并核验一次性序列号"
     },
     "answer": [
-      "C"
+      "D"
     ],
-    "explanationSupplement": "区分加解密查询方向及是否能够挑选输入。",
+    "explanationSupplement": "重放保护要验证新鲜性并检查重复值。",
     "source": {
-      "date": "2017-05",
-      "number": "1",
-      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/19053560234dd655fcabf44c930e055d",
+      "date": "2019-05",
+      "number": "29",
+      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/004be488675b6224bae2d1105b253359",
       "basis": "课程教材与本节所列资料"
     },
     "number": 27
   },
   {
-    "id": "rkb-5e9f58b8445e318f142b0552e6d7077c",
-    "group": "密码体制基础与对称/非对称对比 · 历年真题",
-    "conceptId": "crypto-basics",
+    "id": "rkb-fd4e5d94fe1932ccfe38e44d70806570",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
     "type": "single",
-    "stem": "对大量日志数据做高效保密传输，哪类算法通常不用来直接处理全部日志？",
+    "stem": "只观察流量便可推断通信规律，未向通信流写入数据。这是哪类行为？",
     "options": {
-      "A": "直接用 RSA 加密全部正文",
-      "B": "用认证的对称加密保护正文",
-      "C": "会话密钥驱动的对称分组加密",
-      "D": "适当的认证加密流式处理"
+      "A": "消息注入",
+      "B": "被动攻击",
+      "C": "主动欺骗",
+      "D": "服务阻断"
     },
     "answer": [
-      "A"
+      "B"
     ],
-    "explanationSupplement": "公钥密码开销较大，正文通常使用对称密码。",
+    "explanationSupplement": "流量分析可泄露关系和时间信息，即使报文内容未更改。",
     "source": {
-      "date": "2016-11",
-      "number": "50",
-      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/5e9f58b8445e318f142b0552e6d7077c",
+      "date": "2018-05",
+      "number": "29",
+      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/fd4e5d94fe1932ccfe38e44d70806570",
       "basis": "课程教材与本节所列资料"
     },
     "number": 28
   },
   {
-    "id": "rkb-14861ae4ce7d6151d064455402c9812c-1",
-    "group": "密码体制基础与对称/非对称对比 · 历年真题",
-    "conceptId": "crypto-basics",
+    "id": "rkb-0c4d4403ee6892b7a8e1000967e31dd2",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
     "type": "single",
-    "stem": "目的是隐藏信息存在本身的技术领域，通常称为什么？",
+    "stem": "让用户等待越来越久甚至无法获得正常网络服务的对抗，其主要归类是什么？",
     "options": {
-      "A": "协议翻译",
-      "B": "身份鉴别",
-      "C": "隐写术",
-      "D": "公钥基础设施"
+      "A": "拒绝服务",
+      "B": "身份托管",
+      "C": "签名验证",
+      "D": "敏感数据脱敏"
     },
     "answer": [
-      "C"
+      "A"
     ],
-    "explanationSupplement": "隐写关注存在是否被发现；加密重点是内容能否被解读。",
+    "explanationSupplement": "核心后果是服务不可用。",
     "source": {
-      "date": "2016-11",
-      "number": "71",
-      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/14861ae4ce7d6151d064455402c9812c",
+      "date": "2018-05",
+      "number": "21",
+      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/0c4d4403ee6892b7a8e1000967e31dd2",
       "basis": "课程教材与本节所列资料"
     },
     "number": 29
   },
   {
-    "id": "rkb-14861ae4ce7d6151d064455402c9812c-2",
-    "group": "密码体制基础与对称/非对称对比 · 历年真题",
-    "conceptId": "crypto-basics",
+    "id": "rkb-5baa56f8ae375afc56b74fa1306b5e33",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
     "type": "single",
-    "stem": "无色墨水、微缩图等例子共同说明了什么？",
+    "stem": "什么行为符合被动攻击？",
     "options": {
-      "A": "只有网络可以传输信息",
-      "B": "每种隐写都必须用 RSA",
-      "C": "所有隐藏信息必然不可发现",
-      "D": "隐藏信息的方法和载体可以多样化"
+      "A": "改写消息",
+      "B": "干扰服务响应",
+      "C": "监听或分析已有流量",
+      "D": "删除服务器文件"
     },
     "answer": [
-      "D"
+      "C"
     ],
-    "explanationSupplement": "隐藏方式因载体而异，现代场景也可用多媒体。",
+    "explanationSupplement": "被动攻击侧重获取信息。",
     "source": {
-      "date": "2016-11",
-      "number": "72",
-      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/14861ae4ce7d6151d064455402c9812c",
+      "date": "2017-05",
+      "number": "14",
+      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/5baa56f8ae375afc56b74fa1306b5e33",
       "basis": "课程教材与本节所列资料"
     },
     "number": 30
   },
   {
-    "id": "rkb-14861ae4ce7d6151d064455402c9812c-3",
-    "group": "密码体制基础与对称/非对称对比 · 历年真题",
-    "conceptId": "crypto-basics",
-    "type": "single",
-    "stem": "ICMP 英文全称中，字母 M 代表哪个词？",
-    "options": {
-      "A": "Message",
-      "B": "Mail",
-      "C": "Management",
-      "D": "Member"
-    },
-    "answer": [
-      "A"
+    "id": "rkb-b01e982fd6d601143a833cbf12c61caf",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
+    "type": "case",
+    "stem": "防守方审查 TCP 连接记录与边界过滤策略。部分连接已建立，部分反复停留在连接建立阶段。",
+    "prompts": [
+      "怎样从观测记录区分来源和目的？",
+      "TCP 连接建立属于哪一层协议？",
+      "SYN 标志具有何意义？",
+      "怎样基于日志判断服务是否在监听？",
+      "诊断时如何判断三次握手是否完成？",
+      "怎样制定进出方向的最小允许规则？",
+      "为什么边界防火墙还需要检查出站方向？"
     ],
-    "explanationSupplement": "全称是 Internet Control Message Protocol。",
+    "explanationSupplement": "结合五元组和接口方向。TCP 属运输层，SYN 同步序列号；握手状态和授权探针可作证据，防火墙策略应验证允许服务、状态回流及出站异常。",
     "source": {
-      "date": "2016-11",
-      "number": "73",
-      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/14861ae4ce7d6151d064455402c9812c",
+      "date": "2017-05",
+      "number": "3-9",
+      "url": "https://www.ruankaoba.com/paper/paperId/f1d251c45cf7b606843d5fac97cb6945/chiefId/b01e982fd6d601143a833cbf12c61caf",
       "basis": "课程教材与本节所列资料"
+    },
+    "material": {
+      "headers": [
+        "样本",
+        "观测结果"
+      ],
+      "rows": [
+        [
+          "记录 A",
+          "连接建立完成"
+        ],
+        [
+          "记录 B",
+          "连接长时间未完成"
+        ],
+        [
+          "策略核验",
+          "对照网络方向与合法业务清单"
+        ]
+      ]
     },
     "number": 31
   },
   {
-    "id": "rkb-14861ae4ce7d6151d064455402c9812c-4",
-    "group": "密码体制基础与对称/非对称对比 · 历年真题",
-    "conceptId": "crypto-basics",
+    "id": "rkb-5df506741e5c06f9dfd1fab689a8c7dd",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
     "type": "single",
-    "stem": "与只在长篇文章中隐藏少量字符相比，现代多媒体隐写的技术特点是什么？",
+    "stem": "持续干扰网络系统直至用户无法正常使用，该问题归属哪种威胁？",
     "options": {
-      "A": "不需要考虑载体变化",
-      "B": "可使用更复杂的载体与处理方法",
-      "C": "只能存放一个字节",
-      "D": "只能用于纸质文件"
+      "A": "身份注册",
+      "B": "拒绝服务",
+      "C": "电子签名验证",
+      "D": "密钥更新"
     },
     "answer": [
       "B"
     ],
-    "explanationSupplement": "不同载体的容量、可感知性和鲁棒性会互相制约。",
+    "explanationSupplement": "拒绝服务以破坏可用性为典型特征。",
     "source": {
       "date": "2016-11",
-      "number": "74",
-      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/14861ae4ce7d6151d064455402c9812c",
+      "number": "21",
+      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/5df506741e5c06f9dfd1fab689a8c7dd",
       "basis": "课程教材与本节所列资料"
     },
     "number": 32
   },
   {
-    "id": "rkb-14861ae4ce7d6151d064455402c9812c-5",
-    "group": "密码体制基础与对称/非对称对比 · 历年真题",
-    "conceptId": "crypto-basics",
+    "id": "rkb-04bae654f54bbbe34f753429f199f734",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
     "type": "single",
-    "stem": "描述图像像素位的术语 LSB 代表什么？",
+    "stem": "以下哪种做法属于被动网络威胁？",
     "options": {
-      "A": "去除全部有效位",
-      "B": "最长统计块",
-      "C": "最低有效位",
-      "D": "最高有效位"
+      "A": "伪造服务端回包",
+      "B": "切断服务",
+      "C": "未改动数据的旁路窃听",
+      "D": "重写响应正文"
     },
     "answer": [
       "C"
     ],
-    "explanationSupplement": "LSB 是 least significant bit，即数值位权最低的一位。",
+    "explanationSupplement": "被动窃听截获信息但不修改通信。",
     "source": {
       "date": "2016-11",
-      "number": "75",
-      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/14861ae4ce7d6151d064455402c9812c",
+      "number": "3",
+      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/04bae654f54bbbe34f753429f199f734",
       "basis": "课程教材与本节所列资料"
     },
     "number": 33
   },
   {
-    "id": "rkb-5a125feb90171e661e6ac84aabae687c",
-    "group": "密码体制基础与对称/非对称对比 · 历年真题",
-    "conceptId": "crypto-basics",
-    "type": "case",
-    "stem": "课程通过多个信息事件考查 CIA、密钥管理和分组加密语境。设每个密文块由当前明文与前一密文块联动产生。",
-    "prompts": [
-      "解释 CIA 的三项含义。",
-      "对抄取、修改和阻断三种事件分别判断受影响属性。",
-      "列出密钥管理涉及的技术环节。",
-      "前一密文块参与当前块处理的典型工作模式是什么？"
-    ],
-    "explanationSupplement": "分别对应泄露、篡改、无法访问；密钥管理包括生成、分发、保护、轮换、撤销、恢复与销毁；CBC 中加密输入是当前明文与前一密文块的异或，第一个块使用 IV。",
+    "id": "rkb-8740cfdd824ee1541d6835f0f8c5f81e",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
+    "type": "single",
+    "stem": "在边界监测记录中，一些 TCP 连接只进入建立过程的中间状态，未成为完整会话。按连接是否建立，如何描述这类记录？",
     "source": {
-      "date": "2016-11",
-      "number": "1-4",
-      "url": "https://www.ruankaoba.com/paper/paperId/e9776a541c7160e86566c29feb673116/chiefId/5a125feb90171e661e6ac84aabae687c",
-      "basis": "课程教材与本节所列资料"
+      "date": "2022-11",
+      "number": "9",
+      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/8740cfdd824ee1541d6835f0f8c5f81e",
+      "basis": "课程教材与本节参考资料"
     },
-    "number": 34
+    "number": 34,
+    "options": {
+      "A": "正常结束的连接",
+      "B": "半连接记录",
+      "C": "已完整建立的连接",
+      "D": "应用层会话"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "连接未到达已建立状态。从监测角度可将其计入半连接，结合频率与基线判断异常。"
   },
   {
-    "id": "rkb-6ee20d229385fdf4c8c37e487d2f5c66",
-    "group": "密码体制基础与对称/非对称对比 · 历年真题",
-    "conceptId": "crypto-basics",
+    "id": "rkb-e2251a2eff6180dfd6257e26df26cd19",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
     "type": "single",
-    "stem": "若可以通过归约说明，能破解方案便能解决一个明确的困难问题，这强调的是哪类安全论证？",
+    "stem": "按主要机制分类，哪项属于应用查询注入，而不是专门消耗服务资源的拒绝服务手段？",
     "source": {
-      "date": "2019-05",
-      "number": "68",
-      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/6ee20d229385fdf4c8c37e487d2f5c66",
+      "date": "2021-11",
+      "number": "12",
+      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/e2251a2eff6180dfd6257e26df26cd19",
       "basis": "课程教材与本节参考资料"
     },
     "number": 35,
     "options": {
-      "A": "仅靠性能估算的计算安全判断",
-      "B": "可证明安全",
-      "C": "信息论无条件安全",
-      "D": "对所有对手的绝对安全"
+      "A": "SYN 洪泛",
+      "B": "DNS 放大流量",
+      "C": "SQL 注入",
+      "D": "利用异常分片的泪滴现象"
     },
     "answer": [
-      "B"
+      "C"
     ],
-    "explanationSupplement": "安全归约以明确计算假设、对手模型和目标为条件。"
+    "explanationSupplement": "查询注入改变应用向数据库提交的指令含义。其他选项是常见拒绝服务类型。"
   },
   {
-    "id": "rkb-36d981dc7f2598f839fd749f9bc4de7f",
-    "group": "密码体制基础与对称/非对称对比 · 历年真题",
-    "conceptId": "crypto-basics",
+    "id": "rkb-c95e76649208b4a39c633f5bf058fe0d",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
     "type": "single",
-    "stem": "在签名安全模型中，假设对手可以选择若干消息并看到这些消息的签名，该模型最接近下列哪一项？",
+    "stem": "分析一段 TCP 诊断抓包，若处于监听状态的服务接收连接请求，正常握手中服务端回应是什么？",
     "source": {
-      "date": "2019-05",
-      "number": "6",
-      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/36d981dc7f2598f839fd749f9bc4de7f",
+      "date": "2021-11",
+      "number": "11",
+      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/c95e76649208b4a39c633f5bf058fe0d",
       "basis": "课程教材与本节参考资料"
     },
     "number": 36,
     "options": {
-      "A": "只知密文",
-      "B": "已知明文",
-      "C": "选择密文",
-      "D": "选择消息（类比选择明文）"
+      "A": "SYN 与 ACK 同时置位",
+      "B": "只有 RST",
+      "C": "RST 和 ACK 同时置位",
+      "D": "IPv4 标识字段单独变化"
     },
     "answer": [
-      "D"
+      "A"
     ],
-    "explanationSupplement": "签名安全以选择消息为标准术语，与加密语境下的选择明文能力类似。"
+    "explanationSupplement": "正常握手中服务端的 SYN-ACK 既同步自己的序列号，也确认客户端发来的 SYN。"
   },
   {
-    "id": "rkb-047de3e7081655e99f673fef5e22dde0",
-    "group": "密码体制基础与对称/非对称对比 · 历年真题",
-    "conceptId": "crypto-basics",
+    "id": "rkb-1b78ecfedad30451f97a6166704ac988",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
     "type": "single",
-    "stem": "给定一个密码方案及可取得的数据，经典密码分析可以尝试达成什么？",
+    "stem": "防守方给扫描告警分类。若线索显示活动涉及独立第三方主机的 IPv4 标识变化，最接近哪一种历史类型？",
     "source": {
-      "date": "2017-05",
-      "number": "53",
-      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/047de3e7081655e99f673fef5e22dde0",
+      "date": "2021-11",
+      "number": "59",
+      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/1b78ecfedad30451f97a6166704ac988",
       "basis": "课程教材与本节参考资料"
     },
     "number": 37,
     "options": {
-      "A": "公开算法名称",
-      "B": "恢复隐藏的明文或密钥",
-      "C": "修改加密端字体",
-      "D": "发现攻击者的人事信息"
+      "A": "完全连接扫描",
+      "B": "SYN 扫描",
+      "C": "标识字段关联的空闲扫描",
+      "D": "ACK 扫描"
     },
     "answer": [
-      "B"
+      "C"
     ],
-    "explanationSupplement": "密码分析关注获得受保护信息或破坏方案的安全目标。"
+    "explanationSupplement": "空闲扫描的分类特征是与第三方及其标识变化有关。记录时应区分可见流量来源与责任归属。"
   },
   {
-    "id": "rkb-f8ec843818797aee537fa2b1f774644c",
-    "group": "密码体制基础与对称/非对称对比 · 历年真题",
-    "conceptId": "crypto-basics",
+    "id": "rkb-65a270ec5c8c7175ad6cc664e3b45781",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
     "type": "single",
-    "stem": "若算法公开，攻击者已取得一段现代加密的密文，还需要什么材料才能按正常算法解密？",
+    "stem": "区分抓包工具的软件与硬件形态时，哪项可表示独立硬件设备？",
     "source": {
-      "date": "2016-11",
-      "number": "32",
-      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/f8ec843818797aee537fa2b1f774644c",
+      "date": "2020-11",
+      "number": "13",
+      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/65a270ec5c8c7175ad6cc664e3b45781",
       "basis": "课程教材与本节参考资料"
     },
     "number": 38,
     "options": {
-      "A": "只是更多密文",
-      "B": "有效的解密密钥",
-      "C": "加密算法公开说明",
-      "D": "再次获得公开说明和相同密文"
+      "A": "NetXRay",
+      "B": "PacketBoy 软件",
+      "C": "NetMonitor 软件",
+      "D": "专用硬件协议分析仪"
     },
     "answer": [
-      "B"
+      "D"
     ],
-    "explanationSupplement": "密码系统的安全不能依赖隐藏公开算法。获得有效解密密钥会破坏保护。"
+    "explanationSupplement": "硬件分析仪可在独立设备上采集和分析报文；协议分析也可由软件实现。"
   },
   {
-    "id": "rkb-4543c47b537d69b69c39e331c1600918",
-    "group": "密码体制基础与对称/非对称对比 · 历年真题",
-    "conceptId": "crypto-basics",
+    "id": "rkb-8c507d1a95ff88dac3576ce2efff0c74",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
     "type": "single",
-    "stem": "关于对称密码、密码分析和密钥，下列哪项错误地假设算法本身必须保密？",
+    "stem": "关于网络服务的端口，哪一项错误？",
     "source": {
-      "date": "2016-11",
-      "number": "29",
-      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/4543c47b537d69b69c39e331c1600918",
+      "date": "2019-05",
+      "number": "47",
+      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/8c507d1a95ff88dac3576ce2efff0c74",
       "basis": "课程教材与本节参考资料"
     },
     "number": 39,
     "options": {
-      "A": "对称方案以共享密钥实现相反操作",
-      "B": "密码分析可尝试获取密钥或明文",
-      "C": "可靠的对称密码必须隐藏加、解密算法",
-      "D": "密钥需要生命周期管理"
-    },
-    "answer": [
-      "C"
-    ],
-    "explanationSupplement": "密码工程应假设方案公开，将秘密限定为受管理的密钥等材料。"
-  },
-  {
-    "id": "rkb-c2e1dd1d76c0e9a8e30fa548c1b74a17",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
-    "type": "single",
-    "stem": "以 E 表示 DES 加密、D 表示 DES 解密。TDEA 的常见加密次序是哪一种？",
-    "options": {
-      "A": "E → E → E",
-      "B": "D → E → D",
-      "C": "D → D → D",
-      "D": "E → D → E"
-    },
-    "answer": [
-      "D"
-    ],
-    "explanationSupplement": "三重 DES 的标准结构是先加密、再解密、再加密。",
-    "source": {
-      "date": "2022-11",
-      "number": "13",
-      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/c2e1dd1d76c0e9a8e30fa548c1b74a17",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 40
-  },
-  {
-    "id": "rkb-43c7365c7b1c82527071d6b7a8ff0ab4",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
-    "type": "single",
-    "stem": "AES 标准支持 128、192、256 位密钥。下列哪一长度不在其中？",
-    "options": {
-      "A": "256 位",
-      "B": "160 位",
-      "C": "128 位",
-      "D": "192 位"
+      "A": "暴露端口信息有助于了解可能的服务",
+      "B": "一个端口号在任何协议和主机上都只能使用一次",
+      "C": "端口可用于标识传输层端点",
+      "D": "套接字端点通常结合地址及端口"
     },
     "answer": [
       "B"
     ],
-    "explanationSupplement": "AES 的分组固定为 128 位，密钥规格是题中三个长度。",
-    "source": {
-      "date": "2022-11",
-      "number": "12",
-      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/43c7365c7b1c82527071d6b7a8ff0ab4",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 41
+    "explanationSupplement": "端口号可在不同主机或 TCP、UDP 等不同传输协议下重复出现。"
   },
   {
-    "id": "rkb-1b230f2aacc8664943fc5b067117cfae-1",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
+    "id": "rkb-ec711c252f4145528d45e4f074c44a5f",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
     "type": "single",
-    "stem": "在公私钥比较题中，对称通信的双方必须安全共享哪种材料？",
+    "stem": "下面哪项错误地排除了钓鱼的常见载体？",
+    "source": {
+      "date": "2018-05",
+      "number": "57",
+      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/ec711c252f4145528d45e4f074c44a5f",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 40,
     "options": {
-      "A": "服务器的域名",
-      "B": "共享秘密密钥",
-      "C": "每人各自的公钥",
-      "D": "公共文件名"
+      "A": "网络钓鱼常运用社会工程",
+      "B": "网络钓鱼和 Web 服务完全无关",
+      "C": "仿冒登录网页可承载钓鱼",
+      "D": "钓鱼常混用伪装与诱导"
     },
     "answer": [
       "B"
     ],
-    "explanationSupplement": "对称密码依赖双方掌握相同且未泄露的秘密。",
-    "source": {
-      "date": "2022-11",
-      "number": "71",
-      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/1b230f2aacc8664943fc5b067117cfae",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 42
+    "explanationSupplement": "Web 页面、邮件和通信消息都可能成为钓鱼载体。"
   },
   {
-    "id": "rkb-1b230f2aacc8664943fc5b067117cfae-2",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
+    "id": "rkb-e2343f0b90e1ff7289fbea03989cd246",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
     "type": "single",
-    "stem": "公钥密码中，哪种密钥可以发布给潜在发送者？",
+    "stem": "关于 TCP，哪项描述了错误的正常连接建立过程？",
+    "source": {
+      "date": "2018-05",
+      "number": "27",
+      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/e2343f0b90e1ff7289fbea03989cd246",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 41,
     "options": {
-      "A": "会话秘密",
-      "B": "用于本地验证的口令",
-      "C": "公钥",
-      "D": "自己的解密私钥"
+      "A": "TCP 是传输层协议",
+      "B": "TCP 提供可靠的双向字节流",
+      "C": "通常仅交换两条握手消息就完成建立",
+      "D": "TCP 使用计时机制处理未获确认的数据"
     },
     "answer": [
       "C"
     ],
-    "explanationSupplement": "公钥可分发，但需认证其归属。",
-    "source": {
-      "date": "2022-11",
-      "number": "72",
-      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/1b230f2aacc8664943fc5b067117cfae",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 43
+    "explanationSupplement": "经典 TCP 建立使用三次握手。"
   },
   {
-    "id": "rkb-1b230f2aacc8664943fc5b067117cfae-3",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
+    "id": "rkb-c4c8fcc5db9d6e43fe85e6dcb4d61641",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
     "type": "single",
-    "stem": "对称密码中的加密和对应解密使用何种密钥关系？",
+    "stem": "安全管理员经授权检查资产暴露面。仅凭端口连通性观察，能最直接确定哪类信息？",
+    "source": {
+      "date": "2018-05",
+      "number": "47",
+      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/c4c8fcc5db9d6e43fe85e6dcb4d61641",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 42,
     "options": {
-      "A": "始终使用互不相关的两把密钥",
-      "B": "使用签发机构的签名公钥",
-      "C": "始终不需要密钥",
-      "D": "使用同一个共享密钥"
+      "A": "设备的完整操作系统版本",
+      "B": "哪些端口接受连接或有服务响应",
+      "C": "登录口令",
+      "D": "设备硬件型号"
     },
     "answer": [
-      "D"
+      "B"
     ],
-    "explanationSupplement": "对称的基本含义是使用共享密钥。",
-    "source": {
-      "date": "2022-11",
-      "number": "73",
-      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/1b230f2aacc8664943fc5b067117cfae",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 44
+    "explanationSupplement": "端口检查可验证开放情况，准确服务身份还需进一步的资产记录或协议证据。"
   },
   {
-    "id": "rkb-1b230f2aacc8664943fc5b067117cfae-4",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
+    "id": "rkb-3e66b9532421eaa118da232bdcc8e912",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
     "type": "single",
-    "stem": "与对称加密相比，典型公钥加密如何分配密钥？",
+    "stem": "从密码体制的代数结构及数学假设研究其安全性，这种分析在宽泛分类中称为什么？",
+    "source": {
+      "date": "2018-05",
+      "number": "4",
+      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/3e66b9532421eaa118da232bdcc8e912",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 43,
     "options": {
-      "A": "加密与解密使用同一密钥对中的不同密钥",
-      "B": "两端共用一份明文口令即可",
-      "C": "仅用摘要代替解密密钥",
-      "D": "每端同时公开长时私钥"
+      "A": "数学分析",
+      "B": "物理取证",
+      "C": "穷举全部密钥",
+      "D": "流量关联"
     },
     "answer": [
       "A"
     ],
-    "explanationSupplement": "公钥加密与私钥解密使用互相关联的不同密钥。",
-    "source": {
-      "date": "2022-11",
-      "number": "74",
-      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/1b230f2aacc8664943fc5b067117cfae",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 45
+    "explanationSupplement": "数学分析关注结构性质；穷举尝试候选值，物理分析观察实现泄漏。"
   },
   {
-    "id": "rkb-1b230f2aacc8664943fc5b067117cfae-5",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
+    "id": "rkb-cb4557486e9943da517184fed61f1acd",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
     "type": "single",
-    "stem": "多个发送方需要各自给同一个接收者加密消息，哪种体制可复用接收者发布的一把密钥？",
+    "stem": "在经批准的资产检查中，连接与端口观测能直接给出哪类信息？",
+    "source": {
+      "date": "2017-05",
+      "number": "22",
+      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/cb4557486e9943da517184fed61f1acd",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 44,
     "options": {
-      "A": "仅用码表代换",
-      "B": "公钥密码",
-      "C": "每对用户共享的对称保密方案",
-      "D": "无密钥哈希"
+      "A": "用户口令",
+      "B": "是否可部署木马",
+      "C": "确切的操作系统版本",
+      "D": "当前对监测点开放的端口和服务线索"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "开放情况可直接观察；系统版本和服务归属应另用资产、配置或协议证据核实。"
+  },
+  {
+    "id": "rkb-ba7229ab42e7e0e4d0da319355e238b3",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
+    "type": "single",
+    "stem": "为防重复接收旧消息，可验证时间、序号或单次挑战。哪个措施本身不能证明消息为新产生？",
+    "source": {
+      "date": "2017-05",
+      "number": "7",
+      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/ba7229ab42e7e0e4d0da319355e238b3",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 45,
+    "options": {
+      "A": "校验经过认证的时间戳",
+      "B": "核验单次使用的随机挑战",
+      "C": "只给明文补齐长度",
+      "D": "校验受保护且不重复的序号"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "填充只改变数据长度或格式，不提供时效或防重复证据。"
+  },
+  {
+    "id": "rkb-4d4db24542cb00b95a0e5ea0e2a00f4f",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
+    "type": "single",
+    "stem": "以下哪一手段主要依赖欺骗用户交出信息，其他几项可直接破坏服务可用性？",
+    "source": {
+      "date": "2017-05",
+      "number": "11",
+      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/4d4db24542cb00b95a0e5ea0e2a00f4f",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 46,
+    "options": {
+      "A": "内存越界使服务进程崩溃",
+      "B": "钓鱼",
+      "C": "邮件资源耗尽",
+      "D": "拒绝服务"
     },
     "answer": [
       "B"
     ],
-    "explanationSupplement": "接收者可向多个发送者发布已认证的公钥，自己持有私钥。",
-    "source": {
-      "date": "2022-11",
-      "number": "75",
-      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/1b230f2aacc8664943fc5b067117cfae",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 46
+    "explanationSupplement": "钓鱼的主要机制是欺骗。对可用性的进一步影响取决于之后发生的行为。"
   },
   {
-    "id": "rkb-11fef07e415cb9beec1e26438b304b8a",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
+    "id": "rkb-404df47edfd674065605af06e2c03b8c-1",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
     "type": "single",
-    "stem": "SM2、SM3、SM4 与 SM9 中，哪一个是分组密码？",
-    "options": {
-      "A": "SM2",
-      "B": "SM3",
-      "C": "SM9",
-      "D": "SM4"
-    },
-    "answer": [
-      "D"
-    ],
-    "explanationSupplement": "SM4 是分组密码；SM3 用于杂凑，SM2 和 SM9 是公钥密码相关算法。",
+    "stem": "在英语网络监测记录中，“connection setup ___”的空格表示一次发起连接的请求。哪一词最贴切？",
     "source": {
-      "date": "2022-11",
-      "number": "3",
-      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/11fef07e415cb9beec1e26438b304b8a",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 47
-  },
-  {
-    "id": "rkb-fa0b463ce50668b53c70fea34381c3ff",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
-    "type": "single",
-    "stem": "下列哪项是对称分组密码？",
-    "options": {
-      "A": "RSA",
-      "B": "SM2",
-      "C": "Diffie–Hellman",
-      "D": "IDEA"
-    },
-    "answer": [
-      "D"
-    ],
-    "explanationSupplement": "IDEA 使用共享密钥对固定长度分组做加密。",
-    "source": {
-      "date": "2020-11",
-      "number": "68",
-      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/fa0b463ce50668b53c70fea34381c3ff",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 48
-  },
-  {
-    "id": "rkb-b60151bef5399d62fe94dfcf0e37a6ba-1",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
-    "type": "single",
-    "stem": "Symmetric-key cryptography 用哪种密钥关系处理加解密？",
-    "options": {
-      "A": "使用固定公私钥拆分",
-      "B": "使用不相干的两个密钥",
-      "C": "密钥可以从文件名推出",
-      "D": "共享同一密钥"
-    },
-    "answer": [
-      "D"
-    ],
-    "explanationSupplement": "同一共享秘密用于加解密。",
-    "source": {
-      "date": "2020-11",
+      "date": "2017-05",
       "number": "71",
-      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/b60151bef5399d62fe94dfcf0e37a6ba",
-      "basis": "课程教材与本节所列资料"
+      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/404df47edfd674065605af06e2c03b8c",
+      "basis": "课程教材与本节参考资料"
     },
-    "number": 49
-  },
-  {
-    "id": "rkb-b60151bef5399d62fe94dfcf0e37a6ba-2",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
-    "type": "single",
-    "stem": "两方尚未建立安全通道，对称密码的一个实际难点是安全建立哪项材料？",
+    "number": 47,
     "options": {
-      "A": "共同的会话密钥",
-      "B": "公共 DNS 域名",
-      "C": "双方的端口号",
-      "D": "文件扩展名"
+      "A": "message（消息）",
+      "B": "information（信息）",
+      "C": "request（请求）",
+      "D": "data（数据）"
     },
     "answer": [
-      "A"
+      "C"
     ],
-    "explanationSupplement": "只有可信地建立共享秘密，后续对称保护才有意义。",
-    "source": {
-      "date": "2020-11",
-      "number": "72",
-      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/b60151bef5399d62fe94dfcf0e37a6ba",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 50
+    "explanationSupplement": "request 特指请求动作，适合连接建立的语境。"
   },
   {
-    "id": "rkb-b60151bef5399d62fe94dfcf0e37a6ba-3",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
+    "id": "rkb-404df47edfd674065605af06e2c03b8c-2",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
     "type": "single",
-    "stem": "公钥密码希望哪项计算在现实资源下不可行？",
+    "stem": "英语报告写道“In many ___, heavy traffic also affects legitimate users”，意思是在很多情况下重流量也影响合法用户。应填哪项？",
+    "source": {
+      "date": "2017-05",
+      "number": "72",
+      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/404df47edfd674065605af06e2c03b8c",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 48,
     "options": {
-      "A": "通过私钥完成获授权的解密",
-      "B": "从公钥推导出对应私钥",
-      "C": "通过私钥验算对应公钥关系",
-      "D": "把证书复制到客户端"
+      "A": "methods",
+      "B": "cases",
+      "C": "hands",
+      "D": "sections"
     },
     "answer": [
       "B"
     ],
-    "explanationSupplement": "公开密钥只能承担公开操作，不应泄漏私钥。",
+    "explanationSupplement": "in many cases 是表示“在许多情况下”的常见搭配。"
+  },
+  {
+    "id": "rkb-404df47edfd674065605af06e2c03b8c-3",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
+    "type": "single",
+    "stem": "英语检测报告需要描述来源字段可能是伪造值。哪一词可以表示“伪造的”？",
     "source": {
-      "date": "2020-11",
+      "date": "2017-05",
       "number": "73",
-      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/b60151bef5399d62fe94dfcf0e37a6ba",
-      "basis": "课程教材与本节所列资料"
+      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/404df47edfd674065605af06e2c03b8c",
+      "basis": "课程教材与本节参考资料"
     },
-    "number": 51
-  },
-  {
-    "id": "rkb-b60151bef5399d62fe94dfcf0e37a6ba-4",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
-    "type": "single",
-    "stem": "一对公钥密码密钥中，哪一项可以通过公开通道分发？",
+    "number": 49,
     "options": {
-      "A": "已验证的共享会话秘密",
-      "B": "操作员的管理员口令",
-      "C": "公钥",
-      "D": "私钥"
+      "A": "bad",
+      "B": "real",
+      "C": "fake",
+      "D": "new"
     },
     "answer": [
       "C"
     ],
-    "explanationSupplement": "公钥无需保密，但要检查公钥来源和绑定。",
+    "explanationSupplement": "fake 表示伪造；监测时仅凭报文中的来源字段不足以确认实际来源。"
+  },
+  {
+    "id": "rkb-404df47edfd674065605af06e2c03b8c-4",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
+    "type": "single",
+    "stem": "在安全报告中，要用英语指发起恶意行为的一方，而非普通用户或运维者，选择哪个词？",
     "source": {
-      "date": "2020-11",
+      "date": "2017-05",
       "number": "74",
-      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/b60151bef5399d62fe94dfcf0e37a6ba",
-      "basis": "课程教材与本节所列资料"
+      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/404df47edfd674065605af06e2c03b8c",
+      "basis": "课程教材与本节参考资料"
     },
-    "number": 52
-  },
-  {
-    "id": "rkb-b60151bef5399d62fe94dfcf0e37a6ba-5",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
-    "type": "single",
-    "stem": "以 Rivest、Shamir、Adleman 三位作者命名的算法是什么？",
+    "number": 50,
     "options": {
-      "A": "DES",
-      "B": "AES",
-      "C": "IDEA",
-      "D": "RSA"
+      "A": "user",
+      "B": "administrator",
+      "C": "editor",
+      "D": "attacker"
     },
     "answer": [
       "D"
     ],
-    "explanationSupplement": "RSA 是公钥密码，其他是对称分组密码。",
+    "explanationSupplement": "attacker 指发起攻击者。"
+  },
+  {
+    "id": "rkb-404df47edfd674065605af06e2c03b8c-5",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
+    "type": "single",
+    "stem": "用英语表达“大量的合法请求”，选择“a large number ___ legitimate requests”中的介词。",
     "source": {
-      "date": "2020-11",
+      "date": "2017-05",
       "number": "75",
-      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/b60151bef5399d62fe94dfcf0e37a6ba",
-      "basis": "课程教材与本节所列资料"
+      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/404df47edfd674065605af06e2c03b8c",
+      "basis": "课程教材与本节参考资料"
     },
-    "number": 53
-  },
-  {
-    "id": "rkb-94b4c2edfc1cdff74eca2f683f7bc748",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
-    "type": "single",
-    "stem": "128 位固定分组的 AES 不包含下列哪种标准密钥规格？",
+    "number": 51,
     "options": {
-      "A": "192 位",
-      "B": "256 位",
-      "C": "64 位",
-      "D": "128 位"
+      "A": "or",
+      "B": "of",
+      "C": "in",
+      "D": "to"
     },
     "answer": [
-      "C"
+      "B"
     ],
-    "explanationSupplement": "块长固定，密钥可在 128、192、256 位间选用。",
-    "source": {
-      "date": "2020-11",
-      "number": "35",
-      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/94b4c2edfc1cdff74eca2f683f7bc748",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 54
+    "explanationSupplement": "a large number of 与可数复数搭配。"
   },
   {
-    "id": "rkb-6dd83d389808748eb5bdb211a260c211",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
+    "id": "rkb-0399a6a7b85f1929f0c5359a955d109b",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
     "type": "single",
-    "stem": "早期 802.11 WEP 通过哪种流密码实现保密？",
+    "stem": "哪项通常属于安全团队用来发现异常访问的诱捕设施，而不是常见钓鱼载体？",
+    "source": {
+      "date": "2017-05",
+      "number": "15",
+      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/0399a6a7b85f1929f0c5359a955d109b",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 52,
     "options": {
-      "A": "AES",
-      "B": "RSA",
-      "C": "SHA-256",
-      "D": "RC4"
+      "A": "欺骗性社会工程消息",
+      "B": "仿冒购物页面",
+      "C": "伪装成网银登录页",
+      "D": "隔离的蜜罐"
     },
     "answer": [
       "D"
     ],
-    "explanationSupplement": "RC4 是 WEP 的历史算法；WEP 已不适合作为现行安全配置。",
-    "source": {
-      "date": "2020-11",
-      "number": "29",
-      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/6dd83d389808748eb5bdb211a260c211",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 55
+    "explanationSupplement": "蜜罐用于观察异常行为。钓鱼常借信任关系及仿冒页面诱导用户。"
   },
   {
-    "id": "rkb-5379012ed8b3fd20ba317c383b50780a",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
+    "id": "rkb-8704737fdea42fda9022c9091c209835",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
     "type": "single",
-    "stem": "明文调整一位后，下面哪种变换通常不会表现出密码算法强调的雪崩扩散？",
+    "stem": "在核查 IPv4 日志时，哪个字段的标准用途是帮助接收端把同一个数据报的分片归到一起？",
+    "source": {
+      "date": "2016-11",
+      "number": "27",
+      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/8704737fdea42fda9022c9091c209835",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 53,
     "options": {
-      "A": "具备多轮扩散的 AES",
-      "B": "安全杂凑中的扩散结构",
-      "C": "具备多轮混淆扩散的分组密码",
-      "D": "简单的逐字母移位"
+      "A": "生存时间 TTL",
+      "B": "源地址",
+      "C": "版本字段",
+      "D": "标识字段 Identification"
     },
     "answer": [
       "D"
     ],
-    "explanationSupplement": "简单逐字母移位仅改变对应字符，无法传播到其他位置。",
+    "explanationSupplement": "该字段与其他首部信息一起用于分片重组。监控时可核对其行为是否符合协议预期。"
+  },
+  {
+    "id": "rkb-2c70d5f2989bb5da423145447a6a45f7",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
+    "type": "single",
+    "stem": "对网络钓鱼的认识中，哪项错误？",
     "source": {
-      "date": "2020-11",
-      "number": "18",
-      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/5379012ed8b3fd20ba317c383b50780a",
+      "date": "2016-11",
+      "number": "57",
+      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/2c70d5f2989bb5da423145447a6a45f7",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 54,
+    "options": {
+      "A": "常包含伪装与诱导",
+      "B": "网页服务绝不可能用于网络钓鱼",
+      "C": "可能通过仿冒网页诱使用户输入资料",
+      "D": "属于常见社会工程活动"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "仿冒网页是典型钓鱼载体之一。"
+  },
+  {
+    "id": "rkb-10d63b866a023793582849d498c5531a",
+    "group": "典型网络威胁与 APT 高级持续性威胁 · 历年真题",
+    "conceptId": "network-threats",
+    "type": "single",
+    "stem": "关于端口探测这类技术的用途，哪项判断成立？",
+    "source": {
+      "date": "2016-11",
+      "number": "62",
+      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/10d63b866a023793582849d498c5531a",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 55,
+    "options": {
+      "A": "只能用于未授权攻击",
+      "B": "只能用于防御",
+      "C": "只能用于检查已确认的漏洞",
+      "D": "可用于经批准的资产检查，也可能被用于未授权侦察"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "行为性质取决于授权和目的。组织可在批准范围内检验自身暴露面。"
+  },
+  {
+    "id": "rkb-e0989c1ebae0f131d7e5043bdf269ced",
+    "group": "网络体系、协议与无线防护 · 历年真题",
+    "conceptId": "network-protocol-basics",
+    "type": "case",
+    "stem": "递归解析日志连续出现长子域名请求与异常失败。管理员需要定位源程序并恢复正常解析。",
+    "prompts": [
+      "如何从响应码与域名判断解析状态？",
+      "怎样把流量归属到终端程序？",
+      "如何区分解析故障、异常信标和正常业务？",
+      "怎样限制相关终端和 DNS 访问范围？",
+      "为什么应监测超长、高频或格式异常的 DNS 请求？"
+    ],
+    "explanationSupplement": "比较响应码、权威结果和正常基线；关联进程、DNS 日志及终端监测；以行为证据判断；受影响终端隔离并约束解析出口；长标签和异常频率适于异常检测。",
+    "source": {
+      "date": "2021-11",
+      "number": "3-6",
+      "url": "https://www.ruankaoba.com/paper/paperId/627f92f9dc0fe2c33fadaa4b97a522d9/chiefId/e0989c1ebae0f131d7e5043bdf269ced",
       "basis": "课程教材与本节所列资料"
+    },
+    "material": {
+      "headers": [
+        "观察点",
+        "告警"
+      ],
+      "rows": [
+        [
+          "递归解析器",
+          "出现高频长子域名请求"
+        ],
+        [
+          "终端",
+          "待定位发送进程"
+        ],
+        [
+          "边界",
+          "计划限制解析出口与受影响终端"
+        ]
+      ]
     },
     "number": 56
   },
   {
-    "id": "rkb-c8fb2e60c677fa282b27795c7237ac67",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
+    "id": "rkb-93255e0e7c379e3b1aa46012997bfd76",
+    "group": "网络体系、协议与无线防护 · 历年真题",
+    "conceptId": "network-protocol-basics",
     "type": "single",
-    "stem": "使用 K1 和 K2 两个不同 DES 密钥做三重 EDE，按教材以有效密钥位数合计为多少？",
+    "stem": "按 RFC 1918，以下哪段地址不属于私有 IPv4 范围？",
     "options": {
-      "A": "64 位",
-      "B": "128 位",
-      "C": "168 位",
-      "D": "112 位"
+      "A": "172.32.0.0/16",
+      "B": "10.0.0.0/8",
+      "C": "172.16.0.0/12",
+      "D": "192.168.0.0/16"
     },
     "answer": [
-      "D"
+      "A"
     ],
-    "explanationSupplement": "每个独立 DES 密钥有 56 位有效比特，两个相加为 112 位；安全强度与位数要区分。",
+    "explanationSupplement": "172.16/12 只覆盖第二字节为 16 至 31 的地址。",
     "source": {
       "date": "2019-05",
-      "number": "35",
-      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/c8fb2e60c677fa282b27795c7237ac67",
+      "number": "12",
+      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/93255e0e7c379e3b1aa46012997bfd76",
       "basis": "课程教材与本节所列资料"
     },
     "number": 57
   },
   {
-    "id": "rkb-2638c06b3ba567107067a94f5506bd50-1",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
+    "id": "rkb-0c48099f0f86b1c2144c0243f2bd1d6f",
+    "group": "网络体系、协议与无线防护 · 历年真题",
+    "conceptId": "network-protocol-basics",
     "type": "single",
-    "stem": "通常对一个固定长度的分组施加加密运算时，输入包括密钥和哪项内容？",
+    "stem": "以下哪个地址位于 RFC 1918 的私有范围？",
     "options": {
-      "A": "证书的过期日期",
-      "B": "明文分组",
-      "C": "预期密文摘要",
-      "D": "必须为另一个密文分组"
+      "A": "192.169.0.1",
+      "B": "10.20.5.6",
+      "C": "11.20.5.6",
+      "D": "172.32.0.1"
     },
     "answer": [
       "B"
     ],
-    "explanationSupplement": "密码运算用密钥把输入明文块变换为密文块。",
+    "explanationSupplement": "10.0.0.0/8 属于 RFC 1918 私网段。",
     "source": {
-      "date": "2019-05",
-      "number": "71",
-      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/2638c06b3ba567107067a94f5506bd50",
+      "date": "2018-05",
+      "number": "42",
+      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/0c48099f0f86b1c2144c0243f2bd1d6f",
       "basis": "课程教材与本节所列资料"
     },
     "number": 58
   },
   {
-    "id": "rkb-2638c06b3ba567107067a94f5506bd50-2",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
+    "id": "rkb-00777de94d7fd22f462e15a24694d581",
+    "group": "网络体系、协议与无线防护 · 历年真题",
+    "conceptId": "network-protocol-basics",
     "type": "single",
-    "stem": "DES 和 AES 属于哪一类加密设计？",
+    "stem": "HTTPS 网页的通信由哪一类机制保护？",
     "options": {
-      "A": "数字签名",
-      "B": "消息认证码",
-      "C": "分组密码",
-      "D": "流密码"
+      "A": "IP 地址改写",
+      "B": "无密钥的 URL 转码",
+      "C": "TLS 安全通道",
+      "D": "仅使用普通 HTTP 的缓存控制"
     },
     "answer": [
       "C"
     ],
-    "explanationSupplement": "两者处理固定长度的明文块。",
+    "explanationSupplement": "HTTPS 将 HTTP 流量放在经验证的 TLS 通道中。",
     "source": {
-      "date": "2019-05",
-      "number": "72",
-      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/2638c06b3ba567107067a94f5506bd50",
+      "date": "2017-05",
+      "number": "13",
+      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/00777de94d7fd22f462e15a24694d581",
       "basis": "课程教材与本节所列资料"
     },
     "number": 59
   },
   {
-    "id": "rkb-2638c06b3ba567107067a94f5506bd50-3",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
+    "id": "rkb-679e16ad5aee85164dd810d7aa679a6a",
+    "group": "网络体系、协议与无线防护 · 历年真题",
+    "conceptId": "network-protocol-basics",
     "type": "single",
-    "stem": "典型流密码产生的密钥流要与哪些数据相结合？",
+    "stem": "在 OSI 模型，按帧处理并使用 MAC 地址的通信职责属于哪一层？",
     "options": {
-      "A": "口令重置邮件",
-      "B": "网络层路由号",
-      "C": "数据库行数",
-      "D": "明文序列"
+      "A": "表示层",
+      "B": "数据链路层",
+      "C": "应用层",
+      "D": "运输层"
     },
     "answer": [
-      "D"
+      "B"
     ],
-    "explanationSupplement": "密钥流与明文逐位或逐单位组合。",
+    "explanationSupplement": "以太网帧和 MAC 寻址是数据链路层的典型内容。",
     "source": {
-      "date": "2019-05",
-      "number": "73",
-      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/2638c06b3ba567107067a94f5506bd50",
+      "date": "2016-11",
+      "number": "45",
+      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/679e16ad5aee85164dd810d7aa679a6a",
       "basis": "课程教材与本节所列资料"
     },
     "number": 60
   },
   {
-    "id": "rkb-2638c06b3ba567107067a94f5506bd50-4",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
+    "id": "rkb-08bb8cd224cbb8d01d1f7dac41e5e0f2",
+    "group": "网络体系、协议与无线防护 · 历年真题",
+    "conceptId": "network-protocol-basics",
     "type": "single",
-    "stem": "流密码在加密操作中，内部状态更新所生成的序列用于获得什么输出？",
+    "stem": "在给定地址中哪一项属于 RFC 1918 私网？",
     "options": {
-      "A": "密文流",
-      "B": "主机证书",
-      "C": "编译器选项",
-      "D": "数据标签"
+      "A": "172.32.0.1",
+      "B": "11.0.0.1",
+      "C": "192.168.21.5",
+      "D": "192.169.21.5"
     },
     "answer": [
-      "A"
+      "C"
     ],
-    "explanationSupplement": "根据密钥和内部状态产生密钥流，并与明文组合得到密文。",
+    "explanationSupplement": "192.168.0.0/16 是三段私有地址之一。",
     "source": {
-      "date": "2019-05",
-      "number": "74",
-      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/2638c06b3ba567107067a94f5506bd50",
+      "date": "2016-11",
+      "number": "42",
+      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/08bb8cd224cbb8d01d1f7dac41e5e0f2",
       "basis": "课程教材与本节所列资料"
     },
     "number": 61
   },
   {
-    "id": "rkb-2638c06b3ba567107067a94f5506bd50-5",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
+    "id": "rkb-e76a5159eb4fc0da865c2190aade93c1",
+    "group": "网络体系、协议与无线防护 · 历年真题",
+    "conceptId": "network-protocol-basics",
     "type": "single",
-    "stem": "两条不同输入被哈希为同一输出时，该现象叫什么？",
-    "options": {
-      "A": "重放",
-      "B": "碰撞",
-      "C": "原像",
-      "D": "撤销"
-    },
-    "answer": [
-      "B"
-    ],
-    "explanationSupplement": "相同摘要本身不证明输入相同，抗碰撞要求难以找到这类输入对。",
+    "stem": "下列无线技术中，哪项是通用低功耗组网方案，而其他几项主要面向工业过程通信？",
     "source": {
-      "date": "2019-05",
-      "number": "75",
-      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/2638c06b3ba567107067a94f5506bd50",
-      "basis": "课程教材与本节所列资料"
+      "date": "2020-11",
+      "number": "37",
+      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/e76a5159eb4fc0da865c2190aade93c1",
+      "basis": "课程教材与本节参考资料"
     },
-    "number": 62
-  },
-  {
-    "id": "rkb-196dd43aa26aa6231c1180ffa538e216",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
-    "type": "single",
-    "stem": "传统 SET 相关考题涉及 DES。DES 的有效密钥长度为多少？",
+    "number": 62,
     "options": {
-      "A": "112 位",
-      "B": "128 位",
-      "C": "56 位",
-      "D": "64 位"
+      "A": "ISA100.11a",
+      "B": "WIA-PA",
+      "C": "Zigbee",
+      "D": "WirelessHART"
     },
     "answer": [
       "C"
     ],
-    "explanationSupplement": "64 位表示含校验位的典型表示，有效密钥为 56 位。",
+    "explanationSupplement": "Zigbee 可用于多种低功耗设备互联；其余选项是典型工业无线技术。"
+  },
+  {
+    "id": "rkb-3d0f3939df7a97ccbd816aeb1a590677",
+    "group": "网络体系、协议与无线防护 · 历年真题",
+    "conceptId": "network-protocol-basics",
+    "type": "single",
+    "stem": "关于无线传感器网络，哪项一概否定了一类常用密码技术？",
     "source": {
       "date": "2019-05",
-      "number": "48",
-      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/196dd43aa26aa6231c1180ffa538e216",
-      "basis": "课程教材与本节所列资料"
+      "number": "37",
+      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/3d0f3939df7a97ccbd816aeb1a590677",
+      "basis": "课程教材与本节参考资料"
     },
-    "number": 63
-  },
-  {
-    "id": "rkb-997a69953da8e848f8936f722c7e18db",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
-    "type": "single",
-    "stem": "DES 每轮子密钥和输入分组的长度按顺序分别是多少？",
+    "number": 63,
     "options": {
-      "A": "56 位、64 位",
-      "B": "64 位、48 位",
-      "C": "48 位、128 位",
-      "D": "48 位、64 位"
+      "A": "合适的频率切换可减轻部分干扰",
+      "B": "链路会受到资源耗尽影响",
+      "C": "任何分组密码都不适合无线传感器网络",
+      "D": "路由层需考虑异常转发路径"
     },
     "answer": [
-      "D"
+      "C"
     ],
-    "explanationSupplement": "DES 从有效主密钥导出每轮 48 位子密钥；分组为 64 位。",
-    "source": {
-      "date": "2018-05",
-      "number": "35",
-      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/997a69953da8e848f8936f722c7e18db",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 64
+    "explanationSupplement": "这是过度概括。适合资源受限设备的分组密码可用于相应链路或应用保护。"
   },
   {
-    "id": "rkb-96dfa9179ad691d0fec8bf370832a0c9",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
+    "id": "rkb-3c695eaff4324fe54a779864922b4e82",
+    "group": "网络体系、协议与无线防护 · 历年真题",
+    "conceptId": "network-protocol-basics",
     "type": "single",
-    "stem": "按对明文的处理单位，经典对称密码可分成哪两类？",
+    "stem": "哪一现象最直接针对无线终端身份，而不是仅针对无线链路中已有数据？",
+    "source": {
+      "date": "2018-05",
+      "number": "51",
+      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/3c695eaff4324fe54a779864922b4e82",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 64,
     "options": {
-      "A": "公钥与摘要值",
-      "B": "分组密码和流密码",
-      "C": "服务器密码和客户端密码",
-      "D": "接入密码和出口密码"
+      "A": "在无线接口上被动观察通信",
+      "B": "重新提交一条旧报文",
+      "C": "发现一台设备的标识被另一台设备冒用",
+      "D": "对收到的报文进行记录"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "克隆设备身份属于针对设备的威胁，需保护设备凭据并核验身份唯一性。"
+  },
+  {
+    "id": "rkb-88186d46cf32c5b81d585c714776cafd",
+    "group": "网络体系、协议与无线防护 · 历年真题",
+    "conceptId": "network-protocol-basics",
+    "type": "single",
+    "stem": "为低功耗多跳传感网选择防护策略，哪项在大规模部署中最容易形成单点与过高的观测假设？",
+    "source": {
+      "date": "2017-05",
+      "number": "57",
+      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/88186d46cf32c5b81d585c714776cafd",
+      "basis": "课程教材与本节参考资料"
+    },
+    "number": 65,
+    "options": {
+      "A": "对干扰采用适配的信道调整",
+      "B": "用独立路径交叉验证异常",
+      "C": "由一个中心节点直接观察并判定所有节点行为",
+      "D": "采用具备安全性和容错性的时间同步"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "多跳网络中的覆盖、资源及信任分布使单点全面观测不可靠。"
+  },
+  {
+    "id": "sec-extra-network-protocol-basics",
+    "type": "single",
+    "stem": "调用端能正常建立 TCP 连接，但同一域名无法解析。优先检查哪个应用协议的证据？",
+    "options": {
+      "A": "IPsec AH",
+      "B": "DNS",
+      "C": "SSH",
+      "D": "SMTP"
     },
     "answer": [
       "B"
     ],
-    "explanationSupplement": "分组密码处理定长块，流密码对序列逐步处理。",
-    "source": {
-      "date": "2018-05",
-      "number": "15",
-      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/96dfa9179ad691d0fec8bf370832a0c9",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 65
-  },
-  {
-    "id": "rkb-bd78a0ab8b2770af75955be5d0550b41",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
-    "type": "single",
-    "stem": "以下哪项属于对称分组密码？",
-    "options": {
-      "A": "RSA",
-      "B": "ElGamal",
-      "C": "MD5",
-      "D": "DES"
-    },
-    "answer": [
-      "D"
-    ],
-    "explanationSupplement": "DES 是历史上的分组密码，RSA、ElGamal 属公钥密码，MD5 是杂凑。",
-    "source": {
-      "date": "2017-05",
-      "number": "4",
-      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/bd78a0ab8b2770af75955be5d0550b41",
-      "basis": "课程教材与本节所列资料"
-    },
+    "explanationSupplement": "DNS 服务负责域名解析，应查看客户端、递归解析器及权威记录。",
+    "group": "网络体系、协议与无线防护",
+    "conceptId": "network-protocol-basics",
     "number": 66
   },
   {
-    "id": "rkb-6072206f7b4c74de9d949768154e0292",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
-    "type": "single",
-    "stem": "传统称为 64 位的 WEP 中，静态密钥与初始化向量的位数如何分配？",
-    "options": {
-      "A": "24 位密钥、40 位 IV",
-      "B": "40 位密钥、24 位 IV",
-      "C": "64 位密钥、0 位 IV",
-      "D": "32 位密钥、32 位 IV"
-    },
-    "answer": [
-      "B"
+    "id": "rkb-8b725fa68054a098c535fb10a53c1e6e",
+    "group": "越界访问与防护检查 · 历年真题",
+    "conceptId": "memory-safety",
+    "type": "case",
+    "stem": "一段 C 程序把外部长度用作复制长度，本地缓冲区容量固定。另有一个本地状态变量用于决定是否继续执行。",
+    "prompts": [
+      "识别发生的内存安全问题及业务影响。",
+      "从栈帧角度解释本地变量为什么可能受影响。",
+      "指出适合该组件的安全构建和审查措施。"
     ],
-    "explanationSupplement": "WEP 把 40 位秘密与 24 位 IV 结合，相关题属于历史技术。",
+    "explanationSupplement": "越界写入可破坏相邻状态或造成崩溃；本地变量常在栈或寄存器中，实际布局由编译器决定。校验长度和目的容量，使用安全 API 与编译防护，再用授权测试验证。",
     "source": {
-      "date": "2017-05",
-      "number": "37",
-      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/6072206f7b4c74de9d949768154e0292",
+      "date": "2020-11",
+      "number": "5-7",
+      "url": "https://www.ruankaoba.com/paper/paperId/ab4f61947582107908a2d4284a9d3349/chiefId/8b725fa68054a098c535fb10a53c1e6e",
       "basis": "课程教材与本节所列资料"
     },
     "number": 67
   },
   {
-    "id": "rkb-4e0c0bc216667f0d2dfd632c75276a21",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
+    "id": "rkb-61c774a7342b82873f89110f7a93e9e6",
+    "group": "越界访问与防护检查 · 历年真题",
+    "conceptId": "memory-safety",
     "type": "case",
-    "stem": "用示例 S 盒和置换温习 DES 的教学组件。输入六位中外侧两位选行，中间四位选列。",
+    "stem": "一种消息带有标称长度和实际负载，接收方需验证二者一致性后处理。",
     "prompts": [
-      "请解释 S 盒表的行和列怎样由输入确定。",
-      "用第 1 行第 3 列值为 12 的小表演算输入 000111，行列均从 0 编号。",
-      "初始置换表如何按索引重排各位？",
-      "对 10110010 使用置换表 2、6、3、1、4、8、5、7，求结果。",
-      "DES 弱密钥具有怎样的性质？"
+      "n 位无符号长度字段的最大值如何计算？",
+      "不检查标称值与实际值的关系可能造成什么影响？",
+      "说明模糊测试的流程和观测目标。",
+      "哪类边界测试最能验证这项修复？"
     ],
-    "explanationSupplement": "外侧选行，中间选四位列；000111 对应第 1 行第 3 列，输出 1100；沿置换表取输入各位，示例得到 00111001；特定 DES 弱密钥会产生高度退化的轮子密钥，导致加密映射具有自逆性质。",
+    "explanationSupplement": "最大值 2ⁿ−1；不校验可造成越界访问或异常；在授权环境覆盖短包、边界和异常输入，监视崩溃与泄露；修复应比较标称值、实际可读长度和目标容量。",
     "source": {
-      "date": "2017-05",
-      "number": "4-8",
-      "url": "https://www.ruankaoba.com/paper/paperId/f1d251c45cf7b606843d5fac97cb6945/chiefId/4e0c0bc216667f0d2dfd632c75276a21",
+      "date": "2018-05",
+      "number": "4-7",
+      "url": "https://www.ruankaoba.com/paper/paperId/3e5853345790aec277f0a109fe7b34b3/chiefId/61c774a7342b82873f89110f7a93e9e6",
       "basis": "课程教材与本节所列资料"
     },
     "material": {
       "headers": [
-        "行",
-        "列",
-        "示例 S 盒值"
+        "字段",
+        "校验重点"
       ],
       "rows": [
         [
-          "1",
-          "3",
-          "12"
+          "标称长度",
+          "必须在协议字段和业务范围内"
+        ],
+        [
+          "实际负载",
+          "可读字节数不能小于声明长度"
+        ],
+        [
+          "目的缓冲区",
+          "容量必须覆盖经验证的复制长度"
         ]
       ]
     },
     "number": 68
   },
   {
-    "id": "rkb-d6d60fac4dccb200eedb52f209729eca",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
-    "type": "single",
-    "stem": "AES 轮变换中，哪一个主要提供非线性替代？",
-    "options": {
-      "A": "MixColumns",
-      "B": "AddRoundKey",
-      "C": "SubBytes",
-      "D": "ShiftRows"
-    },
-    "answer": [
-      "C"
+    "id": "rkb-6e6f7d86e96e9aeae8ec77370989bf4f",
+    "group": "越界访问与防护检查 · 历年真题",
+    "conceptId": "memory-safety",
+    "type": "case",
+    "stem": "有三个本地变量的 C 函数把外部参数复制到固定大小的数组，未检查长度。",
+    "prompts": [
+      "本地变量可能位于哪个存储区域？",
+      "编译器是否保证三个变量按声明相邻？",
+      "如何判断越界是否会影响控制判断？",
+      "怎样修改源代码并验证？"
     ],
-    "explanationSupplement": "SubBytes 通过 S 盒完成非线性字节替换。",
+    "explanationSupplement": "自动变量可能在栈或寄存器，声明顺序不保证布局；用代码审查和安全测试确定影响；显式验证长度、使用受限复制，验证边界并启用编译防护。",
     "source": {
-      "date": "2016-11",
-      "number": "68",
-      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/d6d60fac4dccb200eedb52f209729eca",
+      "date": "2017-05",
+      "number": "6-9",
+      "url": "https://www.ruankaoba.com/paper/paperId/f1d251c45cf7b606843d5fac97cb6945/chiefId/6e6f7d86e96e9aeae8ec77370989bf4f",
       "basis": "课程教材与本节所列资料"
     },
     "number": 69
   },
   {
-    "id": "rkb-c8d7bef13c8ad430778741d30065d2af",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
-    "type": "single",
-    "stem": "DES 的有效密钥长及分组长按顺序是多少？",
-    "options": {
-      "A": "64 位与 56 位",
-      "B": "128 位与 128 位",
-      "C": "48 位与 64 位",
-      "D": "56 位与 64 位"
-    },
-    "answer": [
-      "D"
+    "id": "rkb-7e5f61acaf245fb942cb7201a64b5a6c",
+    "group": "越界访问与防护检查 · 历年真题",
+    "conceptId": "memory-safety",
+    "type": "case",
+    "stem": "某口令校验函数使用了不限制长度的旧输入接口，并将输入写入固定大小的字符缓冲区。",
+    "prompts": [
+      "解释为何超长输入会使权限检查不可靠。",
+      "识别隐患并提出修复及回归验证方法。"
     ],
-    "explanationSupplement": "有效密钥 56 位，分组 64 位。",
+    "explanationSupplement": "不受控的写入会越界破坏相邻状态。改为显式限制缓冲区尺寸的安全读取，校验输入且用受控密码存储，并在边界条件下验证。",
     "source": {
       "date": "2016-11",
-      "number": "35",
-      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/c8d7bef13c8ad430778741d30065d2af",
+      "number": "5-6",
+      "url": "https://www.ruankaoba.com/paper/paperId/e9776a541c7160e86566c29feb673116/chiefId/7e5f61acaf245fb942cb7201a64b5a6c",
       "basis": "课程教材与本节所列资料"
     },
     "number": 70
-  },
-  {
-    "id": "rkb-6e981c9f8c5ff49f1fffd217e9a1c6fd",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
-    "type": "single",
-    "stem": "把对称加密按固定长度块和连续序列处理区分，得到哪两类？",
-    "options": {
-      "A": "公钥和私钥",
-      "B": "身份认证与备份",
-      "C": "分组密码与流密码",
-      "D": "证书密码与交换机密码"
-    },
-    "answer": [
-      "C"
-    ],
-    "explanationSupplement": "分组和流密码的区别是处理方式。",
-    "source": {
-      "date": "2016-11",
-      "number": "15",
-      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/6e981c9f8c5ff49f1fffd217e9a1c6fd",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 71
-  },
-  {
-    "id": "rkb-460f62d1d713ec37617b772c76a42fcd",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
-    "type": "single",
-    "stem": "两组独立 DES 密钥构成 EDE，按有效位数教材给出的总长度是多少？",
-    "options": {
-      "A": "168 位",
-      "B": "128 位",
-      "C": "64 位",
-      "D": "112 位"
-    },
-    "answer": [
-      "D"
-    ],
-    "explanationSupplement": "两把 DES 有效密钥位数为 2×56。",
-    "source": {
-      "date": "2016-11",
-      "number": "65",
-      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/460f62d1d713ec37617b772c76a42fcd",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 72
-  },
-  {
-    "id": "rkb-0ef3d04867204e150e6d72633aee561e",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
-    "type": "single",
-    "stem": "DES 的每轮子密钥长是多少？",
-    "options": {
-      "A": "48 位",
-      "B": "56 位",
-      "C": "64 位",
-      "D": "128 位"
-    },
-    "answer": [
-      "A"
-    ],
-    "explanationSupplement": "主密钥有效位 56 位，而每轮派生使用 48 位。",
-    "source": {
-      "date": "2016-11",
-      "number": "70",
-      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/0ef3d04867204e150e6d72633aee561e",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 73
-  },
-  {
-    "id": "rkb-f6da4f7bc15a227211fc17153f551ea9",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
-    "type": "single",
-    "stem": "DES S 盒以六位输入的首尾两位选行，中间四位选列，行列从 0 起计。某盒第 1 行在第 7、8、9、10 列的值依次是 3、4、7、2。输入 010001 的四位输出是什么？",
-    "source": {
-      "date": "2021-11",
-      "number": "16",
-      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/f6da4f7bc15a227211fc17153f551ea9",
-      "basis": "课程教材与本节参考资料"
-    },
-    "number": 74,
-    "options": {
-      "A": "0110",
-      "B": "1001",
-      "C": "0100",
-      "D": "0101"
-    },
-    "answer": [
-      "C"
-    ],
-    "explanationSupplement": "首尾为 01，行是 1；中间 1000，列是 8；交点为 4，即 0100。"
-  },
-  {
-    "id": "rkb-fe07f1b45e9fd512c69f297cdc29b9fc",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
-    "type": "single",
-    "stem": "DES S 盒用首尾两位选行，中间四位选列。第 1 行在第 4、5、6、7 列的值依次为 7、12、9、5。输入 001011 的四位输出为多少？",
-    "source": {
-      "date": "2020-11",
-      "number": "26",
-      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/fe07f1b45e9fd512c69f297cdc29b9fc",
-      "basis": "课程教材与本节参考资料"
-    },
-    "number": 75,
-    "options": {
-      "A": "1011",
-      "B": "1100",
-      "C": "0011",
-      "D": "1101"
-    },
-    "answer": [
-      "B"
-    ],
-    "explanationSupplement": "输入的行是 1，列是 5，所查值 12 写作 1100。"
-  },
-  {
-    "id": "rkb-137c56be3e96d31e8ed20f7e26d9435c",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
-    "type": "single",
-    "stem": "在历史 WPA 和 WPA2 题目中，与 TKIP 相比较，CCMP 所采用的分组密码是什么？",
-    "source": {
-      "date": "2020-11",
-      "number": "55",
-      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/137c56be3e96d31e8ed20f7e26d9435c",
-      "basis": "课程教材与本节参考资料"
-    },
-    "number": 76,
-    "options": {
-      "A": "AES",
-      "B": "DES",
-      "C": "IDEA",
-      "D": "RSA"
-    },
-    "answer": [
-      "A"
-    ],
-    "explanationSupplement": "CCMP 使用 AES。现代配置应按当前无线标准和组织安全基线选择。"
-  },
-  {
-    "id": "rkb-1296dede338478606d6ba972fe128635",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
-    "type": "single",
-    "stem": "某 DES S 盒第 3 行的第 8、9、10、11 列依次为 11、14、1、7。以首尾位选行、中间四位选列，输入 110011 时输出什么？",
-    "source": {
-      "date": "2019-05",
-      "number": "26",
-      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/1296dede338478606d6ba972fe128635",
-      "basis": "课程教材与本节参考资料"
-    },
-    "number": 77,
-    "options": {
-      "A": "1110",
-      "B": "1001",
-      "C": "0100",
-      "D": "0101"
-    },
-    "answer": [
-      "A"
-    ],
-    "explanationSupplement": "首尾位为 11，行是 3；中间 1001，列是 9；交点值 14，即 1110。"
-  },
-  {
-    "id": "rkb-a92fcd1fd2e095c7cfdf458b3f73cca0",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
-    "type": "single",
-    "stem": "某 DES S 盒第 2 行从第 0 列起依次是 10、6、9、0。以首尾两位选行，中间四位选列。六位输入 100010 对应的四位输出是什么？",
-    "source": {
-      "date": "2018-05",
-      "number": "26",
-      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/a92fcd1fd2e095c7cfdf458b3f73cca0",
-      "basis": "课程教材与本节参考资料"
-    },
-    "number": 78,
-    "options": {
-      "A": "0110",
-      "B": "1001",
-      "C": "0100",
-      "D": "0101"
-    },
-    "answer": [
-      "A"
-    ],
-    "explanationSupplement": "首尾为 10，行是 2；中间 0001，列是 1；该元素为 6，即 0110。"
-  },
-  {
-    "id": "rkb-971015de497de59c47958eef165d83db",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
-    "type": "single",
-    "stem": "在历史无线接入题中，哪项与 WPA、WPA2 的个人模式无关，是更早的独立保护方案？",
-    "source": {
-      "date": "2018-05",
-      "number": "37",
-      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/971015de497de59c47958eef165d83db",
-      "basis": "课程教材与本节参考资料"
-    },
-    "number": 79,
-    "options": {
-      "A": "WPA 企业或个人模式",
-      "B": "WEP",
-      "C": "WPA-PSK",
-      "D": "WPA2-PSK"
-    },
-    "answer": [
-      "B"
-    ],
-    "explanationSupplement": "WEP 早于 WPA，两者不是同一认证方案。"
-  },
-  {
-    "id": "rkb-a96d7ac7dc2cb7e7dee502600e65419e",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
-    "type": "single",
-    "stem": "哪一项是早于 WPA 的独立无线安全方案，而非 WPA、WPA2 的认证模式？",
-    "source": {
-      "date": "2016-11",
-      "number": "37",
-      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/a96d7ac7dc2cb7e7dee502600e65419e",
-      "basis": "课程教材与本节参考资料"
-    },
-    "number": 80,
-    "options": {
-      "A": "WPA 企业模式",
-      "B": "WPA-PSK",
-      "C": "WEP",
-      "D": "WPA2-PSK"
-    },
-    "answer": [
-      "C"
-    ],
-    "explanationSupplement": "WEP 是更早的无线保护。PSK 指预共享密钥。"
-  },
-  {
-    "id": "rkb-635d2abc1b6bf8c7529044e5df148ae7",
-    "group": "对称加密算法：DES、3DES 与 AES · 历年真题",
-    "conceptId": "symmetric-crypto",
-    "type": "single",
-    "stem": "某 DES S 盒第 3 行的第 8、9、10、11 列依次为 9、4、5、11。以首尾位选行、中间四位选列，输入 110011 时输出什么？",
-    "source": {
-      "date": "2016-11",
-      "number": "26",
-      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/635d2abc1b6bf8c7529044e5df148ae7",
-      "basis": "课程教材与本节参考资料"
-    },
-    "number": 81,
-    "options": {
-      "A": "0110",
-      "B": "1001",
-      "C": "0100",
-      "D": "0101"
-    },
-    "answer": [
-      "C"
-    ],
-    "explanationSupplement": "行 3、列 9 的值为 4，其四位表示为 0100。"
-  },
-  {
-    "id": "rkb-47bb2c39d94669684181a11e47e3545f",
-    "group": "非对称加密（RSA/ECC）与混合加密 · 历年真题",
-    "conceptId": "asymmetric-crypto",
-    "type": "single",
-    "stem": "加密和解密使用配对的不同密钥。该体制称为什么？",
-    "options": {
-      "A": "单独哈希计算",
-      "B": "无密钥压缩",
-      "C": "非对称密码体制",
-      "D": "对称密码体制"
-    },
-    "answer": [
-      "C"
-    ],
-    "explanationSupplement": "非对称算法使用相关的公私钥。",
-    "source": {
-      "date": "2021-11",
-      "number": "15",
-      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/47bb2c39d94669684181a11e47e3545f",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 82
-  },
-  {
-    "id": "rkb-26d4f40e2f8eb03bbe125d29aa0919a8",
-    "group": "非对称加密（RSA/ECC）与混合加密 · 历年真题",
-    "conceptId": "asymmetric-crypto",
-    "type": "case",
-    "stem": "以教材中的小整数 RSA 讨论密码保护和签名。以下值只用于演算，设 p=5、q=11，e=3，消息取 m=7。",
-    "prompts": [
-      "说明常见的三项密码学安全目标。",
-      "解释 p、q、n、φ(n)、e 和 d。",
-      "计算密文 7 的三次方模 55。",
-      "计算满足 3d≡1 mod 40 的私钥指数。",
-      "公钥和私钥共同依赖哪个模数？",
-      "教材中消息整数通常必须满足什么范围？",
-      "如何写出教材中的 RSA 签名算式，现代实现为何要用标准编码？",
-      "签名证明哪些安全属性？"
-    ],
-    "explanationSupplement": "机密性、完整性、身份真实性等需按语境区分。n=55，φ=40，密文为 13，d=27；0≤m<n；教科书签名为 m^d mod n，实际使用标准签名方案如 RSA-PSS；签名支持完整性、来源认证及有条件的抗抵赖。",
-    "source": {
-      "date": "2020-11",
-      "number": "2-9",
-      "url": "https://www.ruankaoba.com/paper/paperId/ab4f61947582107908a2d4284a9d3349/chiefId/26d4f40e2f8eb03bbe125d29aa0919a8",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 83
-  },
-  {
-    "id": "rkb-be320e52768b0d63724aa6cd3234de6c",
-    "group": "非对称加密（RSA/ECC）与混合加密 · 历年真题",
-    "conceptId": "asymmetric-crypto",
-    "type": "single",
-    "stem": "企业需保护大量传输数据，通常不直接用哪一种方式加密每块正文？",
-    "options": {
-      "A": "通过会话密钥对数据加密",
-      "B": "使用分组模式处理大批数据",
-      "C": "直接使用 RSA 加密全部数据",
-      "D": "使用经认证的对称加密"
-    },
-    "answer": [
-      "C"
-    ],
-    "explanationSupplement": "混合方案以对称加密处理正文，公钥密码用于密钥等小数据。",
-    "source": {
-      "date": "2018-05",
-      "number": "50",
-      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/be320e52768b0d63724aa6cd3234de6c",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 84
-  },
-  {
-    "id": "rkb-6c4d8aa2ba8cbdc6b8b9de0c9229771b",
-    "group": "非对称加密（RSA/ECC）与混合加密 · 历年真题",
-    "conceptId": "asymmetric-crypto",
-    "type": "single",
-    "stem": "数字信封的典型用法是什么？",
-    "options": {
-      "A": "用发送者公钥代替所有正文密钥",
-      "B": "用接收者公钥保护会话密钥，再用会话密钥保护正文",
-      "C": "公开接收者私钥",
-      "D": "只把正文压缩后发送"
-    },
-    "answer": [
-      "B"
-    ],
-    "explanationSupplement": "数字信封利用公钥密码分发会话秘密，同时保留对称加密的效率。",
-    "source": {
-      "date": "2018-05",
-      "number": "34",
-      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/6c4d8aa2ba8cbdc6b8b9de0c9229771b",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 85
-  },
-  {
-    "id": "rkb-36fc82b19eed2d0cdc0972ad3f477009",
-    "group": "非对称加密（RSA/ECC）与混合加密 · 历年真题",
-    "conceptId": "asymmetric-crypto",
-    "type": "single",
-    "stem": "在教材 RSA 小例中，n=55，e=7，私钥指数 d 应取哪一个？",
-    "options": {
-      "A": "13",
-      "B": "29",
-      "C": "23",
-      "D": "17"
-    },
-    "answer": [
-      "C"
-    ],
-    "explanationSupplement": "φ(55)=40，7×23=161≡1 mod 40。",
-    "source": {
-      "date": "2018-05",
-      "number": "65",
-      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/36fc82b19eed2d0cdc0972ad3f477009",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 86
-  },
-  {
-    "id": "rkb-356bd05f1963658cf342517621d6e1ef",
-    "group": "非对称加密（RSA/ECC）与混合加密 · 历年真题",
-    "conceptId": "asymmetric-crypto",
-    "type": "single",
-    "stem": "用公钥密码给指定接收者加密数据时，密钥分工是什么？",
-    "options": {
-      "A": "使用接收者私钥加密，由其公钥解密",
-      "B": "公开发送者私钥后共同使用",
-      "C": "任何公钥都可以解开原文",
-      "D": "使用接收者公钥加密，由其私钥解密"
-    },
-    "answer": [
-      "D"
-    ],
-    "explanationSupplement": "只有持有与加密公钥相配私钥的主体能够完成正确解密。",
-    "source": {
-      "date": "2018-05",
-      "number": "70",
-      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/356bd05f1963658cf342517621d6e1ef",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 87
-  },
-  {
-    "id": "rkb-1025cfc41546497ad7ac7ff1105707b4",
-    "group": "非对称加密（RSA/ECC）与混合加密 · 历年真题",
-    "conceptId": "asymmetric-crypto",
-    "type": "single",
-    "stem": "设 p=5、q=11、e=7，教材 RSA 中 e 在模 φ(n) 意义下的逆元是多少？",
-    "options": {
-      "A": "19",
-      "B": "23",
-      "C": "27",
-      "D": "17"
-    },
-    "answer": [
-      "B"
-    ],
-    "explanationSupplement": "φ(n)=40，7×23 除以 40 的余数是 1。",
-    "source": {
-      "date": "2017-05",
-      "number": "66",
-      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/1025cfc41546497ad7ac7ff1105707b4",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 88
-  },
-  {
-    "id": "rkb-cfe47cb98d6f5bd92f71593bf95df141",
-    "group": "非对称加密（RSA/ECC）与混合加密 · 历年真题",
-    "conceptId": "asymmetric-crypto",
-    "type": "case",
-    "stem": "两端拟用预先分发的公钥收发加密消息，评审发现公钥来源和发送者身份均未核验。",
-    "prompts": [
-      "讨论在身份未绑定时机密性为何无法可靠成立。",
-      "若组合签名和加密，需要验证哪些先决条件？"
-    ],
-    "explanationSupplement": "使用可信证书链或已核验指纹绑定公钥和身份；使用标准加密与签名，检查真实性、上下文、新鲜性和发送者、接收者身份。",
-    "source": {
-      "date": "2017-05",
-      "number": "5-6",
-      "url": "https://www.ruankaoba.com/paper/paperId/f1d251c45cf7b606843d5fac97cb6945/chiefId/cfe47cb98d6f5bd92f71593bf95df141",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 89
-  },
-  {
-    "id": "rkb-f5b88f19698fd30f95d28dc842478e57",
-    "group": "非对称加密（RSA/ECC）与混合加密 · 历年真题",
-    "conceptId": "asymmetric-crypto",
-    "type": "single",
-    "stem": "小整数 RSA 公钥取 e=13、n=35。私钥指数 d 为多少？",
-    "options": {
-      "A": "17",
-      "B": "11",
-      "C": "19",
-      "D": "13"
-    },
-    "answer": [
-      "D"
-    ],
-    "explanationSupplement": "φ(35)=24，而 13×13≡1 mod 24。",
-    "source": {
-      "date": "2016-11",
-      "number": "66",
-      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/f5b88f19698fd30f95d28dc842478e57",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 90
-  },
-  {
-    "id": "rkb-c0f932b5e0b925a4a88ef0ad9cdf88c2",
-    "group": "非对称加密（RSA/ECC）与混合加密 · 历年真题",
-    "conceptId": "asymmetric-crypto",
-    "type": "single",
-    "stem": "以下哪种密码体制不是对称加密算法？",
-    "options": {
-      "A": "SM4",
-      "B": "IDEA",
-      "C": "RSA",
-      "D": "AES"
-    },
-    "answer": [
-      "C"
-    ],
-    "explanationSupplement": "RSA 为公钥密码，其他三种为对称分组密码。",
-    "source": {
-      "date": "2016-11",
-      "number": "4",
-      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/c0f932b5e0b925a4a88ef0ad9cdf88c2",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 91
-  },
-  {
-    "id": "rkb-7ed9ea24448d5c0d930328db5f81b46d",
-    "group": "非对称加密（RSA/ECC）与混合加密 · 历年真题",
-    "conceptId": "asymmetric-crypto",
-    "type": "single",
-    "stem": "一个方案用相关但不同的密钥分别加密和解密，称为什么？",
-    "options": {
-      "A": "对称密码体制",
-      "B": "压缩编码",
-      "C": "非加密的哈希运算",
-      "D": "非对称密码体制"
-    },
-    "answer": [
-      "D"
-    ],
-    "explanationSupplement": "非对称方案使用相关的公私钥。",
-    "source": {
-      "date": "2016-11",
-      "number": "6",
-      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/7ed9ea24448d5c0d930328db5f81b46d",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 92
-  },
-  {
-    "id": "rkb-170b684991c7c4b48f3a1da5e90ad1f4",
-    "group": "非对称加密（RSA/ECC）与混合加密 · 历年真题",
-    "conceptId": "asymmetric-crypto",
-    "type": "single",
-    "stem": "数字信封中，收件人通常如何获得正文使用的会话密钥？",
-    "options": {
-      "A": "向所有人公布私钥",
-      "B": "用自己的私钥解封会话密钥",
-      "C": "用自己的公钥解封会话密钥",
-      "D": "从文件名求哈希得到"
-    },
-    "answer": [
-      "B"
-    ],
-    "explanationSupplement": "发送方将会话密钥封装给接收者；接收者以配对私钥解开。",
-    "source": {
-      "date": "2016-11",
-      "number": "34",
-      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/170b684991c7c4b48f3a1da5e90ad1f4",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 93
-  },
-  {
-    "id": "rkb-08473404942ec7f12a1c9cb25cbbc835",
-    "group": "非对称加密（RSA/ECC）与混合加密 · 历年真题",
-    "conceptId": "asymmetric-crypto",
-    "type": "single",
-    "stem": "对接收方加密时使用谁的哪类密钥？",
-    "options": {
-      "A": "接收方私钥",
-      "B": "任一方公开的签名口令",
-      "C": "发送者私钥",
-      "D": "接收方公钥"
-    },
-    "answer": [
-      "D"
-    ],
-    "explanationSupplement": "接收方保管配对私钥供解密。",
-    "source": {
-      "date": "2016-11",
-      "number": "33",
-      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/08473404942ec7f12a1c9cb25cbbc835",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 94
-  },
-  {
-    "id": "rkb-5e8acfa727e5c2af8ab13b98fe2d77d7",
-    "group": "非对称加密（RSA/ECC）与混合加密 · 历年真题",
-    "conceptId": "asymmetric-crypto",
-    "type": "single",
-    "stem": "公钥密码设计中的哪一项主张错误？",
-    "source": {
-      "date": "2018-05",
-      "number": "66",
-      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/5e8acfa727e5c2af8ab13b98fe2d77d7",
-      "basis": "课程教材与本节参考资料"
-    },
-    "number": 95,
-    "options": {
-      "A": "体系使用配对的公钥和私钥",
-      "B": "仅凭公开算法和公钥应很容易求出私钥",
-      "C": "公钥可在验证其归属后分发",
-      "D": "签名私钥可用于生成签名"
-    },
-    "answer": [
-      "B"
-    ],
-    "explanationSupplement": "从公开信息推导私钥在选用的算法和安全参数下应在计算上不可行。"
-  },
-  {
-    "id": "rkb-7678d468e91397be697f1acd43d4546a",
-    "group": "非对称加密（RSA/ECC）与混合加密 · 历年真题",
-    "conceptId": "asymmetric-crypto",
-    "type": "single",
-    "stem": "关于公钥加密系统，哪项不符合其安全设计？",
-    "source": {
-      "date": "2017-05",
-      "number": "56",
-      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/7678d468e91397be697f1acd43d4546a",
-      "basis": "课程教材与本节参考资料"
-    },
-    "number": 96,
-    "options": {
-      "A": "公钥与私钥组成有数学关系的一对",
-      "B": "仅凭公开的加密密钥应能高效构造解密私钥",
-      "C": "公钥可经可信方式公开分发",
-      "D": "某些公钥方案使用私钥进行签名"
-    },
-    "answer": [
-      "B"
-    ],
-    "explanationSupplement": "安全性依赖于对公开信息无法高效推导私钥的假设。"
-  },
-  {
-    "id": "rkb-166cd19d58b3488439e7ed1106db2670",
-    "group": "非对称加密（RSA/ECC）与混合加密 · 历年真题",
-    "conceptId": "asymmetric-crypto",
-    "type": "single",
-    "stem": "甲使用自己的私钥签名，并用乙的公钥对签名和消息一起加密。乙应怎样依次处理？",
-    "source": {
-      "date": "2017-05",
-      "number": "36",
-      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/166cd19d58b3488439e7ed1106db2670",
-      "basis": "课程教材与本节参考资料"
-    },
-    "number": 97,
-    "options": {
-      "A": "再次用乙公钥加密，再用甲私钥签名",
-      "B": "两次使用甲的公钥",
-      "C": "先用乙自己的私钥解密，再用甲的可信公钥验签",
-      "D": "先用乙私钥解密，再使用甲私钥"
-    },
-    "answer": [
-      "C"
-    ],
-    "explanationSupplement": "接收者用自己的私钥解封消息，并用签名者的公钥验证。现代系统应使用标准签名与加密方案。"
-  },
-  {
-    "id": "rkb-8497bb5a6002a846ea4a31e844483e1c",
-    "group": "哈希摘要算法与我国商用密码（SM 系列） · 历年真题",
-    "conceptId": "hash-sm",
-    "type": "single",
-    "stem": "MD5 输出的摘要有多少位？",
-    "options": {
-      "A": "64 位",
-      "B": "256 位",
-      "C": "512 位",
-      "D": "128 位"
-    },
-    "answer": [
-      "D"
-    ],
-    "explanationSupplement": "MD5 输入块为 512 位，摘要长度是 128 位。",
-    "source": {
-      "date": "2021-11",
-      "number": "18",
-      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/8497bb5a6002a846ea4a31e844483e1c",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 98
-  },
-  {
-    "id": "rkb-08466133c87ea8b0a234235a627e741d",
-    "group": "哈希摘要算法与我国商用密码（SM 系列） · 历年真题",
-    "conceptId": "hash-sm",
-    "type": "single",
-    "stem": "在几个国密算法中，哪项属于对称分组密码？",
-    "options": {
-      "A": "SM4",
-      "B": "SM3",
-      "C": "SM2",
-      "D": "SM9"
-    },
-    "answer": [
-      "A"
-    ],
-    "explanationSupplement": "SM4 用于分组加密，SM3 是杂凑算法。",
-    "source": {
-      "date": "2021-11",
-      "number": "17",
-      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/08466133c87ea8b0a234235a627e741d",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 99
-  },
-  {
-    "id": "rkb-f78f6d8dbf008b22de9025d268241711",
-    "group": "哈希摘要算法与我国商用密码（SM 系列） · 历年真题",
-    "conceptId": "hash-sm",
-    "type": "single",
-    "stem": "SM2 的公钥与签名体系建立在哪类数学工具上？",
-    "options": {
-      "A": "纯哈希链",
-      "B": "十进制编码",
-      "C": "椭圆曲线密码",
-      "D": "代换表式分组加密"
-    },
-    "answer": [
-      "C"
-    ],
-    "explanationSupplement": "SM2 采用椭圆曲线公钥密码体制。",
-    "source": {
-      "date": "2020-11",
-      "number": "11",
-      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/f78f6d8dbf008b22de9025d268241711",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 100
-  },
-  {
-    "id": "rkb-a6da53a35f0561dc12666ab03671a961",
-    "group": "哈希摘要算法与我国商用密码（SM 系列） · 历年真题",
-    "conceptId": "hash-sm",
-    "type": "single",
-    "stem": "SM4 的分组长度与密钥长度分别是多少？",
-    "options": {
-      "A": "128 位、256 位",
-      "B": "256 位、128 位",
-      "C": "128 位、128 位",
-      "D": "64 位、128 位"
-    },
-    "answer": [
-      "C"
-    ],
-    "explanationSupplement": "SM4 的固定分组和密钥长度都为 128 位。",
-    "source": {
-      "date": "2020-11",
-      "number": "32",
-      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/a6da53a35f0561dc12666ab03671a961",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 101
-  },
-  {
-    "id": "rkb-3e9c060975d0941b0dde6858f2792ffa",
-    "group": "哈希摘要算法与我国商用密码（SM 系列） · 历年真题",
-    "conceptId": "hash-sm",
-    "type": "single",
-    "stem": "SM 系列的杂凑算法是哪一个？",
-    "options": {
-      "A": "SM2",
-      "B": "SM4",
-      "C": "SM9",
-      "D": "SM3"
-    },
-    "answer": [
-      "D"
-    ],
-    "explanationSupplement": "SM3 用于生成定长杂凑值。",
-    "source": {
-      "date": "2020-11",
-      "number": "2",
-      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/3e9c060975d0941b0dde6858f2792ffa",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 102
-  },
-  {
-    "id": "rkb-f5dc6f9d97a3070dcc3d85a63abf4611",
-    "group": "哈希摘要算法与我国商用密码（SM 系列） · 历年真题",
-    "conceptId": "hash-sm",
-    "type": "single",
-    "stem": "SM3 算法的摘要长度是多少？",
-    "options": {
-      "A": "128 位",
-      "B": "512 位",
-      "C": "256 位",
-      "D": "64 位"
-    },
-    "answer": [
-      "C"
-    ],
-    "explanationSupplement": "SM3 的分块和输出长度不同，固定输出为 256 位。",
-    "source": {
-      "date": "2019-05",
-      "number": "2",
-      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/f5dc6f9d97a3070dcc3d85a63abf4611",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 103
-  },
-  {
-    "id": "rkb-2177a538fe5b1a0fa1b501fdd16df7c4",
-    "group": "哈希摘要算法与我国商用密码（SM 系列） · 历年真题",
-    "conceptId": "hash-sm",
-    "type": "single",
-    "stem": "SM2 与下列哪项同属公钥密码，可在相应国产商用密码场景中承担相近功能？",
-    "options": {
-      "A": "RSA",
-      "B": "SHA-256",
-      "C": "SM4",
-      "D": "DES"
-    },
-    "answer": [
-      "A"
-    ],
-    "explanationSupplement": "SM2 和 RSA 都能用于适当的公钥加密或签名场景。",
-    "source": {
-      "date": "2019-05",
-      "number": "32",
-      "url": "https://www.ruankaoba.com/paper/paperId/a39e2f579daa8213d2b77b65599f1bdd/chiefId/2177a538fe5b1a0fa1b501fdd16df7c4",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 104
-  },
-  {
-    "id": "rkb-a60ea694491cdcca5eb25c32daf8bac2",
-    "group": "哈希摘要算法与我国商用密码（SM 系列） · 历年真题",
-    "conceptId": "hash-sm",
-    "type": "single",
-    "stem": "我国 SM 系列中，哪一个属于标识密码算法？",
-    "options": {
-      "A": "SM3",
-      "B": "SM4",
-      "C": "DES",
-      "D": "SM9"
-    },
-    "answer": [
-      "D"
-    ],
-    "explanationSupplement": "SM9 是基于标识的公钥密码技术。",
-    "source": {
-      "date": "2018-05",
-      "number": "2",
-      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/a60ea694491cdcca5eb25c32daf8bac2",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 105
-  },
-  {
-    "id": "rkb-402b69900f45a4b9a3226802f3224f14",
-    "group": "哈希摘要算法与我国商用密码（SM 系列） · 历年真题",
-    "conceptId": "hash-sm",
-    "type": "single",
-    "stem": "SM3 按多长的输入消息分组处理？",
-    "options": {
-      "A": "128 位",
-      "B": "160 位",
-      "C": "256 位",
-      "D": "512 位"
-    },
-    "answer": [
-      "D"
-    ],
-    "explanationSupplement": "SM3 输入分组长 512 位，输出为 256 位。",
-    "source": {
-      "date": "2018-05",
-      "number": "67",
-      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/402b69900f45a4b9a3226802f3224f14",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 106
-  },
-  {
-    "id": "rkb-d327b3953e8837806b1b79c8cf2c6c99",
-    "group": "哈希摘要算法与我国商用密码（SM 系列） · 历年真题",
-    "conceptId": "hash-sm",
-    "type": "single",
-    "stem": "SHA-1 标准输出的摘要长度为多少？",
-    "options": {
-      "A": "128 位",
-      "B": "256 位",
-      "C": "512 位",
-      "D": "160 位"
-    },
-    "answer": [
-      "D"
-    ],
-    "explanationSupplement": "SHA-1 输出 160 位，目前不能作为需抵抗碰撞的推荐选择。",
-    "source": {
-      "date": "2017-05",
-      "number": "35",
-      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/d327b3953e8837806b1b79c8cf2c6c99",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 107
-  },
-  {
-    "id": "rkb-5f858ee27d21ec552e4405a5ecf3da7e",
-    "group": "哈希摘要算法与我国商用密码（SM 系列） · 历年真题",
-    "conceptId": "hash-sm",
-    "type": "single",
-    "stem": "国密 SM4 的分组与密钥位数分别是多少？",
-    "options": {
-      "A": "64、128",
-      "B": "128、192",
-      "C": "256、128",
-      "D": "128、128"
-    },
-    "answer": [
-      "D"
-    ],
-    "explanationSupplement": "SM4 的两项长度均为 128 位。",
-    "source": {
-      "date": "2017-05",
-      "number": "65",
-      "url": "https://www.ruankaoba.com/paper/paperId/ffc9d8291f5c017034879a8cd68f96ba/chiefId/5f858ee27d21ec552e4405a5ecf3da7e",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 108
-  },
-  {
-    "id": "rkb-6b5dee069bf8eb195b2507075bb7069e",
-    "group": "哈希摘要算法与我国商用密码（SM 系列） · 历年真题",
-    "conceptId": "hash-sm",
-    "type": "single",
-    "stem": "SHA-1 的输入处理分组长度是多少？",
-    "options": {
-      "A": "512 位",
-      "B": "160 位",
-      "C": "256 位",
-      "D": "1024 位"
-    },
-    "answer": [
-      "A"
-    ],
-    "explanationSupplement": "SHA-1 输入分组为 512 位，输出摘要为 160 位。",
-    "source": {
-      "date": "2016-11",
-      "number": "67",
-      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/6b5dee069bf8eb195b2507075bb7069e",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 109
-  },
-  {
-    "id": "rkb-fd9a9bd265a17ff9acc7a377b6adb529",
-    "group": "哈希摘要算法与我国商用密码（SM 系列） · 历年真题",
-    "conceptId": "hash-sm",
-    "type": "single",
-    "stem": "在题设的无线局域网密码要求中，哪项属于用于建立共享密钥的椭圆曲线协商算法？",
-    "source": {
-      "date": "2020-11",
-      "number": "70",
-      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/fd9a9bd265a17ff9acc7a377b6adb529",
-      "basis": "课程教材与本节参考资料"
-    },
-    "number": 110,
-    "options": {
-      "A": "PKI",
-      "B": "DSA",
-      "C": "CPK",
-      "D": "ECDH"
-    },
-    "answer": [
-      "D"
-    ],
-    "explanationSupplement": "ECDH 属于密钥协商；DSA 是签名，PKI 是证书和信任基础设施。"
-  },
-  {
-    "id": "rkb-7659148ed7303e5c9c09a9d50a1f5c75",
-    "group": "哈希摘要算法与我国商用密码（SM 系列） · 历年真题",
-    "conceptId": "hash-sm",
-    "type": "single",
-    "stem": "在受制于带宽和终端计算能力的无线 PKI 场景中，哪种公钥算法方案常因较短密钥而被采用？",
-    "source": {
-      "date": "2018-05",
-      "number": "48",
-      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/7659148ed7303e5c9c09a9d50a1f5c75",
-      "basis": "课程教材与本节参考资料"
-    },
-    "number": 111,
-    "options": {
-      "A": "SM4 对称算法",
-      "B": "增大 RSA 密钥的方案",
-      "C": "只用共享口令",
-      "D": "基于椭圆曲线并针对无线环境优化的方案"
-    },
-    "answer": [
-      "D"
-    ],
-    "explanationSupplement": "在相近安全级别下，椭圆曲线可用较短密钥，适合资源较受限的场景。"
-  },
-  {
-    "id": "rkb-1d1d437094b102430f878fc69fca9f46",
-    "group": "哈希摘要算法与我国商用密码（SM 系列） · 历年真题",
-    "conceptId": "hash-sm",
-    "type": "single",
-    "stem": "按试题所用的历史口径，2017 年德国柏林 ISO/IEC SC 27 会议通过了哪两种国密数字签名机制？",
-    "source": {
-      "date": "2018-05",
-      "number": "32",
-      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/1d1d437094b102430f878fc69fca9f46",
-      "basis": "《信息安全工程师 2016 至 2018 年试题分析与解答》",
-      "basisUrl": "https://wqxuetang.oss-cn-beijing.aliyuncs.com/upload/source/e9/e9852771b25733ad4027480238be7a59"
-    },
-    "number": 112,
-    "options": {
-      "A": "SM2 和 SM3",
-      "B": "SM3 和 SM4",
-      "C": "SM4 和 SM9",
-      "D": "SM9 和 SM2"
-    },
-    "answer": [
-      "D"
-    ],
-    "explanationSupplement": "该次会议通过的配对是 SM2 与 SM9 数字签名机制，进入 ISO/IEC 14888-3 对应补篇的发布阶段。"
-  },
-  {
-    "id": "rkb-167a95abd8652f6cb7a15731fab0308f",
-    "group": "哈希摘要算法与我国商用密码（SM 系列） · 历年真题",
-    "conceptId": "hash-sm",
-    "type": "single",
-    "stem": "评价祖冲之序列密码时，哪项把输出设计目标说错了？",
-    "source": {
-      "date": "2018-05",
-      "number": "54",
-      "url": "https://www.ruankaoba.com/paper/paperId/d2bed7d5a318c3e6fb6408e0430d3984/chiefId/167a95abd8652f6cb7a15731fab0308f",
-      "basis": "课程教材与本节参考资料"
-    },
-    "number": 113,
-    "options": {
-      "A": "输出序列应具有良好的统计性质",
-      "B": "输出应有易于利用的线性关系",
-      "C": "应考虑已知序列密码分析方法",
-      "D": "设计应控制弱密钥风险"
-    },
-    "answer": [
-      "B"
-    ],
-    "explanationSupplement": "可预测的线性关系会削弱密码；其设计包含非线性运算。"
-  },
-  {
-    "id": "rkb-ff4c62cbc78a3a571df773394275cebb",
-    "group": "哈希摘要算法与我国商用密码（SM 系列） · 历年真题",
-    "conceptId": "hash-sm",
-    "type": "single",
-    "stem": "在题设无线局域网密码要求中，选择可在椭圆曲线上执行密钥协商的一项。",
-    "source": {
-      "date": "2016-11",
-      "number": "2",
-      "url": "https://www.ruankaoba.com/paper/paperId/eab5955bb5407530388cb61301f253ed/chiefId/ff4c62cbc78a3a571df773394275cebb",
-      "basis": "课程教材与本节参考资料"
-    },
-    "number": 114,
-    "options": {
-      "A": "有限域 DH",
-      "B": "ECDSA",
-      "C": "ECDH",
-      "D": "CPK"
-    },
-    "answer": [
-      "C"
-    ],
-    "explanationSupplement": "ECDH 用于椭圆曲线密钥协商；ECDSA 用于签名。"
-  },
-  {
-    "id": "rkb-73d0ecb0b807128d9ab8ae31fd567dd5",
-    "group": "密钥协商、管理与协议选型 · 历年真题",
-    "conceptId": "key-agreement",
-    "type": "single",
-    "stem": "SSH 的三个主要协议组成是什么？",
-    "options": {
-      "A": "路由、会话初始化、流控制",
-      "B": "密钥存储、数据库、日志",
-      "C": "DNS 查询、传输层、文件系统",
-      "D": "传输层、用户认证、连接协议"
-    },
-    "answer": [
-      "D"
-    ],
-    "explanationSupplement": "SSH 架构由传输层、用户认证和连接协议组成。",
-    "source": {
-      "date": "2022-11",
-      "number": "15",
-      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/73d0ecb0b807128d9ab8ae31fd567dd5",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 115
-  },
-  {
-    "id": "rkb-4da6b6b6856d504492822c3595bb03e3",
-    "group": "密钥协商、管理与协议选型 · 历年真题",
-    "conceptId": "key-agreement",
-    "type": "single",
-    "stem": "用 OpenPGP 保护邮件时，哪项说法正确？",
-    "options": {
-      "A": "只有哈希算法参与加密",
-      "B": "可用混合加密保护正文，并用独立签名验证来源",
-      "C": "收件人必须公开自己的私钥",
-      "D": "可替代邮件服务器的全部访问控制"
-    },
-    "answer": [
-      "B"
-    ],
-    "explanationSupplement": "通常以会话密钥加密正文，通过接收者公钥保护会话密钥。",
-    "source": {
-      "date": "2022-11",
-      "number": "16",
-      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/4da6b6b6856d504492822c3595bb03e3",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 116
-  },
-  {
-    "id": "rkb-0ddd88869934e2b794ba57e420d4a37a",
-    "group": "密钥协商、管理与协议选型 · 历年真题",
-    "conceptId": "key-agreement",
-    "type": "single",
-    "stem": "我国《密码法》实行哪一组分类？",
-    "options": {
-      "A": "公开密码、弱密码、强密码",
-      "B": "对称密码、私有密码、明文密码",
-      "C": "核心密码、普通密码、商用密码",
-      "D": "国内密码、出口密码、进口密码"
-    },
-    "answer": [
-      "C"
-    ],
-    "explanationSupplement": "法律分类的依据和目的不同于算法结构分类。",
-    "source": {
-      "date": "2022-11",
-      "number": "5",
-      "url": "https://www.ruankaoba.com/paper/paperId/dc4f7443b825988670547f85f359804b/chiefId/0ddd88869934e2b794ba57e420d4a37a",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 117
-  },
-  {
-    "id": "rkb-fe8d9e9a62783c87e83531061287a725",
-    "group": "密钥协商、管理与协议选型 · 历年真题",
-    "conceptId": "key-agreement",
-    "type": "single",
-    "stem": "经典有限域 DH 的安全性涉及以下哪项计算难题？",
-    "options": {
-      "A": "比较两个公开摘要的长度",
-      "B": "在适当群上求离散对数",
-      "C": "分解十进制文本字符",
-      "D": "求线性和"
-    },
-    "answer": [
-      "B"
-    ],
-    "explanationSupplement": "经典 DH 常以离散对数类计算难题解释其安全性。",
-    "source": {
-      "date": "2021-11",
-      "number": "20",
-      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/fe8d9e9a62783c87e83531061287a725",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 118
-  },
-  {
-    "id": "rkb-bc1f05e0a4071b9cf7ed3d22bbc25ecf",
-    "group": "密钥协商、管理与协议选型 · 历年真题",
-    "conceptId": "key-agreement",
-    "type": "single",
-    "stem": "密码法所称的法定分类包括哪三个名称？",
-    "options": {
-      "A": "流、分组、哈希密码",
-      "B": "核心、普通、商用密码",
-      "C": "私钥、公钥、混合密码",
-      "D": "认证、加密、摘要密码"
-    },
-    "answer": [
-      "B"
-    ],
-    "explanationSupplement": "法定分类与密码算法技术分类分别判断。",
-    "source": {
-      "date": "2021-11",
-      "number": "7",
-      "url": "https://www.ruankaoba.com/paper/paperId/df6d9aa84ab07256401763e59ac2676e/chiefId/bc1f05e0a4071b9cf7ed3d22bbc25ecf",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 119
-  },
-  {
-    "id": "rkb-c3b67a8cf427bd0e7a256fe724e896f2",
-    "group": "密钥协商、管理与协议选型 · 历年真题",
-    "conceptId": "key-agreement",
-    "type": "case",
-    "stem": "运维团队将远程管理迁移到加密通道，并对一批失败登录日志开展分析。",
-    "prompts": [
-      "SSH 默认使用哪个端口？",
-      "哪些协议可保护远程管理通道？",
-      "怎样用失败日志判断是否需进一步调查？",
-      "切换公钥登录时应保护哪部分材料？",
-      "会话加密和登录认证分别依赖哪些密码机制？"
-    ],
-    "explanationSupplement": "SSH 默认 22；按功能选 SSH、HTTPS 或加密管理网络；按账号、来源和时间聚合日志；保护私钥并核验主机身份；协商会话秘密后对称保护流量，认证利用签名或其他凭据。",
-    "source": {
-      "date": "2021-11",
-      "number": "2-6",
-      "url": "https://www.ruankaoba.com/paper/paperId/627f92f9dc0fe2c33fadaa4b97a522d9/chiefId/c3b67a8cf427bd0e7a256fe724e896f2",
-      "basis": "课程教材与本节所列资料"
-    },
-    "number": 120
-  },
-  {
-    "id": "rkb-bb5eb966102d65a1cbe12228105c3a3a",
-    "group": "密钥协商、管理与协议选型 · 历年真题",
-    "conceptId": "key-agreement",
-    "type": "single",
-    "stem": "《密码法》把密码分为核心密码、普通密码与商用密码。下列哪一项不在该法定三类中？",
-    "source": {
-      "date": "2020-11",
-      "number": "58",
-      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/bb5eb966102d65a1cbe12228105c3a3a",
-      "basis": "课程教材与本节参考资料"
-    },
-    "number": 121,
-    "options": {
-      "A": "核心密码",
-      "B": "普通密码",
-      "C": "商用密码",
-      "D": "国产密码"
-    },
-    "answer": [
-      "D"
-    ],
-    "explanationSupplement": "国产用于描述来源或技术属性，不是该条的法定分类。"
-  },
-  {
-    "id": "rkb-06bd1874c7993688caff0c5dbc2c1c0d",
-    "group": "密钥协商、管理与协议选型 · 历年真题",
-    "conceptId": "key-agreement",
-    "type": "single",
-    "stem": "按《密码法》和商用密码管理相关规定，题设列入强制管理范围的商用密码产品或服务，应执行哪一类检测认证？",
-    "source": {
-      "date": "2020-11",
-      "number": "56",
-      "url": "https://www.ruankaoba.com/paper/paperId/209e55792bb9fb20b8aae33c7a215f40/chiefId/06bd1874c7993688caff0c5dbc2c1c0d",
-      "basis": "课程教材与本节参考资料"
-    },
-    "number": 122,
-    "options": {
-      "A": "仅备案",
-      "B": "完全自愿",
-      "C": "企业自行决定的鼓励性认证",
-      "D": "强制性检测认证"
-    },
-    "answer": [
-      "D"
-    ],
-    "explanationSupplement": "适用范围依法确定，应按规定通过检测认证后方可进入相应使用环节。"
-  },
-  {
-    "id": "sec-extra-key-agreement",
-    "type": "single",
-    "stem": "两个端点成功算出 DH 共享秘密，但都未验证对端身份。仍需补足什么？",
-    "options": {
-      "A": "在同一连接中反复复用全部旧参数",
-      "B": "公开端点的长期私钥",
-      "C": "将参与者身份与密钥协商绑定",
-      "D": "取消会话密钥"
-    },
-    "answer": [
-      "C"
-    ],
-    "explanationSupplement": "普通 DH 只协商秘密，协议还需认证对端。",
-    "group": "密钥协商、管理与协议选型",
-    "conceptId": "key-agreement",
-    "number": 123
   }
 ]
