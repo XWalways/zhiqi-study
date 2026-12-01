@@ -45,20 +45,23 @@
       "target": "auth-factors",
       "children": [
         {
-          "label": "★ 重点 三要素认证与真假双因素",
+          "label": "三要素认证与真假双因素",
           "target": "auth-factors",
           "children": [
             {
               "label": "所知：口令或 PIN",
-              "target": "auth-factors"
+              "target": "auth-factors",
+              "highlight": true
             },
             {
               "label": "所有：令牌或安全密钥",
-              "target": "auth-factors"
+              "target": "auth-factors",
+              "highlight": true
             },
             {
               "label": "所是：指纹或其他生物特征",
-              "target": "auth-factors"
+              "target": "auth-factors",
+              "highlight": true
             },
             {
               "label": "双因素要组合两种不同类型的证明",
@@ -67,28 +70,33 @@
           ]
         },
         {
-          "label": "★ 必考 Kerberos 三阶段六步认证",
+          "label": "Kerberos 三阶段六步认证",
           "target": "auth-factors",
           "children": [
             {
               "label": "核心架构（对称密码 · 端口 88）：KDC = AS（认证发 TGT）+ TGS（核 TGT 发 ST）｜AS/TGS 属 Kerberos 非 PKI",
-              "target": "auth-factors"
+              "target": "auth-factors",
+              "highlight": true
             },
             {
               "label": "阶段一（Client ⇄ AS）：凭口令派生密钥 K_c 拿会话密钥 K_{c,tgs} 与 TGT（由 K_tgs 加密，客户端解不开）",
-              "target": "auth-factors"
+              "target": "auth-factors",
+              "highlight": true
             },
             {
               "label": "阶段二（Client ⇄ TGS）：出示 TGT + 认证器 Auth₁（含 TS₁），免输口令换取服务票据 ST（由 K_v 加密）与 K_{c,v}",
-              "target": "auth-factors"
+              "target": "auth-factors",
+              "highlight": true
             },
             {
               "label": "阶段三（Client ⇄ Service V）：出示 ST + Auth₂（含 TS₂），服务端回 E(K_{c,v}, TS₂+1) 完成双向认证",
-              "target": "auth-factors"
+              "target": "auth-factors",
+              "highlight": true
             },
             {
               "label": "核心依赖与安全：强依赖时钟同步（默认 ≤ 5 分钟）与时间戳防重放；需主备 KDC 防单点故障、预认证防离线暴破",
-              "target": "auth-factors"
+              "target": "auth-factors",
+              "highlight": true
             }
           ]
         }
@@ -99,7 +107,7 @@
       "target": "authentication-protocols",
       "children": [
         {
-          "label": "★ 重点 802.1X / RADIUS / TACACS+",
+          "label": "802.1X / RADIUS / TACACS+",
           "target": "authentication-protocols",
           "children": [
             {
@@ -149,7 +157,7 @@
       "target": "authentication-assurance",
       "children": [
         {
-          "label": "★ 重点 双向认证与防重放",
+          "label": "双向认证与防重放",
           "target": "authentication-assurance",
           "children": [
             {
@@ -162,7 +170,8 @@
             },
             {
               "label": "随机挑战、计数器或时间窗口用于防重放",
-              "target": "authentication-assurance"
+              "target": "authentication-assurance",
+              "highlight": true
             }
           ]
         },

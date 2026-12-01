@@ -128,11 +128,13 @@
           "children": [
             {
               "label": "DES：64 位分组，有效密钥 56 位，16 轮",
-              "target": "symmetric-crypto"
+              "target": "symmetric-crypto",
+              "highlight": true
             },
             {
               "label": "3DES：64 位分组，密钥材料 112 或 168 位",
-              "target": "symmetric-crypto"
+              "target": "symmetric-crypto",
+              "highlight": true
             },
             {
               "label": "IDEA：64 位分组，128 位密钥",
@@ -140,7 +142,8 @@
             },
             {
               "label": "AES：128 位分组，密钥 128、192 或 256 位",
-              "target": "symmetric-crypto"
+              "target": "symmetric-crypto",
+              "highlight": true
             },
             {
               "label": "RC5：字长、轮数和密钥长度可配置，分组为字长的两倍",
@@ -152,7 +155,8 @@
             },
             {
               "label": "SM4：128 位分组、128 位密钥、32 轮",
-              "target": "symmetric-crypto"
+              "target": "symmetric-crypto",
+              "highlight": true
             }
           ]
         },
@@ -171,7 +175,7 @@
           ]
         },
         {
-          "label": "★ 必考 DES 轮结构与 S 盒计算",
+          "label": "DES 轮结构与 S 盒计算",
           "target": "symmetric-crypto",
           "children": [
             {
@@ -180,12 +184,13 @@
             },
             {
               "label": "S 盒 6→4 查表口诀：首尾 2 位(b₁b₆)定行号(0–3)，中间 4 位(b₂b₃b₄b₅)定列号(0–15)｜查得十进制再转为 4 位二进制输出",
-              "target": "symmetric-crypto"
+              "target": "symmetric-crypto",
+              "highlight": true
             }
           ]
         },
         {
-          "label": "★ 必考 六大分组工作模式",
+          "label": "六大分组工作模式",
           "target": "symmetric-crypto",
           "children": [
             {
@@ -194,7 +199,8 @@
             },
             {
               "label": "CBC（密文分组链接）：Pᵢ ⊕ Cᵢ₋₁ 再加密，首块用不可预测 IV｜加密串行、解密并行；C₁ 损 1 位致 P₁ 整块 + P₂ 对应 1 位错",
-              "target": "symmetric-crypto"
+              "target": "symmetric-crypto",
+              "highlight": true
             },
             {
               "label": "CFB（密文反馈）与 OFB（输出反馈）：均免填充且加解密只用 E_K｜CFB 反馈密文（损 1 位致 P₁ 1 位 + P₂ 整块）；OFB 反馈输出（零传播）",
@@ -202,11 +208,13 @@
             },
             {
               "label": "CTR（计数器）：加密 Nonce‖Counter 与明文异或｜加解密全并行 + 随机访问 + 零传播，同密钥 Nonce 严禁复用",
-              "target": "symmetric-crypto"
+              "target": "symmetric-crypto",
+              "highlight": true
             },
             {
               "label": "GCM / CCM（认证加密 AEAD）：并行加密 + GHASH / CBC-MAC 认证｜同时保机密性与完整性，任意 1 位篡改验签失败拒收",
-              "target": "symmetric-crypto"
+              "target": "symmetric-crypto",
+              "highlight": true
             },
             {
               "label": "专用模式：XTS 磁盘扇区加密，KW / KWP 密钥封装，FF1 保留格式加密",
@@ -238,7 +246,8 @@
             },
             {
               "label": "SM2 支持签名、加密和密钥交换",
-              "target": "asymmetric-crypto"
+              "target": "asymmetric-crypto",
+              "highlight": true
             },
             {
               "label": "SM9 使用标识公钥，私钥由可信生成机构派发",
@@ -265,12 +274,13 @@
           ]
         },
         {
-          "label": "★ 必考 RSA 书面七步计算",
+          "label": "RSA 书面七步计算",
           "target": "asymmetric-crypto",
           "children": [
             {
               "label": "密钥生成五步：选素数 p,q → 模数 n=pq → 欧拉函数 φ(n)=(p−1)(q−1) → 选互素 e → 求模逆 d（e·d≡1 mod φ(n)）",
-              "target": "asymmetric-crypto"
+              "target": "asymmetric-crypto",
+              "highlight": true
             },
             {
               "label": "手算模逆 d：小题用试商公式 d=(k·φ(n)+1)/e，大数用扩展欧几里得算法辗转相除回代",
@@ -303,7 +313,7 @@
       "target": "hash-sm",
       "children": [
         {
-          "label": "★ 重点 常见哈希与输出长度",
+          "label": "常见哈希与输出长度",
           "target": "hash-sm",
           "children": [
             {
@@ -349,7 +359,7 @@
       "target": "digital-signature",
       "children": [
         {
-          "label": "★ 重点 数字签名与双重加解密",
+          "label": "数字签名与双重加解密",
           "target": "digital-signature",
           "children": [
             {
@@ -387,7 +397,7 @@
       ]
     },
     {
-      "label": "★ 必考 PKI 公钥基础设施与 X.509 证书",
+      "label": "PKI 公钥基础设施与 X.509 证书",
       "target": "pki-ca",
       "children": [
         {
@@ -396,7 +406,8 @@
           "children": [
             {
               "label": "CA（认证中心）与 RA（注册机构）：RA 只审身份不发证，CA 用 CA 私钥签发与吊销证书｜AS/TGS 属 Kerberos 非 PKI",
-              "target": "pki-ca"
+              "target": "pki-ca",
+              "highlight": true
             },
             {
               "label": "证书库（LDAP）与状态查询（CRL / OCSP）：公开证书与未到期提前吊销清单｜自然过期靠有效期拒收，无需紧急吊销",

@@ -45,7 +45,7 @@
       "target": "firewall-tech",
       "children": [
         {
-          "label": "★ 重点 四大防火墙检测机制与层次",
+          "label": "四大防火墙检测机制与层次",
           "target": "firewall-tech",
           "children": [
             {
@@ -54,11 +54,13 @@
             },
             {
               "label": "状态检测防火墙（3–4 层+状态表）：动态跟踪会话 conn 表｜首包查策略、回包命中状态表快放，主流基础架构",
-              "target": "firewall-tech"
+              "target": "firewall-tech",
+              "highlight": true
             },
             {
               "label": "应用代理防火墙（第 7 层）：拆成两段独立连接｜深度审查 HTTP/FTP 语义与内容，高安全但开销大",
-              "target": "firewall-tech"
+              "target": "firewall-tech",
+              "highlight": true
             },
             {
               "label": "NGFW 与 WAF（3–7 层融合）：集成应用识别、用户策略、DPI/IPS；WAF 专防 SQL 注入与 XSS",
@@ -87,7 +89,7 @@
       "target": "firewall-packet-flow",
       "children": [
         {
-          "label": "★ 必考 四张表（按功能 · 固定优先级）",
+          "label": "四张表（按功能 · 固定优先级）",
           "target": "firewall-packet-flow",
           "children": [
             {
@@ -96,25 +98,29 @@
             },
             {
               "label": "关键分工：nat 表只改写 IP/端口（PREROUTING 做 DNAT，POSTROUTING 做 SNAT/MASQUERADE），放行仍看 filter 表",
-              "target": "firewall-packet-flow"
+              "target": "firewall-packet-flow",
+              "highlight": true
             }
           ]
         },
         {
-          "label": "★ 必考 五条内建链（按位置 · 以本机为参照）",
+          "label": "五条内建链（按位置 · 以本机为参照）",
           "target": "firewall-packet-flow",
           "children": [
             {
               "label": "本机流量：发往本机进 filter/INPUT，本机进程发出走 filter/OUTPUT",
-              "target": "firewall-packet-flow"
+              "target": "firewall-packet-flow",
+              "highlight": true
             },
             {
               "label": "网关转发：路过本机转发的双向流量均走 filter/FORWARD（绝不经过 INPUT/OUTPUT）",
-              "target": "firewall-packet-flow"
+              "target": "firewall-packet-flow",
+              "highlight": true
             },
             {
               "label": "路由前后：刚进网卡过 PREROUTING（可 DNAT），将离网卡过 POSTROUTING（可 SNAT）",
-              "target": "firewall-packet-flow"
+              "target": "firewall-packet-flow",
+              "highlight": true
             }
           ]
         },
@@ -139,7 +145,7 @@
       "target": "firewall-rule-examples",
       "children": [
         {
-          "label": "★ 重点 iptables 标准语法与核心参数",
+          "label": "iptables 标准语法与核心参数",
           "target": "firewall-rule-examples",
           "children": [
             {
@@ -148,7 +154,8 @@
             },
             {
               "label": "顺序安全铁律：先放 lo、丢 INVALID、放 ESTABLISHED 与管理 SSH，最后再设 -P INPUT/FORWARD DROP",
-              "target": "firewall-rule-examples"
+              "target": "firewall-rule-examples",
+              "highlight": true
             }
           ]
         },
@@ -158,7 +165,8 @@
           "children": [
             {
               "label": "双向 FORWARD：去程 -i eth0 -o eth1 --dport 443 NEW,ESTABLISHED；回程 -i eth1 -o eth0 --sport 443 ESTABLISHED",
-              "target": "firewall-rule-examples"
+              "target": "firewall-rule-examples",
+              "highlight": true
             },
             {
               "label": "核查备份：iptables -S / -L -n -v --line-numbers；iptables-save 备份；iptables-restore --test 预检",
@@ -177,16 +185,18 @@
       "target": "dmz-architecture",
       "children": [
         {
-          "label": "★ 必考 DMZ 三区保护级别与策略",
+          "label": "DMZ 三区保护级别与策略",
           "target": "dmz-architecture",
           "children": [
             {
               "label": "受保护程度：内网（Trust）> DMZ > 外网（Untrust）｜核心数据库放内网绝不放 DMZ",
-              "target": "dmz-architecture"
+              "target": "dmz-architecture",
+              "highlight": true
             },
             {
               "label": "访问规则：外网仅访 DMZ 公开端口、严禁直连内网；DMZ 默认禁主动连内网；内网受控访 DMZ/外网",
-              "target": "dmz-architecture"
+              "target": "dmz-architecture",
+              "highlight": true
             }
           ]
         },
@@ -200,7 +210,8 @@
             },
             {
               "label": "屏蔽子网（外防 FW1 + 独立 DMZ + 内防 FW2）：安全性最高、企业最常用",
-              "target": "dmz-architecture"
+              "target": "dmz-architecture",
+              "highlight": true
             }
           ]
         }

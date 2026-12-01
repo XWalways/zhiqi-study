@@ -45,7 +45,7 @@
       "target": "attack-taxonomy",
       "children": [
         {
-          "label": "★ 重点 被动威胁（只看不改）",
+          "label": "被动威胁（只看不改）",
           "target": "attack-taxonomy",
           "children": [
             {
@@ -54,12 +54,13 @@
             },
             {
               "label": "流量分析：统计通信频次、方向、体量与时序｜严格属被动威胁，防靠链路加密与填充",
-              "target": "attack-taxonomy"
+              "target": "attack-taxonomy",
+              "highlight": true
             }
           ]
         },
         {
-          "label": "★ 重点 主动威胁（改伪重放打瘫）",
+          "label": "主动威胁（改伪重放打瘫）",
           "target": "attack-taxonomy",
           "children": [
             {
@@ -111,7 +112,7 @@
           ]
         },
         {
-          "label": "★ 必考 六大端口扫描原理与判别",
+          "label": "六大端口扫描原理与判别",
           "target": "network-threats",
           "children": [
             {
@@ -120,7 +121,8 @@
             },
             {
               "label": "TCP SYN 半开扫描（-sS）：发 SYN，收 SYN/ACK 后直接回 RST 截断｜速度快、不入应用层日志，IDS 可见半开异常",
-              "target": "network-threats"
+              "target": "network-threats",
+              "highlight": true
             },
             {
               "label": "FIN / NULL / Xmas 秘密扫描（-sF/-sN/-sX）：发异常标志组合｜Unix/Linux 关闭回 RST、开放无响应（Open|Filtered）；Windows 均回 RST 失效",
@@ -136,14 +138,15 @@
             },
             {
               "label": "IP ID 空闲扫描 / 僵尸扫描（-sI）：借空闲且 IP ID 全局自增的第三方僵尸机｜伪造僵尸源 IP 发 SYN，复测 ΔIP ID=+2 为开放、+1 为关闭或过滤",
-              "target": "network-threats"
+              "target": "network-threats",
+              "highlight": true
             }
           ]
         }
       ]
     },
     {
-      "label": "★ 必考 常见服务端口（TCP / UDP 分类）",
+      "label": "常见服务端口（TCP / UDP 分类）",
       "target": "network-protocol-basics",
       "children": [
         {
@@ -216,7 +219,8 @@
             },
             {
               "label": "HTTPS / HTTP/3（TCP 443 / UDP 443）｜HTTPS 走 TCP+TLS 校验站点证书；HTTP/3 走 UDP+QUIC 降延迟",
-              "target": "network-protocol-basics"
+              "target": "network-protocol-basics",
+              "highlight": true
             },
             {
               "label": "RDP（TCP 3389 / UDP 3389）｜Windows 远程桌面，高危暴破入口须经 VPN 或堡垒机访问",
@@ -241,7 +245,7 @@
       ]
     },
     {
-      "label": "★ 重点 缓冲区溢出与内存安全",
+      "label": "缓冲区溢出与内存安全",
       "target": "memory-safety",
       "children": [
         {
@@ -268,7 +272,8 @@
           "children": [
             {
               "label": "ASLR 增加地址布局的不确定性",
-              "target": "memory-safety"
+              "target": "memory-safety",
+              "highlight": true
             },
             {
               "label": "DEP 或 NX 禁止数据区执行，栈保护检测部分写越界",

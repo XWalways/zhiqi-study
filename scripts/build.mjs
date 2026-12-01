@@ -181,7 +181,7 @@ function publishQuestions(questions) {
 
 function renderPage(relHtmlPath, pageType, payload, visuals = []) {
   const rootPrefix = rootPrefixFor(relHtmlPath);
-  const securityVersion = pageType === 'chapter' && payload.course.route === 'computer/security' ? '?v=security-26-13' : '';
+  const securityVersion = pageType === 'chapter' && payload.course.route === 'computer/security' ? '?v=security-26-14' : '';
   const inlineTemplates = visuals
     .filter(v => diagramTemplates[v.type])
     .map(v => `<template data-visual-template="${v.type}">${diagramTemplates[v.type]}</template>`)
@@ -201,7 +201,8 @@ function renderPage(relHtmlPath, pageType, payload, visuals = []) {
     ? templateHtml.replace(/assets\/(styles\.css|quiz\.js|app\.js)"/g, `assets/$1${securityVersion}"`)
     : templateHtml;
   return template
-    .replace('assets/app.js"', 'assets/app.js?v=chapter-groups-1"')
+    .replace('assets/styles.css"', 'assets/styles.css?v=mindmap-focus-1"')
+    .replace('assets/app.js"', 'assets/app.js?v=mindmap-focus-1"')
     .replaceAll('<!--ROOT-->', rootPrefix)
     .replaceAll('<!--REPO_URL-->', siteConfig.repoUrl)
     .replace('<body>', `<body data-page="${pageType}" data-root="${rootPrefix}">`)

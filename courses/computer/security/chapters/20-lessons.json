@@ -32,7 +32,7 @@
   ],
   "mindmap": [
     {
-      "label": "★ 重点 数据库安全机制、加密与审计",
+      "label": "数据库安全机制、加密与审计",
       "target": "database-security",
       "children": [
         {
@@ -41,7 +41,8 @@
           "children": [
             {
               "label": "最小权限与角色分离：应用账号与 DBA 运维账号分离｜利用视图（View）实现列级／行级细粒度访问控制",
-              "target": "database-security"
+              "target": "database-security",
+              "highlight": true
             },
             {
               "label": "数据库加密：库外加密（应用层）密钥与库分离安全高｜库内透明加密（TDE）对应用无感但防不了特权 DBA 窃读",
@@ -56,28 +57,32 @@
       ]
     },
     {
-      "label": "★ 重点 备份链与时间点恢复（PITR）",
+      "label": "备份链与时间点恢复（PITR）",
       "target": "database-recovery",
       "children": [
         {
-          "label": "★ 必考 完整、差异与增量备份对比",
+          "label": "完整、差异与增量备份对比",
           "target": "database-recovery",
           "children": [
             {
               "label": "完整备份：备份全部选定数据｜恢复最快但耗时耗空间最大",
-              "target": "database-recovery"
+              "target": "database-recovery",
+              "highlight": true
             },
             {
               "label": "差异备份：仅备自上次完整备份以来的变化｜恢复只需“最后完整 + 最新差异”",
-              "target": "database-recovery"
+              "target": "database-recovery",
+              "highlight": true
             },
             {
-              "label": "增量备份：仅备自上次任意备份以来的变化｜备份最快最省空间，但【易错】恢复须完整备份 + 全部连续增量，链条断一环即失效",
-              "target": "database-recovery"
+              "label": "增量备份：仅备自上次任意备份以来的变化｜备份最快最省空间，但恢复须完整备份 + 全部连续增量，链条断一环即失效",
+              "target": "database-recovery",
+              "highlight": true
             },
             {
               "label": "日志重放时间点恢复：SQL Server 事务日志、MySQL binlog、Oracle 归档重做日志（Redo Log）重放至故障前一秒",
-              "target": "database-recovery"
+              "target": "database-recovery",
+              "highlight": true
             }
           ]
         }
@@ -92,8 +97,9 @@
           "target": "database-masking",
           "children": [
             {
-              "label": "★ 重点 静态脱敏 vs 动态脱敏：静态脱敏用于开发测试副本（离线永久改写）｜动态脱敏按用户角色实时屏蔽查询结果（不改源库）",
-              "target": "database-masking"
+              "label": "静态脱敏 vs 动态脱敏：静态脱敏用于开发测试副本（离线永久改写）｜动态脱敏按用户角色实时屏蔽查询结果（不改源库）",
+              "target": "database-masking",
+              "highlight": true
             },
             {
               "label": "防统计推理攻击：限制过小样本集查询与高频组合查询（追踪器攻击），防由聚合统计反推个体敏感值",

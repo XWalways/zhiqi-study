@@ -32,7 +32,7 @@
   ],
   "mindmap": [
     {
-      "label": "★ 重点 VPN 分类与协议层次",
+      "label": "VPN 分类与协议层次",
       "target": "security-protocols",
       "children": [
         {
@@ -50,58 +50,66 @@
           ]
         },
         {
-          "label": "★ 必考 按 OSI 协议层次分类",
+          "label": "按 OSI 协议层次分类",
           "target": "security-protocols",
           "children": [
             {
               "label": "应用层与传输层之间：SSL / TLS VPN｜免装专用客户端，适合浏览器门户发布指定 Web 应用",
-              "target": "security-protocols"
+              "target": "security-protocols",
+              "highlight": true
             },
             {
               "label": "网络层（第 3 层）：IPsec VPN、GRE VPN｜GRE（IP 协议号 47）仅封装不加密，常配 IPsec 加密",
-              "target": "security-protocols"
+              "target": "security-protocols",
+              "highlight": true
             },
             {
-              "label": "网络层与数据链路层之间（2.5 层）：MPLS VPN｜运营商靠标签与 VRF 隔离，【易错】本身不提供端到端加密",
-              "target": "security-protocols"
+              "label": "网络层与数据链路层之间（2.5 层）：MPLS VPN｜运营商靠标签与 VRF 隔离，本身不提供端到端加密",
+              "target": "security-protocols",
+              "highlight": true
             },
             {
               "label": "数据链路层（第 2 层）：L2TP（UDP 1701）与 PPTP（TCP 1723）｜L2TP 无加密须配 IPsec（L2TP/IPsec）",
-              "target": "security-protocols"
+              "target": "security-protocols",
+              "highlight": true
             }
           ]
         }
       ]
     },
     {
-      "label": "★ 重点 IPsec 封装、模式与 IKEv2",
+      "label": "IPsec 封装、模式与 IKEv2",
       "target": "ipsec-encapsulation",
       "children": [
         {
-          "label": "★ 必考 AH vs ESP 协议对比",
+          "label": "AH vs ESP 协议对比",
           "target": "ipsec-encapsulation",
           "children": [
             {
-              "label": "AH（IP 协议号 51）：仅提供数据源认证、完整性与抗重放｜【易错】不加密，覆盖部分 IP 头故与 NAT 冲突",
-              "target": "ipsec-encapsulation"
+              "label": "AH（IP 协议号 51）：仅提供数据源认证、完整性与抗重放｜不加密，覆盖部分 IP 头故与 NAT 冲突",
+              "target": "ipsec-encapsulation",
+              "highlight": true
             },
             {
               "label": "ESP（IP 协议号 50）：同时提供机密性（加密）、完整性、认证与抗重放｜支持 NAT-T（UDP 4500）",
-              "target": "ipsec-encapsulation"
+              "target": "ipsec-encapsulation",
+              "highlight": true
             }
           ]
         },
         {
-          "label": "★ 必考 传输模式 vs 隧道模式",
+          "label": "传输模式 vs 隧道模式",
           "target": "ipsec-encapsulation",
           "children": [
             {
               "label": "传输模式（主机到主机）：保留原始 IP 头，只加密保护上层传输载荷｜不隐藏两端真实 IP",
-              "target": "ipsec-encapsulation"
+              "target": "ipsec-encapsulation",
+              "highlight": true
             },
             {
               "label": "隧道模式（网关到网关）：封装完整原 IP 包并新增外层网关 IP 头｜彻底隐藏内网私有拓扑与原 IP",
-              "target": "ipsec-encapsulation"
+              "target": "ipsec-encapsulation",
+              "highlight": true
             },
             {
               "label": "IKEv2 与 SA：UDP 500 协商算法与密钥建立双向安全联盟（SA，由 SPI、目的 IP、协议三元组唯一标识）",
@@ -124,7 +132,7 @@
               "target": "vpn-deployment"
             },
             {
-              "label": "功能／性能／可靠性验收：【易错】不能用明文吞吐代替开启加密后的真实加密吞吐，也不能用隧道数代替并发用户数",
+              "label": "功能／性能／可靠性验收：不能用明文吞吐代替开启加密后的真实加密吞吐，也不能用隧道数代替并发用户数",
               "target": "vpn-deployment"
             }
           ]

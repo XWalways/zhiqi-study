@@ -32,75 +32,84 @@
   ],
   "mindmap": [
     {
-      "label": "★ 重点 入侵检测模型与 IDS/IPS",
+      "label": "入侵检测模型与 IDS/IPS",
       "target": "intrusion-detection",
       "children": [
         {
-          "label": "★ 必考 误用检测 vs 异常检测",
+          "label": "误用检测 vs 异常检测",
           "target": "intrusion-detection",
           "children": [
             {
               "label": "误用检测（特征检测）：比对已知攻击签名库｜准确率高、误报低，但难以发现未知零日攻击",
-              "target": "intrusion-detection"
+              "target": "intrusion-detection",
+              "highlight": true
             },
             {
-              "label": "异常检测（行为基线）：识别偏离正常轮廓的行为｜可发现未知新型攻击，但【易错】误报率相对较高",
-              "target": "intrusion-detection"
+              "label": "异常检测（行为基线）：识别偏离正常轮廓的行为｜可发现未知新型攻击，但误报率相对较高",
+              "target": "intrusion-detection",
+              "highlight": true
             },
             {
               "label": "IDS vs IPS 部署差异：IDS 多旁路镜像仅监测告警｜IPS 串联主干实时阻断，须防误拦导致业务中断",
-              "target": "intrusion-detection"
+              "target": "intrusion-detection",
+              "highlight": true
             }
           ]
         },
         {
-          "label": "★ 重点 NIDS 与 HIDS 代表产品",
+          "label": "NIDS 与 HIDS 代表产品",
           "target": "intrusion-detection",
           "children": [
             {
               "label": "NIDS（网络入侵检测）：思科 Secure IDS、Snort、Session Wall、ISS RealSecure｜受限于加密流量与未镜像链路",
-              "target": "intrusion-detection"
+              "target": "intrusion-detection",
+              "highlight": true
             },
             {
               "label": "HIDS（主机入侵检测）：SWATCH（日志）、Tripwire（文件完整性）、网页防篡改系统｜可见主机进程与明文日志",
-              "target": "intrusion-detection"
+              "target": "intrusion-detection",
+              "highlight": true
             }
           ]
         }
       ]
     },
     {
-      "label": "★ 重点 Snort 三模式与告警指标",
+      "label": "Snort 三模式与告警指标",
       "target": "ids-operations",
       "children": [
         {
-          "label": "★ 必考 Snort 三种工作模式",
+          "label": "Snort 三种工作模式",
           "target": "ids-operations",
           "children": [
             {
               "label": "嗅探器模式（snort -v）：实时读取并显示网络数据包内容",
-              "target": "ids-operations"
+              "target": "ids-operations",
+              "highlight": true
             },
             {
               "label": "数据包记录模式（snort -l）：将抓获报文保存至指定日志目录留存证据",
-              "target": "ids-operations"
+              "target": "ids-operations",
+              "highlight": true
             },
             {
               "label": "网络入侵检测模式（snort -c）：加载规则配置文件匹配流量并产生告警",
-              "target": "ids-operations"
+              "target": "ids-operations",
+              "highlight": true
             }
           ]
         },
         {
-          "label": "★ 必考 检出率、误报率与漏报",
+          "label": "检出率、误报率与漏报",
           "target": "ids-operations",
           "children": [
             {
               "label": "核心指标公式：检出率 = TP÷(TP+FN)｜误报率 = FP÷(FP+TN)，告警准确率 = TP÷(TP+FP)",
-              "target": "ids-operations"
+              "target": "ids-operations",
+              "highlight": true
             },
             {
-              "label": "【易错】误报 vs 漏报：正常流量被告警＝误报（FP）；真实攻击未告警＝漏报（FN），镜像过载丢包会直接拉低检出率",
+              "label": "误报 vs 漏报：正常流量被告警＝误报（FP）；真实攻击未告警＝漏报（FN），镜像过载丢包会直接拉低检出率",
               "target": "ids-operations"
             }
           ]

@@ -583,10 +583,21 @@ main:focus { outline: none; }
 .map-label { display: block; max-width: 22em; overflow-wrap: anywhere; }
 .map-label.has-sub { max-width: 37em; }
 .map-item:not(.map-parent) > .map-node:has(.has-sub) {
-  padding: .36em .68em;
+  padding: .34em .66em;
   border-color: var(--line);
-  border-left: 2.5px solid var(--accent-line);
-  background: var(--surface-subtle);
+  background: var(--surface);
+}
+.map-node.is-focus,
+.map-item:not(.map-parent) > .map-node.is-focus:has(.has-sub),
+.map-parent:not([data-depth='1']) > .map-node.is-focus {
+  padding: .34em .68em;
+  border-color: var(--accent-line);
+  border-left: 2.5px solid var(--accent);
+  background: color-mix(in srgb, var(--accent-soft) 72%, var(--surface));
+}
+.map-item[data-depth='1'] > .map-node.is-focus {
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 .map-lead { color: var(--heading); font-weight: 680; }
 .map-main { display: block; line-height: 1.56; }
@@ -649,35 +660,6 @@ main:focus { outline: none; }
   border-color: color-mix(in srgb, var(--warning) 45%, var(--line));
   background: var(--warning-soft);
   color: var(--warning);
-}
-.map-key-tag, .map-warn-tag {
-  display: inline-block;
-  padding: .04em .42em;
-  margin-right: .28em;
-  border-radius: .34em;
-  font-size: .84em;
-  font-weight: 700;
-  line-height: 1.4;
-  white-space: nowrap;
-  vertical-align: baseline;
-}
-.map-key-tag {
-  border: 1px solid color-mix(in srgb, var(--warning) 48%, var(--line));
-  background: var(--warning-soft);
-  color: var(--warning);
-}
-.map-warn-tag {
-  border: 1px solid var(--error-line);
-  background: var(--error-soft);
-  color: var(--error);
-}
-.map-node.is-key {
-  border-color: color-mix(in srgb, var(--warning) 46%, var(--line));
-  background: color-mix(in srgb, var(--warning-soft) 28%, var(--surface));
-}
-.map-item[data-depth='1'] > .map-node.is-key {
-  border-color: var(--accent);
-  background: var(--accent-soft);
 }
 .map-label[href]:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .18em; }
 .map-root {

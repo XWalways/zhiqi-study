@@ -552,21 +552,30 @@ test('security notes enrichment is integrated across corresponding chapters clea
     }
   }
 
-  // All 26 security chapters must carry structured mindmap focus highlights, and app.js must render key/warn pills
+  // All 57 chapters (security, economy, finance, insurance) highlight key mindmap nodes via soft-green backdrop (no stars/badges)
   const appJs = fs.readFileSync(path.join(dist, 'assets/app.js'), 'utf8');
-  assert.match(appJs, /map-key-tag/);
-  assert.match(appJs, /map-warn-tag/);
+  assert.match(appJs, /node\.highlight \? 'map-node is-focus'/);
+  assert.doesNotMatch(appJs, /map-key-tag|map-warn-tag/);
+  const stylesCss = fs.readFileSync(path.join(dist, 'assets/styles.css'), 'utf8');
+  assert.match(stylesCss, /\.map-node\.is-focus/);
   const secVisJs = fs.readFileSync(path.join(dist, 'assets/visuals/security-visuals.js'), 'utf8');
   assert.doesNotMatch(secVisJs, /class="ppf-panel micro-panel"/);
-  for (let i = 1; i <= 26; i++) {
-    const id = String(i).padStart(2, '0');
-    const data = JSON.parse(fs.readFileSync(path.join(root, `courses/computer/security/chapters/${id}-lessons.json`), 'utf8'));
-    const labels = [];
-    const collect = nodes => nodes.forEach(n => { labels.push(n.label); if (n.children) collect(n.children); });
-    collect(data.mindmap);
-    assert.ok(
-      labels.some(l => /(?:★\s*(?:重点|必考|高频)|【(?:重点|核心|易错|注意)】)/.test(l)),
-      `Chapter ${id} mindmap is missing focus highlight markers`,
-    );
+
+  for (const [course, count] of [['computer/security', 26], ['economy', 17], ['finance', 8], ['insurance', 6]]) {
+    for (let i = 1; i <= count; i++) {
+      const id = String(i).padStart(2, '0');
+      const data = JSON.parse(fs.readFileSync(path.join(root, `courses/${course}/chapters/${id}-lessons.json`), 'utf8'));
+      const nodes = [];
+      const collect = list => list.forEach(n => { nodes.push(n); if (n.children) collect(n.children); });
+      collect(data.mindmap);
+      assert.ok(nodes.some(n => n.highlight === true), `${course}/${id} mindmap is missing highlight: true nodes`);
+      for (const n of nodes) {
+        assert.doesNotMatch(
+          n.label,
+          /★\s*(?:重点|必考|高频)|【(?:重点|核心|易错|注意)】/,
+          `${course}/${id} mindmap should not use star/text badges: ${n.label}`,
+        );
+      }
+    }
   }
 });
