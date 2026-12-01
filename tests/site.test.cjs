@@ -158,7 +158,7 @@ test('computer/security builds 26 grouped chapters and preserves the previous qu
       }
     }
   }
-  assert.equal(totalVisuals, 31);
+  assert.equal(totalVisuals, 34);
   assert.equal(visuals.size, totalVisuals);
   for (const [, chapter, anchor] of crossLinks) assert.ok(concepts.get(chapter)?.has(anchor), anchor);
   assert.equal(ids.size, 668);
@@ -296,4 +296,239 @@ test('test scoring records graded answers while preserving case drafts and pendi
   assert.deepEqual(Object.keys(state.answers), ['graded']);
   assert.deepEqual(state.test.drafts.pending, ['A']);
   assert.equal(state.test.caseDrafts.case, '检查授权与日志');
+});
+
+test('security chapter 01 mindmap structures law timelines and five-level incremental protection features', () => {
+  const html = fs.readFileSync(path.join(dist, 'computer/security/01.html'), 'utf8');
+  const data = JSON.parse(html.match(/<script>window\.STUDY_CONTENT=(.*);<\/script>/)[1]);
+  const leaves = [];
+  const collectLeaves = nodes => nodes.forEach(n => n.children?.length ? collectLeaves(n.children) : leaves.push(n.label));
+  collectLeaves(data.lessons.mindmap);
+
+  const lawLeaves = leaves.filter(l => l.startsWith('《') && !l.startsWith('《GB'));
+  assert.ok(lawLeaves.length >= 20);
+  for (const label of lawLeaves) {
+    assert.match(label, /^《[^》]+》：\d{4}-\d{2}-\d{2}(?:审议通过|通过|发布|公布|印发|签发|成文).*，\d{4}-\d{2}-\d{2}实施/, label);
+  }
+
+  for (const expected of [
+    /^一级【用户自主保护级】：基线起点 /,
+    /^二级【系统审计保护级】：较一级新增 /,
+    /^三级【安全标记保护级】：较二级新增 /,
+    /^四级【结构化保护级】：较三级新增 /,
+    /^五级【访问验证保护级】：较四级新增 /,
+  ]) {
+    assert.ok(leaves.some(l => expected.test(l)), `Missing expected level node: ${expected}`);
+  }
+});
+
+test('security chapter 02 structures TCP/UDP ports and explains all six port scans with diagrams', () => {
+  const html = fs.readFileSync(path.join(dist, 'computer/security/02.html'), 'utf8');
+  const data = JSON.parse(html.match(/<script>window\.STUDY_CONTENT=(.*);<\/script>/)[1]);
+  assert.ok(data.chapter.visuals.some(v => v.type === 'sec-port-scan' && v.sectionId === 'network-threats'));
+
+  const threats = data.lessons.sections.find(s => s.id === 'network-threats');
+  const scanCards = threats.bodyHtml.match(/<article class="scan-card/g) || [];
+  const scanSvgs = threats.bodyHtml.match(/<div class="scan-diagram"><svg /g) || [];
+  assert.equal(scanCards.length, 6);
+  assert.equal(scanSvgs.length, 6);
+  assert.match(threats.bodyHtml, /IP ID 空闲扫描/);
+  assert.match(threats.bodyHtml, /Δ = \+2/);
+  assert.match(threats.bodyHtml, /Δ = \+1/);
+
+  const proto = data.lessons.sections.find(s => s.id === 'network-protocol-basics');
+  assert.match(proto.bodyHtml, /一、TCP 常见协议与端口/);
+  assert.match(proto.bodyHtml, /二、UDP 常见协议与端口/);
+  assert.match(proto.bodyHtml, /三、TCP 与 UDP 双协议常见端口/);
+  assert.match(proto.bodyHtml, /<th scope="col">协议<\/th><th scope="col">默认端口<\/th><th scope="col">主要用途<\/th><th scope="col">协议特点与安全要点<\/th>/);
+});
+
+test('security chapter 03 covers block modes, DES S-box, detailed RSA, enlarged crypto diagrams, and PKI', () => {
+  const html = fs.readFileSync(path.join(dist, 'computer/security/03.html'), 'utf8');
+  const data = JSON.parse(html.match(/<script>window\.STUDY_CONTENT=(.*);<\/script>/)[1]);
+  assert.ok(data.chapter.visuals.some(v => v.type === 'sec-block-modes' && v.sectionId === 'symmetric-crypto'));
+  assert.ok(data.chapter.visuals.some(v => v.type === 'sec-pki-arch' && v.sectionId === 'pki-ca'));
+
+  const sym = data.lessons.sections.find(s => s.id === 'symmetric-crypto');
+  assert.match(sym.bodyHtml, /S 盒手算拆解/);
+  assert.match(sym.bodyHtml, /class="sbox-mini-table"/);
+  assert.match(sym.bodyHtml, /1011₂/);
+
+  const asym = data.lessons.sections.find(s => s.id === 'asymmetric-crypto');
+  assert.match(asym.bodyHtml, /RSA七步密钥生成与加解密公式流程图/);
+  assert.match(asym.bodyHtml, /扩展欧几里得算法/);
+  assert.match(asym.bodyHtml, /平方—乘/);
+
+  const pki = data.lessons.sections.find(s => s.id === 'pki-ca');
+  assert.match(pki.bodyHtml, /X\.509 v3 数字证书核心字段/);
+  assert.match(pki.bodyHtml, /双密钥对/);
+  assert.match(pki.bodyHtml, /OCSP/);
+
+  const visualsJs = fs.readFileSync(path.join(dist, 'assets/visuals/security-visuals.js'), 'utf8');
+  assert.match(visualsJs, /function mountHybridCrypto[\s\S]*?ppf-panel is-stacked[\s\S]*?viewBox="0 0 680 264"/);
+  assert.match(visualsJs, /function mountSignaturePKI[\s\S]*?ppf-panel is-stacked[\s\S]*?viewBox="0 0 680 242"/);
+});
+
+test('security chapters 06, 07, and 08 cover Kerberos, ACM row/column slicing, firewall diagrams, and full iptables guide', () => {
+  const ch06 = JSON.parse(fs.readFileSync(path.join(dist, 'computer/security/06.html'), 'utf8').match(/<script>window\.STUDY_CONTENT=(.*);<\/script>/)[1]);
+  const authBody = ch06.lessons.sections.find(s => s.id === 'auth-factors').bodyHtml;
+  assert.match(authBody, /Kerberos三阶段六步报文交互全景图/);
+  assert.match(authBody, /TGT/);
+  assert.match(authBody, /TGS/);
+
+  const ch07 = JSON.parse(fs.readFileSync(path.join(dist, 'computer/security/07.html'), 'utf8').match(/<script>window\.STUDY_CONTENT=(.*);<\/script>/)[1]);
+  const acBody = ch07.lessons.sections.find(s => s.id === 'access-control').bodyHtml;
+  assert.match(acBody, /访问控制矩阵按列拆为ACL、按行拆为能力表CL/);
+  assert.match(acBody, /基于列/);
+  assert.match(acBody, /基于行/);
+  assert.match(acBody, /能力表/);
+
+  const ch08 = JSON.parse(fs.readFileSync(path.join(dist, 'computer/security/08.html'), 'utf8').match(/<script>window\.STUDY_CONTENT=(.*);<\/script>/)[1]);
+  const fwTech = ch08.lessons.sections.find(s => s.id === 'firewall-tech').bodyHtml;
+  assert.equal((fwTech.match(/<article class="scan-card/g) || []).length, 4);
+  assert.equal((fwTech.match(/<div class="scan-diagram"><svg /g) || []).length, 4);
+  const fwFlow = ch08.lessons.sections.find(s => s.id === 'firewall-packet-flow').bodyHtml;
+  assert.match(fwFlow, /四张表/);
+  assert.match(fwFlow, /五条内建链/);
+  assert.match(fwFlow, /PREROUTING/);
+  assert.match(fwFlow, /POSTROUTING/);
+  const fwEx = ch08.lessons.sections.find(s => s.id === 'firewall-rule-examples').bodyHtml;
+  assert.match(fwEx, /核心参数全解/);
+  assert.match(fwEx, /sudo iptables -t filter -A INPUT/);
+  assert.match(fwEx, /sudo iptables -t filter -P INPUT\s+DROP/);
+
+  const visualsJs = fs.readFileSync(path.join(dist, 'assets/visuals/security-visuals.js'), 'utf8');
+  assert.match(visualsJs, /function mountDMZPolicy[\s\S]*?ppf-panel is-stacked[\s\S]*?viewBox="0 0 680 264"/);
+  assert.match(visualsJs, /function mountPacketFlow[\s\S]*?viewBox="0 0 680 278"/);
+  assert.match(visualsJs, /function mountKerberosLab/);
+  assert.match(visualsJs, /function mountAccessMatrixLab/);
+});
+
+test('security chapter 14 deduplicates sections 01/02, details case vulnerabilities, removes IRC note, and uses compact visual', () => {
+  const html = fs.readFileSync(path.join(dist, 'computer/security/14.html'), 'utf8');
+  const ch14 = JSON.parse(html.match(/<script>window\.STUDY_CONTENT=(.*);<\/script>/)[1]);
+  const s01 = ch14.lessons.sections.find(s => s.id === 'malware-types');
+  const s02 = ch14.lessons.sections.find(s => s.id === 'malware-timeline');
+
+  assert.equal(s01.title, '恶意代码分类、传播机制与命名规范');
+  assert.equal(s02.title, '经典恶意代码历史案例与利用漏洞剖析');
+  assert.doesNotMatch(s01.title, /典型事件/);
+  assert.doesNotMatch(s01.summary, /按时间线复习/);
+  assert.ok(!html.includes('“IRC 蠕虫”是可能涉及 IRC 聊天渠道'));
+
+  assert.match(s02.bodyHtml, /<th scope="col">目标系统与受影响组件<\/th>/);
+  assert.match(s02.bodyHtml, /<th scope="col">具体利用漏洞与攻击原理（含 CVE／公告）<\/th>/);
+  for (const token of [
+    '栈缓冲区溢出',
+    'Sendmail',
+    'DEBUG',
+    'Ring 0',
+    'CVE-2001-0500',
+    'CVE-2000-0884',
+    'CVE-2002-0649',
+    'CVE-2003-0352',
+    'CVE-2003-0533',
+    'CVE-2010-2568',
+    'CVE-2017-0144',
+  ]) {
+    assert.ok(s02.bodyHtml.includes(token), `Missing vulnerability detail in Ch14: ${token}`);
+  }
+
+  const visualsJs = fs.readFileSync(path.join(dist, 'assets/visuals/security-visuals.js'), 'utf8');
+  assert.match(visualsJs, /const renderMalwareEvolution = \(\) => wrapStatic\([\s\S]*?viewBox="0 0 680 186"/);
+  assert.match(visualsJs, /'sec-malware-history': container => \{ container\.innerHTML = renderMalwareEvolution\(\); \}/);
+  assert.match(visualsJs, /function mountSequence[\s\S]*?viewBox="0 0 640 \$\{height\}"/);
+});
+
+test('security notes enrichment is integrated across corresponding chapters cleanly', () => {
+  const readCh = id => fs.readFileSync(path.join(dist, `computer/security/${id}.html`), 'utf8');
+
+  // Ch01: ICT supply chain, CNNVD/CNVD/CNCERT, 等保 2.0 & laws
+  const ch01 = readCh('01');
+  assert.match(ch01, /ICT 供应链安全/);
+  assert.match(ch01, /国家信息安全漏洞库/);
+  assert.match(ch01, /国家互联网应急中心/);
+
+  // Ch02: APT + groups + excludes botnet, 6 DoS, Heap/Stack & 11 mitigations
+  const ch02 = readCh('02');
+  for (const tok of ['Lazarus', '海莲花', 'MuddyWater', 'APT 不包含僵尸网络', '死亡之 Ping', '泪滴攻击', '垃圾邮件攻击', '低地址向高地址', '高地址向低地址', 'Stack Canary', '代码指针完整性检查']) {
+    assert.ok(ch02.includes(tok), `Missing in Ch02: ${tok}`);
+  }
+
+  // Ch03: DES subkey 48, SM2 512 uncompressed pubkey, ASCII 48/65/97
+  const ch03 = readCh('03');
+  assert.match(ch03, /每轮子密钥.*48 位/);
+  assert.match(ch03, /非压缩公钥长度 512 位/);
+  assert.match(ch03, /'0' = 48/);
+
+  // Ch04: SSE-CMM 1..5 hallmark activities
+  const ch04 = readCh('04');
+  for (const tok of ['补丁修补', '安全代码评审', '安全编码标准', 'SDLC 设置安全检查点', '风险概率优化']) {
+    assert.ok(ch04.includes(tok), `Missing in Ch04: ${tok}`);
+  }
+
+  // Ch08: bidirectional multiport/SSH/ICMP/DNS templates without -f filter typo
+  const ch08 = readCh('08');
+  assert.match(ch08, /--dports 80,443/);
+  assert.match(ch08, /--sports 80,443/);
+  assert.match(ch08, /--icmp-type echo-reply/);
+  assert.doesNotMatch(ch08, /iptables -f filter/);
+
+  // Ch09: VPN OSI layer classification
+  const ch09 = readCh('09');
+  assert.match(ch09, /应用层和传输层之间/);
+  assert.match(ch09, /网络层和数据链路层之间/);
+
+  // Ch10: Snort -v/-l/-c & NIDS/HIDS product list
+  const ch10 = readCh('10');
+  for (const tok of ['snort -v', 'snort -l', 'snort -c', 'Session Wall', 'ISS RealSecure', '网页防篡改系统']) {
+    assert.ok(ch10.includes(tok), `Missing in Ch10: ${tok}`);
+  }
+
+  // Ch13: 5 tool categories + scanner classification
+  const ch13 = readCh('13');
+  for (const tok of ['COPS / Tiger / MBSA', 'NetSpy', '7306', 'John the Ripper', 'L0phtCrack', 'BackTrack 5']) {
+    assert.ok(ch13.includes(tok), `Missing in Ch13: ${tok}`);
+  }
+
+  // Ch14: attack model, 4 carriers, static/dynamic analysis, KIS/Loki
+  const ch14 = readCh('14');
+  for (const tok of ['侵入 → 提权 → 隐蔽 → 潜伏 → 攻击破坏', '求职信病毒', '静态反编译', '注册表监测', '3306']) {
+    assert.ok(ch14.includes(tok), `Missing in Ch14: ${tok}`);
+  }
+
+  // Ch19 & Ch25: Windows/Linux user management commands, minimal Linux files & Android 4-layer security
+  const ch19 = readCh('19');
+  assert.match(ch19, /\/etc\/inetd\.conf[\s\S]*?600/);
+  assert.match(ch19, /\/etc\/shadow[\s\S]*?600/);
+  for (const tok of [
+    'net user',
+    'net localgroup',
+    'net accounts',
+    'net share',
+    'whoami',
+    'icacls',
+    'lusrmgr.msc',
+    'secpol.msc',
+    'useradd',
+    'usermod',
+    'userdel -r',
+    'chage',
+    'groupadd',
+    'groupmod',
+    'groupdel',
+    'gpasswd',
+    'chown',
+    'chgrp',
+    'umask',
+    'chattr +i',
+    'lsattr',
+    'netstat -antp',
+  ]) {
+    assert.ok(ch19.includes(tok), `Missing in Ch19: ${tok}`);
+  }
+  const ch25 = readCh('25');
+  for (const tok of ['MICROPHONE', '权限声明机制', '应用签名机制', '安全沙箱机制', 'SELinux 强制访问控制']) {
+    assert.ok(ch25.includes(tok), `Missing in Ch25: ${tok}`);
+  }
 });

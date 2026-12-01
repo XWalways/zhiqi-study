@@ -72,11 +72,16 @@ const visualsMap = {
   ],
   'insurance/06': [{ type: 'life-interest', sectionId: 'interest' }],
   'computer/security/01': [{ type: 'sec-cia-layers', sectionId: 'cia-properties' }],
-  'computer/security/02': [{ type: 'sec-threat-evidence', sectionId: 'attack-taxonomy' }],
+  'computer/security/02': [
+    { type: 'sec-threat-evidence', sectionId: 'attack-taxonomy' },
+    { type: 'sec-port-scan', sectionId: 'network-threats' },
+  ],
   'computer/security/03': [
+    { type: 'sec-block-modes', sectionId: 'symmetric-crypto' },
     { type: 'sec-hybrid-crypto', sectionId: 'asymmetric-crypto' },
     { type: 'sec-transmission-crypto', sectionId: 'transmission-crypto' },
     { type: 'sec-signature-pki', sectionId: 'digital-signature' },
+    { type: 'sec-pki-arch', sectionId: 'pki-ca' },
   ],
   'computer/security/04': [{ type: 'sec-information-flow', sectionId: 'security-models' }],
   'computer/security/05': [{ type: 'sec-facility', sectionId: 'facility-redundancy' }],
@@ -176,7 +181,7 @@ function publishQuestions(questions) {
 
 function renderPage(relHtmlPath, pageType, payload, visuals = []) {
   const rootPrefix = rootPrefixFor(relHtmlPath);
-  const securityVersion = pageType === 'chapter' && payload.course.route === 'computer/security' ? '?v=security-26-2' : '';
+  const securityVersion = pageType === 'chapter' && payload.course.route === 'computer/security' ? '?v=security-26-9' : '';
   const inlineTemplates = visuals
     .filter(v => diagramTemplates[v.type])
     .map(v => `<template data-visual-template="${v.type}">${diagramTemplates[v.type]}</template>`)

@@ -1,42 +1,42 @@
 {
   "title": "网络攻击原理与常用方法",
-  "subtitle": "主动威胁与被动威胁的分类 · 典型网络威胁与 APT 高级持续性威胁 · 网络体系、协议与无线防护",
+  "subtitle": "主动与被动威胁分类 · 六大端口扫描原理与 IP ID 空闲扫描图解 · TCP/UDP 常见服务端口与协议特点 · 无线与内存安全",
   "sections": [
     {
       "id": "attack-taxonomy",
       "title": "主动威胁与被动威胁的分类",
       "summary": "从是否改动系统数据或干扰正常通信，准确区分被动窃听/流量分析与主动篡改/伪造/重放/拒绝服务。",
-      "bodyHtml": "<p>按照是否对传输数据或系统正常运行状态产生实质修改与干扰，网络威胁可分为<strong>被动威胁</strong>与<strong>主动威胁</strong>两大类：</p><table><thead><tr><th>类型</th><th>核心特征</th><th>典型手段</th><th>防御重点</th></tr></thead><tbody><tr><td><strong>被动威胁</strong></td><td>只窥探、收集信息，<strong>不修改</strong>数据、不破坏系统，隐蔽性极强、<strong>难以检测</strong></td><td><strong>消息内容窃听（嗅探）</strong>、<strong>流量分析</strong>（统计通信频次、报文长度与收发双方）</td><td>重在<strong>预防</strong>（端到端加密防窃听、链路加密防流量分析）</td></tr><tr><td><strong>主动威胁</strong></td><td>对数据流进行<strong>修改、伪造、重放或阻断</strong>，破坏完整性或可用性</td><td><strong>假冒（伪造身份）</strong>、<strong>重放</strong>、<strong>消息篡改</strong>、<strong>拒绝服务（DoS/DDoS）</strong></td><td>难以完全杜绝，重在<strong>检测与快速恢复</strong>（数字签名、时间戳、IPS、高防清洗）</td></tr></tbody></table><p>对抗模型用于把事件划分为可防守的阶段。攻击树、攻击链和其他框架着重不同：攻击树分解目标与条件，攻击链帮助选择分阶段检测与阻断点。扫描、窃听、凭据滥用、会话异常与后门驻留可分别从暴露面、日志与访问时间线识别。</p><h4>将威胁模型转成检测与控制</h4><p>被动威胁以监听和流量分析为例，主动威胁包括伪造、重放、篡改和拒绝服务。攻击树从一个目标往下拆条件，AND 分支需同时满足，OR 分支任一成立即可。ATT&CK 按对手目的和实际行为组织战术与技术，可用于盘点遥测覆盖、检验已知检测缺口。</p><h4>从告警还原可验证的事件</h4><p>一次对外流量增加可能来自备份、误配置或入侵。把网络身份、终端进程、权限变更、连接与服务记录对齐，并写清哪些证据支持异常判断。将长期、定向、有计划的活动和一次偶发告警区分开，按业务重要度和暴露面排序。</p><h4>定向威胁的观察点</h4><p>APT 指长期、定向、持续的活动。鱼叉钓鱼瞄准具体人员，鲸钓特指对高管等高价值目标的定向钓鱼，水坑攻击利用目标群体经常访问的站点。看到 DNS、证书或路径变化时，核对可信解析、证书链和路由变更，结合邮件网关、终端与网络告警还原事件。僵尸网络指被控制的设备群，两者描述不同维度。</p><p>公开威胁追踪中可见 Lazarus、APT28、Group 123、海莲花和 MuddyWater 等组织名称。不同机构的命名和归并口径可能不同，归因应有独立的事件证据。</p>",
+      "bodyHtml": "<p>按照是否对传输数据或系统正常运行状态产生实质修改与干扰，网络威胁可分为<strong>被动威胁</strong>与<strong>主动威胁</strong>两大类：</p><table><thead><tr><th>类型</th><th>核心特征</th><th>典型手段</th><th>防御重点</th></tr></thead><tbody><tr><td><strong>被动威胁</strong></td><td>只窥探、收集信息，<strong>不修改</strong>数据、不破坏系统，隐蔽性极强、<strong>难以检测</strong></td><td><strong>消息内容窃听（嗅探）</strong>、<strong>流量分析</strong>（统计通信频次、报文长度与收发双方）</td><td>重在<strong>预防</strong>（端到端加密防窃听、链路加密防流量分析）</td></tr><tr><td><strong>主动威胁</strong></td><td>对数据流进行<strong>修改、伪造、重放或阻断</strong>，破坏完整性或可用性</td><td><strong>假冒（伪造身份）</strong>、<strong>重放</strong>、<strong>消息篡改</strong>、<strong>拒绝服务（DoS/DDoS）</strong></td><td>难以完全杜绝，重在<strong>检测与快速恢复</strong>（数字签名、时间戳、IPS、高防清洗）</td></tr></tbody></table><p>对抗模型用于把事件划分为可防守的阶段。攻击树、攻击链和其他框架着重不同：攻击树分解目标与条件，攻击链帮助选择分阶段检测与阻断点。扫描、窃听、凭据滥用、会话异常与后门驻留可分别从暴露面、日志与访问时间线识别。</p><h4>将威胁模型转成检测与控制</h4><p>被动威胁以监听和流量分析为例，主动威胁包括伪造、重放、篡改和拒绝服务。攻击树从一个目标往下拆条件，AND 分支需同时满足，OR 分支任一成立即可。ATT&CK 按对手目的和实际行为组织战术与技术，可用于盘点遥测覆盖、检验已知检测缺口。</p><h4>从告警还原可验证的事件</h4><p>一次对外流量增加可能来自备份、误配置或入侵。把网络身份、终端进程、权限变更、连接与服务记录对齐，并写清哪些证据支持异常判断。将长期、定向、有计划的活动和一次偶发告警区分开，按业务重要度和暴露面排序。</p><h4>APT 高级持续性威胁：典型组织与攻击手段</h4><p><strong>APT（Advanced Persistent Threat，高级持续性威胁）</strong>指具备充足资源、针对特定高价值目标开展长期、隐蔽、多阶段渗透的定向威胁活动。<strong>典型公开 APT 组织名称</strong>包括：<code>Lazarus</code>、<code>APT 28</code>、<code>Group 123</code>、<code>海莲花（OceanLotus）</code>、<code>MuddyWater</code>（不同机构的命名归并口径可能不同，归因须有独立证据）。常见四类定向攻击手段如下：</p><table><thead><tr><th scope=\"col\">攻击手段</th><th scope=\"col\">核心机制与特征</th><th scope=\"col\">典型形式</th></tr></thead><tbody><tr><td><strong>鱼叉攻击</strong>（Spear Phishing）</td><td>定向钓鱼：向特定组织或个人发送高度定制的钓鱼邮件／附件</td><td><strong>鲸钓（Whaling）</strong>：专门针对企业高管等核心高层人员的鱼叉攻击</td></tr><tr><td><strong>水坑攻击</strong>（Watering Hole）</td><td>“守株待兔”：预先入侵并污染目标群体常访问的合法网站，静待目标来访中招</td><td>行业门户、供应商官网或内部常用资料站挂马</td></tr><tr><td><strong>网络流量劫持</strong>（Traffic Hijacking）</td><td>篡改路由或解析记录，将目标访问请求强行引流至攻击者控制的地址</td><td><strong>DNS 劫持</strong>、<strong>HTTP 劫持</strong>、BGP 路由劫持</td></tr><tr><td><strong>中间人攻击</strong>（MITM）</td><td>隐蔽插入通信链路中间，对双向流量实施拦截、窃听或篡改</td><td><strong>ARP 欺骗</strong>、<strong>DHCP 欺骗</strong>、伪造数字证书</td></tr></tbody></table><p><strong>易错辨析：</strong><mark>APT 不包含僵尸网络（Botnet）</mark>——僵尸网络是由大量受控肉鸡组成的分布式攻击集群，偏向大规模无差别控制或 DDoS，与 APT 的定向潜伏维度不同。</p>",
       "keyTakeaway": "只看不改＝被动（窃听、流量分析，防靠加密）；动手改/伪/重放/打瘫＝主动（防靠检测、签名与冗余）。",
       "pitfall": "「流量分析」虽然听起来像主动分析行为，但在信息安全分类中严格属于被动威胁，因为它并未向网络注入或修改任何数据包。",
       "example": "在共享局域网中运行抓包工具静默监听未加密 HTTP 流量属于被动窃听；拦截报文后修改转账目标账号再发出去则属于主动篡改。"
     },
     {
       "id": "network-threats",
-      "title": "典型网络威胁与 APT 高级持续性威胁",
-      "summary": "掌握 SYN Flood、ARP/IP 欺骗、端口扫描、网络风暴及 APT 的核心机制与缓解措施。",
-      "bodyHtml": "<h4>从现象定位受影响的层</h4><table><thead><tr><th scope=\"col\">风险</th><th scope=\"col\">可能观测到的信号</th><th scope=\"col\">防护</th></tr></thead><tbody><tr><td>流量型或协议型拒绝服务</td><td>带宽占满、连接半开数或连接跟踪表耗尽</td><td>与上游清洗联动，对半开连接和来源限速，保留容量与监控</td></tr><tr><td>应用型拒绝服务</td><td>少量请求消耗大量 CPU、数据库或外部服务资源</td><td>给高成本接口设置队列、超时、并发与配额，隔离依赖</td></tr><tr><td>本地链路欺骗</td><td>默认网关 MAC 突变，ARP 或交换机日志与资产记录不符</td><td>接入层绑定校验、控制端口、分区和异常告警</td></tr><tr><td>会话重放和中间人风险</td><td>同一请求或凭据异常重复，在预期之外出现证书或终止点</td><td>认证并绑定会话，验证一次性值、顺序或时间窗口</td></tr><tr><td>扫描与脆弱服务暴露</td><td>大量目标或连接失败，资产清单出现不应开放的服务</td><td>最小暴露面、资产清点和维护，结合连接行为和业务证据研判</td></tr></tbody></table><p>加密覆盖报文内容时仍可统计连接数、方向、体量和时序。先排除备份、批处理和变更等正当原因，再判断是否存在需要阻断或隔离的异常。</p><h4>端口扫描方式与结果解读</h4><table><thead><tr><th scope=\"col\">类型</th><th scope=\"col\">结果说明</th><th scope=\"col\">防守侧观察</th></tr></thead><tbody><tr><td>TCP 全连接与 SYN</td><td>前者完成连接再判断；后者依据握手阶段的迹象分类</td><td>区分大量短连接与大量半开连接，结合服务日志判断</td></tr><tr><td>FIN / NULL / Xmas</td><td>异常标志位探测的返回取决于协议栈；无响应应保留“开放或被过滤”的不确定性</td><td>按防火墙丢弃日志、连接方向、跨目标重复组合研判</td></tr><tr><td>ACK 与 Window</td><td>通常用于区分过滤状态；基于 TCP 窗口的推断受协议栈影响</td><td>TTL 或窗口大小没有可通用于所有设备的阈值</td></tr><tr><td>UDP</td><td>无响应可能是开放，也可能被过滤；部分 ICMP 响应及应用反馈可辅助判读</td><td>ICMP 限速会造成可见性偏差</td></tr><tr><td>空闲扫描 / IP ID 侧信道</td><td>通过第三方的协议状态做间接推断，依赖具体实现</td><td>从不同监测点核对流量，避免只按单一源地址归因</td></tr></tbody></table><p>端口扫描侧重“服务是否可达”，漏洞扫描侧重“组件或配置是否可能受影响”。授权范围内按资产清单、主机监听状态、配置和补丁公告相互印证。报告使用开放、关闭、被过滤或不确定等状态，附上观测位置和时段。</p><p>防守辨识可按目标区分 Smurf 等 ICMP 反射、DNS 反射放大、UDP 洪泛、旧协议栈的 Ping of Death 与 Teardrop，以及邮件轰炸。分别检查反射流量、带宽、异常分片和队列占用。发现内存越界相关崩溃时，结合供应商补丁、内存安全语言、边界校验、ASLR、DEP/NX 和栈保护验证防护。</p><p>延伸阅读 <a href=\"./14.html#malware-timeline\">典型恶意代码的时间、组件与影响</a>。</p>",
-      "keyTakeaway": "按链路、连接表或应用资源定位瓶颈，结合网络、主机和应用证据选控制措施。",
-      "pitfall": "ICMP 协议（如 ping、traceroute）属于网络层诊断协议，本身不提供加密或认证，反而可能被用于 Ping Flood 或隐蔽隧道，因此不属于安全协议。",
-      "example": "企业内网按研发、财务、办公部门划分独立 VLAN，即便某一部门终端中毒发出广播风暴，也不会波及其他部门的核心业务。"
+      "title": "典型网络威胁与端口扫描原理",
+      "summary": "掌握 DoS/DDoS、ARP 欺骗、APT 及六大端口扫描（含 IP ID 空闲扫描）的报文交互机制与防守判别。",
+      "bodyHtml": "<h4>典型网络威胁：从现象定位受影响的层</h4><table><thead><tr><th scope=\"col\">风险类型</th><th scope=\"col\">典型观测信号</th><th scope=\"col\">核心缓解措施</th></tr></thead><tbody><tr><td>流量型／协议型拒绝服务</td><td>出口带宽占满、SYN 半开连接队列或防火墙连接跟踪表耗尽</td><td>与上游高防清洗联动，启用 SYN Cookie 与来源限速，保留容量冗余</td></tr><tr><td>应用型拒绝服务</td><td>少量高频请求耗尽 CPU、数据库连接池或下游接口资源</td><td>对高成本接口实施限流、队列、超时控制、并发配额与依赖隔离</td></tr><tr><td>本地链路欺骗（ARP）</td><td>默认网关 MAC 地址突变，ARP 缓存或交换机表项与资产清单不符</td><td>接入层静态绑定／DAI 动态 ARP 检测、端口安全、VLAN 分区与告警</td></tr><tr><td>会话重放与中间人风险</td><td>同一请求或凭据异常重复，出现非预期 TLS 证书或代理终止点</td><td>双向认证并绑定会话，校验一次性随机数（Nonce）、序号或时间窗口</td></tr><tr><td>端口扫描与脆弱服务暴露</td><td>短时间大量目标端口探测、异常标志位报文或高频连接失败</td><td>最小化暴露面、持续资产盘点，结合防火墙策略与主机监听状态研判</td></tr></tbody></table><h4>常见经典拒绝服务攻击（DoS／DDoS）原理对照</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">攻击名称</th><th scope=\"col\">利用协议与核心攻击原理</th><th scope=\"col\">直接危害</th></tr></thead><tbody><tr><td><strong>Smurf 攻击</strong></td><td>利用 <strong>ICMP 协议</strong>：伪造目标主机源 IP 向局域网<strong>广播地址</strong>发送大量 ICMP <code>Echo Request</code>，诱使网内所有主机同时向受害者回复海量 <code>Echo Reply</code></td><td>产生数倍放大流量淹没目标网络并致系统瘫痪</td></tr><tr><td><strong>死亡之 Ping</strong>（Ping of Death）</td><td>故意构造并发送<strong>大于 65535 字节</strong>的超长 IP 数据包（经分片传输后在接收端重组超出 IP 最大长度上限）</td><td>引发旧版协议栈内存溢出、TCP/IP 堆栈崩溃或蓝屏</td></tr><tr><td><strong>泪滴攻击</strong>（Teardrop Attack）</td><td>IP 分段攻击：伪造含有<strong>重叠偏移量（Offset）</strong>的畸形 IP 分片发送给目标主机</td><td>目标协议栈在重组重叠分段时计算错误导致系统崩溃</td></tr><tr><td><strong>UDP Flood</strong></td><td>伪造源 IP 向目标主机随机或指定端口发送海量无用 UDP 报文，迫使目标逐包检查并不断回复 <code>ICMP 端口不可达</code></td><td>耗尽目标网络带宽与 CPU／协议栈资源造成拒绝服务</td></tr><tr><td><strong>DNS 放大攻击</strong></td><td><strong>UDP 反射放大</strong>：伪造目标源 IP 同时向大量开放递归 DNS 服务器发送短小查询请求，触发体积大得多的 DNS 响应包集中轰炸目标</td><td>以小搏大形成超大流量 DDoS 堵塞出口带宽</td></tr><tr><td><strong>垃圾邮件攻击</strong>（邮件轰炸）</td><td>针对邮件服务端口 <strong>TCP/25（SMTP）</strong>建立连接，反复发送大量邮件头信息与无用垃圾文本</td><td>耗尽邮件服务器磁盘空间、带宽与处理队列导致正常邮件中断</td></tr></tbody></table><p>端口扫描侧重核查<strong>服务端口是否可达</strong>，而漏洞扫描侧重验证<strong>组件版本或配置是否存在可利用缺陷</strong>。</p><h4>六大端口扫描原理详解与报文图解</h4><p>端口扫描通过向目标端口发送特定探测报文并观察回包（或第三方侧信道变化），将端口归纳为<strong>开放（Open）</strong>、<strong>关闭（Closed）</strong>、<strong>被过滤（Filtered）</strong>、<strong>未被过滤（Unfiltered）</strong>以及无法细分的<strong>开放或被过滤（Open|Filtered）</strong>等状态。下面逐一拆解六种核心扫描原理与报文时序：</p><div class=\"scan-list\"><article class=\"scan-card\"><div class=\"scan-card-head\"><h5>1. TCP 全连接扫描（Connect Scan）</h5><span class=\"scan-flag\">Nmap -sT · 完整三次握手</span></div><p>直接调用操作系统标准的 <code>connect()</code> 系统调用完成完整 TCP 三次握手。目标端口开放时双方进入 <code>ESTABLISHED</code>，扫描者确认开放后立即发 <code>RST/FIN</code> 拆连；端口关闭时目标直接回 <code>RST/ACK</code>；被防火墙拦截则超时无响应。</p><div class=\"scan-diagram\"><svg viewBox=\"0 0 640 164\" role=\"img\" aria-label=\"TCP全连接扫描开放与关闭报文对照图\"><defs><marker id=\"arr-sc-1a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--accent)\"/></marker><marker id=\"arr-sc-1e\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--error)\"/></marker><marker id=\"arr-sc-1w\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--warning)\"/></marker></defs><rect x=\"8\" y=\"8\" width=\"302\" height=\"148\" rx=\"9\" fill=\"var(--surface-subtle)\" stroke=\"var(--accent-line)\"/><text x=\"159\" y=\"27\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12\" font-weight=\"690\">端口开放（Open）：完成三次握手再拆连</text><text x=\"46\" y=\"46\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"650\">扫描者</text><text x=\"272\" y=\"46\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"650\">目标主机</text><line x1=\"46\" y1=\"52\" x2=\"46\" y2=\"146\" stroke=\"var(--line)\" stroke-dasharray=\"3 3\"/><line x1=\"272\" y1=\"52\" x2=\"272\" y2=\"146\" stroke=\"var(--line)\" stroke-dasharray=\"3 3\"/><line x1=\"50\" y1=\"66\" x2=\"266\" y2=\"66\" stroke=\"var(--accent)\" stroke-width=\"1.8\" marker-end=\"url(#arr-sc-1a)\"/><text x=\"159\" y=\"62\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.5\" font-weight=\"650\">① SYN</text><line x1=\"268\" y1=\"90\" x2=\"52\" y2=\"90\" stroke=\"var(--accent)\" stroke-width=\"1.8\" marker-end=\"url(#arr-sc-1a)\"/><text x=\"159\" y=\"86\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.5\" font-weight=\"650\">② SYN/ACK</text><line x1=\"50\" y1=\"114\" x2=\"266\" y2=\"114\" stroke=\"var(--accent)\" stroke-width=\"1.8\" marker-end=\"url(#arr-sc-1a)\"/><text x=\"159\" y=\"110\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.5\" font-weight=\"650\">③ ACK（进入 ESTABLISHED）</text><line x1=\"50\" y1=\"138\" x2=\"266\" y2=\"138\" stroke=\"var(--warning)\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\" marker-end=\"url(#arr-sc-1w)\"/><text x=\"159\" y=\"134\" text-anchor=\"middle\" fill=\"var(--warning)\" font-size=\"10.5\" font-weight=\"650\">④ RST / FIN（立刻拆连）</text><rect x=\"330\" y=\"8\" width=\"302\" height=\"148\" rx=\"9\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"481\" y=\"27\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12\" font-weight=\"690\">端口关闭（Closed）vs 防火墙过滤</text><text x=\"368\" y=\"46\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"650\">扫描者</text><text x=\"594\" y=\"46\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"650\">目标主机</text><line x1=\"368\" y1=\"52\" x2=\"368\" y2=\"146\" stroke=\"var(--line)\" stroke-dasharray=\"3 3\"/><line x1=\"594\" y1=\"52\" x2=\"594\" y2=\"146\" stroke=\"var(--line)\" stroke-dasharray=\"3 3\"/><line x1=\"372\" y1=\"68\" x2=\"588\" y2=\"68\" stroke=\"var(--accent)\" stroke-width=\"1.8\" marker-end=\"url(#arr-sc-1a)\"/><text x=\"481\" y=\"64\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.5\" font-weight=\"650\">① SYN</text><line x1=\"590\" y1=\"94\" x2=\"374\" y2=\"94\" stroke=\"var(--error)\" stroke-width=\"1.8\" marker-end=\"url(#arr-sc-1e)\"/><text x=\"481\" y=\"90\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"10.5\" font-weight=\"650\">② RST/ACK ⇒ 判定关闭 (Closed)</text><line x1=\"372\" y1=\"128\" x2=\"472\" y2=\"128\" stroke=\"var(--warning)\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\" marker-end=\"url(#arr-sc-1w)\"/><text x=\"486\" y=\"132\" fill=\"var(--warning)\" font-size=\"10.5\" font-weight=\"660\">× 防火墙丢弃无响应 ⇒ Filtered</text></svg></div><div class=\"scan-meta\"><div><strong>优点与局限：</strong>无需 root／原始套接字权限，结果最可靠；但完整建连耗时较高、噪音极大。</div><div><strong>防守识别：</strong>目标应用层 <code>accept()</code> 与系统日志均留存完整短连接记录，极易被 IDS 与防火墙拦截。</div></div></article><article class=\"scan-card\"><div class=\"scan-card-head\"><h5>2. TCP SYN 半开扫描（Half-Open / Stealth Scan）</h5><span class=\"scan-flag\">Nmap -sS · 不完成三次握手</span></div><p>通过原始套接字仅发送 <code>SYN</code>：若目标回复 <code>SYN/ACK</code>，说明端口开放，扫描者<strong>故意不发 <code>ACK</code></strong>，而是立即发送 <code>RST</code> 强行撕毁半连接；若目标回复 <code>RST/ACK</code> 则判定关闭；若超时无响应或收到 ICMP 不可达则判定被过滤。</p><div class=\"scan-diagram\"><svg viewBox=\"0 0 640 148\" role=\"img\" aria-label=\"TCP SYN半开扫描报文时序图\"><defs><marker id=\"arr-sc-2a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--accent)\"/></marker><marker id=\"arr-sc-2e\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--error)\"/></marker></defs><rect x=\"8\" y=\"8\" width=\"302\" height=\"132\" rx=\"9\" fill=\"var(--surface-subtle)\" stroke=\"var(--accent-line)\"/><text x=\"159\" y=\"27\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12\" font-weight=\"690\">端口开放（Open）：收到 SYN/ACK 后立即 RST</text><text x=\"46\" y=\"46\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"650\">扫描者</text><text x=\"272\" y=\"46\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"650\">目标主机</text><line x1=\"46\" y1=\"52\" x2=\"46\" y2=\"130\" stroke=\"var(--line)\" stroke-dasharray=\"3 3\"/><line x1=\"272\" y1=\"52\" x2=\"272\" y2=\"130\" stroke=\"var(--line)\" stroke-dasharray=\"3 3\"/><line x1=\"50\" y1=\"68\" x2=\"266\" y2=\"68\" stroke=\"var(--accent)\" stroke-width=\"1.8\" marker-end=\"url(#arr-sc-2a)\"/><text x=\"159\" y=\"64\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.5\" font-weight=\"650\">① SYN</text><line x1=\"268\" y1=\"94\" x2=\"52\" y2=\"94\" stroke=\"var(--accent)\" stroke-width=\"1.8\" marker-end=\"url(#arr-sc-2a)\"/><text x=\"159\" y=\"90\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.5\" font-weight=\"650\">② SYN/ACK（已确认开放！）</text><line x1=\"50\" y1=\"120\" x2=\"266\" y2=\"120\" stroke=\"var(--error)\" stroke-width=\"2\" marker-end=\"url(#arr-sc-2e)\"/><text x=\"159\" y=\"116\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"10.5\" font-weight=\"680\">③ RST 强行截断（绝不发 ACK）</text><rect x=\"330\" y=\"8\" width=\"302\" height=\"132\" rx=\"9\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"481\" y=\"27\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12\" font-weight=\"690\">端口关闭（Closed）：与 -sT 表现相同</text><text x=\"368\" y=\"46\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"650\">扫描者</text><text x=\"594\" y=\"46\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"650\">目标主机</text><line x1=\"368\" y1=\"52\" x2=\"368\" y2=\"130\" stroke=\"var(--line)\" stroke-dasharray=\"3 3\"/><line x1=\"594\" y1=\"52\" x2=\"594\" y2=\"130\" stroke=\"var(--line)\" stroke-dasharray=\"3 3\"/><line x1=\"372\" y1=\"72\" x2=\"588\" y2=\"72\" stroke=\"var(--accent)\" stroke-width=\"1.8\" marker-end=\"url(#arr-sc-2a)\"/><text x=\"481\" y=\"68\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.5\" font-weight=\"650\">① SYN</text><line x1=\"590\" y1=\"104\" x2=\"374\" y2=\"104\" stroke=\"var(--error)\" stroke-width=\"1.8\" marker-end=\"url(#arr-sc-2e)\"/><text x=\"481\" y=\"100\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"10.5\" font-weight=\"650\">② RST/ACK ⇒ 判定关闭 (Closed)</text></svg></div><div class=\"scan-meta\"><div><strong>优点与局限：</strong>扫描速度极快、不进入应用层完整会话，是 Nmap 特权模式默认方式；但需 root／管理员权限。</div><div><strong>防守识别：</strong>防火墙与 IDS 会直接捕捉到同一源 IP 发起高频半开连接（大量 SYN 后紧跟 RST）。</div></div></article><article class=\"scan-card\"><div class=\"scan-card-head\"><h5>3. TCP FIN / NULL / Xmas 秘密扫描</h5><span class=\"scan-flag\">Nmap -sF / -sN / -sX · 异常标志位</span></div><p>利用 RFC 793 规范发送不含 <code>SYN/ACK/RST</code> 的非常规 TCP 报文：<strong>FIN 扫描</strong>仅置 <code>FIN=1</code>；<strong>NULL 扫描</strong>所有标志位全为 0；<strong>Xmas（圣诞树）扫描</strong>同时点亮 <code>FIN+PSH+URG</code>。严格遵循 RFC 793 的 Unix/Linux 主机在端口<strong>关闭时回 <code>RST/ACK</code></strong>，<strong>开放时静默丢弃无响应</strong>。</p><div class=\"scan-diagram\"><svg viewBox=\"0 0 640 144\" role=\"img\" aria-label=\"FIN NULL Xmas扫描原理图\"><defs><marker id=\"arr-sc-3w\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--warning)\"/></marker><marker id=\"arr-sc-3e\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--error)\"/></marker></defs><rect x=\"8\" y=\"8\" width=\"302\" height=\"128\" rx=\"9\" fill=\"var(--surface-subtle)\" stroke=\"var(--accent-line)\"/><text x=\"159\" y=\"27\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12\" font-weight=\"690\">Unix/Linux 开放或被过滤：静默无响应</text><text x=\"46\" y=\"46\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"650\">扫描者</text><text x=\"272\" y=\"46\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"650\">目标主机</text><line x1=\"46\" y1=\"52\" x2=\"46\" y2=\"126\" stroke=\"var(--line)\" stroke-dasharray=\"3 3\"/><line x1=\"272\" y1=\"52\" x2=\"272\" y2=\"126\" stroke=\"var(--line)\" stroke-dasharray=\"3 3\"/><line x1=\"50\" y1=\"72\" x2=\"266\" y2=\"72\" stroke=\"var(--warning)\" stroke-width=\"1.8\" marker-end=\"url(#arr-sc-3w)\"/><text x=\"159\" y=\"67\" text-anchor=\"middle\" fill=\"var(--warning)\" font-size=\"10.5\" font-weight=\"660\">FIN / NULL(全0) / FIN+PSH+URG</text><line x1=\"264\" y1=\"104\" x2=\"54\" y2=\"104\" stroke=\"var(--control-line)\" stroke-width=\"1.4\" stroke-dasharray=\"4 4\"/><text x=\"159\" y=\"100\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.5\">无响应 ⇒ 只能判 Open|Filtered</text><rect x=\"330\" y=\"8\" width=\"302\" height=\"128\" rx=\"9\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"481\" y=\"27\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"12\" font-weight=\"690\">关闭（或 Windows 无论开闭）：回 RST</text><text x=\"368\" y=\"46\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"650\">扫描者</text><text x=\"594\" y=\"46\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"650\">目标主机</text><line x1=\"368\" y1=\"52\" x2=\"368\" y2=\"126\" stroke=\"var(--line)\" stroke-dasharray=\"3 3\"/><line x1=\"594\" y1=\"52\" x2=\"594\" y2=\"126\" stroke=\"var(--line)\" stroke-dasharray=\"3 3\"/><line x1=\"372\" y1=\"72\" x2=\"588\" y2=\"72\" stroke=\"var(--warning)\" stroke-width=\"1.8\" marker-end=\"url(#arr-sc-3w)\"/><text x=\"481\" y=\"67\" text-anchor=\"middle\" fill=\"var(--warning)\" font-size=\"10.5\" font-weight=\"660\">FIN / NULL / Xmas</text><line x1=\"590\" y1=\"104\" x2=\"374\" y2=\"104\" stroke=\"var(--error)\" stroke-width=\"1.8\" marker-end=\"url(#arr-sc-3e)\"/><text x=\"481\" y=\"100\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"10.5\" font-weight=\"660\">RST/ACK ⇒ Closed（Win 开放也回 RST）</text></svg></div><div class=\"scan-meta\"><div><strong>优点与局限：</strong>可绕过仅拦截 <code>SYN</code> 的老式无状态包过滤；但①无响应无法区分开放与过滤，②对 Windows 协议栈失效。</div><div><strong>防守识别：</strong>正常通信首包绝不会出现孤立 FIN/NULL/Xmas 标志，现代状态防火墙与 IDS 极易直接精准告警。</div></div></article><article class=\"scan-card\"><div class=\"scan-card-head\"><h5>4. TCP ACK 扫描与 Window 扫描</h5><span class=\"scan-flag\">Nmap -sA / -sW · 探测防火墙规则</span></div><p><strong>ACK 扫描（-sA）</strong>并非用于直接查服务开闭，而是用来<strong>测绘防火墙是否对端口实施过滤</strong>：发送仅置位 <code>ACK=1</code> 的孤立报文，若穿透至目标主机，无论端口开闭都会回 <code>RST</code>（判定 <strong>Unfiltered 未被过滤</strong>）；若无响应或收到 ICMP 禁止通信，则判定 <strong>Filtered 被过滤</strong>。<strong>Window / TTL 特征扫描（-sW 及传统 ACK 判别口径）</strong>则进一步观察回包 <code>RST</code> 的 <code>TTL</code> 与 <code>WIN</code> 字段：在部分传统 BSD/Unix 实现中，<strong>开放端口常表现为 <code>TTL &lt; 64</code> 且 <code>WIN &gt; 0</code>，关闭端口表现为 <code>TTL &gt; 64</code> 且 <code>WIN = 0</code></strong>（实际结果强依赖目标协议栈实现）。</p><div class=\"scan-diagram\"><svg viewBox=\"0 0 640 144\" role=\"img\" aria-label=\"TCP ACK与Window扫描示意图\"><defs><marker id=\"arr-sc-4a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--accent)\"/></marker><marker id=\"arr-sc-4w\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--warning)\"/></marker></defs><rect x=\"8\" y=\"8\" width=\"302\" height=\"128\" rx=\"9\" fill=\"var(--surface-subtle)\" stroke=\"var(--accent-line)\"/><text x=\"159\" y=\"27\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12\" font-weight=\"690\">未被过滤（Unfiltered）：穿过边界收到 RST</text><text x=\"46\" y=\"46\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"650\">扫描者</text><text x=\"272\" y=\"46\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"650\">目标主机</text><line x1=\"46\" y1=\"52\" x2=\"46\" y2=\"126\" stroke=\"var(--line)\" stroke-dasharray=\"3 3\"/><line x1=\"272\" y1=\"52\" x2=\"272\" y2=\"126\" stroke=\"var(--line)\" stroke-dasharray=\"3 3\"/><line x1=\"50\" y1=\"72\" x2=\"266\" y2=\"72\" stroke=\"var(--accent)\" stroke-width=\"1.8\" marker-end=\"url(#arr-sc-4a)\"/><text x=\"159\" y=\"67\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.5\" font-weight=\"650\">① 孤立 ACK 报文</text><line x1=\"268\" y1=\"104\" x2=\"52\" y2=\"104\" stroke=\"var(--accent)\" stroke-width=\"1.8\" marker-end=\"url(#arr-sc-4a)\"/><text x=\"159\" y=\"100\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.5\" font-weight=\"650\">② RST ⇒ Unfiltered（-sW 另查 Win 字段）</text><rect x=\"330\" y=\"8\" width=\"302\" height=\"128\" rx=\"9\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"481\" y=\"27\" text-anchor=\"middle\" fill=\"var(--warning)\" font-size=\"12\" font-weight=\"690\">被过滤（Filtered）：状态防火墙拦截</text><text x=\"368\" y=\"46\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"650\">扫描者</text><text x=\"481\" y=\"46\" text-anchor=\"middle\" fill=\"var(--warning)\" font-size=\"11\" font-weight=\"650\">状态防火墙</text><text x=\"594\" y=\"46\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"650\">目标主机</text><line x1=\"368\" y1=\"52\" x2=\"368\" y2=\"126\" stroke=\"var(--line)\" stroke-dasharray=\"3 3\"/><line x1=\"481\" y1=\"52\" x2=\"481\" y2=\"126\" stroke=\"var(--warning)\" stroke-dasharray=\"3 3\"/><line x1=\"594\" y1=\"52\" x2=\"594\" y2=\"126\" stroke=\"var(--line)\" stroke-dasharray=\"3 3\"/><line x1=\"372\" y1=\"76\" x2=\"476\" y2=\"76\" stroke=\"var(--warning)\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\" marker-end=\"url(#arr-sc-4w)\"/><text x=\"424\" y=\"71\" text-anchor=\"middle\" fill=\"var(--warning)\" font-size=\"10.5\" font-weight=\"650\">孤立 ACK ×</text><text x=\"481\" y=\"108\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.5\">状态表无会话，静默丢弃或回 ICMP 禁止</text></svg></div><div class=\"scan-meta\"><div><strong>优点与局限：</strong>可快速区分有状态／无状态防火墙策略；Window 扫描对端口开闭的推断强依赖协议栈实现，无通用阈值。</div><div><strong>防守识别：</strong>开启状态检测防火墙可直接丢弃无既有连接记录的孤立 ACK，并统计跨端口异常探测源。</div></div></article><article class=\"scan-card\"><div class=\"scan-card-head\"><h5>5. UDP 扫描（UDP Scan）</h5><span class=\"scan-flag\">Nmap -sU · 无连接 + ICMP 判关闭</span></div><p>UDP 无握手机制，向目标端口发送空载荷或协议特征数据包：若端口<strong>关闭</strong>，目标内核返回 <code>ICMP Type 3 Code 3（Port Unreachable 端口不可达）</code>；若收到有效 UDP 业务应答则确认为<strong>开放</strong>；若<strong>无任何响应</strong>，则可能是开放、被防火墙丢弃或触发了 ICMP 限速，结论记为 <strong>Open|Filtered</strong>。</p><div class=\"scan-diagram\"><svg viewBox=\"0 0 640 144\" role=\"img\" aria-label=\"UDP扫描关闭与开放过滤对照图\"><defs><marker id=\"arr-sc-5w\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--warning)\"/></marker><marker id=\"arr-sc-5e\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--error)\"/></marker><marker id=\"arr-sc-5a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--accent)\"/></marker></defs><rect x=\"8\" y=\"8\" width=\"302\" height=\"128\" rx=\"9\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"159\" y=\"27\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"12\" font-weight=\"690\">端口关闭（Closed）：回 ICMP 端口不可达</text><text x=\"46\" y=\"46\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"650\">扫描者</text><text x=\"272\" y=\"46\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"650\">目标主机</text><line x1=\"46\" y1=\"52\" x2=\"46\" y2=\"126\" stroke=\"var(--line)\" stroke-dasharray=\"3 3\"/><line x1=\"272\" y1=\"52\" x2=\"272\" y2=\"126\" stroke=\"var(--line)\" stroke-dasharray=\"3 3\"/><line x1=\"50\" y1=\"72\" x2=\"266\" y2=\"72\" stroke=\"var(--warning)\" stroke-width=\"1.8\" marker-end=\"url(#arr-sc-5w)\"/><text x=\"159\" y=\"67\" text-anchor=\"middle\" fill=\"var(--warning)\" font-size=\"10.5\" font-weight=\"650\">① UDP 探测包</text><line x1=\"268\" y1=\"104\" x2=\"52\" y2=\"104\" stroke=\"var(--error)\" stroke-width=\"1.8\" marker-end=\"url(#arr-sc-5e)\"/><text x=\"159\" y=\"100\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"10.5\" font-weight=\"660\">② ICMP Type 3 Code 3 ⇒ Closed</text><rect x=\"330\" y=\"8\" width=\"302\" height=\"128\" rx=\"9\" fill=\"var(--surface-subtle)\" stroke=\"var(--accent-line)\"/><text x=\"481\" y=\"27\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12\" font-weight=\"690\">开放或被过滤：无响应／协议载荷诱发回包</text><text x=\"368\" y=\"46\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"650\">扫描者</text><text x=\"594\" y=\"46\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"650\">目标主机</text><line x1=\"368\" y1=\"52\" x2=\"368\" y2=\"126\" stroke=\"var(--line)\" stroke-dasharray=\"3 3\"/><line x1=\"594\" y1=\"52\" x2=\"594\" y2=\"126\" stroke=\"var(--line)\" stroke-dasharray=\"3 3\"/><line x1=\"372\" y1=\"72\" x2=\"588\" y2=\"72\" stroke=\"var(--warning)\" stroke-width=\"1.8\" marker-end=\"url(#arr-sc-5w)\"/><text x=\"481\" y=\"67\" text-anchor=\"middle\" fill=\"var(--warning)\" font-size=\"10.5\" font-weight=\"650\">① UDP 载荷（如标准 DNS 查询）</text><line x1=\"590\" y1=\"104\" x2=\"374\" y2=\"104\" stroke=\"var(--accent)\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\" marker-end=\"url(#arr-sc-5a)\"/><text x=\"481\" y=\"100\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.5\" font-weight=\"650\">有 UDP 应答⇒Open｜无回包⇒Open|Filtered</text></svg></div><div class=\"scan-meta\"><div><strong>优点与局限：</strong>用于发现 DNS(53)、SNMP(161)、DHCP(67)、NTP(123) 等高危 UDP 服务；受限于系统 ICMP 限速（约 1 条/秒），全端口扫描极慢。</div><div><strong>防守识别：</strong>边界收紧外网对高危 UDP 服务端口的访问，监控针对多端口的高频 UDP 空包探测。</div></div></article><article class=\"scan-card is-featured\"><div class=\"scan-card-head\"><h5>6. IP ID 空闲扫描／僵尸扫描（Idle Scan / IP ID Header Scan）★ 重点</h5><span class=\"scan-flag\">Nmap -sI &lt;Zombie&gt; · 三方侧信道隐身探测</span></div><p>最具隐蔽性的「借刀杀人」式侧信道扫描：扫描者<strong>绝不以自身真实 IP 向目标发包</strong>，而是找一台网络通信量极少但能正常上网、且 IPv4 头部 <code>IP ID</code>（标识字段）<strong>全局单调递增</strong>的第三方<strong>僵尸主机（Zombie / Dumb 哑主机）</strong>。先通过连续发送 Ping 或 <code>SYN/ACK</code> 验证其顺序报文的 IP ID 每次递增 +1，再利用「僵尸机每发 1 个 IP 包，其 IP ID 自动加 1」的规律，分三步探测并计算差值 <code>Δ = IP ID₂ − IP ID₁</code>：</p><ul><li><strong>步骤 ① 测基线</strong>：扫描者向僵尸机发 <code>SYN/ACK</code>，僵尸机回 <code>RST</code>，读出基准 <code>IP ID₁</code>（如 <code>1000</code>）。</li><li><strong>步骤 ② 伪造探测</strong>：扫描者<strong>伪造源 IP 为僵尸机</strong>，向目标待测端口发 <code>SYN</code>。</li><li><strong>步骤 ③ 触发差异与复测</strong>：若目标端口<strong>开放</strong>，目标向僵尸机回 <code>SYN/ACK</code> → 僵尸机收到非预期握手包后立刻回 <code>RST</code>，导致其 <strong>IP ID 暗中 +1（变为 1001）</strong>；若目标端口<strong>关闭或被过滤</strong>，目标回 <code>RST</code> 或无回应 → 僵尸机不发任何包，<strong>IP ID 不变</strong>。最后扫描者再探僵尸机读出 <code>IP ID₂</code>：<mark>Δ = +2（1002 − 1000）⇒ 目标端口开放</mark>；<mark>Δ = +1（1001 − 1000）⇒ 目标端口关闭或被过滤</mark>。</li></ul><div class=\"scan-diagram\"><svg viewBox=\"0 0 640 198\" role=\"img\" aria-label=\"IP ID空闲扫描开放+2与关闭+1核心原理对照图\"><defs><marker id=\"arr-sc-6a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--accent)\"/></marker><marker id=\"arr-sc-6w\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--warning)\"/></marker><marker id=\"arr-sc-6e\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--error)\"/></marker></defs><rect x=\"8\" y=\"8\" width=\"304\" height=\"182\" rx=\"9\" fill=\"var(--surface-subtle)\" stroke=\"var(--accent-line)\"/><text x=\"160\" y=\"27\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12\" font-weight=\"690\">目标端口开放：ΔIP ID = +2（1000 → 1002）</text><rect x=\"108\" y=\"36\" width=\"104\" height=\"32\" rx=\"6\" fill=\"var(--surface)\" stroke=\"var(--error)\"/><text x=\"160\" y=\"50\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.5\" font-weight=\"680\">僵尸机 Zombie</text><text x=\"160\" y=\"63\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"10\" font-weight=\"680\">ID: 1000→1001→1002</text><rect x=\"18\" y=\"122\" width=\"82\" height=\"34\" rx=\"6\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"59\" y=\"138\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.5\" font-weight=\"680\">扫描者</text><text x=\"59\" y=\"151\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"9.8\">算 Δ = +2</text><rect x=\"220\" y=\"122\" width=\"82\" height=\"34\" rx=\"6\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\"/><text x=\"261\" y=\"138\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.5\" font-weight=\"680\">目标主机</text><text x=\"261\" y=\"151\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"9.8\">端口 OPEN</text><line x1=\"68\" y1=\"120\" x2=\"126\" y2=\"70\" stroke=\"var(--accent)\" stroke-width=\"1.6\" marker-end=\"url(#arr-sc-6a)\"/><text x=\"74\" y=\"88\" fill=\"var(--accent)\" font-size=\"9.5\" font-weight=\"650\">①④ 测ID₁/ID₂</text><line x1=\"102\" y1=\"140\" x2=\"216\" y2=\"140\" stroke=\"var(--warning)\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\" marker-end=\"url(#arr-sc-6w)\"/><text x=\"160\" y=\"135\" text-anchor=\"middle\" fill=\"var(--warning)\" font-size=\"9.5\" font-weight=\"660\">② 伪造Src=Zombie发SYN</text><line x1=\"248\" y1=\"120\" x2=\"198\" y2=\"70\" stroke=\"var(--accent)\" stroke-width=\"1.6\" marker-end=\"url(#arr-sc-6a)\"/><line x1=\"188\" y1=\"72\" x2=\"238\" y2=\"120\" stroke=\"var(--error)\" stroke-width=\"1.8\" marker-end=\"url(#arr-sc-6e)\"/><text x=\"256\" y=\"90\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"9.5\" font-weight=\"680\">③ SYN/ACK⇄RST</text><text x=\"256\" y=\"102\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"9.5\" font-weight=\"680\">(ID 暗中 +1!)</text><text x=\"160\" y=\"178\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.5\" font-weight=\"660\">全程未暴露扫描者真实 IP · 目标日志仅见僵尸机</text><rect x=\"328\" y=\"8\" width=\"304\" height=\"182\" rx=\"9\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"480\" y=\"27\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12\" font-weight=\"690\">端口关闭／过滤：ΔIP ID = +1（1000 → 1001）</text><rect x=\"428\" y=\"36\" width=\"104\" height=\"32\" rx=\"6\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"480\" y=\"50\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.5\" font-weight=\"680\">僵尸机 Zombie</text><text x=\"480\" y=\"63\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\" font-weight=\"650\">ID: 1000 → 1001</text><rect x=\"338\" y=\"122\" width=\"82\" height=\"34\" rx=\"6\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"379\" y=\"138\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.5\" font-weight=\"680\">扫描者</text><text x=\"379\" y=\"151\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"9.8\">算 Δ = +1</text><rect x=\"540\" y=\"122\" width=\"82\" height=\"34\" rx=\"6\" fill=\"var(--error-soft)\" stroke=\"var(--error-line)\"/><text x=\"581\" y=\"138\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"10.5\" font-weight=\"680\">目标主机</text><text x=\"581\" y=\"151\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"9.8\">关闭或被滤</text><line x1=\"388\" y1=\"120\" x2=\"446\" y2=\"70\" stroke=\"var(--accent)\" stroke-width=\"1.6\" marker-end=\"url(#arr-sc-6a)\"/><text x=\"394\" y=\"88\" fill=\"var(--accent)\" font-size=\"9.5\" font-weight=\"650\">①④ 测ID₁/ID₂</text><line x1=\"422\" y1=\"140\" x2=\"536\" y2=\"140\" stroke=\"var(--warning)\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\" marker-end=\"url(#arr-sc-6w)\"/><text x=\"480\" y=\"135\" text-anchor=\"middle\" fill=\"var(--warning)\" font-size=\"9.5\" font-weight=\"660\">② 伪造Src=Zombie发SYN</text><line x1=\"568\" y1=\"120\" x2=\"516\" y2=\"70\" stroke=\"var(--error)\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\" marker-end=\"url(#arr-sc-6e)\"/><text x=\"574\" y=\"92\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"9.5\" font-weight=\"660\">③ 回 RST 或无包</text><text x=\"574\" y=\"104\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"9.5\">僵尸机不回包 (+0)</text><text x=\"480\" y=\"178\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.5\">下方交互演练台可分步播放并切换三种状态 ↑↓</text></svg></div><div class=\"scan-meta\"><div><strong>成立前提：</strong>① 僵尸主机必须几乎无其他网络流量（空闲）；② 其协议栈 IPv4 <code>IP ID</code> 必须全局单调递增（现代随机化或按流独立递增会令其失效）；③ 扫描者网络允许伪造源 IP。</div><div><strong>防守与归因：</strong>切勿仅凭单一目标日志里的源 IP 仓促归因！需结合出口反源伪造（uRPF/BCP38）与多监测点流日志，核对第三方主机是否出现孤立 SYN/ACK 与 RST 异常。</div></div></article></div><p>延伸阅读：<a href=\"./14.html#malware-timeline\">典型恶意代码的时间、组件与影响</a>。</p>",
+      "keyTakeaway": "端口扫描记清发包与回包：全连接(-sT)三次握手留日志、半开(-sS)收 SYN/ACK 回 RST、秘密扫描(-sF/-sN/-sX)关闭回 RST 开放无响应、ACK(-sA)测防火墙过滤、UDP(-sU)关闭回 ICMP 端口不可达、空闲扫描(-sI)看僵尸机 ΔIP ID（+2 开放，+1 关闭或过滤）。",
+      "pitfall": "① ICMP 是网络层诊断协议而非安全协议；② 秘密扫描（FIN/NULL/Xmas）对 Windows 协议栈失效；③ IP ID 空闲扫描中，目标日志记录的源 IP 是无辜的僵尸主机，而非真实攻击者。",
+      "example": "审计发现目标服务器日志中有来自内网某台闲置打印机的 TCP 80 端口 SYN 请求，但打印机端并未发起业务访问，反倒出现非预期 SYN/ACK 与 RST 交互，这正是典型的 IP ID 空闲扫描侧信道痕迹。"
     },
     {
       "id": "network-protocol-basics",
-      "title": "网络体系、协议与无线防护",
-      "summary": "用协议层次、常见端口和无线安全机制解读题目中的网络线索。",
-      "bodyHtml": "<p>网络层关注 IP 寻址与路由，运输层关注 TCP/UDP，应用层包含 DNS、HTTP、邮件等应用协议。典型端口包括 SSH 22、DNS 53、HTTP 80、HTTPS 443，端口号是识别线索，服务也可使用其他端口。ARP 完成局域网地址解析，ICMP 用于报告网络层错误和诊断。</p><p>无线安全同时涉及接入身份和链路保护。历史题会出现 WEP、WPA/WPA2、WAPI；部署需按适用标准选用安全模式、强凭据或企业认证，监控异常无线接入点。</p><h4>以报文边界定位线索</h4><p>ARP 在局域网解析 IPv4 地址与链路地址，IPv6 使用邻居发现机制。DNS 将名称解析为资源记录，检查记录来源、有效期和解析链可帮助区分缓存与实际更改。TCP 三次握手建立双向连接状态，客户端 SYN、服务端 SYN-ACK，客户端 ACK。UDP 无连接，应用可自行实现重传与超时。</p><table><thead><tr><th scope=\"col\">现象</th><th scope=\"col\">优先验证</th></tr></thead><tbody><tr><td>TCP 建连失败</td><td>路由、访问策略、监听地址、连接表以及两端日志</td></tr><tr><td>能建立连接而浏览器报错</td><td>TLS 对端身份、证书有效期与主机名，或应用状态</td></tr><tr><td>域名指向异常</td><td>区分本地缓存、递归解析器、权威记录和域名管理账号的变动</td></tr></tbody></table><h4>分层与无线安全</h4><p>OSI 用七层区分物理、链路、网络、传输、会话、表示、应用职责。互联网协议栈常合并会话与表示功能。以太网交换主要看链路地址，IP 路由看网络地址，TCP/UDP 端口区分传输连接上的服务。无线网络应淘汰 WEP，按客户端兼容与安全策略采用合适的 WPA2 或 WPA3 模式。企业接入可通过 802.1X 绑定个人或设备身份。</p><p>HTTPS 一般由 HTTP 协议和 TLS 保护组成，对端证书还需要校验。HTTP/3 使用基于 UDP 的 QUIC，同样提供加密传输。</p><h4>常见服务端口</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">服务</th><th scope=\"col\">常用端口与协议</th><th scope=\"col\">判断要点</th></tr></thead><tbody><tr><td>FTP / SFTP / SSH / Telnet</td><td>FTP TCP/21，主动模式通常从 TCP/20 发数据；SSH、SFTP TCP/22；Telnet TCP/23</td><td>被动 FTP 的数据端口由服务端配置；Telnet 是明文</td></tr><tr><td>邮件</td><td>SMTP TCP/25、POP3 TCP/110、IMAP TCP/143</td><td>加密接入看实际部署、TLS 与服务角色</td></tr><tr><td>DHCP / TFTP / DNS</td><td>DHCP 服务器 UDP/67、客户 UDP/68；TFTP 初始请求 UDP/69；DNS UDP 或 TCP/53</td><td>DNS 同时需要考虑两种传输协议</td></tr><tr><td>SNMP / Web</td><td>SNMP UDP/161，通知常用 UDP/162；HTTP TCP/80，HTTPS 常见 TCP/443，HTTP/3 常见 UDP/443</td><td>版本、认证与证书配置另行检查</td></tr><tr><td>Windows / 数据库</td><td>SMB TCP/445，旧式 NetBIOS 会话 TCP/139；RDP TCP/3389，部分部署也用 UDP/3389；RPC 端点映射 TCP/135；MySQL TCP/3306</td><td>按监听和业务用途核实，管理服务通常限定来源，SQL Server Resolution Service 的 UDP/1434 与 MySQL 不同</td></tr><tr><td>隧道</td><td>L2TP UDP/1701；PPTP TCP/1723 并使用 GRE；IKE UDP/500，IPsec NAT 穿越常用 UDP/4500</td><td>GRE 和 ESP 有各自的 IP 协议编号</td></tr></tbody></table><p>ASCII 识别例子：字符 <code>a</code>、<code>A</code>、<code>0</code> 的十进制编码分别是 97、65、48。日志截图见到文字时要分清字符和该字符的字节编码。</p>",
-      "keyTakeaway": "先识别协议职责，再把风险映射到认证、分区或流量监测。",
-      "example": "频繁解析失败时，先分别核对客户端配置、递归解析器和权威 DNS 记录。",
-      "pitfall": "端口、协议与部署用途并非固定一一对应。"
+      "title": "网络体系、协议与常见服务端口",
+      "summary": "按 TCP / UDP 分类系统掌握常见协议、默认端口、核心用途与安全特点，理解协议分层与无线安全。",
+      "bodyHtml": "<p>网络层关注 IP 寻址与路由，运输层关注 <strong>TCP（面向连接、可靠有序传输）</strong>与 <strong>UDP（无连接、轻量低时延）</strong>，应用层承载 DNS、HTTP、SSH、邮件等业务协议。ARP 在局域网解析 IPv4 与 MAC 地址映射，IPv6 使用邻居发现（NDP）；ICMP 负责网络层差错报告与连通诊断。</p><h4>常见服务端口（按 TCP / UDP 分类对照）</h4><p>记忆端口时先按传输层分为<strong>① TCP 协议</strong>、<strong>② UDP 协议</strong>与<strong>③ TCP / UDP 双协议</strong>三类，再依次对应<strong>协议名称 → 默认端口 → 主要用途 → 协议特点与安全要点</strong>（注意：同一端口号在不同主机或 TCP/UDP 不同协议下可独立存在，实际服务也可修改默认端口）。</p><div class=\"port-group-title\"><span class=\"proto-badge is-tcp\">TCP</span><span>一、TCP 常见协议与端口（面向连接 · 可靠传输）</span></div><table class=\"reference-table\"><thead><tr><th scope=\"col\">协议</th><th scope=\"col\">默认端口</th><th scope=\"col\">主要用途</th><th scope=\"col\">协议特点与安全要点</th></tr></thead><tbody><tr><td><strong>FTP</strong></td><td><span class=\"port-num\">21</span>（控制）<br><span class=\"port-num\">20</span>（主动数据）</td><td>文件上传与下载</td><td>采用控制与数据双通道分离；账号口令与文件内容全程<strong>明文传输</strong>；被动模式（PASV）的数据端口由服务端动态配置</td></tr><tr><td><strong>SSH / SFTP</strong></td><td><span class=\"port-num\">22</span></td><td>安全远程登录与加密文件传输</td><td>替代 Telnet 与明文 FTP，全程<strong>加密通信</strong>并支持公钥认证；属于核心运维入口，应禁止弱口令与直接暴露公网</td></tr><tr><td><strong>Telnet</strong></td><td><span class=\"port-num\">23</span></td><td>远程字符终端登录</td><td>早期远程管理协议，所有口令与交互命令均<strong>明文传输</strong>，极易被嗅探截获，生产环境应彻底禁用</td></tr><tr><td><strong>SMTP</strong></td><td><span class=\"port-num\">25</span><br><small>（加密常用 465 / 587）</small></td><td>电子邮件<strong>发送</strong>与服务器间中继</td><td>推协议（Push），默认明文；需启用 STARTTLS／SMTPS 加密，并结合 SPF、DKIM、DMARC 防邮件伪造</td></tr><tr><td><strong>HTTP</strong></td><td><span class=\"port-num\">80</span></td><td>超文本网页传输（明文）</td><td>应用层无状态请求—响应协议，正文与 Cookie 均<strong>明文传输</strong>，易遭窃听、会话劫持与中间人篡改</td></tr><tr><td><strong>POP3</strong></td><td><span class=\"port-num\">110</span><br><small>（加密 POP3S 995）</small></td><td>电子邮件<strong>接收</strong>（下载到本地）</td><td>拉协议（Pull），传统模式下邮件下载至本地后常从服务器清除，不利于多终端同步；默认明文</td></tr><tr><td><strong>RPC</strong>（端点映射）</td><td><span class=\"port-num\">135</span></td><td>Windows 远程过程调用端点定位</td><td>负责查询动态分配的 RPC 服务端口，暴露在公网易被信息枚举与漏洞利用，应严格限于内网</td></tr><tr><td><strong>NetBIOS 会话</strong></td><td><span class=\"port-num\">139</span></td><td>早期 Windows 局域网文件与打印共享</td><td>基于 NetBIOS 会话层的传统共享接口，历史漏洞多、暴露面大，现代系统一般关闭</td></tr><tr><td><strong>IMAP</strong></td><td><span class=\"port-num\">143</span><br><small>（加密 IMAPS 993）</small></td><td>电子邮件<strong>接收</strong>与服务器端管理</td><td>邮件保留在服务器并支持文件夹分类与多终端双向状态同步，功能强于 POP3；安全部署应启用 TLS（993）</td></tr><tr><td><strong>SMB / CIFS</strong></td><td><span class=\"port-num\">445</span></td><td>Windows 文件共享与进程间通信</td><td>直接承载于 TCP 之上（不依赖 NetBIOS）；WannaCry 勒索蠕虫即利用 SMBv1 漏洞爆发，公网边界必须封禁</td></tr><tr><td><strong>SQL Server</strong>（引擎）</td><td><span class=\"port-num\">1433</span></td><td>Microsoft SQL Server 数据库连接</td><td>数据库核心通信端口（注意与实例解析服务 UDP 1434 区分），应仅限应用网段白名单访问</td></tr><tr><td><strong>Oracle</strong></td><td><span class=\"port-num\">1521</span></td><td>Oracle 关系型数据库监听</td><td>企业级数据库默认监听端口，须开启强认证、禁用默认口令并严格限制来源网段</td></tr><tr><td><strong>PPTP</strong></td><td><span class=\"port-num\">1723</span><br><small>（数据用 IP 协议号 47 GRE）</small></td><td>点对点隧道 VPN</td><td>TCP 1723 负责控制信令协商，GRE 封装隧道载荷；加密认证机制偏弱（MS-CHAPv2 易破），已不推荐</td></tr><tr><td><strong>MySQL</strong></td><td><span class=\"port-num\">3306</span></td><td>MySQL / MariaDB 数据库服务</td><td>常见 Web 后端数据库端口，严禁直接对公网开放，须配置最小权限账号与传输加密</td></tr><tr><td><strong>Redis</strong></td><td><span class=\"port-num\">6379</span></td><td>内存键值数据库与缓存</td><td>默认高性能低开销，若未设访问密码且监听全网网卡，极易遭未授权访问导致写入公钥或定时任务</td></tr></tbody></table><div class=\"port-group-title\"><span class=\"proto-badge is-udp\">UDP</span><span>二、UDP 常见协议与端口（无连接 · 轻量低时延）</span></div><table class=\"reference-table\"><thead><tr><th scope=\"col\">协议</th><th scope=\"col\">默认端口</th><th scope=\"col\">主要用途</th><th scope=\"col\">协议特点与安全要点</th></tr></thead><tbody><tr><td><strong>DHCP</strong></td><td><span class=\"port-num\">67</span>（服务端）<br><span class=\"port-num\">68</span>（客户端）</td><td>局域网自动分配 IP、子网掩码、网关与 DNS</td><td>通过广播完成 DORA 四步租约分配，协议本身无认证机制，交换机侧应启用 DHCP Snooping 防私接欺骗</td></tr><tr><td><strong>TFTP</strong></td><td><span class=\"port-num\">69</span></td><td>简单文件传输（路由器固件、无盘启动）</td><td>极致轻量、代码极小，但<strong>无身份认证、无加密、无目录浏览</strong>，仅限受控内网引导或配置下发</td></tr><tr><td><strong>NTP</strong></td><td><span class=\"port-num\">123</span></td><td>网络时钟同步</td><td>确保日志审计、Kerberos 票据与数字证书时间一致；旧版 <code>monlist</code> 查询易被滥用于 UDP 反射放大 DDoS</td></tr><tr><td><strong>SNMP</strong></td><td><span class=\"port-num\">161</span>（查询/管理）<br><span class=\"port-num\">162</span>（Trap 告警）</td><td>路由器、交换机等网络设备监控与管理</td><td>v1/v2c 仅凭明文团体字（如默认 <code>public/private</code>）认证风险极高，生产环境应升级 <strong>SNMPv3</strong>（认证+加密）</td></tr><tr><td><strong>IKE / IPsec NAT-T</strong></td><td><span class=\"port-num\">500</span>（IKE）<br><span class=\"port-num\">4500</span>（NAT-T）</td><td>IPsec VPN 密钥交换与 NAT 穿越</td><td>UDP 500 协商安全联盟（SA），经过 NAT 设备时切换 UDP 4500 封装 ESP 报文（纯 ESP 为 IP 协议号 50）</td></tr><tr><td><strong>Syslog</strong></td><td><span class=\"port-num\">514</span><br><small>（加密常用 TCP/TLS 6514）</small></td><td>集中式系统与安全设备日志传输</td><td>默认 UDP 轻量单向发送、不保证送达且明文；高安全或等保审计环境应改用 TCP/TLS 防丢失与防篡改</td></tr><tr><td><strong>SQL Server Browser</strong></td><td><span class=\"port-num\">1434</span></td><td>SQL Server 动态实例端口解析</td><td>响应客户端查询各命名实例监听端口；2003 年 Slammer 蠕虫即利用此 UDP 端口溢出在数分钟内席卷全网</td></tr><tr><td><strong>L2TP</strong></td><td><span class=\"port-num\">1701</span></td><td>二层隧道 VPN 封装</td><td>本身不提供强数据加密，实际部署几乎总是与 IPsec 组合（<strong>L2TP/IPsec</strong>）以同时获得隧道与加密保护</td></tr></tbody></table><div class=\"port-group-title\"><span class=\"proto-badge\">TCP / UDP</span><span>三、TCP 与 UDP 双协议常见端口（按场景选用传输层）</span></div><table class=\"reference-table\"><thead><tr><th scope=\"col\">协议</th><th scope=\"col\">默认端口</th><th scope=\"col\">主要用途</th><th scope=\"col\">协议特点与安全要点</th></tr></thead><tbody><tr><td><strong>DNS</strong></td><td><span class=\"port-num\">UDP 53</span>（常规查询）<br><span class=\"port-num\">TCP 53</span>（区域传送/大报文）</td><td>域名与 IP 地址及各类资源记录解析</td><td>日常查询追求低时延用 <strong>UDP 53</strong>；主从服务器区域传送（AXFR）或应答超过限制长度时切换 <strong>TCP 53</strong>；需防缓存投毒与反射放大</td></tr><tr><td><strong>HTTPS / HTTP/3</strong></td><td><span class=\"port-num\">TCP 443</span>（HTTPS）<br><span class=\"port-num\">UDP 443</span>（HTTP/3 · QUIC）</td><td>加密网页与 API 安全传输</td><td>HTTPS 通过 TCP + TLS 实现机密性、完整性与站点证书身份验证；HTTP/3 基于 UDP 承载 QUIC，减少握手延迟并内置加密</td></tr><tr><td><strong>RDP</strong></td><td><span class=\"port-num\">TCP 3389</span><br><small>（新版兼支持 UDP 3389）</small></td><td>Windows 远程桌面图形化管理</td><td>高频弱口令爆破与远程漏洞攻击目标，严禁直接暴露公网，应经 VPN／堡垒机接入并开启网络级身份验证（NLA）</td></tr></tbody></table><h4>分层排查与无线安全</h4><p>OSI 七层依次为物理、数据链路、网络、传输、会话、表示、应用层；TCP/IP 模型合并了会话与表示功能。以太网交换看二层 MAC，路由器转发看三层 IP，传输层按 TCP/UDP 端口号区分主机上的具体服务。排查连通异常时逐层定位：</p><table><thead><tr><th scope=\"col\">故障现象</th><th scope=\"col\">优先核查线索</th></tr></thead><tbody><tr><td>TCP 建连失败</td><td>路由可达性、防火墙策略、目标监听地址、连接状态表及两端日志</td></tr><tr><td>能建立 TCP 连接但浏览器报错</td><td>TLS 证书链、域名匹配、有效期或应用层状态码</td></tr><tr><td>域名指向异常或无法解析</td><td>依次核对本地缓存、递归解析器配置、权威 DNS 记录及域名管理账号</td></tr></tbody></table><p>无线安全同时关注接入认证与空口链路加密：<strong>WEP</strong> 因 RC4 密钥流脆弱已彻底淘汰；无线局域网应采用 <strong>WPA2</strong> 或更强的 <strong>WPA3</strong>（国内亦有自主标准 <strong>WAPI</strong>），企业级接入结合 <strong>802.1X</strong> 绑定个人或设备证书身份，并持续监测私接非法热点（Rogue AP）。基础编码提示：ASCII 十进制中 <code>0</code>=48、<code>A</code>=65、<code>a</code>=97，分析报文与日志十六进制转储时注意区分字符与字节值。</p>",
+      "keyTakeaway": "先按 TCP（可靠：20/21/22/23/25/80/110/135/139/143/445/1433/1723/3306）与 UDP（轻量：67/68/69/123/161/162/500/514/1434/1701/4500）归类，再记双协议特例（DNS 53、HTTPS/HTTP3 443、RDP 3389）。",
+      "example": "客户端能直连目标 IP 的 TCP 443 却无法通过域名访问，应优先检查 UDP/TCP 53 对应的 DNS 解析链（本机缓存 → 递归解析器 → 权威记录）。",
+      "pitfall": "端口号并非全球唯一绑定某一固定程序：同一端口号可在不同主机、或同一主机的 TCP 与 UDP 协议下分别使用，服务也可配置在非默认端口上。"
     },
     {
       "id": "memory-safety",
-      "title": "越界访问与防护检查",
-      "summary": "区分栈、堆和内存保护。",
-      "keyTakeaway": "输入校验与修复处理根因，ASLR、NX 和栈保护降低影响。",
-      "example": "文件解析服务异常退出时，记录版本、输入来源和崩溃边界，再对照补丁。",
-      "pitfall": "内存区域的地址增长方向取决于架构与实现。",
-      "bodyHtml": "<h4>内存安全和防守证据</h4><p>栈通常承载函数调用帧、局部数据与返回信息，堆承载运行期分配对象。越界写入可能损坏相邻对象、崩溃或破坏控制数据。防护组合包括边界检查、内存安全语言、编译器保护和及时补丁。排查时关联崩溃日志、组件版本和输入路径。</p><p><a href=\"./22.html#web-security\">网站输入与输出防护</a> · <a href=\"./13.html#vulnerability-management\">漏洞影响判定</a></p>"
+      "title": "缓冲区溢出漏洞与内存安全防护",
+      "summary": "区分堆与栈的分配方式、存放内容与地址生长方向，系统掌握缓冲区溢出的 11 项核心防范策略。",
+      "keyTakeaway": "常见 x86 架构下：堆由低地址向高地址生长（手动动态分配），栈由高地址向低地址生长（先定义变量地址高、后定义变量地址低）；根治靠边界检查与安全编码，系统层靠 ASLR + DEP/NX + Stack Canary。",
+      "example": "向未做长度校验的局部字符数组 strcpy() 写入超长数据时，数据沿低地址向高地址方向越界覆盖相邻栈帧中的函数返回地址，劫持程序控制流。",
+      "pitfall": "栈帧整体由高地址向低地址生长，但向单个数组缓冲区写入字节时是从低地址向高地址填充，因此后定义的局部变量位于低地址，溢出时可能向上覆盖先定义的变量与函数返回地址（具体增长方向亦与硬件架构和实现相关）。",
+      "bodyHtml": "<h4>堆（Heap）与栈（Stack）内存结构对比</h4><p>缓冲区溢出漏洞源于程序向定长内存缓冲区写入超出其容量的数据，导致越界覆盖相邻变量、堆元数据或函数返回地址，进而引发崩溃或任意代码执行。理解溢出的首要前提是区分<strong>堆</strong>与<strong>栈</strong>：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">内存区域</th><th scope=\"col\">管理与分配方式</th><th scope=\"col\">主要存放内容</th><th scope=\"col\">典型生长方向（x86/常见架构）</th></tr></thead><tbody><tr><td><strong>堆（Heap）</strong></td><td>程序<strong>手动分配与释放</strong>（如 C/C++ 的 <code>malloc/free</code>、<code>new/delete</code>），动态申请内存</td><td>运行期动态创建的对象、大数组与变长数据结构</td><td>由<strong>低地址向高地址</strong>生长</td></tr><tr><td><strong>栈（Stack）</strong></td><td><strong>自动分配与释放</strong>，由编译器和运行时自动管理函数调用帧</td><td><strong>局部变量、函数形参、保存的寄存器与函数返回地址</strong></td><td>由<strong>高地址向低地址</strong>生长（<strong>先定义的变量地址高，后定义的变量地址低</strong>）</td></tr></tbody></table><h4>缓冲区溢出漏洞的 11 项系统防范策略</h4><p>防范缓冲区溢出需要从<strong>运维加固、编码开发、编译与系统级缓解</strong>三层协同设防：</p><table><thead><tr><th scope=\"col\">防护层面</th><th scope=\"col\">核心防范措施</th><th scope=\"col\">作用原理</th></tr></thead><tbody><tr><td><strong>运维与基线层</strong></td><td>① <strong>关闭特权服务</strong><br>② <strong>及时打补丁</strong></td><td>减少高权限（root/SYSTEM）暴露面以降低溢出的提权危害；第一时间修补已知组件溢出漏洞</td></tr><tr><td><strong>编码与语言层</strong></td><td>③ <strong>强制编写正确代码</strong><br>④ <strong>严格输入校验</strong><br>⑤ <strong>使用安全函数</strong><br>⑥ <strong>使用内存安全语言</strong></td><td>校验所有外部输入的长度与边界；用 <code>strncpy</code>/<code>snprintf</code> 替代不安全的 <code>gets</code>/<code>strcpy</code>；优先选用自带边界检查与内存管理的语言（如 Rust、Java、Go、Python）</td></tr><tr><td><strong>编译与系统缓解层</strong></td><td>⑦ <strong>地址空间随机化（ASLR）</strong><br>⑧ <strong>数据执行保护（DEP / NX）</strong><br>⑨ <strong>堆栈保护（金丝雀 Stack Canary）</strong><br>⑩ <strong>编译边界检查</strong><br>⑪ <strong>代码指针完整性检查</strong></td><td>ASLR 随机化栈／堆／共享库基址加大跳转预测难度；DEP/NX 标记堆栈页不可执行阻止注入 Shellcode 运行；Stack Canary 在返回地址前埋入校验值检测栈破坏；编译期边界检查与代码指针完整性（CPI/CFI）阻断越界与控制流劫持</td></tr></tbody></table><p>排查疑似溢出崩溃时，应关联崩溃转储日志、受影响组件版本、输入来源路径及厂商补丁公告。延伸阅读：<a href=\"./22.html#web-security\">网站输入与输出防护</a> · <a href=\"./13.html#vulnerability-management\">漏洞影响判定</a></p>"
     }
   ],
   "mindmap": [
@@ -45,47 +45,47 @@
       "target": "attack-taxonomy",
       "children": [
         {
-          "label": "被动威胁",
+          "label": "被动威胁（只看不改）",
           "target": "attack-taxonomy",
           "children": [
             {
-              "label": "窃听获取报文内容，优先采用加密",
+              "label": "消息窃听（嗅探）：窃取明文内容｜防御重在预防（端到端加密）",
               "target": "attack-taxonomy"
             },
             {
-              "label": "流量分析观察方向、体量和时序",
+              "label": "流量分析：统计通信频次、方向、体量与时序｜严格属被动威胁，防靠链路加密与填充",
               "target": "attack-taxonomy"
             }
           ]
         },
         {
-          "label": "主动威胁",
+          "label": "主动威胁（改伪重放打瘫）",
           "target": "attack-taxonomy",
           "children": [
             {
-              "label": "伪造、篡改影响真实性和完整性",
+              "label": "假冒与消息篡改：破坏真实性与完整性｜靠密码学身份鉴别与数字签名",
               "target": "attack-taxonomy"
             },
             {
-              "label": "重放可用随机数、序号或时间窗口识别",
+              "label": "重放攻击：重复提交历史有效报文｜靠一次性随机数（Nonce）、序号或时间窗口",
               "target": "attack-taxonomy"
             },
             {
-              "label": "拒绝服务影响可用性，按瓶颈做容量和隔离",
+              "label": "拒绝服务（DoS/DDoS）：耗尽带宽、连接表或应用资源｜靠高防清洗、限流与冗余",
               "target": "attack-taxonomy"
             }
           ]
         },
         {
-          "label": "定向威胁",
+          "label": "定向威胁与模型",
           "target": "attack-taxonomy",
           "children": [
             {
-              "label": "跨网络、主机和身份日志关联长期异常",
+              "label": "APT 高级持续性威胁：定向高价值目标、长期隐蔽潜伏｜区分鱼叉钓鱼、鲸钓与水坑攻击",
               "target": "attack-taxonomy"
             },
             {
-              "label": "区分告警信号、证据和实际影响",
+              "label": "攻击树与 ATT&CK：攻击树根节点为总目标（AND/OR 分解条件），ATT&CK 映射战术检测缺口",
               "target": "attack-taxonomy"
             }
           ]
@@ -93,57 +93,49 @@
       ]
     },
     {
-      "label": "网络威胁与端口状态",
+      "label": "网络威胁与六大端口扫描",
       "target": "network-threats",
       "children": [
         {
-          "label": "从现象定位瓶颈",
+          "label": "经典网络威胁定位",
           "target": "network-threats",
           "children": [
             {
-              "label": "流量型拒绝服务看带宽，协议型看半开连接和状态表",
+              "label": "SYN Flood 与反射放大：SYN Flood 耗尽半连接队列；Smurf/DNS/NTP 反射耗尽出口带宽",
               "target": "network-threats"
             },
             {
-              "label": "DNS 或 ICMP 反射看流量来源与响应，UDP 洪泛看带宽",
-              "target": "network-threats"
-            },
-            {
-              "label": "应用型拒绝服务看接口、数据库与队列占用",
-              "target": "network-threats"
-            },
-            {
-              "label": "ARP 欺骗线索是网关 MAC 变化，可用绑定校验",
-              "target": "network-threats"
-            },
-            {
-              "label": "证书异常或请求重复时查会话终止点和重放信号",
+              "label": "畸形分片与 ARP 欺骗：泪滴攻击利用重叠 IP 分片；ARP 欺骗致网关 MAC 突变，用绑定与 VLAN 隔离",
               "target": "network-threats"
             }
           ]
         },
         {
-          "label": "授权核查与防守观察",
+          "label": "六大端口扫描原理与判别",
           "target": "network-threats",
           "children": [
             {
-              "label": "TCP 全连接与 SYN 观察分别关联短连接和半开连接",
+              "label": "TCP 全连接扫描（-sT）：完成三次握手再 RST/FIN 拆连｜无需特权且最准确，但留完整会话日志易暴露",
               "target": "network-threats"
             },
             {
-              "label": "异常标志位探测常只能区分关闭与开放或过滤",
+              "label": "TCP SYN 半开扫描（-sS）：发 SYN，收 SYN/ACK 后直接回 RST 截断｜速度快、不入应用层日志，IDS 可见半开异常",
               "target": "network-threats"
             },
             {
-              "label": "ACK 类探测侧重过滤状态，依赖协议栈的推断需复核",
+              "label": "FIN / NULL / Xmas 秘密扫描（-sF/-sN/-sX）：发异常标志组合｜Unix/Linux 关闭回 RST、开放无响应（Open|Filtered）；Windows 均回 RST 失效",
               "target": "network-threats"
             },
             {
-              "label": "UDP 无响应可能是开放、过滤或 ICMP 限速",
+              "label": "TCP ACK / Window 扫描（-sA/-sW）：发孤立 ACK 测防火墙过滤｜回 RST=未被过滤、无回包/ICMP=被过滤；Window 扫描另看 RST 窗口值",
               "target": "network-threats"
             },
             {
-              "label": "资产清单、主机监听、补丁与观测点相互印证",
+              "label": "UDP 扫描（-sU）：无连接发包｜关闭回 ICMP Type 3 Code 3（端口不可达），无响应为 Open|Filtered，受 ICMP 限速极慢",
+              "target": "network-threats"
+            },
+            {
+              "label": "IP ID 空闲扫描 / 僵尸扫描（-sI）：借空闲且 IP ID 全局自增的第三方僵尸机｜伪造僵尸源 IP 发 SYN，复测 ΔIP ID=+2 为开放、+1 为关闭或过滤",
               "target": "network-threats"
             }
           ]
@@ -151,71 +143,97 @@
       ]
     },
     {
-      "label": "分层、协议与服务端口",
+      "label": "常见服务端口（TCP / UDP 分类）",
       "target": "network-protocol-basics",
       "children": [
         {
-          "label": "按层理解转发和会话",
+          "label": "TCP 常见协议与端口（可靠连接）",
           "target": "network-protocol-basics",
           "children": [
             {
-              "label": "二层交换看 MAC，IP 路由看网络地址",
+              "label": "FTP（TCP 21 控制 / TCP 20 主动数据）｜文件传输，双通道分离、口令与数据全程明文",
               "target": "network-protocol-basics"
             },
             {
-              "label": "ARP 解析 IPv4 局域网地址，IPv6 用邻居发现",
+              "label": "SSH / SFTP（TCP 22）与 Telnet（TCP 23）｜SSH 加密运维替代明文高危的 Telnet",
               "target": "network-protocol-basics"
             },
             {
-              "label": "TCP 三次握手，UDP 无连接，DNS 解析资源记录",
+              "label": "SMTP（TCP 25）、POP3（TCP 110）、IMAP（TCP 143）｜发邮件、下载收件、多端同步收件（安全配 TLS）",
               "target": "network-protocol-basics"
             },
             {
-              "label": "ICMP 报告网络差错并辅助诊断",
+              "label": "HTTP（TCP 80）｜明文无状态网页协议，易遭中间人窃听与篡改",
+              "target": "network-protocol-basics"
+            },
+            {
+              "label": "RPC（TCP 135）、NetBIOS（TCP 139）、SMB（TCP 445）｜Windows 端点与共享服务，公网边界须封禁防蠕虫",
+              "target": "network-protocol-basics"
+            },
+            {
+              "label": "PPTP（TCP 1723 + GRE）｜点对点隧道 VPN，认证加密偏弱已不推荐",
+              "target": "network-protocol-basics"
+            },
+            {
+              "label": "SQL Server（TCP 1433）、Oracle（TCP 1521）、MySQL（TCP 3306）、Redis（TCP 6379）｜数据库与缓存端口，严禁直曝公网",
               "target": "network-protocol-basics"
             }
           ]
         },
         {
-          "label": "应用与管理端口",
+          "label": "UDP 常见协议与端口（轻量无连接）",
           "target": "network-protocol-basics",
           "children": [
             {
-              "label": "FTP 21，SSH 或 SFTP 22，Telnet 23",
+              "label": "DHCP（UDP 67 服务端 / UDP 68 客户端）｜局域网自动分配 IP 参数，无内置认证需防欺骗",
               "target": "network-protocol-basics"
             },
             {
-              "label": "SMTP 25、POP3 110、IMAP 143",
+              "label": "TFTP（UDP 69）与 NTP（UDP 123）｜TFTP 极简无认证文件传输；NTP 时钟同步（防反射放大）",
               "target": "network-protocol-basics"
             },
             {
-              "label": "DNS TCP 或 UDP 53，DHCP UDP 67 与 68",
+              "label": "SNMP（UDP 161 查询 / UDP 162 Trap 告警）｜网络设备监控管理，生产应启用加密认证的 SNMPv3",
               "target": "network-protocol-basics"
             },
             {
-              "label": "HTTP 80，HTTPS 443，HTTP/3 使用 UDP 上的 QUIC",
+              "label": "IKE / IPsec NAT-T（UDP 500 / UDP 4500）与 L2TP（UDP 1701）｜VPN 密钥协商与二层隧道（L2TP 常配 IPsec）",
               "target": "network-protocol-basics"
             },
             {
-              "label": "SMB 445、RDP 3389、MySQL 3306、SNMP 161 与 162",
+              "label": "Syslog（UDP 514）与 SQL Server Browser（UDP 1434）｜日志轻量采集（审计宜切 TLS 6514）；实例解析曾爆 Slammer",
               "target": "network-protocol-basics"
             }
           ]
         },
         {
-          "label": "无线与应用安全",
+          "label": "TCP / UDP 双协议端口",
           "target": "network-protocol-basics",
           "children": [
             {
-              "label": "WEP 已淘汰，WPA2 或 WPA3 按兼容性和策略选用",
+              "label": "DNS（UDP 53 查询 / TCP 53 区域传送）｜日常域名解析用 UDP，主从同步与大报文切 TCP",
               "target": "network-protocol-basics"
             },
             {
-              "label": "802.1X 绑定企业接入身份",
+              "label": "HTTPS / HTTP/3（TCP 443 / UDP 443）｜HTTPS 走 TCP+TLS 校验站点证书；HTTP/3 走 UDP+QUIC 降延迟",
               "target": "network-protocol-basics"
             },
             {
-              "label": "HTTPS 核对证书链与目标主机名",
+              "label": "RDP（TCP 3389 / UDP 3389）｜Windows 远程桌面，高危暴破入口须经 VPN 或堡垒机访问",
+              "target": "network-protocol-basics"
+            }
+          ]
+        },
+        {
+          "label": "协议分层与无线安全",
+          "target": "network-protocol-basics",
+          "children": [
+            {
+              "label": "逐层寻址：二层看 MAC（ARP 解析 IPv4），三层看 IP，四层按 TCP/UDP 端口区分服务",
+              "target": "network-protocol-basics"
+            },
+            {
+              "label": "无线防护：淘汰 WEP，选用 WPA2/WPA3 或 WAPI，企业接入用 802.1X 认证",
               "target": "network-protocol-basics"
             }
           ]

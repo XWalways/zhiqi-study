@@ -1,12 +1,12 @@
 {
   "title": "网络信息安全概述",
-  "subtitle": "信息安全五大基本属性（CIA 扩展） · 信息安全四层面与物理隔离 · 网络信息安全管理与风险意识",
+  "subtitle": "CIA 五大安全属性 · 四层纵深防护与物理隔离 · 风险管理与职责分离 · 网络安全法律法规时间脉络 · 等保五级逐级新增特点",
   "sections": [
     {
       "id": "cia-properties",
       "title": "信息安全五大基本属性（CIA 扩展）",
       "summary": "准确区分机密性、完整性、可用性三大核心属性，以及可控性与不可否认性。",
-      "bodyHtml": "<p>信息安全的核心目标是保障信息资产在存储、传输和处理全生命周期中的安全。最基础的是 <mark>CIA 三元组</mark>（机密性、完整性、可用性），在此基础上通常扩展为五大属性：</p><table><thead><tr><th>安全属性</th><th>核心含义</th><th>典型破坏场景</th><th>常用保障手段</th></tr></thead><tbody><tr><td><strong>机密性</strong>（Confidentiality）</td><td>信息不泄露给非授权用户、实体或进程</td><td>窃听、非法读取、数据泄露</td><td>加密技术、访问控制、物理隔离</td></tr><tr><td><strong>完整性</strong>（Integrity）</td><td>数据未经授权不能被篡改、伪造或破坏</td><td>传输中被恶意修改、中间人篡改</td><td>哈希摘要（MD5/SHA/SM3）、数字签名、MAC</td></tr><tr><td><strong>可用性</strong>（Availability）</td><td>授权实体在需要时能正常访问并使用信息</td><td>DoS/DDoS 导致瘫痪、HTTP 503 服务不可用</td><td>冗余备份、负载均衡、高可用集群、应急预案</td></tr><tr><td><strong>可控性</strong>（Controllability）</td><td>对信息的传播及内容具有控制与审计能力</td><td>越权操作、违规外发无法追溯</td><td>安全审计、内容过滤、日志留存</td></tr><tr><td><strong>不可否认性</strong>（Non-repudiation）</td><td>通信双方事后不能否认曾经发送或接收过信息</td><td>发送方否认发过交易指令或合同</td><td>数字签名、可信时间戳、第三方公证</td></tr></tbody></table><p>还讨论真实性、可审计性、可靠性等属性。判断题先识别受损对象：读到了保密数据、改变了数据、阻断了服务、冒用了主体身份，分别对应机密性、完整性、可用性、真实性。身份鉴别确认主体，访问控制约束权限，审计保存可追溯证据。单独的哈希只有在预期摘要可信时才能发现篡改。</p><h4>用受影响的资产判断安全属性</h4><table><thead><tr><th scope=\"col\">属性</th><th scope=\"col\">判断问题</th><th scope=\"col\">控制或证据</th></tr></thead><tbody><tr><td>机密性</td><td>未经授权者能否看到数据或推知敏感内容？</td><td>加密、数据最小化和按需授权</td></tr><tr><td>完整性</td><td>数据、排序、来源或处理状态能否被未授权改变？</td><td>消息鉴别码、签名、事务约束、审计</td></tr><tr><td>可用性</td><td>经授权的用户能否在需要时于规定时间内得到服务？</td><td>故障转移、限流、备份恢复演练</td></tr><tr><td>真实性、可控性与抗抵赖性</td><td>对象是否真实，操作是否受策略控制，事后能否证明行为？</td><td>证书或凭据验证、授权执行、签名及可信时间证据</td></tr></tbody></table><p>同一事件可以损害多种属性。勒索软件加密业务库首先影响可用性，也改变了数据状态。若发现数据被发往外部，还应另外评估机密性。日志应区分已证实的影响与仍需调查的影响。</p>",
+      "bodyHtml": "<p>信息安全的核心目标是保障信息资产在存储、传输和处理全生命周期中的安全。最基础的是 <mark>CIA 三元组</mark>（机密性、完整性、可用性），在此基础上通常扩展为五大属性：</p><table><thead><tr><th>安全属性</th><th>核心含义</th><th>典型破坏场景</th><th>常用保障手段</th></tr></thead><tbody><tr><td><strong>机密性</strong>（Confidentiality）</td><td>信息不泄露给非授权用户、实体或进程</td><td>窃听、非法读取、数据泄露</td><td>加密技术、访问控制、物理隔离</td></tr><tr><td><strong>完整性</strong>（Integrity）</td><td>数据未经授权不能被篡改、伪造或破坏</td><td>传输中被恶意修改、中间人篡改</td><td>哈希摘要（MD5/SHA/SM3）、数字签名、MAC</td></tr><tr><td><strong>可用性</strong>（Availability）</td><td>授权实体在需要时能正常访问并使用信息</td><td>DoS/DDoS 导致瘫痪、HTTP 503 服务不可用</td><td>冗余备份、负载均衡、高可用集群、应急预案</td></tr><tr><td><strong>可控性</strong>（Controllability）</td><td>对信息的传播及内容具有控制与审计能力</td><td>越权操作、违规外发无法追溯</td><td>安全审计、内容过滤、日志留存</td></tr><tr><td><strong>不可否认性</strong>（Non-repudiation）</td><td>通信双方事后不能否认曾经发送或接收过信息</td><td>发送方否认发过交易指令或合同</td><td>数字签名、可信时间戳、第三方公证</td></tr></tbody></table><p>还讨论真实性、可审计性、可靠性等属性。判断题先识别受损对象：读到了保密数据、改变了数据、阻断了服务、冒用了主体身份，分别对应机密性、完整性、可用性、真实性。身份鉴别确认主体，访问控制约束权限，审计保存可追溯证据。单独的哈希只有在预期摘要可信时才能发现篡改。</p><h4>用受影响的资产判断安全属性</h4><table><thead><tr><th scope=\"col\">属性</th><th scope=\"col\">判断问题</th><th scope=\"col\">控制或证据</th></tr></thead><tbody><tr><td>机密性</td><td>未经授权者能否看到数据或推知敏感内容？</td><td>加密、数据最小化和按需授权</td></tr><tr><td>完整性</td><td>数据、排序、来源或处理状态能否被未授权改变？</td><td>消息鉴别码、签名、事务约束、审计</td></tr><tr><td>可用性</td><td>经授权的用户能否在需要时于规定时间内得到服务？</td><td>故障转移、限流、备份恢复演练</td></tr><tr><td>真实性、可控性与抗抵赖性</td><td>对象是否真实，操作是否受策略控制，事后能否证明行为？</td><td>证书或凭据验证、授权执行、签名及可信时间证据</td></tr></tbody></table><p>同一事件可以损害多种属性。勒索软件加密业务库首先影响可用性，也改变了数据状态。若发现数据被发往外部，还应另外评估机密性。日志应区分已证实的影响与仍需调查的影响。</p><h4>ICT 供应链安全四大核心属性</h4><p>针对信息通信技术（ICT）供应链采购、研发、交付与运维全过程，重点保障四项安全属性：<strong>完整性</strong>（防产品被植入后门或恶意篡改）、<strong>保密性</strong>（防设计文档、密钥与业务数据泄露）、<strong>可用性</strong>（防断供、停服或关键组件不可用）与<strong>可控性</strong>（确保自主管理、来源可追溯、风险可审计处置）。</p>",
       "keyTakeaway": "防偷看＝机密性，防篡改＝完整性，防瘫痪＝可用性，防赖账＝不可否认性。",
       "pitfall": "HTTP 503（Service Unavailable）和 DDoS 攻击直接破坏的是「可用性」，而不是机密性或完整性。",
       "example": "电商平台遭遇大流量泛洪导致正常用户无法下单（破坏可用性）；订单金额在传输中被恶意改小（破坏完整性）；客户身份证号被拖库外泄（破坏机密性）。"
@@ -32,64 +32,64 @@
     {
       "id": "compliance-basics",
       "title": "主要法律与施行日期",
-      "summary": "用日期和适用范围辨别主要法律。",
-      "bodyHtml": "<h4>主要法律的通过、公布与施行</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">法律</th><th scope=\"col\">首次通过／公布</th><th scope=\"col\">首次施行</th><th scope=\"col\">修订与主要适用场景</th></tr></thead><tbody><tr><td>《国家安全法》（2015 年）</td><td><time datetime=\"2015-07-01\">2015-07-01</time></td><td><time datetime=\"2015-07-01\">2015-07-01</time></td><td>总体国家安全和重点领域安全制度，含网络与信息安全；题目中的 2015 年法律与 1993 年同名法律应分开理解</td></tr><tr><td>《网络安全法》</td><td><time datetime=\"2016-11-07\">2016-11-07</time></td><td><time datetime=\"2017-06-01\">2017-06-01</time></td><td><time datetime=\"2025-10-28\">2025-10-28</time> 通过并公布修正决定，<time datetime=\"2026-01-01\">2026-01-01</time> 起施行。涉及等级保护、网络运营者义务、关键信息基础设施保护和应急处置</td></tr><tr><td>《数据安全法》</td><td><time datetime=\"2021-06-10\">2021-06-10</time></td><td><time datetime=\"2021-09-01\">2021-09-01</time></td><td>覆盖数据处理活动，规定分类分级、重要数据保护、风险监测和事件处置</td></tr><tr><td>《个人信息保护法》</td><td><time datetime=\"2021-08-20\">2021-08-20</time></td><td><time datetime=\"2021-11-01\">2021-11-01</time></td><td>规定个人信息处理的合法事由、个人权利、敏感个人信息的严格保护及跨境提供条件</td></tr><tr><td>《密码法》</td><td><time datetime=\"2019-10-26\">2019-10-26</time></td><td><time datetime=\"2020-01-01\">2020-01-01</time></td><td>核心密码、普通密码用于保护国家秘密，商用密码用于保护不属于国家秘密的信息</td></tr><tr><td>《保守国家秘密法》</td><td><time datetime=\"1988-09-05\">1988-09-05</time></td><td><time datetime=\"1989-05-01\">1989-05-01</time></td><td><time datetime=\"2010-04-29\">2010-04-29</time> 第一次修订，<time datetime=\"2010-10-01\">2010-10-01</time> 施行。<time datetime=\"2024-02-27\">2024-02-27</time> 第二次修订，<time datetime=\"2024-05-01\">2024-05-01</time> 施行。涉及定密、保密期限、涉密系统和载体管理</td></tr><tr><td>《电子签名法》</td><td><time datetime=\"2004-08-28\">2004-08-28</time></td><td><time datetime=\"2005-04-01\">2005-04-01</time></td><td><time datetime=\"2015-04-24\">2015-04-24</time> 第一次修正，<time datetime=\"2019-04-23\">2019-04-23</time> 第二次修正，两次修改决定均自公布日施行。规定数据电文、可靠电子签名和电子认证服务</td></tr><tr><td><a href=\"https://www.samr.gov.cn/wljys/gzzd/art/2023/art_3e75434c954b4cb9bd14867dacff26d1.html\">《电子商务法》</a></td><td><time datetime=\"2018-08-31\">2018-08-31</time></td><td><time datetime=\"2019-01-01\">2019-01-01</time></td><td>规范电子商务经营、平台责任，以及交易中的个人信息与网络安全保护</td></tr></tbody></table><p>核对法律沿革可查 <a href=\"https://flk.npc.gov.cn/\">国家法律法规数据库</a>、<a href=\"https://www.cac.gov.cn/2015-07/01/c_1115787841.htm\">《国家安全法》</a>、<a href=\"https://www.cac.gov.cn/2025-10/29/c_1763461514768457.htm\">《网络安全法》修正决定</a>、<a href=\"https://wb.flk.npc.gov.cn/flfg/PDF/8a19eb7aaa1e463cb21ff7cc2bac99d1.pdf\">《数据安全法》</a>、<a href=\"https://wb.flk.npc.gov.cn/flfg/PDF/f67af9f12e1b4c83a998cf5a876ce0e4.pdf\">《个人信息保护法》</a>、<a href=\"https://www.spp.gov.cn/spp/tt/202402/t20240227_645196.shtml\">《保守国家秘密法》修订主席令</a>、<a href=\"https://sca.gov.cn/sca/xxgk/2023-06/04/content_1057225.shtml\">《密码法》</a>及<a href=\"https://fgw.sh.gov.cn/cmsres/aa/aaf184d3dc944e4d9f66e5b40c07a9a7/08ce53aa036d94d7575c8e63c83d3e37.pdf\">《电子签名法》修正文本</a>。</p><h4>同一业务可能同时适用多部法律</h4><p>医疗预约使用证件号和就诊资料时，先明确收集目的、处理依据和访问范围，对敏感个人信息加严保护，并评估导出、委托和出境。另依数据安全和行业要求评估是否涉及重要数据，组织备份、监测和事件处置。用户同意是个人信息处理的合法事由之一，履行法定职责义务、符合条件的合同履行等有各自适用条件。配套出境程序可查<a href=\"https://www.cac.gov.cn/2024-03/22/c_1712776611775634.htm\">《促进和规范数据跨境流动规定》</a>，该规定自 2024-03-22 公布日起施行。</p>",
-      "keyTakeaway": "通过、公布、施行日期分别核对。",
-      "pitfall": "征求意见稿与正式施行文本处于不同阶段。",
-      "example": "2026 年适用修正后的《网络安全法》，网络日志最低留存义务对应第 23 条。"
+      "summary": "按「通过—实施—修订」三要素精准核对核心法律时间节点与适用边界。",
+      "bodyHtml": "<h4>全国人大及常委会核心法律：通过、实施与修订对照</h4><p>记忆法律时间节点时，统一按<strong>首次通过日期 → 首次实施日期 → 修订／修正及实施日期</strong>逐项核对（表中深青色标签为实施日期，琥珀色标签为修订／修正日期）：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">法律名称</th><th scope=\"col\">首次通过</th><th scope=\"col\">首次实施</th><th scope=\"col\">修订／修正及核心适用场景</th></tr></thead><tbody><tr><td><strong>《国家安全法》</strong>（2015 年版）</td><td><time datetime=\"2015-07-01\">2015-07-01</time></td><td><time class=\"is-eff\" datetime=\"2015-07-01\">2015-07-01</time></td><td>现行版未修订。确立总体国家安全观与重点领域安全制度，明确维护网络与信息安全主权；需与 1993 年同名旧法分开理解</td></tr><tr><td><strong>《网络安全法》</strong></td><td><time datetime=\"2016-11-07\">2016-11-07</time></td><td><time class=\"is-eff\" datetime=\"2017-06-01\">2017-06-01</time></td><td><time class=\"is-rev\" datetime=\"2025-10-28\">2025-10-28</time> 通过修正决定，<time class=\"is-eff\" datetime=\"2026-01-01\">2026-01-01</time> 实施。规定网络安全等级保护、网络运营者安全义务（网络日志留存不少于 6 个月）、关键信息基础设施重点保护与监测应急</td></tr><tr><td><strong>《密码法》</strong></td><td><time datetime=\"2019-10-26\">2019-10-26</time></td><td><time class=\"is-eff\" datetime=\"2020-01-01\">2020-01-01</time></td><td>现行版未修订。将密码分为核心密码、普通密码（保护国家秘密）与商用密码（保护不属于国家秘密的信息）实行分类管理</td></tr><tr><td><strong>《数据安全法》</strong></td><td><time datetime=\"2021-06-10\">2021-06-10</time></td><td><time class=\"is-eff\" datetime=\"2021-09-01\">2021-09-01</time></td><td>现行版未修订。确立数据分类分级保护制度、重要数据目录与国家核心数据严管、数据安全风险评估及安全审查</td></tr><tr><td><strong>《个人信息保护法》</strong></td><td><time datetime=\"2021-08-20\">2021-08-20</time></td><td><time class=\"is-eff\" datetime=\"2021-11-01\">2021-11-01</time></td><td>现行版未修订。规定个人信息处理的合法事由、事前显著告知、个人权利、敏感个人信息严格保护及跨境提供条件</td></tr><tr><td><strong>《保守国家秘密法》</strong></td><td><time datetime=\"1988-09-05\">1988-09-05</time></td><td><time class=\"is-eff\" datetime=\"1989-05-01\">1989-05-01</time></td><td><time class=\"is-rev\" datetime=\"2010-04-29\">2010-04-29</time> 首次修订（<time class=\"is-eff\" datetime=\"2010-10-01\">2010-10-01</time> 实施）；<time class=\"is-rev\" datetime=\"2024-02-27\">2024-02-27</time> 二次修订（<time class=\"is-eff\" datetime=\"2024-05-01\">2024-05-01</time> 实施）。国家秘密按秘密、机密、绝密三级管理，规范定密权限、期限、涉密系统与载体管理</td></tr><tr><td><strong>《电子签名法》</strong></td><td><time datetime=\"2004-08-28\">2004-08-28</time></td><td><time class=\"is-eff\" datetime=\"2005-04-01\">2005-04-01</time></td><td><time class=\"is-rev\" datetime=\"2015-04-24\">2015-04-24</time> 首次修正、<time class=\"is-rev\" datetime=\"2019-04-23\">2019-04-23</time> 二次修正，两次修改决定均自公布日实施。规定数据电文效力、可靠电子签名和电子认证服务</td></tr><tr><td><a href=\"https://www.samr.gov.cn/wljys/gzzd/art/2023/art_3e75434c954b4cb9bd14867dacff26d1.html\"><strong>《电子商务法》</strong></a></td><td><time datetime=\"2018-08-31\">2018-08-31</time></td><td><time class=\"is-eff\" datetime=\"2019-01-01\">2019-01-01</time></td><td>现行版未修订。规范电子商务经营主体、平台安全保障责任，以及交易中的个人信息与网络安全保护</td></tr></tbody></table><p>核对法律沿革可查 <a href=\"https://flk.npc.gov.cn/\">国家法律法规数据库</a>、<a href=\"https://www.cac.gov.cn/2015-07/01/c_1115787841.htm\">《国家安全法》</a>、<a href=\"https://www.cac.gov.cn/2025-10/29/c_1763461514768457.htm\">《网络安全法》修正决定</a>、<a href=\"https://wb.flk.npc.gov.cn/flfg/PDF/8a19eb7aaa1e463cb21ff7cc2bac99d1.pdf\">《数据安全法》</a>、<a href=\"https://wb.flk.npc.gov.cn/flfg/PDF/f67af9f12e1b4c83a998cf5a876ce0e4.pdf\">《个人信息保护法》</a>、<a href=\"https://www.spp.gov.cn/spp/tt/202402/t20240227_645196.shtml\">《保守国家秘密法》修订主席令</a>、<a href=\"https://sca.gov.cn/sca/xxgk/2023-06/04/content_1057225.shtml\">《密码法》</a>及<a href=\"https://fgw.sh.gov.cn/cmsres/aa/aaf184d3dc944e4d9f66e5b40c07a9a7/08ce53aa036d94d7575c8e63c83d3e37.pdf\">《电子签名法》修正文本</a>。</p><h4>同一业务可能同时适用多部法律</h4><p>医疗预约使用证件号和就诊资料时，先明确收集目的、处理依据和访问范围，对敏感个人信息加严保护，并评估导出、委托和出境。另依数据安全和行业要求评估是否涉及重要数据，组织备份、监测和事件处置。用户同意是个人信息处理的合法事由之一，履行法定职责义务、符合条件的合同履行等有各自适用条件。配套出境程序可查<a href=\"https://www.cac.gov.cn/2024-03/22/c_1712776611775634.htm\">《促进和规范数据跨境流动规定》</a>，该规定于 <time datetime=\"2024-03-22\">2024-03-22</time> 公布并自同日起实施。</p>",
+      "keyTakeaway": "牢记「网安 2017-06-01（2026-01-01 新修实施）、密码 2020-01-01、数安 2021-09-01、个保 2021-11-01、新保密法 2024-05-01」，严格区分通过日与实施日。",
+      "pitfall": "《数据安全法》（2021-09-01 实施）与《个人信息保护法》（2021-11-01 实施）仅隔两个月；征求意见稿与正式实施文本不可混用。",
+      "example": "2026 年适用修正后的《网络安全法》，网络日志最低留存不少于 6 个月的义务对应第 23 条（2016 年初版文本对应第 21 条）。"
     },
     {
       "id": "compliance-laws",
       "title": "等级保护与行业制度",
-      "summary": "查清法律通过、公布和施行时间，理解网络运营、国家秘密、数据和个人信息分别受什么规则约束。",
-      "bodyHtml": "<h4>配套制度和行业文件</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">文件及层级</th><th scope=\"col\">制定、公布或更新</th><th scope=\"col\">施行及考点</th></tr></thead><tbody><tr><td>《计算机信息系统安全保护条例》· 行政法规</td><td><time datetime=\"1994-02-18\">1994-02-18</time> 国务院令第 147 号发布，<time datetime=\"2011-01-08\">2011-01-08</time> 根据国务院决定修订</td><td>原条例自发布日起施行。明确计算机信息系统实行安全等级保护</td></tr><tr><td>《商用密码管理条例》· 行政法规</td><td><time datetime=\"1999-10-07\">1999-10-07</time> 原条例公布并施行。<time datetime=\"2023-04-14\">2023-04-14</time> 国务院常务会议修订通过，<time datetime=\"2023-04-27\">2023-04-27</time> 新版公布</td><td>新版 <time datetime=\"2023-07-01\">2023-07-01</time> 起施行。覆盖技术创新、检测认证、应用以及有关进出口管理</td></tr><tr><td>《商用密码应用安全性评估管理办法》· 部门规章</td><td><time datetime=\"2023-09-11\">2023-09-11</time> 审议，<time datetime=\"2023-09-26\">2023-09-26</time> 公布</td><td><time datetime=\"2023-11-01\">2023-11-01</time> 起施行。按要求管理重要网络与信息系统的建设、投运和定期评估</td></tr><tr><td>《信息安全等级保护管理办法》· 部门文件</td><td>公通字〔2007〕43 号，<time datetime=\"2007-06-22\">2007-06-22</time> 签发</td><td>自发布日起施行。按适用对象核对定级备案、测评周期和监督检查要求</td></tr><tr><td>《关键信息基础设施安全保护条例》· 行政法规</td><td><time datetime=\"2021-04-27\">2021-04-27</time> 国务院常务会议通过，<time datetime=\"2021-07-30\">2021-07-30</time> 公布</td><td><time datetime=\"2021-09-01\">2021-09-01</time> 起施行。由保护工作部门制定认定规则、组织认定并通知运营者，运营者落实重点保护</td></tr><tr><td>《网络数据安全管理条例》· 行政法规</td><td><time datetime=\"2024-08-30\">2024-08-30</time> 国务院常务会议通过，<time datetime=\"2024-09-24\">2024-09-24</time> 公布</td><td><time datetime=\"2025-01-01\">2025-01-01</time> 起施行。覆盖网络数据处理者保护责任、个人信息、重要数据和跨境安全管理</td></tr><tr><td>《网络安全审查办法》· 部门规章</td><td><time datetime=\"2021-11-16\">2021-11-16</time> 网信办室务会议审议，<time datetime=\"2021-12-28\">2021-12-28</time> 签署公布</td><td><time datetime=\"2022-02-15\">2022-02-15</time> 起施行，2020 年办法同时废止。关基运营者采购、平台运营者开展的数据处理活动，影响或者可能影响国家安全的，按规定审查；掌握超过 100 万用户个人信息的平台运营者赴国外上市，须申报审查</td></tr><tr><td>《互联网域名管理办法》· 部门规章</td><td><time datetime=\"2017-08-16\">2017-08-16</time> 审议通过，<time datetime=\"2017-08-24\">2017-08-24</time> 公布</td><td><time datetime=\"2017-11-01\">2017-11-01</time> 起施行。第 41 条适用的三类域名机构遇域名系统网络与信息安全事件，应在 24 小时内向电信管理机构报告</td></tr><tr><td>《网络产品安全漏洞管理规定》· 部门文件</td><td><time datetime=\"2021-07-12\">2021-07-12</time> 印发</td><td><time datetime=\"2021-09-01\">2021-09-01</time> 起施行。区分产品提供者、网络运营者和漏洞发现、收集、发布者的责任。产品提供者获知漏洞后应立即验证，按规定在两日内报送漏洞信息</td></tr><tr><td>网络关键设备和网络安全专用产品管理· 部门公告</td><td>2023 年第 1 号公告调整制度</td><td><time datetime=\"2023-07-01\">2023-07-01</time> 起，列入目录的网络安全专用产品依法依强制性要求通过安全认证或安全检测后方可销售或提供。<time datetime=\"2026-07-01\">2026-07-01</time> 起施行的网络安全标识制度有自己的产品目录，分别判断</td></tr><tr><td>《工业和信息化领域数据安全管理办法（试行）》· 部门文件</td><td><time datetime=\"2022-12-08\">2022-12-08</time> 印发</td><td><time datetime=\"2023-01-01\">2023-01-01</time> 起施行。适用主体按行业要求建立一般、重要和核心数据的分级防护与管理</td></tr><tr><td>《工业控制系统网络安全防护指南》· 行业指导文件</td><td>工信部 <time datetime=\"2024-01-19\">2024-01-19</time> 成文，<time datetime=\"2024-01-30\">2024-01-30</time> 发布</td><td>分区分域、远程维护、监测应急等可据此落实。按文件性质核对发布日和适用范围</td></tr><tr><td>《国家网络安全事件报告管理办法》· 部门文件</td><td><time datetime=\"2025-09-11\">2025-09-11</time> 成文</td><td><time datetime=\"2025-11-01\">2025-11-01</time> 起施行。较大以上事件看主体、报告对象和时限，见第 07 章应急响应</td></tr></tbody></table><p>正文核验入口包括<a href=\"https://xzfg.moj.gov.cn/front/law/detail?LawID=1594\">计算机信息系统安全保护条例</a>、<a href=\"https://wap.miit.gov.cn/jgsj/xxjsfzs/xxgk/art/2020/art_a981907528694176a61b5b52c2d19895.html\">信息安全等级保护管理办法</a>、<a href=\"https://www.sca.gov.cn/sca/xxgk/2023-10/07/content_1061109.shtml\">商用密码应用安全性评估管理办法</a>、<a href=\"https://xzfg.moj.gov.cn/law/download?LawID=1622&amp;type=pdf\">商用密码条例</a>、<a href=\"https://wap.miit.gov.cn/jgsj/waj/gzdt/art/2021/art_05b0aeb07bcf4a19851aa85a3e072ca8.html\">关基保护条例</a>、<a href=\"https://www.cac.gov.cn/2024-09/30/c_1729384452307680.htm\">网络数据条例</a>、<a href=\"https://www.cac.gov.cn/2022-01/04/c_1642894602182845.htm\">网络安全审查办法</a>、<a href=\"https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2017/art_43ec3819b2d04a31ad2c1c81c3f6100b.html\">互联网域名管理办法</a>、<a href=\"https://www.miit.gov.cn/jgsj/waj/wjfb/art/2021/art_96c2d3de7a6f400ea1d8522b7893db7a.html\">漏洞管理规定</a>和<a href=\"https://www.miit.gov.cn/jgsj/waj/wjfb/art/2024/art_d29979a039b2482f939eb714d87536f3.html\">工业控制系统防护指南</a>。</p><h4>商用密码旧文件和采购审查</h4><p>国家密码管理部门统筹全国密码工作，县级以上地方各级密码管理部门负责本行政区域内的密码管理。<a href=\"https://www.oscca.gov.cn/sca/c100004/201712/1019968/files/0748ac93388d4f66865e6bc9f1e4071b.pdf\">2017 年 12 月的管理规定清理决定</a>废止了商用密码产品的销售、使用规定及境外组织和个人在华使用密码产品的管理办法，并修改了科研和生产规定。<a href=\"https://www.sca.gov.cn/sca/xwdt/2025-01/24/content_1061238.shtml\">2025-01-24 生效的第 51 号公告</a>又废止了商用密码产品生产管理规定。实际判断按适用版本查《密码法》、新版《商用密码管理条例》及配套文件。</p><p>网络安全审查着眼于国家安全风险，例如供应中断、产品来源、未授权控制和数据泄露。网络安全审查办公室设在国家网信办。产品认证或检测着眼于具体产品和适用标准。按<a href=\"https://wap.miit.gov.cn/jgsj/waj/wjfb/art/2023/art_9080a8689c58416eaf56f88649c242d3.html\">网络关键设备和网络安全专用产品目录</a>判断类别及规格门槛。可编程逻辑控制器和路由器在关键设备类别中，硬件防火墙、入侵检测系统等属于专用产品类别的例子。</p><h4>等级保护的法律义务、管理流程与国家标准</h4><p>运营者落实等级保护、内部制度和负责人、网络运行及安全事件监测、相关网络日志至少保存六个月，以及数据分类、重要数据备份和加密。2016 年通过的《网络安全法》第 21 条中的上述义务在 2026 年施行的修正文本中为第 23 条。涉及旧法条文的历年题按题面版本作答。流程依次为定级、备案、建设整改、等级测评、运行维护。定级依据受侵害的客体和损害程度，分别考虑业务信息安全与系统服务安全，按较高结果确定。</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">编号</th><th scope=\"col\">发布／实施</th><th scope=\"col\">看什么</th></tr></thead><tbody><tr><td><a href=\"https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=814B9ED6130F17C4B53EF6AA98BCD5A7\">GB 17859-1999</a></td><td><time datetime=\"1999-09-13\">1999-09-13</time>／<time datetime=\"2001-01-01\">2001-01-01</time></td><td>计算机信息系统安全保护能力五级，分别为用户自主保护级、系统审计保护级、安全标记保护级、结构化保护级、访问验证保护级</td></tr><tr><td><a href=\"https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=BAFB47E8874764186BDB7865E8344DAF\">GB/T 22239-2019</a></td><td><time datetime=\"2019-05-10\">2019-05-10</time>／<time datetime=\"2019-12-01\">2019-12-01</time></td><td>等级保护基本要求，各级通用要求和云计算、移动互联、物联网、工业控制等扩展要求</td></tr><tr><td><a href=\"https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=63B89FFF7CC97EBBBED8A403396F0F00\">GB/T 22240-2020</a></td><td><time datetime=\"2020-04-28\">2020-04-28</time>／<time datetime=\"2020-11-01\">2020-11-01</time></td><td>定级对象识别、判断侵害客体和程度、确定等级</td></tr><tr><td><a href=\"https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=7E736CDF4502B6FF1258DD250AA3EC8C\">GB/T 28448-2019</a></td><td><time datetime=\"2019-05-10\">2019-05-10</time>／<time datetime=\"2019-12-01\">2019-12-01</time></td><td>测评指标、单元测评与整体评价</td></tr></tbody></table><p>识别题目所指的时间和效力层级。早期网络产品审查文件及原《商用密码管理条例》属于制度沿革。制度实践按正式文本、修订版本和相应适用范围判断。<a href=\"https://www.cac.gov.cn/2016-12/27/c_1120195926.htm\">《国家网络空间安全战略》</a>于 2016-12-27 发布，<a href=\"https://www.cac.gov.cn/2017-03/01/c_1120552617.htm\">《网络空间国际合作战略》</a>于 2017-03-01 发布。政策说明治理方向，国家标准用于确定技术要求与测评证据。</p><p>2007 年管理办法另行描述各级监管职责，从自主保护、指导，到监督检查、强制监督检查与专门监督检查。定级名称若指 GB 17859，应使用表中命名。按该管理办法，第二级以上的系统按适用情形办理备案。已运行的，自定级后 30 日内；新建的，自投入运行后 30 日内。适用该办法时，第三级每年至少一次测评，第四级每半年至少一次。还要核对行业及对象有无其他要求。</p><h4>关基责任、个人信息和应急协作</h4><p>关键信息基础设施运营者的主要负责人对保护工作负总责，按规定每年至少进行一次网络安全检测和风险评估，发现问题及时整改。涉及危害网络安全活动且受到治安管理处罚的，适用《网络安全法》规定的五年从业限制；受到刑事处罚的适用终身限制。判断时要核对主体、行为和处罚类型。</p><p>《人脸识别技术应用安全管理办法》自 2025-06-01 起施行。使用人脸识别需核对目的、必要性、告知和安全措施；按规定达到人脸信息存储数量阈值的，向所在地省级网信部门备案。参见 <a href=\"https://www.cac.gov.cn/2025-05/30/c_1750315544241157.htm\">国家网信办备案工作公告</a>。</p><p>CNVD 是国家信息安全漏洞共享平台，CNNVD 是国家信息安全漏洞库。国家互联网应急中心（CNCERT）承担监测预警和应急协调等工作。单位自身的处置和报告责任仍按适用的事件报告制度执行。</p><p>延伸阅读：<a href=\"./18.html#security-assessment\">等级测评与证据</a>。</p>",
-      "keyTakeaway": "先定位题目日期、规范版本、适用主体和行为，再判断义务、报告对象与时限。",
-      "pitfall": "法律通过日、实施日、网页转载日以及推荐性国家标准的发布日期各有含义。“等保 2.0”是一组制度配套标准的通常称呼。",
-      "example": "2026 年检查某网络运营者的日常网络日志留存，应查修正后的《网络安全法》第 23 条，最低要求仍为六个月。若题目引的是 2016 年通过的文本，则对应第 21 条。"
+      "summary": "掌握等级保护五级逐级新增能力与定级测评规范，理清行政法规及安全专项规章。",
+      "bodyHtml": "<h4>等级保护五级划分与逐级新增特点（GB 17859 能力递进与定级监管）</h4><p>网络安全等级保护流程依次为<strong>定级 → 备案 → 建设整改 → 等级测评 → 运行维护</strong>。定级时按受侵害客体与损害程度，分别评估<strong>业务信息安全</strong>与<strong>系统服务安全</strong>，取两者较高结果确定等级。依据强制性国标 <a href=\"https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=814B9ED6130F17C4B53EF6AA98BCD5A7\">GB 17859-1999</a> 及配套制度，五级保护能力由低到高逐级叠加，每级相对上一级的核心新增特点如下：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">等级与 GB 17859 名称</th><th scope=\"col\">本级主要特点（重点看相对上一级新增能力）</th><th scope=\"col\">定级损害判据、备案与测评监管</th></tr></thead><tbody><tr><td><strong>第一级</strong><br>用户自主保护级<br><small>（参考 TCSEC C1）</small></td><td><strong>基线起点</strong>：可信计算基（TCB）将用户与数据隔离；提供基础<strong>身份鉴别</strong>与<mark>自主访问控制（DAC）</mark>，允许命名用户自主规定并控制其他用户对其数据的访问权限。</td><td>一般损害公民、法人和其他组织合法权益，不损害国家安全、社会秩序和公共利益；实行<strong>自主保护</strong>，无需办理备案。</td></tr><tr><td><strong>第二级</strong><br>系统审计保护级<br><small>（参考 TCSEC C2）</small></td><td><strong>较一级新增</strong>：① <mark>安全审计跟踪机制</mark>（记录安全相关事件，使操作行为可追责到个人）；② <mark>客体重用保护</mark>（存储空间释放或再分配前清除残留信息，防信息泄露）；③ 自主访问控制粒度细化至单个用户；④ 等保 2.0 要求设置<strong>安全管理中心</strong>（具备系统管理与审计管理）、基础边界防护与安全管理制度。</td><td>严重损害公民、法人权益，或一般损害社会秩序和公共利益，不损害国家安全；实行<strong>指导保护</strong>，较一级<mark>新增 30 日内定级备案</mark>义务（通常每两年开展一次测评，不属国家强制年测级别）。</td></tr><tr><td><strong>第三级</strong><br>安全标记保护级<br><small>（参考 TCSEC B1）</small></td><td><strong>较二级新增</strong>：① 为受控主体与客体设置敏感度<mark>安全标记</mark>；② 引入<mark>强制访问控制（MAC）</mark>，由系统依据安全标记强制裁决读写访问；③ 等保 2.0 要求<strong>双因子鉴别</strong>、入侵防范、恶意代码防范、集中审计与<strong>独立安全管理中心</strong>（具备完整的系统管理、审计管理、安全管理）、备份恢复、应急预案及定期演练。</td><td>特别严重损害公民、法人权益，或严重损害社会秩序和公共利益，或<strong>一般损害国家安全</strong>；实行<strong>监督保护</strong>，按管理办法<mark>新增每年至少 1 次等级测评</mark>与主管部门监督检查。</td></tr><tr><td><strong>第四级</strong><br>结构化保护级<br><small>（参考 TCSEC B2）</small></td><td><strong>较三级新增</strong>：① <mark>TCB 结构化分层设计</mark>与结构化隔离；② <mark>将 DAC 与 MAC 扩展覆盖至系统中所有主体与客体</mark>（细粒度标记）；③ 具备抗渗透能力、<strong>隐蔽信道分析</strong>、高可靠冗余、可信通信路径与防范 APT 能力（等保 2.0 进一步要求动态可信验证）。</td><td>特别严重损害社会秩序和公共利益，或<strong>严重损害国家安全</strong>；实行<strong>强制保护</strong>，按管理办法升级为<mark>每半年至少 1 次等级测评</mark>与强制监督检查。</td></tr><tr><td><strong>第五级</strong><br>访问验证保护级<br><small>（参考 TCSEC B3／A1）</small></td><td><strong>较四级新增</strong>：① TCB 满足<mark>访问监控器（Reference Monitor）</mark>与访问验证机制（抗篡改、始终被调用且不可旁路、可严格验证）；② 支持专职安全管理员与实时侵害告警；③ <mark>可信恢复机制</mark>与自主可信内核（系统失效后在不损害安全策略的前提下可信恢复）。</td><td><strong>特别严重损害国家安全</strong>；实行<strong>国家专控保护</strong>，由国家指定专门部门开展专门监督检查。</td></tr></tbody></table><h4>等级保护核心国家标准与法定义务</h4><p>网络运营者须落实等级保护制度、明确安全负责人、监测运行状态与安全事件、<strong>留存相关网络日志不少于 6 个月</strong>，并对重要数据采取分类、备份和加密措施（2016 年版《网络安全法》第 21 条，2026 年实施修正版第 23 条）。按 2007 年《信息安全等级保护管理办法》，第二级以上已运营系统在定级后 30 日内、新建系统在投入运行后 30 日内到公安机关备案。</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">标准编号</th><th scope=\"col\">发布日期</th><th scope=\"col\">实施日期</th><th scope=\"col\">核心定位与考点</th></tr></thead><tbody><tr><td><a href=\"https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=814B9ED6130F17C4B53EF6AA98BCD5A7\"><strong>GB 17859-1999</strong></a></td><td><time datetime=\"1999-09-13\">1999-09-13</time></td><td><time class=\"is-eff\" datetime=\"2001-01-01\">2001-01-01</time></td><td>强制性国标：规定计算机信息系统五级安全保护能力（用户自主、系统审计、安全标记、结构化、访问验证）</td></tr><tr><td><a href=\"https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=BAFB47E8874764186BDB7865E8344DAF\"><strong>GB/T 22239-2019</strong></a></td><td><time datetime=\"2019-05-10\">2019-05-10</time></td><td><time class=\"is-eff\" datetime=\"2019-12-01\">2019-12-01</time></td><td>推荐性国标（等保 2.0 基本要求）：各级安全通用要求 + 云计算、移动互联、物联网、工业控制等安全扩展要求</td></tr><tr><td><a href=\"https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=7E736CDF4502B6FF1258DD250AA3EC8C\"><strong>GB/T 28448-2019</strong></a></td><td><time datetime=\"2019-05-10\">2019-05-10</time></td><td><time class=\"is-eff\" datetime=\"2019-12-01\">2019-12-01</time></td><td>推荐性国标（等保 2.0 测评要求）：各级单项测评指标、单元测评与整体测评评价方法</td></tr><tr><td><a href=\"https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=63B89FFF7CC97EBBBED8A403396F0F00\"><strong>GB/T 22240-2020</strong></a></td><td><time datetime=\"2020-04-28\">2020-04-28</time></td><td><time class=\"is-eff\" datetime=\"2020-11-01\">2020-11-01</time></td><td>推荐性国标（定级指南）：定级对象识别、受侵害客体与损害程度判定、保护等级确定</td></tr></tbody></table><h4>行政法规与专项安全监管文件</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">文件及效力层级</th><th scope=\"col\">通过／发布与修订</th><th scope=\"col\">实施日期及核心考点</th></tr></thead><tbody><tr><td><strong>《计算机信息系统安全保护条例》</strong>· 行政法规</td><td><time datetime=\"1994-02-18\">1994-02-18</time> 国务院令第 147 号发布，<time class=\"is-rev\" datetime=\"2011-01-08\">2011-01-08</time> 修订</td><td><time class=\"is-eff\" datetime=\"1994-02-18\">1994-02-18</time> 起实施。明确计算机信息系统实行安全等级保护制度，公安部主管全国计算机信息系统安全保护工作</td></tr><tr><td><strong>《商用密码管理条例》</strong>· 行政法规</td><td><time datetime=\"1999-10-07\">1999-10-07</time> 原版发布实施；<time class=\"is-rev\" datetime=\"2023-04-14\">2023-04-14</time> 修订通过（<time datetime=\"2023-04-27\">2023-04-27</time> 公布）</td><td>新版 <time class=\"is-eff\" datetime=\"2023-07-01\">2023-07-01</time> 起实施。覆盖商用密码科技创新、检测认证、电子认证、应用安全与进出口管理</td></tr><tr><td><strong>《关键信息基础设施安全保护条例》</strong>· 行政法规</td><td><time datetime=\"2021-04-27\">2021-04-27</time> 通过，<time datetime=\"2021-07-30\">2021-07-30</time> 公布</td><td><time class=\"is-eff\" datetime=\"2021-09-01\">2021-09-01</time> 起实施。保护工作部门制定认定规则并组织认定；运营者实行<strong>主要负责人（一把手）负责制</strong>，每年至少开展 1 次网络安全检测和风险评估</td></tr><tr><td><strong>《网络数据安全管理条例》</strong>· 行政法规</td><td><time datetime=\"2024-08-30\">2024-08-30</time> 通过，<time datetime=\"2024-09-24\">2024-09-24</time> 公布</td><td><time class=\"is-eff\" datetime=\"2025-01-01\">2025-01-01</time> 起实施。细化网络数据处理者一般规定、个人信息保护、重要数据安全与跨境安全管理</td></tr><tr><td><strong>《信息安全等级保护管理办法》</strong>· 部门文件</td><td>公通字〔2007〕43 号，<time datetime=\"2007-06-22\">2007-06-22</time> 签发</td><td><time class=\"is-eff\" datetime=\"2007-06-22\">2007-06-22</time> 起实施。明确五级监管职责、二级以上 30 日备案，以及三级每年至少 1 次、四级每半年至少 1 次测评要求</td></tr><tr><td><strong>《互联网域名管理办法》</strong>· 部门规章</td><td><time datetime=\"2017-08-16\">2017-08-16</time> 通过，<time datetime=\"2017-08-24\">2017-08-24</time> 公布</td><td><time class=\"is-eff\" datetime=\"2017-11-01\">2017-11-01</time> 起实施。第 41 条规定相关域名机构遭遇网络与信息安全事件应在 24 小时内向电信管理机构报告</td></tr><tr><td><strong>《网络产品安全漏洞管理规定》</strong>· 部门文件</td><td><time datetime=\"2021-07-12\">2021-07-12</time> 印发</td><td><time class=\"is-eff\" datetime=\"2021-09-01\">2021-09-01</time> 起实施。产品提供者获知漏洞后应立即验证修补，并按规定在 2 日内向工信部漏洞平台报送漏洞信息</td></tr><tr><td><strong>《网络安全审查办法》</strong>· 部门规章</td><td><time datetime=\"2021-11-16\">2021-11-16</time> 审议通过，<time datetime=\"2021-12-28\">2021-12-28</time> 公布</td><td><time class=\"is-eff\" datetime=\"2022-02-15\">2022-02-15</time> 起实施（废止 2020 年版）。关基采购、平台数据处理影响或可能影响国家安全的须审查；掌握超 100 万用户个人信息的平台赴国外上市须申报审查</td></tr><tr><td><strong>《工业和信息化领域数据安全管理办法（试行）》</strong>· 部门文件</td><td><time datetime=\"2022-12-08\">2022-12-08</time> 印发</td><td><time class=\"is-eff\" datetime=\"2023-01-01\">2023-01-01</time> 起实施。将工信领域数据分为一般数据、重要数据和核心数据三级防护</td></tr><tr><td><strong>《商用密码应用安全性评估管理办法》</strong>· 部门规章</td><td><time datetime=\"2023-09-11\">2023-09-11</time> 审议通过，<time datetime=\"2023-09-26\">2023-09-26</time> 公布</td><td><time class=\"is-eff\" datetime=\"2023-11-01\">2023-11-01</time> 起实施。规范重要网络与信息系统规划、建设、运行阶段的商用密码应用安全性评估（密评）</td></tr><tr><td><strong>网络关键设备和网络安全专用产品管理</strong>· 部门公告</td><td>2023 年第 1 号公告调整目录与认证检测制度</td><td><time class=\"is-eff\" datetime=\"2023-07-01\">2023-07-01</time> 起列入目录的专用产品经安全认证或检测合格方可销售提供；<time class=\"is-eff\" datetime=\"2026-07-01\">2026-07-01</time> 起实施的网络安全标识制度按各自目录判断</td></tr><tr><td><strong>《工业控制系统网络安全防护指南》</strong>· 行业指导文件</td><td><time datetime=\"2024-01-19\">2024-01-19</time> 成文，<time datetime=\"2024-01-30\">2024-01-30</time> 发布</td><td>围绕安全软件选型、分区分域、远程维护、监测预警与应急处置指导工控系统防护</td></tr><tr><td><strong>《人脸识别技术应用安全管理办法》</strong>· 部门规章</td><td><time datetime=\"2024-09-30\">2024-09-30</time> 审议通过，<time datetime=\"2025-03-13\">2025-03-13</time> 公布</td><td><time class=\"is-eff\" datetime=\"2025-06-01\">2025-06-01</time> 起实施。确立非唯一验证原则、单独同意与私密空间禁装要求；人脸存储达 10 万人向省级网信部门备案</td></tr><tr><td><strong>《国家网络安全事件报告管理办法》</strong>· 部门文件</td><td><time datetime=\"2025-09-11\">2025-09-11</time> 成文</td><td><time class=\"is-eff\" datetime=\"2025-11-01\">2025-11-01</time> 起实施。较大以上事件按运营主体、报告对象与时限分级上报，详见<a href=\"./17.html#incident-response\">第 17 章应急响应</a></td></tr></tbody></table><p>正文核验入口包括<a href=\"https://xzfg.moj.gov.cn/front/law/detail?LawID=1594\">计算机信息系统安全保护条例</a>、<a href=\"https://wap.miit.gov.cn/jgsj/xxjsfzs/xxgk/art/2020/art_a981907528694176a61b5b52c2d19895.html\">信息安全等级保护管理办法</a>、<a href=\"https://www.sca.gov.cn/sca/xxgk/2023-10/07/content_1061109.shtml\">商用密码应用安全性评估管理办法</a>、<a href=\"https://xzfg.moj.gov.cn/law/download?LawID=1622&amp;type=pdf\">商用密码管理条例</a>、<a href=\"https://wap.miit.gov.cn/jgsj/waj/gzdt/art/2021/art_05b0aeb07bcf4a19851aa85a3e072ca8.html\">关基保护条例</a>、<a href=\"https://www.cac.gov.cn/2024-09/30/c_1729384452307680.htm\">网络数据安全管理条例</a>、<a href=\"https://www.cac.gov.cn/2022-01/04/c_1642894602182845.htm\">网络安全审查办法</a>、<a href=\"https://www.miit.gov.cn/zwgk/zcwj/flfg/art/2017/art_43ec3819b2d04a31ad2c1c81c3f6100b.html\">互联网域名管理办法</a>、<a href=\"https://www.miit.gov.cn/jgsj/waj/wjfb/art/2021/art_96c2d3de7a6f400ea1d8522b7893db7a.html\">漏洞管理规定</a>、<a href=\"https://www.cac.gov.cn/2025-05/30/c_1750315544241157.htm\">人脸识别备案工作公告</a>和<a href=\"https://www.miit.gov.cn/jgsj/waj/wjfb/art/2024/art_d29979a039b2482f939eb714d87536f3.html\">工业控制系统防护指南</a>。</p><h4>商用密码沿革、产品目录、关基禁业与应急平台</h4><p>国家密码管理部门统筹全国密码工作，县级以上地方各级密码管理部门负责本行政区域密码管理。<a href=\"https://www.oscca.gov.cn/sca/c100004/201712/1019968/files/0748ac93388d4f66865e6bc9f1e4071b.pdf\">2017 年 12 月清理决定</a>废止了旧版商用密码销售、使用及境外在华使用密码产品管理办法，<a href=\"https://www.sca.gov.cn/sca/xwdt/2025-01/24/content_1061238.shtml\">2025-01-24 生效的第 51 号公告</a>又废止了商用密码产品生产管理规定，现行管理统一依《密码法》与新版《商用密码管理条例》执行。战略政策层面，<a href=\"https://www.cac.gov.cn/2016-12/27/c_1120195926.htm\">《国家网络空间安全战略》</a>于 <time datetime=\"2016-12-27\">2016-12-27</time> 发布，<a href=\"https://www.cac.gov.cn/2017-03/01/c_1120552617.htm\">《网络空间国际合作战略》</a>于 <time datetime=\"2017-03-01\">2017-03-01</time> 发布。</p><p>网络安全审查聚焦供应链中断、未授权控制和数据泄露等国家安全风险，审查办公室设在国家网信办；按<a href=\"https://wap.miit.gov.cn/jgsj/waj/wjfb/art/2023/art_9080a8689c58416eaf56f88649c242d3.html\">网络关键设备和网络安全专用产品目录</a>，路由器、可编程逻辑控制器（PLC）等属关键设备，硬件防火墙、入侵检测系统（IDS）等属专用产品。从事危害网络安全活动受治安管理处罚的人员，<strong>5 年内</strong>不得担任网络安全管理和网络运营关键岗位工作；受刑事处罚的，<strong>终身不得</strong>从事相关关键岗位工作。国家核心漏洞与应急机构速记：<strong>CNNVD</strong>（国家信息安全漏洞库）、<strong>CNVD</strong>（国家信息安全漏洞共享平台）、<strong>CNCERT</strong>（国家计算机网络应急技术处理协调中心，简称<strong>国家互联网应急中心</strong>）。延伸阅读：<a href=\"./18.html#security-assessment\">等级测评与证据</a>。</p>",
+      "keyTakeaway": "等保五级逐级新增：一级自主控制（DAC）→ 二级加安全审计与客体重用清理 → 三级加安全标记与强制控制（MAC）→ 四级加结构化设计与全主客体覆盖 → 五级加访问监控器与故障可信恢复。",
+      "pitfall": "GB 17859 是强制性国标（无 /T），而 GB/T 22239、28448、22240 均为推荐性国标；等保分五级，国家秘密密级分三级（秘密＜机密＜绝密），切勿混淆。",
+      "example": "某系统一旦遭到破坏会对公共利益造成特别严重损害或对国家安全造成严重损害，按定级准则应定为第四级（结构化保护级），按管理办法每半年至少开展一次等级测评。"
     },
     {
       "id": "online-governance-laws",
       "title": "互联网服务、平台治理与数据出境",
-      "summary": "比较平台、出境和信息服务适用文件。",
-      "bodyHtml": "<h4>互联网服务、平台治理与数据出境</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">文件</th><th scope=\"col\">审议、公布或修订</th><th scope=\"col\">施行日期</th><th scope=\"col\">主要考点</th></tr></thead><tbody><tr><td><a href=\"https://xzfg.moj.gov.cn/front/law/detail?LawID=550\">《互联网信息服务管理办法》· 行政法规</a></td><td><time datetime=\"2000-09-20\">2000-09-20</time> 通过，<time datetime=\"2000-09-25\">2000-09-25</time> 公布；<time datetime=\"2011-01-08\">2011-01-08</time> 修订</td><td><time datetime=\"2000-09-25\">2000-09-25</time> 起施行</td><td>区分互联网信息服务的经营许可与非经营性备案</td></tr><tr><td><a href=\"https://www.cac.gov.cn/2019-12/20/c_1578375159509309.htm\">《网络信息内容生态治理规定》· 部门规章</a></td><td><time datetime=\"2019-12-15\">2019-12-15</time> 签发，<time datetime=\"2019-12-20\">2019-12-20</time> 在官网刊载</td><td><time datetime=\"2020-03-01\">2020-03-01</time> 起施行</td><td>落实信息内容治理和平台主体责任</td></tr><tr><td><a href=\"https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm\">《互联网信息服务算法推荐管理规定》· 部门规章</a></td><td><time datetime=\"2021-11-16\">2021-11-16</time> 审议，<time datetime=\"2021-12-31\">2021-12-31</time> 签署公布</td><td><time datetime=\"2022-03-01\">2022-03-01</time> 起施行</td><td>管理算法推荐服务，保护用户的知情权与选择权</td></tr><tr><td><a href=\"https://www.cac.gov.cn/2022-06/14/c_1656821626455324.htm\">《移动互联网应用程序信息服务管理规定》· 部门文件</a></td><td><time datetime=\"2016-06-28\">2016-06-28</time> 首次发布；<time datetime=\"2022-06-14\">2022-06-14</time> 发布修订文本</td><td>原版 <time datetime=\"2016-08-01\">2016-08-01</time>，新版 <time datetime=\"2022-08-01\">2022-08-01</time></td><td>区分应用程序服务提供者和应用分发平台的责任</td></tr><tr><td><a href=\"https://www.cac.gov.cn/2022-06/26/c_1657868775042841.htm\">《互联网用户账号信息管理规定》· 部门规章</a></td><td><time datetime=\"2022-06-09\">2022-06-09</time> 审议，<time datetime=\"2022-06-27\">2022-06-27</time> 公布</td><td><time datetime=\"2022-08-01\">2022-08-01</time> 起施行</td><td>适用于用户账号信息注册、使用与管理</td></tr><tr><td><a href=\"https://www.cac.gov.cn/2022-07/07/c_1658811536396503.htm\">《数据出境安全评估办法》· 部门规章</a></td><td><time datetime=\"2022-05-19\">2022-05-19</time> 审议，<time datetime=\"2022-07-07\">2022-07-07</time> 公布</td><td><time datetime=\"2022-09-01\">2022-09-01</time> 起施行</td><td>规定安全评估程序；适用范围和条件结合 2024 年跨境流动规定及相关上位规范判断</td></tr><tr><td><a href=\"https://www.cac.gov.cn/2022-09/08/c_1664260384702890.htm\">《互联网弹窗信息推送服务管理规定》· 部门文件</a></td><td><time datetime=\"2022-09-09\">2022-09-09</time> 发布</td><td><time datetime=\"2022-09-30\">2022-09-30</time> 起施行</td><td>规制以弹窗形式提供的信息推送及内容管理</td></tr><tr><td><a href=\"https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm\">《生成式人工智能服务管理暂行办法》· 部门规章</a></td><td><time datetime=\"2023-05-23\">2023-05-23</time> 审议，<time datetime=\"2023-07-10\">2023-07-10</time> 签发，<time datetime=\"2023-07-13\">2023-07-13</time> 在官网刊载</td><td><time datetime=\"2023-08-15\">2023-08-15</time> 起施行</td><td>主要适用于向境内公众提供生成式人工智能服务</td></tr><tr><td><a href=\"https://www.cac.gov.cn/2024-05/22/c_1718054910848581.htm\">《互联网政务应用安全管理规定》· 部门文件</a></td><td><time datetime=\"2024-02-19\">2024-02-19</time> 制定，<time datetime=\"2024-05-15\">2024-05-15</time> 发布</td><td><time datetime=\"2024-07-01\">2024-07-01</time> 起施行</td><td>覆盖政务应用开办、建设、数据安全、监测与应急</td></tr><tr><td><a href=\"https://www.cac.gov.cn/2024-06/14/c_1720043894161555.htm\">《网络暴力信息治理规定》· 部门规章</a></td><td><time datetime=\"2023-12-25\">2023-12-25</time> 审议，<time datetime=\"2024-06-12\">2024-06-12</time> 签发，<time datetime=\"2024-06-14\">2024-06-14</time> 在官网刊载</td><td><time datetime=\"2024-08-01\">2024-08-01</time> 起施行</td><td>落实网络暴力信息识别、预警、处置和用户保护</td></tr></tbody></table><p>全国人大常委会<a href=\"https://www.cac.gov.cn/2012-12/29/c_133353262.htm\">《关于加强网络信息保护的决定》</a>于 2012-12-28 通过，自公布日起施行，是早期个人电子信息保护的制度节点。区分公开征求意见与正式施行。</p>",
-      "keyTakeaway": "先确认业务行为和适用主体，再选规则。",
-      "pitfall": "公布日期与施行日期可能不同。",
-      "example": "App 分发者与 App 服务提供者需要分别检查责任。"
+      "summary": "对照通过、实施与修订日期，辨析信息服务、算法、AIGC 与跨境数据规则。",
+      "bodyHtml": "<h4>互联网服务、平台治理与数据出境规章对照</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">文件及效力层级</th><th scope=\"col\">通过／发布与修订</th><th scope=\"col\">实施日期</th><th scope=\"col\">主要考点与责任划分</th></tr></thead><tbody><tr><td><a href=\"https://xzfg.moj.gov.cn/front/law/detail?LawID=550\"><strong>《互联网信息服务管理办法》</strong></a>· 行政法规</td><td><time datetime=\"2000-09-20\">2000-09-20</time> 通过，<time datetime=\"2000-09-25\">2000-09-25</time> 公布；<time class=\"is-rev\" datetime=\"2011-01-08\">2011-01-08</time> 修订</td><td><time class=\"is-eff\" datetime=\"2000-09-25\">2000-09-25</time></td><td>区分经营性互联网信息服务（实行许可制度）与非经营性互联网信息服务（实行备案制度）</td></tr><tr><td><a href=\"https://www.cac.gov.cn/2019-12/20/c_1578375159509309.htm\"><strong>《网络信息内容生态治理规定》</strong></a>· 部门规章</td><td><time datetime=\"2019-12-15\">2019-12-15</time> 签发，<time datetime=\"2019-12-20\">2019-12-20</time> 刊载</td><td><time class=\"is-eff\" datetime=\"2020-03-01\">2020-03-01</time></td><td>明确内容生产者、网络信息内容服务平台及使用者的网络生态治理与主体责任</td></tr><tr><td><a href=\"https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm\"><strong>《互联网信息服务算法推荐管理规定》</strong></a>· 部门规章</td><td><time datetime=\"2021-11-16\">2021-11-16</time> 审议通过，<time datetime=\"2021-12-31\">2021-12-31</time> 公布</td><td><time class=\"is-eff\" datetime=\"2022-03-01\">2022-03-01</time></td><td>规范算法推荐服务，保障用户的算法知情权、不针对个人特征选项及便捷关闭权</td></tr><tr><td><a href=\"https://www.cac.gov.cn/2022-06/14/c_1656821626455324.htm\"><strong>《移动互联网应用程序信息服务管理规定》</strong></a>· 部门文件</td><td><time datetime=\"2016-06-28\">2016-06-28</time> 首次发布；<time class=\"is-rev\" datetime=\"2022-06-14\">2022-06-14</time> 修订发布</td><td>原版 <time class=\"is-eff\" datetime=\"2016-08-01\">2016-08-01</time><br>新版 <time class=\"is-eff\" datetime=\"2022-08-01\">2022-08-01</time></td><td>分别压实应用程序（App）提供者与应用程序分发平台的安全审核与管理责任</td></tr><tr><td><a href=\"https://www.cac.gov.cn/2022-06/26/c_1657868775042841.htm\"><strong>《互联网用户账号信息管理规定》</strong></a>· 部门规章</td><td><time datetime=\"2022-06-09\">2022-06-09</time> 审议通过，<time datetime=\"2022-06-27\">2022-06-27</time> 公布</td><td><time class=\"is-eff\" datetime=\"2022-08-01\">2022-08-01</time></td><td>规范互联网用户账号信息注册、真实身份信息核验、使用管理与 IP 属地展示</td></tr><tr><td><a href=\"https://www.cac.gov.cn/2022-07/07/c_1658811536396503.htm\"><strong>《数据出境安全评估办法》</strong></a>· 部门规章</td><td><time datetime=\"2022-05-19\">2022-05-19</time> 审议通过，<time datetime=\"2022-07-07\">2022-07-07</time> 公布</td><td><time class=\"is-eff\" datetime=\"2022-09-01\">2022-09-01</time></td><td>规定重要数据及达阈值个人信息出境的安全评估程序；具体申报门槛结合 2024 年跨境流动规定衔接判断</td></tr><tr><td><a href=\"https://www.cac.gov.cn/2022-09/08/c_1664260384702890.htm\"><strong>《互联网弹窗信息推送服务管理规定》</strong></a>· 部门文件</td><td><time datetime=\"2022-09-09\">2022-09-09</time> 发布</td><td><time class=\"is-eff\" datetime=\"2022-09-30\">2022-09-30</time></td><td>规制弹窗信息推送内容审核、显著标明身份及确保用户一键关闭</td></tr><tr><td><a href=\"https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm\"><strong>《生成式人工智能服务管理暂行办法》</strong></a>· 部门规章</td><td><time datetime=\"2023-05-23\">2023-05-23</time> 审议通过，<time datetime=\"2023-07-10\">2023-07-10</time> 签发</td><td><time class=\"is-eff\" datetime=\"2023-08-15\">2023-08-15</time></td><td>适用于向中国境内公众提供生成式人工智能服务（行业内部研发不向公众提供者除外）</td></tr><tr><td><a href=\"https://www.cac.gov.cn/2024-03/22/c_1712776611775634.htm\"><strong>《促进和规范数据跨境流动规定》</strong></a>· 部门规章</td><td><time datetime=\"2024-03-22\">2024-03-22</time> 公布</td><td><time class=\"is-eff\" datetime=\"2024-03-22\">2024-03-22</time></td><td>明确免予申报安全评估／标准合同／认证的豁免情形，调整出境评估数量阈值并衔接上位规范</td></tr><tr><td><a href=\"https://www.cac.gov.cn/2024-05/22/c_1718054910848581.htm\"><strong>《互联网政务应用安全管理规定》</strong></a>· 部门文件</td><td><time datetime=\"2024-02-19\">2024-02-19</time> 制定，<time datetime=\"2024-05-15\">2024-05-15</time> 发布</td><td><time class=\"is-eff\" datetime=\"2024-07-01\">2024-07-01</time></td><td>覆盖政务应用开办集约化、建设安全、数据防护、日常监测与应急处置</td></tr><tr><td><a href=\"https://www.cac.gov.cn/2024-06/14/c_1720043894161555.htm\"><strong>《网络暴力信息治理规定》</strong></a>· 部门规章</td><td><time datetime=\"2023-12-25\">2023-12-25</time> 审议通过，<time datetime=\"2024-06-12\">2024-06-12</time> 签发</td><td><time class=\"is-eff\" datetime=\"2024-08-01\">2024-08-01</time></td><td>落实网络暴力信息预防预警、涉暴信息处置与受害用户一键防护机制</td></tr></tbody></table><p>此外，全国人大常委会<a href=\"https://www.cac.gov.cn/2012-12/29/c_133353262.htm\">《关于加强网络信息保护的决定》</a>于 <time datetime=\"2012-12-28\">2012-12-28</time> 通过并自公布日实施，是我国早期个人电子信息保护与网络身份管理的重要立法节点；早期通用顶级域名中，<code>.org</code> 传统面向非营利组织，<code>.gov</code> 面向政府部门，<code>.edu</code> 面向教育机构。</p>",
+      "keyTakeaway": "先定业务行为与主体（ICP 经营／非经营、App 提供者／分发平台、算法／AIGC、数据出境），再核对实施日期与具体义务。",
+      "pitfall": "审议通过日、签发公布日、官网刊载日与正式实施日可能均不相同，做题时务必看清题干问的是哪一个时间节点。",
+      "example": "App 上架应用商店时，App 开发者承担信息内容与个人信息处理主体责任，应用分发平台承担上架核验、巡查与违规处置责任。"
     }
   ],
   "mindmap": [
     {
-      "label": "信息安全属性",
+      "label": "信息安全五大属性",
       "target": "cia-properties",
       "children": [
         {
-          "label": "机密性、完整性、可用性",
+          "label": "核心 CIA 三元组",
           "target": "cia-properties",
           "children": [
             {
-              "label": "机密性：仅授权主体能读取",
+              "label": "机密性（Confidentiality）：仅授权主体可读｜加密、访问控制、物理隔离（防窃听与泄露）",
               "target": "cia-properties"
             },
             {
-              "label": "完整性：防止未授权篡改，校验数据是否一致",
+              "label": "完整性（Integrity）：防未授权篡改或伪造｜Hash 摘要、MAC、数字签名（防中间人改包）",
               "target": "cia-properties"
             },
             {
-              "label": "可用性：授权用户需要时能使用服务",
+              "label": "可用性（Availability）：授权主体按需正常使用｜冗余备份、负载均衡、限流（防 DDoS 与 HTTP 503）",
               "target": "cia-properties"
             }
           ]
         },
         {
-          "label": "扩展属性",
+          "label": "扩展安全属性",
           "target": "cia-properties",
           "children": [
             {
-              "label": "可控性：能管理信息的使用和传播",
+              "label": "可控性（Controllability）：管控信息传播范围与内容｜安全审计、内容过滤、日志留存",
               "target": "cia-properties"
             },
             {
-              "label": "不可否认性：能凭证据追溯收发或签署行为",
+              "label": "不可否认性（Non-repudiation）：防收发双方事后抵赖｜私钥数字签名、可信时间戳、第三方公证",
               "target": "cia-properties"
             }
           ]
@@ -97,41 +97,41 @@
       ]
     },
     {
-      "label": "四个防护层面",
+      "label": "四层防护与物理隔离",
       "target": "security-layers",
       "children": [
         {
-          "label": "从设施到业务",
+          "label": "由底向上四个层面",
           "target": "security-layers",
           "children": [
             {
-              "label": "物理安全保护机房、设备、线路和介质",
+              "label": "物理安全层：机房选址、配电 UPS、七氟丙烷洁净气体灭火与介质防盗",
               "target": "security-layers"
             },
             {
-              "label": "网络安全控制边界、互联和通信",
+              "label": "网络安全层：边界防火墙、VLAN / DMZ 分区、VPN 加密与入侵检测防御",
               "target": "security-layers"
             },
             {
-              "label": "系统安全控制账号、补丁与主机配置",
+              "label": "系统安全层：操作系统补丁加固、账号口令策略与最小权限隔离",
               "target": "security-layers"
             },
             {
-              "label": "应用和数据安全覆盖业务授权与全生命周期",
+              "label": "应用与数据安全层：防 SQL 注入 / XSS、请求级独立鉴权与全生命周期保护",
               "target": "security-layers"
             }
           ]
         },
         {
-          "label": "隔离与纵深防御",
+          "label": "跨域隔离与纵深防御",
           "target": "security-layers",
           "children": [
             {
-              "label": "网闸用于审批下的跨域交换",
+              "label": "安全隔离网闸（GAP）：断开链路层与网络层连接，经协议剥离与分时开关受控交换纯数据",
               "target": "security-layers"
             },
             {
-              "label": "把预防、检测、响应和恢复分布在不同层面",
+              "label": "离线摆渡与纵深协同：严禁混用普通 U 盘，经查杀审批后用一次性只读光盘摆渡；多层独立设防消除单点失效",
               "target": "security-layers"
             }
           ]
@@ -143,37 +143,37 @@
       "target": "risk-management",
       "children": [
         {
-          "label": "风险管理流程",
+          "label": "风险治理与业务连续性",
           "target": "risk-management",
           "children": [
             {
-              "label": "识别资产与责任人，再找威胁和脆弱性",
+              "label": "ISMS 信息安全管理体系：遵循 PDCA（策划—实施—检查—改进）闭环持续评审优化",
               "target": "risk-management"
             },
             {
-              "label": "按可能性和影响排序，复核剩余风险",
+              "label": "风险评估三要素：综合资产价值、威胁与脆弱性判定风险，采取规避、降低、转移或经批准接受",
               "target": "risk-management"
             },
             {
-              "label": "先做业务影响分析，再确定恢复目标",
+              "label": "业务影响分析（BIA）：识别关键业务中断损失，先确定 RTO 与 RPO 再编制灾备恢复计划",
               "target": "risk-management"
             }
           ]
         },
         {
-          "label": "人员控制",
+          "label": "人员控制与内控原则",
           "target": "risk-management",
           "children": [
             {
-              "label": "安全意识培训降低社会工程风险",
+              "label": "安全意识培训与防钓鱼演练：抵御冒充运维、诱骗验证码等社会工程学攻击的最有效手段",
               "target": "risk-management"
             },
             {
-              "label": "职责分离约束内部舞弊",
+              "label": "职责分离（三员分立）：系统管理员、安全管理员、安全审计员分权制衡，防单人违规并抹除日志",
               "target": "risk-management"
             },
             {
-              "label": "最小权限缩小误用范围",
+              "label": "最小权限与离岗即时回收：按岗位授予最小必要权限，转岗或离职第一时间注销回收凭证",
               "target": "risk-management"
             }
           ]
@@ -181,75 +181,65 @@
       ]
     },
     {
-      "label": "法律、施行与修订",
+      "label": "法律法规体系（人大立法）",
       "target": "compliance-basics",
       "children": [
         {
-          "label": "总体安全与网络安全",
+          "label": "总体安全与网络安全主干",
           "target": "compliance-basics",
           "children": [
             {
-              "label": "国家安全法 2015-07-01 通过并施行",
+              "label": "《国家安全法》：2015-07-01通过，2015-07-01实施｜确立总体国家安全观与网络空间主权（现行版未修订，区分1993年旧法）",
               "target": "compliance-basics"
             },
             {
-              "label": "网络安全法 2016-11-07 通过，2017-06-01 施行",
-              "target": "compliance-basics"
-            },
-            {
-              "label": "网络安全法 2025-10-28 修正，2026-01-01 施行",
+              "label": "《网络安全法》：2016-11-07通过，2017-06-01实施，2025-10-28修正（2026-01-01实施）｜确立等保制度、网络日志留存≥6个月、关基重点保护与监测应急",
               "target": "compliance-basics"
             }
           ]
         },
         {
-          "label": "数据与个人信息",
+          "label": "数据安全与个人信息保护",
           "target": "compliance-basics",
           "children": [
             {
-              "label": "数据安全法 2021-06-10 通过，2021-09-01 施行",
+              "label": "《数据安全法》：2021-06-10通过，2021-09-01实施｜建立数据分类分级保护、重要数据目录与国家核心数据严管制度",
               "target": "compliance-basics"
             },
             {
-              "label": "个人信息保护法 2021-08-20 通过，2021-11-01 施行",
+              "label": "《个人信息保护法》：2021-08-20通过，2021-11-01实施｜规范处理合法事由、事前显著告知、敏感个人信息严管与跨境提供条件",
               "target": "compliance-basics"
             },
             {
-              "label": "个人信息处理核对合法事由、敏感信息和出境条件",
+              "label": "《关于加强网络信息保护的决定》：2012-12-28通过，2012-12-28实施｜全国人大常委会早期电子信息保护与网络实名立法节点",
+              "target": "online-governance-laws"
+            }
+          ]
+        },
+        {
+          "label": "国家秘密与密码分类管理",
+          "target": "compliance-basics",
+          "children": [
+            {
+              "label": "《保守国家秘密法》：1988-09-05通过，1989-05-01实施，2010-04-29首次修订（2010-10-01实施），2024-02-27二次修订（2024-05-01实施）｜国家秘密分秘密、机密、绝密三级，规范定密权限与涉密系统载体",
+              "target": "compliance-basics"
+            },
+            {
+              "label": "《密码法》：2019-10-26通过，2020-01-01实施｜核心密码与普通密码保护国家秘密，商用密码保护不属于国家秘密的信息",
               "target": "compliance-basics"
             }
           ]
         },
         {
-          "label": "密码、保密与电子交易",
+          "label": "电子签名与电子商务规范",
           "target": "compliance-basics",
           "children": [
             {
-              "label": "密码法 2019-10-26 通过，2020-01-01 施行",
+              "label": "《电子签名法》：2004-08-28通过，2005-04-01实施，2015-04-24首次修正，2019-04-23二次修正｜两次修正均自公布日实施；规定数据电文效力与可靠电子签名",
               "target": "compliance-basics"
             },
             {
-              "label": "核心密码和普通密码保护国家秘密，商用密码保护非国家秘密信息",
-              "target": "compliance-basics"
-            },
-            {
-              "label": "保守国家秘密法 1988-09-05 通过，1989-05-01 施行",
-              "target": "compliance-basics"
-            },
-            {
-              "label": "保守国家秘密法 2010-04-29 与 2024-02-27 修订，分别于同年 10-01 和 05-01 施行",
-              "target": "compliance-basics"
-            },
-            {
-              "label": "电子签名法 2004-08-28 通过，2005-04-01 施行",
-              "target": "compliance-basics"
-            },
-            {
-              "label": "电子签名法 2015-04-24 与 2019-04-23 修正",
-              "target": "compliance-basics"
-            },
-            {
-              "label": "电子商务法 2018-08-31 通过，2019-01-01 施行",
+              "label": "《电子商务法》：2018-08-31通过，2019-01-01实施｜压实电商平台网络安全保障责任与交易用户信息保护义务",
               "target": "compliance-basics"
             }
           ]
@@ -257,150 +247,170 @@
       ]
     },
     {
-      "label": "等保与行业制度",
+      "label": "行政法规与行业安全规章",
       "target": "compliance-laws",
       "children": [
         {
-          "label": "等保对象与建设",
+          "label": "国务院行政法规（条例）",
           "target": "compliance-laws",
           "children": [
             {
-              "label": "定级 → 备案 → 建设整改 → 等级测评 → 运行维护",
+              "label": "《计算机信息系统安全保护条例》：1994-02-18发布，1994-02-18实施，2011-01-08修订｜确立计算机信息系统安全等级保护制度",
               "target": "compliance-laws"
             },
             {
-              "label": "业务信息与系统服务分别判级，取较高结果",
+              "label": "《商用密码管理条例》：1999-10-07发布，1999-10-07实施，2023-04-14修订通过（2023-07-01实施）｜覆盖商密检测认证、电子认证、应用与进出口管理",
               "target": "compliance-laws"
             },
             {
-              "label": "GB/T 22240 看定级，22239 看基本要求，28448 看测评要求",
+              "label": "《互联网信息服务管理办法》：2000-09-20通过，2000-09-25实施，2011-01-08修订｜区分经营性ICP许可制度与非经营性备案制度",
+              "target": "online-governance-laws"
+            },
+            {
+              "label": "《关键信息基础设施安全保护条例》：2021-04-27通过，2021-09-01实施｜主要负责人负总责，每年至少1次安全检测与风险评估；治安处罚5年禁业、刑罚终身禁业",
               "target": "compliance-laws"
             },
             {
-              "label": "相关网络日志至少保存六个月",
-              "target": "compliance-laws"
-            },
-            {
-              "label": "按 2007 年管理办法，三级至少每年一次、四级至少每半年一次测评",
+              "label": "《网络数据安全管理条例》：2024-08-30通过，2025-01-01实施｜细化个人信息、重要数据目录与网络数据跨境安全管理",
               "target": "compliance-laws"
             }
           ]
         },
         {
-          "label": "保护能力分级",
+          "label": "审查、密评、漏洞与事件规章",
           "target": "compliance-laws",
           "children": [
             {
-              "label": "GB 17859 一级用户自主保护、二级系统审计",
+              "label": "《信息安全等级保护管理办法》：2007-06-22签发，2007-06-22实施｜明确二级以上30日内备案，三级每年至少1次、四级每半年至少1次测评",
               "target": "compliance-laws"
             },
             {
-              "label": "三级安全标记、四级结构化保护、五级访问验证保护",
+              "label": "《互联网域名管理办法》：2017-08-16通过，2017-11-01实施｜域名机构遇安全事件须在24小时内向电信管理机构报告",
+              "target": "compliance-laws"
+            },
+            {
+              "label": "《网络产品安全漏洞管理规定》：2021-07-12印发，2021-09-01实施｜产品提供者获知漏洞后立即验证修补并在2日内报送",
+              "target": "compliance-laws"
+            },
+            {
+              "label": "《网络安全审查办法》：2021-11-16审议通过，2022-02-15实施｜废止2020年版；关基采购及掌握超100万用户信息赴国外上市须申报审查",
+              "target": "compliance-laws"
+            },
+            {
+              "label": "《商用密码应用安全性评估管理办法》：2023-09-11审议通过，2023-11-01实施｜规范重要网络与信息系统商密应用安全性评估（密评）",
+              "target": "compliance-laws"
+            },
+            {
+              "label": "《人脸识别技术应用安全管理办法》：2024-09-30审议通过，2025-06-01实施｜非唯一验证原则、单独同意、私密空间禁装；存储达10万人向省级网信部门备案",
+              "target": "compliance-laws"
+            },
+            {
+              "label": "《国家网络安全事件报告管理办法》：2025-09-11成文，2025-11-01实施｜较大以上事件按运营主体与级别限时上报主管部门",
               "target": "compliance-laws"
             }
           ]
         },
         {
-          "label": "关基、数据与密码",
-          "target": "compliance-laws",
+          "label": "平台生态、算法AIGC与数据出境",
+          "target": "online-governance-laws",
           "children": [
             {
-              "label": "关基保护条例 2021-09-01 施行，每年至少一次检测和风险评估",
-              "target": "compliance-laws"
+              "label": "《移动互联网应用程序信息服务管理规定》：2016-06-28发布，2016-08-01实施，2022-06-14修订（2022-08-01实施）｜分别界定App提供者与分发平台责任",
+              "target": "online-governance-laws"
             },
             {
-              "label": "商用密码管理条例修订版 2023-07-01 施行",
-              "target": "compliance-laws"
+              "label": "《网络信息内容生态治理规定》：2019-12-15签发，2020-03-01实施｜压实内容生产者、服务平台与使用者网络生态治理责任",
+              "target": "online-governance-laws"
             },
             {
-              "label": "商密应用安全性评估管理办法 2023-11-01 施行",
-              "target": "compliance-laws"
+              "label": "《互联网信息服务算法推荐管理规定》：2021-11-16审议通过，2022-03-01实施｜保障用户算法知情权、不针对个人特征选项及关闭权",
+              "target": "online-governance-laws"
             },
             {
-              "label": "网络数据安全管理条例 2025-01-01 施行",
-              "target": "compliance-laws"
-            }
-          ]
-        },
-        {
-          "label": "采购审查、漏洞与报告",
-          "target": "compliance-laws",
-          "children": [
-            {
-              "label": "网络安全审查办法 2022-02-15 施行，审查国家安全风险",
-              "target": "compliance-laws"
+              "label": "《互联网用户账号信息管理规定》：2022-06-09审议通过，2022-08-01实施｜规范真实身份核验、账号注册使用与IP属地展示",
+              "target": "online-governance-laws"
             },
             {
-              "label": "列入目录的相关产品按要求完成安全认证或检测",
-              "target": "compliance-laws"
+              "label": "《数据出境安全评估办法》：2022-05-19审议通过，2022-09-01实施｜规定重要数据及达阈值个人信息出境的安全评估程序",
+              "target": "online-governance-laws"
             },
             {
-              "label": "网络产品提供者按规定在两日内报送漏洞信息",
-              "target": "compliance-laws"
+              "label": "《互联网弹窗信息推送服务管理规定》：2022-09-09发布，2022-09-30实施｜规范弹窗推送内容管理、身份标识与一键关闭",
+              "target": "online-governance-laws"
             },
             {
-              "label": "网络安全事件按主体与事件等级确定报告对象和时限",
-              "target": "compliance-laws"
+              "label": "《生成式人工智能服务管理暂行办法》：2023-05-23审议通过，2023-08-15实施｜规范面向境内公众提供生成式AI服务的安全合规",
+              "target": "online-governance-laws"
+            },
+            {
+              "label": "《促进和规范数据跨境流动规定》：2024-03-22公布，2024-03-22实施｜明确免予申报豁免场景，衔接安全评估、标准合同与认证",
+              "target": "online-governance-laws"
+            },
+            {
+              "label": "《互联网政务应用安全管理规定》：2024-05-15发布，2024-07-01实施｜规范政务应用集约开办、建设安全、数据防护与应急",
+              "target": "online-governance-laws"
+            },
+            {
+              "label": "《网络暴力信息治理规定》：2023-12-25审议通过，2024-08-01实施｜建立网暴信息识别预警、处置与受害用户一键防护机制",
+              "target": "online-governance-laws"
             }
           ]
         }
       ]
     },
     {
-      "label": "服务、平台与数据出境",
-      "target": "online-governance-laws",
+      "label": "等级保护分级与逐级特点",
+      "target": "compliance-laws",
       "children": [
         {
-          "label": "互联网服务和内容",
-          "target": "online-governance-laws",
+          "label": "GB 17859 五级能力（逐级新增特点）",
+          "target": "compliance-laws",
           "children": [
             {
-              "label": "经营性互联网信息服务实行许可，非经营性实行备案",
-              "target": "online-governance-laws"
+              "label": "一级【用户自主保护级】：基线起点 隔离用户与数据，具备身份鉴别与自主访问控制（DAC），用户自主设定名下资源访问权｜一般损公民/法人权益（不损国安与公益） · 自主保护 · 无需备案（参考 TCSEC C1）",
+              "target": "compliance-laws"
             },
             {
-              "label": "内容生态治理规定 2020-03-01 施行，落实平台主体责任",
-              "target": "online-governance-laws"
+              "label": "二级【系统审计保护级】：较一级新增 安全审计跟踪机制（操作追责到个人）+ 客体重用保护（清除释放空间残余信息），细化 DAC 粒度至单用户｜严重损私益或一般损社会秩序/公共利益 · 指导保护 · 新增30日内定级备案（参考 TCSEC C2）",
+              "target": "compliance-laws"
             },
             {
-              "label": "弹窗推送规定 2022-09-30 施行，网暴治理规定 2024-08-01 施行",
-              "target": "online-governance-laws"
+              "label": "三级【安全标记保护级】：较二级新增 主客体敏感度安全标记 + 强制访问控制（MAC，由系统按标记强制裁决读写）+ 导出数据安全标记关联｜特别严重损私益、严重损公益或一般损国家安全 · 监督保护 · 新增每年至少1次测评（参考 TCSEC B1）",
+              "target": "compliance-laws"
+            },
+            {
+              "label": "四级【结构化保护级】：较三级新增 TCB 结构化分层设计（区分关键与非关键元素）+ DAC与MAC扩展至全部主体与客体 + 隐蔽信道分析与抗渗透｜特别严重损公益或严重损国家安全 · 强制保护 · 每半年至少1次测评，等保2.0要求应用全环节动态可信验证（参考 TCSEC B2）",
+              "target": "compliance-laws"
+            },
+            {
+              "label": "五级【访问验证保护级】：较四级新增 访问监控器机制（TCB 极小化、抗篡改、每次访问必调用不可旁路、可严格验证）+ 专职安全员与故障后不降级可信恢复｜特别严重损害国家安全 · 专控保护 · 国家指定专门部门监督检查（参考 TCSEC B3/A1）",
+              "target": "compliance-laws"
             }
           ]
         },
         {
-          "label": "账号、算法与政务",
-          "target": "online-governance-laws",
+          "label": "定级流程与配套国家标准",
+          "target": "compliance-laws",
           "children": [
             {
-              "label": "算法推荐规定 2022-03-01 施行，保护知情权与选择权",
-              "target": "online-governance-laws"
+              "label": "五步工作流：定级（业务信息安全与系统服务安全分别判级取较高者） → 备案 → 建设整改 → 等级测评 → 运行维护",
+              "target": "compliance-laws"
             },
             {
-              "label": "应用程序新版规定与账号信息规定均于 2022-08-01 施行",
-              "target": "online-governance-laws"
+              "label": "《GB 17859-1999》：1999-09-13发布，2001-01-01实施｜强制性国标，确立计算机信息系统安全保护能力五级划分准则",
+              "target": "compliance-laws"
             },
             {
-              "label": "生成式人工智能暂行办法 2023-08-15 施行，主要覆盖向境内公众提供的服务",
-              "target": "online-governance-laws"
+              "label": "《GB/T 22239-2019》：2019-05-10发布，2019-12-01实施｜推荐性国标（等保2.0基本要求），含安全通用要求及云/移/物/工控扩展要求",
+              "target": "compliance-laws"
             },
             {
-              "label": "政务应用规定 2024-07-01 施行，覆盖开办、建设和应急",
-              "target": "online-governance-laws"
-            }
-          ]
-        },
-        {
-          "label": "数据出境规则",
-          "target": "online-governance-laws",
-          "children": [
-            {
-              "label": "安全评估办法 2022-09-01 施行",
-              "target": "online-governance-laws"
+              "label": "《GB/T 28448-2019》：2019-05-10发布，2019-12-01实施｜推荐性国标（等保2.0测评要求），规定单项测评、单元测评与整体评价",
+              "target": "compliance-laws"
             },
             {
-              "label": "跨境流动规定 2024-03-22 施行，按数据类别、主体和场景判断",
-              "target": "online-governance-laws"
+              "label": "《GB/T 22240-2020》：2020-04-28发布，2020-11-01实施｜推荐性国标（定级指南），规范定级对象识别、侵害客体与损害程度判定",
+              "target": "compliance-laws"
             }
           ]
         }

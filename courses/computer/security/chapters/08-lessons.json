@@ -1,81 +1,81 @@
 {
   "title": "防火墙技术原理与应用",
-  "subtitle": "防火墙分类、工作模式与监控指标 · 报文路径与连接状态 · 本机、网关与 ACL 命令示例",
+  "subtitle": "四大防火墙原理配图 · iptables 四表五链与动态流量路径 · 完整带注释 iptables 配置实战 · DMZ 屏蔽子网",
   "sections": [
     {
       "id": "firewall-tech",
-      "title": "防火墙分类、工作模式与监控指标",
-      "summary": "对比包过滤、状态检测与应用代理防火墙的层级与效率差异，掌握透明/路由/NAT 模式及核心局限。",
-      "bodyHtml": "<p><strong>防火墙（Firewall）</strong>部署在不同信任级别的网络边界，按预设安全策略过滤进出流量。应用层代理可以检查更多协议语义，实际安全性和吞吐取决于配置、流量及检测能力。</p><table><thead><tr><th>防火墙类型</th><th>工作层次</th><th>核心机制</th><th>优缺点</th></tr></thead><tbody><tr><td><strong>包过滤防火墙</strong></td><td>网络层 / 传输层</td><td>依据五元组（源/目的 IP、源/目的端口、协议）逐包静态匹配 ACL</td><td>速度快、对应用透明；但无法识别连接状态与应用层恶意载荷</td></tr><tr><td><strong>状态检测防火墙</strong></td><td>网络层至传输层（维护会话表）</td><td>动态跟踪 TCP/UDP 会话连接表（conn 表），只放行合法会话的后续包</td><td>兼顾高性能与较高安全性，是现代企业防火墙的主流基础架构</td></tr><tr><td><strong>应用代理防火墙</strong></td><td>应用层</td><td>作为中间代理彻底截断内外网直接连接，深度检查 HTTP/FTP 等应用协议内容</td><td>可代理、检查支持的协议，但需考虑兼容性与处理开销</td></tr></tbody></table><ul><li><strong>三种典型部署模式</strong>：<strong>路由模式</strong>（接口配不同网段 IP，充当三层路由器）、<strong>透明/网桥模式</strong>（无需更改原有 IP 规划，像二层交换机一样串入网络）、<strong>NAT 模式</strong>（隐藏内网私有 IP 并解决公网 IP 短缺）。</li><li><strong>防火墙日常监控指标</strong>：CPU 利用率、吞吐率、<strong>并发连接表（conn 表）使用率</strong>、主备故障切换（HA）状态；测试防火墙策略时需核验非业务端口是否处于关闭/阻断状态。</li><li><strong>防火墙的固有局限</strong>：无法防御<strong>绕过防火墙</strong>的途径（如内网插 U 盘、私接无线热点），难以防范来自<strong>内部合法用户</strong>的违规操作，传统网络层防火墙也无法彻底查杀加密流量或复杂 Web 应用层逻辑漏洞。</li></ul><p>包过滤依据地址、端口、协议与方向处理流量；状态检测把连接状态纳入决策；代理在应用层代表一方与另一方建立独立连接。NAT 改写地址或端口，策略仍由访问控制规则决定。iptables 须分清 INPUT、OUTPUT、FORWARD 与首条匹配，验证规则要同时检查访问方向、回流和默认动作。</p><h4>规则匹配方式与边界</h4><p>包过滤判断每个数据包的协议、地址、端口等字段，状态检测还维护会话与关联流量，应用代理在两段连接中转并理解应用协议。下一代防火墙常将应用识别、用户策略和 IPS 等集成，识别加密内容时依赖实际的解密授权与部署方式。静态规则按设备实现检查实际顺序与默认动作。</p><h4>策略与设备验收</h4><p>按区、业务方向和具体服务定义准入，专门配置管理流量、出站规则和日志，检查重叠、遮蔽与过期规则。用业务高峰的吞吐、并发连接数、新建连接率、时延来验证性能，开启实际使用的检测功能后再测。地址转换的作用是改写地址或端口，是否放行仍由访问策略和设备行为决定。</p>",
-      "keyTakeaway": "以防火墙自身为参照：本机收 INPUT，本机发 OUTPUT，路由转发双向走 FORWARD。首包通常匹配目的端口与 NEW，其余按连接状态判断。",
-      "pitfall": "INPUT/OUTPUT 不用于单纯经过路由网关的报文。--sport 443 只能说明报文的源端口，还应检查是否属于已放行的连接。",
-      "example": "外部客户端以 53012 访问本机 443。INPUT 匹配 53012 → 443 的新连接；OUTPUT 匹配 443 → 53012 的已跟踪响应。服务器若部署在网关之后，两者均经过 FORWARD，只是进出接口交换。"
+      "title": "四大防火墙原理配图、部署模式与监控指标",
+      "summary": "逐一图解包过滤、状态检测、应用代理与下一代防火墙的工作层次与机理，掌握路由/透明/NAT 部署模式。",
+      "bodyHtml": "<p><strong>防火墙（Firewall）</strong>部署在不同信任级别的网络边界，按安全策略控制跨区流量。从传统网络层包过滤到现代下一代防火墙，解析深度与安全能力逐级提升，同时转发与计算开销也相应增加。</p><h4>四种核心防火墙原理详解与架构配图</h4><div class=\"scan-list\"><article class=\"scan-card\"><div class=\"scan-card-head\"><h5>1. 包过滤防火墙（Packet Filtering Firewall）</h5><span class=\"scan-flag\">网络层 + 传输层（3–4 层）· 无状态静态 ACL</span></div><p>仅读取每个数据包的 IP 与 TCP/UDP 首部<strong>五元组</strong>（源 IP、目的 IP、协议、源端口、目的端口），逐条匹配静态 ACL 规则决定放行或丢弃。<strong>不维护连接状态、不解析应用层正文内容</strong>。</p><div class=\"scan-diagram\"><svg viewBox=\"0 0 640 134\" role=\"img\" aria-label=\"包过滤防火墙工作机制示意图\"><defs><marker id=\"arr-fw1-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--accent)\"/></marker><marker id=\"arr-fw1-e\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--error)\"/></marker></defs><rect x=\"12\" y=\"34\" width=\"132\" height=\"66\" rx=\"9\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><text x=\"78\" y=\"60\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12\" font-weight=\"700\">入站 IP/TCP 包</text><text x=\"78\" y=\"80\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.5\">只看报头五元组</text><line x1=\"144\" y1=\"67\" x2=\"188\" y2=\"67\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#arr-fw1-a)\"/><rect x=\"192\" y=\"14\" width=\"246\" height=\"106\" rx=\"10\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\" stroke-width=\"1.8\"/><text x=\"315\" y=\"36\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12.5\" font-weight=\"700\">静态 ACL 规则表（逐包首条匹配）</text><rect x=\"206\" y=\"46\" width=\"218\" height=\"26\" rx=\"5\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><text x=\"315\" y=\"63\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.8\" font-family=\"var(--font-number)\">#1 permit tcp any → 10.0.0.8:443</text><rect x=\"206\" y=\"78\" width=\"218\" height=\"26\" rx=\"5\" fill=\"var(--error-soft)\" stroke=\"var(--error-line)\"/><text x=\"315\" y=\"95\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"10.8\" font-family=\"var(--font-number)\">#2 deny ip any → any（默认拒绝）</text><line x1=\"438\" y1=\"54\" x2=\"490\" y2=\"44\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#arr-fw1-a)\"/><rect x=\"494\" y=\"22\" width=\"132\" height=\"38\" rx=\"8\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"560\" y=\"45\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"11.5\" font-weight=\"700\">✓ 匹配放行转发</text><line x1=\"438\" y1=\"84\" x2=\"490\" y2=\"94\" stroke=\"var(--error)\" stroke-width=\"2\" stroke-dasharray=\"4 3\" marker-end=\"url(#arr-fw1-e)\"/><rect x=\"494\" y=\"74\" width=\"132\" height=\"38\" rx=\"8\" fill=\"var(--error-soft)\" stroke=\"var(--error-line)\"/><text x=\"560\" y=\"97\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"11.5\" font-weight=\"700\">× 不匹配直接丢弃</text></svg></div><div class=\"scan-meta\"><div><strong>优点：</strong>结构简单、转发速度极快、对应用透明、成本低（路由器自带 ACL 即属此类）。</div><div><strong>局限：</strong>不记录会话上下文（难防伪造源端口/孤立 ACK），完全看不见应用层 SQL 注入或病毒正文。</div></div></article><article class=\"scan-card is-featured\"><div class=\"scan-card-head\"><h5>2. 状态检测防火墙（Stateful Inspection Firewall）</h5><span class=\"scan-flag\">网络层至传输层 + 动态连接状态表（主流基础）</span></div><p>在包过滤基础上引入<strong>动态会话状态表（Connection / State Table，如 Linux conntrack）</strong>：仅对新连接<strong>首包（NEW）</strong>查策略表并登记五元组与序号状态；合法会话的双向后续包及回包（<strong>ESTABLISHED</strong>）直接查状态表高速放行，无记录的伪造回包直接拦截。</p><div class=\"scan-diagram\"><svg viewBox=\"0 0 640 156\" role=\"img\" aria-label=\"状态检测防火墙连接状态表工作示意图\"><defs><marker id=\"arr-fw2-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--accent)\"/></marker><marker id=\"arr-fw2-w\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--warning)\"/></marker><marker id=\"arr-fw2-e\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--error)\"/></marker></defs><rect x=\"12\" y=\"20\" width=\"122\" height=\"116\" rx=\"9\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><text x=\"73\" y=\"48\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12\" font-weight=\"700\">客户端</text><text x=\"73\" y=\"72\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.5\">192.168.1.5:53012</text><text x=\"73\" y=\"108\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.5\" font-weight=\"650\">发起 SYN 首包</text><rect x=\"186\" y=\"12\" width=\"268\" height=\"132\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--accent)\" stroke-width=\"1.8\"/><text x=\"320\" y=\"33\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12.5\" font-weight=\"700\">状态检测引擎 + 动态连接表 (conntrack)</text><rect x=\"198\" y=\"42\" width=\"244\" height=\"46\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"320\" y=\"60\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.5\" font-family=\"var(--font-number)\">192.168.1.5:53012 ⇄ 10.0.0.8:443 [ESTABLISHED]</text><text x=\"320\" y=\"78\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.2\" font-weight=\"650\">✓ 首包查策略入表 · 回包命中状态表快速放行</text><rect x=\"198\" y=\"96\" width=\"244\" height=\"36\" rx=\"7\" fill=\"var(--error-soft)\" stroke=\"var(--error-line)\"/><text x=\"320\" y=\"118\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"10.5\" font-weight=\"660\">× 外部伪造孤立 ACK / 非法回包（无状态项→DROP）</text><rect x=\"506\" y=\"20\" width=\"122\" height=\"116\" rx=\"9\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><text x=\"567\" y=\"48\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12\" font-weight=\"700\">Web 服务器</text><text x=\"567\" y=\"72\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.5\">10.0.0.8:443</text><text x=\"567\" y=\"108\" text-anchor=\"middle\" fill=\"var(--warning)\" font-size=\"10.5\" font-weight=\"650\">回复 SYN/ACK</text><line x1=\"134\" y1=\"56\" x2=\"182\" y2=\"56\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#arr-fw2-a)\"/><line x1=\"454\" y1=\"56\" x2=\"502\" y2=\"56\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#arr-fw2-a)\"/><line x1=\"506\" y1=\"84\" x2=\"458\" y2=\"84\" stroke=\"var(--warning)\" stroke-width=\"2\" marker-end=\"url(#arr-fw2-w)\"/><line x1=\"186\" y1=\"84\" x2=\"138\" y2=\"84\" stroke=\"var(--warning)\" stroke-width=\"2\" marker-end=\"url(#arr-fw2-w)\"/></svg></div><div class=\"scan-meta\"><div><strong>优点：</strong>兼顾高性能与较高安全性，支持 FTP 主动/被动等关联连接（<code>RELATED</code>），是现代防火墙核心底座。</div><div><strong>局限：</strong>需关注并发连接表（conn 表）满载风险（SYN Flood 攻击目标）；单靠状态表仍不深度解析加密应用正文。</div></div></article><article class=\"scan-card\"><div class=\"scan-card-head\"><h5>3. 应用代理防火墙（Application Proxy / Gateway）</h5><span class=\"scan-flag\">应用层（第 7 层）· 彻底截断内外网直连</span></div><p>充当中间代理，把一次通信<strong>拆成完全独立的两段连接</strong>（客户端 ↔ 代理 ↔ 目标服务器）。代理重组应用层报文，逐项审查 HTTP URL、FTP 指令、SMTP 附件或恶意命令，确认合规后再代为向后端发起新连接。</p><div class=\"scan-diagram\"><svg viewBox=\"0 0 640 144\" role=\"img\" aria-label=\"应用代理防火墙双连接隔离与内容审查示意图\"><defs><marker id=\"arr-fw3-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--accent)\"/></marker><marker id=\"arr-fw3-w\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--warning)\"/></marker></defs><rect x=\"12\" y=\"26\" width=\"122\" height=\"92\" rx=\"9\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><text x=\"73\" y=\"58\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12.5\" font-weight=\"700\">外部客户端</text><text x=\"73\" y=\"82\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.5\">只与代理建连</text><text x=\"73\" y=\"100\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\">看不到内网真实 IP</text><line x1=\"134\" y1=\"58\" x2=\"206\" y2=\"58\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#arr-fw3-a)\"/><line x1=\"210\" y1=\"86\" x2=\"138\" y2=\"86\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#arr-fw3-a)\"/><text x=\"172\" y=\"50\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10\" font-weight=\"660\">连接 1 (TCP)</text><rect x=\"212\" y=\"14\" width=\"216\" height=\"116\" rx=\"11\" fill=\"var(--warning-soft)\" stroke=\"var(--warning)\" stroke-width=\"1.8\"/><text x=\"320\" y=\"38\" text-anchor=\"middle\" fill=\"var(--warning)\" font-size=\"12.5\" font-weight=\"700\">应用代理防火墙（第 7 层）</text><rect x=\"226\" y=\"48\" width=\"188\" height=\"34\" rx=\"6\" fill=\"var(--surface)\" stroke=\"var(--warning)\"/><text x=\"320\" y=\"69\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"660\">深度解析 HTTP / FTP / SMTP 语义</text><text x=\"320\" y=\"102\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.5\">彻底阻断内外网直接 TCP 连通</text><text x=\"320\" y=\"118\" text-anchor=\"middle\" fill=\"var(--warning)\" font-size=\"10.2\" font-weight=\"650\">隐藏内网结构 · 支持内容过滤审计</text><line x1=\"428\" y1=\"58\" x2=\"500\" y2=\"58\" stroke=\"var(--warning)\" stroke-width=\"2\" marker-end=\"url(#arr-fw3-w)\"/><line x1=\"504\" y1=\"86\" x2=\"432\" y2=\"86\" stroke=\"var(--warning)\" stroke-width=\"2\" marker-end=\"url(#arr-fw3-w)\"/><text x=\"466\" y=\"50\" text-anchor=\"middle\" fill=\"var(--warning)\" font-size=\"10\" font-weight=\"660\">连接 2 (独立)</text><rect x=\"506\" y=\"26\" width=\"122\" height=\"92\" rx=\"9\" fill=\"var(--surface-subtle)\" stroke=\"var(--accent-line)\"/><text x=\"567\" y=\"58\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12.5\" font-weight=\"700\">内网服务器</text><text x=\"567\" y=\"82\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.5\">只接收代理转发的</text><text x=\"567\" y=\"100\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.5\" font-weight=\"650\">安全合规请求</text></svg></div><div class=\"scan-meta\"><div><strong>优点：</strong>安全性高，能理解应用层语义、彻底隐藏内部拓扑、支持细粒度命令过滤与内容审计。</div><div><strong>局限：</strong>吞吐性能较低、延迟增加，且必须为每种应用协议开发对应的代理模块，新协议兼容性较差。</div></div></article><article class=\"scan-card\"><div class=\"scan-card-head\"><h5>4. 下一代防火墙（NGFW）与 Web 应用防火墙（WAF）</h5><span class=\"scan-flag\">全栈深度检测（3–7 层融合）· 应用与身份感知</span></div><p><strong>NGFW</strong> 在状态检测基础上集成<strong>深度包检测（DPI）</strong>、<strong>应用识别（App-ID，不依赖端口号即可识别微信/SSH 隧道）</strong>、<strong>用户身份联动（User-ID）</strong>以及内置 <strong>IPS / 反病毒 / 授权 TLS 解密</strong>；<strong>WAF</strong> 则专注于 HTTP/HTTPS 第 7 层，精准阻断 SQL 注入、XSS、CSRF、CC 攻击与 API 滥用。</p><div class=\"scan-diagram\"><svg viewBox=\"0 0 640 132\" role=\"img\" aria-label=\"下一代防火墙NGFW多引擎流水线检测图\"><defs><marker id=\"arr-fw4-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--accent)\"/></marker></defs><rect x=\"12\" y=\"34\" width=\"96\" height=\"64\" rx=\"9\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><text x=\"60\" y=\"62\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11.8\" font-weight=\"700\">混合业务流量</text><text x=\"60\" y=\"80\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\">含加密 TLS</text><line x1=\"108\" y1=\"66\" x2=\"128\" y2=\"66\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#arr-fw4-a)\"/><rect x=\"132\" y=\"14\" width=\"382\" height=\"104\" rx=\"11\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\" stroke-width=\"1.8\"/><text x=\"323\" y=\"34\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12.5\" font-weight=\"700\">NGFW 单通多引擎深度检测流水线</text><rect x=\"144\" y=\"46\" width=\"82\" height=\"58\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"185\" y=\"71\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"680\">状态检测</text><text x=\"185\" y=\"90\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"9.8\">3–4 层会话</text><rect x=\"236\" y=\"46\" width=\"84\" height=\"58\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"278\" y=\"71\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"680\">App/User ID</text><text x=\"278\" y=\"90\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"9.8\">应用+身份策略</text><rect x=\"330\" y=\"46\" width=\"82\" height=\"58\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--warning)\"/><text x=\"371\" y=\"71\" text-anchor=\"middle\" fill=\"var(--warning)\" font-size=\"11\" font-weight=\"680\">DPI / IPS</text><text x=\"371\" y=\"90\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"9.8\">漏洞与恶意码</text><rect x=\"422\" y=\"46\" width=\"80\" height=\"58\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"462\" y=\"71\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"11\" font-weight=\"680\">WAF/威胁情报</text><text x=\"462\" y=\"90\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"9.8\">防 SQLi / XSS</text><line x1=\"514\" y1=\"66\" x2=\"534\" y2=\"66\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#arr-fw4-a)\"/><rect x=\"538\" y=\"34\" width=\"90\" height=\"64\" rx=\"9\" fill=\"var(--surface-subtle)\" stroke=\"var(--accent)\"/><text x=\"583\" y=\"62\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"11.8\" font-weight=\"700\">净化放行</text><text x=\"583\" y=\"80\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\">或实时阻断</text></svg></div><div class=\"scan-meta\"><div><strong>核心优势：</strong>打破「端口即应用」局限，即使恶意程序改走 443 端口也能按特征与用户身份精准管控。</div><div><strong>验收要点：</strong>评估 NGFW 性能必须在<strong>开启真实 IPS/DPI/解密模块后</strong>实测吞吐率、新建连接速率与延迟。</div></div></article></div><h4>三种部署模式、监控指标与固有局限</h4><ul><li><strong>路由模式</strong>：接口配不同网段 IP，防火墙直接充当三层路由器转发跨网段流量。</li><li><strong>透明／网桥模式</strong>：接口不配业务三层 IP，像二层交换机一样直接串入现有链路，<strong>无需修改原有 IP 地址规划与路由</strong>即可平滑上线。</li><li><strong>NAT／NAPT 模式</strong>：改写源或目的 IP（静态一对一 NAT、地址池动态 NAT、复用端口的 NAPT/PAT），既隐藏内网私有拓扑又缓解 IPv4 地址短缺（注意：<strong>NAT 仅负责改写地址，是否放行仍由安全过滤策略决定</strong>）。</li><li><strong>日常监控指标与固有局限</strong>：重点监控 CPU 利用率、吞吐率、<strong>并发连接表（conn 表）使用率</strong>与双机热备（HA）状态。防火墙无法防御<strong>绕过边界</strong>的途径（如内网插 U 盘、私接手机热点）及<strong>内部合法人员</strong>的违规越权。</li></ul>",
+      "keyTakeaway": "包过滤看静态五元组最快但无状态；状态检测靠动态连接表兼顾效率与安全；应用代理拆成两段连接查 7 层正文；NGFW 融合应用识别、身份与 IPS；透明模式串入不改原 IP 规划。",
+      "pitfall": "① 普通无状态包过滤不解析应用层报文正文；② 动态 NAT 与 NAPT（PAT）不同，NAPT 通过复用端口号让多台内网主机共享同一公网 IP；③ 透明模式不需要修改原有局域网 IP 与路由。",
+      "example": "企业希望在不改动原有局域网 IP 规划与路由表的前提下直接串入一台边界防火墙，应选择「透明（网桥）模式」。"
     },
     {
       "id": "firewall-packet-flow",
-      "title": "报文路径与连接状态",
-      "summary": "以防火墙本机为参照区分首包与回包。",
-      "bodyHtml": "<h4>先确定报文走哪条链</h4><p><strong>以运行防火墙的这台机器为参照。</strong>外部报文先进入 <code>PREROUTING</code>，再做路由判断。目的地是本机则经过 <code>filter/INPUT</code>；目的地在其他网段且允许路由转发则经过 <code>filter/FORWARD</code>。本机进程产生的报文经过 <code>filter/OUTPUT</code>。转发和本机出站报文随后可经过 <code>POSTROUTING</code>。若在入口做 DNAT，<code>FORWARD</code> 按转换后的目的地址和端口匹配；回包也需要确实经过同一网关或同一连接跟踪域。</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">场景</th><th scope=\"col\">首包在哪条链、匹配什么</th><th scope=\"col\">回包在哪条链、怎样放行</th></tr></thead><tbody><tr><td>外部客户端 → 本机 Web／SSH</td><td><code>INPUT</code>；TCP 目的端口 80、443 或 22，按服务限制来源</td><td><code>OUTPUT</code>；识别 <code>ESTABLISHED</code>。服务端口变为源端口，客户端临时端口变为目的端口</td></tr><tr><td>本机客户端 → 外部 Web／SSH</td><td><code>OUTPUT</code>；TCP 目的端口 80、443 或 22，按服务限制目的地</td><td><code>INPUT</code>；识别 <code>ESTABLISHED</code></td></tr><tr><td>外网 → 网关后的服务器</td><td><code>FORWARD</code>；外侧接口进、内侧接口出，匹配服务器、目的端口与来源</td><td>同一条 <code>FORWARD</code>；内侧进、外侧出，匹配相反方向的 <code>ESTABLISHED</code></td></tr><tr><td>内网 → 网关外的服务</td><td><code>FORWARD</code>；内侧进、外侧出，匹配客户端网段和目标端口</td><td>同一条 <code>FORWARD</code>；外侧进、内侧出，匹配相反方向的 <code>ESTABLISHED</code></td></tr><tr><td>本机向上游 DNS 查询</td><td><code>OUTPUT</code>；UDP 或 TCP 目的端口 53，限制到指定解析器</td><td><code>INPUT</code>；匹配会话状态。回包的源端口通常是 53</td></tr><tr><td>本机 DNS 服务接收查询</td><td><code>INPUT</code>；UDP 或 TCP 目的端口 53，限制查询来源</td><td><code>OUTPUT</code>；匹配会话状态。客户端目的端口通常为临时端口</td></tr><tr><td>本机发起 / 接收 Ping</td><td>发起走 <code>OUTPUT</code>、接收走 <code>INPUT</code>；匹配 IPv4 <code>echo-request</code></td><td>分别走 <code>INPUT</code>、<code>OUTPUT</code>；匹配 <code>ESTABLISHED</code>，无状态规则需显式匹配 <code>echo-reply</code></td></tr><tr><td>本机回环</td><td>本机发送经过 <code>OUTPUT -o lo</code>，本机接收经过 <code>INPUT -i lo</code></td><td>回环通信的反向报文同样会经过这两个钩子</td></tr></tbody></table><p>记住端口如何交换。例如客户端临时端口 <code>53012</code> 访问服务器 <code>443</code>，请求是 <code>53012 → 443</code>，回包是 <code>443 → 53012</code>。端口只是匹配条件，链由报文路径决定。对端即使使用源端口 443 也不代表它在回复现有请求，因此状态防火墙应检查连接跟踪。无状态 ACL 如需双向 SMTP，可分别考虑内外发起与对应返回共四个方向，优先限制邮件服务器地址，勿把服务源端口视为已认证的会话。</p><h4>连接状态、规则顺序和默认动作</h4><p><code>NEW</code> 表示新连接或尚未观察到双向流量的连接；它可匹配 TCP 首包及其重传，也适用于 UDP。<code>ESTABLISHED</code> 对应已观察到双向流量的连接，TCP 的首个有效回复就可以匹配，后续两个方向的数据都由它承接。<code>RELATED</code> 用于与现有连接关联的独立流量，例如 ICMP 差错。<code>INVALID</code> 表示无法归入有效连接，示例先丢弃。连接表是有状态的，非对称路由、超时或未跟踪流量可能使回包无法匹配。</p><p><code>-A</code> 追加规则，<code>-I</code> 依位置插入，<code>-P</code> 设置内建链默认策略。按顺序检查，命中 <code>ACCEPT</code>、<code>DROP</code> 等终止动作就结束；未命中终止规则的内建链流量走默认策略。显式终止拒绝之后追加的允许规则不会生效。<code>-i</code> 用于入接口，<code>-o</code> 用于出接口；在过滤表中 <code>INPUT</code> 只有入接口，<code>OUTPUT</code> 只有出接口，<code>FORWARD</code> 两者都有。</p><p>延伸阅读 <a href=\"./09.html#ipsec-encapsulation\">VPN 封装与隧道</a>。</p>",
-      "keyTakeaway": "本机收 INPUT、本机发 OUTPUT、网关双向转发 FORWARD。",
-      "pitfall": "DNAT 后的转发规则匹配转换后的地址与端口。",
-      "example": "本机接受外部 HTTPS 时，首包进入 INPUT，响应经过 OUTPUT。"
+      "title": "iptables 四表五链与报文路径详解",
+      "summary": "先彻底搞清 iptables 有哪四张表、哪五条内建链及执行顺序，再精准定位首包与回包路径。",
+      "bodyHtml": "<h4>第一步：先搞清 iptables 有哪「四张表（Tables）」？</h4><p>Linux 内核的防火墙框架叫 <strong>Netfilter</strong>，<code>iptables</code> 是配置它的命令行工具。为了避免把「安全过滤」「地址转换」「改报文头」混成一锅粥，iptables 按<strong>功能职责</strong>把规则拆成了<strong>四张独立的表</strong>（在同一关卡点上，表的固定执行优先级为 <code>raw → mangle → nat → filter</code>）：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">表名（<code>-t</code> 参数）</th><th scope=\"col\">核心职责（干什么用）</th><th scope=\"col\">默认性与常见动作</th></tr></thead><tbody><tr><td><strong><code>filter</code>（过滤表 · 默认表）</strong></td><td><strong>真正的访问控制与包过滤</strong>（决定数据包放行还是拦截）。命令中省略 <code>-t</code> 时默认就是操作 <code>filter</code> 表！</td><td><strong>默认表</strong>；常用 <code>ACCEPT</code>（放行）、<code>DROP</code>（静默丢弃）、<code>REJECT</code>（拒收并回复差错）</td></tr><tr><td><strong><code>nat</code>（地址转换表）</strong></td><td>专门做<strong>网络地址与端口转换</strong>（内网共享上网 SNAT/MASQUERADE、公网映射内网服务器 DNAT）。<strong>只改地址，不管安全放行！</strong></td><td>常用 <code>SNAT</code>、<code>MASQUERADE</code>、<code>DNAT</code>、<code>REDIRECT</code></td></tr><tr><td><strong><code>mangle</code>（修改表）</strong></td><td>拆包并<strong>修改数据包头部标记</strong>（如改 TTL、TOS、打路由/QoS 标记 MARK）</td><td>常用 <code>MARK</code>、<code>TTL</code>、<code>TOS</code>（进阶流量调度用）</td></tr><tr><td><strong><code>raw</code>（原始表 · 最高优先）</strong></td><td>在连接跟踪（conntrack）介入之前决定<strong>是否跳过状态跟踪</strong>（提升超高并发性能）</td><td>常用 <code>NOTRACK</code>（绝大多数普通配置用不到）</td></tr></tbody></table><h4>第二步：再搞清有哪「五条内建链（Chains）」？</h4><p>所谓<strong>「链（Chain）」</strong>，就是数据包流经防火墙主机时必经的<strong>五个检查关卡（钩子点）</strong>。<strong>判断数据包走哪条链，唯一参照物就是「运行 iptables 的这台机器自己」</strong>：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">链名（关卡位置）</th><th scope=\"col\">什么时候会经过这条链？</th><th scope=\"col\">支持的表</th><th scope=\"col\">一句话记忆</th></tr></thead><tbody><tr><td><strong><code>PREROUTING</code></strong>（路由前）</td><td>外部数据包刚进入网卡、<strong>还没做路由判决</strong>前的第一道关口</td><td><code>raw / mangle / nat</code>（无 filter）</td><td>进门第一站：常做 <strong>DNAT</strong>（改目的 IP 映射内网）</td></tr><tr><td><strong><code>INPUT</code></strong>（入站本机）</td><td>路由判决发现<strong>目的 IP 就是防火墙本机</strong>，准备交给本机进程</td><td><code>mangle / filter</code>（无 nat）</td><td><strong>发给本机的包</strong>：保护本机 SSH / Web / DNS</td></tr><tr><td><strong><code>FORWARD</code></strong>（网关转发）</td><td>路由判决发现<strong>目的 IP 不是本机</strong>，需经由本机转发给其他网段</td><td><code>mangle / filter</code>（无 nat）</td><td><strong>路过本机的包</strong>：路由器／网关防火墙最核心的链</td></tr><tr><td><strong><code>OUTPUT</code></strong>（本机出站）</td><td>由<strong>防火墙本机进程自己产生并发出</strong>的数据包（主动外访或服务回包）</td><td><code>raw / mangle / nat / filter</code></td><td><strong>本机发出去的包</strong>：控本机外连与本机服务响应</td></tr><tr><td><strong><code>POSTROUTING</code></strong>（路由后）</td><td>数据包经过路由和过滤后、<strong>即将离开网卡发出</strong>前的最后一道关口</td><td><code>mangle / nat</code>（无 filter）</td><td>出门最后一站：常做 <strong>SNAT / MASQUERADE</strong>（改源 IP 上网）</td></tr></tbody></table><p><strong>总结成一句话</strong>：<strong>表定「功能」（过滤找 <code>filter</code>、改 IP 找 <code>nat</code>），链定「位置」（本机收找 <code>INPUT</code>、本机发找 <code>OUTPUT</code>、网关路过找 <code>FORWARD</code>，进门改目标 <code>PREROUTING</code>，出门改来源 <code>POSTROUTING</code>）！</strong>若在 <code>nat/PREROUTING</code> 做了 DNAT，后续 <code>filter/FORWARD</code> 匹配的是<strong>转换后的真实内网地址与端口</strong>。下方全宽交互图解可动态演示四条完整流量路径。</p><h4>第三步：首包与回包走哪条链、匹配什么状态？</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">业务场景</th><th scope=\"col\">首包在哪条链、匹配什么</th><th scope=\"col\">回包在哪条链、怎样放行</th></tr></thead><tbody><tr><td>外部客户端 → 本机 Web／SSH</td><td><code>filter/INPUT</code>；匹配目的端口 80/443/22 与 <code>NEW</code>，按需限来源</td><td><code>filter/OUTPUT</code>；匹配 <code>ESTABLISHED</code>（端口对调：服务端口变为源端口）</td></tr><tr><td>本机客户端 → 外部 Web／SSH</td><td><code>filter/OUTPUT</code>；匹配目的端口 80/443/22 与 <code>NEW</code></td><td><code>filter/INPUT</code>；匹配 <code>ESTABLISHED</code></td></tr><tr><td>外网 → 网关后的内网服务器</td><td><code>filter/FORWARD</code>；外网卡进、内网卡出（<code>-i eth0 -o eth1</code>），匹配服务器 IP、目的端口与 <code>NEW</code></td><td>同一条 <code>filter/FORWARD</code>；内网卡进、外网卡出（<code>-i eth1 -o eth0</code>），匹配 <code>ESTABLISHED</code></td></tr><tr><td>内网 → 网关外的公网服务</td><td><code>filter/FORWARD</code>；内网卡进、外网卡出（<code>-i eth1 -o eth0</code>），配 <code>nat/POSTROUTING</code> 做 SNAT</td><td>同一条 <code>filter/FORWARD</code>；外网卡进、内网卡出，匹配 <code>ESTABLISHED</code></td></tr><tr><td>本机作 DNS 客户端／服务端</td><td>客户端发查询走 <code>OUTPUT</code>、服务端收查询走 <code>INPUT</code>（UDP/TCP 目的端口 53）</td><td>分别由 <code>INPUT</code>／<code>OUTPUT</code> 的 <code>ESTABLISHED</code> 放行</td></tr><tr><td>本机发起／接收 Ping</td><td>发起走 <code>OUTPUT</code>、接收走 <code>INPUT</code>（ICMP <code>echo-request</code>）</td><td>分别走 <code>INPUT</code>／<code>OUTPUT</code>（<code>ESTABLISHED</code>，无状态则显式放 <code>echo-reply</code>）</td></tr><tr><td>本机回环通信（127.0.0.1）</td><td>发送经 <code>OUTPUT -o lo</code>，接收经 <code>INPUT -i lo</code></td><td>反向回环报文同样经过这两个本机回环接口</td></tr></tbody></table><h4>连接跟踪四大状态（conntrack）与规则匹配顺序</h4><ul><li><strong><code>NEW</code></strong>：新连接的首个报文（TCP <code>SYN</code> 或 UDP 首次发包），尚未观测到双向流量。</li><li><strong><code>ESTABLISHED</code></strong>：已观测到双向有效通信的连接（TCP 收到首个合法回复即进入该状态，承接后续全部双向数据包）。</li><li><strong><code>RELATED</code></strong>：与现有合法连接关联的新生流量（如 FTP 被动数据连接、关联的 ICMP 不可达差错）。</li><li><strong><code>INVALID</code></strong>：无法归入任何有效会话的异常畸形包，最佳实践是<strong>在链首直接 <code>DROP</code></strong>。</li><li><strong>首条匹配原则</strong>：同一条链内规则自上而下逐条检查，一旦命中 <code>ACCEPT / DROP / REJECT</code> 等终止动作立刻结束；若全部未命中，则执行该链的<strong>默认策略（<code>-P</code>）</strong>。</li></ul><p>延伸阅读：<a href=\"./09.html#ipsec-encapsulation\">VPN 封装与隧道</a>。</p>",
+      "keyTakeaway": "先定表（filter 过滤、nat 改地址），再定链（本机收 INPUT、本机发 OUTPUT、路过转发 FORWARD，进门 DNAT 在 PREROUTING，出门 SNAT 在 POSTROUTING）；首包按目的端口 + NEW 放行，回包靠 ESTABLISHED 放行。",
+      "pitfall": "① 经过网关转发的流量绝对不经过 INPUT 和 OUTPUT，双向全走 FORWARD；② 在 filter 表中，INPUT 只能用入网卡 -i，OUTPUT 只能用出网卡 -o，只有 FORWARD 能同时用 -i 和 -o；③ 切勿用 --sport 443 + NEW 当作放行回包的安全规则。",
+      "example": "外部客户端以临时端口 53012 访问本机 443：首包 53012 → 443 进入 INPUT 匹配 --dport 443 --ctstate NEW；回包 443 → 53012 经 OUTPUT 匹配 --ctstate ESTABLISHED 放行。"
     },
     {
       "id": "firewall-rule-examples",
-      "title": "本机、网关与 ACL 命令示例",
-      "summary": "用 Web、SSH、DNS、Ping 验证双向规则。",
-      "bodyHtml": "<h4>例一：服务运行在本机</h4><p>假定单网卡服务器使用 <code>eth0</code>。仅允许示例管理网段访问 SSH、示例客户网段访问 Web，本机仅向指定上游发 DNS 请求。下面是独立的 <code>iptables-restore</code> 过滤表练习，地址使用文档示例网段。<code>INPUT</code> 接收 TCP 请求或 DNS 响应，<code>OUTPUT</code> 发送本机 TLS、SSH 响应或 DNS 查询。</p><pre><code class=\"language-ini\">*filter\n:INPUT DROP [0:0]\n:FORWARD DROP [0:0]\n:OUTPUT DROP [0:0]\n-A INPUT -i lo -j ACCEPT\n-A OUTPUT -o lo -j ACCEPT\n-A INPUT -m conntrack --ctstate INVALID -j DROP\n-A OUTPUT -m conntrack --ctstate INVALID -j DROP\n-A INPUT -i eth0 -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT\n-A OUTPUT -o eth0 -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT\n-A INPUT -i eth0 -p tcp -s 192.0.2.0/24 --dport 22 -m conntrack --ctstate NEW -j ACCEPT\n-A INPUT -i eth0 -p tcp -s 198.51.100.0/24 -m multiport --dports 80,443 -m conntrack --ctstate NEW -j ACCEPT\n-A OUTPUT -o eth0 -p udp -d 203.0.113.53 --dport 53 -m conntrack --ctstate NEW -j ACCEPT\n-A OUTPUT -o eth0 -p tcp -d 203.0.113.53 --dport 53 -m conntrack --ctstate NEW -j ACCEPT\nCOMMIT</code></pre><p>若还允许主机向已批准的外部 Web 或 SSH 端点发起连接，应在 <code>OUTPUT</code> 按目的 IP 与目的端口另加 <code>NEW</code> 规则。若提供 DNS 服务，则在 <code>INPUT</code> 按来源放行 UDP 和 TCP 的目的端口 53；<code>OUTPUT</code> 中的 <code>ESTABLISHED</code> 承接响应。主动 Ping 只需在 <code>OUTPUT</code> 限定目标新增 <code>echo-request</code>；允许某网段 Ping 本机时，在 <code>INPUT</code> 限定来源新增该类型。通常允许相关的 ICMP 差错以支持路径诊断。IPv6 需单独检查包含邻居发现的 ICMPv6 策略。</p><p>例如，把以下首包规则并入本机练习的过滤表。每条只对应一项需要的服务，已有连接仍由双向状态规则承接。声明 <code>:INPUT DROP</code> 的命令行等价项是 <code>iptables -P INPUT DROP</code>，设置默认拒绝前应确保所需链的放行与恢复入口已就绪。</p><pre><code class=\"language-ini\"># 本机向已授权的外部服务器发起 HTTPS 或 SSH，回包走 INPUT\n-A OUTPUT -o eth0 -p tcp -d 203.0.113.20 -m multiport --dports 22,443 -m conntrack --ctstate NEW -j ACCEPT\n# 本机充当 DNS 服务器时按许可来源放行查询，回包走 OUTPUT\n-A INPUT -i eth0 -p udp -s 192.0.2.0/24 --dport 53 -m conntrack --ctstate NEW -j ACCEPT\n-A INPUT -i eth0 -p tcp -s 192.0.2.0/24 --dport 53 -m conntrack --ctstate NEW -j ACCEPT\n# 本机主动 Ping 指定地址，echo-reply 走 INPUT\n-A OUTPUT -o eth0 -p icmp -d 203.0.113.20 --icmp-type echo-request -m conntrack --ctstate NEW -j ACCEPT\n# 指定管理网段 Ping 本机，echo-reply 走 OUTPUT\n-A INPUT -i eth0 -p icmp -s 192.0.2.0/24 --icmp-type echo-request -m conntrack --ctstate NEW -j ACCEPT</code></pre><h4>例二：服务在网关后面</h4><p>这台 IPv4 网关的外接口是 <code>eth0</code>，内接口是 <code>eth1</code>。只允许外侧已授权网段访问内侧服务器 TCP/443。命令是两条转发规则的示例，需要适用的路由、IPv4 转发设置与可达的返回路径，并放在终止拒绝之前。网关自己的 SSH 管理仍由它的 INPUT 和 OUTPUT 单独控制。</p><pre><code class=\"language-bash\">sudo iptables -A FORWARD -i eth0 -o eth1 -p tcp -s 192.0.2.0/24 -d 198.51.100.10 --dport 443 -m conntrack --ctstate NEW,ESTABLISHED -j ACCEPT\nsudo iptables -A FORWARD -i eth1 -o eth0 -p tcp -s 198.51.100.10 -d 192.0.2.0/24 --sport 443 -m conntrack --ctstate ESTABLISHED -j ACCEPT</code></pre><p>内网向外访问时，首包变成 <code>-i eth1 -o eth0</code>，按获准目标匹配目的端口。返回规则变成 <code>-i eth0 -o eth1</code>，匹配已有连接。若采用更通用的双向 <code>FORWARD ESTABLISHED,RELATED</code>，仍要在首包规则上明确放行范围并考虑依赖的 ICMP 差错。NAT 用于改写地址或端口，过滤授权由过滤表决定。区分一对一静态 NAT、从地址池分配的动态 NAT 和复用端口的 PAT。</p><h4>核查规则和设备 ACL</h4><pre><code class=\"language-bash\">sudo iptables -S\nsudo iptables -L INPUT -n -v --line-numbers\nsudo iptables -L OUTPUT -n -v --line-numbers\nsudo iptables -L FORWARD -n -v --line-numbers\nsudo iptables-save &gt; firewall.backup\nsudo iptables-restore --test &lt; firewall.rules\nsudo nft list ruleset</code></pre><p>先确定由谁管理防火墙，备份、校验并准备本地控制台及回退，再安排应用。查看首包和回包各自所在链的计数，分别验证允许流量、拒绝流量和管理通道。<code>--test</code> 只校验规则加载过程，不证明业务可达。既有连接的测试可能命中旧状态，变更后用新连接验证。</p><p>路由器 ACL 也要区分规则与应用的位置。例如华为常见编号中，基本 IPv4 ACL 以源地址为主要条件，编号 2000–2999；高级 IPv4 ACL 可按源、目的、协议和端口匹配，编号 3000–3999。应用在入口只看从该接口进入的流量；限制两个部门双向发起时分别检查两边的入口。通配符 <code>0.0.0.255</code> 常用于匹配 /24 中的主机号范围。默认动作和规则顺序以实际设备及调用功能为准。</p><p>参考 <a href=\"https://netfilter.org/documentation/HOWTO/packet-filtering-HOWTO-6.html\">Netfilter 报文路径</a>、<a href=\"https://netfilter.org/documentation/HOWTO/packet-filtering-HOWTO-7.html\">规则匹配与连接状态</a>及<a href=\"https://info.support.huawei.com/info-finder/encyclopedia/zh/ACL.html\">华为 ACL 文档</a>。</p>",
-      "keyTakeaway": "新会话匹配目的端口，回包由已跟踪状态放行。",
-      "pitfall": "仅检查源端口不足以确认属于已放行连接。",
-      "example": "请求端口 53012 → 443，回应端口 443 → 53012。"
+      "title": "iptables 完整命令、参数全解与实战配置",
+      "summary": "掌握 iptables 完整命令结构与每个常用参数含义，通过逐行注释的本机、网关转发及 NAT 完整命令落地配置。",
+      "bodyHtml": "<h4>iptables 标准命令语法与核心参数全解</h4><p>每一条完整的 <code>iptables</code> 命令都遵循统一结构：<strong><code>sudo iptables [-t 表名] &lt;链管理动作 链名&gt; [匹配条件...] -j &lt;处理动作&gt;</code></strong>。动手配规则前先把所有高频参数含义一次认全：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">参数类别</th><th scope=\"col\">参数写法</th><th scope=\"col\">代表什么意思（中文详解）</th></tr></thead><tbody><tr><td>指定表</td><td><code>-t filter</code> / <code>-t nat</code></td><td>指定操作哪张表（<strong>省略 <code>-t</code> 时默认操作 <code>filter</code> 过滤表</strong>）</td></tr><tr><td>管理规则与默认策略</td><td><code>-P 链 动作</code><br><code>-A 链</code> / <code>-I 链 [行号]</code><br><code>-D 链 行号</code> / <code>-F</code></td><td><code>-P</code>（Policy）设内建链默认策略；<code>-A</code>（Append）在链尾追加；<code>-I</code>（Insert）在链首或指定行插入；<code>-D</code> 删除；<code>-F</code> 清空规则</td></tr><tr><td>查看规则</td><td><code>-L [链] -n -v --line-numbers</code><br><code>-S</code></td><td><code>-L</code> 列表展示；<code>-n</code> 以纯数字显示 IP/端口（不查 DNS 更快）；<code>-v</code> 显示命中包数与字节计数；<code>--line-numbers</code> 显示行号；<code>-S</code> 按原始命令格式导出</td></tr><tr><td>网卡方向</td><td><code>-i eth0</code> / <code>-o eth1</code></td><td><code>-i</code>（in-interface）入站网卡（仅限 PREROUTING/INPUT/FORWARD）；<code>-o</code>（out-interface）出站网卡（仅限 FORWARD/OUTPUT/POSTROUTING）</td></tr><tr><td>地址与协议</td><td><code>-s 源网段</code> / <code>-d 目的网段</code><br><code>-p tcp|udp|icmp</code></td><td><code>-s</code>（source）源 IP 或 CIDR 网段；<code>-d</code>（destination）目的 IP 或网段；<code>-p</code>（protocol）传输层或网络层协议</td></tr><tr><td>端口与扩展匹配</td><td><code>--dport 443</code> / <code>--sport 443</code><br><code>-m multiport --dports 80,443</code><br><code>-m conntrack --ctstate 状态</code></td><td><code>--dport</code> 目的端口、<code>--sport</code> 源端口（必须先写 <code>-p tcp/udp</code>）；<code>-m</code>（match）加载扩展模块，<code>conntrack --ctstate</code> 匹配连接跟踪状态</td></tr><tr><td>处理动作（目标）</td><td><code>-j ACCEPT</code> / <code>DROP</code> / <code>REJECT</code><br><code>-j DNAT</code> / <code>SNAT</code> / <code>MASQUERADE</code></td><td><code>-j</code>（jump）命中后执行的动作：放行、静默丢弃、拒收并回错，或在 <code>nat</code> 表做目标/源地址转换</td></tr></tbody></table><h4>实战例一：服务运行在本机（完整带注释命令）</h4><p>场景：单网卡服务器（外网卡 <code>eth0</code>），仅允许管理网段 <code>192.0.2.0/24</code> 访问本机 SSH（TCP 22）、客户网段 <code>198.51.100.0/24</code> 访问本机 Web（TCP 80/443），本机仅允许向上游 <code>203.0.113.53</code> 发起 DNS 查询。<strong>注意：远程运维时务必先放行回环、已有连接与 SSH，最后再把默认策略改为 DROP，防止把自己锁在外面！</strong></p><pre><code class=\"language-bash\"># === 1. 基础放行：本机回环通信（lo 接口，保障本机进程间正常通信） ===\nsudo iptables -t filter -A INPUT  -i lo -j ACCEPT   # -t filter(过滤表) -A INPUT(追加至入站链) -i lo(回环口入) -j ACCEPT(放行)\nsudo iptables -t filter -A OUTPUT -o lo -j ACCEPT   # -A OUTPUT(追加至出站链) -o lo(回环口出) -j ACCEPT(放行)\n\n# === 2. 安全前置：优先丢弃异常无效状态包（INVALID） ===\nsudo iptables -t filter -A INPUT  -m conntrack --ctstate INVALID -j DROP   # 加载 conntrack 模块，丢弃无法归属有效会话的入站畸形包\nsudo iptables -t filter -A OUTPUT -m conntrack --ctstate INVALID -j DROP   # 同理丢弃本机异常出站包\n\n# === 3. 状态回流：放行所有已建立连接及其关联流量（保证双向回包畅通） ===\nsudo iptables -t filter -A INPUT  -i eth0 -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT  # 承接本机主动外访（如 DNS/HTTPS）的回包\nsudo iptables -t filter -A OUTPUT -o eth0 -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT  # 承接本机服务（如 SSH/Web）发给客户的响应包\n\n# === 4. 本机入站服务（首包进 INPUT，匹配目的端口 --dport 与 NEW） ===\n# 仅允许管理网段 192.0.2.0/24 发起 SSH(TCP 22) 新连接\nsudo iptables -t filter -A INPUT -i eth0 -p tcp -s 192.0.2.0/24 --dport 22 -m conntrack --ctstate NEW -j ACCEPT\n# 仅允许客户网段 198.51.100.0/24 发起 HTTP(80) 与 HTTPS(443) 新连接（-m multiport 合并多端口）\nsudo iptables -t filter -A INPUT -i eth0 -p tcp -s 198.51.100.0/24 -m multiport --dports 80,443 -m conntrack --ctstate NEW -j ACCEPT\n\n# === 5. 本机主动外访（首包出 OUTPUT，匹配目的地址 -d 与目的端口 --dport） ===\n# 允许本机向指定上游 DNS(203.0.113.53) 发起 UDP 53 与 TCP 53 查询（回包由第 3 步 INPUT ESTABLISHED 放行）\nsudo iptables -t filter -A OUTPUT -o eth0 -p udp -d 203.0.113.53 --dport 53 -m conntrack --ctstate NEW -j ACCEPT\nsudo iptables -t filter -A OUTPUT -o eth0 -p tcp -d 203.0.113.53 --dport 53 -m conntrack --ctstate NEW -j ACCEPT\n\n# === 6. 默认拒绝兜底（务必放在放行规则之后执行！） ===\nsudo iptables -t filter -P INPUT   DROP   # -P(设置默认策略)：未命中上面任意规则的入站包全部丢弃\nsudo iptables -t filter -P FORWARD DROP   # 本机不充当路由器，转发链默认全丢弃\nsudo iptables -t filter -P OUTPUT  DROP   # 严格出站白名单：未授权的本机外连一律拦截</code></pre><p><strong>扩展本机场景（按需追加，完整命令 + 注释）</strong>：</p><pre><code class=\"language-bash\"># 场景 A：允许本机主动访问指定外部服务器 203.0.113.20 的 SSH(22) 与 HTTPS(443)（回包走 INPUT ESTABLISHED）\nsudo iptables -t filter -A OUTPUT -o eth0 -p tcp -d 203.0.113.20 -m multiport --dports 22,443 -m conntrack --ctstate NEW -j ACCEPT\n\n# 场景 B：本机充当 DNS 服务器，放行管理网段 192.0.2.0/24 的 UDP/TCP 53 查询（回包走 OUTPUT ESTABLISHED）\nsudo iptables -t filter -A INPUT -i eth0 -p udp -s 192.0.2.0/24 --dport 53 -m conntrack --ctstate NEW -j ACCEPT\nsudo iptables -t filter -A INPUT -i eth0 -p tcp -s 192.0.2.0/24 --dport 53 -m conntrack --ctstate NEW -j ACCEPT\n\n# 场景 C：本机主动 Ping 外部主机 203.0.113.20（请求走 OUTPUT，回显应答 echo-reply 走 INPUT ESTABLISHED）\nsudo iptables -t filter -A OUTPUT -o eth0 -p icmp -d 203.0.113.20 --icmp-type echo-request -m conntrack --ctstate NEW -j ACCEPT\n\n# 场景 D：允许管理网段 Ping 本机（请求走 INPUT，回显应答走 OUTPUT ESTABLISHED）\nsudo iptables -t filter -A INPUT -i eth0 -p icmp -s 192.0.2.0/24 --icmp-type echo-request -m conntrack --ctstate NEW -j ACCEPT</code></pre><h4>实战例二：网关双向转发（FORWARD）与 NAT 地址转换</h4><p>场景：双网卡 Linux 网关，外网卡为 <code>eth0</code>，内网卡为 <code>eth1</code>（已开启内核转发 <code>net.ipv4.ip_forward=1</code>）。只允许外网授权网段 <code>192.0.2.0/24</code> 访问内网 Web 服务器 <code>198.51.100.10</code> 的 TCP 443 端口；同时演示如何用 <code>nat</code> 表做 DNAT 端口映射与 SNAT/MASQUERADE 上网。</p><pre><code class=\"language-bash\"># === 1. filter 表 FORWARD 链：控制外网 ⇄ 内网服务器的双向转发 ===\n# 方向①（外→内首包与后续）：外网口 eth0 进、内网口 eth1 出，源网段 192.0.2.0/24 → 内网服务器 198.51.100.10 目的端口 443\nsudo iptables -t filter -A FORWARD -i eth0 -o eth1 -p tcp -s 192.0.2.0/24 -d 198.51.100.10 --dport 443 -m conntrack --ctstate NEW,ESTABLISHED -j ACCEPT\n\n# 方向②（内→外回包）：内网口 eth1 进、外网口 eth0 出，服务器源端口 443 返回给客户，必须匹配已建立状态 ESTABLISHED！\nsudo iptables -t filter -A FORWARD -i eth1 -o eth0 -p tcp -s 198.51.100.10 -d 192.0.2.0/24 --sport 443 -m conntrack --ctstate ESTABLISHED -j ACCEPT\n\n# === 2. nat 表地址转换（仅改写 IP/端口，放行仍须配合上面 filter/FORWARD） ===\n# DNAT（路由前 PREROUTING）：把访问网关公网 443 的流量，改写目的地址映射到内网 198.51.100.10:443\nsudo iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 443 -j DNAT --to-destination 198.51.100.10:443\n\n# SNAT / MASQUERADE（路由后 POSTROUTING）：把内网 192.168.10.0/24 从外网卡 eth0 出去的流量，源 IP 动态伪装为 eth0 公网 IP\nsudo iptables -t nat -A POSTROUTING -s 192.168.10.0/24 -o eth0 -j MASQUERADE</code></pre><h4>高频正反向场景速查模板（Web / SSH / Ping / lo / DNS）</h4><p>假设外部 IP 为 <code>192.168.1.10</code>、内部 IP 为 <code>192.168.2.10</code>，默认三链均为 <code>DROP</code>。编写双向规则时紧盯两点：<strong>① 网关转发走 <code>FORWARD</code>，本机自身通信走 <code>INPUT / OUTPUT</code>；② 多端口用 <code>-m multiport --dports / --sports</code>，回包源目 IP 与源目端口必须对调（且回包只放 <code>ESTABLISHED</code>）</strong>：</p><pre><code class=\"language-bash\"># 1. 允许外部(192.168.1.10)访问内部 Web(192.168.2.10:80,443) —— 网关转发 FORWARD 双向\nsudo iptables -t filter -A FORWARD -p tcp -s 192.168.1.10 -d 192.168.2.10 -m multiport --dports 80,443 -m conntrack --ctstate NEW,ESTABLISHED -j ACCEPT\nsudo iptables -t filter -A FORWARD -p tcp -s 192.168.2.10 -d 192.168.1.10 -m multiport --sports 80,443 -m conntrack --ctstate ESTABLISHED -j ACCEPT\n\n# 2. 允许内部(192.168.2.10)主动访问外部 Web(192.168.1.10:80,443) —— 方向与源目互换\nsudo iptables -t filter -A FORWARD -p tcp -s 192.168.2.10 -d 192.168.1.10 -m multiport --dports 80,443 -m conntrack --ctstate NEW,ESTABLISHED -j ACCEPT\nsudo iptables -t filter -A FORWARD -p tcp -s 192.168.1.10 -d 192.168.2.10 -m multiport --sports 80,443 -m conntrack --ctstate ESTABLISHED -j ACCEPT\n\n# 3. 外部 SSH(22) 连内网 vs 内部 SSH(22) 连外网（仅展示 FORWARD，本机服务改用 INPUT/OUTPUT）\nsudo iptables -t filter -A FORWARD -p tcp -s 192.168.1.10 -d 192.168.2.10 --dport 22 -m conntrack --ctstate NEW,ESTABLISHED -j ACCEPT\nsudo iptables -t filter -A FORWARD -p tcp -s 192.168.2.10 -d 192.168.1.10 --sport 22 -m conntrack --ctstate ESTABLISHED -j ACCEPT\n\n# 4. 本机 ICMP 双向区分：允许「被外部 Ping」vs 允许「主动 Ping 外部」\nsudo iptables -t filter -A INPUT  -p icmp --icmp-type echo-request -j ACCEPT   # 被 Ping：收请求\nsudo iptables -t filter -A OUTPUT -p icmp --icmp-type echo-reply   -j ACCEPT   # 被 Ping：回应答\nsudo iptables -t filter -A OUTPUT -p icmp --icmp-type echo-request -j ACCEPT   # 主动 Ping：发请求\nsudo iptables -t filter -A INPUT  -p icmp --icmp-type echo-reply   -j ACCEPT   # 主动 Ping：收应答\n\n# 5. 本机 DNS 双向区分：外部 DNS 为本机提供解析 vs 本机 DNS 为外部提供解析\nsudo iptables -t filter -A OUTPUT -p udp -o eth0 --dport 53 -j ACCEPT   # 用外部 DNS：出站目的 53\nsudo iptables -t filter -A INPUT  -p udp -i eth0 --sport 53 -j ACCEPT   # 用外部 DNS：回包源 53\nsudo iptables -t filter -A INPUT  -p udp -i eth0 --dport 53 -j ACCEPT   # 本机当 DNS：入站目的 53\nsudo iptables -t filter -A OUTPUT -p udp -o eth0 --sport 53 -j ACCEPT   # 本机当 DNS：回包源 53</code></pre><h4>实战例三：规则核查、备份校验与路由器 ACL 速记</h4><pre><code class=\"language-bash\">sudo iptables -t filter -S                           # 按原始命令格式导出 filter 表全部规则与默认策略\nsudo iptables -t filter -L INPUT -n -v --line-numbers   # 查看 INPUT 链：-n 数字显示、-v 流量计数、--line-numbers 行号\nsudo iptables -t filter -L OUTPUT -n -v --line-numbers  # 查看 OUTPUT 链规则与命中包数\nsudo iptables -t filter -L FORWARD -n -v --line-numbers # 查看 FORWARD 链规则与命中包数\nsudo iptables -t nat -L -n -v --line-numbers         # 查看 nat 表（PREROUTING / POSTROUTING）地址转换规则\nsudo iptables-save &gt; firewall.backup                 # 变更前备份全部表规则至文件，便于异常一键回滚\nsudo iptables-restore --test &lt; firewall.rules        # --test 仅预检查规则语法合法性，不实际生效\nsudo nft list ruleset                                # 现代 Linux（nftables 后端）查看完整规则集</code></pre><p><strong>路由器 ACL 常见考点</strong>：华为标准中，<strong>基本 IPv4 ACL（编号 2000–2999）</strong>仅按源 IP 匹配；<strong>高级 IPv4 ACL（编号 3000–3999）</strong>可按源/目的 IP、协议与端口精细匹配。思科／华为通配符掩码（反掩码）中，<strong>某位为 <code>0</code> 表示必须精确匹配，为 <code>1</code> 表示忽略任意</strong>（例如 <code>0.0.0.255</code> 匹配一个 <code>/24</code> 网段内全部主机）。参考 <a href=\"https://netfilter.org/documentation/HOWTO/packet-filtering-HOWTO-6.html\">Netfilter 报文路径</a>、<a href=\"https://netfilter.org/documentation/HOWTO/packet-filtering-HOWTO-7.html\">规则匹配与状态</a>及<a href=\"https://info.support.huawei.com/info-finder/encyclopedia/zh/ACL.html\">华为 ACL 文档</a>。</p>",
+      "keyTakeaway": "命令模板「iptables -t 表 动作 链 [网卡/协议/地址/端口/状态] -j 目标」；省略 -t 默认 filter 表；先放行 lo/ESTABLISHED/管理 SSH，最后再设 -P DROP 兜底。",
+      "pitfall": "① 远程配置本机防火墙时切忌先执行 iptables -P INPUT DROP，否则现有 SSH 会话瞬间断连锁死；② nat 表只负责改写 IP/端口，必须与 filter 表放行规则配合生效。",
+      "example": "查看 filter 表 FORWARD 链各规则行号与实时命中数据包数量：sudo iptables -t filter -L FORWARD -n -v --line-numbers。"
     },
     {
       "id": "dmz-architecture",
-      "title": "DMZ 非军事区与边界访问策略",
-      "summary": "牢记「内网 > DMZ > 外网」受保护程度排序及三区之间的标准单向访问规则。",
-      "bodyHtml": "<p><strong>DMZ（隔离区/非军事区）</strong>位于不信任的外网（Internet）与高度受信任的企业内部网络之间，专门用于放置必须对外提供服务的公开服务器（如官网 Web 服务器、外部邮件网关、公开 DNS 服务器）。</p><ul><li><strong>受保护程度排序</strong>：<mark>内网（Trust） &gt; DMZ &gt; 外网（Untrust）</mark>。即使 DMZ 中的 Web 服务器被攻破，严格设置的 DMZ 到内网策略可限制影响到核心数据库和办公内网。</li><li><strong>三区标准访问策略（高频必考）</strong>：<ul><li><strong>外网 → DMZ</strong>：仅允许访问特定公开服务端口（如 TCP 80/443）。</li><li><strong>外网 → 内网</strong>：<strong>严禁直接访问</strong>。</li><li><strong>内网 → DMZ / 外网</strong>：按策略受控允许（便于内部运维与正常上网）。</li><li><strong>DMZ → 内网</strong>：<strong>默认严格禁止</strong>主动发起连接（防止跳板横向渗透）。</li></ul></li></ul><p>双宿主主机有两个网络接口，是否转发取决于设计。屏蔽主机由过滤路由器保护堡垒主机，屏蔽子网另设缓冲区承载对外服务。规划 DMZ 时宜明确外网到 DMZ、DMZ 到内网、内网到 DMZ 的方向和允许的目标。</p><h4>三类边界结构</h4><table><thead><tr><th scope=\"col\">结构</th><th scope=\"col\">组成</th><th scope=\"col\">重点</th></tr></thead><tbody><tr><td>双宿主主机</td><td>隔离的两张网卡与主机上的应用或代理</td><td>检查接口确有隔离，避免无授权转发</td></tr><tr><td>屏蔽主机</td><td>过滤路由器配合堡垒主机</td><td>外部访问收敛到堡垒主机，检查管理流与内部直通路径</td></tr><tr><td>屏蔽子网</td><td>独立 DMZ 和两侧边界，可用双防火墙或多接口实现</td><td>公网入口、应用后端、数据库和管理面分别授权</td></tr></tbody></table><p>案例中公网只到 DMZ 反向代理，代理只到指定应用地址和端口，应用以专用身份访问数据库。运维入口收敛到堡垒机。出口还应限制 DMZ 任意访问内网和互联网，并为拒绝、命中以及紧急例外保留记录。</p>",
-      "keyTakeaway": "保护级别：内网最高、DMZ 居中、外网最低；外网只准进 DMZ 公开端口，DMZ 默认禁止主动连内网。",
-      "pitfall": "切忌把存放核心敏感数据的数据库服务器直接放进 DMZ——数据库应放在内网，仅允许 DMZ 的应用服务器通过严格受限端口与策略访问。",
-      "example": "屏蔽子网架构使用外、内两道防火墙夹住 DMZ：外防火墙挡住绝大多数互联网扫描，内防火墙确保即便 DMZ Web 主机失陷也无法直连内网财务库。"
+      "title": "DMZ 非军事区与三类边界架构",
+      "summary": "牢记「内网 > DMZ > 外网」受保护程度排序，配图区分双宿主主机、屏蔽主机与屏蔽子网架构。",
+      "bodyHtml": "<p><strong>DMZ（隔离区／非军事区）</strong>位于不信任的外网（Untrust）与高信任企业内网（Trust）之间，专门承载必须对外公开访问的服务器（官网 Web、外部邮件网关、公开 DNS），把「对外服务风险」与「核心内网资产」隔离开来。</p><ul><li><strong>受保护程度排序（高频必考）</strong>：<mark>内网（Trust） &gt; DMZ &gt; 外网（Untrust）</mark>。</li><li><strong>三区标准访问策略</strong>：<strong>外网 → DMZ</strong> 仅放行指定公开端口（80/443）；<strong>外网 → 内网</strong> 严禁直连；<strong>DMZ → 内网</strong> 默认严格禁止主动发起连接（防止跳板横向渗透）；<strong>内网 → DMZ / 外网</strong> 按最小化策略受控允许。</li></ul><h4>三类经典防火墙边界架构对比图</h4><div class=\"scan-diagram\"><svg viewBox=\"0 0 660 198\" role=\"img\" aria-label=\"双宿主主机、屏蔽主机与屏蔽子网三种防火墙架构对比图\"><defs><marker id=\"arr-dm-a\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"5.5\" markerHeight=\"5.5\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--accent)\"/></marker></defs><!-- 1. Dual-homed --><rect x=\"8\" y=\"10\" width=\"204\" height=\"178\" rx=\"10\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"110\" y=\"30\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12\" font-weight=\"700\">1. 双宿主主机架构</text><rect x=\"58\" y=\"42\" width=\"104\" height=\"26\" rx=\"6\" fill=\"var(--error-soft)\" stroke=\"var(--error-line)\"/><text x=\"110\" y=\"59\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"10.8\" font-weight=\"660\">Internet 外网</text><line x1=\"110\" y1=\"68\" x2=\"110\" y2=\"82\" stroke=\"var(--accent)\" stroke-width=\"1.6\" marker-end=\"url(#arr-dm-a)\"/><rect x=\"36\" y=\"84\" width=\"148\" height=\"38\" rx=\"7\" fill=\"var(--warning-soft)\" stroke=\"var(--warning)\"/><text x=\"110\" y=\"101\" text-anchor=\"middle\" fill=\"var(--warning)\" font-size=\"11\" font-weight=\"700\">双网卡堡垒主机</text><text x=\"110\" y=\"116\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"9.5\">禁用 IP 转发 · 靠代理通信</text><line x1=\"110\" y1=\"122\" x2=\"110\" y2=\"136\" stroke=\"var(--accent)\" stroke-width=\"1.6\" marker-end=\"url(#arr-dm-a)\"/><rect x=\"58\" y=\"138\" width=\"104\" height=\"26\" rx=\"6\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\"/><text x=\"110\" y=\"155\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.8\" font-weight=\"660\">内部网络 Trust</text><text x=\"110\" y=\"179\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"9.8\">主机失陷即穿透边界</text><!-- 2. Screened Host --><rect x=\"228\" y=\"10\" width=\"204\" height=\"178\" rx=\"10\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"330\" y=\"30\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12\" font-weight=\"700\">2. 屏蔽主机架构</text><rect x=\"278\" y=\"42\" width=\"104\" height=\"24\" rx=\"6\" fill=\"var(--error-soft)\" stroke=\"var(--error-line)\"/><text x=\"330\" y=\"58\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"10.8\" font-weight=\"660\">Internet 外网</text><line x1=\"330\" y1=\"66\" x2=\"330\" y2=\"78\" stroke=\"var(--accent)\" stroke-width=\"1.6\" marker-end=\"url(#arr-dm-a)\"/><rect x=\"264\" y=\"80\" width=\"132\" height=\"26\" rx=\"6\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"330\" y=\"97\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.8\" font-weight=\"680\">包过滤路由器</text><line x1=\"330\" y1=\"106\" x2=\"330\" y2=\"118\" stroke=\"var(--accent)\" stroke-width=\"1.6\" marker-end=\"url(#arr-dm-a)\"/><rect x=\"244\" y=\"120\" width=\"82\" height=\"44\" rx=\"7\" fill=\"var(--warning-soft)\" stroke=\"var(--warning)\"/><text x=\"285\" y=\"139\" text-anchor=\"middle\" fill=\"var(--warning)\" font-size=\"10.5\" font-weight=\"700\">堡垒主机</text><text x=\"285\" y=\"155\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"9.2\">置于内网侧</text><rect x=\"336\" y=\"120\" width=\"82\" height=\"44\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\"/><text x=\"377\" y=\"139\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.5\" font-weight=\"700\">内网主机</text><text x=\"377\" y=\"155\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"9.2\">信任网段</text><text x=\"330\" y=\"179\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"9.8\">过滤路由器 + 堡垒机双重把关</text><!-- 3. Screened Subnet (DMZ) --><rect x=\"448\" y=\"10\" width=\"204\" height=\"178\" rx=\"10\" fill=\"var(--accent-soft)\" fill-opacity=\".4\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"550\" y=\"30\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12\" font-weight=\"700\">3. 屏蔽子网架构（DMZ ★）</text><rect x=\"498\" y=\"40\" width=\"104\" height=\"22\" rx=\"5\" fill=\"var(--error-soft)\" stroke=\"var(--error-line)\"/><text x=\"550\" y=\"55\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"10.5\" font-weight=\"660\">Internet 外网</text><rect x=\"486\" y=\"68\" width=\"128\" height=\"20\" rx=\"5\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"550\" y=\"82\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10\" font-weight=\"700\">外防火墙 FW1</text><rect x=\"472\" y=\"94\" width=\"156\" height=\"24\" rx=\"6\" fill=\"var(--warning-soft)\" stroke=\"var(--warning)\" stroke-width=\"1.4\"/><text x=\"550\" y=\"110\" text-anchor=\"middle\" fill=\"var(--warning)\" font-size=\"10.8\" font-weight=\"700\">独立 DMZ（Web / 邮件）</text><rect x=\"486\" y=\"124\" width=\"128\" height=\"20\" rx=\"5\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"550\" y=\"138\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10\" font-weight=\"700\">内防火墙 FW2</text><rect x=\"498\" y=\"150\" width=\"104\" height=\"22\" rx=\"5\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\"/><text x=\"550\" y=\"165\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.5\" font-weight=\"700\">核心内网 Trust</text><text x=\"550\" y=\"182\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"9.6\" font-weight=\"650\">安全性最高 · 企业最常用</text></svg></div><table><thead><tr><th scope=\"col\">架构名称</th><th scope=\"col\">核心组成</th><th scope=\"col\">安全特点</th></tr></thead><tbody><tr><td><strong>双宿主主机</strong></td><td>配备两张网卡的主机（分别连内外网），禁用系统 IP 转发，仅通过应用代理通信</td><td>成本低，但一旦该主机本身被攻破，攻击者将直接面对内网</td></tr><tr><td><strong>屏蔽主机</strong></td><td>边界包过滤路由器 + 位于内网的堡垒主机（外部流量只允许先访问堡垒机）</td><td>包过滤与应用代理双重保护，但堡垒机仍在内网网段内，失陷风险仍可波及内网</td></tr><tr><td><strong>屏蔽子网（DMZ）</strong></td><td>外侧防火墙（FW1）+ 独立周边子网（DMZ）+ 内侧防火墙（FW2）</td><td>安全性最高：即便 DMZ 服务器失陷，内防火墙 FW2 仍牢牢守住核心内网与数据库</td></tr></tbody></table>",
+      "keyTakeaway": "保护级别：内网最高、DMZ 居中、外网最低；外网只准进 DMZ 公开端口，DMZ 默认禁止主动连内网；屏蔽子网用外/内双防夹住独立 DMZ，安全性最高。",
+      "pitfall": "切忌把存放核心敏感数据的数据库服务器直接放进 DMZ——数据库应放在内网，仅允许 DMZ 应用服务器通过严格受限策略访问。",
+      "example": "外网用户访问官网仅由 FW1 放行到 DMZ 反向代理 443 端口；即便该代理主机被攻破，FW2 阻断其主动扫描内网办公网段与数据库端口。"
     }
   ],
   "mindmap": [
     {
-      "label": "防火墙分类与模式",
+      "label": "四大防火墙与部署模式",
       "target": "firewall-tech",
       "children": [
         {
-          "label": "按判定依据分类",
+          "label": "按检测机制与层次分类",
           "target": "firewall-tech",
           "children": [
             {
-              "label": "包过滤检查地址、协议与端口等头部信息",
+              "label": "包过滤防火墙（3–4 层）：按静态五元组 ACL 逐包匹配｜速度快但无连接状态、不看应用正文",
               "target": "firewall-tech"
             },
             {
-              "label": "状态检测跟踪连接及双向状态",
+              "label": "状态检测防火墙（3–4 层+状态表）：动态跟踪会话 conn 表｜首包查策略、回包命中状态表快放，主流基础架构",
               "target": "firewall-tech"
             },
             {
-              "label": "应用代理终止再建立连接，可观察应用层数据",
+              "label": "应用代理防火墙（第 7 层）：拆成两段独立连接｜深度审查 HTTP/FTP 语义与内容，高安全但开销大",
+              "target": "firewall-tech"
+            },
+            {
+              "label": "NGFW 与 WAF（3–7 层融合）：集成应用识别、用户策略、DPI/IPS；WAF 专防 SQL 注入与 XSS",
               "target": "firewall-tech"
             }
           ]
         },
         {
-          "label": "按部署与性能检查",
+          "label": "部署模式与局限",
           "target": "firewall-tech",
           "children": [
             {
-              "label": "路由模式按三层转发，透明模式常按二层桥接",
+              "label": "路由模式（三层转发）、透明／网桥模式（不改原 IP 规划串入）、NAT／NAPT 模式（改地址与端口复用）",
               "target": "firewall-tech"
             },
             {
-              "label": "看吞吐、并发连接、新建连接速率与延迟",
-              "target": "firewall-tech"
-            },
-            {
-              "label": "规则验收覆盖允许、拒绝、日志和故障切换",
+              "label": "监控看 CPU、吞吐、并发连接表使用率与 HA；防不了绕过边界（U盘/热点）与内部人员违规",
               "target": "firewall-tech"
             }
           ]
@@ -83,49 +83,51 @@
       ]
     },
     {
-      "label": "报文路径与连接状态",
+      "label": "iptables 四表五链与报文路径",
       "target": "firewall-packet-flow",
       "children": [
         {
-          "label": "链按报文路径确定",
+          "label": "四张表（按功能 · 固定优先级）",
           "target": "firewall-packet-flow",
           "children": [
             {
-              "label": "INPUT 接收发往本机的报文",
+              "label": "执行顺序：raw（跳过跟踪）→ mangle（改头部标记）→ nat（改写地址/端口）→ filter（默认表 · 真正包过滤）",
               "target": "firewall-packet-flow"
             },
             {
-              "label": "OUTPUT 处理本机进程发出的报文",
-              "target": "firewall-packet-flow"
-            },
-            {
-              "label": "FORWARD 处理网关双向转发",
-              "target": "firewall-packet-flow"
-            },
-            {
-              "label": "做 DNAT 后，过滤链匹配改写后的目标",
+              "label": "关键分工：nat 表只改写 IP/端口（PREROUTING 做 DNAT，POSTROUTING 做 SNAT/MASQUERADE），放行仍看 filter 表",
               "target": "firewall-packet-flow"
             }
           ]
         },
         {
-          "label": "首包、回包与异常",
+          "label": "五条内建链（按位置 · 以本机为参照）",
           "target": "firewall-packet-flow",
           "children": [
             {
-              "label": "TCP 或 UDP 首包按目的端口和 NEW 放行",
+              "label": "本机流量：发往本机进 filter/INPUT，本机进程发出走 filter/OUTPUT",
               "target": "firewall-packet-flow"
             },
             {
-              "label": "回包进入对应链，按 ESTABLISHED 放行",
+              "label": "网关转发：路过本机转发的双向流量均走 filter/FORWARD（绝不经过 INPUT/OUTPUT）",
               "target": "firewall-packet-flow"
             },
             {
-              "label": "RELATED 包含相关连接和可关联的 ICMP 差错",
+              "label": "路由前后：刚进网卡过 PREROUTING（可 DNAT），将离网卡过 POSTROUTING（可 SNAT）",
+              "target": "firewall-packet-flow"
+            }
+          ]
+        },
+        {
+          "label": "连接状态（conntrack）与顺序",
+          "target": "firewall-packet-flow",
+          "children": [
+            {
+              "label": "首包匹配目的端口与 NEW，回包由 ESTABLISHED 承接，RELATED 含关联流量，INVALID 链首丢弃",
               "target": "firewall-packet-flow"
             },
             {
-              "label": "INVALID 丢弃，终止规则按顺序匹配",
+              "label": "链内自上而下首条匹配终止，未命中走默认策略（-P）",
               "target": "firewall-packet-flow"
             }
           ]
@@ -133,75 +135,37 @@
       ]
     },
     {
-      "label": "本机服务、网关转发与 ACL",
+      "label": "iptables 完整命令与 ACL 实战",
       "target": "firewall-rule-examples",
       "children": [
         {
-          "label": "本机放行规则",
+          "label": "标准命令语法与高频参数",
           "target": "firewall-rule-examples",
           "children": [
             {
-              "label": "Web TCP/80、443 与 SSH TCP/22：首包 INPUT，回包 OUTPUT",
+              "label": "结构：sudo iptables [-t 表] <动作 -A/-I/-P 链> [-i/-o 网卡 -s/-d 地址 -p 协议 --dport/-m conntrack] -j 动作",
               "target": "firewall-rule-examples"
             },
             {
-              "label": "本机作 DNS 客户端：TCP 或 UDP/53 首包 OUTPUT，回包 INPUT",
-              "target": "firewall-rule-examples"
-            },
-            {
-              "label": "本机作 DNS 服务端：TCP 或 UDP/53 首包 INPUT，回包 OUTPUT",
-              "target": "firewall-rule-examples"
-            },
-            {
-              "label": "主动 Ping：请求走 OUTPUT，回包走 INPUT",
-              "target": "firewall-rule-examples"
-            },
-            {
-              "label": "被 Ping：请求走 INPUT，回包走 OUTPUT",
+              "label": "顺序安全铁律：先放 lo、丢 INVALID、放 ESTABLISHED 与管理 SSH，最后再设 -P INPUT/FORWARD DROP",
               "target": "firewall-rule-examples"
             }
           ]
         },
         {
-          "label": "网关放行规则",
+          "label": "网关转发、核查与路由器 ACL",
           "target": "firewall-rule-examples",
           "children": [
             {
-              "label": "转发首包限定入出接口、来源、目标和服务目的端口",
+              "label": "双向 FORWARD：去程 -i eth0 -o eth1 --dport 443 NEW,ESTABLISHED；回程 -i eth1 -o eth0 --sport 443 ESTABLISHED",
               "target": "firewall-rule-examples"
             },
             {
-              "label": "返回路径交换入出接口，仍查 FORWARD",
+              "label": "核查备份：iptables -S / -L -n -v --line-numbers；iptables-save 备份；iptables-restore --test 预检",
               "target": "firewall-rule-examples"
             },
             {
-              "label": "从服务端返回可按服务源端口和 ESTABLISHED 匹配",
-              "target": "firewall-rule-examples"
-            },
-            {
-              "label": "NAT 负责地址转换，过滤表负责授权",
-              "target": "firewall-rule-examples"
-            }
-          ]
-        },
-        {
-          "label": "命令与核查",
-          "target": "firewall-rule-examples",
-          "children": [
-            {
-              "label": "iptables -S 查看规则，-L -n -v 查看计数",
-              "target": "firewall-rule-examples"
-            },
-            {
-              "label": "iptables-restore --test 检查规则加载，nft list ruleset 查看策略",
-              "target": "firewall-rule-examples"
-            },
-            {
-              "label": "ACL 入方向只看进入该接口的流量",
-              "target": "firewall-rule-examples"
-            },
-            {
-              "label": "变更后用新连接验证首包与回包计数",
+              "label": "华为／思科 ACL：基本 2000–2999（看源 IP）、高级 3000–3999（五元组）；通配符 0 精确匹配、1 忽略",
               "target": "firewall-rule-examples"
             }
           ]
@@ -209,45 +173,33 @@
       ]
     },
     {
-      "label": "DMZ 与外部访问",
+      "label": "DMZ 非军事区与三类边界架构",
       "target": "dmz-architecture",
       "children": [
         {
-          "label": "三段边界",
+          "label": "三区级别与标准策略",
           "target": "dmz-architecture",
           "children": [
             {
-              "label": "内网级别最高，DMZ 居中，外网最低",
+              "label": "受保护程度：内网（Trust）> DMZ > 外网（Untrust）｜核心数据库放内网绝不放 DMZ",
               "target": "dmz-architecture"
             },
             {
-              "label": "外网只访问 DMZ 中批准的公开服务",
-              "target": "dmz-architecture"
-            },
-            {
-              "label": "DMZ 主动访问内网默认拒绝，业务例外按服务精确放行",
+              "label": "访问规则：外网仅访 DMZ 公开端口、严禁直连内网；DMZ 默认禁主动连内网；内网受控访 DMZ/外网",
               "target": "dmz-architecture"
             }
           ]
         },
         {
-          "label": "部署形式",
+          "label": "三类经典边界结构",
           "target": "dmz-architecture",
           "children": [
             {
-              "label": "双宿主主机用两张网卡隔开网络，经应用或代理通信",
+              "label": "双宿主主机（双网卡禁转发靠代理）vs 屏蔽主机（包过滤路由器 + 内网堡垒机）",
               "target": "dmz-architecture"
             },
             {
-              "label": "屏蔽主机用过滤路由器保护堡垒主机",
-              "target": "dmz-architecture"
-            },
-            {
-              "label": "屏蔽子网用独立 DMZ，可由双防火墙或三接口防火墙实现",
-              "target": "dmz-architecture"
-            },
-            {
-              "label": "边界规则分别验证外到内和内到外",
+              "label": "屏蔽子网（外防 FW1 + 独立 DMZ + 内防 FW2）：安全性最高、企业最常用",
               "target": "dmz-architecture"
             }
           ]

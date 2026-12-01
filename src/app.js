@@ -607,12 +607,51 @@
    branch.toggle.textContent = expanded ? '−' : '+';
   }
   function updateExpandLabel() { expand.textContent = branches.every(b => !b.children.hidden) ? '收起分支' : '全部展开'; }
+  function appendRichMapText(targetEl, text) {
+   const leadMatch = text.match(/^(《[^》]+》|[一二三四五]级【[^】]+】)(?=：)/);
+   let rest = text;
+   if (leadMatch) {
+    targetEl.append(el('strong', 'map-lead', leadMatch[1]));
+    rest = text.slice(leadMatch[1].length);
+   }
+   const tokenRe = /(\d{4}-\d{2}-\d{2})(\s*(?:首次修订|二次修订|首次修正|二次修正|修订通过|审议通过|通过|实施|施行|修正|修订|发布|公布|印发|签发|成文))?|(较[一二三四]级新增|基线起点)|\b(TCP|UDP)\s+(\d+(?:[\/、]\d+)*)/g;
+   let last = 0, m;
+   while ((m = tokenRe.exec(rest)) !== null) {
+    if (m.index > last) targetEl.append(document.createTextNode(rest.slice(last, m.index)));
+    if (m[1]) {
+     const action = (m[2] || '').trim();
+     const tone = /修订|修正/.test(action) ? ' is-rev' : /实施|施行/.test(action) ? ' is-eff' : '';
+     const t = el('time', 'map-date' + tone, m[1]);
+     t.dateTime = m[1];
+     targetEl.append(t);
+     if (m[2]) targetEl.append(el('span', 'map-date-kw' + tone, m[2]));
+    } else if (m[3]) {
+     targetEl.append(el('span', m[3] === '基线起点' ? 'map-diff-tag is-base' : 'map-diff-tag', m[3]));
+    } else if (m[4]) {
+     targetEl.append(el('span', m[4] === 'UDP' ? 'map-proto is-udp' : 'map-proto', `${m[4]} ${m[5]}`));
+    }
+    last = tokenRe.lastIndex;
+   }
+   if (last < rest.length) targetEl.append(document.createTextNode(rest.slice(last)));
+  }
+  function populateMapLabel(labelEl, rawText, isRoot) {
+   if (isRoot) { labelEl.textContent = rawText; return; }
+   const [mainPart, ...subParts] = rawText.split('｜');
+   if (!subParts.length) { appendRichMapText(labelEl, mainPart); return; }
+   const mainSpan = el('span', 'map-main');
+   const subSpan = el('span', 'map-sub');
+   appendRichMapText(mainSpan, mainPart);
+   appendRichMapText(subSpan, subParts.join('｜'));
+   labelEl.classList.add('has-sub');
+   labelEl.append(mainSpan, subSpan);
+  }
   function buildNode(node, depth, parentTarget) {
    const item = el('li', 'map-item');
    const target = node.target || parentTarget;
    const isRoot = depth === 0;
    item.dataset.depth = String(depth);
-   const label = el(isRoot ? 'span' : 'a', 'map-label', node.label);
+   const label = el(isRoot ? 'span' : 'a', 'map-label');
+   populateMapLabel(label, node.label, isRoot);
    const face = el('div', isRoot ? 'map-node map-root' : 'map-node');
    if (!isRoot) { label.href = '#' + target; label.dataset.concept = target; }
    face.append(label); item.append(face);
@@ -623,7 +662,7 @@
     children.id = `map-branch-${branches.length + 1}`;
     const toggle = button('', 'map-toggle');
     toggle.setAttribute('aria-controls', children.id);
-    const branch = { toggle, children, label: node.label };
+    const branch = { toggle, children, label: node.label.split('｜')[0] };
     branches.push(branch);
     setExpanded(branch, startExpanded);
     toggle.addEventListener('click', () => { setExpanded(branch, children.hidden); updateExpandLabel(); });

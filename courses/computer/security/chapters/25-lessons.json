@@ -24,7 +24,7 @@
       "id": "android-permissions",
       "title": "Android 权限与安全机制",
       "summary": "区分应用声明、运行时授权与内核隔离。",
-      "bodyHtml": "<h4>Android 权限与应用行为</h4><p>短信相关权限和录音权限用于不同能力。例如 <code>SEND_SMS</code> 涉及发送短信，<code>RECORD_AUDIO</code> 涉及麦克风录音。检查应用声明、运行时授权以及实际调用，撤回权限后要验证功能降级。应用签名绑定发布身份，内核进程隔离、SELinux 和 ASLR 分别承担隔离、强制访问控制和地址布局随机化。</p>",
+      "bodyHtml": "<h4>Android 敏感权限与四层安全机制</h4><p>Android 权限按危险级别控制敏感能力调用，高频权限组示例：<strong><code>SMS</code></strong>（短信权限，如 <code>SEND_SMS</code> / <code>READ_SMS</code>）、<strong><code>MICROPHONE</code></strong>（麦克风录音权限，如 <code>RECORD_AUDIO</code>）。审查时需联动核对清单声明、运行时动态授权与实际调用，并在撤回权限后验证功能降级。</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">Android 架构层次（由上到下）</th><th scope=\"col\">核心安全机制与职责</th></tr></thead><tbody><tr><td><strong>应用程序层</strong></td><td><strong>权限声明机制</strong>（在 <code>AndroidManifest.xml</code> 中声明所需权限与组件导出边界）</td></tr><tr><td><strong>应用程序框架层</strong></td><td><strong>应用签名机制</strong>（校验 APK 签名以验证发布者身份与更新一致性）、<strong>权限校验机制</strong></td></tr><tr><td><strong>系统运行库层</strong></td><td><strong>安全沙箱机制</strong>（将各应用运行环境与运行库隔离，防越权访问）</td></tr><tr><td><strong>Linux 内核层</strong></td><td><strong>地址空间随机化（ASLR）</strong>、<strong>SELinux 强制访问控制</strong>、<strong>底层进程隔离</strong>（基于独立 UID/GID）等内存安全防护</td></tr></tbody></table>",
       "keyTakeaway": "权限授权、代码签名与沙箱各自解决不同问题。",
       "example": "撤回麦克风权限后，验证应用提示与降级行为。",
       "pitfall": "签名有效与有权使用敏感能力应分别校验。"

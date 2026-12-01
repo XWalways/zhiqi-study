@@ -1,30 +1,30 @@
 {
   "title": "恶意代码防范技术原理",
-  "subtitle": "恶意代码分类、典型事件与防护 · 典型恶意代码的时间、组件与影响 · 恶意代码分析、检测与处置",
+  "subtitle": "恶意代码分类、传播机制与命名规范 · 经典历史案例与利用漏洞剖析 · 恶意代码分析、检测与处置",
   "sections": [
     {
       "id": "malware-types",
-      "title": "恶意代码分类、典型事件与防护",
-      "summary": "根据寄生、自主传播、伪装和破坏目的辨别类型，按时间线复习 CIH、Melissa、Slammer、Stuxnet、WannaCry 等事件。",
-      "bodyHtml": "<h4>识别传播方式与危害目的</h4><table><thead><tr><th scope=\"col\">类别</th><th scope=\"col\">判别标准</th><th scope=\"col\">常见证据与防护</th></tr></thead><tbody><tr><td>文件、引导区、宏病毒</td><td>依附宿主文件、引导区或文档，宿主运行或打开时可能复制</td><td>可信应用来源、默认限制宏、文件完整性监控</td></tr><tr><td>蠕虫</td><td>具备独立复制、自行跨主机传播的能力</td><td>短时间多台相似设备告警，结合网络流量和终端进程核实；分段、打补丁、关闭不用的服务</td></tr><tr><td>木马与后门</td><td>木马强调伪装或诱导运行，后门强调绕过正常的授权入口</td><td>核验签名、允许清单、权限变更和异常远程连接</td></tr><tr><td>逻辑炸弹</td><td>按时间、事件或给定状态触发破坏</td><td>代码复核、双人审批、变更审计及隔离备份</td></tr><tr><td>僵尸网络</td><td>一批受控制的终端接收或协调任务，控制可集中或分布</td><td>集中记录终端、DNS 和流量证据，发现异常群体行为后隔离受影响主机</td></tr><tr><td>间谍软件与勒索软件</td><td>前者以秘密监控或窃取为主，后者以加密或泄露威胁索取赎金</td><td>数据外发告警、权限最小化、离线或不可变备份和恢复演练</td></tr><tr><td>Rootkit</td><td>为隐藏系统中的程序、账户或其他改变而设计的组件</td><td>借助可信环境核实开机链、内核和文件，必要时从可信介质重建</td></tr></tbody></table><p>不同类别可叠加。WannaCry 同时以勒索为目的，并具备蠕虫传播特征。判断“病毒”与“蠕虫”先看是否依附宿主及是否自主跨主机复制。</p><h4>传播行为与分析线索</h4><p>同一类载体可被不同家族使用。Word 文档可携带宏，照片名称可用于伪装脚本，“求职信”是邮件诱饵主题，网页也可能承载恶意内容。检测时记录实际文件类型、父子进程、签名与连接证据。IRC 相关样本可涉及聊天渠道的传播、诱导或控制，具体看样本行为。</p><table><thead><tr><th scope=\"col\">蠕虫扫描类型</th><th scope=\"col\">从日志中如何辨认</th><th scope=\"col\">典型观察</th></tr></thead><tbody><tr><td>随机扫描</td><td>目的地址分散、失败连接占比上升</td><td>Slammer 的暴发记录呈现大量随机探测</td></tr><tr><td>顺序或局部扫描</td><td>某子网或相邻目的地址出现密集连续连接</td><td>Blaster 兼有顺序推进的扫描特征</td></tr><tr><td>选择性随机扫描</td><td>目标在某些网段或地址群更集中，再在选定范围内呈现随机性</td><td>Code Red 的部分变体、Sasser 的部分变体表现出局部偏向，须结合版本与日志</td></tr></tbody></table><p>静态分析主要看文件标识、字串、脚本结构与反汇编／反编译结果。动态分析对照隔离分析设施记录的进程、文件、网络和注册表变化，必要时由分析人员结合调试或内存证据确认。应急关联可按异常进入、权限变化、隐藏或持续控制、破坏等阶段组织证据。对木马要同时检查隐藏的进程或连接，以及常见协议中偏离业务基线的活动。</p><h4>病毒阶段与防护产品验收</h4><p>传统病毒常用潜伏、传播、触发、执行四阶段解释。具体样本可以省略某阶段。验收终端防护可分别测试已知样本检出、正常文件误报、隔离与恢复、更新及集中告警、扫描引起的资源消耗。可疑对象应按组织流程保全证据后再处置，在干净副本中验证业务数据完整性。</p>",
-      "keyTakeaway": "区分发现、暴发、补丁和破坏触发日期。一个样本可能同时携带蠕虫、后门、勒索等特征。",
-      "pitfall": "“永恒之蓝”是利用技术的名称，WannaCry 是恶意软件。SMBv1 漏洞与 MS17-010 是受影响组件和公告口径。",
-      "example": "资料把 Slammer 写成 2002 年。微软在 2002 年发布修复公告，Slammer 的大规模扩散出现在 2003-01-25（UTC）。"
+      "title": "恶意代码分类、传播机制与命名规范",
+      "summary": "从寄生方式、自主传播能力、伪装与控制特征、命名规则、蠕虫扫描模式及生命周期四阶段系统辨别各类恶意代码。",
+      "bodyHtml": "<h4>恶意代码核心分类与判别标准</h4><table><thead><tr><th scope=\"col\">类别</th><th scope=\"col\">判别标准与核心特征</th><th scope=\"col\">常见证据与防护要点</th></tr></thead><tbody><tr><td>文件、引导区、宏病毒</td><td>必须依附宿主（可执行文件、磁盘引导区或 Office 文档），宿主运行或打开时触发复制</td><td>可信应用来源、默认禁用 Office 宏、启动区与文件完整性监控</td></tr><tr><td>蠕虫</td><td>无需依附宿主，具备独立复制、主动扫描并自行跨主机传播的能力</td><td>短时间多台相似主机触发异常连接告警；及时打补丁、网络分段、关闭不必要高危端口</td></tr><tr><td>木马与后门</td><td>木马强调伪装成正常软件诱导运行；后门强调绕过正常认证授权保留隐蔽入口</td><td>核验数字签名、应用白名单、监控异常出站会话（特别是反向连接）与权限变更</td></tr><tr><td>逻辑炸弹</td><td>潜伏在合法软件或脚本中，按特定日期、事件或给定状态条件触发破坏</td><td>代码审计、双人复核、生产变更管控及离线隔离备份</td></tr><tr><td>僵尸网络（Botnet）</td><td>大批被感染终端（肉鸡）受 C&amp;C 信道集中或分布式（P2P）协调，常用于 DDoS 与垃圾邮件</td><td>集中监测终端异常外联、DNS 隧道／DGA 域名和群体同步流量，及时隔离受控主机</td></tr><tr><td>间谍软件与勒索软件</td><td>前者以秘密窃密、键盘记录或屏幕监控为主；后者以高强度加密或数据泄露威胁索取赎金</td><td>外发数据审计、最小权限控制、离线／不可变备份并定期演练恢复</td></tr><tr><td>Rootkit</td><td>用于隐藏系统中的恶意进程、文件、注册表、账户或网络连接的底层组件（用户态／内核态）</td><td>借助离线可信环境核验开机启动链、内核模块与系统调用表，必要时从可信介质重建</td></tr></tbody></table><p><strong>判别关键：</strong>不同类别可以叠加（例如勒索软件可集成蠕虫自动传播模块）。区分“病毒”与“蠕虫”首看两点：<strong>是否必须依附宿主</strong>、<strong>能否自主跨主机复制</strong>。现代远控木马普遍采用<strong>反向连接</strong>（由内网受控端主动外连攻击者控制端），借此绕过企业防火墙默认禁止外部主动入站的限制及 NAT 寻址障碍。</p><h4>常见命名规范与前缀辨识</h4><p>反病毒厂商通常按 <code>&lt;类型前缀&gt;.&lt;平台/载体&gt;.&lt;家族名&gt;.&lt;变种&gt;</code> 格式命名恶意样本，记住核心前缀即可快速定位风险面：</p><table><thead><tr><th scope=\"col\">常见前缀</th><th scope=\"col\">指向类型</th><th scope=\"col\">典型载体与关注点</th></tr></thead><tbody><tr><td><code>Macro.</code></td><td>宏病毒</td><td>依附 Word／Excel 文档中的 VBA 宏脚本，打开文档即可能自动执行</td></tr><tr><td><code>Script.</code> / <code>VBS.</code> / <code>JS.</code></td><td>脚本类恶意代码</td><td>依赖 Windows Script Host、PowerShell 或浏览器脚本引擎执行</td></tr><tr><td><code>Worm.</code></td><td>网络／邮件蠕虫</td><td>可利用系统漏洞、共享目录或邮件通讯录自主扩散</td></tr><tr><td><code>Trojan.</code> / <code>Backdoor.</code></td><td>木马／后门</td><td>伪装诱导执行或植入隐蔽远控通道，排查持久化和异常外联</td></tr><tr><td><code>Ransom.</code></td><td>勒索软件</td><td>高强度加密用户与业务文件，首要处置是立即断网隔离而非重命名文件</td></tr><tr><td><code>Rootkit.</code></td><td>隐藏工具集</td><td>篡改系统 API 或内核对象隐蔽自身，普通主机内工具可能失真</td></tr></tbody></table><h4>蠕虫扫描模式、常见载体对照与攻击模型</h4><p>同一类载体可被不同家族复用，牢记四组高频<strong>经典病毒载体对照</strong>：<strong>Word 文档</strong> → <code>梅丽莎（Melissa）</code>；<strong>照片伪装</strong> → <code>库尔尼科娃（OnTheFly）</code>；<strong>电子邮件诱饵</strong> → <code>求职信病毒（Klez）</code>；<strong>网页承载</strong> → <code>Nimda 病毒</code>。检测时必须核验真实文件魔数、完整扩展名、父子进程树、数字签名及外联目的，而不能只看文件名与图标。</p><table><thead><tr><th scope=\"col\">蠕虫扫描类型</th><th scope=\"col\">从网络日志如何辨认</th><th scope=\"col\">典型代表样本</th></tr></thead><tbody><tr><td>随机扫描</td><td>目的 IP 地址高度分散、跨网段分布，失败连接（RST／无响应）占比陡增</td><td>Slammer 暴发时每秒向随机公网 IP 发送海量 UDP/1434 探测包</td></tr><tr><td>顺序或局部扫描</td><td>从当前网段或指定起始地址起连续递增探测，相邻目的地址密集出现连接</td><td><strong>Blaster（冲击波）</strong>兼具按网段顺序推进扫描的特征</td></tr><tr><td>选择性随机扫描</td><td>优先高概率扫描本地子网或特定高密度网段，再在选定范围内随机选取目标</td><td><strong>红色代码（Code Red）</strong>、<strong>震荡波（Sasser）</strong>表现出明显局部网段偏向</td></tr></tbody></table><p><strong>恶意代码经典五步攻击模型</strong>：<mark>侵入 → 提权 → 隐蔽 → 潜伏 → 攻击破坏</mark>（分析与应急溯源可沿这五个阶段逐段收集终端与网络证据）。</p><h4>传统病毒四阶段与终端防护验收</h4><p>传统病毒的生命周期常划分为<strong>潜伏、传播、触发、执行</strong>四个阶段（具体样本可省略潜伏或触发阶段）。验收终端恶意代码防护产品时，应围绕已知样本检出率、正常业务文件误报率、隔离与安全恢复、特征库增量更新、集中告警联动以及全盘扫描时的 CPU／磁盘资源开销逐项验证；对邮件与浏览入口，还应结合纯文本阅读、脚本附件阻断与浏览器站点隔离降低触发面。</p>",
+      "keyTakeaway": "判别病毒与蠕虫先看是否依附宿主及是否自主跨主机扩散；同一恶意代码常叠加多重角色（如蠕虫传播 + 勒索破坏）。",
+      "pitfall": "混淆正向连接木马与反向连接木马：正向连接易被内网 NAT 与防火墙入站策略阻断，反向连接由受控端主动发起外连从而绕过入站过滤。",
+      "example": "看到样本命名带 Macro. 前缀应指向文档宏病毒，带 Script. / VBS. 指向脚本类恶意代码，带 Worm. 则说明具备自主跨主机传播能力。"
     },
     {
       "id": "malware-timeline",
-      "title": "典型恶意代码的时间、组件与影响",
-      "summary": "按年代、传播、受影响组件和防护区分历史样本。",
-      "bodyHtml": "<h4>恶意代码历史案例</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">时间与案例</th><th scope=\"col\">类型、载体或受影响组件</th><th scope=\"col\">影响、漏洞与防护线索</th></tr></thead><tbody><tr><td>1986 年 · Brain</td><td>DOS 软盘引导区病毒</td><td>受感染的软盘引导区可导致后续软盘受感染。重点是可移动介质与启动流程</td></tr><tr><td><time datetime=\"1988-11-02\">1988-11-02</time> · Morris</td><td>Unix 网络蠕虫，涉及 Sendmail 邮件服务的调试功能缺陷、fingerd 的缓冲区溢出以及弱凭据等</td><td>大量重复感染导致主机负载与服务中断。侧重服务暴露、过载告警和跨机构应急协作</td></tr><tr><td>20 世纪 80 年代末 · 中国小球</td><td>早期 PC 引导区病毒</td><td>按早期个人计算机、可移动磁盘与引导区防护来记忆，具体首发日期因史料口径而异</td></tr><tr><td>1998 年 6 月发现，<time datetime=\"1999-04-26\">1999-04-26</time> 广泛触发 · CIH</td><td>Windows 9x 可执行文件病毒</td><td>以受感染的 Windows 可执行文件扩散，可随软盘、光盘或软件下载携带；部分版本破坏磁盘数据和可写 Flash BIOS。1999 年是代表性触发年份</td></tr><tr><td><time datetime=\"1999-03-26\">1999-03-26</time> · Melissa</td><td>Word 宏病毒，通过 Outlook 邮件附件扩散</td><td>影响 Office 文档和邮件客户端，邮件服务器出现过载。重点是宏、邮件隔离和附件来源</td></tr><tr><td>1990 年代末 · 冰河</td><td>Windows 远程控制木马</td><td>关注未经批准的远程控制、持久化和凭据风险；具体首发日期存在不同记载</td></tr><tr><td><time datetime=\"2000-05-04\">2000-05-04</time> · ILOVEYOU</td><td>VBScript 蠕虫，通过 Outlook 邮件附件传播，载体为脚本</td><td>脚本附件和信任链使其蔓延，可干扰或覆盖用户文件。重点是脚本附件控制及恢复</td></tr><tr><td>2001 年前后 · 灰鸽子</td><td>Windows 远程控制程序被用于植入木马</td><td>可出现未经授权的摄像头、键盘、桌面或文件访问。核查终端审计、设备权限和异常会话</td></tr><tr><td>2001 年 2 月 · Anna Kournikova（OnTheFly）</td><td>伪装成名人照片的 VBScript 邮件蠕虫</td><td>靠附件伪装和社交诱导扩散。按附件实际类型与发件上下文检查，限制脚本附件</td></tr><tr><td>2001 年 7 月 · Code Red</td><td>网络蠕虫，针对 IIS 4.0/5.0 的 Indexing Service 扩展（HTTP，通常为 TCP/80）</td><td>请求处理时的缓冲区溢出 CVE-2001-0500，对应 MS01-033。可能导致页面异常或流量激增</td></tr><tr><td><time datetime=\"2001-09-18\">2001-09-18</time> · Nimda</td><td>多渠道蠕虫，涉及邮件、文件和 IIS</td><td>不同传播途径关联不同漏洞，包括 IIS 目录遍历漏洞（MS00-078）和旧邮件组件的 MIME 附件处理缺陷（MS01-020）。应结合邮件、文件和网关证据</td></tr><tr><td><time datetime=\"2003-01-25\">2003-01-25</time>（UTC）· SQL Slammer</td><td>网络蠕虫，SQL Server 2000／MSDE 的 Resolution Service（UDP/1434）发生缓冲区溢出</td><td>CVE-2002-0649，MS02-039。快速扩散造成网络拥塞。2002 年是漏洞公告年份</td></tr><tr><td>2003 年 8 月 · Blaster</td><td>网络蠕虫，利用 Windows DCOM/RPC 服务（通常 TCP/135）的缓冲区溢出</td><td>CVE-2003-0352，MS03-026。可能出现 RPC 服务异常与系统反复重启</td></tr><tr><td>2004 年 4 月底至 5 月初 · Sasser</td><td>网络蠕虫，利用 Windows LSASS（本地安全机构子系统服务）的缓冲区溢出</td><td>CVE-2003-0533，MS04-011。影响系统可用性，常见异常重启。补丁发布在主要暴发之前</td></tr><tr><td>2006 年末至 2007 年 · 熊猫烧香（Fujacks）</td><td>Windows 文件感染型恶意代码，可经共享或可移动介质传播</td><td>以改写可执行文件、图标异常与传播扩散为典型现象。2007 年是集中暴发及处置年份</td></tr><tr><td>2010 年 6 月起发现 · Stuxnet</td><td>含蠕虫传播的工控恶意代码，涉及 Windows 主机、WinCC/STEP 7 工程环境与 PLC</td><td>部分版本利用 Windows 快捷方式解析及打印后台处理服务的远程代码执行缺陷，例如 CVE-2010-2568、CVE-2010-2729。对工程站、程序变更和介质传递同时监测</td></tr><tr><td><time datetime=\"2017-05-12\">2017-05-12</time> · WannaCry</td><td>带蠕虫传播能力的勒索软件，利用 SMBv1 服务（TCP/445）处理请求时的缓冲区溢出</td><td>微软公告 MS17-010 修复该组 SMBv1 远程代码执行漏洞，包括常用于标识 EternalBlue 的 CVE-2017-0144。隔离受感染端、落实更新、退役 SMBv1 并从干净备份恢复</td></tr></tbody></table><p>按 F-Secure 的<a href=\"https://www.f-secure.com/v-descs/brain\">Brain</a>和<a href=\"https://www.f-secure.com/v-descs/cih\">CIH</a>样本记录、FBI 的<a href=\"https://www.fbi.gov/history/cases-and-criminals/morris-worm\">Morris</a>和<a href=\"https://www.fbi.gov/history/cases-and-criminals/melissa-virus\">Melissa</a>档案、<a href=\"https://insights.sei.cmu.edu/documents/507/2000_019_001_496188.pdf\">CERT 2000 年公告</a>、<a href=\"https://www-old.caida.org/publications/papers/2003/sapphire/sapphire.html\">Slammer 原始观测</a>与微软 <a href=\"https://learn.microsoft.com/en-us/security-updates/securitybulletins/2001/ms01-033\">MS01-033</a>、<a href=\"https://learn.microsoft.com/en-us/troubleshoot/windows-server/security-and-malware/blaster-worm-virus-alert\">Blaster 公告</a>、<a href=\"https://learn.microsoft.com/de-de/security-updates/securitybulletins/2004/ms04-011\">MS04-011</a>、<a href=\"https://learn.microsoft.com/en-us/security-updates/securitybulletins/2017/ms17-010\">MS17-010</a>、赛门铁克的<a href=\"https://docs.broadcom.com/doc/stuxnet-missing-link-13-en\">Stuxnet 版本研究</a>以及微软的<a href=\"https://www.microsoft.com/en-us/security/blog/2017/05/12/wannacrypt-ransomware-worm-targets-out-of-date-systems/\">WannaCry 事件记录</a>核对。较早案例的首发日期存在不同记载，表中保留到可确认的年代。</p><p>“IRC 蠕虫”是可能涉及 IRC 聊天渠道的一类样本的统称。该称呼可指不同家族和年份，按题目所给样本及证据判断传播途径。</p>",
-      "keyTakeaway": "补丁发布日、最先发现与大规模暴发是不同时间。",
-      "pitfall": "恶意软件家族名称和其利用的漏洞标识应分别记。",
-      "example": "2002 年是 Slammer 漏洞公告年份，2003 年是暴发年份。"
+      "title": "经典恶意代码历史案例与利用漏洞剖析",
+      "summary": "按时间线梳理 17 个代表性恶意代码，逐一拆解目标操作系统与受影响组件、具体利用的漏洞类型（含 CVE／公告）及防护要点。",
+      "bodyHtml": "<h4>恶意代码历史案例与利用漏洞全景表</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">时间与案例</th><th scope=\"col\">类别</th><th scope=\"col\">目标系统与受影响组件</th><th scope=\"col\">具体利用漏洞与攻击原理（含 CVE／公告）</th><th scope=\"col\">典型危害与防护要点</th></tr></thead><tbody><tr><td>1986 年 · Brain</td><td>引导区病毒</td><td>MS-DOS / IBM PC 360KB 软盘引导扇区</td><td><strong>无软件漏洞，滥用启动机制</strong>：利用 BIOS 启动自动加载软盘引导扇区（0 柱面 0 磁头 1 扇区）的流程，改写引导代码并驻留内存截获 <code>INT 13h</code> 磁盘中断</td><td>篡改软盘卷标并持续感染后续读写的软盘；防护靠可移动介质管控、写保护与启动区完整性校验</td></tr><tr><td><time datetime=\"1988-11-02\">1988-11-02</time> · Morris</td><td>网络蠕虫</td><td>BSD Unix（VAX、Sun-3 等）<code>fingerd</code>、<code>Sendmail</code>（SMTP <code>TCP/25</code>）、<code>rsh/rexec</code> 服务</td><td>① <strong><code>fingerd</code> 栈缓冲区溢出漏洞</strong>（调用无长度检查的 <code>gets()</code> 函数）；② <strong>Sendmail <code>DEBUG</code> 调试后门命令注入</strong>（经 SMTP <code>TCP/25</code> 远程直接执行 shell 命令）；③ <code>.rhosts</code> 信任关系滥用与弱口令爆破</td><td>反复重复感染耗尽主机 CPU 与内存，导致早期互联网大面积中断；防护靠禁用调试接口、修复溢出缺陷、收敛主机信任关系与强口令</td></tr><tr><td>20 世纪 80 年代末 · 中国小球</td><td>引导区病毒</td><td>MS-DOS 个人计算机软盘与硬盘引导扇区</td><td><strong>无应用漏洞，滥用 DOS 启动加载流程</strong>：感染磁盘引导扇区后常驻内存并劫持 <code>INT 13h</code> 读写中断，向后续访问的磁盘写入病毒副本</td><td>满足条件时屏幕出现弹跳光球并拖慢磁盘操作（首发日期因史料口径略有差异）；防护靠启动区校验与外来磁盘查杀</td></tr><tr><td>1997 年起 · IRC 蠕虫</td><td>聊天通道蠕虫</td><td>Windows 终端与 IRC（Internet Relay Chat）客户端</td><td><strong>非主动扫描系统漏洞渗透</strong>：依靠 IRC 聊天频道作为控制与传播通道，通过<strong>社交欺骗</strong>诱骗用户下载并主动运行恶意程序</td><td>借即时聊天频道快速扩散并接受远控指令；防护靠安全意识培训、拦截聊天室可疑可执行文件与出站 IRC 流量审计</td></tr><tr><td>1998 年 6 月发现，<time datetime=\"1999-04-26\">1999-04-26</time> 广泛触发 · CIH</td><td>PE 文件感染型病毒</td><td>Windows 95 / 98 / Me（9x 内核）PE 可执行文件与主板 Flash BIOS</td><td>感染阶段利用 PE 文件节区空隙实现“腔隙注入”（不明显增大文件体积）；破坏阶段利用 <strong>Windows 9x 缺乏严格内核态／用户态特权隔离缺陷</strong>，通过修改中断描述符表（IDT）提权至 Ring 0 直接操作底层硬件端口</td><td>4 月 26 日触发时清零硬盘前部扇区并覆写可擦写 Flash BIOS，致主板无法启动；防护靠迁移至具备 Ring 0 隔离的 NT 内核系统、严格查杀与离线备份</td></tr><tr><td><time datetime=\"1999-03-26\">1999-03-26</time> · Melissa</td><td>Word 宏病毒（兼具邮件蠕虫传播）</td><td>Microsoft Word 97 / 2000 与 Outlook 邮件客户端</td><td>利用 <strong>Word 宏自动执行机制（<code>Document_Open</code> / <code>AutoOpen</code>）</strong> 及 <strong>Outlook 对象模型无弹窗确认自动外发接口</strong>，打开受感染 <code>.doc</code> 文档即自动读取通讯录群发</td><td>每次向通讯录前 50 位联系人转发毒文档，迅速导致企业邮件服务器过载瘫痪；防护靠默认禁用 Office 宏、仅信任签名宏与邮件附件扫描</td></tr><tr><td>1990 年代末 · 冰河</td><td>远程控制木马（RAT）</td><td>Windows 95 / 98 / NT / 2000 个人终端</td><td><strong>无特定系统溢出漏洞</strong>：依赖社会工程诱导或软件捆绑植入服务端，篡改注册表自启动项与 <code>.txt</code> 文件打开关联实现持久化，并在端口（默认 <code>TCP/7626</code>）监听远控指令</td><td>窃取账号口令、远程桌面监控、文件窃取与命令执行（具体首发日期存在不同记载）；防护靠主机防火墙拦截异常监听端口并核查注册表与文件关联</td></tr><tr><td><time datetime=\"2000-05-04\">2000-05-04</time> · ILOVEYOU</td><td>脚本型邮件蠕虫</td><td>Windows 9x / NT / 2000（Windows Script Host）与 Outlook</td><td>利用 <strong>Windows 默认隐藏已知文件扩展名</strong>（将 <code>LOVE-LETTER-FOR-YOU.TXT.vbs</code> 伪装成纯文本文件）及 <strong>WSH 直接解释执行 VBScript + Outlook 地址簿自动化调用</strong></td><td>覆盖本地图片、音视频及脚本文件并向 Outlook 全量联系人自我转发；防护靠显示完整扩展名、邮件网关封禁 <code>.vbs</code> 等脚本附件与定期备份</td></tr><tr><td>2001 年前后 · 灰鸽子</td><td>远程控制木马（RAT）</td><td>Windows 98 / 2000 / XP 终端</td><td>经<strong>社工诱饵、网页挂马或第三方软件捆绑</strong>投递；采用<strong>反向连接</strong>绕过防火墙入站限制，结合进程注入（注入 <code>explorer.exe</code>／<code>iexplore.exe</code>）与驱动级隐藏逃避查杀</td><td>未经授权控制摄像头、键盘记录、远程桌面与本地文件；防护靠监控异常出站长连接、进程注入检测与严格终端权限审计</td></tr><tr><td>2001 年 2 月 · Anna Kournikova（OnTheFly）</td><td>脚本型邮件蠕虫</td><td>Windows（WSH）与 Outlook 邮件客户端</td><td>利用 <strong>双扩展名伪装</strong>（<code>AnnaKournikova.jpg.vbs</code> 借助隐藏扩展名冒充名人照片）及 <strong>WSH／Outlook 自动转发脚本接口</strong>（由病毒生成器构造）</td><td>靠社工诱饵触发大规模邮件风暴致邮件服务器拥堵；防护靠按真实文件魔数与 MIME 类型校验附件并禁用脚本附件</td></tr><tr><td>2001 年 7 月 · Code Red</td><td>内存驻留型网络蠕虫</td><td>Windows NT 4.0 / 2000 + <strong>IIS 4.0 / 5.0</strong> Indexing Service（<code>idq.dll</code>，HTTP <code>TCP/80</code>）</td><td><strong>IIS ISAPI 索引扩展栈缓冲区溢出漏洞</strong>（<strong>CVE-2001-0500 / MS01-033</strong>）：发送超长 <code>.ida</code> HTTP GET 请求触发 <code>idq.dll</code> 栈溢出，纯内存驻留执行并扫描扩散</td><td>篡改受感染网站页面、对特定目标发起 DDoS 攻击并致带宽激增；防护靠安装 MS01-033 补丁并禁用非必要的 <code>.ida</code>/<code>.idq</code> ISAPI 映射</td></tr><tr><td><time datetime=\"2001-09-18\">2001-09-18</time> · Nimda</td><td>多渠道复合型蠕虫</td><td>Windows 9x / NT / 2000 客户端、<strong>IIS 4.0 / 5.0</strong> 服务器与 IE / Outlook Express</td><td>多漏洞组合传播：① <strong>IIS Unicode 目录遍历漏洞</strong>（<strong>CVE-2000-0884 / MS00-078</strong>，构造编码路径执行 <code>cmd.exe</code>）；② <strong>IE／OE 自动执行 MIME 附件漏洞</strong>（<strong>CVE-2001-0154 / MS01-020</strong>，预览邮件即执行）；③ 复用 Code Red II 遗留后门与局域网开放共享</td><td>同时经邮件、网页浏览、IIS 漏洞、文件共享与遗留后门五路蔓延；防护靠修补 IIS 与 IE 补丁、收敛共享权限并联动邮件／网关拦截</td></tr><tr><td><time datetime=\"2003-01-25\">2003-01-25</time>（UTC）· SQL Slammer</td><td>无文件内存网络蠕虫</td><td>Windows + <strong>Microsoft SQL Server 2000 / MSDE 2000</strong>（SQL Resolution Service，<code>UDP/1434</code>）</td><td><strong>SQL Server 解析服务栈缓冲区溢出漏洞</strong>（<strong>CVE-2002-0649 / MS02-039</strong>）：仅需单个 <strong>376 字节</strong> 的畸形 <code>UDP/1434</code> 数据包即可溢出并纯内存无限随机扫描扩散</td><td>10 分钟内席卷全球易受攻击数据库，巨量探测包导致骨干网拥塞（注意：2002 年发补丁，2003 年暴发；另注意 <strong>SQL Server 解析服务用 <code>UDP/1434</code>，MySQL 默认服务端口为 <code>TCP/3306</code></strong>，勿混淆）；防护靠边界封禁 <code>UDP/1434</code> 与安装补丁</td></tr><tr><td>2003 年 8 月 · Blaster</td><td>网络蠕虫</td><td>Windows NT 4.0 / 2000 / XP / Server 2003（<strong>DCOM / RPC 接口</strong>，<code>TCP/135</code>）</td><td><strong>Windows DCOM RPC 接口栈缓冲区溢出漏洞</strong>（<strong>CVE-2003-0352 / MS03-026</strong>）：向 <code>TCP/135</code> 发送畸形 DCOM 激活请求溢出获取 <code>SYSTEM</code> 权限，再借 TFTP（<code>UDP/69</code>）下载 <code>msblast.exe</code></td><td>导致 RPC 服务异常崩溃、系统 60 秒倒计时反复重启并向微软更新站发起 SYN Flood；防护靠封禁 <code>TCP/135</code> 等高危端口并安装 MS03-026</td></tr><tr><td>2004 年 4 月底至 5 月初 · Sasser</td><td>网络蠕虫</td><td>Windows 2000 / XP（<strong>LSASS 本地安全机构子系统服务</strong>，<code>TCP/445</code>）</td><td><strong>Windows LSASS 栈缓冲区溢出漏洞</strong>（<strong>CVE-2003-0533 / MS04-011</strong>）：利用 <code>DsRolerUpgradeDownlevelServer</code> 函数边界检查缺失，无需用户交互远程溢出并通过 <code>TCP/5554</code> FTP 传回本体</td><td>导致 LSASS 进程崩溃、系统反复蓝屏重启与内网拥堵（补丁在暴发前已发布）；防护靠及时打 MS04-011、启用主机防火墙并封堵 <code>TCP/445</code></td></tr><tr><td>2006 年末至 2007 年 · 熊猫烧香（Fujacks）</td><td>文件感染型病毒（兼具局域网蠕虫特征）</td><td>Windows 9x / 2000 / XP / 2003 终端、局域网共享与 U 盘</td><td>主要通过<strong>网站挂马（利用 IE 浏览器漏洞）</strong>、<strong>局域网弱口令枚举共享（<code>IPC$</code> / <code>ADMIN$</code>）</strong>及 <strong>U 盘 <code>autorun.inf</code> 自动运行机制</strong>扩散，主动终止杀软并破坏安全模式</td><td>批量改写 <code>.exe</code>/<code>.scr</code> 可执行文件（图标变为“熊猫举三柱香”）、篡改网页挂马并盗号（2007 年集中暴发）；防护靠禁用自动播放、关闭默认共享与强口令</td></tr><tr><td>2010 年 6 月起发现 · Stuxnet</td><td>工控定向蠕虫（APT）</td><td>Windows 终端、<strong>西门子 WinCC / STEP 7</strong> 工程站与 <strong>S7-300 / 400 PLC</strong></td><td>叠加 <strong>4 个 Windows 零日漏洞</strong>与工控默认配置：① <strong>Windows 快捷方式（<code>.lnk</code>）解析 RCE</strong>（<strong>CVE-2010-2568</strong>，U 盘摆渡跨物理隔离）；② <strong>Print Spooler 打印后台服务 RCE</strong>（<strong>CVE-2010-2729</strong>）；③ <strong>MS08-067（CVE-2008-4250）</strong> Server 服务 RPC 缓冲区溢出；④ 内核提权零日（CVE-2010-2743／CVE-2010-3338）及 WinCC 硬编码默认数据库口令、被盗合法驱动签名</td><td>篡改 PLC 变频器控制参数致工业离心机物理损坏，同时向监控端回放正常数据掩盖异常；防护靠严格管控工控 U 盘摆渡、修改默认口令、分区隔离与 PLC 程序完整性核验</td></tr><tr><td><time datetime=\"2017-05-12\">2017-05-12</time> · WannaCry</td><td>蠕虫传播 + 勒索软件</td><td>Windows XP / 7 / 8.1 / Server 2003 / 2008 / 2012（<strong>SMBv1 服务</strong>，<code>TCP/445</code>）</td><td><strong>Windows SMBv1 内核缓冲区溢出远程代码执行漏洞</strong>（<strong>CVE-2017-0144</strong> 等，对应微软公告 <strong>MS17-010</strong>，漏洞利用工具为 <strong>EternalBlue 永恒之蓝</strong>），配合 DoublePulsar 内核后门实现全网无交互横向扩散</td><td>短时间横向感染全球医院、高校与政企内网并高强度加密业务文件勒索赎金；防护靠立即断网隔离、安装 MS17-010 补丁、彻底退役 SMBv1（封堵 <code>TCP/445</code>）并从干净离线备份恢复</td></tr></tbody></table><p>按 F-Secure 的<a href=\"https://www.f-secure.com/v-descs/brain\">Brain</a>和<a href=\"https://www.f-secure.com/v-descs/cih\">CIH</a>样本记录、FBI 的<a href=\"https://www.fbi.gov/history/cases-and-criminals/morris-worm\">Morris</a>和<a href=\"https://www.fbi.gov/history/cases-and-criminals/melissa-virus\">Melissa</a>档案、<a href=\"https://insights.sei.cmu.edu/documents/507/2000_019_001_496188.pdf\">CERT 2000 年公告</a>、<a href=\"https://www-old.caida.org/publications/papers/2003/sapphire/sapphire.html\">Slammer 原始观测</a>与微软 <a href=\"https://learn.microsoft.com/en-us/security-updates/securitybulletins/2001/ms01-033\">MS01-033</a>、<a href=\"https://learn.microsoft.com/en-us/troubleshoot/windows-server/security-and-malware/blaster-worm-virus-alert\">Blaster 公告</a>、<a href=\"https://learn.microsoft.com/de-de/security-updates/securitybulletins/2004/ms04-011\">MS04-011</a>、<a href=\"https://learn.microsoft.com/en-us/security-updates/securitybulletins/2017/ms17-010\">MS17-010</a>、赛门铁克的<a href=\"https://docs.broadcom.com/doc/stuxnet-missing-link-13-en\">Stuxnet 版本研究</a>以及微软的<a href=\"https://www.microsoft.com/en-us/security/blog/2017/05/12/wannacrypt-ransomware-worm-targets-out-of-date-systems/\">WannaCry 事件记录</a>核对。较早案例的首发日期存在不同记载，表中保留到可确认的年代。</p>",
+      "keyTakeaway": "复盘历史案例务必对应三要素：受影响系统与组件、具体漏洞类型（缓冲区溢出／目录遍历／命令注入／宏与脚本滥用），以及漏洞补丁日与大规模暴发日的时间差。",
+      "pitfall": "混淆利用工具、恶意软件与漏洞编号：“永恒之蓝（EternalBlue）”是漏洞利用技术／工具名，WannaCry 是勒索蠕虫，CVE-2017-0144 与 MS17-010 才是 SMBv1 漏洞和补丁公告口径。",
+      "example": "微软在 2002 年发布 MS02-039（CVE-2002-0649）修复 SQL Server UDP/1434 栈缓冲区溢出，而 SQL Slammer 大规模扩散发生在 2003-01-25（UTC）。"
     },
     {
       "id": "malware-response",
       "title": "恶意代码分析、检测与处置",
-      "summary": "从行为和证据组织分析与处置。",
-      "bodyHtml": "<h4>分析与处置</h4><p>静态分析检查文件摘要、签名、格式和可疑字串等，无需运行样本。动态分析依据专门受控环境中的行为遥测，例如进程树、文件变更、权限请求和通信。特征检测适合已知样本，行为与异常检测有助于发现新变种。初判时保护日志和样本、隔离受影响范围、换掉受威胁的凭据，再于干净环境恢复并确认无持续控制迹象。</p><h4>隐藏行为的识别</h4><p>防守重点包括连接在主机视图中被隐藏、控制流混在正常业务中。KIS 和 Loki 分别是早期隐藏网络连接、网络隐蔽通信的命名例子。可用独立网络遥测核对终端记录，检查未批准的远程管理、意外的设备权限和长时间偏离基线的会话。</p>",
+      "summary": "从静态与动态分析证据出发，识别隐藏通信并按规范流程实施隔离、根因清除与可信恢复。",
+      "bodyHtml": "<h4>静态分析与动态分析技术对比</h4><table><thead><tr><th scope=\"col\">分析类型</th><th scope=\"col\">是否运行样本</th><th scope=\"col\">核心分析技术与观测手段</th></tr></thead><tbody><tr><td><strong>静态分析</strong></td><td><strong>不运行</strong>样本</td><td>文件哈希与签名校验、<strong>字符串分析</strong>、<strong>脚本分析</strong>、<strong>静态反编译</strong>、<strong>静态反汇编</strong></td></tr><tr><td><strong>动态分析</strong></td><td>在隔离受控环境<strong>运行</strong>样本</td><td><strong>文件监测</strong>、<strong>进程监测</strong>、<strong>网络活动监测</strong>、<strong>注册表监测</strong>、<strong>动态反汇编／调试分析</strong></td></tr></tbody></table><p>特征检测适合已知样本，行为与异常检测有助于发现新变种。初判时应优先保护日志和易失证据、隔离受影响主机、撤换受威胁凭据，再于干净环境恢复并确认无持续控制迹象。</p><h4>特洛伊木马隐藏行为的识别</h4><p>防守重点包括连接在主机视图中被隐藏、控制流混在正常业务中。牢记两种经典木马隐藏代表：<strong>隐藏网络连接</strong> → <code>KIS</code>；<strong>网络隐蔽通道</strong> → <code>Loki</code>。可用独立网络遥测交叉核对终端记录，检查未批准的远程管理、意外的设备权限和长时间偏离基线的会话。</p>",
       "keyTakeaway": "静态判断文件属性，动态观察行为与系统变化。",
       "pitfall": "文件名与图标不足以确认文件类型或来源。",
       "example": "出现异常远控时，结合账号、进程和网络记录判定影响。"
@@ -32,7 +32,7 @@
   ],
   "mindmap": [
     {
-      "label": "恶意代码类型与传播",
+      "label": "分类、传播机制与命名",
       "target": "malware-types",
       "children": [
         {
@@ -40,77 +40,73 @@
           "target": "malware-types",
           "children": [
             {
-              "label": "病毒依附文件、宏或引导区",
+              "label": "病毒依附宿主文件、宏或引导区",
               "target": "malware-types"
             },
             {
-              "label": "蠕虫可在网络或消息渠道自传播",
+              "label": "蠕虫无需宿主即可经网络或邮件自传播",
               "target": "malware-types"
             },
             {
-              "label": "木马伪装或被植入，可交付后门",
+              "label": "木马伪装诱导运行，反向连接绕过入站防火墙",
               "target": "malware-types"
             }
           ]
         },
         {
-          "label": "按目的与影响区分",
+          "label": "按目的与命名规范区分",
           "target": "malware-types",
           "children": [
             {
-              "label": "后门绕过正常访问控制，Rootkit 可隐藏迹象",
+              "label": "后门绕过授权，Rootkit 隐藏进程、文件与连接",
               "target": "malware-types"
             },
             {
-              "label": "勒索软件利用加密或泄露威胁索取赎金",
+              "label": "勒索软件加密索赎，僵尸网络集中或 P2P 控机",
               "target": "malware-types"
             },
             {
-              "label": "僵尸网络可集中或分布式协调受控终端",
+              "label": "间谍软件窃密监控，逻辑炸弹按日期或状态触发",
               "target": "malware-types"
             },
             {
-              "label": "间谍软件重点是秘密监控，逻辑炸弹按条件触发",
-              "target": "malware-types"
-            },
-            {
-              "label": "一个样本可同时具备传播、勒索或持久化能力",
+              "label": "常见前缀：Macro / Script / Worm / Trojan / Ransom / Rootkit",
               "target": "malware-types"
             }
           ]
         },
         {
-          "label": "从日志辨识传播模式",
+          "label": "蠕虫扫描模式",
           "target": "malware-types",
           "children": [
             {
-              "label": "随机扫描常表现为目的地址分散、失败连接增加",
+              "label": "随机扫描：目的 IP 分散、失败连接陡增（Slammer）",
               "target": "malware-types"
             },
             {
-              "label": "顺序或局部扫描在相邻地址或单一网段出现密集连接",
+              "label": "顺序或局部扫描：连续递增扫描相邻网段（Blaster）",
               "target": "malware-types"
             },
             {
-              "label": "选择性随机扫描集中在部分网段，但内部仍呈随机性",
+              "label": "选择性随机扫描：优先高密度或本地网段再随机（Code Red / Sasser）",
               "target": "malware-types"
             }
           ]
         },
         {
-          "label": "病毒阶段与防护",
+          "label": "四阶段与防护验收",
           "target": "malware-types",
           "children": [
             {
-              "label": "可按潜伏、传播、触发、执行辨析行为",
+              "label": "潜伏、传播、触发、执行四阶段模型",
               "target": "malware-types"
             },
             {
-              "label": "同时检测文件改写、启动项异常和连接变化",
+              "label": "核验真实魔数、完整扩展名与父子进程树",
               "target": "malware-types"
             },
             {
-              "label": "验收检测、隔离、更新和恢复能力",
+              "label": "验收检出率、误报率、隔离恢复与资源开销",
               "target": "malware-types"
             }
           ]
@@ -118,105 +114,97 @@
       ]
     },
     {
-      "label": "恶意代码时间线",
+      "label": "经典案例与利用漏洞",
       "target": "malware-timeline",
       "children": [
         {
-          "label": "1980 至 1990 年代",
+          "label": "1980 至 1990 年代（机制滥用与早期溢出）",
           "target": "malware-timeline",
           "children": [
             {
-              "label": "1986 Brain：DOS 软盘引导区感染",
+              "label": "1986 Brain / 中国小球：MS-DOS 引导扇区与 INT 13h 中断劫持",
               "target": "malware-timeline"
             },
             {
-              "label": "1988 Morris：Unix 蠕虫，涉及 fingerd 缓冲区溢出和 Sendmail 调试功能缺陷",
+              "label": "1988 Morris：BSD Unix fingerd 栈溢出 + Sendmail DEBUG 命令注入",
               "target": "malware-timeline"
             },
             {
-              "label": "1980 年代末中国小球：PC 引导区病毒",
+              "label": "1998/1999 CIH：Win9x 缺乏 Ring 0 隔离缺陷，毁硬盘与 Flash BIOS",
               "target": "malware-timeline"
             },
             {
-              "label": "1998 发现、1999 广泛触发 CIH：Windows 可执行文件感染与破坏",
+              "label": "1999 Melissa：Word AutoOpen 宏 + Outlook 自动群发",
               "target": "malware-timeline"
             },
             {
-              "label": "1999 Melissa：Word 宏经 Outlook 邮件传播",
-              "target": "malware-timeline"
-            },
-            {
-              "label": "1990 年代末冰河：Windows 远程控制木马",
+              "label": "1990 年代末冰河：Win9x/NT 社工植入木马，监听 TCP/7626",
               "target": "malware-timeline"
             }
           ]
         },
         {
-          "label": "2000 至 2001 年",
+          "label": "2000 至 2001 年（脚本伪装与 Web 漏洞）",
           "target": "malware-timeline",
           "children": [
             {
-              "label": "2000 ILOVEYOU：VBScript 邮件蠕虫，可覆盖文件",
+              "label": "2000 ILOVEYOU / 2001 OnTheFly：隐藏扩展名双后缀 + WSH VBScript",
               "target": "malware-timeline"
             },
             {
-              "label": "2001 OnTheFly：把 VBScript 附件伪装成照片",
+              "label": "2001 灰鸽子：反向连接木马 + 进程注入与驱动隐藏",
               "target": "malware-timeline"
             },
             {
-              "label": "2001 前后灰鸽子：远程控制与设备权限风险",
+              "label": "2001 Code Red：IIS idq.dll 栈缓冲区溢出（CVE-2001-0500）",
               "target": "malware-timeline"
             },
             {
-              "label": "2001 Code Red：IIS 索引扩展缓冲区溢出",
-              "target": "malware-timeline"
-            },
-            {
-              "label": "2001 Nimda：邮件与文件传播，涉及 IIS 目录遍历和旧 MIME 处理缺陷",
+              "label": "2001 Nimda：IIS 目录遍历（MS00-078）+ IE/OE MIME 自动执行（MS01-020）",
               "target": "malware-timeline"
             }
           ]
         },
         {
-          "label": "2003 至 2017 年",
+          "label": "2003 至 2017 年（系统服务溢出与工控 APT）",
           "target": "malware-timeline",
           "children": [
             {
-              "label": "2003 Slammer：SQL Server 解析服务缓冲区溢出",
+              "label": "2003 Slammer：SQL Server UDP/1434 栈缓冲区溢出（CVE-2002-0649）",
               "target": "malware-timeline"
             },
             {
-              "label": "2003 Blaster：Windows DCOM/RPC 缓冲区溢出",
+              "label": "2003 Blaster：Windows DCOM/RPC TCP/135 栈溢出（CVE-2003-0352）",
               "target": "malware-timeline"
             },
             {
-              "label": "2004 Sasser：Windows LSASS 缓冲区溢出",
+              "label": "2004 Sasser：Windows LSASS TCP/445 栈溢出（CVE-2003-0533）",
               "target": "malware-timeline"
             },
             {
-              "label": "2006 末至 2007 熊猫烧香：Windows 文件感染",
+              "label": "2007 熊猫烧香：IE 挂马 + 局域网弱口令共享 + U 盘 autorun.inf",
               "target": "malware-timeline"
             },
             {
-              "label": "2010 Stuxnet：Windows 快捷方式与打印服务缺陷，影响工控工程环境",
+              "label": "2010 Stuxnet：4 个 Windows 零日（.lnk / Print Spooler 等）+ WinCC/PLC",
               "target": "malware-timeline"
             },
             {
-              "label": "2017 WannaCry：SMBv1 缓冲区溢出，蠕虫传播并勒索；补丁 MS17-010",
+              "label": "2017 WannaCry：SMBv1 内核缓冲区溢出（CVE-2017-0144 / MS17-010）",
               "target": "malware-timeline"
             }
           ]
         },
         {
-          "label": "时间判读",
+          "label": "口径与时间判读",
           "target": "malware-timeline",
           "children": [
             {
-              "label": "漏洞修补日期、最初发现和大规模暴发分开对照",
+              "label": "区分漏洞公告／补丁日、首次发现日与大规模暴发日",
               "target": "malware-timeline"
             },
             {
-              "label": "早期样本首发日期不一致时保留可核对的年代",
+              "label": "区分利用工具（永恒之蓝）、恶意代码（WannaCry）与 CVE 编号",
               "target": "malware-timeline"
             }
           ]
@@ -240,7 +228,7 @@
               "target": "malware-response"
             },
             {
-              "label": "隐藏行为可用独立采集来源交叉核验",
+              "label": "隐藏行为（KIS / Loki）用独立网络遥测交叉核验",
               "target": "malware-response"
             }
           ]
