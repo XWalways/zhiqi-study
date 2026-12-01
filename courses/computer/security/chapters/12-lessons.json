@@ -32,41 +32,33 @@
   ],
   "mindmap": [
     {
-      "label": "审计采集、分析与存储",
+      "label": "★ 重点 审计采集、分析与日志保护",
       "target": "security-audit",
       "children": [
         {
-          "label": "审计事件",
+          "label": "审计事件五要素与多源汇聚",
           "target": "security-audit",
           "children": [
             {
-              "label": "从网络设备、主机、应用、数据库采集关键事件",
+              "label": "★ 重点 日志五要素：时间（含时区）、主体（谁）、客体（对什么）、动作（做了什么）、结果（成功/失败）",
               "target": "security-audit"
             },
             {
-              "label": "记录时间、主体、对象、动作和结果",
-              "target": "security-audit"
-            },
-            {
-              "label": "把多点事件串成同一业务或会话链",
+              "label": "全栈日志采集：覆盖网络设备、防火墙、主机 OS、应用系统与数据库，经 SIEM 关联同一会话链",
               "target": "security-audit"
             }
           ]
         },
         {
-          "label": "日志保护",
+          "label": "★ 必考 日志完整性与留存期限",
           "target": "security-audit",
           "children": [
             {
-              "label": "时钟同步并保留时区",
+              "label": "法定义务与保护：《网络安全法》规定网络日志留存不少于 6 个月｜须全网 NTP 时钟同步、异地集中归档、防篡改防删（只追加/校验和）",
               "target": "security-audit"
             },
             {
-              "label": "集中归档、校验完整性、限制删除和查询",
-              "target": "security-audit"
-            },
-            {
-              "label": "按法规、合规要求和业务需求确定留存",
+              "label": "三员分立审计：系统管理员、安全保密员与安全审计员权限互斥，审计员独立审阅且不可删改业务日志",
               "target": "security-audit"
             }
           ]
@@ -74,37 +66,23 @@
       ]
     },
     {
-      "label": "审计证据与堡垒机",
+      "label": "★ 重点 审计证据与堡垒机运维",
       "target": "audit-evidence",
       "children": [
         {
-          "label": "证据可验证",
+          "label": "堡垒机核心价值与边界",
           "target": "audit-evidence",
           "children": [
             {
-              "label": "保存原始记录、校验值和访问记录",
+              "label": "★ 重点 堡垒机（运维安全审计）：作为运维唯一入口，实现实名认证、细粒度授权、指令拦截与全程录像审计",
               "target": "audit-evidence"
             },
             {
-              "label": "注明采集时间、方式、责任人及保管交接",
-              "target": "audit-evidence"
-            }
-          ]
-        },
-        {
-          "label": "运维可追溯",
-          "target": "audit-evidence",
-          "children": [
-            {
-              "label": "堡垒机记录运维账号、目标和会话操作",
+              "label": "【易错】共享账号归因与视野边界：堡垒机可把 root/admin 共享操作追溯到具体自然人｜但不能替代独立数据库审计覆盖直连应用流量",
               "target": "audit-evidence"
             },
             {
-              "label": "实名接入并将共享目标账号操作关联个人",
-              "target": "audit-evidence"
-            },
-            {
-              "label": "避免把堡垒机日志当成数据库审计的全部证据",
+              "label": "电子证据保全：保留原始记录、SHA-256 哈希校验值、采集时间与保管交接链",
               "target": "audit-evidence"
             }
           ]
@@ -112,37 +90,19 @@
       ]
     },
     {
-      "label": "事件审计方案",
+      "label": "审计方案设计与落地复查",
       "target": "audit-design",
       "children": [
         {
-          "label": "确定可见范围",
+          "label": "可见范围与审计演练",
           "target": "audit-design",
           "children": [
             {
-              "label": "从高风险动作出发定义必采字段和日志源",
+              "label": "日志脱敏与告警：敏感口令／身份证号禁止明文入日志｜监测采集断链与时钟偏移异常",
               "target": "audit-design"
             },
             {
-              "label": "记录采集失败、时间偏差和告警传递",
-              "target": "audit-design"
-            },
-            {
-              "label": "对日志中的敏感信息限制可见性",
-              "target": "audit-design"
-            }
-          ]
-        },
-        {
-          "label": "落地与复查",
-          "target": "audit-design",
-          "children": [
-            {
-              "label": "区分告警研判、审计取证与权限批准",
-              "target": "audit-design"
-            },
-            {
-              "label": "按计划抽样复查，演练检索和恢复",
+              "label": "常态化复查：区分告警研判、取证调查与权限审批，定期演练日志检索与恢复",
               "target": "audit-design"
             }
           ]

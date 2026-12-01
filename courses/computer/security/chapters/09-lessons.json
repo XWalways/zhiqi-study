@@ -32,49 +32,41 @@
   ],
   "mindmap": [
     {
-      "label": "VPN 类型与协议",
+      "label": "★ 重点 VPN 分类与协议层次",
       "target": "security-protocols",
       "children": [
         {
-          "label": "按接入对象",
+          "label": "按接入场景分类",
           "target": "security-protocols",
           "children": [
             {
-              "label": "远程接入连接用户或设备与组织资源",
+              "label": "Access VPN（远程接入）：移动员工／终端接入企业内网｜Site-to-Site（站点互联）连通总部与分支网段",
               "target": "security-protocols"
             },
             {
-              "label": "站点互联连接两个网络",
-              "target": "security-protocols"
-            },
-            {
-              "label": "Intranet 面向同组织，Extranet 为合作方开放限定网络",
+              "label": "Intranet vs Extranet：Intranet 面向本组织内部｜Extranet 为合作伙伴开放限定访问边界",
               "target": "security-protocols"
             }
           ]
         },
         {
-          "label": "按协议功能",
+          "label": "★ 必考 按 OSI 协议层次分类",
           "target": "security-protocols",
           "children": [
             {
-              "label": "IPsec 在网络层保护 IP 流量",
+              "label": "应用层与传输层之间：SSL / TLS VPN｜免装专用客户端，适合浏览器门户发布指定 Web 应用",
               "target": "security-protocols"
             },
             {
-              "label": "TLS VPN 可代理指定应用或提供客户端隧道",
+              "label": "网络层（第 3 层）：IPsec VPN、GRE VPN｜GRE（IP 协议号 47）仅封装不加密，常配 IPsec 加密",
               "target": "security-protocols"
             },
             {
-              "label": "GRE 负责封装，MPLS L3VPN 用 VRF 和标签隔离转发",
+              "label": "网络层与数据链路层之间（2.5 层）：MPLS VPN｜运营商靠标签与 VRF 隔离，【易错】本身不提供端到端加密",
               "target": "security-protocols"
             },
             {
-              "label": "L2TP 承载 PPP，组合 L2TP/IPsec 时由 IPsec 保护",
-              "target": "security-protocols"
-            },
-            {
-              "label": "PPTP 用 TCP/1723 控制，数据由 GRE 承载",
+              "label": "数据链路层（第 2 层）：L2TP（UDP 1701）与 PPTP（TCP 1723）｜L2TP 无加密须配 IPsec（L2TP/IPsec）",
               "target": "security-protocols"
             }
           ]
@@ -82,63 +74,37 @@
       ]
     },
     {
-      "label": "IPsec 保护与 IKEv2",
+      "label": "★ 重点 IPsec 封装、模式与 IKEv2",
       "target": "ipsec-encapsulation",
       "children": [
         {
-          "label": "AH 与 ESP",
+          "label": "★ 必考 AH vs ESP 协议对比",
           "target": "ipsec-encapsulation",
           "children": [
             {
-              "label": "AH 提供来源认证和完整性，可用抗重放",
+              "label": "AH（IP 协议号 51）：仅提供数据源认证、完整性与抗重放｜【易错】不加密，覆盖部分 IP 头故与 NAT 冲突",
               "target": "ipsec-encapsulation"
             },
             {
-              "label": "AH 不加密，并验证部分 IP 头字段",
-              "target": "ipsec-encapsulation"
-            },
-            {
-              "label": "ESP 可加密，也可使用认证、完整性及抗重放服务",
+              "label": "ESP（IP 协议号 50）：同时提供机密性（加密）、完整性、认证与抗重放｜支持 NAT-T（UDP 4500）",
               "target": "ipsec-encapsulation"
             }
           ]
         },
         {
-          "label": "传输和隧道模式",
+          "label": "★ 必考 传输模式 vs 隧道模式",
           "target": "ipsec-encapsulation",
           "children": [
             {
-              "label": "传输模式保留原 IP 头，主要保护上层内容",
+              "label": "传输模式（主机到主机）：保留原始 IP 头，只加密保护上层传输载荷｜不隐藏两端真实 IP",
               "target": "ipsec-encapsulation"
             },
             {
-              "label": "隧道模式封装完整原 IP 包，外加新的 IP 头",
+              "label": "隧道模式（网关到网关）：封装完整原 IP 包并新增外层网关 IP 头｜彻底隐藏内网私有拓扑与原 IP",
               "target": "ipsec-encapsulation"
             },
             {
-              "label": "网关互联时外层为网关地址，内层为原通信地址",
-              "target": "ipsec-encapsulation"
-            }
-          ]
-        },
-        {
-          "label": "密钥协商与安全关联",
-          "target": "ipsec-encapsulation",
-          "children": [
-            {
-              "label": "IKE_SA_INIT 协商算法并交换密钥材料",
-              "target": "ipsec-encapsulation"
-            },
-            {
-              "label": "IKE_AUTH 认证对端并建立首组 CHILD_SA",
-              "target": "ipsec-encapsulation"
-            },
-            {
-              "label": "IPsec SA 按方向维护 SPI、算法、密钥和寿命",
-              "target": "ipsec-encapsulation"
-            },
-            {
-              "label": "IKE 常用 UDP/500，NAT 穿越常用 UDP/4500",
+              "label": "IKEv2 与 SA：UDP 500 协商算法与密钥建立双向安全联盟（SA，由 SPI、目的 IP、协议三元组唯一标识）",
               "target": "ipsec-encapsulation"
             }
           ]
@@ -146,59 +112,19 @@
       ]
     },
     {
-      "label": "部署、授权与验收",
+      "label": "远程接入部署与产品验收",
       "target": "vpn-deployment",
       "children": [
         {
-          "label": "远程接入",
+          "label": "全隧道 vs 分流与验收三维度",
           "target": "vpn-deployment",
           "children": [
             {
-              "label": "浏览器门户按应用授权，客户端隧道按路由和策略授权",
+              "label": "全隧道 vs 分流：全隧道集中过网关审计｜分流仅内网流量走 VPN，须防终端成双网卡跳板",
               "target": "vpn-deployment"
             },
             {
-              "label": "证书、MFA 和终端状态联合校验",
-              "target": "vpn-deployment"
-            },
-            {
-              "label": "受管终端的分流或全隧道策略按需要配置",
-              "target": "vpn-deployment"
-            }
-          ]
-        },
-        {
-          "label": "站点互联",
-          "target": "vpn-deployment",
-          "children": [
-            {
-              "label": "核对流量选择器、双向路由和重叠网段",
-              "target": "vpn-deployment"
-            },
-            {
-              "label": "检查 MTU、边界规则、时效和重协商",
-              "target": "vpn-deployment"
-            },
-            {
-              "label": "用获准与未获准两类访问验证边界",
-              "target": "vpn-deployment"
-            }
-          ]
-        },
-        {
-          "label": "产品验收",
-          "target": "vpn-deployment",
-          "children": [
-            {
-              "label": "功能测认证、访问授权与日志",
-              "target": "vpn-deployment"
-            },
-            {
-              "label": "性能按实际加密和日志配置测吞吐、并发和时延",
-              "target": "vpn-deployment"
-            },
-            {
-              "label": "可靠性测网关切换、重协商和访问撤销",
+              "label": "功能／性能／可靠性验收：【易错】不能用明文吞吐代替开启加密后的真实加密吞吐，也不能用隧道数代替并发用户数",
               "target": "vpn-deployment"
             }
           ]

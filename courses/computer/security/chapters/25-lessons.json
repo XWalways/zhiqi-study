@@ -32,41 +32,19 @@
   ],
   "mindmap": [
     {
-      "label": "移动系统与安全机制",
+      "label": "移动系统架构与核心组件",
       "target": "mobile-security",
       "children": [
         {
-          "label": "Android 与 iOS",
+          "label": "Android 与 iOS 分层对比",
           "target": "mobile-security",
           "children": [
             {
-              "label": "Android 分内核、系统库与运行时、应用框架和应用层",
+              "label": "系统分层：Android（应用层→应用框架层→系统运行库层→Linux 内核层）｜iOS（应用框架→媒体→核心服务→核心 OS）",
               "target": "mobile-security"
             },
             {
-              "label": "iOS 分核心操作系统、核心服务、媒体和应用框架",
-              "target": "mobile-security"
-            },
-            {
-              "label": "两者均结合应用沙箱、代码签名和受保护存储",
-              "target": "mobile-security"
-            }
-          ]
-        },
-        {
-          "label": "Android 组件与边界",
-          "target": "mobile-security",
-          "children": [
-            {
-              "label": "Activity、Service、BroadcastReceiver、ContentProvider",
-              "target": "mobile-security"
-            },
-            {
-              "label": "对外导出组件需要检查调用者权限与输入",
-              "target": "mobile-security"
-            },
-            {
-              "label": "服务端独立检查身份、动作与数据范围",
+              "label": "Android 四大组件：Activity、Service、BroadcastReceiver、ContentProvider｜对外导出组件须严格校验调用者权限与输入",
               "target": "mobile-security"
             }
           ]
@@ -74,41 +52,19 @@
       ]
     },
     {
-      "label": "设计、上线与运营",
+      "label": "移动应用设计、上线与支付安全",
       "target": "mobile-release",
       "children": [
         {
-          "label": "设计与发布",
+          "label": "前后端协同防护",
           "target": "mobile-release",
           "children": [
             {
-              "label": "最小化权限和缓存，凭据使用平台密钥库",
+              "label": "客户端防逆向与存储：代码混淆／防调试、敏感凭据存系统密钥库（Keystore/Keychain），严禁硬编码密钥与明文落盘",
               "target": "mobile-release"
             },
             {
-              "label": "发布前核对签名、依赖、证书校验与调试配置",
-              "target": "mobile-release"
-            },
-            {
-              "label": "结合静态检查、授权动态观察和后端验证",
-              "target": "mobile-release"
-            }
-          ]
-        },
-        {
-          "label": "运营与支付",
-          "target": "mobile-release",
-          "children": [
-            {
-              "label": "可撤销会话、限制敏感动作和下线旧接口",
-              "target": "mobile-release"
-            },
-            {
-              "label": "支付后端校验账户、订单、金额与幂等性",
-              "target": "mobile-release"
-            },
-            {
-              "label": "客户端保护输入、提示与本地数据",
+              "label": "【易错】服务端独立鉴权：移动客户端不可信，金额、订单、权限与防重放幂等校验必须在服务端独立完成",
               "target": "mobile-release"
             }
           ]
@@ -116,37 +72,27 @@
       ]
     },
     {
-      "label": "Android 权限、签名与沙箱",
+      "label": "★ 重点 Android 权限与四层安全机制",
       "target": "android-permissions",
       "children": [
         {
-          "label": "权限与使用",
+          "label": "★ 必考 Android 四层安全机制对照",
           "target": "android-permissions",
           "children": [
             {
-              "label": "SEND_SMS 控制发送短信，RECORD_AUDIO 控制录音",
+              "label": "应用程序层：权限声明机制（AndroidManifest 声明 SMS、MICROPHONE 等敏感权限，运行期动态授权）",
               "target": "android-permissions"
             },
             {
-              "label": "核对声明、运行时授权和实际调用",
+              "label": "应用程序框架层：应用签名机制（校验 APK 签名验发布者与更新一致性）与权限校验机制",
               "target": "android-permissions"
             },
             {
-              "label": "撤回权限后验证功能可安全降级",
-              "target": "android-permissions"
-            }
-          ]
-        },
-        {
-          "label": "系统机制",
-          "target": "android-permissions",
-          "children": [
-            {
-              "label": "应用签名标识发布者并参与更新验证",
+              "label": "系统运行库层：安全沙箱机制（应用运行环境隔离）",
               "target": "android-permissions"
             },
             {
-              "label": "应用沙箱和 SELinux 限制访问，ASLR 随机化地址布局",
+              "label": "Linux 内核层：地址空间随机化（ASLR）、SELinux 强制访问控制与基于独立 UID 的底层进程隔离",
               "target": "android-permissions"
             }
           ]

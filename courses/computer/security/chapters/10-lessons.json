@@ -32,37 +32,37 @@
   ],
   "mindmap": [
     {
-      "label": "入侵检测模型",
+      "label": "★ 重点 入侵检测模型与 IDS/IPS",
       "target": "intrusion-detection",
       "children": [
         {
-          "label": "检测方法",
+          "label": "★ 必考 误用检测 vs 异常检测",
           "target": "intrusion-detection",
           "children": [
             {
-              "label": "误用检测匹配已知特征，依赖规则覆盖",
+              "label": "误用检测（特征检测）：比对已知攻击签名库｜准确率高、误报低，但难以发现未知零日攻击",
               "target": "intrusion-detection"
             },
             {
-              "label": "异常检测比较行为基线，可发现偏离且需控制误报",
+              "label": "异常检测（行为基线）：识别偏离正常轮廓的行为｜可发现未知新型攻击，但【易错】误报率相对较高",
               "target": "intrusion-detection"
             },
             {
-              "label": "IDS 负责监测和告警，IPS 串联时可阻断",
+              "label": "IDS vs IPS 部署差异：IDS 多旁路镜像仅监测告警｜IPS 串联主干实时阻断，须防误拦导致业务中断",
               "target": "intrusion-detection"
             }
           ]
         },
         {
-          "label": "检测闭环",
+          "label": "★ 重点 NIDS 与 HIDS 代表产品",
           "target": "intrusion-detection",
           "children": [
             {
-              "label": "采集 → 预处理 → 检测 → 告警 → 人工研判",
+              "label": "NIDS（网络入侵检测）：思科 Secure IDS、Snort、Session Wall、ISS RealSecure｜受限于加密流量与未镜像链路",
               "target": "intrusion-detection"
             },
             {
-              "label": "确认后关联资产与主机证据，再响应",
+              "label": "HIDS（主机入侵检测）：SWATCH（日志）、Tripwire（文件完整性）、网页防篡改系统｜可见主机进程与明文日志",
               "target": "intrusion-detection"
             }
           ]
@@ -70,45 +70,37 @@
       ]
     },
     {
-      "label": "Snort 工作模式与指标",
+      "label": "★ 重点 Snort 三模式与告警指标",
       "target": "ids-operations",
       "children": [
         {
-          "label": "Snort 三种模式",
+          "label": "★ 必考 Snort 三种工作模式",
           "target": "ids-operations",
           "children": [
             {
-              "label": "嗅探模式查看获准观察的报文",
+              "label": "嗅探器模式（snort -v）：实时读取并显示网络数据包内容",
               "target": "ids-operations"
             },
             {
-              "label": "记录模式保存流量证据",
+              "label": "数据包记录模式（snort -l）：将抓获报文保存至指定日志目录留存证据",
               "target": "ids-operations"
             },
             {
-              "label": "IDS 模式按规则检测并发出告警",
+              "label": "网络入侵检测模式（snort -c）：加载规则配置文件匹配流量并产生告警",
               "target": "ids-operations"
             }
           ]
         },
         {
-          "label": "指标与验收",
+          "label": "★ 必考 检出率、误报率与漏报",
           "target": "ids-operations",
           "children": [
             {
-              "label": "检出率 TP÷(TP+FN)",
+              "label": "核心指标公式：检出率 = TP÷(TP+FN)｜误报率 = FP÷(FP+TN)，告警准确率 = TP÷(TP+FP)",
               "target": "ids-operations"
             },
             {
-              "label": "误报率 FP÷(FP+TN)",
-              "target": "ids-operations"
-            },
-            {
-              "label": "告警准确率 TP÷(TP+FP)",
-              "target": "ids-operations"
-            },
-            {
-              "label": "用获准样本核验规则，同时检查镜像丢包与时钟",
+              "label": "【易错】误报 vs 漏报：正常流量被告警＝误报（FP）；真实攻击未告警＝漏报（FN），镜像过载丢包会直接拉低检出率",
               "target": "ids-operations"
             }
           ]
@@ -116,37 +108,19 @@
       ]
     },
     {
-      "label": "探针部署与集中关联",
+      "label": "探针布点与分布式关联（DIDS）",
       "target": "ids-placement",
       "children": [
         {
-          "label": "布点范围",
+          "label": "边界内外互证与 DIDS",
           "target": "ids-placement",
           "children": [
             {
-              "label": "NIDS 看网络流量，HIDS 看主机日志或文件变化",
+              "label": "防火墙前后布点：外侧看扫描尝试总量，内侧看穿透边界的真实威胁｜交叉印证防漏看",
               "target": "ids-placement"
             },
             {
-              "label": "镜像部署观察流量，串联部署还须考虑故障时通断",
-              "target": "ids-placement"
-            },
-            {
-              "label": "加密内容从受控终止点或主机侧补充证据",
-              "target": "ids-placement"
-            }
-          ]
-        },
-        {
-          "label": "告警关联",
-          "target": "ids-placement",
-          "children": [
-            {
-              "label": "统一资产、告警字段和时间基准",
-              "target": "ids-placement"
-            },
-            {
-              "label": "按同一会话、资产或账号关联多点事件",
+              "label": "DIDS 集中关联：统一 NTP 时钟、资产标识与规则版本，把零散告警汇聚为完整攻击链",
               "target": "ids-placement"
             }
           ]

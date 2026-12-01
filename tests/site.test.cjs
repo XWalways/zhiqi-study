@@ -531,4 +531,42 @@ test('security notes enrichment is integrated across corresponding chapters clea
   for (const tok of ['MICROPHONE', '权限声明机制', '应用签名机制', '安全沙箱机制', 'SELinux 强制访问控制']) {
     assert.ok(ch25.includes(tok), `Missing in Ch25: ${tok}`);
   }
+
+  // All inline SVGs in security chapters & visuals must never embed HTML tags (e.g. <strong>) that break SVG namespace
+  const svgSources = [
+    ...fs.readdirSync(path.join(root, 'courses/computer/security/chapters'))
+      .filter(f => f.endsWith('-lessons.json'))
+      .map(f => path.join(root, 'courses/computer/security/chapters', f)),
+    path.join(root, 'src/visuals/security-visuals.js'),
+  ];
+  for (const file of svgSources) {
+    const content = fs.readFileSync(file, 'utf8');
+    const svgs = content.match(/<svg[\s\S]*?<\/svg>/g) || [];
+    for (const svg of svgs) {
+      assert.doesNotMatch(svg, /<(strong|em|br|code|mark|span|div|p)\b/i, `Invalid HTML tag inside SVG in ${path.basename(file)}`);
+      const vb = svg.match(/viewBox="([^"]+)"/);
+      if (vb) {
+        const vw = Number(vb[1].split(/\s+/)[2]);
+        assert.ok(vw >= 560, `Narrow/bloated SVG viewBox="${vb[1]}" in ${path.basename(file)}`);
+      }
+    }
+  }
+
+  // All 26 security chapters must carry structured mindmap focus highlights, and app.js must render key/warn pills
+  const appJs = fs.readFileSync(path.join(dist, 'assets/app.js'), 'utf8');
+  assert.match(appJs, /map-key-tag/);
+  assert.match(appJs, /map-warn-tag/);
+  const secVisJs = fs.readFileSync(path.join(dist, 'assets/visuals/security-visuals.js'), 'utf8');
+  assert.doesNotMatch(secVisJs, /class="ppf-panel micro-panel"/);
+  for (let i = 1; i <= 26; i++) {
+    const id = String(i).padStart(2, '0');
+    const data = JSON.parse(fs.readFileSync(path.join(root, `courses/computer/security/chapters/${id}-lessons.json`), 'utf8'));
+    const labels = [];
+    const collect = nodes => nodes.forEach(n => { labels.push(n.label); if (n.children) collect(n.children); });
+    collect(data.mindmap);
+    assert.ok(
+      labels.some(l => /(?:★\s*(?:重点|必考|高频)|【(?:重点|核心|易错|注意)】)/.test(l)),
+      `Chapter ${id} mindmap is missing focus highlight markers`,
+    );
+  }
 });

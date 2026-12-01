@@ -32,89 +32,37 @@
   ],
   "mindmap": [
     {
-      "label": "应急响应、分级与首报",
+      "label": "★ 重点 应急响应阶段、分级与首报时限",
       "target": "incident-response",
       "children": [
         {
-          "label": "事件响应步骤",
+          "label": "★ 必考 PDCERF 六阶段与 NIST 流程",
           "target": "incident-response",
           "children": [
             {
-              "label": "准备联络树、隔离手段、值班和备份",
+              "label": "经典 PDCERF 六阶段：准备（P）→ 检测（D）→ 遏制（C）→ 根除（E）→ 恢复（R）→ 跟踪总结（F）",
               "target": "incident-response"
             },
             {
-              "label": "确认告警事实、影响范围与事件分级并启动预案",
-              "target": "incident-response"
-            },
-            {
-              "label": "遏制限制影响；清除处置根因与受影响凭据",
-              "target": "incident-response"
-            },
-            {
-              "label": "从可信状态恢复，验证业务后分批开放并复盘",
+              "label": "NIST SP 800-61：Rev.2 为准备→检测分析→遏制清除恢复→事后活动｜Rev.3 对齐 CSF 2.0 持续改进",
               "target": "incident-response"
             }
           ]
         },
         {
-          "label": "事件等级与首报",
+          "label": "★ 必考 事件四级划分与首报时限",
           "target": "incident-response",
           "children": [
             {
-              "label": "按影响分特别重大、重大、较大和一般",
+              "label": "四级事件：特别重大（Ⅰ级）、重大（Ⅱ级）、较大（Ⅲ级）、一般（Ⅳ级）｜按影响范围与社会危害定级",
               "target": "incident-response"
             },
             {
-              "label": "较大以上涉及关基：最迟 1 小时向保护工作部门和公安机关报告",
+              "label": "★ 重点 上报时限（2025-11-01 实施新规）：涉及关基最迟 1 小时｜中央和国家机关及直属最迟 2 小时｜其他网络运营者最迟 4 小时",
               "target": "incident-response"
             },
             {
-              "label": "中央和国家机关各部门及其直属单位：最迟 2 小时向本部门网信工作机构报告",
-              "target": "incident-response"
-            },
-            {
-              "label": "其他网络运营者：最迟 4 小时向属地省级网信部门报告",
-              "target": "incident-response"
-            },
-            {
-              "label": "情况暂不清楚可先报已知内容，再按规定补报",
-              "target": "incident-response"
-            }
-          ]
-        },
-        {
-          "label": "NIST 响应流程版本",
-          "target": "incident-response",
-          "children": [
-            {
-              "label": "SP 800-61 Rev. 2：准备 → 检测分析 → 遏制清除恢复 → 事后活动",
-              "target": "incident-response"
-            },
-            {
-              "label": "Rev. 3：按 CSF 2.0 组织准备、检测、响应、恢复与持续改进",
-              "target": "incident-response"
-            }
-          ]
-        },
-        {
-          "label": "预案与场景",
-          "target": "incident-response",
-          "children": [
-            {
-              "label": "总体、专项、现场处置明确职责和触发条件",
-              "target": "incident-response"
-            },
-            {
-              "label": "网站篡改先保全页面和日志，暂停受影响发布入口",
-              "target": "incident-response"
-            },
-            {
-              "label": "恶意软件限制传播范围，流量型拒绝服务联动上游清洗",
-              "target": "incident-response"
-            },
-            {
-              "label": "桌面演练核对决策链，功能演练验证切换和告警",
+              "label": "典型场景首步：网站被篡改先保全证据与日志并下线发布入口；勒索软件先断网隔离防横向传播",
               "target": "incident-response"
             }
           ]
@@ -122,37 +70,19 @@
       ]
     },
     {
-      "label": "证据保全与业务恢复",
+      "label": "电子取证与业务恢复",
       "target": "forensics-recovery",
       "children": [
         {
-          "label": "取证与时间线",
+          "label": "★ 重点 易失性取证顺序与证据链",
           "target": "forensics-recovery",
           "children": [
             {
-              "label": "优先评估内存或运行状态等易失信息",
+              "label": "易失性优先原则：寄存器／缓存 → 内存／路由表／网络连接 → 临时文件 → 硬盘 → 远程日志 → 离线归档",
               "target": "forensics-recovery"
             },
             {
-              "label": "保存原件及哈希，分析使用经校验副本",
-              "target": "forensics-recovery"
-            },
-            {
-              "label": "按时间、时区、操作者和交接记录重建事件",
-              "target": "forensics-recovery"
-            }
-          ]
-        },
-        {
-          "label": "上线与复盘",
-          "target": "forensics-recovery",
-          "children": [
-            {
-              "label": "恢复后校验数据一致性、关键依赖和安全控制",
-              "target": "forensics-recovery"
-            },
-            {
-              "label": "总结影响、根因、改进责任人与验证期限",
+              "label": "证据保全规范：对原始介质只读镜像并算 SHA-256 哈希，所有分析在副本进行，全程记录保管交接链",
               "target": "forensics-recovery"
             }
           ]
@@ -160,45 +90,33 @@
       ]
     },
     {
-      "label": "灾备目标与恢复能力",
+      "label": "★ 重点 灾备指标（RTO/RPO）与六级能力",
       "target": "disaster-recovery",
       "children": [
         {
-          "label": "RTO 与 RPO",
+          "label": "★ 必考 RTO vs RPO 辨析",
           "target": "disaster-recovery",
           "children": [
             {
-              "label": "RTO 约束从中断到业务恢复的时长",
+              "label": "RTO（恢复时间目标）：灾难发生后业务恢复运行的最长容忍时长｜由切换与验证速度决定",
               "target": "disaster-recovery"
             },
             {
-              "label": "RPO 约束可接受的数据回退点",
-              "target": "disaster-recovery"
-            },
-            {
-              "label": "备份频率影响 RPO，切换与验收时间影响 RTO",
+              "label": "RPO（恢复点目标）：业务恢复时可容忍丢失的最大数据时间窗｜由备份／同步频率决定（零丢失即 RPO=0）",
               "target": "disaster-recovery"
             }
           ]
         },
         {
-          "label": "六级能力与版本",
+          "label": "灾备六级能力与新国标",
           "target": "disaster-recovery",
           "children": [
             {
-              "label": "旧版第 1 级基本支持，第 2 级备用场地",
+              "label": "六级递进：1 级基本支持 → 2 级备用场地 → 3 级电子传输+部分设备 → 4 级电子传输+完整设备 → 5 级实时传输 → 6 级零数据丢失+远程集群",
               "target": "disaster-recovery"
             },
             {
-              "label": "第 3 级电子传输＋部分设备，第 4 级电子传输＋完整设备",
-              "target": "disaster-recovery"
-            },
-            {
-              "label": "第 5 级实时传输＋完整设备，第 6 级零数据丢失＋远程集群",
-              "target": "disaster-recovery"
-            },
-            {
-              "label": "GB/T 20988-2025 自 2026-01-01 实施并替代旧版",
+              "label": "标准更新：GB/T 20988-2025 自 2026-01-01 实施并替代旧版",
               "target": "disaster-recovery"
             }
           ]

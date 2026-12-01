@@ -32,41 +32,33 @@
   ],
   "mindmap": [
     {
-      "label": "漏洞识别与闭环",
+      "label": "★ 重点 漏洞标识与管理闭环",
       "target": "vulnerability-management",
       "children": [
         {
-          "label": "从标识到实际影响",
+          "label": "★ 必考 漏洞编号、评分与平台",
           "target": "vulnerability-management",
           "children": [
             {
-              "label": "CVE 是漏洞标识，CVSS 描述技术严重度",
+              "label": "CVE 与 CVSS：CVE 是全球通用漏洞唯一编号｜CVSS 度量技术严重度（0–10 分），【易错】企业修复优先级须叠加公网暴露面与业务影响",
               "target": "vulnerability-management"
             },
             {
-              "label": "核对产品版本、配置、暴露和业务依赖",
-              "target": "vulnerability-management"
-            },
-            {
-              "label": "区分已证实、疑似和误报",
+              "label": "国内核心漏洞平台：CNNVD（国家信息安全漏洞库）、CNVD（国家信息安全漏洞共享平台）｜《漏洞管理规定》要求厂商 2 日内报送工信部平台",
               "target": "vulnerability-management"
             }
           ]
         },
         {
-          "label": "跟踪处置",
+          "label": "五步闭环管理流程",
           "target": "vulnerability-management",
           "children": [
             {
-              "label": "登记 → 影响评估 → 指派整改 → 复测 → 关闭",
+              "label": "全流程闭环：资产登记 → 扫描与版本验证 → 影响排序 → 补丁／缓解整改 → 复测验证关闭",
               "target": "vulnerability-management"
             },
             {
-              "label": "补丁前验证兼容性，保留回退计划",
-              "target": "vulnerability-management"
-            },
-            {
-              "label": "例外情形设补偿控制、责任人和复审日期",
+              "label": "变更保护：打补丁前测试兼容性并留回退预案；暂不能升级时记录补偿控制（如 WAF 虚拟补丁）与复审期",
               "target": "vulnerability-management"
             }
           ]
@@ -74,41 +66,37 @@
       ]
     },
     {
-      "label": "核查工具与治理用途",
+      "label": "★ 重点 五大类安全评估与攻防工具",
       "target": "vulnerability-tools",
       "children": [
         {
-          "label": "工具分类",
+          "label": "★ 必考 扫描器三类高频分类",
           "target": "vulnerability-tools",
           "children": [
             {
-              "label": "资产盘点核对服务监听与资产清单",
+              "label": "主机漏洞扫描工具：COPS / Tiger / MBSA｜开源漏扫：OpenVAS / Nmap / Nessus（早期开源口径）；网络漏扫：X-Scan / Nmap / Nessus",
               "target": "vulnerability-tools"
             },
             {
-              "label": "Nessus 与 Greenbone/OpenVAS 用于漏洞或配置核查",
-              "target": "vulnerability-tools"
-            },
-            {
-              "label": "Wireshark 或 tcpdump 核对获准采集的报文证据",
+              "label": "端口与网络工具：Nmap（开源端口探测）、SuperScan（TCP 端口/Ping/域名解析）",
               "target": "vulnerability-tools"
             }
           ]
         },
         {
-          "label": "结果落入治理流程",
+          "label": "★ 重点 远控、口令破解、嗅探与渗透箱",
           "target": "vulnerability-tools",
           "children": [
             {
-              "label": "扫描器提供发现，服务平台登记与跟踪响应",
+              "label": "远程监控与诊断：冰河（TCP 7626）、灰鸽子、网络精灵 NetSpy（TCP 7306 浏览器监控）｜NetCat（nc）为网络“瑞士军刀”",
               "target": "vulnerability-tools"
             },
             {
-              "label": "把版本、暴露条件和厂商公告相互印证",
+              "label": "口令破解工具：John the Ripper（开源查 Linux/Unix 弱口令）｜L0phtCrack（LC，破 Windows 口令：词典/组合/强行攻击）",
               "target": "vulnerability-tools"
             },
             {
-              "label": "临时虚拟补丁有覆盖边界和有效期",
+              "label": "嗅探与渗透框架：Tcpdump / Wireshark / DSniff / Libpcap（底层抓包库）｜Metasploit（开源渗透框架）、BackTrack 5（BT）",
               "target": "vulnerability-tools"
             }
           ]
@@ -116,33 +104,19 @@
       ]
     },
     {
-      "label": "整改优先级与复测",
+      "label": "处置优先级与复测验证",
       "target": "vulnerability-priority",
       "children": [
         {
-          "label": "先修什么",
+          "label": "排序原则与关闭条件",
           "target": "vulnerability-priority",
           "children": [
             {
-              "label": "公网可达、关键资产及已知遭利用情形优先",
+              "label": "优先处置对象：公网直接暴露、承载核心业务且已存在在野利用（PoC/EXP）的漏洞最优先",
               "target": "vulnerability-priority"
             },
             {
-              "label": "同时考虑影响、暴露与已有隔离控制",
-              "target": "vulnerability-priority"
-            }
-          ]
-        },
-        {
-          "label": "何时关闭",
-          "target": "vulnerability-priority",
-          "children": [
-            {
-              "label": "复查版本、配置和暴露变化",
-              "target": "vulnerability-priority"
-            },
-            {
-              "label": "验证风险已降低、业务仍正常并保留证据",
+              "label": "关闭依据：【易错】单凭扫描器版本号匹配不能断言已受影响，关闭工单必须有补丁生效与业务正常双重复测证据",
               "target": "vulnerability-priority"
             }
           ]

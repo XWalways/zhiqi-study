@@ -608,27 +608,42 @@
   }
   function updateExpandLabel() { expand.textContent = branches.every(b => !b.children.hidden) ? '收起分支' : '全部展开'; }
   function appendRichMapText(targetEl, text) {
-   const leadMatch = text.match(/^(《[^》]+》|[一二三四五]级【[^】]+】)(?=：)/);
+   const tokenRe = /(★\s*(?:重点|必考|高频)|【(?:重点|核心)】)|(【(?:易错|注意)】)|(\d{4}-\d{2}-\d{2})(\s*(?:首次修订|二次修订|首次修正|二次修正|修订通过|审议通过|通过|实施|施行|修正|修订|发布|公布|印发|签发|成文))?|(较[一二三四]级新增|基线起点)|\b(TCP|UDP)\s+(\d+(?:[\/、]\d+)*)/g;
    let rest = text;
+   const leadTag = rest.match(/^(?:★\s*(?:重点|必考|高频)|【(?:重点|核心|易错|注意)】)\s*/);
+   let prefixTag = '';
+   if (leadTag) {
+    prefixTag = leadTag[0];
+    rest = rest.slice(prefixTag.length);
+   }
+   const leadMatch = rest.match(/^(《[^》]+》|[一二三四五]级【[^】]+】|[^：｜\n]{2,26})(?=：)/);
+   if (prefixTag) {
+    const clean = prefixTag.trim();
+    const isWarn = /易错|注意/.test(clean);
+    targetEl.append(el('span', isWarn ? 'map-warn-tag' : 'map-key-tag', clean));
+   }
    if (leadMatch) {
     targetEl.append(el('strong', 'map-lead', leadMatch[1]));
-    rest = text.slice(leadMatch[1].length);
+    rest = rest.slice(leadMatch[1].length);
    }
-   const tokenRe = /(\d{4}-\d{2}-\d{2})(\s*(?:首次修订|二次修订|首次修正|二次修正|修订通过|审议通过|通过|实施|施行|修正|修订|发布|公布|印发|签发|成文))?|(较[一二三四]级新增|基线起点)|\b(TCP|UDP)\s+(\d+(?:[\/、]\d+)*)/g;
    let last = 0, m;
    while ((m = tokenRe.exec(rest)) !== null) {
     if (m.index > last) targetEl.append(document.createTextNode(rest.slice(last, m.index)));
     if (m[1]) {
-     const action = (m[2] || '').trim();
-     const tone = /修订|修正/.test(action) ? ' is-rev' : /实施|施行/.test(action) ? ' is-eff' : '';
-     const t = el('time', 'map-date' + tone, m[1]);
-     t.dateTime = m[1];
-     targetEl.append(t);
-     if (m[2]) targetEl.append(el('span', 'map-date-kw' + tone, m[2]));
+     targetEl.append(el('span', 'map-key-tag', m[1].trim()));
+    } else if (m[2]) {
+     targetEl.append(el('span', 'map-warn-tag', m[2].trim()));
     } else if (m[3]) {
-     targetEl.append(el('span', m[3] === '基线起点' ? 'map-diff-tag is-base' : 'map-diff-tag', m[3]));
-    } else if (m[4]) {
-     targetEl.append(el('span', m[4] === 'UDP' ? 'map-proto is-udp' : 'map-proto', `${m[4]} ${m[5]}`));
+     const action = (m[4] || '').trim();
+     const tone = /修订|修正/.test(action) ? ' is-rev' : /实施|施行/.test(action) ? ' is-eff' : '';
+     const t = el('time', 'map-date' + tone, m[3]);
+     t.dateTime = m[3];
+     targetEl.append(t);
+     if (m[4]) targetEl.append(el('span', 'map-date-kw' + tone, m[4]));
+    } else if (m[5]) {
+     targetEl.append(el('span', m[5] === '基线起点' ? 'map-diff-tag is-base' : 'map-diff-tag', m[5]));
+    } else if (m[6]) {
+     targetEl.append(el('span', m[6] === 'UDP' ? 'map-proto is-udp' : 'map-proto', `${m[6]} ${m[7]}`));
     }
     last = tokenRe.lastIndex;
    }
@@ -652,7 +667,8 @@
    item.dataset.depth = String(depth);
    const label = el(isRoot ? 'span' : 'a', 'map-label');
    populateMapLabel(label, node.label, isRoot);
-   const face = el('div', isRoot ? 'map-node map-root' : 'map-node');
+   const isKey = !isRoot && /(?:★\s*(?:重点|必考|高频)|【(?:重点|核心)】)/.test(node.label);
+   const face = el('div', isRoot ? 'map-node map-root' : (isKey ? 'map-node is-key' : 'map-node'));
    if (!isRoot) { label.href = '#' + target; label.dataset.concept = target; }
    face.append(label); item.append(face);
    if (!node.children?.length) return item;

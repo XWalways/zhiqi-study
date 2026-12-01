@@ -32,41 +32,23 @@
   ],
   "mindmap": [
     {
-      "label": "设备平面与管理安全",
+      "label": "★ 重点 网络设备三平面与管理加固",
       "target": "network-device-security",
       "children": [
         {
-          "label": "三个设备平面",
+          "label": "★ 必考 三个逻辑平面职责划分",
           "target": "network-device-security",
           "children": [
             {
-              "label": "数据平面转发业务报文",
+              "label": "数据平面（转发面）：高速转发业务数据包｜靠 ACL、防泛洪限速保护",
               "target": "network-device-security"
             },
             {
-              "label": "控制平面维护路由、邻居与协议状态",
+              "label": "控制平面：运行 OSPF/BGP/STP 等路由与交换协议｜靠路由协议认证（MD5/SHA）与前缀过滤防路由劫持",
               "target": "network-device-security"
             },
             {
-              "label": "管理平面承担配置操作和审计",
-              "target": "network-device-security"
-            }
-          ]
-        },
-        {
-          "label": "管理面基线",
-          "target": "network-device-security",
-          "children": [
-            {
-              "label": "独立管理网，采用 SSH、安全配置的 SNMPv3 和集中 AAA",
-              "target": "network-device-security"
-            },
-            {
-              "label": "校验固件来源，配置可备份和回退",
-              "target": "network-device-security"
-            },
-            {
-              "label": "统一设备时钟并集中收集日志",
+              "label": "管理平面：承载运维配置、监控与审计｜须独立带外管理网、用 SSH 替 Telnet、用 SNMPv3 替 v1/v2c、启用集中 AAA",
               "target": "network-device-security"
             }
           ]
@@ -74,37 +56,23 @@
       ]
     },
     {
-      "label": "交换机接入与分段",
+      "label": "★ 重点 交换机二层安全防护",
       "target": "switch-security",
       "children": [
         {
-          "label": "接入边界",
+          "label": "★ 必考 局域网二层攻击与对策",
           "target": "switch-security",
           "children": [
             {
-              "label": "关闭闲置接口，核对终端认证及 VLAN 归属",
+              "label": "MAC 泛洪与端口安全：配置 Port Security 限制接口最大 MAC 数并绑定静态 MAC，关闭所有闲置接口",
               "target": "switch-security"
             },
             {
-              "label": "干道仅允许所需 VLAN",
+              "label": "ARP 欺骗与 DHCP 欺骗：接入层启用 DHCP Snooping（建立信任端口与绑定表）+ DAI（动态 ARP 检测）",
               "target": "switch-security"
             },
             {
-              "label": "对照接入端口及用途验证分区",
-              "target": "switch-security"
-            }
-          ]
-        },
-        {
-          "label": "运行核查",
-          "target": "switch-security",
-          "children": [
-            {
-              "label": "监测 MAC 转发表异常，核查环路防护",
-              "target": "switch-security"
-            },
-            {
-              "label": "验证独立管理路径、日志和配置恢复",
+              "label": "VLAN 跳跃与生成树保护：Trunk 口禁用默认 VLAN 1 且仅放行必要 VLAN；启用 BPDU Guard 防伪造根桥",
               "target": "switch-security"
             }
           ]
@@ -112,37 +80,23 @@
       ]
     },
     {
-      "label": "路由器控制面与 ACL",
+      "label": "路由器控制面与 ACL 加固",
       "target": "router-security",
       "children": [
         {
-          "label": "路由与转发",
+          "label": "路由安全、反源伪造与 ACL",
           "target": "router-security",
           "children": [
             {
-              "label": "邻居认证检查通告来自谁，前缀策略约束可发布哪些网段",
+              "label": "反源地址欺骗：边界开启 uRPF（单播逆向路径转发）与 BCP38 过滤伪造源 IP 流量",
               "target": "router-security"
             },
             {
-              "label": "数据面 ACL 按流量方向和允许范围配置",
+              "label": "ACL 编号与通配符掩码：基本 ACL（2000–2999）按源 IP，高级 ACL（3000–3999）按五元组｜反掩码 0 严匹、1 忽略",
               "target": "router-security"
             },
             {
-              "label": "监测异常路由变化并限制管理来源",
-              "target": "router-security"
-            }
-          ]
-        },
-        {
-          "label": "设备运维",
-          "target": "router-security",
-          "children": [
-            {
-              "label": "分别演练配置恢复和升级回退",
-              "target": "router-security"
-            },
-            {
-              "label": "升级前确认固件签名及设备型号",
+              "label": "固件与回退：升级前校验固件签名，提前备份运行配置并演练回退",
               "target": "router-security"
             }
           ]

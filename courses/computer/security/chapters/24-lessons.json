@@ -32,41 +32,23 @@
   ],
   "mindmap": [
     {
-      "label": "工控设备与生产约束",
+      "label": "★ 重点 工控核心设备与安全特点",
       "target": "industrial-security",
       "children": [
         {
-          "label": "设备功能",
+          "label": "★ 必考 四类典型工控组件",
           "target": "industrial-security",
           "children": [
             {
-              "label": "PLC 做现场逻辑控制，DCS 常见于过程控制",
+              "label": "PLC（可编程逻辑控制器）：现场级实时逻辑与开关量控制｜DCS（分布式控制系统）常用于化工／电力连续过程控制",
               "target": "industrial-security"
             },
             {
-              "label": "SCADA 做广域数据采集和监视",
+              "label": "SCADA（监控与数据采集）：广域远程采集与集中监控｜HMI（人机界面）供操作员实时监控与下发指令",
               "target": "industrial-security"
             },
             {
-              "label": "HMI 供操作员监控和操作",
-              "target": "industrial-security"
-            }
-          ]
-        },
-        {
-          "label": "约束与基线",
-          "target": "industrial-security",
-          "children": [
-            {
-              "label": "优先人员和生产安全，兼顾实时性与可用性",
-              "target": "industrial-security"
-            },
-            {
-              "label": "旧设备升级前验证兼容性，保留配置和控制逻辑",
-              "target": "industrial-security"
-            },
-            {
-              "label": "用审批下的补偿控制减少停机与暴露",
+              "label": "★ 重点 工控 CIA 优先级倒置：【易错】传统 IT 侧重“机密性＞完整性＞可用性”，工控首要保障“可用性／实时性／人身生产安全”",
               "target": "industrial-security"
             }
           ]
@@ -74,37 +56,19 @@
       ]
     },
     {
-      "label": "工业分区与远程维护",
+      "label": "★ 重点 工控分区分域与远程维护",
       "target": "industrial-segmentation",
       "children": [
         {
-          "label": "分区和通道",
+          "label": "纵深分区与摆渡管控",
           "target": "industrial-segmentation",
           "children": [
             {
-              "label": "现场、控制、生产管理与企业管理分区",
+              "label": "经典层级分区：企业管理层 ↔ 工业 DMZ／安全隔离区 ↔ 生产管理层 ↔ 过程控制层 ↔ 现场设备层",
               "target": "industrial-segmentation"
             },
             {
-              "label": "工程站和远程维护经受控边界",
-              "target": "industrial-segmentation"
-            },
-            {
-              "label": "跨区只允许批准的业务通道，优先被动监测",
-              "target": "industrial-segmentation"
-            }
-          ]
-        },
-        {
-          "label": "维护与介质",
-          "target": "industrial-segmentation",
-          "children": [
-            {
-              "label": "堡垒机限定来源、目标和操作，维护限时并审计",
-              "target": "industrial-segmentation"
-            },
-            {
-              "label": "严格核验介质流转，离开维护窗口关闭入口",
+              "label": "远程维护与 U 盘红线：禁止工控网直连互联网；远程维护须经审批、限时、强认证堡垒机；严管工程站 U 盘摆渡（吸取 Stuxnet 教训）",
               "target": "industrial-segmentation"
             }
           ]
@@ -112,41 +76,19 @@
       ]
     },
     {
-      "label": "工业防火墙与恢复",
+      "label": "工业防火墙与应急回退",
       "target": "industrial-operations",
       "children": [
         {
-          "label": "边界规则",
+          "label": "工控协议白名单与安全停机",
           "target": "industrial-operations",
           "children": [
             {
-              "label": "遥测、告警和远程维护分别限制方向",
+              "label": "工控协议深度解析：工业防火墙识别 Modbus / S7 / OPC / IEC 104 等协议，区分只读采集与写控制指令白名单",
               "target": "industrial-operations"
             },
             {
-              "label": "按站点、功能与业务类型核验",
-              "target": "industrial-operations"
-            },
-            {
-              "label": "只读采集与控制命令分别验收",
-              "target": "industrial-operations"
-            }
-          ]
-        },
-        {
-          "label": "应急与回退",
-          "target": "industrial-operations",
-          "children": [
-            {
-              "label": "生产与安全岗位共同决定降级或安全停机",
-              "target": "industrial-operations"
-            },
-            {
-              "label": "恢复前核对控制器程序、现场状态及联锁",
-              "target": "industrial-operations"
-            },
-            {
-              "label": "验证变更对工况、时延和恢复的影响",
+              "label": "补丁与应急原则：老旧工控设备严禁盲目在线打补丁或主动强扫描，优先用白名单隔离等补偿控制，应急处置以安全停机／降级保生产为先",
               "target": "industrial-operations"
             }
           ]

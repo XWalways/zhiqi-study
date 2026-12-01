@@ -36,33 +36,33 @@
       "target": "security-governance",
       "children": [
         {
-          "label": "控制分层",
+          "label": "三维度控制分层",
           "target": "security-governance",
           "children": [
             {
-              "label": "预防设权限和隔离，检测看监控和审计",
+              "label": "预防与检测：权限隔离与边界防护做预防｜监控、审计与日志关联做检测",
               "target": "security-governance"
             },
             {
-              "label": "响应负责遏制，恢复验证业务重开",
+              "label": "响应与恢复：遏制清除根因并验证业务重开｜防单点失效而非堆砌同类产品",
               "target": "security-governance"
             },
             {
-              "label": "管理层定责，技术团队落实，审计独立评价",
+              "label": "职责分工：决策层定策略预算、管理层协调、执行层落地｜审计角色独立评价，防既审又办",
               "target": "security-governance"
             }
           ]
         },
         {
-          "label": "建设闭环",
+          "label": "体系框架与建设闭环",
           "target": "security-governance",
           "children": [
             {
-              "label": "定级后按要求建立技术与管理控制",
+              "label": "ISO 27001 与 NIST CSF 2.0：PDCA 持续改进｜CSF 2.0 六功能为治理、识别、保护、检测、响应、恢复",
               "target": "security-governance"
             },
             {
-              "label": "以制度、配置、日志和演练记录验证",
+              "label": "等保项目串联：按 GB/T 22239 通用+扩展要求建设｜以制度、配置、日志和演练记录闭环验证",
               "target": "security-governance"
             }
           ]
@@ -70,63 +70,45 @@
       ]
     },
     {
-      "label": "安全模型与信息流",
+      "label": "★ 重点 安全模型与信息流",
       "target": "security-models",
       "children": [
         {
-          "label": "密级与完整性",
+          "label": "★ 必考 保密性与完整性模型",
           "target": "security-models",
           "children": [
             {
-              "label": "BLP 保机密性：不上读、不下写",
+              "label": "★ 重点 BLP 模型（机密性）：禁止向上读（不下泄）、禁止向下写（不泄露）｜信息只能由低密级流向高密级",
               "target": "security-models"
             },
             {
-              "label": "严格 Biba 保完整性：不下读、不上写",
+              "label": "★ 重点 Biba 严格模型（完整性）：禁止向下读、禁止向上写｜信息只能由高完整性流向低完整性",
               "target": "security-models"
             },
             {
-              "label": "Clark-Wilson 借助良构事务、完整性校验与职责分离",
+              "label": "【易错】BLP vs Biba 辨析：同一“高”字在 BLP 指密级，在 Biba 指完整性｜BLP 支配须密级不低且类别包含",
+              "target": "security-models"
+            },
+            {
+              "label": "Clark-Wilson（商业完整性）：借良构事务、完整性校验与职责分离保数据一致｜Chinese Wall 防利益冲突泄露",
               "target": "security-models"
             }
           ]
         },
         {
-          "label": "能力与动态约束",
+          "label": "动态防护模型速记",
           "target": "security-models",
           "children": [
             {
-              "label": "BLP 支配要求级别足够且类别集合包含",
+              "label": "PDRR 与 P2DR：PDRR（保护、检测、响应、恢复）｜P2DR 加策略（Policy）统领保护、检测、响应",
               "target": "security-models"
             },
             {
-              "label": "ACL 按客体记录，能力表按主体记录",
+              "label": "IATF 与 WPDRRC：IATF 强调人、技术、操作三要素｜WPDRRC 增预警（W）与反制（C）",
               "target": "security-models"
             },
             {
-              "label": "Chinese Wall 按既往访问约束利益冲突",
-              "target": "security-models"
-            }
-          ]
-        },
-        {
-          "label": "动态保护模型",
-          "target": "security-models",
-          "children": [
-            {
-              "label": "PDRR：保护、检测、响应、恢复",
-              "target": "security-models"
-            },
-            {
-              "label": "P2DR：策略引导保护、检测和响应",
-              "target": "security-models"
-            },
-            {
-              "label": "IATF：人员、技术和操作的纵深防御",
-              "target": "security-models"
-            },
-            {
-              "label": "3R：抵抗、识别和恢复",
+              "label": "网络生存模型（3R）：抵抗（Resistance）、识别（Recognition）、恢复（Recovery）",
               "target": "security-models"
             }
           ]
@@ -134,37 +116,31 @@
       ]
     },
     {
-      "label": "SSE-CMM 能力等级",
+      "label": "★ 重点 安全能力成熟度 SSE-CMM",
       "target": "security-maturity",
       "children": [
         {
-          "label": "从执行到固化",
+          "label": "★ 必考 SSE-CMM 五级递进特征",
           "target": "security-maturity",
           "children": [
             {
-              "label": "1 非正式执行，2 计划并跟踪",
+              "label": "一级【非正式执行】：按需临时处置｜典型活动为补丁修补，缺乏固定计划",
               "target": "security-maturity"
             },
             {
-              "label": "3 定义统一过程并按项目裁剪",
-              "target": "security-maturity"
-            }
-          ]
-        },
-        {
-          "label": "从测量到改进",
-          "target": "security-maturity",
-          "children": [
-            {
-              "label": "4 用定量测量控制过程",
+              "label": "二级【计划跟踪】：项目级安排与追踪｜典型活动为渗透测试、安全代码评审",
               "target": "security-maturity"
             },
             {
-              "label": "5 依据反馈持续改进",
+              "label": "三级【充分定义】：全组织统一标准过程｜典型活动为漏洞评估、代码分析、安全编码标准",
               "target": "security-maturity"
             },
             {
-              "label": "能力凭实际过程和结果证据判断",
+              "label": "四级【量化控制】：指标度量与偏差纠偏｜典型活动为软件安全风险识别、SDLC 设置安全检查点",
+              "target": "security-maturity"
+            },
+            {
+              "label": "五级【持续改进】：趋势分析主动优化｜典型活动为风险概率优化、安全差距评估",
               "target": "security-maturity"
             }
           ]

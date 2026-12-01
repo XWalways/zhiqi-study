@@ -342,31 +342,34 @@
               <marker id="arr-dmz-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1 1l8 4-8 4z" fill="var(--accent)"/></marker>
               <marker id="arr-dmz-no" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M1 1l8 4-8 4z" fill="var(--error)"/></marker>
             </defs>
-            <rect x="16" y="48" width="166" height="156" rx="12" data-zone="ext" fill="var(--surface)" stroke="var(--error-line)" stroke-width="1.6"/>
-            <text x="99" y="82" text-anchor="middle" fill="var(--error)" font-size="14.5" font-weight="700">外网 Untrust</text>
-            <text x="99" y="108" text-anchor="middle" fill="var(--muted)" font-size="12">公共互联网 / 外部访客</text>
+            <rect x="16" y="56" width="166" height="150" rx="12" data-zone="ext" fill="var(--surface)" stroke="var(--error-line)" stroke-width="1.6"/>
+            <text x="99" y="84" text-anchor="middle" fill="var(--error)" font-size="14.5" font-weight="700">外网 Untrust</text>
+            <text x="99" y="108" text-anchor="middle" fill="var(--muted)" font-size="11.5">公共互联网</text>
+            <text x="99" y="126" text-anchor="middle" fill="var(--muted)" font-size="11.5">外部访客与攻击面</text>
             <rect x="34" y="156" width="130" height="30" rx="7" fill="var(--error-soft)" stroke="var(--error-line)"/>
             <text x="99" y="176" text-anchor="middle" fill="var(--error)" font-size="12" font-weight="660">保护级别：最低</text>
 
-            <rect x="256" y="48" width="168" height="156" rx="12" data-zone="dmz" fill="var(--surface)" stroke="var(--warning)" stroke-width="1.8"/>
-            <text x="340" y="82" text-anchor="middle" fill="var(--warning)" font-size="14.5" font-weight="700">隔离区 DMZ</text>
-            <text x="340" y="108" text-anchor="middle" fill="var(--muted)" font-size="12">官网 Web / 邮件网关 / 公开 DNS</text>
+            <rect x="256" y="56" width="168" height="150" rx="12" data-zone="dmz" fill="var(--surface)" stroke="var(--warning)" stroke-width="1.8"/>
+            <text x="340" y="84" text-anchor="middle" fill="var(--warning)" font-size="14.5" font-weight="700">隔离区 DMZ</text>
+            <text x="340" y="108" text-anchor="middle" fill="var(--muted)" font-size="11.5">官网 Web · 邮件网关</text>
+            <text x="340" y="126" text-anchor="middle" fill="var(--muted)" font-size="11.5">对外公开 DNS 服务</text>
             <rect x="274" y="156" width="132" height="30" rx="7" fill="var(--warning-soft)" stroke="var(--warning)"/>
             <text x="340" y="176" text-anchor="middle" fill="var(--warning)" font-size="12" font-weight="660">保护级别：中等</text>
 
-            <rect x="498" y="48" width="166" height="156" rx="12" data-zone="int" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
-            <text x="581" y="82" text-anchor="middle" fill="var(--accent)" font-size="14.5" font-weight="700">内网 Trust</text>
-            <text x="581" y="108" text-anchor="middle" fill="var(--muted)" font-size="12">办公网 / 核心数据库 / 财务</text>
+            <rect x="498" y="56" width="166" height="150" rx="12" data-zone="int" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="581" y="84" text-anchor="middle" fill="var(--accent)" font-size="14.5" font-weight="700">内网 Trust</text>
+            <text x="581" y="108" text-anchor="middle" fill="var(--muted)" font-size="11.5">办公网 · 财务系统</text>
+            <text x="581" y="126" text-anchor="middle" fill="var(--muted)" font-size="11.5">核心业务与数据库</text>
             <rect x="516" y="156" width="130" height="30" rx="7" fill="var(--surface)" stroke="var(--accent)"/>
             <text x="581" y="176" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="680">保护级别：最高</text>
 
-            <rect x="196" y="96" width="46" height="60" rx="8" fill="var(--surface-subtle)" stroke="var(--control-line)" stroke-width="1.5"/>
-            <text x="219" y="124" text-anchor="middle" fill="var(--heading)" font-size="12.5" font-weight="700">FW1</text>
-            <text x="219" y="142" text-anchor="middle" fill="var(--muted)" font-size="10">外防</text>
+            <rect x="196" y="100" width="46" height="62" rx="8" fill="var(--surface-subtle)" stroke="var(--control-line)" stroke-width="1.5"/>
+            <text x="219" y="128" text-anchor="middle" fill="var(--heading)" font-size="12.5" font-weight="700">FW1</text>
+            <text x="219" y="146" text-anchor="middle" fill="var(--muted)" font-size="10">外防</text>
 
-            <rect x="438" y="96" width="46" height="60" rx="8" fill="var(--surface-subtle)" stroke="var(--control-line)" stroke-width="1.5"/>
-            <text x="461" y="124" text-anchor="middle" fill="var(--heading)" font-size="12.5" font-weight="700">FW2</text>
-            <text x="461" y="142" text-anchor="middle" fill="var(--muted)" font-size="10">内防</text>
+            <rect x="438" y="100" width="46" height="62" rx="8" fill="var(--surface-subtle)" stroke="var(--control-line)" stroke-width="1.5"/>
+            <text x="461" y="128" text-anchor="middle" fill="var(--heading)" font-size="12.5" font-weight="700">FW2</text>
+            <text x="461" y="146" text-anchor="middle" fill="var(--muted)" font-size="10">内防</text>
 
             <g data-role="flow"></g>
 
@@ -388,25 +391,25 @@
     const cases = {
       'ext-dmz': {
         z: ['ext', 'dmz'], ok: true,
-        flow: '<path d="M 164 40 Q 220 12 276 40" fill="none" stroke="var(--accent)" stroke-width="2.6" marker-end="url(#arr-dmz-ok)"/><text x="220" y="20" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="700">✓ 仅放行 80 / 443</text>',
+        flow: '<path d="M 164 50 Q 220 22 276 50" fill="none" stroke="var(--accent)" stroke-width="2.6" marker-end="url(#arr-dmz-ok)"/><text x="220" y="20" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="700">✓ 仅放行 80 / 443</text>',
         v: '✓ 有限放行：外网仅允许访问 DMZ 指定的公开业务端口（如 TCP 80 / 443）',
         msg: 'DMZ 的职责是对外提供公开服务。外防火墙 FW1 仅放行指向 DMZ 公开服务器特定端口的入站流量，其余管理或高危端口一律阻断。',
       },
       'ext-int': {
         z: ['ext', 'int'], ok: false,
-        flow: '<path d="M 140 42 Q 340 6 520 42" fill="none" stroke="var(--error)" stroke-width="2.6" stroke-dasharray="6 4" marker-end="url(#arr-dmz-no)"/><text x="340" y="20" text-anchor="middle" fill="var(--error)" font-size="12.5" font-weight="700">× FW1 / FW2 双重严禁直连内网！</text>',
+        flow: '<path d="M 136 50 Q 340 16 544 50" fill="none" stroke="var(--error)" stroke-width="2.6" stroke-dasharray="6 4" marker-end="url(#arr-dmz-no)"/><text x="340" y="18" text-anchor="middle" fill="var(--error)" font-size="12.5" font-weight="700">× FW1 / FW2 双重严禁直连内网！</text>',
         v: '× 严格禁止：外网绝不允许直接穿透边界访问核心内网',
         msg: '内网 Trust 存放核心数据库与办公资产，保护级别最高（内网 > DMZ > 外网），外网发起的直连内网请求会被直接丢弃。',
       },
       'dmz-int': {
         z: ['dmz', 'int'], ok: false,
-        flow: '<path d="M 404 42 Q 460 12 514 42" fill="none" stroke="var(--error)" stroke-width="2.6" stroke-dasharray="6 4" marker-end="url(#arr-dmz-no)"/><text x="460" y="20" text-anchor="middle" fill="var(--error)" font-size="12" font-weight="700">× FW2 默认拦截</text>',
+        flow: '<path d="M 404 50 Q 460 22 514 50" fill="none" stroke="var(--error)" stroke-width="2.6" stroke-dasharray="6 4" marker-end="url(#arr-dmz-no)"/><text x="460" y="20" text-anchor="middle" fill="var(--error)" font-size="12" font-weight="700">× FW2 默认拦截</text>',
         v: '× 默认禁止：防止 DMZ 主机失陷后成为跳板横向渗透内网',
         msg: 'DMZ 直接暴露在互联网下，被攻破风险较高；因此内防火墙 FW2 默认禁止 DMZ 主动连接内网，若业务确需查库仅放行精确源/目的 IP 与最小端口。',
       },
       'int-dmz': {
         z: ['int', 'dmz'], ok: true,
-        flow: '<path d="M 526 42 Q 460 12 396 42" fill="none" stroke="var(--accent)" stroke-width="2.6" marker-end="url(#arr-dmz-ok)"/><text x="460" y="20" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="700">✓ 高信任区 → 低信任区受控放行</text>',
+        flow: '<path d="M 526 50 Q 460 22 396 50" fill="none" stroke="var(--accent)" stroke-width="2.6" marker-end="url(#arr-dmz-ok)"/><text x="460" y="20" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="700">✓ 高信任区 → 低信任区受控放行</text>',
         v: '✓ 受控允许：内网可按最小化策略运维管理 DMZ 或经出口代理访问外网',
         msg: '高信任区可以按最小化策略单向发起访问低信任区（如经堡垒机运维 DMZ 服务器），回包由防火墙状态检测（ESTABLISHED）自动承接。',
       },
@@ -440,7 +443,7 @@
         <h4>Linux 文件权限 chmod（r=4 / w=2 / x=1）实时计算器</h4>
         <p>勾选所有者、所属组与其他用户的读/写/执行权限，即时换算八进制数字与符号权限表示。</p>
       </div>
-      <div class="ppf-panel micro-panel">
+      <div class="ppf-panel is-stacked micro-panel">
         <div class="ppf-chart" style="padding:14px">
           <table style="width:100%;margin:0">
             <thead>
@@ -517,29 +520,30 @@
   function mountInformationFlow(root) {
     root.innerHTML = wrapStatic(
       'BLP 与 Biba 的读写方向',
-      '箭头表示信息流，从信息来源指向接收方。主体和客体在同一级别时仍须满足其他授权规则。',
-      `<svg viewBox="0 0 560 228" role="img" aria-label="BLP 允许信息由低密级流向高密级，Biba 严格模型允许信息由高完整性流向低完整性">
-        <g fill="var(--surface)" stroke="var(--line)">
-          <rect x="12" y="12" width="260" height="204" rx="12"/>
-          <rect x="288" y="12" width="260" height="204" rx="12"/>
+      '箭头表示信息流方向，从信息来源指向接收方。主体和客体在同一级别时仍须满足其他授权规则。',
+      `<svg viewBox="0 0 660 214" role="img" aria-label="BLP 允许信息由低密级流向高密级，Biba 严格模型允许信息由高完整性流向低完整性">
+        <g fill="var(--surface)" stroke="var(--line)" stroke-width="1.4">
+          <rect x="16" y="12" width="304" height="190" rx="11"/>
+          <rect x="340" y="12" width="304" height="190" rx="11"/>
         </g>
-        <g text-anchor="middle" fill="var(--heading)" font-size="17" font-weight="650">
-          <text x="142" y="42">BLP · 机密性</text>
-          <text x="418" y="42">Biba · 完整性</text>
+        <g text-anchor="middle" fill="var(--heading)" font-size="14" font-weight="700">
+          <text x="168" y="38">BLP · 保密性（机密性）</text>
+          <text x="492" y="38">Biba · 严格完整性</text>
         </g>
         <g fill="var(--accent-soft)" stroke="var(--accent-line)">
-          <rect x="44" y="57" width="196" height="36" rx="7"/><rect x="320" y="57" width="196" height="36" rx="7"/>
-          <rect x="44" y="148" width="196" height="36" rx="7"/><rect x="320" y="148" width="196" height="36" rx="7"/>
+          <rect x="64" y="52" width="208" height="34" rx="7"/><rect x="388" y="52" width="208" height="34" rx="7"/>
+          <rect x="64" y="136" width="208" height="34" rx="7"/><rect x="388" y="136" width="208" height="34" rx="7"/>
         </g>
-        <g text-anchor="middle" fill="var(--heading)" font-size="15">
-          <text x="142" y="80">高密级</text><text x="418" y="80">高完整性</text>
-          <text x="142" y="171">低密级</text><text x="418" y="171">低完整性</text>
+        <g text-anchor="middle" fill="var(--heading)" font-size="13" font-weight="650">
+          <text x="168" y="74">高密级（如：绝密 / 机密）</text><text x="492" y="74">高完整性（高可信数据）</text>
+          <text x="168" y="158">低密级（如：秘密 / 公开）</text><text x="492" y="158">低完整性（低可信输入）</text>
         </g>
-        <g stroke="var(--accent)" stroke-width="2.5" fill="none">
-          <path d="M142 142V101m-6 7 6-7 6 7"/><path d="M418 99v41m-6-7 6 7 6-7"/>
+        <g stroke="var(--accent)" stroke-width="2.4" fill="none">
+          <path d="M168 130V92m-6 7 6-7 6 7"/><path d="M492 92v38m-6-7 6 7 6-7"/>
         </g>
-        <g text-anchor="middle" fill="var(--muted)" font-size="14">
-          <text x="142" y="202">不上读 · 不下写</text><text x="418" y="202">不下读 · 不上写</text>
+        <g text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="660">
+          <text x="168" y="190">禁止向上读 · 禁止向下写（信息只能向上流）</text>
+          <text x="492" y="190">禁止向下读 · 禁止向上写（信息只能向下流）</text>
         </g>
       </svg>`
     );
@@ -767,23 +771,23 @@
 
   function mountVpnEncapsulation(root) {
     const packets = [
-      { label: '原始 IP 包', parts: [['原 IP 头', 105], ['传输层与数据', 273]] },
-      { label: 'ESP 传输模式', parts: [['原 IP 头', 105], ['ESP', 52], ['受保护的上层内容', 221]] },
-      { label: 'ESP 隧道模式', parts: [['新 IP 头', 105], ['ESP', 52], ['受保护的原 IP 包', 221]] },
+      { label: '1. 原始 IP 包（明文）', parts: [['原 IP 头', 150, 'var(--surface-subtle)', 'var(--line)'], ['TCP/UDP 传输层 + 应用数据载荷', 474, 'var(--surface)', 'var(--line)']] },
+      { label: '2. ESP 传输模式（主机到主机 · 保留原 IP 头）', parts: [['原 IP 头', 150, 'var(--surface-subtle)', 'var(--line)'], ['ESP 头', 76, 'var(--warning-soft)', 'var(--warning)'], ['加密受保护的上层载荷（TCP/UDP + 数据）', 398, 'var(--accent-soft)', 'var(--accent)']] },
+      { label: '3. ESP 隧道模式（网关到网关 · 隐藏内网原 IP）', parts: [['新外层 IP 头', 150, 'var(--surface-subtle)', 'var(--control-line)'], ['ESP 头', 76, 'var(--warning-soft)', 'var(--warning)'], ['加密受保护的完整原 IP 包（含原 IP 头 + 载荷）', 398, 'var(--accent-soft)', 'var(--accent)']] },
     ];
     const stripes = packets.map(({ label, parts }, i) => {
-      const y = i * 62;
-      let x = 16;
-      const cells = parts.map(([text, width], j) => {
-        const cell = `<rect x="${x}" y="${y + 26}" width="${width}" height="32" rx="4" fill="${j === parts.length - 1 && i > 0 ? 'var(--accent-soft)' : 'var(--surface)'}" stroke="var(--line)"/>
-          <text x="${x + width / 2}" y="${y + 47}" text-anchor="middle" fill="var(--heading)" font-size="14">${text}</text>`;
+      const y = 10 + i * 62;
+      let x = 18;
+      const cells = parts.map(([text, width, fill, stroke]) => {
+        const cell = `<rect x="${x}" y="${y + 22}" width="${width}" height="32" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>
+          <text x="${x + width / 2}" y="${y + 42}" text-anchor="middle" fill="var(--heading)" font-size="12" font-weight="640">${text}</text>`;
         x += width;
         return cell;
       }).join('');
-      return `<text x="16" y="${y + 18}" fill="var(--muted)" font-size="15">${label}</text>${cells}`;
+      return `<text x="18" y="${y + 14}" fill="var(--accent)" font-size="12.5" font-weight="680">${label}</text>${cells}`;
     }).join('');
-    root.innerHTML = wrapStatic('ESP 的两种封装模式', '外层 IP 头用于转发。图中省略 ESP 尾部和鉴别数据字段。', `
-      <svg viewBox="0 0 410 188" role="img" aria-label="传输模式保留原 IP 头并保护上层内容，隧道模式新增 IP 头并保护整个原 IP 包">${stripes}</svg>`);
+    root.innerHTML = wrapStatic('IPsec ESP 两种封装模式对照（传输模式 vs 隧道模式）', '外层 IP 头用于公网路由转发；图中省略末尾 ESP 尾部与完整性鉴别数据（ICV）字段。', `
+      <svg viewBox="0 0 660 200" role="img" aria-label="传输模式保留原 IP 头并保护上层内容，隧道模式新增 IP 头并保护整个原 IP 包">${stripes}</svg>`);
   }
 
   const chapterDiagrams = {
@@ -1653,7 +1657,7 @@
             <text x="188" y="35" text-anchor="middle" fill="var(--warning)" font-size="12.5" font-weight="700">随机 IV</text>
             <line x1="188" y1="46" x2="188" y2="70" stroke="var(--warning)" stroke-width="2" marker-end="url(#arr-bm-w)"/>
             <rect x="128" y="74" width="120" height="40" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
-            <text x="188" y="99" text-anchor="middle" fill="var(--accent)" font-size="13.5" font-weight="700">E_K（始终用加密）</text>
+            <text x="188" y="99" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-weight="700">E_K（始终用加密）</text>
             <line x1="188" y1="114" x2="188" y2="136" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr-bm-a)"/>
             <rect x="16" y="138" width="110" height="32" rx="7" fill="${isErr ? 'var(--warning-soft)' : 'var(--surface)'}" stroke="${c1}" stroke-width="1.5"/>
             <text x="71" y="159" text-anchor="middle" fill="${isErr ? c1 : 'var(--heading)'}" font-size="12" font-weight="660">${isEnc ? '明文 P₁' : '密文 C₁' + (isErr ? '(损1b)' : '')}</text>

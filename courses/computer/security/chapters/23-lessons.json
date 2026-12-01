@@ -32,37 +32,27 @@
   ],
   "mindmap": [
     {
-      "label": "云服务模式与共担责任",
+      "label": "★ 重点 云服务模式与责任共担模型",
       "target": "cloud-security",
       "children": [
         {
-          "label": "三种服务模式",
+          "label": "★ 必考 IaaS / PaaS / SaaS 责任边界",
           "target": "cloud-security",
           "children": [
             {
-              "label": "IaaS：服务商管基础设施，租户管操作系统和应用",
+              "label": "IaaS（基础设施即服务）：云商管物理/虚拟化底层｜租户管 OS 补丁、中间件、应用代码与数据",
               "target": "cloud-security"
             },
             {
-              "label": "PaaS：服务商管运行环境，租户管应用代码、身份和数据",
+              "label": "PaaS（平台即服务）：云商管底层至运行环境与数据库引擎｜租户管应用代码、身份权限与业务数据",
               "target": "cloud-security"
             },
             {
-              "label": "SaaS：服务商运维应用，租户管身份、数据权限及共享",
-              "target": "cloud-security"
-            }
-          ]
-        },
-        {
-          "label": "部署与责任",
-          "target": "cloud-security",
-          "children": [
-            {
-              "label": "公有云、私有云、社区云、混合云",
+              "label": "SaaS（软件即服务）：云商运维全部软件栈｜租户管账号身份、权限配置与业务数据安全",
               "target": "cloud-security"
             },
             {
-              "label": "按合同核对控制责任，混合云还查双方身份和数据位置",
+              "label": "【易错】数据主权底线：无论哪种服务模式，租户始终对自身业务数据的合规、分类分级与访问授权负最终责任",
               "target": "cloud-security"
             }
           ]
@@ -70,41 +60,23 @@
       ]
     },
     {
-      "label": "租户隔离、管理面与云等保",
+      "label": "★ 重点 多租户隔离、虚拟化与云等保",
       "target": "cloud-boundaries",
       "children": [
         {
-          "label": "保护边界",
+          "label": "云安全特有风险与等保扩展",
           "target": "cloud-boundaries",
           "children": [
             {
-              "label": "云平台和租户业务分别确定定级对象",
+              "label": "多租户隔离与防逃逸：隔离计算（Hypervisor 防虚拟机逃逸）、网络（VPC/安全组）、存储与配额，防侧信道泄露",
               "target": "cloud-boundaries"
             },
             {
-              "label": "安全管理中心协调通信网络、区域边界和计算环境",
+              "label": "云等保定级原则：云服务商的云平台与云租户的业务系统分别作为独立对象定级备案｜管理平面需强认证与独立隔离",
               "target": "cloud-boundaries"
             },
             {
-              "label": "隔离租户的网络、计算、数据、控制权限与配额",
-              "target": "cloud-boundaries"
-            }
-          ]
-        },
-        {
-          "label": "管理面与镜像",
-          "target": "cloud-boundaries",
-          "children": [
-            {
-              "label": "最小化管理角色，实例优先用短期凭据",
-              "target": "cloud-boundaries"
-            },
-            {
-              "label": "校验镜像签名、仓库权限和供应链",
-              "target": "cloud-boundaries"
-            },
-            {
-              "label": "对象存储、快照和备份限制公开及跨账号共享",
+              "label": "镜像与对象存储安全：校验容器／虚拟机镜像签名与漏洞，严禁对象存储桶（OSS/S3）与快照误设公开可读",
               "target": "cloud-boundaries"
             }
           ]
@@ -112,37 +84,19 @@
       ]
     },
     {
-      "label": "云平台控制与实际验收",
+      "label": "云平台控制选型与验收",
       "target": "cloud-controls",
       "children": [
         {
-          "label": "典型控制",
+          "label": "虚拟网络与密钥治理",
           "target": "cloud-controls",
           "children": [
             {
-              "label": "虚拟网络与子网分段，安全组限制实例流量",
+              "label": "云原生边界控制：VPC 子网分段 + 安全组（状态白名单）+ 私有连接 + 短期 IAM 临时凭据（禁用长期 AK/SK 硬编码）",
               "target": "cloud-controls"
             },
             {
-              "label": "私有连接保护服务路径，密钥由受控角色管理",
-              "target": "cloud-controls"
-            },
-            {
-              "label": "在网关及管理平面集中审计",
-              "target": "cloud-controls"
-            }
-          ]
-        },
-        {
-          "label": "隔离与恢复测试",
-          "target": "cloud-controls",
-          "children": [
-            {
-              "label": "验证跨账号、跨租户和未授权路径",
-              "target": "cloud-controls"
-            },
-            {
-              "label": "演练跨故障域恢复和管理面不可用",
+              "label": "隔离与灾备演练：实测跨租户／跨账号隔离边界，演练跨可用区容灾切换与云管理面审计留存",
               "target": "cloud-controls"
             }
           ]

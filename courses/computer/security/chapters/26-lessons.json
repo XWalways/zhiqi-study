@@ -32,67 +32,33 @@
   ],
   "mindmap": [
     {
-      "label": "数据生命周期、脱敏与 4V",
+      "label": "★ 重点 数据生命周期、脱敏与 4V 特征",
       "target": "data-security",
       "children": [
         {
-          "label": "生命周期",
+          "label": "★ 必考 数据安全生命周期与 4V",
           "target": "data-security",
           "children": [
             {
-              "label": "采集确认目的、依据和来源",
+              "label": "生命周期六阶段：采集（最小合法）→ 传输（加密）→ 存储（分类分级加密）→ 处理（脱敏鉴权）→ 交换共享（合规审计）→ 销毁（不可恢复）",
               "target": "data-security"
             },
             {
-              "label": "存储与处理做分类分级、隔离权限和密钥管理",
-              "target": "data-security"
-            },
-            {
-              "label": "共享、出境与公开前复核接收者和字段范围",
-              "target": "data-security"
-            },
-            {
-              "label": "到期归档、删除或匿名化并保留证据",
+              "label": "大数据 4V 特征：Volume（海量规模）、Velocity（高速实时）、Variety（类型多样）、Value（价值密度低）",
               "target": "data-security"
             }
           ]
         },
         {
-          "label": "四种保护手段",
+          "label": "★ 重点 脱敏、令牌化与加密对比",
           "target": "data-security",
           "children": [
             {
-              "label": "静态脱敏生成副本，动态脱敏限制实时显示",
+              "label": "静态 vs 动态脱敏：静态脱敏改写副本供测试分析｜动态脱敏按身份实时遮蔽展示",
               "target": "data-security"
             },
             {
-              "label": "令牌化以替代值掩盖敏感字段，映射另行保护",
-              "target": "data-security"
-            },
-            {
-              "label": "加密通过密钥控制明文访问",
-              "target": "data-security"
-            }
-          ]
-        },
-        {
-          "label": "大数据 4V",
-          "target": "data-security",
-          "children": [
-            {
-              "label": "Volume 规模影响存储和容灾",
-              "target": "data-security"
-            },
-            {
-              "label": "Velocity 速度要求实时校验与监测",
-              "target": "data-security"
-            },
-            {
-              "label": "Variety 多样性要求覆盖不同数据结构",
-              "target": "data-security"
-            },
-            {
-              "label": "Value 价值涉及信号密度与使用目的",
+              "label": "令牌化与匿名化：令牌化用无意义替代值隐藏原值（映射库独立保护）；匿名化不可复原，去标识化借助额外信息仍可复原",
               "target": "data-security"
             }
           ]
@@ -100,37 +66,19 @@
       ]
     },
     {
-      "label": "大数据的五类防护",
+      "label": "大数据安全的五类防护维度",
       "target": "big-data-protection",
       "children": [
         {
-          "label": "数据本身与平台",
+          "label": "五维协同防护",
           "target": "big-data-protection",
           "children": [
             {
-              "label": "数据本身核验真实性、准确性、完整性和机密性",
+              "label": "数据本身与平台层：数据本身保真、准、完整、保密｜平台层（Hadoop/Spark/Kafka）配 Kerberos 认证、分区与权限控制",
               "target": "big-data-protection"
             },
             {
-              "label": "平台检查节点、存储、任务身份及网络分区",
-              "target": "big-data-protection"
-            }
-          ]
-        },
-        {
-          "label": "业务、隐私与运营",
-          "target": "big-data-protection",
-          "children": [
-            {
-              "label": "业务检查授权、流程和合规",
-              "target": "big-data-protection"
-            },
-            {
-              "label": "隐私检查目的、最小化和关联重识别",
-              "target": "big-data-protection"
-            },
-            {
-              "label": "运营检查变更、审计、恢复和跨域共享",
+              "label": "业务、隐私与运营层：严控授权合规、防多源关联重识别个人身份、建立审计与跨区共享闭环",
               "target": "big-data-protection"
             }
           ]
@@ -138,37 +86,19 @@
       ]
     },
     {
-      "label": "数据血缘、质量与共享",
+      "label": "数据血缘、质量与共享治理",
       "target": "big-data-governance",
       "children": [
         {
-          "label": "可追溯处理链",
+          "label": "血缘追溯与共享评估",
           "target": "big-data-governance",
           "children": [
             {
-              "label": "记录来源、转换、版本、责任人和下游去向",
+              "label": "数据血缘与水印：记录来源、转换、责任人与下游去向，结合数字水印定位泄露环节",
               "target": "big-data-governance"
             },
             {
-              "label": "核对作业账号及权限继承，持续验证数据质量",
-              "target": "big-data-governance"
-            }
-          ]
-        },
-        {
-          "label": "共享前评估",
-          "target": "big-data-governance",
-          "children": [
-            {
-              "label": "核对使用目的、接收者、字段与保留期限",
-              "target": "big-data-governance"
-            },
-            {
-              "label": "评估关联数据后是否能重识别个人",
-              "target": "big-data-governance"
-            },
-            {
-              "label": "共享到期复查、回收访问并确认处置记录",
+              "label": "共享前四核查：核对目的、接收方资质、最小字段范围与保留期，到期回收授权并留痕",
               "target": "big-data-governance"
             }
           ]

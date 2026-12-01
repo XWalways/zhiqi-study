@@ -32,37 +32,23 @@
   ],
   "mindmap": [
     {
-      "label": "跨安全域隔离方式",
+      "label": "★ 重点 物理隔离与逻辑隔离辨析",
       "target": "network-isolation",
       "children": [
         {
-          "label": "断开与逻辑分区",
+          "label": "★ 必考 四类跨域交换机制",
           "target": "network-isolation",
           "children": [
             {
-              "label": "物理断开要求网络没有直连或旁路",
+              "label": "完全物理断开：内外网无任何直连线路或共享无线通道｜【易错】防火墙和 VLAN 属于逻辑隔离，不是物理隔离",
               "target": "network-isolation"
             },
             {
-              "label": "逻辑分区依赖 VLAN、访问策略和审计",
-              "target": "network-isolation"
-            }
-          ]
-        },
-        {
-          "label": "能交换时怎样控流",
-          "target": "network-isolation",
-          "children": [
-            {
-              "label": "网闸在两端终止协议，检查数据后重建传输",
+              "label": "安全隔离网闸（GAP）：采用“2+1”三模块架构（内网机+外网机+隔离硬件开关）｜协议剥离为纯数据分时摆渡，同一时刻绝不同时连通两侧",
               "target": "network-isolation"
             },
             {
-              "label": "信息摆渡先缓存再切换，同一时点不接通两侧",
-              "target": "network-isolation"
-            },
-            {
-              "label": "物理单向导入只允许固定方向",
+              "label": "协议隔离 vs 信息摆渡：协议隔离两侧终止连接再重建协议｜物理单向光闸仅允许单方向光传输（无反向光路）",
               "target": "network-isolation"
             }
           ]
@@ -70,37 +56,19 @@
       ]
     },
     {
-      "label": "隔离终端、网闸与单向设备",
+      "label": "隔离终端、网闸与交换区管理",
       "target": "isolation-products",
       "children": [
         {
-          "label": "按设备选控制",
+          "label": "核心隔离设备与中转控制",
           "target": "isolation-products",
           "children": [
             {
-              "label": "隔离终端检查安全域切换是否互斥",
+              "label": "双硬盘隔离终端：硬件级互斥切换内外网环境，严禁两域同时上电互通",
               "target": "isolation-products"
             },
             {
-              "label": "网闸控制协议、内容、方向和审批",
-              "target": "isolation-products"
-            },
-            {
-              "label": "单向设备用物理链路限制方向",
-              "target": "isolation-products"
-            }
-          ]
-        },
-        {
-          "label": "交换区与数据",
-          "target": "isolation-products",
-          "children": [
-            {
-              "label": "文件中转先扫描、核验格式并审批",
-              "target": "isolation-products"
-            },
-            {
-              "label": "定义失败默认状态、中间缓存清除和审计",
+              "label": "文件摆渡流程：病毒查杀 → 格式深度校验 → 内容审查与审批 → 签名摆渡 → 清除中间缓存并留审计日志",
               "target": "isolation-products"
             }
           ]
@@ -108,37 +76,19 @@
       ]
     },
     {
-      "label": "隔离系统验收",
+      "label": "隔离系统验收与防绕行核查",
       "target": "isolation-acceptance",
       "children": [
         {
-          "label": "正常与异常用例",
+          "label": "正反向用例与物理旁路排查",
           "target": "isolation-acceptance",
           "children": [
             {
-              "label": "批准的数据按指定方向传送并记录",
+              "label": "★ 重点 验收测试用例：验证批准数据合规通过｜同时验证非法格式、逆向传输与断电重启时的故障安全默认态",
               "target": "isolation-acceptance"
             },
             {
-              "label": "非法格式、逆向传输与绕行路径应被拦截",
-              "target": "isolation-acceptance"
-            },
-            {
-              "label": "断电、设备重启和缓存异常时验证边界",
-              "target": "isolation-acceptance"
-            }
-          ]
-        },
-        {
-          "label": "核查真实连接",
-          "target": "isolation-acceptance",
-          "children": [
-            {
-              "label": "检查备用口、双网卡、无线和移动介质",
-              "target": "isolation-acceptance"
-            },
-            {
-              "label": "核对审批记录、传输日志和数据完整性",
+              "label": "防绕行红线排查：全面核查双网卡“一机两用”、私接无线/4G 热点、违规混用 U 盘等破坏隔离的旁路",
               "target": "isolation-acceptance"
             }
           ]

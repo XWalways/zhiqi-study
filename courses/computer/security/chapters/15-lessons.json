@@ -45,37 +45,15 @@
       "target": "active-defense",
       "children": [
         {
-          "label": "检测和干预",
+          "label": "纵深联动防御拓扑",
           "target": "active-defense",
           "children": [
             {
-              "label": "IDS 负责监测和告警，常采用旁路",
+              "label": "★ 重点 串联 vs 旁路分工：防火墙与 IPS 串联主干可实时阻断｜IDS 旁路镜像告警不拖慢转发，高防清洗保可用性",
               "target": "active-defense"
             },
             {
-              "label": "IPS 可串联阻断，需验证误阻和故障行为",
-              "target": "active-defense"
-            },
-            {
-              "label": "流量清洗用于维持正常业务的可用性",
-              "target": "active-defense"
-            }
-          ]
-        },
-        {
-          "label": "核查和诱捕",
-          "target": "active-defense",
-          "children": [
-            {
-              "label": "漏洞评估核对资产范围与暴露条件",
-              "target": "active-defense"
-            },
-            {
-              "label": "诱捕设施用于发现异常，须隔离并受控采集",
-              "target": "active-defense"
-            },
-            {
-              "label": "容错、冗余和切换减少单点故障影响",
+              "label": "蜜罐与蜜网（主动诱捕）：故意暴露诱饵吸引攻击者以拖延并收集情报｜须严格隔离防被攻破后成跳板",
               "target": "active-defense"
             }
           ]
@@ -83,41 +61,19 @@
       ]
     },
     {
-      "label": "可信计算与异常处置",
+      "label": "★ 重点 可信计算与三类可信根",
       "target": "proactive-protection",
       "children": [
         {
-          "label": "测量与证明",
+          "label": "★ 必考 TPM / TCM 三类可信根与信任链",
           "target": "proactive-protection",
           "children": [
             {
-              "label": "可信启动依次度量启动组件并记录结果",
+              "label": "三大可信根：度量根（RTM，负责可信度量）、存储根（RTS，保护度量值与密钥）、报告根（RTR，对外签发可信证明）",
               "target": "proactive-protection"
             },
             {
-              "label": "远程证明让验证端核对度量证据",
-              "target": "proactive-protection"
-            },
-            {
-              "label": "对照可信基线与预期软件状态",
-              "target": "proactive-protection"
-            }
-          ]
-        },
-        {
-          "label": "三类可信根",
-          "target": "proactive-protection",
-          "children": [
-            {
-              "label": "度量根负责可信度量",
-              "target": "proactive-protection"
-            },
-            {
-              "label": "存储根保护度量结果或密钥",
-              "target": "proactive-protection"
-            },
-            {
-              "label": "报告根为对外出示的状态提供可信证明",
+              "label": "可信启动与远程证明：自底层硬件逐级度量 BIOS→引导→OS→应用建立信任链｜远程证明向验证方出示度量报告",
               "target": "proactive-protection"
             }
           ]
@@ -125,41 +81,19 @@
       ]
     },
     {
-      "label": "隐私、水印与密文计算",
+      "label": "★ 重点 隐私保护、数字水印与同态加密",
       "target": "privacy-watermark",
       "children": [
         {
-          "label": "隐私技术",
+          "label": "★ 必考 数字水印分类与隐私计算",
           "target": "privacy-watermark",
           "children": [
             {
-              "label": "最小收集与脱敏缩小直接识别范围",
+              "label": "鲁棒水印 vs 易碎水印：鲁棒水印抗压缩裁剪，用于版权保护与泄露溯源｜易碎水印一改即毁，用于内容完整性篡改检测",
               "target": "privacy-watermark"
             },
             {
-              "label": "共享数据还要评估与外部信息关联后的重识别",
-              "target": "privacy-watermark"
-            },
-            {
-              "label": "同态加密允许对密文执行支持的计算",
-              "target": "privacy-watermark"
-            }
-          ]
-        },
-        {
-          "label": "水印用途与实现",
-          "target": "privacy-watermark",
-          "children": [
-            {
-              "label": "鲁棒水印用于标识和溯源",
-              "target": "privacy-watermark"
-            },
-            {
-              "label": "易碎水印用于提示内容是否被篡改",
-              "target": "privacy-watermark"
-            },
-            {
-              "label": "可在空域或变换域嵌入并验证",
+              "label": "同态加密与隐私保护：同态加密允许直接对密文计算且解密结果等价于明文运算｜数据共享须防关联外部数据重识别",
               "target": "privacy-watermark"
             }
           ]
@@ -167,41 +101,19 @@
       ]
     },
     {
-      "label": "新兴系统的信任边界",
+      "label": "新兴领域安全（云／物联网／AI／区块链）",
       "target": "emerging-security",
       "children": [
         {
-          "label": "云与物联网",
+          "label": "四类新兴架构信任边界",
           "target": "emerging-security",
           "children": [
             {
-              "label": "云平台和租户按服务模式共担责任",
+              "label": "物联网三层架构：感知层（终端防篡改/轻量加密）、网络层（接入认证）、应用层（平台鉴权与固件安全升级）",
               "target": "emerging-security"
             },
             {
-              "label": "物联网分感知、网络和应用层",
-              "target": "emerging-security"
-            },
-            {
-              "label": "设备凭据、升级和网络分区共同约束风险",
-              "target": "emerging-security"
-            }
-          ]
-        },
-        {
-          "label": "AI 与区块链",
-          "target": "emerging-security",
-          "children": [
-            {
-              "label": "AI 系统核对训练数据、模型接口和访问边界",
-              "target": "emerging-security"
-            },
-            {
-              "label": "区块链风险来自共识、私钥保管和合约逻辑",
-              "target": "emerging-security"
-            },
-            {
-              "label": "不可篡改的记录仍需验证输入真实性",
+              "label": "AI 与区块链安全：AI 防训练数据投毒、对抗样本与模型窃取｜区块链重私钥保管、共识攻击（51%）与智能合约漏洞",
               "target": "emerging-security"
             }
           ]
