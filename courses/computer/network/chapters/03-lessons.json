@@ -1,0 +1,1807 @@
+{
+  "title": "数据链路层",
+  "subtitle": "沿一跳帧的封装、检错、可靠性、接入和交换理解局域网。",
+  "sections": [
+    {
+      "id": "link-basics",
+      "title": "数据链路层的职责",
+      "summary": "用一跳通信理解链路、数据链路、帧以及链路层的服务边界。",
+      "keyTakeaway": "正确识别每一跳的帧，以及差错检测与可靠交付的边界。",
+      "example": "主机经以太网到路由器，路由器再经点对点链路传出。两个链路帧格式可以不同，但承载的是同一份网络层数据报。",
+      "pitfall": "通过 FCS 检查的帧仍存在未检测错误的可能，检错与纠错是两类能力。",
+      "bodyHtml": "<h4>一跳上的交付</h4><p>链路是相邻结点之间的物理通路。加入实现协议的硬件和软件后成为数据链路。在源主机、中间路由器和目的主机之间，端到端 IP 数据报可能经过多种链路，每段独立封装并使用自己的链路协议。</p><h4>三个基本问题</h4><p>封装成帧确定发送单位和边界。差错检测发现传输错误。可靠传输用确认和重传恢复丢失或损坏。协议按使用位置选择实现哪些能力，典型有线以太网检测并丢弃损坏帧，端到端重传可由 TCP 完成。</p>"
+    },
+    {
+      "id": "frames",
+      "title": "封装成帧与透明传输",
+      "summary": "根据边界标志、填充和 MTU 判断帧怎样从比特流中分离。",
+      "keyTakeaway": "处理透明传输要区分真实边界和经转义的同值载荷。",
+      "example": "载荷片段 01111110 在比特填充后变为 011111010，避免被接收方识别为独立的标志。",
+      "pitfall": "填充规则处理的是帧内载荷与相应字段，真正的边界标志保持原样。",
+      "bodyHtml": "<h4>分隔帧与最大净荷</h4><p>帧通常由首部、承载的网络层数据和尾部组成。首尾中的标志或物理层界定信号帮助识别帧边界。MTU 约束链路可交付的网络层数据长度，以太网常见 MTU 为 1500 B。</p><h4>让任意载荷可传输</h4><p>面向字节的协议可用转义字节让载荷中的标志和转义符失去控制含义，接收端按规则还原。HDLC 风格的比特同步链路用 01111110 作边界，发送方在帧内每遇到连续五个 1 插一个 0，接收方在相同位置删除填充位。</p>"
+    },
+    {
+      "id": "crc",
+      "title": "奇偶校验与 CRC",
+      "summary": "用模 2 除法计算 CRC，并区分检错能力与可靠交付。",
+      "keyTakeaway": "CRC 用异或，余数保留恰好 r 位，接收方对数据加校验序列整体做检验。",
+      "example": "数据 1101、除数 1011 时，对 1101000 做模 2 除法得余数 001，发送码字为 1101001。",
+      "pitfall": "最高次幂是 3 时，生成多项式位串长 4，FCS 在这个例子中只有 3 bit。",
+      "bodyHtml": "<h4>从奇偶位到循环冗余校验</h4><p>奇偶校验让满足指定奇偶性的比特总数固定，能发现奇数个位翻转。CRC 将位串看成 GF(2) 上的多项式。若生成多项式 G(x) 的阶为 r，发送方先在数据后补 r 个 0，使用异或长除求 r 位余数，再将它替换到补位上，形成发送码字。</p><h4>接收端判断</h4><p>接收方用相同生成多项式除收到的码字，余数非零说明存在可检出的错误。好的生成多项式能有效发现常见突发错误，校验本身不负责找出错误位置或发出重传。</p>"
+    },
+    {
+      "id": "stop-and-wait",
+      "title": "可靠传输与停止等待",
+      "summary": "用编号、确认与超时处理丢帧、误码和重复交付。",
+      "keyTakeaway": "把数据丢失和 ACK 丢失分开推演，后一种情况需要同时去重与重新确认。",
+      "example": "帧 0 已收到但 ACK0 丢失，发送方重发帧 0。接收方识别重复，只回 ACK0，随后等待帧 1。",
+      "pitfall": "无确认只说明发送方未得到成功证据，数据帧可能已经交付。",
+      "bodyHtml": "<h4>停等如何恢复错误</h4><p>发送方发一帧后等待对应 ACK，收到确认才继续。接收方可丢弃坏帧或发送否定确认。数据帧或 ACK 丢失时，超时会触发重传。帧和 ACK 用交替编号区分新数据与重复数据，重复帧通常丢弃载荷并重发确认。</p><h4>链路空等</h4><p>忽略处理时延时，一个周期约为数据发送时间、往返传播时间、ACK 发送时间之和。有效利用率用数据发送时间除以周期，长 RTT 下发送方很久无数据可发，滑动窗口允许多个帧同时在途。</p>"
+    },
+    {
+      "id": "go-back-n",
+      "title": "回退 N 帧协议 GBN",
+      "summary": "沿滑动窗口看累计确认、丢帧和连续重传。",
+      "keyTakeaway": "GBN 的代价是连带重发正确到达但先前被丢弃的失序帧。",
+      "example": "已发 0、1、2、3，帧 1 丢失。接收方丢弃 2、3，并重复确认到 0。帧 1 超时后发方重发 1、2、3。",
+      "pitfall": "窗口大小按序号空间约束，与链路 MTU 是不同量。",
+      "bodyHtml": "<h4>流水线和累计确认</h4><p>发送方在窗口内连续发送，接收方只接收下一期待序号，丢弃失序帧。累计 ACK 表示一个连续前缀已正确收到，较后的确认可以覆盖较早的确认。发送方超时时，从最早未确认帧起重传窗口内已发送而未确认的帧。</p><h4>编号空间与上限</h4><p>序号占 m 位时有 2^m 个编号，接收窗口为 1。发送窗口最大为 2^m−1，以防一轮确认全丢时，旧帧的重传与新一轮同号帧混淆。具体 ACK 序号表示已收到还是期待下一个，要按题设约定。</p>"
+    },
+    {
+      "id": "selective-repeat",
+      "title": "选择重传协议 SR",
+      "summary": "解释失序缓存、逐帧确认和环绕时的窗口约束。",
+      "keyTakeaway": "从同一处丢帧比较 GBN 与 SR。GBN 重发后续帧，SR 缓存后续帧并只补缺口。",
+      "example": "序号为 3 bit 且收发窗口相等时，双方窗口最多各 4。若帧 1 丢失但 2、3 已缓存，只补帧 1。",
+      "pitfall": "收到失序帧和把该帧交付上层是两个事件。",
+      "bodyHtml": "<h4>只补丢失的帧</h4><p>接收窗口内的失序帧可缓存并分别确认。只有连续前缀齐全时才按序交付上层。发送方记录各帧确认状态，并可单独为超时或被明确否定的帧重传。</p><h4>窗口与序号空间</h4><p>为分清旧帧重传和下一轮的新帧，发送窗口与接收窗口之和不得超过序号空间。在教材常见的等大窗口设计中，m 位编号下每侧窗口最大为 2^(m−1)。</p>"
+    },
+    {
+      "id": "ppp",
+      "title": "点对点协议 PPP",
+      "summary": "循序识别 PPP 帧格式、透明传输与链路协商。",
+      "keyTakeaway": "PPP 的 LCP 管链路，NCP 管网络层参数，Protocol 字段指示载荷是什么。",
+      "example": "同一条 PPP 链路上可先交换 LCP 报文，随后传输 IPCP 报文，再承载 IPv4 数据报。",
+      "pitfall": "PPP 可有认证和差错检测，基础协议没有数据帧重传机制。",
+      "bodyHtml": "<h4>封装与校验</h4><p>PPP 用标志、地址、控制、协议、信息和帧校验序列组织点对点帧。Protocol 标识封装的上层协议。异步链路用字节转义，比特同步链路可用零比特填充。FCS 检错，发现坏帧即丢弃。</p><h4>协商过程</h4><p>LCP 建立、检测、配置和终止数据链路。链路建立后可按需做认证，再由 NCP 为网络层协议配置参数，例如 IPCP 协商 IPv4 相关选项。链路不活跃或协商失败时回到相应状态。</p>"
+    },
+    {
+      "id": "multiplex",
+      "title": "媒体接入与静态信道划分",
+      "summary": "比较频分、时分、波分、码分与动态共享媒体。",
+      "keyTakeaway": "先找复用维度。码分提取某站数据时，把叠加信号与该站码序列作归一化内积。",
+      "example": "A 用 (1,1)，B 用 (1,−1)，两者都发送 1 时叠加为 (2,0)，和 B 作归一化内积得到 1。",
+      "pitfall": "几条统计复用流量同时到达时会排队，平均利用率不能直接充当突发容量上界。",
+      "bodyHtml": "<h4>信道怎样共享</h4><p>点对点链路通常只有一对结点。多点共享媒体要协调媒体访问。静态划分可以按频率给子信道分频带（FDM），按重复时间表分配时隙（TDM），或在光纤上分配不同波长（WDM）。固定时隙空闲时仍占配额，统计时分则按需求调度并携带识别信息。</p><h4>码分的计算</h4><p>CDM 用可区分的码片序列在相同的时间和频段叠加传输。理想同步模型中，同一码组归一化内积为 1，不同正交码组为 0。常把比特 1 记作原码，0 记作反码，空闲记作无信号。</p><p>动态接入可受控（如轮询、令牌）或随机竞争。静态配置、受控接入和随机接入在空闲开销、等待上界和竞争成本上各有差异。</p>"
+    },
+    {
+      "id": "csma-cd",
+      "title": "共享以太网的 CSMA/CD",
+      "summary": "沿碰撞检测、争用期和指数退避推导最短帧长。",
+      "keyTakeaway": "把 τ 作为最远单程传播时延，争用期按往返 2τ 计算。",
+      "example": "单程最大传播时延 25.6 μs，10 Mb/s × 51.2 μs = 512 bit，得到 64 B。",
+      "pitfall": "最短 MAC 帧长度的计算不把前导码和帧开始定界符算进去。",
+      "bodyHtml": "<h4>监听、检测与退避</h4><p>多个站竞争共享介质。站点先听信道，空闲时按策略发送；发送过程中检测碰撞，检测到碰撞就发送干扰信号并停止，等待随机退避后重试。截断二进制指数退避在碰撞次数增加时扩展选取范围，达到协议规定上限后受限。</p><h4>传播时延与最短帧</h4><p>最坏碰撞在链路最远端附近发生，发送端必须在帧尾发出前仍能听到碰撞，因此 Lmin/R ≥ 2τ。经典 10 Mb/s 以太网争用期为 512 bit 时间，对应最短 MAC 帧 64 B，必要时填充净荷。全双工交换式链路已经隔离竞争，无需运行 CSMA/CD。</p>"
+    },
+    {
+      "id": "csma-ca",
+      "title": "无线局域网的 CSMA/CA",
+      "summary": "理解隐藏站、虚拟载波侦听与无线确认。",
+      "keyTakeaway": "用物理侦听、NAV、随机退避和链路层 ACK 解释避免碰撞的全过程。",
+      "example": "A 与 C 互相听不见，都能到达 B。B 发送 CTS 后，C 可从 CTS 得知还需等待多久。",
+      "pitfall": "碰撞避免降低冲突概率，仍可能碰撞。ACK 超时也可能源于信道误码。",
+      "bodyHtml": "<h4>竞争与帧间间隔</h4><p>无线发送时自身信号可能盖过其他站的信号。两个站也可能互相听不到，却都能到达同一接收站，形成隐藏站问题。802.11 的典型竞争接入先进行载波侦听，等待合适帧间隔并用随机退避分散发送时机。短帧间隔 SIFS 让 ACK、CTS 等响应优先。</p><h4>物理和虚拟侦听</h4><p>站点可先用 RTS/CTS 预约传输，听到预约信息的其他站按 Duration 更新 NAV，在相应时段等待。数据正确接收后用 ACK 确认，发送方缺少 ACK 时可重试。RTS/CTS 会带来开销，常按场景选择。</p>"
+    },
+    {
+      "id": "mac-address",
+      "title": "以太网 MAC 地址",
+      "summary": "从 48 位地址的表示与分配方式判断单播、多播和广播的接收范围。",
+      "keyTakeaway": "看目的 MAC 判断本地交付范围，看源 MAC 识别发出本跳帧的接口。",
+      "example": "首字节为 01 的目的地址最低位是 1，属于组地址。若目的地址六个字节全为 FF，则为广播。",
+      "pitfall": "本地管理地址也是合法链路层地址，例如可由软件配置，MAC 不一定永久固定。",
+      "bodyHtml": "<h4>地址的结构</h4><p>以太网 MAC 地址通常为 48 位，可写为 6 个十六进制字节。常见的全球管理地址用前缀标识分配组织，余下部分由分配者管理。首字节的最低位决定该地址是个体地址还是组地址，另一低位区分全局与本地管理。</p><h4>三种交付目标</h4><p>单播送往特定接口；多播目的地址指向成员集合；全 1 的 FF:FF:FF:FF:FF:FF 是广播地址。接口可根据目的地址和接收配置决定是否把收到的帧交给本机链路层。在共享介质上听到比特和接受该帧是不同事件。</p>"
+    },
+    {
+      "id": "ip-mac-boundary",
+      "title": "MAC 与 IP 的寻址范围",
+      "summary": "沿一次跨网通信看两套地址分别承担什么职责。",
+      "keyTakeaway": "IP 跨网定位，MAC 逐跳交付。转发题应按链路逐行列地址。",
+      "example": "第一跳目的 MAC 为 R1 的入口。第二跳用 R1 的出口 MAC 作为源，第三跳目的 MAC 才是 B。",
+      "pitfall": "路由器不同接口通常有各自的链路地址，不能在每跳都写成同一 MAC 值。",
+      "bodyHtml": "<h4>两套地址为何同时使用</h4><p>IP 地址定位网络层端点或前缀，MAC 地址在当前链路上传递帧。经过路由器时旧帧被解析，出接口使用当前链路所需的地址重新封装。普通 IPv4 转发使 TTL 下降，源、目的 IP 保持不变，NAT 等特殊处理另有规则。</p><h4>按路径逐跳写地址</h4><p>从主机 A 到主机 B 途经 R1、R2，每跳两个链路地址由本跳发送接口和下一跳接收接口确定。沿链路只看 MAC 无法知道最终 IP 目的，沿端到端只看 IP 地址无法确定当前帧该交付给哪个接口。</p>"
+    },
+    {
+      "id": "mac-arp",
+      "title": "ARP 请求、应答与缓存",
+      "summary": "跟踪发起主机如何把下一跳 IPv4 地址解析成本地 MAC 地址。",
+      "keyTakeaway": "同网段解析对端 MAC，跨网段解析下一跳网关 MAC。",
+      "example": "A 位于 192.168.1.0/24，B 位于 192.168.2.0/24。A 在第一跳 ARP 中问网关地址，随后发送的 IP 数据报仍以 B 为目的。",
+      "pitfall": "ARP 由链路帧直接承载，IPv6 使用邻居发现。",
+      "bodyHtml": "<h4>查表后再发请求</h4><p>主机先从路由表确定出接口及下一跳 IP。ARP 缓存没有映射时，在当前广播域发出请求，携带发送者的 IP、MAC 以及要解析的 IPv4 地址，对应目标通常以单播回复其 MAC。发送者据此更新缓存，再构造本跳数据帧。</p><h4>表项与广播边界</h4><p>常见系统维护动态 ARP 条目及老化时间，也可配置静态条目。交换机能在所属 VLAN 内泛洪链路层 ARP 广播，普通路由器不把广播转发到另一个广播域。</p>"
+    },
+    {
+      "id": "ethernet-devices",
+      "title": "集线器与交换机",
+      "summary": "用同一组结点对比物理层重复信号和链路层选择转发。",
+      "keyTakeaway": "区分物理层重复、按 MAC 转发和按 IP 转发，也区分碰撞域与广播域。",
+      "example": "A 与 B、C 与 D 分别在交换机上建立全双工通信时，两组流量可以同时经过不同端口。",
+      "pitfall": "只添加交换机通常不会自动为每个端口创建一个独立广播域。",
+      "bodyHtml": "<h4>集线器共享碰撞域</h4><p>集线器在物理层将收到的比特信号再生后送到其他端口。所有相连站在同一碰撞域。虽然布线可呈星形，底层仍有共享介质的约束。</p><h4>交换机把流量分到端口</h4><p>交换机读帧首部，根据 MAC 表选择端口，并可在多条全双工链路上同时转发。不同端口各自隔离碰撞域。默认处于同一 VLAN 的端口仍共享广播域，交换机不会把普通广播送入其他 VLAN。</p>"
+    },
+    {
+      "id": "switch-learning",
+      "title": "以太网交换机自学习与转发",
+      "summary": "用 MAC 表更新、查表、泛洪和老化推演交换过程。",
+      "keyTakeaway": "用源地址学习，用目的地址查询，同 VLAN 内有定向转发、过滤和泛洪三种典型结果。",
+      "example": "空表时 A 先发给 B，交换机记住 A→端口1 并泛洪。B 回给 A 后，交换机学到 B→端口2，只往端口1 转发。",
+      "pitfall": "未知单播泛洪并不修改该帧的目的 MAC。",
+      "bodyHtml": "<h4>学习源地址</h4><p>交换机按入端口和 VLAN 记录帧的源 MAC。收到单播帧后查询目的 MAC：查到且端口不同则定向转发，查到且就是入端口则过滤，查不到则在同 VLAN 内向入端口之外的合适端口泛洪。广播帧也在所属 VLAN 内泛洪。</p><h4>表项什么时候变化</h4><p>学习表项有老化时间。设备移动端口时，新帧的源地址可更新表项；链路变更和协议事件也可使相应表项被清除。通过变化的转发表可解释第一次泛洪与后续单播的区别。</p>"
+    },
+    {
+      "id": "stp",
+      "title": "生成树协议 STP",
+      "summary": "保留冗余物理连接，同时使活跃的链路层拓扑无环。",
+      "keyTakeaway": "先选根桥，再算路径开销和端口角色，最后确定哪些链路当前参与转发。",
+      "example": "三台交换机形成三角形，顶点 A 当选根桥。B 与 C 各自沿直连链路到 A，横向链路的一端被阻塞，物理冗余仍可在故障时启用。",
+      "pitfall": "桥优先级相同才继续用桥标识中的后续字段比较。",
+      "bodyHtml": "<h4>两种拓扑</h4><p>交换机形成二层环路时，广播和未知单播可能反复转发，造成广播风暴、重复帧与 MAC 表振荡。STP 通过 BPDU 交换桥标识和到根路径等信息，在物理环网中选出无环转发路径。</p><h4>根桥与端口角色</h4><p>桥标识最小者当选根桥。非根桥选择到根的最佳端口作为根端口，每个网段选择指定端口，其余冗余端口不能转发普通数据。链路失效后可重新收敛。经典 STP 有阻塞、监听、学习和转发等状态，RSTP 对状态与收敛做了调整。</p>"
+    },
+    {
+      "id": "vlan",
+      "title": "VLAN 与 IEEE 802.1Q",
+      "summary": "区分 VLAN 内广播、跨 VLAN 路由和交换机之间的带标签传输。",
+      "keyTakeaway": "跟踪入口 VLAN、Trunk 的允许与打标、出口去标三个环节。",
+      "example": "接在不同交换机的 VLAN 10 主机通过同一条允许 VLAN 10 的 Trunk 通信，VLAN 20 主机不会收到它们的广播。",
+      "pitfall": "Trunk 允许多 VLAN 共用一条物理链路，并不意味着不同 VLAN 自动互通。",
+      "bodyHtml": "<h4>逻辑广播域</h4><p>VLAN 按逻辑把同一交换基础设施分成多个广播域。Access 口典型连接普通主机，入口无标签帧按端口配置归入 VLAN，向主机交付时通常去掉标签。跨交换机的 Trunk 可同时传多个 VLAN，入端口、允许列表和本征 VLAN 配置共同决定帧分类。</p><h4>802.1Q 标签</h4><p>标准标签插入源 MAC 之后、原类型字段之前，占 4 B。包含 TPID 和 TCI，TCI 内含 PCP、DEI 和 12 bit VID。不同 VLAN 之间的通信需要三层转发，可由路由器或三层交换机接口处理。</p>"
+    }
+  ],
+  "mindmap": [
+    {
+      "label": "成帧与可靠交付",
+      "target": "link-basics",
+      "children": [
+        {
+          "label": "数据链路层的职责",
+          "target": "link-basics",
+          "children": [
+            {
+              "label": "链路和数据链路",
+              "target": "link-basics",
+              "highlight": true
+            },
+            {
+              "label": "一跳一帧",
+              "target": "link-basics"
+            },
+            {
+              "label": "封装、检错和可靠性",
+              "target": "link-basics"
+            }
+          ]
+        },
+        {
+          "label": "封装成帧与透明传输",
+          "target": "frames",
+          "children": [
+            {
+              "label": "帧首部、载荷、尾部",
+              "target": "frames",
+              "highlight": true
+            },
+            {
+              "label": "MTU 约束网络层载荷",
+              "target": "frames"
+            },
+            {
+              "label": "字节转义与零比特填充",
+              "target": "frames"
+            }
+          ]
+        },
+        {
+          "label": "奇偶校验与 CRC",
+          "target": "crc",
+          "children": [
+            {
+              "label": "奇偶校验可发现奇数位翻转",
+              "target": "crc",
+              "highlight": true
+            },
+            {
+              "label": "CRC 补零和模 2 除法",
+              "target": "crc"
+            },
+            {
+              "label": "余数为零仍非绝对无错",
+              "target": "crc"
+            }
+          ]
+        },
+        {
+          "label": "可靠传输与停止等待",
+          "target": "stop-and-wait",
+          "children": [
+            {
+              "label": "超时恢复帧或 ACK 丢失",
+              "target": "stop-and-wait",
+              "highlight": true
+            },
+            {
+              "label": "交替编号避免重复交付",
+              "target": "stop-and-wait"
+            },
+            {
+              "label": "RTT 拉低停等利用率",
+              "target": "stop-and-wait"
+            }
+          ]
+        },
+        {
+          "label": "回退 N 帧协议 GBN",
+          "target": "go-back-n",
+          "children": [
+            {
+              "label": "滑动窗口",
+              "target": "go-back-n",
+              "highlight": true
+            },
+            {
+              "label": "累计确认",
+              "target": "go-back-n"
+            },
+            {
+              "label": "最大窗口 2^m−1",
+              "target": "go-back-n"
+            }
+          ]
+        },
+        {
+          "label": "选择重传协议 SR",
+          "target": "selective-repeat",
+          "children": [
+            {
+              "label": "失序帧缓存",
+              "target": "selective-repeat",
+              "highlight": true
+            },
+            {
+              "label": "逐帧确认与选择性重传",
+              "target": "selective-repeat"
+            },
+            {
+              "label": "窗口最多半个编号空间",
+              "target": "selective-repeat"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "点对点与共享介质",
+      "target": "ppp",
+      "children": [
+        {
+          "label": "点对点协议 PPP",
+          "target": "ppp",
+          "children": [
+            {
+              "label": "PPP 首部、协议和 FCS",
+              "target": "ppp",
+              "highlight": true
+            },
+            {
+              "label": "LCP、认证、NCP",
+              "target": "ppp"
+            },
+            {
+              "label": "异步转义和同步填充",
+              "target": "ppp"
+            }
+          ]
+        },
+        {
+          "label": "媒体接入与静态信道划分",
+          "target": "multiplex",
+          "children": [
+            {
+              "label": "FDM、TDM 和 WDM",
+              "target": "multiplex",
+              "highlight": true
+            },
+            {
+              "label": "CDM 码片与正交",
+              "target": "multiplex"
+            },
+            {
+              "label": "轮询、令牌与随机竞争",
+              "target": "multiplex"
+            }
+          ]
+        },
+        {
+          "label": "共享以太网的 CSMA/CD",
+          "target": "csma-cd",
+          "children": [
+            {
+              "label": "先听后发、边发边听",
+              "target": "csma-cd",
+              "highlight": true
+            },
+            {
+              "label": "2τ 争用期",
+              "target": "csma-cd"
+            },
+            {
+              "label": "最短 64 B 与指数退避",
+              "target": "csma-cd"
+            }
+          ]
+        },
+        {
+          "label": "无线局域网的 CSMA/CA",
+          "target": "csma-ca",
+          "children": [
+            {
+              "label": "隐藏站拓扑",
+              "target": "csma-ca",
+              "highlight": true
+            },
+            {
+              "label": "SIFS、DIFS 和随机退避",
+              "target": "csma-ca"
+            },
+            {
+              "label": "RTS/CTS、NAV 与 ACK",
+              "target": "csma-ca"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "地址和以太网交换",
+      "target": "mac-address",
+      "children": [
+        {
+          "label": "以太网 MAC 地址",
+          "target": "mac-address",
+          "children": [
+            {
+              "label": "48 位及地址管理位",
+              "target": "mac-address",
+              "highlight": true
+            },
+            {
+              "label": "单播、多播和广播",
+              "target": "mac-address"
+            },
+            {
+              "label": "物理接收与帧过滤",
+              "target": "mac-address"
+            }
+          ]
+        },
+        {
+          "label": "MAC 与 IP 的寻址范围",
+          "target": "ip-mac-boundary",
+          "children": [
+            {
+              "label": "IP 指向网络层端点",
+              "target": "ip-mac-boundary",
+              "highlight": true
+            },
+            {
+              "label": "MAC 限定在当前链路",
+              "target": "ip-mac-boundary"
+            },
+            {
+              "label": "路由器解帧并重新封装",
+              "target": "ip-mac-boundary"
+            }
+          ]
+        },
+        {
+          "label": "ARP 请求、应答与缓存",
+          "target": "mac-arp",
+          "children": [
+            {
+              "label": "请求广播、应答通常单播",
+              "target": "mac-arp",
+              "highlight": true
+            },
+            {
+              "label": "缓存查询与老化",
+              "target": "mac-arp"
+            },
+            {
+              "label": "ARP 仅作用于本链路",
+              "target": "mac-arp"
+            }
+          ]
+        },
+        {
+          "label": "集线器与交换机",
+          "target": "ethernet-devices",
+          "children": [
+            {
+              "label": "集线器重复信号",
+              "target": "ethernet-devices",
+              "highlight": true
+            },
+            {
+              "label": "交换机隔离碰撞域",
+              "target": "ethernet-devices"
+            },
+            {
+              "label": "广播域由 VLAN 等边界决定",
+              "target": "ethernet-devices"
+            }
+          ]
+        },
+        {
+          "label": "以太网交换机自学习与转发",
+          "target": "switch-learning",
+          "children": [
+            {
+              "label": "源 MAC 学习",
+              "target": "switch-learning",
+              "highlight": true
+            },
+            {
+              "label": "已知定向与未知泛洪",
+              "target": "switch-learning"
+            },
+            {
+              "label": "老化与端口迁移",
+              "target": "switch-learning"
+            }
+          ]
+        },
+        {
+          "label": "生成树协议 STP",
+          "target": "stp",
+          "children": [
+            {
+              "label": "物理冗余与转发无环",
+              "target": "stp",
+              "highlight": true
+            },
+            {
+              "label": "根桥与最佳到根路径",
+              "target": "stp"
+            },
+            {
+              "label": "根端口、指定端口和阻塞",
+              "target": "stp"
+            }
+          ]
+        },
+        {
+          "label": "VLAN 与 IEEE 802.1Q",
+          "target": "vlan",
+          "children": [
+            {
+              "label": "VLAN 划分广播域",
+              "target": "vlan",
+              "highlight": true
+            },
+            {
+              "label": "Access 与 Trunk",
+              "target": "vlan"
+            },
+            {
+              "label": "802.1Q 的 TPID、PCP、DEI、VID",
+              "target": "vlan"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "type": "net-link-basics",
+      "sectionId": "link-basics",
+      "title": "同一 IP 数据报的两跳帧",
+      "caption": "路由器拆解入口帧，并按出口链路重新构造帧。IP 数据报仍指向目的主机。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "a",
+            "x": 112,
+            "y": 65,
+            "title": "主机 A",
+            "note": "打包成帧"
+          },
+          {
+            "id": "r",
+            "x": 355,
+            "y": 65,
+            "title": "路由器",
+            "note": "解封后重新封装"
+          },
+          {
+            "id": "b",
+            "x": 605,
+            "y": 65,
+            "title": "主机 B",
+            "note": "恢复上层数据"
+          }
+        ],
+        "links": [
+          {
+            "from": "a",
+            "to": "r",
+            "label": "链路 1 的帧",
+            "directed": true
+          },
+          {
+            "from": "r",
+            "to": "b",
+            "label": "链路 2 的帧",
+            "directed": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "net-frames",
+      "sectionId": "frames",
+      "title": "比特填充保护帧边界",
+      "caption": "载荷中的五个连续 1 后插入 0。接收端越过真正的标志后，在帧内反向执行。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "原载荷",
+            "fields": [
+              {
+                "label": "0",
+                "weight": 1.0
+              },
+              {
+                "label": "1",
+                "weight": 1.0
+              },
+              {
+                "label": "1",
+                "weight": 1.0
+              },
+              {
+                "label": "1",
+                "weight": 1.0
+              },
+              {
+                "label": "1",
+                "weight": 1.0
+              },
+              {
+                "label": "1",
+                "weight": 1.0
+              },
+              {
+                "label": "1",
+                "weight": 1.0
+              },
+              {
+                "label": "0",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "name": "填充结果",
+            "fields": [
+              {
+                "label": "0",
+                "weight": 1.0
+              },
+              {
+                "label": "1",
+                "weight": 1.0
+              },
+              {
+                "label": "1",
+                "weight": 1.0
+              },
+              {
+                "label": "1",
+                "weight": 1.0
+              },
+              {
+                "label": "1",
+                "weight": 1.0
+              },
+              {
+                "label": "1",
+                "weight": 1.0
+              },
+              {
+                "label": "0",
+                "weight": 1.0,
+                "emphasis": true
+              },
+              {
+                "label": "1",
+                "weight": 1.0
+              },
+              {
+                "label": "0",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "发送填充",
+          "parts": [
+            "2-7"
+          ],
+          "detail": "帧内连续五个 1 后新增一个 0，后续的第六个 1 仍是原数据。"
+        },
+        {
+          "label": "接收还原",
+          "parts": [
+            "1-1",
+            "1-2",
+            "1-3",
+            "1-4",
+            "1-5",
+            "1-6",
+            "1-7",
+            "1-8"
+          ],
+          "detail": "接收端按同一规则找到填充位并删除，恢复原载荷。"
+        }
+      ]
+    },
+    {
+      "type": "net-crc",
+      "sectionId": "crc",
+      "title": "CRC 计算与验算",
+      "caption": "生成多项式位串 1011 对应三阶多项式。模 2 长除只用移位和异或。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "准备被除数",
+            "fields": [
+              {
+                "label": "数据 1101",
+                "weight": 2.0
+              },
+              {
+                "label": "补零 000",
+                "weight": 2.0,
+                "emphasis": true
+              }
+            ]
+          },
+          {
+            "name": "发送码字",
+            "fields": [
+              {
+                "label": "数据 1101",
+                "weight": 2.0
+              },
+              {
+                "label": "余数 001",
+                "weight": 2.0,
+                "emphasis": true
+              }
+            ]
+          },
+          {
+            "name": "接收验算",
+            "fields": [
+              {
+                "label": "码字 1101001",
+                "weight": 2.0
+              },
+              {
+                "label": "除以 1011",
+                "weight": 2.0
+              },
+              {
+                "label": "余数 000",
+                "weight": 2.0,
+                "emphasis": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "net-stop-and-wait",
+      "sectionId": "stop-and-wait",
+      "title": "ACK 丢失时的停等恢复",
+      "caption": "数据帧可以已经收到，但只有成功收到确认，发送窗口才前进。",
+      "wide": false,
+      "diagram": {
+        "kind": "sequence",
+        "lanes": [
+          "发送方",
+          "接收方"
+        ],
+        "events": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "帧 0"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "ACK 0 丢失",
+            "lost": true
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "超时，重发帧 0"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "重新确认 ACK 0"
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "帧 1"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "首发",
+          "parts": [
+            "1"
+          ],
+          "detail": "接收方按序交付帧 0。"
+        },
+        {
+          "label": "确认丢失",
+          "parts": [
+            "2"
+          ],
+          "detail": "发送方没有接到确认，保持原序号。"
+        },
+        {
+          "label": "超时重传",
+          "parts": [
+            "3"
+          ],
+          "detail": "接收方发现编号已经交付过，丢弃重复数据。"
+        },
+        {
+          "label": "重复确认",
+          "parts": [
+            "4"
+          ],
+          "detail": "发送方收到 ACK 后，可以发送帧 1。"
+        },
+        {
+          "label": "发送下一帧",
+          "parts": [
+            "5"
+          ],
+          "detail": "接收端期待的编号切换为 1。"
+        }
+      ]
+    },
+    {
+      "type": "net-go-back-n",
+      "sectionId": "go-back-n",
+      "title": "GBN 遇到帧 1 丢失",
+      "caption": "允许发送窗口内多帧在途，接收端只认下一个期待序号。",
+      "wide": false,
+      "diagram": {
+        "kind": "sequence",
+        "lanes": [
+          "发送方",
+          "接收方"
+        ],
+        "events": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "帧 0"
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "帧 1 丢失",
+            "lost": true
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "帧 2 到达"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "重复 ACK 0"
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "帧 1 超时后，重发帧 1、2"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "首帧",
+          "parts": [
+            "1"
+          ],
+          "detail": "接收方按序接收帧 0，下一期待帧 1。"
+        },
+        {
+          "label": "帧丢失",
+          "parts": [
+            "2"
+          ],
+          "detail": "接收方连续前缀仍然到帧 0。"
+        },
+        {
+          "label": "后续失序",
+          "parts": [
+            "3"
+          ],
+          "detail": "到达顺序不符，接收方丢弃帧 2。"
+        },
+        {
+          "label": "累计确认",
+          "parts": [
+            "4"
+          ],
+          "detail": "重复确认已经收到的连续前缀。"
+        },
+        {
+          "label": "回退重传",
+          "parts": [
+            "5"
+          ],
+          "detail": "发送方回退到最早未确认的帧。"
+        }
+      ]
+    },
+    {
+      "type": "net-selective-repeat",
+      "sectionId": "selective-repeat",
+      "title": "SR 遇到帧 1 丢失",
+      "caption": "接收窗口能先缓存后到的数据，重传只填补缺失的帧。",
+      "wide": false,
+      "diagram": {
+        "kind": "sequence",
+        "lanes": [
+          "发送方",
+          "接收方"
+        ],
+        "events": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "帧 1 丢失",
+            "lost": true
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "帧 2 到达并进入缓存"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "单独确认帧 2"
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "重传帧 1"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "帧丢失",
+          "parts": [
+            "1"
+          ],
+          "detail": "帧 1 留下缺口。"
+        },
+        {
+          "label": "缓存",
+          "parts": [
+            "2"
+          ],
+          "detail": "接收方接收帧 2，但暂不交付。"
+        },
+        {
+          "label": "逐帧确认",
+          "parts": [
+            "3"
+          ],
+          "detail": "发送端知道帧 2 已被保存。"
+        },
+        {
+          "label": "选择重传",
+          "parts": [
+            "4"
+          ],
+          "detail": "缺口补齐后，帧 1 和帧 2 可按序交付。"
+        }
+      ]
+    },
+    {
+      "type": "net-ppp",
+      "sectionId": "ppp",
+      "title": "PPP 帧及链路建立顺序",
+      "caption": "基本帧携带协议号与检错字段，协商按链路层再到网络层的顺序进行。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "帧格式",
+            "fields": [
+              {
+                "label": "标志",
+                "weight": 1.0
+              },
+              {
+                "label": "地址",
+                "weight": 1.0
+              },
+              {
+                "label": "控制",
+                "weight": 1.0
+              },
+              {
+                "label": "协议",
+                "weight": 1.3,
+                "emphasis": true
+              },
+              {
+                "label": "信息",
+                "weight": 2.0
+              },
+              {
+                "label": "FCS",
+                "weight": 1.0
+              },
+              {
+                "label": "标志",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "name": "协商",
+            "fields": [
+              {
+                "label": "LCP",
+                "weight": 1.0,
+                "emphasis": true,
+                "note": "建链与配置"
+              },
+              {
+                "label": "认证（可选）",
+                "weight": 1.0
+              },
+              {
+                "label": "NCP",
+                "weight": 1.0,
+                "emphasis": true,
+                "note": "配置网络层参数"
+              },
+              {
+                "label": "数据传送",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "net-multiplex",
+      "sectionId": "multiplex",
+      "title": "TDM 的固定时隙与 CDM 的码片",
+      "caption": "时分按顺序共享线路，码分依靠同一时刻叠加的码片区分站点。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "TDM 轮次 1",
+            "fields": [
+              {
+                "label": "A 的时隙",
+                "weight": 1.0,
+                "emphasis": true
+              },
+              {
+                "label": "B 的时隙",
+                "weight": 1.0
+              },
+              {
+                "label": "C 的时隙",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "name": "TDM 轮次 2",
+            "fields": [
+              {
+                "label": "A 的时隙",
+                "weight": 1.0,
+                "emphasis": true
+              },
+              {
+                "label": "B 空闲仍保留",
+                "weight": 1.0
+              },
+              {
+                "label": "C 的时隙",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "name": "CDM 同时发",
+            "fields": [
+              {
+                "label": "A 码 (1,1)",
+                "weight": 1.0
+              },
+              {
+                "label": "B 码 (1,−1)",
+                "weight": 1.0
+              },
+              {
+                "label": "叠加 (2,0)",
+                "weight": 1.0,
+                "emphasis": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "net-csma-cd",
+      "sectionId": "csma-cd",
+      "title": "碰撞如何传回发送端",
+      "caption": "最坏情况下，A 要等接近一个往返传播时间才能检测到远端碰撞。",
+      "wide": false,
+      "diagram": {
+        "kind": "sequence",
+        "lanes": [
+          "发送端 A",
+          "远端 B"
+        ],
+        "events": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "A 开始发送"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "B 尚未听到 A，也开始发送",
+            "lost": true
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "碰撞信号返回 A"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "开始发送",
+          "parts": [
+            "1"
+          ],
+          "detail": "信号从 A 到 B 需要单程时间 τ。"
+        },
+        {
+          "label": "远端碰撞",
+          "parts": [
+            "2"
+          ],
+          "detail": "信号接近 B 时发生碰撞，两边并非同时感知。"
+        },
+        {
+          "label": "返回发送端",
+          "parts": [
+            "3"
+          ],
+          "detail": "A 约在 2τ 内感知碰撞，必须仍在发送。"
+        }
+      ]
+    },
+    {
+      "type": "net-csma-ca",
+      "sectionId": "csma-ca",
+      "title": "带 RTS/CTS 的无线发送时序",
+      "caption": "能收到 CTS 的其他站点按预约时长更新 NAV，在传输期间等待。",
+      "wide": true,
+      "diagram": {
+        "kind": "sequence",
+        "lanes": [
+          "发站 A",
+          "接收站 B",
+          "旁站 C"
+        ],
+        "events": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "RTS"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "CTS"
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "DATA"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "ACK"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "请求预约",
+          "parts": [
+            "1"
+          ],
+          "detail": "A 竞争到介质后发出预约请求。"
+        },
+        {
+          "label": "许可与 NAV",
+          "parts": [
+            "2"
+          ],
+          "detail": "B 允许发站开始数据传输。旁站 C 若听到 CTS，更新 NAV。"
+        },
+        {
+          "label": "发送数据",
+          "parts": [
+            "3"
+          ],
+          "detail": "A 在约定时序内传输数据。"
+        },
+        {
+          "label": "链路确认",
+          "parts": [
+            "4"
+          ],
+          "detail": "B 成功收帧后经 SIFS 返回确认。"
+        }
+      ]
+    },
+    {
+      "type": "net-csma-ca-hidden",
+      "sectionId": "csma-ca",
+      "title": "隐藏站的覆盖关系",
+      "caption": "A 和 C 都能向 B 发信号，虚线表示 A 与 C 不能直接侦听对方。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "a",
+            "x": 117,
+            "y": 67,
+            "title": "站点 A",
+            "note": "发站"
+          },
+          {
+            "id": "b",
+            "x": 356,
+            "y": 67,
+            "title": "站点 B",
+            "note": "共同接收方"
+          },
+          {
+            "id": "c",
+            "x": 598,
+            "y": 67,
+            "title": "站点 C",
+            "note": "另一发站"
+          },
+          {
+            "id": "n",
+            "x": 356,
+            "y": 148,
+            "title": "A 与 C",
+            "note": "彼此听不到"
+          }
+        ],
+        "links": [
+          {
+            "from": "a",
+            "to": "b",
+            "label": "可听见",
+            "directed": true
+          },
+          {
+            "from": "c",
+            "to": "b",
+            "label": "可听见",
+            "directed": true
+          },
+          {
+            "from": "a",
+            "to": "n",
+            "dashed": true
+          },
+          {
+            "from": "c",
+            "to": "n",
+            "dashed": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "net-mac-arp",
+      "sectionId": "mac-arp",
+      "title": "同网段解析下一跳 MAC",
+      "caption": "先查 ARP 缓存；没有条目时，用广播找到目标，再根据应答更新映射。",
+      "wide": false,
+      "diagram": {
+        "kind": "sequence",
+        "lanes": [
+          "发起主机",
+          "下一跳设备"
+        ],
+        "events": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "广播：谁有 192.168.1.1？"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "单播：192.168.1.1 对应 MAC R"
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "数据帧：目的 MAC R"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "广播询问",
+          "parts": [
+            "1"
+          ],
+          "detail": "请求在本地广播域传播，目标 IP 填网关。"
+        },
+        {
+          "label": "单播应答",
+          "parts": [
+            "2"
+          ],
+          "detail": "网关报告自己的链路层地址，发起主机更新缓存。"
+        },
+        {
+          "label": "发出数据",
+          "parts": [
+            "3"
+          ],
+          "detail": "开始封装当前一跳的数据帧。载荷的目的 IP 可位于其他网络。"
+        }
+      ]
+    },
+    {
+      "type": "net-ethernet-devices",
+      "sectionId": "ethernet-devices",
+      "title": "同样的连线，不同的碰撞域",
+      "caption": "集线器把比特复制到各端口。全双工交换机按 MAC 转发，各端口分别处理。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "a",
+            "x": 110,
+            "y": 49,
+            "title": "主机 A",
+            "note": "第一组"
+          },
+          {
+            "id": "h",
+            "x": 355,
+            "y": 49,
+            "title": "集线器",
+            "note": "整个共享碰撞域"
+          },
+          {
+            "id": "b",
+            "x": 610,
+            "y": 49,
+            "title": "主机 B",
+            "note": "第一组"
+          },
+          {
+            "id": "c",
+            "x": 110,
+            "y": 132,
+            "title": "主机 C",
+            "note": "第二组"
+          },
+          {
+            "id": "s",
+            "x": 355,
+            "y": 132,
+            "title": "交换机",
+            "note": "每端口隔离"
+          },
+          {
+            "id": "d",
+            "x": 610,
+            "y": 132,
+            "title": "主机 D",
+            "note": "第二组"
+          }
+        ],
+        "links": [
+          {
+            "from": "a",
+            "to": "h"
+          },
+          {
+            "from": "h",
+            "to": "b"
+          },
+          {
+            "from": "c",
+            "to": "s"
+          },
+          {
+            "from": "s",
+            "to": "d"
+          }
+        ]
+      }
+    },
+    {
+      "type": "net-switch-learning",
+      "sectionId": "switch-learning",
+      "title": "交换机从空表到定向转发",
+      "caption": "用入端口学习源 MAC，查目的 MAC 决定是否泛洪。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "a",
+            "x": 104,
+            "y": 63,
+            "title": "主机 A",
+            "note": "端口 1"
+          },
+          {
+            "id": "s",
+            "x": 360,
+            "y": 63,
+            "title": "交换机",
+            "note": "A→1，B→2"
+          },
+          {
+            "id": "b",
+            "x": 611,
+            "y": 63,
+            "title": "主机 B",
+            "note": "端口 2"
+          },
+          {
+            "id": "c",
+            "x": 360,
+            "y": 155,
+            "title": "主机 C",
+            "note": "端口 3"
+          }
+        ],
+        "links": [
+          {
+            "from": "a",
+            "to": "s",
+            "directed": true
+          },
+          {
+            "from": "s",
+            "to": "b",
+            "directed": true
+          },
+          {
+            "from": "s",
+            "to": "c",
+            "directed": true
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "A 首次发送",
+          "parts": [
+            "a",
+            "s",
+            "edge-1",
+            "edge-2",
+            "edge-3"
+          ],
+          "detail": "记 A→1，目的 B 未知，帧从端口 2、3 泛洪。"
+        },
+        {
+          "label": "B 单播应答",
+          "parts": [
+            "b",
+            "s",
+            "a",
+            "edge-1",
+            "edge-2"
+          ],
+          "detail": "记 B→2，查到 A→1，只往端口 1 转发。"
+        },
+        {
+          "label": "再次发给 B",
+          "parts": [
+            "a",
+            "s",
+            "b",
+            "edge-1",
+            "edge-2"
+          ],
+          "detail": "查到 B→2，只向端口 2 转发，C 不再收到帧。"
+        }
+      ]
+    },
+    {
+      "type": "net-stp",
+      "sectionId": "stp",
+      "title": "生成树保留物理冗余",
+      "caption": "A 是根桥，B 与 C 各自直连根桥。虚线表示冗余横向链路一端处于非转发状态。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "a",
+            "x": 360,
+            "y": 40,
+            "title": "交换机 A",
+            "note": "根桥"
+          },
+          {
+            "id": "b",
+            "x": 122,
+            "y": 144,
+            "title": "交换机 B",
+            "note": "根端口向 A"
+          },
+          {
+            "id": "c",
+            "x": 598,
+            "y": 144,
+            "title": "交换机 C",
+            "note": "根端口向 A"
+          }
+        ],
+        "links": [
+          {
+            "from": "b",
+            "to": "a",
+            "label": "根路径"
+          },
+          {
+            "from": "c",
+            "to": "a",
+            "label": "根路径"
+          },
+          {
+            "from": "b",
+            "to": "c",
+            "label": "冗余，阻塞一端",
+            "dashed": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "net-vlan",
+      "sectionId": "vlan",
+      "title": "跨交换机的 VLAN",
+      "caption": "同一 VLAN 的流量经 Trunk 保留归属；每个接入接口所在的 VLAN 决定交付范围。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "a",
+            "x": 82,
+            "y": 49,
+            "title": "主机 A",
+            "note": "VLAN 10"
+          },
+          {
+            "id": "c",
+            "x": 82,
+            "y": 137,
+            "title": "主机 C",
+            "note": "VLAN 20"
+          },
+          {
+            "id": "s",
+            "x": 265,
+            "y": 93,
+            "title": "交换机 S1",
+            "note": "Access 和 Trunk"
+          },
+          {
+            "id": "t",
+            "x": 463,
+            "y": 93,
+            "title": "交换机 S2",
+            "note": "Access 和 Trunk"
+          },
+          {
+            "id": "b",
+            "x": 638,
+            "y": 49,
+            "title": "主机 B",
+            "note": "VLAN 10"
+          },
+          {
+            "id": "d",
+            "x": 638,
+            "y": 137,
+            "title": "主机 D",
+            "note": "VLAN 20"
+          }
+        ],
+        "links": [
+          {
+            "from": "a",
+            "to": "s"
+          },
+          {
+            "from": "c",
+            "to": "s"
+          },
+          {
+            "from": "s",
+            "to": "t",
+            "label": "Trunk"
+          },
+          {
+            "from": "t",
+            "to": "b"
+          },
+          {
+            "from": "t",
+            "to": "d"
+          }
+        ]
+      }
+    },
+    {
+      "type": "net-vlan-tag",
+      "sectionId": "vlan",
+      "title": "802.1Q 标签插在哪里",
+      "caption": "标签插在原以太网源地址和类型字段之间，VID 表示 VLAN。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "未带标签",
+            "fields": [
+              {
+                "label": "目的 MAC",
+                "weight": 1.5
+              },
+              {
+                "label": "源 MAC",
+                "weight": 1.5
+              },
+              {
+                "label": "类型",
+                "weight": 1.0
+              },
+              {
+                "label": "载荷与 FCS",
+                "weight": 2.0
+              }
+            ]
+          },
+          {
+            "name": "带标签",
+            "fields": [
+              {
+                "label": "目的 MAC",
+                "weight": 1.5
+              },
+              {
+                "label": "源 MAC",
+                "weight": 1.5
+              },
+              {
+                "label": "TPID",
+                "weight": 0.75,
+                "emphasis": true
+              },
+              {
+                "label": "TCI",
+                "weight": 0.75,
+                "emphasis": true
+              },
+              {
+                "label": "原类型",
+                "weight": 1.0
+              },
+              {
+                "label": "载荷与 FCS",
+                "weight": 2.0
+              }
+            ]
+          },
+          {
+            "name": "TCI",
+            "fields": [
+              {
+                "label": "PCP 3 bit",
+                "weight": 1.0
+              },
+              {
+                "label": "DEI 1 bit",
+                "weight": 1.0
+              },
+              {
+                "label": "VID 12 bit",
+                "weight": 3.0,
+                "emphasis": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "net-mac-address",
+      "sectionId": "mac-address",
+      "title": "目标 MAC 的位与接收范围",
+      "caption": "链路接收先查看目的 MAC。组地址中，全 1 的广播地址交给同一广播域的所有站。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "目的为单播",
+            "fields": [
+              {
+                "label": "个体地址",
+                "weight": 2.0,
+                "emphasis": true
+              },
+              {
+                "label": "对应接收接口",
+                "weight": 3.0
+              }
+            ]
+          },
+          {
+            "name": "目的为多播",
+            "fields": [
+              {
+                "label": "组地址",
+                "weight": 2.0,
+                "emphasis": true
+              },
+              {
+                "label": "已设置接收该组的接口",
+                "weight": 3.0
+              }
+            ]
+          },
+          {
+            "name": "目的为广播",
+            "fields": [
+              {
+                "label": "FF:FF:FF:FF:FF:FF",
+                "weight": 2.0,
+                "emphasis": true
+              },
+              {
+                "label": "本广播域内的接口",
+                "weight": 3.0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "net-ip-mac-boundary",
+      "sectionId": "ip-mac-boundary",
+      "title": "三跳的 MAC 与端到端 IP",
+      "caption": "用源和目的字样区分本层作用域。每一跳都保持目的 IP 为 B，下一跳 MAC 随链路改变。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "第 1 跳",
+            "fields": [
+              {
+                "label": "MAC A → R1",
+                "weight": 2.0
+              },
+              {
+                "label": "IP A → B",
+                "weight": 2.0,
+                "emphasis": true
+              }
+            ]
+          },
+          {
+            "name": "第 2 跳",
+            "fields": [
+              {
+                "label": "MAC R1 出口 → R2 入口",
+                "weight": 2.0
+              },
+              {
+                "label": "IP A → B",
+                "weight": 2.0,
+                "emphasis": true
+              }
+            ]
+          },
+          {
+            "name": "第 3 跳",
+            "fields": [
+              {
+                "label": "MAC R2 出口 → B",
+                "weight": 2.0
+              },
+              {
+                "label": "IP A → B",
+                "weight": 2.0,
+                "emphasis": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

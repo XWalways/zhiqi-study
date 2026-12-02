@@ -14,7 +14,7 @@
  const KEY=chapter?chapterKey(course,chapter.id):null;
  const recordKeys=new Set(site.courses.flatMap(entry=>entry.chapters
   .filter(ch=>ch.ready).map(ch=>chapterKey(entry,ch.id))));
- const bankSize=course?.route==='computer/security'?C.questions?.length:undefined;
+ const bankSize=['computer/security','computer/network'].includes(course?.route)?C.questions?.length:undefined;
  const scoredBankSize=bankSize===undefined?undefined:C.questions.filter(window.StudyQuiz.isScored).length;
  const empty=()=>({version:1,answers:{},drafts:{},caseDrafts:{},favorites:[],reading:{seen:[],lastConcept:'',scrollY:0},test:{drafts:{},caseDrafts:{},submitted:false,bankSize,scoredBankSize}});
  let storageAvailable=true,state=empty(),quizCleanup=null,view='learn',toastTimer,ppfTimer=null;
@@ -478,8 +478,7 @@
   C.lessons.sections.forEach((section, index) => {
    const number = String(index + 1).padStart(2, '0');
    const sectionQuestions = C.questions.filter(q => q.conceptId === section.id);
-   const sectionVisual = chapterVisuals.find(v => v.sectionId === section.id);
-   const hasVisual = Boolean(sectionVisual);
+   const sectionVisuals = chapterVisuals.filter(v => v.sectionId === section.id);
 
    const jump = el('a');
    jump.href = '#' + section.id;
@@ -498,7 +497,7 @@
    readBadge.dataset.readBadge = section.id;
    badges.append(readBadge);
    if (sectionQuestions.length) badges.append(el('span', 'status-pill', `配套 ${sectionQuestions.length} 题`));
-   if (hasVisual) badges.append(el('span', 'status-pill is-visual', '含图解'));
+   if (sectionVisuals.length) badges.append(el('span', 'status-pill is-visual', '含图解'));
    heading.append(badges);
 
    const favorite = button('☆', 'icon-button', () => toggleFavorite('concept:' + section.id));
@@ -521,7 +520,7 @@
    });
    enhanceCodeBlocks(body);
 
-   if (sectionVisual) {
+   for (const sectionVisual of sectionVisuals) {
     const visualBox = el('div', 'inline-visual');
     if (!firstVisualAssigned) { visualBox.id = 'inline-visual'; firstVisualAssigned = true; }
     const tpl = $(`template[data-visual-template="${sectionVisual.type}"]`);

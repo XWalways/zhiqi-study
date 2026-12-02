@@ -201,6 +201,154 @@ test('computer/security builds 26 grouped chapters and preserves the previous qu
   assert.deepEqual(referencedPdfs, new Set(pdfPages.keys()));
 });
 
+test('computer/network builds the lecture in order with diagram and quiz links', () => {
+  const { lecture, questionBank } = require('../courses/computer/network/source-coverage.json');
+  const course = require('../courses/computer/network/course.json');
+  const chapterOrder = ['概述', '物理层', '数据链路层', '网络层', '运输层', '应用层'];
+  assert.deepEqual(course.chapters.map(chapter => chapter.title), chapterOrder);
+  assert.deepEqual(lecture.chapters.map(chapter => chapter.chapter), course.chapters.map(chapter => chapter.id));
+  const ids = new Set();
+  const questionsByText = new Set();
+  const sourceParts = new Set();
+  const visualTypes = new Set();
+  let nextPage = 1;
+  for (const [index, chapter] of course.chapters.entries()) {
+    const { id } = chapter;
+    const html = fs.readFileSync(path.join(dist, 'computer/network', `${id}.html`), 'utf8');
+    const data = JSON.parse(html.match(/<script>window\.STUDY_CONTENT=(.*);<\/script>/)[1]);
+    const sections = new Set(data.lessons.sections.map(section => section.id));
+    const coverage = lecture.chapters[index].sections;
+    assert.deepEqual(coverage.map(section => section.id), [...sections]);
+    for (const { pages: [start, end] } of coverage) {
+      assert.equal(start, nextPage);
+      assert.ok(end >= start);
+      nextPage = end + 1;
+    }
+
+    const targets = new Set();
+    const checkMap = nodes => {
+      for (const node of nodes) {
+        assert.ok(sections.has(node.target), node.label);
+        targets.add(node.target);
+        if (node.children) checkMap(node.children);
+      }
+    };
+    checkMap(data.lessons.mindmap);
+    assert.deepEqual(targets, sections);
+    assert.ok(data.chapter.visuals.length);
+    assert.ok(html.includes('assets/visuals/network-visuals.js'));
+    for (const visual of data.chapter.visuals) {
+      assert.ok(sections.has(visual.sectionId));
+      assert.ok(!visualTypes.has(visual.type));
+      visualTypes.add(visual.type);
+      assert.ok(visual.title && visual.caption && visual.diagram.kind);
+    }
+
+    const originals = require(`../courses/computer/network/chapters/${id}-questions.json`);
+    assert.equal(data.questions.length, originals.length);
+    assert.ok(data.questions.some(quiz.isScored), id);
+    for (const [i, question] of data.questions.entries()) {
+      assert.ok(!ids.has(question.id), question.id);
+      ids.add(question.id);
+      assert.equal(question.number, i + 1);
+      assert.ok(sections.has(question.conceptId), question.id);
+      assert.equal(question.source, undefined);
+      const source = originals[i].source;
+      assert.ok(source.url.startsWith(questionBank.catalog.replace('/category/network', '/paper/paperId/')));
+      const key = `${source.url}#${source.part || ''}`;
+      assert.ok(!sourceParts.has(key), key);
+      sourceParts.add(key);
+      const normalized = question.stem.normalize('NFKC').replace(/[\s\p{P}]/gu, '').toLowerCase();
+      assert.ok(!questionsByText.has(normalized), question.id);
+      questionsByText.add(normalized);
+      assert.ok(question.explanationSupplement.trim(), question.id);
+      if (quiz.isScored(question)) {
+        assert.ok(quiz.grade(question, question.answer), question.id);
+        assert.equal(new Set(Object.values(question.options)).size, 4);
+      } else {
+        assert.equal(question.type, 'case');
+        assert.ok(question.prompts.length);
+      }
+      if (question.figure) {
+        assert.ok(question.figure.alt.trim());
+        assert.match(fs.readFileSync(path.join(dist, question.figure.asset), 'utf8'), /<svg\b/);
+        assert.ok(html.includes(`as="image" href="../../${question.figure.asset}"`));
+      }
+    }
+  }
+  assert.equal(nextPage, lecture.pages + 1);
+  assert.equal(ids.size, questionBank.publishedQuestions);
+});
+
+test('computer/network publishes each device lab in its lesson with copyable commands', () => {
+  const labsBySection = require('../courses/computer/network/configurations.json');
+  const course = require('../courses/computer/network/course.json');
+  const matchedSections = new Set();
+  const platforms = new Set();
+  for (const chapter of course.chapters) {
+    const html = fs.readFileSync(path.join(dist, 'computer/network', `${chapter.id}.html`), 'utf8');
+    const data = JSON.parse(html.match(/<script>window\.STUDY_CONTENT=(.*);<\/script>/)[1]);
+    for (const { id, bodyHtml } of data.lessons.sections) {
+      const labs = labsBySection[id] || [];
+      assert.equal([...bodyHtml.matchAll(/<details class="network-lab">/g)].length, labs.length, id);
+      if (!labs.length) continue;
+      matchedSections.add(id);
+      assert.doesNotMatch(bodyHtml, /软考|历年真题/);
+      for (const { title, blocks, checks } of labs) {
+        assert.ok(bodyHtml.includes(`<summary>${title}</summary>`), title);
+        assert.ok(blocks.length && checks.length, title);
+        for (const { platform, lines } of blocks) {
+          platforms.add(platform);
+          assert.ok(lines.length, title);
+          assert.ok(bodyHtml.includes(`<pre><code class="language-${platform}">`), title);
+        }
+      }
+      if (id === 'ethernet-devices') {
+        assert.ok(bodyHtml.includes('secret &lt;实验密码&gt;'));
+      }
+    }
+  }
+  assert.deepEqual(matchedSections, new Set(Object.keys(labsBySection)));
+  assert.deepEqual(platforms, new Set(['vrp', 'ios', 'catos', 'usg']));
+});
+
+test('computer/network choice inventory accounts for every numbered item after deduplication', () => {
+  const { questionBank } = require('../courses/computer/network/source-coverage.json');
+  const index = require('../courses/computer/network/source-choice-index.json');
+  assert.equal(index.catalogPages, 4);
+  assert.equal(index.papers.length, 36);
+  assert.equal(index.papers.length, index.paperCount);
+  assert.equal(index.paperCount, questionBank.paperCounts.choice);
+  assert.deepEqual(index.papers.map(paper => paper.paperId),
+    questionBank.paperCoverage.slice(0, index.paperCount).map(paper => paper.id));
+
+  const refs = new Set();
+  const detailIds = new Set();
+  for (const paper of index.papers) {
+    assert.match(paper.session, /^\d{4}-\d{2}$/);
+    assert.equal(paper.chiefIds.length, 75, paper.session);
+    for (const [offset, id] of paper.chiefIds.entries()) {
+      assert.match(id, /^[a-f\d]+$/);
+      detailIds.add(id);
+      refs.add(`${paper.session}/${offset + 1}`);
+    }
+  }
+  assert.equal(detailIds.size, questionBank.choiceDetailPagesRead);
+  assert.equal(refs.size, 2700);
+  assert.equal(refs.size, index.numberedItems);
+  const duplicateRefs = new Set(index.duplicates.map(pair => pair.item));
+  assert.equal(duplicateRefs.size, index.duplicates.length);
+  for (const { item, retained, match } of index.duplicates) {
+    assert.ok(refs.has(item) && refs.has(retained), item);
+    assert.ok(!duplicateRefs.has(retained), retained);
+    assert.ok(['normalized', 'reviewed'].includes(match), match);
+  }
+  assert.equal(index.uniqueItems, refs.size - duplicateRefs.size);
+  assert.equal(questionBank.deduplication.uniqueChoiceItems, index.uniqueItems);
+  assert.equal(questionBank.deduplication.duplicateItems, duplicateRefs.size);
+  assert.ok(!fs.existsSync(path.join(dist, 'computer/network', 'source-choice-index.json')));
+});
+
 test('all shared JS assets parse cleanly as valid JavaScript', () => {
   const jsFiles = [
     'assets/app.js',
@@ -211,6 +359,7 @@ test('all shared JS assets parse cleanly as valid JavaScript', () => {
     'assets/visuals/static-visuals.js',
     'assets/visuals/extra-visuals.js',
     'assets/visuals/security-visuals.js',
+    'assets/visuals/network-visuals.js',
     'sw.js',
   ];
   for (const rel of jsFiles) {
@@ -223,10 +372,11 @@ test('published pages and assets omit the retired exam wording and source domain
   const retired = String.fromCodePoint(0x8f6f, 0x8003);
   const files = fs.readdirSync(dist, { recursive: true, withFileTypes: true });
   for (const entry of files) {
-    if (!entry.isFile() || !/\.(html|js|css|json|webmanifest)$/.test(entry.name)) continue;
+    if (!entry.isFile() || !/\.(html|js|css|json|svg|webmanifest)$/.test(entry.name)) continue;
     const file = path.join(entry.parentPath, entry.name);
     const published = fs.readFileSync(file, 'utf8');
     assert.ok(!published.includes(retired), path.relative(dist, file));
+    assert.doesNotMatch(published, /历年真题/, path.relative(dist, file));
     assert.doesNotMatch(published, /ruankaoba\.com/i, path.relative(dist, file));
   }
 });

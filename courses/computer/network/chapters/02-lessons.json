@@ -1,0 +1,633 @@
+{
+  "title": "物理层",
+  "subtitle": "沿物理接口、媒介和数字信号，理解编码、调制与容量上限。",
+  "sections": [
+    {
+      "id": "physical-basics",
+      "title": "物理层的接口特性",
+      "summary": "物理层规定设备如何在介质上收发比特流。",
+      "keyTakeaway": "用机械、电气、功能、过程四个问题核对接口能否互通。",
+      "example": "两端端口能插接，说明机械条件可能满足。若允许电平不同，仍可能无法正常通信。",
+      "pitfall": "传输媒体承载信号。帧校验和 IP 转发分属更高层。",
+      "bodyHtml": "<h4>四类接口约定</h4><p>机械特性定义接口外形、尺寸和引脚。电气特性规定电压、电流或阻抗范围。功能特性说明某根线或某个电平代表什么。过程特性约定信号出现的先后次序和时序。</p><p>信号通过电缆、光纤或无线空间传播。物理层先处理信号与比特映射，再把恢复的比特流交给链路层处理帧边界。</p>"
+    },
+    {
+      "id": "media",
+      "title": "有线与无线传输媒体",
+      "summary": "比较双绞线、同轴电缆、光纤和无线传播条件。",
+      "keyTakeaway": "选择介质时同时核对距离、干扰、速率、安装环境和设备接口。",
+      "example": "两栋楼之间用光纤可减少强电环境的干扰，也避免用铜线直接连接不同接地环境。",
+      "pitfall": "光纤只解决链路介质问题，链路性能还取决于发射、接收与中间器件。",
+      "bodyHtml": "<h4>导引型媒体</h4><p>双绞线靠线对绞合降低串扰和电磁干扰，屏蔽线还要求正确接地。传统同轴电缆的中心导体与外部屏蔽同轴。光纤借助纤芯和包层之间的折射率差限制光的传播，光链路抗电磁干扰。</p><p>单模光纤的纤芯较细，适合更长距离；多模允许多个传播模式，短距离部署方便，但模间色散限制距离。实际可达距离还取决于收发器类型、衰减、连接损耗和链路预算。</p><h4>非导引型媒体</h4><p>无线电波可在空间传播。微波链路常要求视距，中继或卫星可跨越较远距离，地球同步卫星的长路径会增加传播时延。红外与可见光链路通常更容易被遮挡。</p>"
+    },
+    {
+      "id": "direction",
+      "title": "串行、并行与通信方向",
+      "summary": "从线路、同步与方向三个维度区分传输方式。",
+      "keyTakeaway": "判断全双工时，检查双向是否能同时进行。计算效率时分清净荷与线路比特。",
+      "example": "用 1 个起始位、8 个数据位、1 个停止位传一个字符，净荷占 8/10，即 80%。",
+      "pitfall": "同步或异步描述时钟与边界约定，和链路支持几个方向是不同维度。",
+      "bodyHtml": "<h4>串行与并行、同步与异步</h4><p>串行按时间顺序逐位传送，线路较少；并行在同一时刻用多根线传多位，长距离需要处理偏斜和串扰。异步串行常以字符为单位加起始位和停止位，接收端可重新找边界。同步传输连续交付数据，并靠共享时钟或信号时钟恢复维持同步。</p><h4>收发方向</h4><p>单工只允许一个方向；半双工可双向但不能同时；全双工允许同时收发。多根物理线、不同频带或回波消除都可用于实现双向同时通信。</p>"
+    },
+    {
+      "id": "encoding",
+      "title": "基带编码与载波调制",
+      "summary": "理解比特如何变成线路波形或载波的幅度、频率和相位变化。",
+      "keyTakeaway": "曼彻斯特能提取时钟；多电平调制要区分每秒码元数和每个码元承载的比特数。",
+      "example": "16-QAM 一个码元表示 4 bit，忽略纠错和其他开销时，2 Mbaud 可携带 8 Mb/s。",
+      "pitfall": "载波相位状态有多少种，要与实际可区分的组合共同判断。信号图上的一个跳变不总对应一个数据位。",
+      "bodyHtml": "<h4>基带编码</h4><p>NRZ 用电平持续表示比特，长串相同比特时缺少跳变，时钟恢复较难。归零编码在码元内回到基准，付出更高的跳变开销。曼彻斯特编码每个比特中点都有跳变，方向映射按标准确定；差分曼彻斯特通过位边界是否跳变传数据，中点跳变负责同步。</p><h4>调制与数字化</h4><p>ASK 改变幅度，FSK 改变频率，PSK 改变相位。QAM 用两个正交分量形成星座图，M 个可区分状态每个码元可承载 log₂ M bit。模拟信号数字化通常先采样，再量化和编码，采样频率应满足带限信号的采样条件。</p>"
+    },
+    {
+      "id": "capacity",
+      "title": "信道的极限容量",
+      "summary": "分别用奈奎斯特与香农公式处理码间干扰和噪声约束。",
+      "keyTakeaway": "公式中 W 的单位是 Hz；baud 与 bit/s 分别计码元和数据比特；dB 先换线性比。",
+      "example": "W = 3 kHz、M = 4，理想极限 12 kb/s。若 S/N = 15，香农极限也是 12 kb/s。",
+      "pitfall": "无限增加调制状态无法突破固定带宽、固定信噪比下的香农容量。",
+      "bodyHtml": "<h4>理想低通信道</h4><p>带宽为 W Hz 的理想无噪低通信道，最大码元速率是 2W baud。若每个码元有 M 个可区分状态，则比特率上限为 2W log₂ M bit/s。带宽受限会使脉冲变宽，相邻码元波形可能互相干扰。</p><h4>有噪信道</h4><p>香农容量 C = W log₂(1 + S/N)，S/N 是线性功率比。题给信噪比 γ dB 时，先转换 S/N = 10^(γ/10)。题目同时给定码元数和信噪比，应检查两条约束，取可满足的较小上限。</p>"
+    }
+  ],
+  "mindmap": [
+    {
+      "label": "物理接口与线路",
+      "target": "physical-basics",
+      "children": [
+        {
+          "label": "物理层的接口特性",
+          "target": "physical-basics",
+          "children": [
+            {
+              "label": "接口形态与电平",
+              "target": "physical-basics",
+              "highlight": true
+            },
+            {
+              "label": "引脚功能与收发时序",
+              "target": "physical-basics"
+            },
+            {
+              "label": "比特与信号映射",
+              "target": "physical-basics"
+            }
+          ]
+        },
+        {
+          "label": "有线与无线传输媒体",
+          "target": "media",
+          "children": [
+            {
+              "label": "双绞和屏蔽减干扰",
+              "target": "media",
+              "highlight": true
+            },
+            {
+              "label": "单模与多模的传播差异",
+              "target": "media"
+            },
+            {
+              "label": "微波视距和卫星时延",
+              "target": "media"
+            }
+          ]
+        },
+        {
+          "label": "串行、并行与通信方向",
+          "target": "direction",
+          "children": [
+            {
+              "label": "串行和并行",
+              "target": "direction",
+              "highlight": true
+            },
+            {
+              "label": "同步和异步",
+              "target": "direction"
+            },
+            {
+              "label": "单工、半双工、全双工",
+              "target": "direction"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "信号与信道",
+      "target": "encoding",
+      "children": [
+        {
+          "label": "基带编码与载波调制",
+          "target": "encoding",
+          "children": [
+            {
+              "label": "NRZ 和曼彻斯特的中点跳变",
+              "target": "encoding",
+              "highlight": true
+            },
+            {
+              "label": "ASK、FSK、PSK",
+              "target": "encoding"
+            },
+            {
+              "label": "QAM 星座与 log₂ M",
+              "target": "encoding"
+            }
+          ]
+        },
+        {
+          "label": "信道的极限容量",
+          "target": "capacity",
+          "children": [
+            {
+              "label": "码间干扰约束 2W",
+              "target": "capacity",
+              "highlight": true
+            },
+            {
+              "label": "噪声约束 W log₂(1+S/N)",
+              "target": "capacity"
+            },
+            {
+              "label": "dB 与线性功率",
+              "target": "capacity"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "type": "net-media",
+      "sectionId": "media",
+      "title": "单模光纤与多模光纤",
+      "caption": "通过纤芯的传播模式影响色散和适用距离。实际部署同时核对收发器与损耗预算。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "a",
+            "x": 102,
+            "y": 85,
+            "title": "光纤",
+            "note": "纤芯和包层"
+          },
+          {
+            "id": "s",
+            "x": 345,
+            "y": 42,
+            "title": "单模",
+            "note": "一个主要模式"
+          },
+          {
+            "id": "m",
+            "x": 345,
+            "y": 131,
+            "title": "多模",
+            "note": "多个传播模式"
+          },
+          {
+            "id": "b",
+            "x": 608,
+            "y": 42,
+            "title": "较长距离",
+            "note": "模间色散较低"
+          },
+          {
+            "id": "c",
+            "x": 608,
+            "y": 131,
+            "title": "短距离部署",
+            "note": "注意模间色散"
+          }
+        ],
+        "links": [
+          {
+            "from": "a",
+            "to": "s",
+            "directed": true
+          },
+          {
+            "from": "a",
+            "to": "m",
+            "directed": true
+          },
+          {
+            "from": "s",
+            "to": "b",
+            "directed": true
+          },
+          {
+            "from": "m",
+            "to": "c",
+            "directed": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "net-direction",
+      "sectionId": "direction",
+      "title": "单工、半双工与全双工",
+      "caption": "沿时间向下观察数据在两个方向上的组织。",
+      "wide": false,
+      "diagram": {
+        "kind": "sequence",
+        "lanes": [
+          "站点 A",
+          "站点 B"
+        ],
+        "events": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "单工：A 发送"
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "半双工：A 先发送"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "半双工：B 随后回复"
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "全双工：同一时刻的发送与接收",
+            "twoWay": true
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "单工",
+          "parts": [
+            "1"
+          ],
+          "detail": "单工链路仅提供 A 到 B 一个方向。"
+        },
+        {
+          "label": "半双工发送",
+          "parts": [
+            "2"
+          ],
+          "detail": "半双工链路允许双向，但在同一时间只能由一端发送。"
+        },
+        {
+          "label": "半双工返回",
+          "parts": [
+            "3"
+          ],
+          "detail": "需要等 A 结束后，B 才能使用同一媒体回复。"
+        },
+        {
+          "label": "全双工",
+          "parts": [
+            "4"
+          ],
+          "detail": "全双工允许两端同时收发，不需要轮流占用同方向的通道。"
+        }
+      ]
+    },
+    {
+      "type": "net-encoding",
+      "sectionId": "encoding",
+      "title": "同一比特串的 NRZ 与曼彻斯特波形",
+      "caption": "示例比特串为 1、0、1、1。上轨 NRZ 用电平区分 0/1，下轨每位中点都跳变。本例约定 1 由低跳高。",
+      "wide": true,
+      "diagram": {
+        "kind": "plot",
+        "series": [
+          {
+            "label": "NRZ",
+            "points": [
+              [
+                0.0,
+                3.6
+              ],
+              [
+                1.0,
+                3.6
+              ],
+              [
+                1.0,
+                2.8
+              ],
+              [
+                2.0,
+                2.8
+              ],
+              [
+                2.0,
+                3.6
+              ],
+              [
+                4.0,
+                3.6
+              ]
+            ]
+          },
+          {
+            "label": "曼彻斯特",
+            "points": [
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.5,
+                1.0
+              ],
+              [
+                0.5,
+                1.8
+              ],
+              [
+                1.5,
+                1.8
+              ],
+              [
+                1.5,
+                1.0
+              ],
+              [
+                2.5,
+                1.0
+              ],
+              [
+                2.5,
+                1.8
+              ],
+              [
+                3.0,
+                1.8
+              ],
+              [
+                3.0,
+                1.0
+              ],
+              [
+                3.5,
+                1.0
+              ],
+              [
+                3.5,
+                1.8
+              ],
+              [
+                4.0,
+                1.8
+              ]
+            ]
+          }
+        ],
+        "ticks": [
+          [
+            "x",
+            0.5,
+            "1"
+          ],
+          [
+            "x",
+            1.5,
+            "0"
+          ],
+          [
+            "x",
+            2.5,
+            "1"
+          ],
+          [
+            "x",
+            3.5,
+            "1"
+          ]
+        ],
+        "maxX": 4.0,
+        "xLabel": "位时间",
+        "maxY": 4.0,
+        "yLabel": "信号电平"
+      }
+    },
+    {
+      "type": "net-encoding-modulation",
+      "sectionId": "encoding",
+      "title": "载波调制的可变参数",
+      "caption": "调制把比特映射成可区分的信号状态。QAM 的星座点由同相和正交分量组合。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "ASK",
+            "fields": [
+              {
+                "label": "振幅",
+                "weight": 1.0,
+                "emphasis": true,
+                "note": "状态之间改变"
+              },
+              {
+                "label": "频率",
+                "weight": 1.0
+              },
+              {
+                "label": "相位",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "name": "FSK",
+            "fields": [
+              {
+                "label": "振幅",
+                "weight": 1.0
+              },
+              {
+                "label": "频率",
+                "weight": 1.0,
+                "emphasis": true,
+                "note": "状态之间改变"
+              },
+              {
+                "label": "相位",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "name": "PSK",
+            "fields": [
+              {
+                "label": "振幅",
+                "weight": 1.0
+              },
+              {
+                "label": "频率",
+                "weight": 1.0
+              },
+              {
+                "label": "相位",
+                "weight": 1.0,
+                "emphasis": true,
+                "note": "状态之间改变"
+              }
+            ]
+          },
+          {
+            "name": "QAM",
+            "fields": [
+              {
+                "label": "同相 I",
+                "weight": 1.0,
+                "note": "一条坐标轴"
+              },
+              {
+                "label": "正交 Q",
+                "weight": 1.0,
+                "note": "另一条坐标轴"
+              },
+              {
+                "label": "星座点",
+                "weight": 1.0,
+                "emphasis": true,
+                "note": "log₂ M bit/码元"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "net-capacity",
+      "sectionId": "capacity",
+      "title": "两种容量上限的输入",
+      "caption": "先确认题目给的带宽、码元状态数和信噪比，再对照各表达式的条件。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "w",
+            "x": 100,
+            "y": 94,
+            "title": "W（Hz）",
+            "note": "带宽"
+          },
+          {
+            "id": "m",
+            "x": 290,
+            "y": 43,
+            "title": "M 个状态",
+            "note": "码元可区分取值"
+          },
+          {
+            "id": "s",
+            "x": 290,
+            "y": 145,
+            "title": "线性 S/N",
+            "note": "先从 dB 换算"
+          },
+          {
+            "id": "nyq",
+            "x": 505,
+            "y": 43,
+            "title": "2W log₂ M",
+            "note": "理想低通极限"
+          },
+          {
+            "id": "shan",
+            "x": 505,
+            "y": 145,
+            "title": "W log₂(1+S/N)",
+            "note": "有噪容量"
+          }
+        ],
+        "links": [
+          {
+            "from": "w",
+            "to": "nyq",
+            "directed": true
+          },
+          {
+            "from": "w",
+            "to": "shan",
+            "directed": true
+          },
+          {
+            "from": "m",
+            "to": "nyq",
+            "directed": true
+          },
+          {
+            "from": "s",
+            "to": "shan",
+            "directed": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "net-physical-basics",
+      "sectionId": "physical-basics",
+      "title": "从接头到线上信号",
+      "caption": "两端接口要先有一致的物理连接，再按约定解释电平和相应的通信时序。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "机械",
+            "fields": [
+              {
+                "label": "接口与引脚",
+                "weight": 1.0,
+                "emphasis": true,
+                "note": "能否连接"
+              }
+            ]
+          },
+          {
+            "name": "电气",
+            "fields": [
+              {
+                "label": "电压与阻抗",
+                "weight": 1.0,
+                "emphasis": true,
+                "note": "信号是否合规"
+              }
+            ]
+          },
+          {
+            "name": "功能",
+            "fields": [
+              {
+                "label": "引脚与电平含义",
+                "weight": 1.0,
+                "emphasis": true,
+                "note": "如何解释信号"
+              }
+            ]
+          },
+          {
+            "name": "过程",
+            "fields": [
+              {
+                "label": "状态与时序",
+                "weight": 1.0,
+                "emphasis": true,
+                "note": "何时以及按什么顺序收发"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

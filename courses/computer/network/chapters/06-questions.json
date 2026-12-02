@@ -1,0 +1,467 @@
+[
+  {
+    "id": "net-e846d252e23a",
+    "type": "single",
+    "stem": "在常见部署中，SNMP 管理请求使用 UDP。下列应用协议中，哪一个也常在默认查询中通过 UDP 承载？",
+    "options": {
+      "A": "传统 HTTP/1.1",
+      "B": "SMTP",
+      "C": "FTP",
+      "D": "DNS"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "常规 DNS 查询多使用 UDP，也可用 TCP。传统 HTTP/1.1、SMTP、FTP 通常通过 TCP 承载。",
+    "conceptId": "app-basics",
+    "source": {
+      "date": "2021-11",
+      "number": "46",
+      "url": "https://www.ruankaoba.com/paper/paperId/0de4e5419c5c105253fcddcab1db7861/chiefId/e846d252e23aadac1b33b25fb182568f"
+    },
+    "number": 1,
+    "group": "应用层协议的作用"
+  },
+  {
+    "id": "net-f59cb6b70fb3",
+    "type": "single",
+    "stem": "传统 Telnet 提供远程终端服务，要依赖哪个运输层协议建立连接？",
+    "options": {
+      "A": "ICMP",
+      "B": "UDP",
+      "C": "TCP",
+      "D": "ARP"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "Telnet 使用 TCP 的可靠字节流承载远程终端交互。",
+    "conceptId": "app-basics",
+    "source": {
+      "date": "2022-11",
+      "number": "28",
+      "url": "https://www.ruankaoba.com/paper/paperId/a000deecc334f441cbb3e8c30d3c412e/chiefId/f59cb6b70fb331e354fbd5113a9d87ea",
+      "referenceAnswer": "C"
+    },
+    "number": 2,
+    "group": "应用层协议的作用"
+  },
+  {
+    "id": "net-1c71acba7d9e-28",
+    "type": "single",
+    "stem": "使用传统 POP3 读取邮箱时，用户代理主动连接邮件服务，服务端保存邮件。这属于哪种应用组织方式？",
+    "options": {
+      "A": "浏览器专用协议",
+      "B": "客户端/服务器（C/S）",
+      "C": "对等点互换数据（P2P）",
+      "D": "对等结点无服务角色"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "用户代理承担客户端角色，POP3 服务器集中提供邮件读取服务，属于 C/S。客户端不限于浏览器。",
+    "conceptId": "app-models",
+    "source": {
+      "date": "2015-11",
+      "number": "28-29",
+      "url": "https://www.ruankaoba.com/paper/paperId/54b615b0c72b53d6e05a56eab0fc34ce/chiefId/1c71acba7d9ecf30fb02291819b7c7b9",
+      "part": 28
+    },
+    "number": 3,
+    "group": "客户/服务器与 P2P"
+  },
+  {
+    "id": "net-e7b970e79b0e-36",
+    "type": "single",
+    "stem": "IPv4 主机尚无配置，准备通过 DHCP 找到可分配地址的服务器。首先广播哪种消息？",
+    "options": {
+      "A": "DHCP Discover",
+      "B": "DHCP Request",
+      "C": "DHCP Renew",
+      "D": "DHCP ACK"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "初次租约分配由 Discover 开始。收到 Offer 后再发 Request，服务器以 ACK 确认。",
+    "conceptId": "dhcp",
+    "source": {
+      "date": "2022-11",
+      "number": "36-38",
+      "url": "https://www.ruankaoba.com/paper/paperId/a000deecc334f441cbb3e8c30d3c412e/chiefId/e7b970e79b0e1079cb04f16b78204668",
+      "part": 36
+    },
+    "number": 4,
+    "group": "DHCP 地址配置与租约"
+  },
+  {
+    "id": "net-e7b970e79b0e-37",
+    "type": "single",
+    "stem": "DHCP 客户端网卡地址为 00-FF-12-CD-10-22。它发送初始 DHCP Discover 时，以太网帧中使用什么源 MAC？",
+    "options": {
+      "A": "全零地址",
+      "B": "广播地址",
+      "C": "00-FF-12-CD-10-22",
+      "D": "00-FF-12-CD-FF-FF"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "广播描述的是目的 MAC，源 MAC 使用客户端接口自己的地址。",
+    "conceptId": "dhcp",
+    "source": {
+      "date": "2022-11",
+      "number": "36-38",
+      "url": "https://www.ruankaoba.com/paper/paperId/a000deecc334f441cbb3e8c30d3c412e/chiefId/e7b970e79b0e1079cb04f16b78204668",
+      "part": 37
+    },
+    "number": 5,
+    "group": "DHCP 地址配置与租约"
+  },
+  {
+    "id": "net-e7b970e79b0e-38",
+    "type": "single",
+    "stem": "DHCP 客户端还没有取得 IPv4 地址，发出的初始 Discover 使用哪个源 IPv4 地址？",
+    "options": {
+      "A": "127.0.0.1",
+      "B": "255.255.255.255",
+      "C": "0.0.0.0",
+      "D": "169.254.18.254"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "客户端可以用 0.0.0.0 表示未配置。区域内初始广播一般将 255.255.255.255 用作目的地址。",
+    "conceptId": "dhcp",
+    "source": {
+      "date": "2022-11",
+      "number": "36-38",
+      "url": "https://www.ruankaoba.com/paper/paperId/a000deecc334f441cbb3e8c30d3c412e/chiefId/e7b970e79b0e1079cb04f16b78204668",
+      "part": 38
+    },
+    "number": 6,
+    "group": "DHCP 地址配置与租约"
+  },
+  {
+    "id": "net-8d13f3e36b44",
+    "type": "single",
+    "stem": "在 Windows 上，想让已经使用动态配置的接口向 DHCP 发起租约更新，应运行什么命令？",
+    "options": {
+      "A": "ipconfig /release",
+      "B": "ipconfig /renew",
+      "C": "ipconfig /showclassid",
+      "D": "ipconfig /setclassid"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "/renew 更新 DHCP 配置。/release 释放租约，另两个用于查看与设置 DHCP 类标识。",
+    "conceptId": "dhcp",
+    "source": {
+      "date": "2022-05",
+      "number": "34",
+      "url": "https://www.ruankaoba.com/paper/paperId/865df990b9eb271cf9949561c58d19b7/chiefId/8d13f3e36b443657322257ba0224d318"
+    },
+    "number": 7,
+    "group": "DHCP 地址配置与租约"
+  },
+  {
+    "id": "net-f0e821f9aa0b-2",
+    "type": "case",
+    "source": {
+      "date": "2022-05",
+      "number": "2-5",
+      "url": "https://www.ruankaoba.com/paper/paperId/bf55070219aa77922dfdf86a24ce16d1/chiefId/f0e821f9aa0b42832f70be3dfd0e14d3",
+      "part": 2
+    },
+    "conceptId": "dhcp",
+    "stem": "某楼层合法 DHCP 服务应为终端分配 10.10.10.0/24 内的地址，但部分终端间歇取得了 192.168.1.0/24 内的租约。接入层怀疑出现了私接路由器。",
+    "prompts": [
+      "结合 DHCP 的初次租约流程，解释为何终端可能接受不属于本楼层的地址。",
+      "在接入交换机上，怎样限制服务器方向的 DHCP 应答来源？"
+    ],
+    "explanationSupplement": "终端最初以广播寻找服务，若未经授权的 DHCP 服务也能在本广播域应答，终端可能选择其中一个 Offer，取得错误的地址、网关和 DNS。可用 DHCP Snooping 区分可信和非可信接入端口，只允许经授信方向进入服务器应答。再查看租约来源、交换机绑定表和客户端续租结果，确认配置已恢复。",
+    "number": 8,
+    "group": "DHCP 地址配置与租约"
+  },
+  {
+    "id": "net-898973384bc9",
+    "type": "single",
+    "stem": "为 example.net 设置接收邮件的服务器及不同服务器的优先顺序，应选择哪个 DNS 记录类型？",
+    "options": {
+      "A": "SOA",
+      "B": "NS",
+      "C": "PTR",
+      "D": "MX"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "MX 指定邮件交换器及优先级。SOA 维护区域参数，NS 指权威服务器，PTR 常用于反向映射。",
+    "conceptId": "dns",
+    "source": {
+      "date": "2022-11",
+      "number": "33",
+      "url": "https://www.ruankaoba.com/paper/paperId/a000deecc334f441cbb3e8c30d3c412e/chiefId/898973384bc91989080a24a36d70ddbd"
+    },
+    "number": 9,
+    "group": "DNS 层次、资源记录与解析"
+  },
+  {
+    "id": "net-56ed2c65cdd9",
+    "type": "single",
+    "stem": "在 Windows 中，要让后续查询跳过先前保存的本地 DNS 缓存结果，哪个命令可清除缓存？",
+    "options": {
+      "A": "ipconfig /flushdns",
+      "B": "ipconfig /displaydns",
+      "C": "ipconfig /registerdns",
+      "D": "ipconfig /renew"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "/flushdns 清除本地解析缓存。/displaydns 显示缓存，/registerdns 请求注册，/renew 用于更新 DHCP。",
+    "conceptId": "dns",
+    "source": {
+      "date": "2022-11",
+      "number": "35",
+      "url": "https://www.ruankaoba.com/paper/paperId/a000deecc334f441cbb3e8c30d3c412e/chiefId/56ed2c65cdd9bac3a59df550852d92ec"
+    },
+    "number": 10,
+    "group": "DNS 层次、资源记录与解析"
+  },
+  {
+    "id": "net-c7daf97e6f39",
+    "type": "single",
+    "stem": "在 Windows 上希望查看已有的 DNS 解析缓存记录，同时保留这些缓存，应使用哪个选项？",
+    "options": {
+      "A": "ipconfig /all",
+      "B": "ipconfig /renew",
+      "C": "ipconfig /flushdns",
+      "D": "ipconfig /displaydns"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "/displaydns 显示本机解析缓存。/flushdns 执行删除，不能用来查看并保留记录。",
+    "conceptId": "dns",
+    "source": {
+      "date": "2022-05",
+      "number": "47",
+      "url": "https://www.ruankaoba.com/paper/paperId/865df990b9eb271cf9949561c58d19b7/chiefId/c7daf97e6f39aa50e672430e3d2c77d2"
+    },
+    "number": 11,
+    "group": "DNS 层次、资源记录与解析"
+  },
+  {
+    "id": "net-988ed8440357",
+    "type": "single",
+    "stem": "一个支持 FTP 的客户端访问一个含域名的 FTP URL。假设本机没有对应地址缓存，应先完成什么？",
+    "options": {
+      "A": "解析域名",
+      "B": "连接控制端口",
+      "C": "创建文件数据连接",
+      "D": "发认证命令"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "客户端先获取服务器 IP，随后才能用该地址连接 TCP 控制端口。文件的数据连接之后另行建立。",
+    "conceptId": "ftp",
+    "source": {
+      "date": "2021-11",
+      "number": "29",
+      "url": "https://www.ruankaoba.com/paper/paperId/0de4e5419c5c105253fcddcab1db7861/chiefId/988ed8440357bf7737543922a0dab6d1"
+    },
+    "number": 12,
+    "group": "FTP 控制连接与数据连接"
+  },
+  {
+    "id": "net-2471bf30cbd5-37",
+    "type": "single",
+    "stem": "访问一个未显式指定端口的 FTP 服务。客户端首次建立控制会话时，默认目标端口是什么？",
+    "options": {
+      "A": "20",
+      "B": "21",
+      "C": "22",
+      "D": "23"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "传统 FTP 的控制端口是 TCP 21。TCP 20 在经典主动模式中可作服务器数据连接的源端口。",
+    "conceptId": "ftp",
+    "source": {
+      "date": "2021-11",
+      "number": "37-38",
+      "url": "https://www.ruankaoba.com/paper/paperId/0de4e5419c5c105253fcddcab1db7861/chiefId/2471bf30cbd56dbab1a359a9bbdc13c4",
+      "part": 37
+    },
+    "number": 13,
+    "group": "FTP 控制连接与数据连接"
+  },
+  {
+    "id": "net-551981f1fbb2",
+    "type": "single",
+    "stem": "在经典主动 FTP 模式中，服务器通常从哪个默认端口主动建立数据连接？",
+    "options": {
+      "A": "18",
+      "B": "20",
+      "C": "22",
+      "D": "24"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "主动模式由服务器连接客户的接收端口，传统服务器源端口可为 TCP 20。被动模式由客户端向服务器协商端口发起。",
+    "conceptId": "ftp",
+    "source": {
+      "date": "2019-11",
+      "number": "48",
+      "url": "https://www.ruankaoba.com/paper/paperId/bb1caddf5c330b7f749d5c1172c1e60f/chiefId/551981f1fbb2a781c2dea2879ce4699c"
+    },
+    "number": 14,
+    "group": "FTP 控制连接与数据连接"
+  },
+  {
+    "id": "net-6915bb4e9ccd",
+    "type": "single",
+    "stem": "两个邮件服务器用普通 SMTP 中继投递邮件。接收方的默认服务端口是什么？",
+    "options": {
+      "A": "25",
+      "B": "80",
+      "C": "110",
+      "D": "143"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "服务器间 SMTP 的传统默认端口是 TCP 25。用户向提交服务器提交邮件可使用 TCP 587；这不改变本题的中继端口。",
+    "conceptId": "email",
+    "source": {
+      "date": "2021-05",
+      "number": "30",
+      "url": "https://www.ruankaoba.com/paper/paperId/b47f9cf80bb236dddd457b09af75ef99/chiefId/6915bb4e9ccd5235046fa003557e32ee"
+    },
+    "number": 15,
+    "group": "电子邮件的发送与接收"
+  },
+  {
+    "id": "net-605c097bbe55",
+    "type": "single",
+    "stem": "邮件客户端以传统、未升级 TLS 的 POP3 读取服务端邮箱。服务端默认使用哪个 TCP 端口？",
+    "options": {
+      "A": "21",
+      "B": "25",
+      "C": "53",
+      "D": "110"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "普通 POP3 默认 TCP 110。25 为 SMTP 中继，21 为 FTP 控制，53 为 DNS。",
+    "conceptId": "email",
+    "source": {
+      "date": "2019-05",
+      "number": "30",
+      "url": "https://www.ruankaoba.com/paper/paperId/7f501286976ca82d035595d5c6096bfd/chiefId/605c097bbe55f5a70edb743780ceac0d"
+    },
+    "number": 16,
+    "group": "电子邮件的发送与接收"
+  },
+  {
+    "id": "net-888487138b9b-30",
+    "type": "single",
+    "stem": "邮件客户端将写好的邮件发送给提交服务器。就常见电子邮件协议的分工而言，发送过程使用哪个应用协议？",
+    "options": {
+      "A": "POP3",
+      "B": "SMTP",
+      "C": "HTTP",
+      "D": "IMAP"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "SMTP 承担提交与服务器间投递。POP3 和 IMAP 主要用于读取或同步邮箱。",
+    "conceptId": "email",
+    "source": {
+      "date": "2022-11",
+      "number": "30-31",
+      "url": "https://www.ruankaoba.com/paper/paperId/a000deecc334f441cbb3e8c30d3c412e/chiefId/888487138b9b7460e60838e14294959d",
+      "referenceAnswer": "B",
+      "part": 30
+    },
+    "number": 17,
+    "group": "电子邮件的发送与接收"
+  },
+  {
+    "id": "net-6c6909a09ebb",
+    "type": "single",
+    "stem": "当浏览器用 HTTPS 访问资源时，下列描述哪一项准确？",
+    "options": {
+      "A": "HTTPS 等同早期 S-HTTP 协议",
+      "B": "HTTPS 默认通过 110 端口",
+      "C": "HTTPS 是与 HTTP 无关的独立运输协议",
+      "D": "TLS 为 HTTP 连接提供机密性与完整性等保护"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "常见 HTTPS 是 TLS 保护下的 HTTP，传统默认端口为 443。底层运输随 HTTP 版本而变化，HTTP/3 运行在集成 TLS 的 QUIC 上。",
+    "conceptId": "http",
+    "source": {
+      "date": "2021-11",
+      "number": "45",
+      "url": "https://www.ruankaoba.com/paper/paperId/0de4e5419c5c105253fcddcab1db7861/chiefId/6c6909a09ebbd2b2a39463cdba7c8c5b"
+    },
+    "number": 18,
+    "group": "万维网、HTTP 与 Cookie"
+  },
+  {
+    "id": "net-9dd8d6cbdffa",
+    "type": "single",
+    "stem": "讨论 Cookie 带来的隐私和传输开销时，哪个说法把 Cookie 和浏览器缓存混为一谈？",
+    "options": {
+      "A": "重复携带 Cookie 会增加请求首部大小",
+      "B": "在缺少传输保护时 Cookie 可能泄露",
+      "C": "敏感标识泄露可能危及会话",
+      "D": "Cookie 会把整份网页资源缓存到浏览器"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "Cookie 保存少量值，并按规则附在请求中。网页、图片和样式等资源可进入 HTTP 缓存，缓存与 Cookie 由不同机制管理。",
+    "conceptId": "http",
+    "source": {
+      "date": "2020-11",
+      "number": "29",
+      "url": "https://www.ruankaoba.com/paper/paperId/005d25b988db9e2fb739f129b04ed209/chiefId/9dd8d6cbdffad57441d96d09fb99303a"
+    },
+    "number": 19,
+    "group": "万维网、HTTP 与 Cookie"
+  },
+  {
+    "id": "net-d872b84e35c8",
+    "type": "single",
+    "stem": "关于 HTTP 的 GET、POST 和请求目标，哪条断言不成立？",
+    "options": {
+      "A": "可用 GET 获取某个 URL 指向的资源",
+      "B": "只要用 GET，任何长度的 URL 都会被所有服务器接受",
+      "C": "POST 可把数据交给目标资源处理",
+      "D": "URL 过长时，服务器可以返回 414"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "HTTP 实现可对请求目标设长度限制。某个服务拒绝过长的 URI 时可返回 414，是否选 GET 不会取消这一限制。",
+    "conceptId": "http",
+    "source": {
+      "date": "2022-11",
+      "number": "39",
+      "url": "https://www.ruankaoba.com/paper/paperId/a000deecc334f441cbb3e8c30d3c412e/chiefId/d872b84e35c8ac2eeb942425d8f38a8c",
+      "referenceAnswer": "B"
+    },
+    "number": 20,
+    "group": "万维网、HTTP 与 Cookie"
+  }
+]

@@ -118,6 +118,27 @@ const visualsMap = {
 };
 
 const templateHtml = read('src/template.html');
+const networkLabs = readJson('courses/computer/network/configurations.json');
+const escapeHtml = value => value.replace(/[&<>"']/g, character => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+})[character]);
+
+function renderNetworkLabs(labs) {
+  if (!labs?.length) return '';
+  const content = labs.map(({ title, context, blocks, checks, notes, references }) => {
+    const commands = blocks.map(({ label, platform, lines }) =>
+      `<h5>${escapeHtml(label)}</h5><pre><code class="language-${escapeHtml(platform)}">${escapeHtml(lines.join('\n'))}</code></pre>`
+    ).join('');
+    const referencesHtml = references?.length
+      ? `<p class="network-lab-references"><span>参考资料：</span>${references.map(({ label, url }) =>
+          `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`).join(' · ')}</p>`
+      : '';
+    return `<details class="network-lab"><summary>${escapeHtml(title)}</summary><p>${escapeHtml(context)}</p>${commands}
+      <h5>验证与排查</h5><ul>${[...checks, ...notes].map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>${referencesHtml}</details>`;
+  }).join('');
+  return `<div class="network-labs"><h4>配置实操</h4>${content}</div>`;
+}
+
 const diagramTemplates = {
   ppf: read('src/visuals/ppf.html'),
   market: read('src/visuals/market.html'),
@@ -181,7 +202,8 @@ function publishQuestions(questions) {
 
 function renderPage(relHtmlPath, pageType, payload, visuals = []) {
   const rootPrefix = rootPrefixFor(relHtmlPath);
-  const securityVersion = pageType === 'chapter' && payload.course.route === 'computer/security' ? '?v=security-26-14' : '';
+  const chapterVersions = { 'computer/security': '?v=security-26-14', 'computer/network': '?v=network-3' };
+  const chapterVersion = pageType === 'chapter' ? chapterVersions[payload.course.route] : '';
   const inlineTemplates = visuals
     .filter(v => diagramTemplates[v.type])
     .map(v => `<template data-visual-template="${v.type}">${diagramTemplates[v.type]}</template>`)
@@ -189,22 +211,27 @@ function renderPage(relHtmlPath, pageType, payload, visuals = []) {
   const visualScriptTags = [];
   for (const [bundleKey, set] of Object.entries(bundleMembership)) {
     if (visuals.some(v => set.has(v.type))) {
-      visualScriptTags.push(`<script src="${rootPrefix}${scriptBundles[bundleKey]}${bundleKey === 'security' ? securityVersion : ''}"></script>`);
+      visualScriptTags.push(`<script src="${rootPrefix}${scriptBundles[bundleKey]}${bundleKey === 'security' ? chapterVersion : ''}"></script>`);
     }
   }
+  if (visuals.some(visual => visual.type.startsWith('net-'))) {
+    visualScriptTags.push(`<script src="${rootPrefix}assets/visuals/network-visuals.js${chapterVersion}"></script>`);
+  }
+  const questionImages = [...new Set(payload.questions?.flatMap(question => question.figure ? [question.figure.asset] : []))];
   const inlineData = JSON.stringify(payload)
     .replaceAll('<', '\\u003c')
     .replaceAll('\u2028', '\\u2028')
     .replaceAll('\u2029', '\\u2029');
   // Give updated chapter HTML and its quiz runtime matching cache keys.
-  const template = securityVersion
-    ? templateHtml.replace(/assets\/(styles\.css|quiz\.js|app\.js)"/g, `assets/$1${securityVersion}"`)
+  const template = chapterVersion
+    ? templateHtml.replace(/assets\/(styles\.css|quiz\.js|app\.js)"/g, `assets/$1${chapterVersion}"`)
     : templateHtml;
   return template
     .replace('assets/styles.css"', 'assets/styles.css?v=mindmap-focus-1"')
     .replace('assets/app.js"', 'assets/app.js?v=mindmap-focus-1"')
     .replaceAll('<!--ROOT-->', rootPrefix)
     .replaceAll('<!--REPO_URL-->', siteConfig.repoUrl)
+    .replace('</head>', () => `${questionImages.map(asset => `<link rel="preload" as="image" href="${rootPrefix}${asset}">`).join('')}</head>`)
     .replace('<body>', `<body data-page="${pageType}" data-root="${rootPrefix}">`)
     .replace('<!--VISUAL-->', () => inlineTemplates)
     .replace('<!--DATA-->', () => `<script>window.STUDY_CONTENT=${inlineData};</script>`)
@@ -223,7 +250,7 @@ fs.mkdirSync(dist, { recursive: true });
 writeOut('assets/styles.css', read('src/styles.css'));
 writeOut('assets/quiz.js', read('src/quiz.js'));
 writeOut('assets/app.js', read('src/app.js'));
-for (const fname of ['market.js', 'micro-visuals.js', 'macro-fin-visuals.js', 'static-visuals.js', 'extra-visuals.js', 'security-visuals.js']) {
+for (const fname of ['market.js', 'micro-visuals.js', 'macro-fin-visuals.js', 'static-visuals.js', 'extra-visuals.js', 'security-visuals.js', 'network-visuals.js']) {
   writeOut(`assets/visuals/${fname}`, read(`src/visuals/${fname}`));
 }
 writeOut('manifest.webmanifest', read('src/manifest.webmanifest'));
@@ -248,10 +275,22 @@ for (const course of courses) {
   writeOut(`${course.route}/index.html`, renderPage(`${course.route}/index.html`, 'course', { site: siteData, course }));
   for (const ch of course.chapters) {
     if (!ch.ready) continue;
-    const lessons = readJson(`courses/${course.route}/chapters/${ch.id}-lessons.json`);
+    const { visuals: lessonVisuals, ...lessons } = readJson(`courses/${course.route}/chapters/${ch.id}-lessons.json`);
+    if (course.route === 'computer/network') {
+      lessons.sections = lessons.sections.map(section => ({
+        ...section,
+        bodyHtml: section.bodyHtml + renderNetworkLabs(networkLabs[section.id]),
+      }));
+    }
     const questions = publishQuestions(readJson(`courses/${course.route}/chapters/${ch.id}-questions.json`));
+    for (const { figure } of questions) {
+      if (!figure) continue;
+      const asset = /^assets\/network\/([a-z\d-]+\.svg)$/.exec(figure.asset);
+      if (!asset) throw new Error(`Invalid question figure asset: ${figure.asset}`);
+      writeOut(figure.asset, read(`courses/${course.route}/figures/${asset[1]}`));
+    }
     const key = `${course.route}/${ch.id}`;
-    const visuals = visualsMap[key] || [];
+    const visuals = lessonVisuals || visualsMap[key] || [];
     totalVisuals += visuals.length;
     const rel = `${course.route}/${ch.id}.html`;
     const chapterData = { ...ch, visuals };

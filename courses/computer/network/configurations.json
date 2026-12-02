@@ -1,0 +1,1689 @@
+{
+  "ethernet-devices": [
+    {
+      "title": "设备视图、管理地址与保存配置",
+      "context": "例用 VLAN 99 管理设备，交换机地址为 192.168.99.2/24，网关为 192.168.99.1。先让 VLAN 99 经至少一个已连接且处于转发状态的端口到达网关。",
+      "blocks": [
+        {
+          "platform": "vrp",
+          "label": "华为 VRP · 系统视图与 VLANIF",
+          "lines": [
+            "system-view",
+            "sysname SW1",
+            "vlan batch 99",
+            "interface Vlanif 99",
+            " ip address 192.168.99.2 24",
+            " quit",
+            "ip route-static 0.0.0.0 0.0.0.0 192.168.99.1",
+            "return",
+            "display ip interface brief",
+            "display current-configuration",
+            "display startup",
+            "save"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS / IOS XE · 特权模式、全局模式与管理 SVI",
+          "lines": [
+            "enable",
+            "configure terminal",
+            "hostname SW1",
+            "vlan 99",
+            " exit",
+            "interface Vlan99",
+            " ip address 192.168.99.2 255.255.255.0",
+            " no shutdown",
+            " exit",
+            "ip default-gateway 192.168.99.1",
+            "end",
+            "show ip interface brief",
+            "show running-config",
+            "show startup-config",
+            "copy running-config startup-config"
+          ]
+        },
+        {
+          "platform": "vrp",
+          "label": "华为 VRP · 设备信息与时间（用户视图）",
+          "lines": [
+            "display version",
+            "display clock",
+            "dir",
+            "clock datetime 14:00:00 2026-01-01"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS / IOS XE · 设备信息与时间（特权 EXEC）",
+          "lines": [
+            "show version",
+            "show clock",
+            "dir flash:",
+            "clock set 14:00:00 1 January 2026"
+          ]
+        }
+      ],
+      "checks": [
+        "从管理网测试到 SVI 或 VLANIF，再测试管理网关。接口地址正确但协议 Down 时，检查 VLAN、物理链路、交换转发和 Trunk 放行。",
+        "华为的 quit 返回上一级，return 返回用户视图。Cisco 的 exit 退一层，end 返回特权 EXEC。保存前先核对当前和启动配置。"
+      ],
+      "notes": [
+        "Cisco 二层交换机使用 ip default-gateway，启用 ip routing 的三层设备使用静态默认路由。write memory 是常见旧式保存写法，write erase 会清除启动配置，下次重启可能丢失管理连接。",
+        "部分 Cisco 老路由器还提供 calendar set 设置硬件日历。工程上应为设备配置统一时间源并核对时区，示例的日期只用于语法演示。"
+      ],
+      "references": [
+        {
+          "label": "思科 Catalyst 管理地址配置",
+          "url": "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/10594-8.html"
+        }
+      ]
+    },
+    {
+      "title": "VTY 与 SSH 管理",
+      "context": "在 Console 已可进入设备、管理网已互通的实验环境启用 SSH。把代码中的密钥和密码占位值换为实验专用的强密码，并根据平台提示生成 RSA 密钥。",
+      "blocks": [
+        {
+          "platform": "vrp",
+          "label": "华为 VRP · 本地 AAA 和 STelnet",
+          "lines": [
+            "system-view",
+            "rsa local-key-pair create",
+            "aaa",
+            " local-user netops password irreversible-cipher <实验密码>",
+            " local-user netops privilege level 15",
+            " local-user netops service-type ssh",
+            " quit",
+            "ssh user netops authentication-type password",
+            "ssh user netops service-type stelnet",
+            "stelnet server enable",
+            "user-interface vty 0 4",
+            " authentication-mode aaa",
+            " protocol inbound ssh",
+            " quit",
+            "return",
+            "display ssh server status"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS / IOS XE · RSA、SSH v2 与 VTY",
+          "lines": [
+            "configure terminal",
+            "ip domain name lab.example",
+            "username netops privilege 15 secret <实验密码>",
+            "crypto key generate rsa modulus 2048",
+            "ip ssh version 2",
+            "line vty 0 4",
+            " login local",
+            " transport input ssh",
+            " exit",
+            "end",
+            "show ip ssh"
+          ]
+        }
+      ],
+      "checks": [
+        "从管理网尝试 SSH 登录，核对用户认证和主机指纹。改 VTY 之前保留 Console 接入，确认可登录后再保存。"
+      ],
+      "notes": [
+        "部分 VRP 使用较短的命令形式或要求配置 SSH 服务源接口。只有设备已启用相应管理接口且符合版本命令参考时才配置，若拒绝连接先查管理平面服务源。",
+        "如果设备还有 VTY 5–15 或更高编号，应按同一管理策略检查这些线路。生产环境还可用管理 ACL 和独立管理网限制来源。"
+      ],
+      "references": [
+        {
+          "label": "华为 SSH 服务状态排查",
+          "url": "https://info.support.huawei.com/network/ptmngsys/Web/tsrev_s/en/content/s/20_edesk_failed_to_log_in_to_the_switch_in_ssh_mode/edesk_failed_to_log_in_to_the_switch_in_ssh_mode_edesk002.html"
+        }
+      ]
+    },
+    {
+      "title": "端口启停、速率与双工",
+      "context": "在连接两端规格一致的铜缆以太网端口观察协商结果。下面以可支持 100 Mb/s 全双工的接口为例，修改速率前先确认对端也使用相同设置。",
+      "blocks": [
+        {
+          "platform": "vrp",
+          "label": "华为 VRP · 恢复接口与查看协商",
+          "lines": [
+            "system-view",
+            "interface GigabitEthernet 0/0/1",
+            " undo shutdown",
+            " quit",
+            "return",
+            "display interface GigabitEthernet 0/0/1"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS / IOS XE · 百兆全双工示例",
+          "lines": [
+            "configure terminal",
+            "interface FastEthernet0/24",
+            " speed 100",
+            " duplex full",
+            " no shutdown",
+            "end",
+            "show interfaces FastEthernet0/24",
+            "show interfaces status"
+          ]
+        }
+      ],
+      "checks": [
+        "物理接口 Up 后检查两端的 Speed、Duplex 和 CRC、丢弃、冲突计数。首选双方自动协商，手动设定时双方成对修改。"
+      ],
+      "notes": [
+        "华为支持手动配置的铜口通常先执行 undo negotiation auto，再使用 speed 100、duplex full。支持的速度和协商命令取决于接口介质、模块和型号。",
+        "shutdown 可管理性关闭接口。Cisco 用 no shutdown 恢复，VRP 用 undo shutdown。改端口速率和双工可能中断链路，重新接通后再验证。"
+      ],
+      "references": []
+    },
+    {
+      "title": "传统 Catalyst CatOS 管理与端口命令",
+      "context": "这组 set 和 clear 命令用于运行 CatOS 的老款 Catalyst，例如部分 6500/6000。设备型号相同也可能运行 Native IOS，以 show version 显示的软件为准。",
+      "blocks": [
+        {
+          "platform": "catos",
+          "label": "CatOS · 通过接入口管理交换机",
+          "lines": [
+            "enable",
+            "set system name LAB-SW",
+            "set vlan 99 name MGMT",
+            "set interface sc0 99 192.168.99.2 255.255.255.0 192.168.99.255",
+            "set ip route default 192.168.99.1",
+            "set port enable 3/5",
+            "show interface sc0",
+            "show ip route",
+            "show port 3/5",
+            "show cam dynamic"
+          ]
+        }
+      ],
+      "checks": [
+        "管理地址由 sc0 承载。确认 VLAN 99 上存在能够转发的端口，并测试管理网关的可达性。"
+      ],
+      "notes": [
+        "传统端口写成槽位/端口。关闭端口用 set port disable 3/5，强制速率和双工的写法为 set port speed 3/5 100 与 set port duplex 3/5 full。时钟命令使用 set time，可先用命令帮助确认日期格式。"
+      ],
+      "references": [
+        {
+          "label": "思科 CatOS sc0 与默认路由",
+          "url": "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/10594-8.html"
+        }
+      ]
+    }
+  ],
+  "switch-learning": [
+    {
+      "title": "按接口找 MAC 地址和 VLAN",
+      "context": "拿到终端 MAC 后，从接入交换机起逐跳查 MAC 表。若记录指向上联，沿对应链路在下一台交换机核对同一 VLAN。",
+      "blocks": [
+        {
+          "platform": "vrp",
+          "label": "华为 VRP · MAC 与接口查询",
+          "lines": [
+            "display mac-address",
+            "display mac-address vlan 10",
+            "display interface GigabitEthernet 0/0/1"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS / IOS XE · MAC 与交换端口查询",
+          "lines": [
+            "show mac address-table dynamic vlan 10",
+            "show mac address-table address 0011.2233.4455",
+            "show interfaces GigabitEthernet1/0/1 switchport"
+          ]
+        },
+        {
+          "platform": "catos",
+          "label": "CatOS · 传统 CAM 查询",
+          "lines": [
+            "show cam dynamic",
+            "show cam dynamic 10"
+          ]
+        }
+      ],
+      "checks": [
+        "先让终端发送一帧，再比对新学习条目的入接口和 VLAN。若 MAC 在两个非预期端口反复移动，核对物理拓扑、聚合组和二层环路。"
+      ],
+      "notes": [
+        "有些传统 IOS 系列使用 show mac-address-table 写法。二层 MAC 表关联 VLAN 和端口，IPv4 ARP 表关联 IP 和 MAC。"
+      ],
+      "references": []
+    }
+  ],
+  "vlan": [
+    {
+      "title": "Access、Trunk 与 Hybrid",
+      "context": "VLAN 10 和 20 分别承载两个业务网。端口 1 接 VLAN 10 终端，端口 24 与对端交换机互联。Trunk 两端放行 10 和 20。",
+      "blocks": [
+        {
+          "platform": "vrp",
+          "label": "华为 VRP · 接入口与交换机上联",
+          "lines": [
+            "system-view",
+            "vlan batch 10 20",
+            "interface GigabitEthernet 0/0/1",
+            " port link-type access",
+            " port default vlan 10",
+            " quit",
+            "interface GigabitEthernet 0/0/24",
+            " port link-type trunk",
+            " port trunk allow-pass vlan 10 20",
+            " quit",
+            "return",
+            "display vlan summary",
+            "display port vlan"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS / IOS XE · 接入口与 802.1Q Trunk",
+          "lines": [
+            "configure terminal",
+            "vlan 10",
+            " name USERS",
+            " exit",
+            "vlan 20",
+            " name SERVERS",
+            " exit",
+            "interface GigabitEthernet1/0/1",
+            " switchport mode access",
+            " switchport access vlan 10",
+            " exit",
+            "interface GigabitEthernet1/0/24",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 10,20",
+            " exit",
+            "end",
+            "show vlan brief",
+            "show interfaces trunk"
+          ]
+        },
+        {
+          "platform": "vrp",
+          "label": "华为 VRP · 独立 Hybrid 示例",
+          "lines": [
+            "system-view",
+            "interface GigabitEthernet 0/0/2",
+            " port link-type hybrid",
+            " port hybrid pvid vlan 10",
+            " port hybrid untagged vlan 10",
+            " port hybrid tagged vlan 20",
+            " quit"
+          ]
+        }
+      ],
+      "checks": [
+        "测试同 VLAN 的终端能跨交换机通信，其它 VLAN 仍各自隔离。Trunk 端口侧检查放行列表、PVID 或原生 VLAN，两端必须按同一约定处理不带标签的帧。"
+      ],
+      "notes": [
+        "VRP 的 Hybrid PVID 决定入向无标签帧归属，tagged 和 untagged 决定出向是否保留标签。修改已投运端口前核对旧的 VLAN 放行配置。",
+        "Cisco 固定使用 802.1Q 的机型没有 switchport trunk encapsulation 命令。多封装旧机型可先执行 switchport trunk encapsulation dot1q。允许列表的 add、remove 为增删，直接写列表覆盖原列表，except 表示排除。",
+        "VLAN 应在各台交换机上预先建立。Cisco 命令 vlan 10 和 name USERS 分两行执行。删除 VLAN 使用 no vlan 10，执行前检查接入端口和 SVI 依赖。"
+      ],
+      "references": []
+    },
+    {
+      "title": "VLANIF、SVI 与跨 VLAN 路由",
+      "context": "VLAN 10、20 已建立，并有参与转发的二层端口。两段网关分别用 192.168.10.254/24、192.168.20.254/24，两端终端将相应地址设为默认网关。",
+      "blocks": [
+        {
+          "platform": "vrp",
+          "label": "华为三层交换机 · VLANIF 网关",
+          "lines": [
+            "system-view",
+            "interface Vlanif 10",
+            " ip address 192.168.10.254 24",
+            " quit",
+            "interface Vlanif 20",
+            " ip address 192.168.20.254 24",
+            " quit",
+            "return",
+            "display ip interface brief",
+            "display ip routing-table"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科三层 Catalyst · SVI 网关",
+          "lines": [
+            "configure terminal",
+            "ip routing",
+            "interface Vlan10",
+            " ip address 192.168.10.254 255.255.255.0",
+            " no shutdown",
+            " exit",
+            "interface Vlan20",
+            " ip address 192.168.20.254 255.255.255.0",
+            " no shutdown",
+            " exit",
+            "end",
+            "show ip interface brief",
+            "show ip route connected"
+          ]
+        }
+      ],
+      "checks": [
+        "两台终端分别 ping 自己的网关，再测试跨网段通信。不通时检查 SVI 状态、终端掩码、默认网关、Trunk VLAN 和过滤规则。"
+      ],
+      "notes": [
+        "以上假设设备具有三层转发能力。只有二层交换功能的设备可将 Trunk 接至支持 802.1Q 子接口的路由器来完成跨 VLAN 路由。"
+      ],
+      "references": []
+    },
+    {
+      "title": "传统 CatOS 的 VLAN、Trunk 与 Cisco VTP",
+      "context": "以下以 VLAN 10、20 和 CatOS 上联 3/24 为例。在学习环境手工维护 VLAN。版本支持时可用 VTP transparent 保持本机独立管理 VLAN，设定域前先核对现有配置。",
+      "blocks": [
+        {
+          "platform": "catos",
+          "label": "CatOS · VLAN 与 Trunk",
+          "lines": [
+            "set vtp domain LAB",
+            "set vtp mode transparent",
+            "set vlan 10 name USERS",
+            "set vlan 20 name SERVERS",
+            "set vlan 10 3/5",
+            "set trunk 3/24 on dot1q 10,20",
+            "show vlan",
+            "show trunk 3/24",
+            "show vtp domain"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "Cisco IOS · VTP 基本查询与透明模式",
+          "lines": [
+            "configure terminal",
+            "vtp domain LAB",
+            "vtp mode transparent",
+            "end",
+            "show vtp status"
+          ]
+        }
+      ],
+      "checks": [
+        "确认允许列表、现有 VLAN、操作角色与 VTP 版本。CatOS 的 set trunk 可将 VLAN 加入现有列表，应读取实际列表，使用 clear trunk 3/24 100-110 移除指定范围。"
+      ],
+      "notes": [
+        "旧资料中的 vlan database 是历史配置入口。现代 IOS 的常用写法是在全局配置中进入 vlan 视图。CatOS 删除 VLAN 用 clear vlan 10。",
+        "Cisco VTP 的 server、client、transparent 和 off 是否可选取决于版本。导入现成交换机前核对域名、角色和修订号，以免影响共享 VLAN 数据库。"
+      ],
+      "references": [
+        {
+          "label": "思科 CatOS 配置与管理",
+          "url": "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-4500-series-switches/13414-103.html"
+        }
+      ]
+    },
+    {
+      "title": "LACP 聚合交换机上联",
+      "context": "在两台交换机之间连两条速率相同的上联。两端在逻辑聚合口上配置 Trunk，并在实验中使用同样的 VLAN 放行列表。",
+      "blocks": [
+        {
+          "platform": "vrp",
+          "label": "华为 VRP · 静态 LACP 的 Eth-Trunk",
+          "lines": [
+            "system-view",
+            "interface Eth-Trunk 1",
+            " mode lacp-static",
+            " port link-type trunk",
+            " port trunk allow-pass vlan 10 20",
+            " quit",
+            "interface GigabitEthernet 0/0/23",
+            " eth-trunk 1",
+            " quit",
+            "interface GigabitEthernet 0/0/24",
+            " eth-trunk 1",
+            " quit",
+            "return",
+            "display eth-trunk 1"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS / IOS XE · LACP 的 Port-channel",
+          "lines": [
+            "configure terminal",
+            "interface range GigabitEthernet1/0/23 - 24",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 10,20",
+            " channel-group 1 mode active",
+            " exit",
+            "interface Port-channel1",
+            " switchport mode trunk",
+            " switchport trunk allowed vlan 10,20",
+            " exit",
+            "end",
+            "show etherchannel summary",
+            "show lacp neighbor"
+          ]
+        }
+      ],
+      "checks": [
+        "查看两条成员链路是否打包成功，拔下一条实验线，业务应能经剩余成员继续。单流吞吐通常受选中成员的速率约束。"
+      ],
+      "notes": [
+        "Cisco LACP 至少一端 active，双方都 passive 不会发起协商。聚合成员的速率、双工、二层模式和 VLAN 参数需要一致。"
+      ],
+      "references": []
+    }
+  ],
+  "stp": [
+    {
+      "title": "生成树根桥、边缘端口与 BPDU 保护",
+      "context": "在隔离的三交换机实验网测试冗余链路。华为使用 MSTP 的实例 0，Cisco 使用 Rapid PVST+ 的 VLAN 10，两段示例各自组网。",
+      "blocks": [
+        {
+          "platform": "vrp",
+          "label": "华为 VRP · MSTP 主根和终端边缘口",
+          "lines": [
+            "system-view",
+            "stp mode mstp",
+            "stp enable",
+            "stp instance 0 root primary",
+            "stp bpdu-protection",
+            "interface GigabitEthernet 0/0/1",
+            " stp edged-port enable",
+            " quit",
+            "return",
+            "display stp brief"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS / IOS XE · Rapid PVST+ 根桥及 PortFast",
+          "lines": [
+            "configure terminal",
+            "spanning-tree mode rapid-pvst",
+            "spanning-tree vlan 10 root primary",
+            "interface GigabitEthernet1/0/1",
+            " switchport mode access",
+            " spanning-tree portfast",
+            " spanning-tree bpduguard enable",
+            " exit",
+            "end",
+            "show spanning-tree vlan 10"
+          ]
+        },
+        {
+          "platform": "catos",
+          "label": "CatOS · VLAN 10 的传统根桥与接入口",
+          "lines": [
+            "set spantree enable 10",
+            "set spantree root 10",
+            "set spantree portfast 3/5 enable",
+            "set spantree portfast bpdu-guard enable",
+            "show spantree 10"
+          ]
+        }
+      ],
+      "checks": [
+        "备选交换机上将实例或 VLAN 配为 root secondary。检查实际根桥、主备路径和阻塞端口。只有直接接终端的口才启用边缘端口或 PortFast。"
+      ],
+      "notes": [
+        "使用扩展系统 ID 时，显式桥优先级以 4096 为步长，合法取值从 0 到 61440。使用 root primary 或 secondary 会调整优先级，仍应核对选举结果。",
+        "BackboneFast、UplinkFast 属于传统 STP 的加速机制，Rapid STP 已采用不同的收敛机制。BPDU Filter 会让端口不参与正常 BPDU 交换，不能当作边缘保护替代品。关闭某 VLAN 的生成树会移除该 VLAN 的环路防护。"
+      ],
+      "references": [
+        {
+          "label": "思科 CatOS 生成树实践",
+          "url": "https://www.cisco.com/c/en/us/support/docs/switches/catalyst-4500-series-switches/13414-103.html"
+        }
+      ]
+    }
+  ],
+  "ppp": [
+    {
+      "title": "同步串口 PPP、HDLC 与老式接口",
+      "context": "为实验串行线两端分配 192.0.2.1/30 与 192.0.2.2/30。接口名随实际串行模块变化，两端封装必须一致。",
+      "blocks": [
+        {
+          "platform": "vrp",
+          "label": "华为 VRP · 同步串口 PPP",
+          "lines": [
+            "system-view",
+            "interface Serial 1/0/0",
+            " link-protocol ppp",
+            " ip address 192.0.2.1 30",
+            " undo shutdown",
+            " quit",
+            "return",
+            "display interface Serial 1/0/0"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS · 同步串口 PPP",
+          "lines": [
+            "configure terminal",
+            "interface Serial1/1",
+            " bandwidth 2048",
+            " encapsulation ppp",
+            " ip address 192.0.2.1 255.255.255.252",
+            " no ip directed-broadcast",
+            " no ip proxy-arp",
+            " no shutdown",
+            "end",
+            "show interfaces Serial1/1",
+            "show controllers serial 1/1"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "传统 IOS · Async 与 POS 的独立示例",
+          "lines": [
+            "configure terminal",
+            "interface Async1",
+            " encapsulation ppp",
+            " async mode interactive",
+            " no shutdown",
+            " exit",
+            "interface POS3/0",
+            " bandwidth 2500000",
+            " ip address 192.0.2.1 255.255.255.252",
+            " encapsulation ppp",
+            " crc 32",
+            " pos framing sdh",
+            " pos flag s1s0 2",
+            " no ip directed-broadcast",
+            " no shutdown",
+            "end"
+          ]
+        }
+      ],
+      "checks": [
+        "看物理状态、线路协议及 PPP 协商。提供时钟的实验 DCE 一侧在硬件支持时才配置 clock rate，连接运营商线路时以端口提供的时钟来源为准。"
+      ],
+      "notes": [
+        "bandwidth 的参数单位为 kb/s，通常用于路由度量等控制用途。它不会改变串口的实际时钟速率。Cisco HDLC 可用 encapsulation hdlc，跨厂商串行实验优先两端选 PPP。",
+        "Async 和 POS 只适用于带相应模块的老硬件。Async 的默认对端地址依接入方案配置，可核对 async default ip address 命令。POS 需核对 CRC 和 SDH/SONET；Cisco 的 SDH 标志用 2（部分型号输入 0x2），SONET 对应用 0。接口子命令以模块手册为准。"
+      ],
+      "references": [
+        {
+          "label": "思科 POS flags 命令参考",
+          "url": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/interface/command/ir-cr-book/ir-o1.html"
+        }
+      ]
+    }
+  ],
+  "forwarding": [
+    {
+      "title": "三层物理口、Loopback 与 IPv4 转发表",
+      "context": "在独立路由实验中，R1 的三层口为 192.0.2.1/30，R2 相邻接口为 192.0.2.2/30。将 10.255.0.1/32 用作 R1 的稳定标识，先让直连链路互通。",
+      "blocks": [
+        {
+          "platform": "vrp",
+          "label": "华为 VRP · 三层口与环回口",
+          "lines": [
+            "system-view",
+            "interface GigabitEthernet 0/0/0",
+            " ip address 192.0.2.1 30",
+            " undo shutdown",
+            " quit",
+            "interface LoopBack 0",
+            " ip address 10.255.0.1 32",
+            " quit",
+            "return",
+            "display ip interface brief",
+            "display ip routing-table",
+            "display arp"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS / IOS XE · 路由接口与环回口",
+          "lines": [
+            "configure terminal",
+            "interface GigabitEthernet0/0",
+            " ip address 192.0.2.1 255.255.255.252",
+            " no shutdown",
+            " exit",
+            "interface Loopback0",
+            " ip address 10.255.0.1 255.255.255.255",
+            " exit",
+            "end",
+            "show ip interface brief",
+            "show ip route",
+            "show ip arp"
+          ]
+        }
+      ],
+      "checks": [
+        "验证对端 192.0.2.2 可达，并确认路由表中能看到直连网段 192.0.2.0/30 和本机环回前缀。"
+      ],
+      "notes": [
+        "上例假定接口已是三层口。可切换接口在 VRP 上可用 undo portswitch，在 Cisco 三层交换机上可用 no switchport。两命令可能移除既有的二层配置，固定二层口或固定三层口未必提供该命令。",
+        "旧 IOS 的 no ip route-cache、no ip mroute-cache 用于特定平台的快速交换控制。配置普通 Loopback 无须关闭转发缓存。"
+      ],
+      "references": []
+    },
+    {
+      "title": "VRRP 网关冗余与上联跟踪",
+      "context": "两台网关与客户端同在 192.168.10.0/24，真实地址为 .2 和 .3，虚拟网关为 .254。相同分组的另一台设备用优先级 100。跟踪 R1 的上联，故障时优先级从 120 降至 90。",
+      "blocks": [
+        {
+          "platform": "vrp",
+          "label": "华为 VRP · VRRP 主设备",
+          "lines": [
+            "system-view",
+            "interface GigabitEthernet 0/0/0",
+            " ip address 192.168.10.2 24",
+            " vrrp vrid 10 virtual-ip 192.168.10.254",
+            " vrrp vrid 10 priority 120",
+            " vrrp vrid 10 preempt-mode timer delay 10",
+            " vrrp vrid 10 track interface GigabitEthernet 0/0/1 reduced 30",
+            " undo shutdown",
+            " quit",
+            "return",
+            "display vrrp"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS / IOS XE · 经典 IPv4 VRRP 和对象跟踪",
+          "lines": [
+            "configure terminal",
+            "track 10 interface GigabitEthernet0/1 line-protocol",
+            " exit",
+            "interface GigabitEthernet0/0",
+            " ip address 192.168.10.2 255.255.255.0",
+            " vrrp 10 ip 192.168.10.254",
+            " vrrp 10 priority 120",
+            " vrrp 10 preempt delay minimum 10",
+            " vrrp 10 track 10 decrement 30",
+            " no shutdown",
+            " exit",
+            "end",
+            "show vrrp brief",
+            "show track 10"
+          ]
+        },
+        {
+          "platform": "vrp",
+          "label": "华为 VRP · 用 BFD 会话替代本地接口跟踪",
+          "lines": [
+            "system-view",
+            "interface GigabitEthernet 0/0/0",
+            " vrrp vrid 10 track bfd-session session-name R1-UP reduced 30",
+            " quit",
+            "return",
+            "display vrrp verbose",
+            "display bfd session all"
+          ]
+        }
+      ],
+      "checks": [
+        "对端应使用相同 VRID、虚拟 IP 与协议版本，真实地址改为 .3。客户端的默认网关始终填 .254。测试切断主设备上联和恢复后的角色、丢包与抢占延时。"
+      ],
+      "notes": [
+        "VRRP 默认普通优先级通常为 100。地址拥有者使用 255，0 有退出通告的含义。接口跟踪只反映本地链路状态。BFD 方式应该先按静态路由小节建立名为 R1-UP 的上联会话并确认 Up，再用上面的 BFD 规则替代本地接口跟踪。保留两条会分别调整优先级。支持的跟踪参数以平台为准。",
+        "IOS XE 的 VRRPv3 地址族视图与经典 IPv4 语法不同，避免把两种语法混用。"
+      ],
+      "references": [
+        {
+          "label": "华为 VRRP 状态与配置排查",
+          "url": "https://info.support.huawei.com/network/ptmngsys/Web/tsrev_ce/en/content/ce/25_edesk_dc_abnormal_vrrp_status/edesk_dc_abnormal_vrrp_status_edesk002.html"
+        }
+      ]
+    },
+    {
+      "title": "策略路由按源网段选择下一跳",
+      "context": "在隔离双出口实验里，R1 的入口接 192.168.10.0/24。将这段客户端到实验外部的流量优先送给 192.0.2.6，网关本地服务及其他流量按自己的路由转发。运行前需要确认下一跳直连、回程可达，且 ACL 的目的范围确实对应实验外部。",
+      "blocks": [
+        {
+          "platform": "vrp",
+          "label": "华为交换机 VRP · MQC 重定向",
+          "lines": [
+            "system-view",
+            "acl number 3001",
+            " rule 10 permit ip source 192.168.10.0 0.0.0.255 destination 198.51.100.0 0.0.0.255",
+            " quit",
+            "traffic classifier LAB-CLIENTS operator or",
+            " if-match acl 3001",
+            " quit",
+            "traffic behavior LAB-EXIT",
+            " redirect ip-nexthop 192.0.2.6",
+            " quit",
+            "traffic policy LAB-PBR",
+            " classifier LAB-CLIENTS behavior LAB-EXIT",
+            " quit",
+            "interface GigabitEthernet 0/0/0",
+            " traffic-policy LAB-PBR inbound",
+            " quit",
+            "return",
+            "display traffic-policy applied-record"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS / IOS XE · PBR route-map",
+          "lines": [
+            "configure terminal",
+            "ip access-list extended LAB-CLIENTS",
+            " permit ip 192.168.10.0 0.0.0.255 198.51.100.0 0.0.0.255",
+            " exit",
+            "route-map LAB-PBR permit 10",
+            " match ip address LAB-CLIENTS",
+            " set ip next-hop 192.0.2.6",
+            " exit",
+            "interface GigabitEthernet0/0",
+            " ip policy route-map LAB-PBR",
+            " exit",
+            "end",
+            "show ip policy",
+            "show route-map LAB-PBR"
+          ]
+        }
+      ],
+      "checks": [
+        "比较匹配流和非匹配流的实际走向，检查入接口打点、ACL 匹配与下一跳解析。删除配置时先解除接口上的策略引用。"
+      ],
+      "notes": [
+        "策略路由是数据面按报文选路，路由重分发策略控制路由条目。VRP 的 MQC 还支持限速和优先级重标记等动作，例如符合平台语法的 car 和 remark 8021p，不与重定向示例混贴。"
+      ],
+      "references": [
+        {
+          "label": "华为交换机策略路由排查",
+          "url": "https://info.support.huawei.com/network/ptmngsys/Web/tsrev_s/en/content/s/40_edesk_PBR_failure/edesk_PBR_failure_edesk001.html"
+        }
+      ]
+    }
+  ],
+  "static-routing": [
+    {
+      "title": "静态路由、缺省路由与浮动备份",
+      "context": "R1 经主下一跳 192.0.2.2 到达 198.51.100.0/24，备用下一跳 192.0.2.6 已接入另一条链路。192.0.2.2 同时是此单出口示例的缺省下一跳。远端需要回到 R1 源网段的路由。",
+      "blocks": [
+        {
+          "platform": "vrp",
+          "label": "华为 VRP · 静态前缀与较高 preference 的备份",
+          "lines": [
+            "system-view",
+            "ip route-static 198.51.100.0 24 192.0.2.2",
+            "ip route-static 198.51.100.0 24 192.0.2.6 preference 100",
+            "ip route-static 0.0.0.0 0 192.0.2.2",
+            "return",
+            "display ip routing-table 198.51.100.0"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS / IOS XE · 浮动静态路由",
+          "lines": [
+            "configure terminal",
+            "ip route 198.51.100.0 255.255.255.0 192.0.2.2",
+            "ip route 198.51.100.0 255.255.255.0 192.0.2.6 200",
+            "ip route 0.0.0.0 0.0.0.0 192.0.2.2",
+            "end",
+            "show ip route 198.51.100.0"
+          ]
+        }
+      ],
+      "checks": [
+        "正常应使用 .2。在隔离实验中使主下一跳变为不可达，验证目标前缀转向 .6，并检查回程。明细静态路由的切换和默认路由的切换是各自独立的。"
+      ],
+      "notes": [
+        "常见 VRP 静态路由缺省 preference 为 60，Cisco IOS 普通静态路由管理距离为 1。两者都偏好数值较小的候选，绝对数值不可直接对比。",
+        "静态路由可递归解析下一跳。实验前确认 .2 不会通过备用路径继续解析，否则简单断链不一定让路由撤销。检测远端故障可用 BFD，或使用支持的探测与跟踪功能。"
+      ],
+      "references": []
+    },
+    {
+      "title": "静态路由联动 BFD",
+      "context": "R1 与 R2 直连在 192.0.2.0/30。R1 的 IP 为 .1，R2 为 .2。路由器须支持所选接口上的单跳 BFD，双端都建立会话。",
+      "blocks": [
+        {
+          "platform": "vrp",
+          "label": "华为 VRP · 手工绑定静态 BFD 会话",
+          "lines": [
+            "system-view",
+            "bfd",
+            " quit",
+            "bfd R1-R2 bind peer-ip 192.0.2.2 source-ip 192.0.2.1",
+            " discriminator local 11",
+            " discriminator remote 22",
+            " commit",
+            " quit",
+            "ip route-static 198.51.100.0 24 192.0.2.2 track bfd-session R1-R2",
+            "return",
+            "display bfd session all",
+            "display ip routing-table 198.51.100.0"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS XE · 在支持静态路由 BFD 的平台",
+          "lines": [
+            "configure terminal",
+            "interface GigabitEthernet0/0",
+            " bfd interval 300 min_rx 300 multiplier 3",
+            " exit",
+            "ip route static bfd GigabitEthernet0/0 192.0.2.2",
+            "ip route 198.51.100.0 255.255.255.0 GigabitEthernet0/0 192.0.2.2",
+            "end",
+            "show bfd neighbors details",
+            "show ip route 198.51.100.0"
+          ]
+        }
+      ],
+      "checks": [
+        "VRP 的 R2 对调源、目的地址及 local、remote 标识符。Cisco 对端也配置本地接口定时与指向对端的静态 BFD 邻居，必要时关联对应的反向静态路由。用会话 Up 和实际路由表作为验证。"
+      ],
+      "notes": [
+        "VRP 的 commit 在该 BFD 会话视图内生效。Cisco 示例的间隔是毫秒，实际故障检测时间由双方的定时协商及倍数决定。"
+      ],
+      "references": [
+        {
+          "label": "华为 BFD 静态路由与状态检查",
+          "url": "https://support.huaweicloud.com/intl/en-us/dc_faq/dc_07_0212.html"
+        },
+        {
+          "label": "思科 IOS XE BFD 配置示例",
+          "url": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_irb-bi-fwd-det-0-2.html"
+        }
+      ]
+    }
+  ],
+  "rip": [
+    {
+      "title": "RIPv2 通告、静默接口与更新过滤",
+      "context": "R1 的链路网段为 10.12.0.0/30，LAN 为 192.168.10.0/24。LAN 不需要发送更新，邻居更新应从互连端口进入。两端需使用相同 RIP 版本。",
+      "blocks": [
+        {
+          "platform": "vrp",
+          "label": "华为 VRP · RIPv2 与静默接口",
+          "lines": [
+            "system-view",
+            "rip 1",
+            " version 2",
+            " undo summary",
+            " network 10.0.0.0",
+            " network 192.168.10.0",
+            " silent-interface GigabitEthernet 0/0/1",
+            " quit",
+            "return",
+            "display rip 1 route",
+            "display ip routing-table protocol rip"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS · RIPv2 与被动接口",
+          "lines": [
+            "configure terminal",
+            "router rip",
+            " version 2",
+            " no auto-summary",
+            " network 10.0.0.0",
+            " network 192.168.10.0",
+            " passive-interface GigabitEthernet0/1",
+            " exit",
+            "end",
+            "show ip protocols",
+            "show ip route rip"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS · 只接受指定前缀的更新",
+          "lines": [
+            "configure terminal",
+            "ip prefix-list RIP-IN seq 10 permit 192.168.20.0/24",
+            "router rip",
+            " distribute-list prefix RIP-IN in GigabitEthernet0/0",
+            " exit",
+            "end",
+            "show ip protocols"
+          ]
+        }
+      ],
+      "checks": [
+        "在接收方确认 192.168.10.0/24 随 RIPv2 更新出现，核对实际下一跳和掩码。应用过滤时确认期望前缀仍在且其他候选被挡住。"
+      ],
+      "notes": [
+        "常见 VRP 和 IOS 的 RIP network 命令主要用于按有类网络匹配本地接口，不写 CIDR 掩码。通告携带前缀掩码是 RIPv2 报文能力。",
+        "Cisco RIP 的管理距离默认 120，可用 distance 调整。对端确需单播更新时才按版本配置 neighbor。路由更新过滤和转发面 ACL 有不同作用。"
+      ],
+      "references": []
+    }
+  ],
+  "ospf": [
+    {
+      "title": "OSPF 邻接、区域与默认路由",
+      "context": "R1 互连链路为 10.12.0.1/30，R2 用 .2。R1 业务网关口为 192.168.10.254/24。互连链路和业务网同在 Area 0，业务网不建立邻接。",
+      "blocks": [
+        {
+          "platform": "vrp",
+          "label": "华为 VRP · 在进程内匹配本地接口",
+          "lines": [
+            "system-view",
+            "ospf 1 router-id 10.255.0.1",
+            " silent-interface GigabitEthernet 0/0/1",
+            " area 0.0.0.0",
+            "  network 10.12.0.0 0.0.0.3",
+            "  network 192.168.10.0 0.0.0.255",
+            "  quit",
+            " quit",
+            "return",
+            "display ospf peer brief",
+            "display ip routing-table protocol ospf"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS / IOS XE · Area 0 与被动业务口",
+          "lines": [
+            "configure terminal",
+            "router ospf 1",
+            " router-id 10.255.0.1",
+            " passive-interface GigabitEthernet0/1",
+            " network 10.12.0.0 0.0.0.3 area 0",
+            " network 192.168.10.0 0.0.0.255 area 0",
+            " exit",
+            "end",
+            "show ip ospf neighbor",
+            "show ip route ospf"
+          ]
+        }
+      ],
+      "checks": [
+        "给 R2 用不同 Router ID，确认互连链路上的区域和 Hello 参数相同。应建立邻接的邻居到 Full。广播网两台 DROther 之间停在 2-Way 可属正常。"
+      ],
+      "notes": [
+        "network 匹配本地接口 IP，后面的通配符按 0 匹配、1 忽略。Cisco 的 area 1 range 192.168.0.0 255.255.252.0 属于 ABR 的区域间汇总场景，汇总处写子网掩码。",
+        "出口设备需要向 OSPF 发送缺省时，在进程内用 VRP 的 default-route-advertise 或 Cisco 的 default-information originate，常见默认要求本机已具有有效缺省路由。强制发布缺省前需确认上游可达。"
+      ],
+      "references": [
+        {
+          "label": "华为 OSPF 邻居状态排查",
+          "url": "https://info.support.huawei.com/network/ptmngsys/Web/tsrev_ne/en/content/ne/21_edesk_ne_ospf_peer_status_is_abnormal/edesk_ne_ospf_peer_status_is_abnormal_edesk002.html"
+        }
+      ]
+    }
+  ],
+  "bgp": [
+    {
+      "title": "eBGP 对等体、IPv4 地址族与前缀宣告",
+      "context": "R1 属于 AS 64512、直连地址 192.0.2.1/30。R2 属于 AS 64513、直连地址 192.0.2.2/30。分别使用对应平台搭建两端，R1 的本地路由表中应已有精确的 198.51.100.0/24。",
+      "blocks": [
+        {
+          "platform": "vrp",
+          "label": "华为 VRP · eBGP 和 IPv4 单播地址族",
+          "lines": [
+            "system-view",
+            "bgp 64512",
+            " router-id 10.255.0.1",
+            " peer 192.0.2.2 as-number 64513",
+            " ipv4-family unicast",
+            "  peer 192.0.2.2 enable",
+            "  network 198.51.100.0 24",
+            "  quit",
+            " quit",
+            "return",
+            "display bgp peer",
+            "display bgp routing-table"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS / IOS XE · eBGP 和 IPv4 单播地址族",
+          "lines": [
+            "configure terminal",
+            "router bgp 64512",
+            " bgp router-id 10.255.0.1",
+            " neighbor 192.0.2.2 remote-as 64513",
+            " address-family ipv4 unicast",
+            "  neighbor 192.0.2.2 activate",
+            "  network 198.51.100.0 mask 255.255.255.0",
+            " exit-address-family",
+            " exit",
+            "end",
+            "show ip bgp summary",
+            "show ip bgp"
+          ]
+        }
+      ],
+      "checks": [
+        "R2 反转本地和远端 AS，等待会话进入 Established，再检查收到的前缀和下一跳。会话正常但无前缀时，检查精确路由、地址族和进出策略。"
+      ],
+      "notes": [
+        "将外部前缀通告给内部 iBGP 邻居而需要把下一跳改为本机时，在相应地址族配置 VRP 的 peer 邻居地址 next-hop-local 或 Cisco 的 neighbor 邻居地址 next-hop-self。BGP 依 AS_PATH 防环，多协议重分发还需避免回灌或使用路由标签。"
+      ],
+      "references": []
+    }
+  ],
+  "routing-scope": [
+    {
+      "title": "路由引入与前缀过滤",
+      "context": "R1 作为 RIP 1 与 OSPF 1 的边界，只把 RIP 学到的 10.1.2.0/24、10.1.3.0/24 导入 OSPF，外部开销设为 10。两段地址必须先在 RIP 路由表中出现。",
+      "blocks": [
+        {
+          "platform": "vrp",
+          "label": "华为 VRP · ip-prefix 和 route-policy",
+          "lines": [
+            "system-view",
+            "ip ip-prefix RIP-EXPORT index 10 permit 10.1.2.0 24",
+            "ip ip-prefix RIP-EXPORT index 20 permit 10.1.3.0 24",
+            "route-policy RIP-TO-OSPF permit node 10",
+            " if-match ip-prefix RIP-EXPORT",
+            " apply cost 10",
+            " quit",
+            "ospf 1",
+            " import-route rip 1 route-policy RIP-TO-OSPF",
+            " quit",
+            "return",
+            "display ospf lsdb ase"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS / IOS XE · prefix-list 和 route-map",
+          "lines": [
+            "configure terminal",
+            "ip prefix-list RIP-EXPORT seq 10 permit 10.1.2.0/24",
+            "ip prefix-list RIP-EXPORT seq 20 permit 10.1.3.0/24",
+            "route-map RIP-TO-OSPF permit 10",
+            " match ip address prefix-list RIP-EXPORT",
+            " set metric 10",
+            " exit",
+            "router ospf 1",
+            " redistribute rip route-map RIP-TO-OSPF subnets",
+            " exit",
+            "end",
+            "show ip ospf database external"
+          ]
+        }
+      ],
+      "checks": [
+        "在邻居路由器确认两个允许前缀出现，其他 RIP 前缀不出现。若目标处于 Stub 区域，外部 LSA 的传播还受区域类型约束。"
+      ],
+      "notes": [
+        "VRP 的 route-policy 与 Cisco 的 route-map 用在路由引入、收发过滤及属性修改。向另一个协议引入路由前先定义前缀过滤和防回灌策略。"
+      ],
+      "references": []
+    },
+    {
+      "title": "按前缀把 eBGP 路由引入 OSPF",
+      "context": "R1 的本地 AS 为 64512，已从外部邻居学到 198.51.100.0/24，且该路由已成为本机有效路由。R1 同时连接 OSPF 域。这里只把这一个外部前缀引入 OSPF 1。",
+      "blocks": [
+        {
+          "platform": "vrp",
+          "label": "华为 VRP · OSPF 进程引入 BGP",
+          "lines": [
+            "system-view",
+            "ip ip-prefix FROM-BGP index 10 permit 198.51.100.0 24",
+            "route-policy BGP-TO-OSPF permit node 10",
+            " if-match ip-prefix FROM-BGP",
+            " apply cost 10",
+            " quit",
+            "ospf 1",
+            " import-route bgp route-policy BGP-TO-OSPF",
+            " quit",
+            "return",
+            "display ospf lsdb ase"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS XE · OSPF 进程重分发 BGP",
+          "lines": [
+            "configure terminal",
+            "ip prefix-list FROM-BGP seq 10 permit 198.51.100.0/24",
+            "route-map BGP-TO-OSPF permit 10",
+            " match ip address prefix-list FROM-BGP",
+            " set metric 10",
+            " exit",
+            "router ospf 1",
+            " redistribute bgp 64512 route-map BGP-TO-OSPF subnets",
+            " exit",
+            "end",
+            "show ip ospf database external"
+          ]
+        }
+      ],
+      "checks": [
+        "先确认 R1 上目标前缀来自外部 BGP，再到 OSPF 邻居核对外部路由、开销和下一跳。额外收到的外部路由不应随该策略引入。"
+      ],
+      "notes": [
+        "在思科 redistribute bgp 后填写本机 AS 64512。反向引入时，可在 VRP 的 BGP IPv4 地址族下用 import-route ospf 1 route-policy 策略名，或在思科 BGP 地址族下用 redistribute ospf 1 route-map 策略名。反向策略应允许另一组前缀，避免同一路由被导回起源协议。"
+      ],
+      "references": [
+        {
+          "label": "思科重分发与 Route Map",
+          "url": "https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/49111-route-map-bestp.html"
+        }
+      ]
+    }
+  ],
+  "ports": [
+    {
+      "title": "IPv4 ACL 按源地址、协议和端口过滤",
+      "context": "在用户网段 192.168.10.0/24 的网关入方向做两项独立实验。先用基本 ACL 只接受该网段作为源地址，再换成高级 ACL，仅阻止该网段访问 192.168.20.10 的 TCP 80，显式允许其余 IPv4 流量。",
+      "blocks": [
+        {
+          "platform": "vrp",
+          "label": "华为 VRP · 基本 ACL 和高级 ACL 二选一",
+          "lines": [
+            "system-view",
+            "acl number 2001",
+            " rule 5 permit source 192.168.10.0 0.0.0.255",
+            " rule 100 deny",
+            " quit",
+            "acl number 3001",
+            " rule 5 deny tcp source 192.168.10.0 0.0.0.255 destination 192.168.20.10 0 destination-port eq 80",
+            " rule 100 permit ip",
+            " quit",
+            "interface GigabitEthernet0/0/1",
+            " traffic-filter inbound acl 2001",
+            " undo traffic-filter inbound",
+            " traffic-filter inbound acl 3001",
+            " quit",
+            "return"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS XE · 编号标准 ACL 和命名扩展 ACL 二选一",
+          "lines": [
+            "configure terminal",
+            "access-list 11 permit 192.168.10.0 0.0.0.255",
+            "ip access-list extended LAB-IN",
+            " 10 deny tcp 192.168.10.0 0.0.0.255 host 192.168.20.10 eq 80",
+            " 100 permit ip any any",
+            " exit",
+            "interface GigabitEthernet0/0/1",
+            " ip access-group 11 in",
+            " no ip access-group 11 in",
+            " ip access-group LAB-IN in",
+            " exit",
+            "end"
+          ]
+        }
+      ],
+      "checks": [
+        "华为用 display acl 3001 与 display current-configuration interface GigabitEthernet0/0/1 检查匹配项和绑定方向。思科用 show ip access-lists LAB-IN 与 show ip interface GigabitEthernet0/0/1 检查。",
+        "从同一台客户端分别访问目标的 TCP 80 和 443，比较连接结果与计数。后端先确认两个端口都有测试服务。"
+      ],
+      "notes": [
+        "0.0.0.255 是 /24 对应的反掩码，0 或 host 表示单一地址。按规则顺序匹配时先放具体规则。思科 ACL 最后有隐式拒绝。华为 ACL 被过滤、NAT 或路由策略引用时，未命中的处理取决于引用功能。",
+        "华为常用基本 ACL 2000–2999、高级 ACL 3000–3999。思科标准 ACL 可命名，基本编号段 1–99，扩展 ACL 可命名或以 access-list 101 … 这类编号形式定义。"
+      ],
+      "references": [
+        {
+          "label": "思科 IPv4 ACL 配置",
+          "url": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_data_acl/configuration/15-mt/sec-data-acl-15-mt-book/sec-access-list-ov.html"
+        }
+      ]
+    }
+  ],
+  "nat-vpn": [
+    {
+      "title": "源 NAT、PAT 和端口映射",
+      "context": "客户端在 192.168.10.0/24，出口位于 203.0.113.0/24，DMZ 实验服务器为 192.168.20.10。源 NAT 的接口地址、地址池 PAT 和地址池不复用端口三种方式按设备选做。出口地址处于隔离实验网段。",
+      "blocks": [
+        {
+          "platform": "vrp",
+          "label": "华为 AR · 接口地址复用与端口映射",
+          "lines": [
+            "system-view",
+            "acl number 2000",
+            " rule 5 permit source 192.168.10.0 0.0.0.255",
+            " quit",
+            "interface GigabitEthernet0/0/0",
+            " nat outbound 2000",
+            " nat server protocol tcp global 203.0.113.50 443 inside 192.168.20.10 443",
+            " quit",
+            "return"
+          ]
+        },
+        {
+          "platform": "vrp",
+          "label": "华为 AR · 改用地址池 PAT，或单独练习 no-PAT",
+          "lines": [
+            "system-view",
+            "nat address-group 1 203.0.113.30 203.0.113.39",
+            "interface GigabitEthernet0/0/0",
+            " undo nat outbound 2000",
+            " nat outbound 2000 address-group 1",
+            " quit",
+            "return"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS XE · 接口地址复用与端口映射",
+          "lines": [
+            "configure terminal",
+            "access-list 11 permit 192.168.10.0 0.0.0.255",
+            "interface GigabitEthernet0/0/1",
+            " ip nat inside",
+            " exit",
+            "interface GigabitEthernet0/0/2",
+            " ip nat inside",
+            " exit",
+            "interface GigabitEthernet0/0/0",
+            " ip nat outside",
+            " exit",
+            "ip nat inside source list 11 interface GigabitEthernet0/0/0 overload",
+            "ip nat inside source static tcp 192.168.20.10 443 203.0.113.50 443",
+            "end"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS XE · 改用地址池 PAT",
+          "lines": [
+            "configure terminal",
+            "ip nat pool LAB-PUBLIC 203.0.113.30 203.0.113.39 netmask 255.255.255.0",
+            "no ip nat inside source list 11 interface GigabitEthernet0/0/0 overload",
+            "ip nat inside source list 11 pool LAB-PUBLIC overload",
+            "end"
+          ]
+        }
+      ],
+      "checks": [
+        "华为用 display nat outbound、display nat server 和 display nat session all，思科用 show ip nat translations 与 show ip nat statistics。对比内网两台客户端的转换地址和端口。",
+        "从出口侧客户端访问 203.0.113.50:443，确认请求到达 DMZ 服务，服务端沿防火墙返回。检查上游是否能把 203.0.113.50 送到该设备。"
+      ],
+      "notes": [
+        "华为地址池规则追加 no-pat，思科池规则去掉 overload，即改为地址动态转换。该方案不能靠端口复用扩大同一时刻可转换的内部地址数。切换规则前先结束已有实验连接。",
+        "静态一对一可单独练习。华为 AR 部分版本在外网接口下用 nat static global 203.0.113.40 inside 192.168.10.10，思科全局用 ip nat inside source static 192.168.10.10 203.0.113.40。实验时为静态映射单独预留外部地址。"
+      ],
+      "references": [
+        {
+          "label": "华为 AR NAT Outbound 排查",
+          "url": "https://info.support.huawei.com/network/ptmngsys/Web/tsrev_ar/en/content/ar/26_edesk_unable_to_websurf/AR_edesk_unable_to_websurf_edesk006.html"
+        },
+        {
+          "label": "思科 IOS XE NAT 配置",
+          "url": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-addressing/b-ip-addressing/m_iadnat-addr-consv-xe.html"
+        }
+      ]
+    },
+    {
+      "title": "防火墙安全区域和状态检测",
+      "context": "用户区 192.168.10.0/24 只需访问出口侧实验服务 203.0.113.80 的 TCP 443。先确认三个三层口的地址与路由都已配好。以华为 USG 的区域策略和思科 IOS XE 的区域防火墙对照。",
+      "blocks": [
+        {
+          "platform": "usg",
+          "label": "华为 USG · 区域、HTTPS 安全策略与源 NAT",
+          "lines": [
+            "system-view",
+            "firewall zone trust",
+            " add interface GigabitEthernet1/0/1",
+            " quit",
+            "firewall zone untrust",
+            " add interface GigabitEthernet1/0/0",
+            " quit",
+            "firewall zone dmz",
+            " add interface GigabitEthernet1/0/2",
+            " quit",
+            "security-policy",
+            " rule name LAB-HTTPS",
+            "  source-zone trust",
+            "  destination-zone untrust",
+            "  source-address 192.168.10.0 mask 255.255.255.0",
+            "  destination-address 203.0.113.80 mask 255.255.255.255",
+            "  service https",
+            "  action permit",
+            "  quit",
+            " quit",
+            "nat address-group LAB-PUBLIC",
+            " mode pat",
+            " section 0 203.0.113.30 203.0.113.39",
+            " quit",
+            "nat-policy",
+            " rule name LAB-EGRESS",
+            "  source-zone trust",
+            "  destination-zone untrust",
+            "  source-address 192.168.10.0 mask 255.255.255.0",
+            "  action source-nat address-group LAB-PUBLIC",
+            "  quit",
+            " quit",
+            "return"
+          ]
+        },
+        {
+          "platform": "usg",
+          "label": "华为 USG · 仅向出口侧发布实验 DMZ 的 TCP 443",
+          "lines": [
+            "system-view",
+            "nat server LAB-WEB protocol tcp global 203.0.113.50 443 inside 192.168.20.10 443",
+            "security-policy",
+            " rule name LAB-WEB-IN",
+            "  source-zone untrust",
+            "  destination-zone dmz",
+            "  source-address 203.0.113.80 mask 255.255.255.255",
+            "  destination-address 192.168.20.10 mask 255.255.255.255",
+            "  service https",
+            "  action permit",
+            "  quit",
+            " quit",
+            "return"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS XE · 区域间有状态放行",
+          "lines": [
+            "configure terminal",
+            "zone security LAB-TRUST",
+            " exit",
+            "zone security LAB-UNTRUST",
+            " exit",
+            "ip access-list extended LAB-HTTPS",
+            " permit tcp 192.168.10.0 0.0.0.255 host 203.0.113.80 eq 443",
+            " exit",
+            "class-map type inspect match-all LAB-HTTPS-CLASS",
+            " match access-group name LAB-HTTPS",
+            " exit",
+            "policy-map type inspect LAB-OUT",
+            " class type inspect LAB-HTTPS-CLASS",
+            "  inspect",
+            "  exit",
+            " class class-default",
+            "  drop",
+            "  exit",
+            " exit",
+            "zone-pair security LAB-OUTPAIR source LAB-TRUST destination LAB-UNTRUST",
+            " service-policy type inspect LAB-OUT",
+            " exit",
+            "interface GigabitEthernet0/0/1",
+            " zone-member security LAB-TRUST",
+            " exit",
+            "interface GigabitEthernet0/0/0",
+            " zone-member security LAB-UNTRUST",
+            " exit",
+            "end"
+          ]
+        }
+      ],
+      "checks": [
+        "华为用 display firewall session table verbose 和 display security-policy rule all 对照会话与匹配策略。思科用 show zone-pair security 和 show policy-map type inspect zone-pair sessions 查看策略及已建立会话。",
+        "用户区访问实验 HTTPS 应建立状态，返回包跟随同一状态表。用用户区客户端试另一已启动的服务端口，确认区域策略没有误放行。"
+      ],
+      "notes": [
+        "华为 USG 的端口映射方向先确定转换后目标和出口区域，再按 DMZ 私网服务器地址核对安全策略。NAT 和区域放行均需要符合策略。",
+        "防火墙自身参与的协议涉及 local 或 self 区域。OSPF 使用 IP 协议号 89，无 TCP/UDP 端口。在专用互联链路上按已知邻居配置和核对控制平面放行。"
+      ],
+      "references": [
+        {
+          "label": "华为 USG 安全策略排查",
+          "url": "https://info.support.huawei.com/network/ptmngsys/Web/tsrev_security/en/content/security/16_edesk_internet_access_failed/edesk_internet_access_failed_edesk005.html"
+        },
+        {
+          "label": "思科区域策略防火墙配置",
+          "url": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/sec_data_zbf/configuration/xe-16-7/sec-data-zbf-xe-16-7-book.html"
+        }
+      ]
+    },
+    {
+      "title": "华为 USG 与思科 IOS XE 的站点间 IKEv2 VPN",
+      "context": "独立实验中，华为站点 A 的外网地址为 192.0.2.1，内网为 192.168.10.0/24。思科站点 B 的外网地址为 192.0.2.2，内网为 192.168.20.0/24。外网接口间直连，内网主机使用各自网关。先配好接口地址和区域。两端的 <实验专用预共享密钥> 使用同一强随机值。",
+      "blocks": [
+        {
+          "platform": "usg",
+          "label": "华为 USG V5 · 站点 A 的流量选择、IKE 和 IPsec 策略",
+          "lines": [
+            "system-view",
+            "acl number 3999",
+            " rule 5 permit ip source 192.168.10.0 0.0.0.255 destination 192.168.20.0 0.0.0.255",
+            " quit",
+            "ike proposal 100",
+            " authentication-algorithm sha2-256",
+            " encryption-algorithm aes-128",
+            " authentication-method pre-share",
+            " integrity-algorithm hmac-sha2-256",
+            " prf hmac-sha2-256",
+            " dh group14",
+            " quit",
+            "ike peer SITE-B",
+            " undo version 1",
+            " pre-shared-key <实验专用预共享密钥>",
+            " ike-proposal 100",
+            " remote-address 192.0.2.2",
+            " quit",
+            "ipsec proposal LAB-ESP",
+            " transform esp",
+            " encapsulation-mode tunnel",
+            " esp authentication-algorithm sha2-256",
+            " esp encryption-algorithm aes-128",
+            " quit",
+            "ipsec policy LAB-VPN 10 isakmp",
+            " security acl 3999",
+            " ike-peer SITE-B",
+            " proposal LAB-ESP",
+            " tunnel local 192.0.2.1",
+            " pfs dh-group14",
+            " sa duration time-based 3600",
+            " quit",
+            "interface GigabitEthernet1/0/0",
+            " ipsec apply policy LAB-VPN",
+            " quit",
+            "ip route-static 192.168.20.0 255.255.255.0 192.0.2.2",
+            "return"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS XE · 站点 B 的镜像流量选择和 Crypto Map",
+          "lines": [
+            "configure terminal",
+            "ip access-list extended LAB-PROTECTED",
+            " permit ip 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255",
+            " exit",
+            "crypto ikev2 proposal LAB-IKE",
+            " encryption aes-cbc-128",
+            " integrity sha256",
+            " prf sha256",
+            " group 14",
+            " exit",
+            "crypto ikev2 policy LAB-IKE-POL",
+            " match address local 192.0.2.2",
+            " proposal LAB-IKE",
+            " exit",
+            "crypto ikev2 keyring LAB-KEYS",
+            " peer SITE-A",
+            "  address 192.0.2.1",
+            "  pre-shared-key <实验专用预共享密钥>",
+            "  exit",
+            " exit",
+            "crypto ikev2 profile LAB-PROFILE",
+            " match fvrf any",
+            " match identity remote address 192.0.2.1 255.255.255.255",
+            " identity local address 192.0.2.2",
+            " authentication remote pre-share",
+            " authentication local pre-share",
+            " keyring local LAB-KEYS",
+            " exit",
+            "crypto ipsec transform-set LAB-ESP esp-aes esp-sha256-hmac",
+            " mode tunnel",
+            " exit",
+            "crypto map LAB-MAP 10 ipsec-isakmp",
+            " set peer 192.0.2.1",
+            " set transform-set LAB-ESP",
+            " set ikev2-profile LAB-PROFILE",
+            " set pfs group14",
+            " set security-association lifetime seconds 3600",
+            " match address LAB-PROTECTED",
+            " exit",
+            "interface GigabitEthernet0/0/0",
+            " crypto map LAB-MAP",
+            " exit",
+            "ip route 192.168.10.0 255.255.255.0 192.0.2.1",
+            "end"
+          ]
+        }
+      ],
+      "checks": [
+        "从任一站点内网发起去往对端内网的流量。华为检查 display ike sa 和 display ipsec sa，思科检查 show crypto ikev2 sa 和 show crypto ipsec sa。先确认 IKE SA，再核对两端实际协商的网段以及封装、解封装计数。"
+      ],
+      "notes": [
+        "USG 需要按双方外网 IP 明确放行 IKE 的 UDP 500、必要时 UDP 4500 及 ESP，并按双方内网地址限定转发策略。这个例子使用 ESP。已有源 NAT 时，把要加密的内网到对端内网流量排除在地址转换之外。",
+        "一端选择器的源和目的必须与另一端的目的和源对应。出现 IKE SA 已建立但业务不通时，检查流量选择器、PFS、内外网路由、防火墙区域规则和免 NAT 顺序。"
+      ],
+      "references": [
+        {
+          "label": "华为 USG V5 的 IKEv2 与 IPsec 策略",
+          "url": "https://support.huaweicloud.com/admin-vpn/vpn_admin_0004.html"
+        },
+        {
+          "label": "思科 IOS XE 的 IKEv2 配置",
+          "url": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-cfg-ikev2-flex.html"
+        },
+        {
+          "label": "思科 Crypto Map 对接示例",
+          "url": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/sec-vpn/b-security-vpn/m_sec-apx-ikev2-legacy.html"
+        }
+      ]
+    },
+    {
+      "title": "读懂旧版华为手工 IPsec 的 SPI 和密钥配置",
+      "context": "用支持手工策略的旧设备识读配置。该例假设实验对端也使用手工策略，且两端已用相互镜像的 ACL 3999 和兼容的 LAB-ESP 提议。它与上一个 IKEv2 实验分别运行。",
+      "blocks": [
+        {
+          "platform": "vrp",
+          "label": "旧版华为 VRP · 手工 ESP 策略视图",
+          "lines": [
+            "system-view",
+            "ipsec policy LAB-MANUAL 10 manual",
+            " security acl 3999",
+            " proposal LAB-ESP",
+            " tunnel local 192.0.2.1",
+            " tunnel remote 192.0.2.2",
+            " sa spi outbound esp 10001",
+            " sa spi inbound esp 10002",
+            " sa string-key outbound esp cipher <A到B的实验密钥>",
+            " sa string-key inbound esp cipher <B到A的实验密钥>",
+            " quit",
+            "return"
+          ]
+        }
+      ],
+      "checks": [
+        "用 display ipsec policy 与 display ipsec sa 核对两端参数。A 的出方向 SPI 10001 对应 B 的入方向，A 的入方向 SPI 10002 对应 B 的出方向，各方向的密钥也分别对应。"
+      ],
+      "notes": [
+        "手工策略需要在各自外网接口绑定。核对设备版本是否接受 string-key 的 cipher 参数以及所选 ESP 算法。采用 sa hex 方式时，需按设备要求分别配置认证与加密密钥。实际新建站点互联优先练习前一节的 IKEv2，便于协商和更新密钥。"
+      ],
+      "references": [
+        {
+          "label": "华为 IPsec 策略参数排查",
+          "url": "https://info.support.huawei.com/network/ptmngsys/Web/tsrev_ar/en/content/ar/01_edesk_ipsec_tunnel_cannot_establish/edesk_ipsec_tunnel_cannot_establish_edesk007.html"
+        }
+      ]
+    }
+  ],
+  "dhcp": [
+    {
+      "title": "接口地址池、全局地址池和 DHCP 中继",
+      "context": "VLAN 10 的网段为 192.168.10.0/24，网关为 192.168.10.1，保留 .1–.19，DNS 为 192.168.20.53。假设 VLAN 10 和接入口已配置。接口池、全局池和远端服务器三项分别练习。",
+      "blocks": [
+        {
+          "platform": "vrp",
+          "label": "华为 VRP · VLANIF 接口地址池",
+          "lines": [
+            "system-view",
+            "dhcp enable",
+            "interface Vlanif10",
+            " ip address 192.168.10.1 255.255.255.0",
+            " dhcp select interface",
+            " dhcp server excluded-ip-address 192.168.10.2 192.168.10.19",
+            " dhcp server dns-list 192.168.20.53",
+            " dhcp server lease day 5 hour 2 minute 30",
+            " quit",
+            "return"
+          ]
+        },
+        {
+          "platform": "vrp",
+          "label": "华为 VRP · VLANIF 改用全局地址池",
+          "lines": [
+            "system-view",
+            "dhcp enable",
+            "ip pool LAB-USERS",
+            " network 192.168.10.0 mask 255.255.255.0",
+            " gateway-list 192.168.10.1",
+            " excluded-ip-address 192.168.10.2 192.168.10.19",
+            " dns-list 192.168.20.53",
+            " lease day 5 hour 2 minute 30",
+            " quit",
+            "interface Vlanif10",
+            " ip address 192.168.10.1 255.255.255.0",
+            " dhcp select global",
+            " quit",
+            "return"
+          ]
+        },
+        {
+          "platform": "vrp",
+          "label": "华为 VRP · VLANIF 改用远端服务器",
+          "lines": [
+            "system-view",
+            "dhcp enable",
+            "interface Vlanif10",
+            " ip address 192.168.10.1 255.255.255.0",
+            " dhcp select relay",
+            " dhcp relay server-ip 192.168.20.10",
+            " quit",
+            "return"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS XE · 本地 DHCP 服务器",
+          "lines": [
+            "configure terminal",
+            "service dhcp",
+            "ip dhcp excluded-address 192.168.10.1 192.168.10.19",
+            "ip dhcp pool LAB-USERS",
+            " network 192.168.10.0 255.255.255.0",
+            " default-router 192.168.10.1",
+            " dns-server 192.168.20.53",
+            " domain-name lab.example",
+            " lease 5 2 30",
+            " exit",
+            "end"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS XE · 客户端三层口改用远端服务器",
+          "lines": [
+            "configure terminal",
+            "service dhcp",
+            "interface Vlan10",
+            " ip helper-address 192.168.20.10",
+            " exit",
+            "end"
+          ]
+        }
+      ],
+      "checks": [
+        "华为用 display ip pool interface Vlanif10 used 或 display ip pool name LAB-USERS used。思科用 show ip dhcp pool、show ip dhcp binding 和 show ip dhcp conflict。",
+        "客户端重新获取租约，确认地址在 .20–.254，验证网关、掩码、DNS。中继实验在服务器侧检查是否按中继地址 192.168.10.1 选择客户端网段的地址池。"
+      ],
+      "notes": [
+        "在同一接口切换华为 DHCP 模式时先撤销原模式，例如在接口视图执行 undo dhcp select interface 或 undo dhcp select global。思科同一网段改用中继时，先移除该实验的本地池 no ip dhcp pool LAB-USERS。",
+        "Option 43 是厂商自定义选项。例如接收 ASCII 子选项 3 的华为 AP，可在对应 IP 池配 option 43 sub-option 3 ascii 192.168.20.10。思科池里的 option 43 hex 需要客户端型号要求的编码，先确认格式再填。"
+      ],
+      "references": [
+        {
+          "label": "华为地址池配置与验证",
+          "url": "https://info.support.huawei.com/network/ptmngsys/Web/tsrev_wlan/en/content/wlan/24_edesk_sta_ip_failure/edesk_sta_ip_failure_edesk003.html"
+        },
+        {
+          "label": "华为 AP 使用 Option 43",
+          "url": "https://info.support.huawei.com/network/ptmngsys/Web/tsrev_wlan/cn/content/wlan/11_edesk_ap_online_fail/edesk_ap_online_fail_edesk002.html"
+        },
+        {
+          "label": "思科 IOS XE DHCP 服务器配置",
+          "url": "https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipaddr_dhcp/configuration/xe-2/dhcp-xe-2-book/config-dhcp-server-xe.html"
+        }
+      ]
+    }
+  ]
+}

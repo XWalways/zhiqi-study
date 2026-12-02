@@ -1,0 +1,748 @@
+{
+  "title": "概述",
+  "subtitle": "从因特网与分组交换出发，理解性能指标、分层和封装。",
+  "sections": [
+    {
+      "id": "internet",
+      "title": "因特网的组成与标准化",
+      "summary": "从两个相连的结点出发，理解网络、互联网和全球因特网之间的关系。",
+      "keyTakeaway": "区分网络、互连网与因特网，理解 ISP、端系统和路由器各自的职责。",
+      "example": "家中主机访问校内网站时，经接入网络和运营商网络将分组送到学校边缘，再由校内网络交付服务器。",
+      "pitfall": "“某协议有 RFC 编号”不足以判断它的标准状态。",
+      "bodyHtml": "<h4>从链路到全球互联</h4><p>结点可以是主机、交换机或路由器，链路把结点相连。一个网络中的计算机通过本网络通信，路由器可以把多个网络连成互连网。使用通用协议族互联的全球公共网络称为因特网（Internet），也称互联网。</p><p>早期 ARPANET 从单一分组交换网发展到通过 TCP/IP 互联多个网络。随后出现三级接入结构，再演进为多层 ISP、网络互联点与内容网络共同组成的互联体系。用户经接入 ISP 接入，网络之间可经互联点交换流量。</p><h4>边缘部分与核心部分</h4><p>边缘部分包含终端系统，负责运行应用和发起通信。核心部分由路由器和互连链路构成，负责为分组选择路径并逐跳转发。两台主机的应用逻辑上直接对话，数据在物理上经过多个中间网络。</p><p>因特网标准化工作由 IETF 等组织推动。Internet-Draft 是有时效的草案，RFC 是公开技术文档的编号系列。并非所有 RFC 都是标准，有些用于说明最佳实践、历史信息或实验方案。</p>"
+    },
+    {
+      "id": "switching",
+      "title": "电路交换、报文交换和分组交换",
+      "summary": "比较资源预留、转发粒度和存储转发带来的差异。",
+      "keyTakeaway": "电路交换先预约资源，报文交换以整份报文为单位，分组交换利用分段流水线。",
+      "example": "3 个分组经过 2 段等速链路，每帧发送时间 1 ms。忽略其余时延时，第 4 ms 发完所有分组。",
+      "pitfall": "分组并非越小越好。分段越细，累计首部字节占比越高。",
+      "bodyHtml": "<h4>电路交换</h4><p>通信前建立端到端电路，通话期间持续占用预留资源，通信后释放。已建立连接后转发路径确定、排队变化小。应用间歇发送数据时，空闲电路资源仍被占用。</p><h4>存储转发与流水线</h4><p>报文交换让中间结点完整接收整个报文后再转发。分组交换先把报文分段，为每段加首部。路由器按分组存储转发，后一分组在进入第一段链路时，前一分组可同时走下一段。分组首部、排队、乱序和丢失都需要计入实际代价。</p><p>若报文分为 p 个等长分组，经过 h 条同速链路，忽略首部、处理、传播和排队，每个分组发送时间为 T，则完成时间为 (p + h − 1) × T。第一个分组先走完整 h 跳，其余分组每隔 T 到达。</p>"
+    },
+    {
+      "id": "network-types",
+      "title": "计算机网络的定义与分类",
+      "summary": "按覆盖范围、服务对象、传输方式和拓扑认识同一个网络。",
+      "keyTakeaway": "分类维度可以叠加。先判断题目衡量的范围，再判断物理或逻辑拓扑。",
+      "example": "办公室里电脑连接一台交换机，构成星形 LAN。公司通过运营商连接各地办公点时，其跨地区互连属于广域范围。",
+      "pitfall": "LAN 与 WAN 主要是覆盖范围的概念，无法单凭传输速率判别。",
+      "bodyHtml": "<h4>网络看什么特征</h4><p>计算机网络将独立的设备通过通信设施组成可交换数据和共享资源的系统。按覆盖范围可区分个域网 PAN、局域网 LAN、城域网 MAN 和广域网 WAN。按使用者区分公用网与专用网，按消息在介质上的交付方式区分广播网络与点对点网络。</p><h4>拓扑与故障范围</h4><p>总线结构由结点共享干线，星形结构围绕一个中心结点，环形结构沿一圈连接，网状结构让多个结点之间有替代路径。物理连接和逻辑交付可能不同，例如连接到集线器的主机在布线上呈星形，却共享传输介质。</p>"
+    },
+    {
+      "id": "performance",
+      "title": "速率、时延与利用率",
+      "summary": "沿一次发送计算发送时延、传播时延、吞吐量和链路中的在途数据。",
+      "keyTakeaway": "先统一 bit、B、秒及数量级，再分开计算发送、传播、处理与排队。",
+      "example": "1500 B 经 100 Mb/s 链路送出耗时 120 μs；光纤长 200 km、传播速度约 2 × 10⁸ m/s 时，单程传播另耗 1 ms。",
+      "pitfall": "带宽提高缩短发送时延，传播时延主要由距离和介质波速决定。",
+      "bodyHtml": "<h4>容量、速率和吞吐量</h4><p>速率常用 bit/s，数据量可用 byte，1 B = 8 bit。链路带宽在网络性能语境中表示可支持的数据率，在信号语境中可表示频带宽度 Hz。吞吐量是单位时间成功交付的数据量，受瓶颈链路、协议开销、重传和并发竞争影响。</p><h4>一跳和往返各花多久</h4><p>发送时延 = 分组长度 L ÷ 发送速率 R，传播时延 = 距离 d ÷ 传播速度 v。结点还要处理首部并等待出队。多跳需按题设计入各段。RTT 是消息出去到应答返回的时间；时延带宽积 R × d/v 给出单程链路可容纳的在途比特量。</p><p>链路利用率 = 实际忙碌时间 ÷ 观察时间。排队时延随负载升高而增长，接近容量时不能靠简单线性外推。讨论端到端窗口时，常用 R × RTT 估算维持满速所需的未确认数据量。</p>"
+    },
+    {
+      "id": "architecture",
+      "title": "OSI、TCP/IP 与分层结构",
+      "summary": "先从一次端到端通信需要解决的问题出发，再识别两种经典分层框架。",
+      "keyTakeaway": "先问每层解决什么问题，再将不同模型的层次和职责对应。",
+      "example": "把两台路由器间的链路由铜缆换成光纤，只要其链路服务等价，主机的 IP 和 TCP 逻辑可继续运行。",
+      "pitfall": "各模型的层数与命名不同，不能仅凭相同的层序号判断职责。",
+      "bodyHtml": "<h4>为什么分层</h4><p>从低到高依次解决信号表示、相邻链路交付、跨网络到达、对端进程通信和应用消息处理。高层通过接口使用下层服务，无须了解下层使用铜缆还是光纤。为不同介质换一套接口实现时，上层协议通常可以继续沿用。</p><h4>三种层次表示</h4><p>OSI 从低到高分为物理、数据链路、网络、运输、会话、表示、应用层。会话层管理交互过程，表示层处理数据表示和转换。TCP/IP 常归为网络接口、网际、运输、应用四层，应用层常包含会话、表示相关能力。教学五层把网络接口再拆为物理层和数据链路层。</p>"
+    },
+    {
+      "id": "encapsulation",
+      "title": "封装、转发与解封装",
+      "summary": "沿一次网页请求识别逐层加入的控制信息，以及路由器重组本跳帧的过程。",
+      "keyTakeaway": "同一段内容在不同层的名称不同。跟踪哪些首部逐跳更换，哪些服务于端到端通信。",
+      "example": "浏览器发出 HTTP 请求，路由器通常处理 IP 与两端链路帧。服务器再把 IP 载荷交给正确的 TCP 连接，从中读取应用字节。",
+      "pitfall": "TCP 段是运输层单位，IP 数据报是网络层单位，二者都可作为下层的载荷。",
+      "bodyHtml": "<h4>发送端逐层封装</h4><p>以 HTTP 经 TCP、IP 和以太网传输为例：运输层把应用数据封装为 TCP 段，网络层加 IP 首部形成数据报，链路层加帧首部和尾部，再由物理层沿介质发送比特信号。每一层都可把上层交来的内容作为本层载荷。</p><h4>途中交付和接收</h4><p>路由器解开入站帧，识别 IP 目的地址并选择下一跳，然后根据出口链路重新封装。目的主机逐层检查并移除控制信息，把剩余载荷交给上层。服务器处理请求后，可用相反方向和相同分层逻辑发送应答。</p>"
+    },
+    {
+      "id": "protocol-service",
+      "title": "对等实体、协议与层间服务",
+      "summary": "区分一条逻辑上的对等通信和一条本机上下层之间的服务接口。",
+      "keyTakeaway": "同层遵循协议，相邻层通过接口提供与使用服务。",
+      "example": "运输层端口可作为教学模型中的服务访问标识。TCP 实体根据收到的首部确认和重传，再向应用层供应可靠字节流。",
+      "pitfall": "协议的“连接建立”是对等实体间约定，应用调用连接操作则发生在本机服务接口。",
+      "bodyHtml": "<h4>实体与协议三要素</h4><p>实体是能发送或接收信息的软硬件进程；同层对等实体按协议规定的语法、语义和同步关系通信。语法决定字段格式，语义决定字段和动作的意义，同步规定交互的次序和时机。</p><h4>服务、接口和数据单元</h4><p>服务是下层向相邻上层提供的能力。服务访问点 SAP 用于定位使用服务的接口。PDU 是同层之间处理的协议数据单元，SDU 是通过服务接口交付的数据，PCI 是本层加入的控制信息。逻辑上的同层交流由实际的逐层服务实现。</p>"
+    }
+  ],
+  "mindmap": [
+    {
+      "label": "网络怎样组成",
+      "target": "internet",
+      "children": [
+        {
+          "label": "因特网的组成与标准化",
+          "target": "internet",
+          "children": [
+            {
+              "label": "路由器互连多个网络",
+              "target": "internet",
+              "highlight": true
+            },
+            {
+              "label": "边缘生产和消费数据，核心负责转发",
+              "target": "internet"
+            },
+            {
+              "label": "RFC 系列承载不同状态的文档",
+              "target": "internet"
+            }
+          ]
+        },
+        {
+          "label": "电路交换、报文交换和分组交换",
+          "target": "switching",
+          "children": [
+            {
+              "label": "电路建立、通信、释放",
+              "target": "switching",
+              "highlight": true
+            },
+            {
+              "label": "分组交换的流水线",
+              "target": "switching"
+            },
+            {
+              "label": "首部与排队抵消部分收益",
+              "target": "switching"
+            }
+          ]
+        },
+        {
+          "label": "计算机网络的定义与分类",
+          "target": "network-types",
+          "children": [
+            {
+              "label": "PAN、LAN、MAN、WAN",
+              "target": "network-types",
+              "highlight": true
+            },
+            {
+              "label": "公用网与专用网",
+              "target": "network-types"
+            },
+            {
+              "label": "物理拓扑和逻辑拓扑",
+              "target": "network-types"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "性能与体系结构",
+      "target": "performance",
+      "children": [
+        {
+          "label": "速率、时延与利用率",
+          "target": "performance",
+          "children": [
+            {
+              "label": "发送 L/R 与传播 d/v",
+              "target": "performance",
+              "highlight": true
+            },
+            {
+              "label": "吞吐量受瓶颈约束",
+              "target": "performance"
+            },
+            {
+              "label": "单程在途比特与 RTT 窗口",
+              "target": "performance"
+            }
+          ]
+        },
+        {
+          "label": "OSI、TCP/IP 与分层结构",
+          "target": "architecture",
+          "children": [
+            {
+              "label": "物理信号到应用消息逐层分工",
+              "target": "architecture",
+              "highlight": true
+            },
+            {
+              "label": "OSI 七层与 TCP/IP 四层",
+              "target": "architecture"
+            },
+            {
+              "label": "五层模型拆开物理和链路",
+              "target": "architecture"
+            }
+          ]
+        },
+        {
+          "label": "封装、转发与解封装",
+          "target": "encapsulation",
+          "children": [
+            {
+              "label": "发送端自上而下加控制信息",
+              "target": "encapsulation",
+              "highlight": true
+            },
+            {
+              "label": "路由器换本跳帧",
+              "target": "encapsulation"
+            },
+            {
+              "label": "接收主机自下而上解封装",
+              "target": "encapsulation"
+            }
+          ]
+        },
+        {
+          "label": "对等实体、协议与层间服务",
+          "target": "protocol-service",
+          "children": [
+            {
+              "label": "语法、语义、同步",
+              "target": "protocol-service",
+              "highlight": true
+            },
+            {
+              "label": "协议是水平方向，服务是垂直方向",
+              "target": "protocol-service"
+            },
+            {
+              "label": "PDU、SDU 和 PCI",
+              "target": "protocol-service"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "type": "net-internet",
+      "sectionId": "internet",
+      "title": "因特网边缘与核心",
+      "caption": "端系统经各自的接入网络进入由路由器和链路组成的核心。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "a",
+            "x": 88,
+            "y": 68,
+            "title": "家庭主机",
+            "note": "边缘"
+          },
+          {
+            "id": "r1",
+            "x": 270,
+            "y": 68,
+            "title": "接入 ISP",
+            "note": "边界路由器"
+          },
+          {
+            "id": "r2",
+            "x": 455,
+            "y": 68,
+            "title": "互联点",
+            "note": "交换跨网流量"
+          },
+          {
+            "id": "b",
+            "x": 630,
+            "y": 68,
+            "title": "校内服务器",
+            "note": "边缘"
+          },
+          {
+            "id": "c",
+            "x": 630,
+            "y": 155,
+            "title": "校内终端",
+            "note": "校内局域网"
+          }
+        ],
+        "links": [
+          {
+            "from": "a",
+            "to": "r1",
+            "directed": true
+          },
+          {
+            "from": "r1",
+            "to": "r2",
+            "directed": true
+          },
+          {
+            "from": "r2",
+            "to": "b",
+            "directed": true
+          },
+          {
+            "from": "b",
+            "to": "c"
+          }
+        ]
+      }
+    },
+    {
+      "type": "net-switching",
+      "sectionId": "switching",
+      "title": "分组交换的两跳流水线",
+      "caption": "每个时间槽为一帧发送时间。第一帧上第二条链路时，第一条链路已经可以发送第二帧。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "时隙",
+            "fields": [
+              {
+                "label": "1",
+                "weight": 1.0
+              },
+              {
+                "label": "2",
+                "weight": 1.0
+              },
+              {
+                "label": "3",
+                "weight": 1.0
+              },
+              {
+                "label": "4",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "name": "A → 路由器",
+            "fields": [
+              {
+                "label": "分组 1",
+                "weight": 1.0,
+                "emphasis": true
+              },
+              {
+                "label": "分组 2",
+                "weight": 1.0,
+                "emphasis": true
+              },
+              {
+                "label": "分组 3",
+                "weight": 1.0,
+                "emphasis": true
+              },
+              {
+                "label": "空闲",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "name": "路由器 → B",
+            "fields": [
+              {
+                "label": "等待",
+                "weight": 1.0
+              },
+              {
+                "label": "分组 1",
+                "weight": 1.0,
+                "emphasis": true
+              },
+              {
+                "label": "分组 2",
+                "weight": 1.0,
+                "emphasis": true
+              },
+              {
+                "label": "分组 3",
+                "weight": 1.0,
+                "emphasis": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "net-network-types",
+      "sectionId": "network-types",
+      "title": "星形 LAN 与广域互连",
+      "caption": "各站点内部可以采用星形物理布线，边界设备再通过广域链路连接不同站点。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "a",
+            "x": 95,
+            "y": 46,
+            "title": "终端 A",
+            "note": "局域网甲"
+          },
+          {
+            "id": "b",
+            "x": 95,
+            "y": 140,
+            "title": "终端 B",
+            "note": "局域网甲"
+          },
+          {
+            "id": "s",
+            "x": 280,
+            "y": 93,
+            "title": "交换机",
+            "note": "星形中心"
+          },
+          {
+            "id": "r",
+            "x": 455,
+            "y": 93,
+            "title": "接入路由器",
+            "note": "广域网出口"
+          },
+          {
+            "id": "d",
+            "x": 630,
+            "y": 93,
+            "title": "另一站点",
+            "note": "局域网乙"
+          }
+        ],
+        "links": [
+          {
+            "from": "a",
+            "to": "s"
+          },
+          {
+            "from": "b",
+            "to": "s"
+          },
+          {
+            "from": "s",
+            "to": "r"
+          },
+          {
+            "from": "r",
+            "to": "d",
+            "label": "WAN"
+          }
+        ]
+      }
+    },
+    {
+      "type": "net-performance",
+      "sectionId": "performance",
+      "title": "发送与传播的时间—空间关系",
+      "caption": "同一比特从发送端到接收端沿一条斜线传播。两条线在水平方向的间隔是整帧发送时延。",
+      "wide": true,
+      "diagram": {
+        "kind": "plot",
+        "series": [
+          {
+            "label": "第一个比特",
+            "points": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                3.0,
+                1.0
+              ]
+            ]
+          },
+          {
+            "label": "最后一个比特",
+            "points": [
+              [
+                1.0,
+                0.0
+              ],
+              [
+                4.0,
+                1.0
+              ]
+            ]
+          }
+        ],
+        "ticks": [
+          [
+            "x",
+            1.0,
+            "1"
+          ],
+          [
+            "x",
+            3.0,
+            "3"
+          ],
+          [
+            "x",
+            4.0,
+            "4"
+          ],
+          [
+            "y",
+            0.0,
+            "发送端"
+          ],
+          [
+            "y",
+            1.0,
+            "接收端"
+          ]
+        ],
+        "maxX": 5.0,
+        "xLabel": "时间 / ms",
+        "maxY": 1.0,
+        "yLabel": "链路位置"
+      }
+    },
+    {
+      "type": "net-encapsulation",
+      "sectionId": "encapsulation",
+      "title": "逐层封装与一跳帧的组成",
+      "caption": "每层只解释本层首部。网际层首部随数据报连续传递，链路层字段服务当前一跳。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "应用层",
+            "fields": [
+              {
+                "label": "HTTP 数据",
+                "weight": 1.0,
+                "emphasis": true
+              }
+            ]
+          },
+          {
+            "name": "运输层",
+            "fields": [
+              {
+                "label": "TCP 首部",
+                "weight": 2.0
+              },
+              {
+                "label": "HTTP 数据",
+                "weight": 7.0,
+                "emphasis": true
+              }
+            ]
+          },
+          {
+            "name": "网络层",
+            "fields": [
+              {
+                "label": "IP 首部",
+                "weight": 2.0
+              },
+              {
+                "label": "TCP 首部",
+                "weight": 2.0
+              },
+              {
+                "label": "HTTP 数据",
+                "weight": 7.0,
+                "emphasis": true
+              }
+            ]
+          },
+          {
+            "name": "数据链路层",
+            "fields": [
+              {
+                "label": "帧首部",
+                "weight": 2.0
+              },
+              {
+                "label": "IP 首部",
+                "weight": 2.0
+              },
+              {
+                "label": "TCP 首部",
+                "weight": 2.0
+              },
+              {
+                "label": "HTTP 数据",
+                "weight": 7.0,
+                "emphasis": true
+              },
+              {
+                "label": "FCS",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "name": "物理层",
+            "fields": [
+              {
+                "label": "比特流",
+                "weight": 1.0,
+                "note": "经线路编码沿介质传播"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "net-protocol-service",
+      "sectionId": "protocol-service",
+      "title": "对等协议和上下层服务",
+      "caption": "横向虚线表示同层实体的逻辑关系，纵向实线表示本机相邻层的服务接口。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "a",
+            "x": 135,
+            "y": 52,
+            "title": "A 的上层",
+            "note": "调用本机接口"
+          },
+          {
+            "id": "b",
+            "x": 580,
+            "y": 52,
+            "title": "B 的上层",
+            "note": "调用本机接口"
+          },
+          {
+            "id": "l",
+            "x": 135,
+            "y": 158,
+            "title": "A 的本层实体",
+            "note": "解释本层报文"
+          },
+          {
+            "id": "r",
+            "x": 580,
+            "y": 158,
+            "title": "B 的本层实体",
+            "note": "采用相同协议"
+          }
+        ],
+        "links": [
+          {
+            "from": "a",
+            "to": "l",
+            "label": "上下层服务",
+            "directed": true,
+            "twoWay": true
+          },
+          {
+            "from": "b",
+            "to": "r",
+            "label": "上下层服务",
+            "directed": true,
+            "twoWay": true
+          },
+          {
+            "from": "l",
+            "to": "r",
+            "label": "对等协议",
+            "dashed": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "net-architecture",
+      "sectionId": "architecture",
+      "title": "三种分层模型的对应",
+      "caption": "自左向右由低层到高层。TCP/IP 的网络接口层可在教学模型中拆成物理和数据链路两层。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "OSI",
+            "fields": [
+              {
+                "label": "物理",
+                "weight": 1.0
+              },
+              {
+                "label": "链路",
+                "weight": 1.0
+              },
+              {
+                "label": "网络",
+                "weight": 1.0,
+                "emphasis": true
+              },
+              {
+                "label": "运输",
+                "weight": 1.0
+              },
+              {
+                "label": "会话",
+                "weight": 1.0
+              },
+              {
+                "label": "表示",
+                "weight": 1.0
+              },
+              {
+                "label": "应用",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "name": "TCP/IP",
+            "fields": [
+              {
+                "label": "网络接口",
+                "weight": 2.0
+              },
+              {
+                "label": "网际",
+                "weight": 1.0,
+                "emphasis": true
+              },
+              {
+                "label": "运输",
+                "weight": 1.0
+              },
+              {
+                "label": "应用",
+                "weight": 3.0
+              }
+            ]
+          },
+          {
+            "name": "教学五层",
+            "fields": [
+              {
+                "label": "物理",
+                "weight": 1.0
+              },
+              {
+                "label": "链路",
+                "weight": 1.0
+              },
+              {
+                "label": "网络",
+                "weight": 1.0,
+                "emphasis": true
+              },
+              {
+                "label": "运输",
+                "weight": 1.0
+              },
+              {
+                "label": "应用",
+                "weight": 3.0
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,854 @@
+[
+  {
+    "id": "net-74b9713fba27-11",
+    "type": "single",
+    "stem": "帧中继网络要建立虚电路。该虚电路属于哪一层的服务？",
+    "options": {
+      "A": "数据链路层",
+      "B": "网络层",
+      "C": "运输层",
+      "D": "会话层"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "帧中继通过链路层虚电路标识符区分逻辑连接。网络层也可以定义虚电路服务，但要结合具体协议判断层级。",
+    "conceptId": "network-services",
+    "source": {
+      "date": "2013-11",
+      "number": "11-12",
+      "url": "https://www.ruankaoba.com/paper/paperId/1f6d9b851d4f8083bad82c004ea8e471/chiefId/74b9713fba27fa7ca5dce31f97c9d5f4",
+      "part": 11
+    },
+    "number": 1,
+    "group": "网络层概述与两类服务"
+  },
+  {
+    "id": "net-15765787c12a",
+    "type": "single",
+    "stem": "在以下地址中，哪一个可作为常规全球单播的源或目的地址，并由路由器按目的前缀转发？",
+    "options": {
+      "A": "0.0.0.0",
+      "B": "127.0.0.1",
+      "C": "100.10.255.255/16",
+      "D": "202.117.112.5/24"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "0.0.0.0 在初始化等场景有特殊意义，127.0.0.1 是回环，100.10.255.255 在指定 /16 内是定向广播。最后一个是常规单播格式。",
+    "conceptId": "ipv4-classes",
+    "source": {
+      "date": "2018-11",
+      "number": "53",
+      "url": "https://www.ruankaoba.com/paper/paperId/06ec1c6e54cacf48884e0e08bf845779/chiefId/15765787c12aa51076f903a165332289"
+    },
+    "number": 2,
+    "group": "IPv4 地址与分类编址"
+  },
+  {
+    "id": "net-d45cd79312f1-52",
+    "type": "single",
+    "stem": "将 192.168.27.0/24 划分为 /27。哪一个地址与 192.168.27.45 位于同一个子网？",
+    "options": {
+      "A": "192.168.27.16",
+      "B": "192.168.27.35",
+      "C": "192.168.27.30",
+      "D": "192.168.27.65"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "/27 的块长为 32；.45 和 .35 都处于 .32 至 .63。其余位于其他 /27。",
+    "conceptId": "subnet",
+    "source": {
+      "date": "2022-05",
+      "number": "52-53",
+      "url": "https://www.ruankaoba.com/paper/paperId/865df990b9eb271cf9949561c58d19b7/chiefId/d45cd79312f128dc80ccc1a40fa2f13b",
+      "part": 52
+    },
+    "number": 3,
+    "group": "划分子网与子网掩码"
+  },
+  {
+    "id": "net-d45cd79312f1-53",
+    "type": "single",
+    "stem": "192.168.27.45 配置 27 位前缀。从掩码和块长可以推出哪个网络号？",
+    "options": {
+      "A": "192.168.27.0",
+      "B": "192.168.27.32",
+      "C": "192.168.27.64",
+      "D": "192.168.27.128"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "主机位为 5 位，网络号的最后一段按 32 对齐。.45 向下对齐到 .32。",
+    "conceptId": "subnet",
+    "source": {
+      "date": "2022-05",
+      "number": "52-53",
+      "url": "https://www.ruankaoba.com/paper/paperId/865df990b9eb271cf9949561c58d19b7/chiefId/d45cd79312f128dc80ccc1a40fa2f13b",
+      "part": 53
+    },
+    "number": 4,
+    "group": "划分子网与子网掩码"
+  },
+  {
+    "id": "net-0f903e1695b7-54",
+    "type": "single",
+    "stem": "要把 192.168.192.0/20 切成 32 个等长的现代 IPv4 子网，应使用哪个掩码？",
+    "options": {
+      "A": "255.255.252.0",
+      "B": "255.255.254.0",
+      "C": "255.255.255.0",
+      "D": "255.255.255.128"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "增加 5 位就得到 2⁵=32 个子网。前缀从 /20 增加到 /25，对应 255.255.255.128。",
+    "conceptId": "subnet",
+    "source": {
+      "date": "2018-05",
+      "number": "54-55",
+      "url": "https://www.ruankaoba.com/paper/paperId/3ad2caf18050b5cbecf9bd95ad5e8099/chiefId/0f903e1695b73b04fac40e86b5805cc8",
+      "part": 54
+    },
+    "number": 5,
+    "group": "划分子网与子网掩码"
+  },
+  {
+    "id": "net-25fb1d1c1608",
+    "type": "single",
+    "stem": "一个 IPv4 子网写作 192.168.1.0/24。将地址分成网络前缀和主机部分时，主机部分有几位？",
+    "options": {
+      "A": "8 位",
+      "B": "16 位",
+      "C": "24 位",
+      "D": "32 位"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "IPv4 共 32 位，/24 指前 24 位用于前缀，剩余 32−24=8 位用于主机地址。",
+    "conceptId": "subnet",
+    "source": {
+      "date": "2022-11",
+      "number": "51",
+      "url": "https://www.ruankaoba.com/paper/paperId/a000deecc334f441cbb3e8c30d3c412e/chiefId/25fb1d1c1608ca11b4faa98670e85935",
+      "referenceAnswer": "A"
+    },
+    "number": 6,
+    "group": "划分子网与子网掩码"
+  },
+  {
+    "id": "net-bd9949b4af9b",
+    "type": "single",
+    "stem": "要精确覆盖 110.217.128.0/22、110.217.132.0/22、110.217.136.0/22 和 110.217.140.0/22，哪条聚合路由能使地址范围完全一致？",
+    "options": {
+      "A": "110.217.128.0/18",
+      "B": "110.217.128.0/19",
+      "C": "110.217.128.0/20",
+      "D": "110.217.128.0/21"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "四段依次覆盖第三组的 128–131、132–135、136–139 和 140–143。连续且起点与 16 的边界对齐，可去掉两位前缀得到 /20。",
+    "conceptId": "cidr",
+    "source": {
+      "date": "2018-05",
+      "number": "56",
+      "url": "https://www.ruankaoba.com/paper/paperId/3ad2caf18050b5cbecf9bd95ad5e8099/chiefId/bd9949b4af9b0b6bec2f2c1903804c7e"
+    },
+    "number": 7,
+    "group": "CIDR、路由聚合与最长前缀"
+  },
+  {
+    "id": "net-5627f24aa195-52",
+    "type": "single",
+    "stem": "要用单个 CIDR 前缀覆盖 202.145.27.0/24、29.0/24、31.0/24 与 33.0/24（均以 202.145 开头），可选的最具体超网是什么？",
+    "options": {
+      "A": "202.145.27.0/20",
+      "B": "202.145.0.0/20",
+      "C": "202.145.0.0/18",
+      "D": "202.145.32.0/19"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "第三八位组 27 与 33 的共同二进制前缀只有两位。加前两个字节共 18 位，所以最具体的覆盖块为 202.145.0.0/18，会额外包含一些地址。",
+    "conceptId": "cidr",
+    "source": {
+      "date": "2020-11",
+      "number": "52-54",
+      "url": "https://www.ruankaoba.com/paper/paperId/005d25b988db9e2fb739f129b04ed209/chiefId/5627f24aa19549b3438f55f82e392040",
+      "part": 52
+    },
+    "number": 8,
+    "group": "CIDR、路由聚合与最长前缀"
+  },
+  {
+    "id": "net-1a73ba1d5d23-53",
+    "type": "single",
+    "stem": "VLSM 规划中，最大的局域网需容纳 200 个主机，最小的需容纳 20 个。每网均使用刚好满足容量的常规广播型子网，最长的前缀几位？",
+    "options": {
+      "A": "24",
+      "B": "25",
+      "C": "26",
+      "D": "27"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "20 台需要 5 个主机位，2⁵−2=30 足够，/28 只能给 14 台。最大网的 /24 前缀更短，不影响最长前缀判断。",
+    "conceptId": "address-plan",
+    "source": {
+      "date": "2021-11",
+      "number": "53-54",
+      "url": "https://www.ruankaoba.com/paper/paperId/0de4e5419c5c105253fcddcab1db7861/chiefId/1a73ba1d5d23f9d3e1d88b56fd6ba701",
+      "part": 53
+    },
+    "number": 9,
+    "group": "VLSM 地址规划"
+  },
+  {
+    "id": "net-d8e5342e73e9-1",
+    "type": "case",
+    "source": {
+      "date": "2022-05",
+      "number": "1-4",
+      "url": "https://www.ruankaoba.com/paper/paperId/bf55070219aa77922dfdf86a24ce16d1/chiefId/d8e5342e73e98ed426ce28d811286e76",
+      "part": 1
+    },
+    "conceptId": "address-plan",
+    "stem": "分支机构只能从 10.11.230.0/24 中为四个部门分配互联网接入子网。两个部门的网络号已固定。请补齐四个缺项，保证每段容量达标且互不重叠。",
+    "material": {
+      "headers": [
+        "部门",
+        "需要主机数",
+        "网络号",
+        "子网掩码"
+      ],
+      "rows": [
+        [
+          "营销",
+          "110",
+          "待填写",
+          "255.255.255.128"
+        ],
+        [
+          "市场",
+          "50",
+          "10.11.230.128",
+          "待填写"
+        ],
+        [
+          "生产",
+          "25",
+          "待填写",
+          "255.255.255.224"
+        ],
+        [
+          "人事",
+          "10",
+          "10.11.230.208",
+          "待填写"
+        ]
+      ]
+    },
+    "prompts": [
+      "填入营销和生产两个子网的网络号，以及市场和人事的掩码。",
+      "用每段的地址区间说明为什么生产子网不能从 .192 开始。"
+    ],
+    "explanationSupplement": "营销为 10.11.230.0/25，地址 .0–.127。市场掩码为 255.255.255.192（/26），地址 .128–.191。人事掩码为 255.255.255.240（/28），区间 .208–.223。生产的 /27 若从 .192 开始会覆盖 .192–.223，与人事重叠，因此分配 10.11.230.224/27，区间 .224–.255，可为 25 台主机提供足够地址。",
+    "number": 10,
+    "group": "VLSM 地址规划"
+  },
+  {
+    "id": "net-de0bc2f56b12",
+    "type": "single",
+    "stem": "四个部门需要容纳 4、10、12、15 台主机。下列组合中，哪一个给出了按前缀边界对齐的网络地址，并可容纳 4 台主机？",
+    "options": {
+      "A": "192.168.28.10/29",
+      "B": "192.168.28.20/28",
+      "C": "192.168.27.30/27",
+      "D": "192.168.27.40/29"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "/29 块长为 8，.40 是 8 的倍数，主机地址为 .41 至 .46，足以容纳 4 台。其余候选地址的主机位没有全部置零。",
+    "conceptId": "address-plan",
+    "source": {
+      "date": "2022-11",
+      "number": "52-54",
+      "url": "https://www.ruankaoba.com/paper/paperId/a000deecc334f441cbb3e8c30d3c412e/chiefId/de0bc2f56b12eaa5bdb9a97ddc1f0d69",
+      "referenceAnswer": [
+        "D",
+        "D",
+        "A"
+      ]
+    },
+    "number": 11,
+    "group": "VLSM 地址规划"
+  },
+  {
+    "id": "net-4302f669af50",
+    "type": "single",
+    "stem": "路由器要匹配目的地址 220.112.179.92。四条表项掩码均为 /22，哪一条的前缀部分能够匹配？",
+    "options": {
+      "A": "220.112.145.32/22",
+      "B": "220.112.145.64/22",
+      "C": "220.112.147.64/22",
+      "D": "220.112.177.64/22"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "把每个值按 /22 掩码取前缀，前三项都归到 220.112.144.0/22，末项归到 220.112.176.0/22，覆盖第三组 176–179。",
+    "conceptId": "forwarding",
+    "source": {
+      "date": "2016-11",
+      "number": "52",
+      "url": "https://www.ruankaoba.com/paper/paperId/8d9aa1dc53dd876d271892d5cad59abb/chiefId/4302f669af5049ff56fa0bba3af59df2"
+    },
+    "number": 12,
+    "group": "IP 数据报的发送与转发"
+  },
+  {
+    "id": "net-3170fc8f6817",
+    "type": "single",
+    "stem": "路由器何时采用可用的 IPv4 默认路由？",
+    "options": {
+      "A": "访问本地 Web 服务时总是使用",
+      "B": "查找目的地址时未命中任何更具体的可用前缀",
+      "C": "整张路由表没有任何动态路由时才使用",
+      "D": "只在目的恰好是运营商网关地址时使用"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "/0 匹配所有 IPv4 地址，但更具体的匹配优先。是否来自动态协议与默认路由的匹配条件无关。",
+    "conceptId": "static-routing",
+    "source": {
+      "date": "2015-05",
+      "number": "18",
+      "url": "https://www.ruankaoba.com/paper/paperId/3383668b566cb281d72aa3c74409fd3e/chiefId/3170fc8f68176e360ec1cc75f5b5bc77"
+    },
+    "number": 13,
+    "group": "静态路由、默认路由与环路"
+  },
+  {
+    "id": "net-4315a981138f-2",
+    "type": "case",
+    "source": {
+      "date": "2022-05",
+      "number": "4-5",
+      "url": "https://www.ruankaoba.com/paper/paperId/bf55070219aa77922dfdf86a24ce16d1/chiefId/4315a981138fa999990ed97e5552d6cc",
+      "part": 2
+    },
+    "conceptId": "static-routing",
+    "stem": "路由器 RA 经其主接口到路由器 RB，RA 的主接口地址为 10.1.1.1/24，RB 的直连地址为 10.1.1.2/24。目的网段 192.168.100.0/24 挂在 RB 后。另有两条备用接口，优先级分别为 30 和 20，切换等待均设为 10 秒。",
+    "prompts": [
+      "写出 RA 到目的网段的静态路由所需的目的前缀和下一跳。",
+      "主接口故障时，按给定接口优先级应先尝试哪个备份？需要再核对什么才能确认业务恢复？"
+    ],
+    "explanationSupplement": "目的前缀为 192.168.100.0/24，主线路下一跳为同链路的 10.1.1.2。故障触发切换时先尝试优先级 30 的可用备用接口；接口恢复承载并不自动确保 IP 可达，要检查备用下一跳、回程路径和故障检测是否同步，最后验证双向业务。",
+    "number": 14,
+    "group": "静态路由、默认路由与环路"
+  },
+  {
+    "id": "net-bc08ab9e6e80-3",
+    "type": "case",
+    "source": {
+      "date": "2022-05",
+      "number": "3-5",
+      "url": "https://www.ruankaoba.com/paper/paperId/bf55070219aa77922dfdf86a24ce16d1/chiefId/bc08ab9e6e80eff5a227c8cef79048af",
+      "part": 3
+    },
+    "conceptId": "static-routing",
+    "stem": "分公司经 ISP1、ISP2 接入总部，也有 5G 应急出口。语音和视频以 ISP1 为主、ISP2 为备，FTP 与 HTTP 以 ISP2 为主、ISP1 为备。",
+    "material": {
+      "headers": [
+        "业务",
+        "主链路",
+        "备用链路"
+      ],
+      "rows": [
+        [
+          "语音、视频",
+          "ISP1",
+          "ISP2"
+        ],
+        [
+          "FTP、HTTP",
+          "ISP2",
+          "ISP1"
+        ]
+      ]
+    },
+    "prompts": [
+      "主链路接口仍显示在线而业务已不通。仅依赖接口状态会漏掉什么故障？",
+      "可如何结合 ICMP 探测和主备路由完成切换？探测目标与出接口应满足什么条件？"
+    ],
+    "explanationSupplement": "接口在线只证明本地链路还活着，不能发现远端故障。为每条路径选择能代表该路径可用性的远端目标，绑定相应的出口或下一跳，并将 ICMP 探测状态与主备路由联动；主路径持续不可达时撤用主路由，走可用备份。应检查探测报文没有绕到另一出口，配置合适的故障和恢复阈值，并验证回程和业务类型分类。",
+    "number": 15,
+    "group": "静态路由、默认路由与环路"
+  },
+  {
+    "id": "net-fbd9d00406ef",
+    "type": "single",
+    "stem": "下列路由协议中，哪个版本的更新不携带掩码，以历史地址类别推断前缀？",
+    "options": {
+      "A": "RIPv1",
+      "B": "OSPF",
+      "C": "IS-IS",
+      "D": "BGP"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "RIPv1 是有类距离向量协议。RIPv2 能随路由携带掩码，另外三个选项也支持现代前缀路由。",
+    "conceptId": "routing-scope",
+    "source": {
+      "date": "2022-05",
+      "number": "23",
+      "url": "https://www.ruankaoba.com/paper/paperId/865df990b9eb271cf9949561c58d19b7/chiefId/fbd9d00406ef484fdb2adfa01a16f0fc"
+    },
+    "number": 16,
+    "group": "自治系统与路由协议分类"
+  },
+  {
+    "id": "net-e37882025615",
+    "type": "case",
+    "source": {
+      "date": "2022-11",
+      "number": "3-5",
+      "url": "https://www.ruankaoba.com/paper/paperId/a8639e71f5e685fa07ddabb8a4529ec4/chiefId/e37882025615eedfe18bbc20a431e068"
+    },
+    "conceptId": "routing-scope",
+    "stem": "分公司以 RIPv2 发布内部路由，总部以 OSPF 分发总部网络的可达信息。各网段与连接见图。要求分公司只发布技术部门的直连网段，总部只发布办公和生产的前缀。",
+    "figure": {
+      "asset": "assets/network/routing-domains.svg",
+      "alt": "分公司 R1、R2 之间连接 192.168.12.0/24，R1 为 .1。R1 下连技术网段 10.2.0.0/29、10.2.0.8/29、10.2.0.16/29、10.2.0.32/29 和外包 10.3.0.0/24。R2 与总部 R3 连接 192.168.23.0/24，R3 下连办公 10.1.0.0/24、生产 10.5.0.0/24 和财务 10.9.0.0/24。",
+      "caption": "从左到右跟踪 RIPv2 和 OSPF 通告范围。"
+    },
+    "prompts": [
+      "分别说明 RIP 与 OSPF 如何传递信息、计算路径和度量成本。",
+      "若 R1 在跨有类网络边界时启用自动汇总，R2 收到的 10.0.0.0/8 是怎样生成的？关闭自动汇总后，哪些技术部门前缀应仍由 R2 学到？",
+      "R3 应允许发布哪两个总部前缀？如果业务还要求严格隔离财务网，为什么需要同时检查其他可达路径和访问控制？"
+    ],
+    "explanationSupplement": "RIP 向邻居通告距离向量，以跳数选路。OSPF 泛洪链路状态，各路由器按累计成本计算 SPF。分公司路由在跨历史类别边界自动汇总时，可用 10.0.0.0/8 表示相关 10 网路由；关闭汇总、并过滤外包前缀后，应看到经 192.168.12.1 学到的 10.2.0.0/29、10.2.0.8/29、10.2.0.16/29 和 10.2.0.32/29。R3 放行 10.1.0.0/24 与 10.5.0.0/24。另有汇总、默认路由或其他出口时可能仍有可达性，应结合访问控制验证隔离。",
+    "number": 17,
+    "group": "自治系统与路由协议分类"
+  },
+  {
+    "id": "net-933ff8ade9d9-23",
+    "type": "single",
+    "stem": "RIP 比较到达同一目的网络的候选路线时，用哪个量作为基本度量？",
+    "options": {
+      "A": "跳数",
+      "B": "链路带宽",
+      "C": "链路负载",
+      "D": "传播时延"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "RIP 只衡量经过的跳数，15 跳可达，16 表示不可达。较少跳不一定意味着较短物理时延。",
+    "conceptId": "rip",
+    "source": {
+      "date": "2022-11",
+      "number": "23-24",
+      "url": "https://www.ruankaoba.com/paper/paperId/a000deecc334f441cbb3e8c30d3c412e/chiefId/933ff8ade9d9d2b03a9c7fd18b7f7a38",
+      "part": 23
+    },
+    "number": 18,
+    "group": "RIP 距离向量路由"
+  },
+  {
+    "id": "net-933ff8ade9d9-24",
+    "type": "single",
+    "stem": "在使用常见 IP 组播方式发送更新时，RIPv2 使用哪个组播地址？",
+    "options": {
+      "A": "224.0.0.5",
+      "B": "224.0.0.6",
+      "C": "224.0.0.9",
+      "D": "224.0.0.10"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "RIPv2 的组播组为 224.0.0.9。224.0.0.5 和 224.0.0.6 用于 OSPF 的相关路由器组。",
+    "conceptId": "rip",
+    "source": {
+      "date": "2022-11",
+      "number": "23-24",
+      "url": "https://www.ruankaoba.com/paper/paperId/a000deecc334f441cbb3e8c30d3c412e/chiefId/933ff8ade9d9d2b03a9c7fd18b7f7a38",
+      "part": 24
+    },
+    "number": 19,
+    "group": "RIP 距离向量路由"
+  },
+  {
+    "id": "net-197bec97a3db-25",
+    "type": "single",
+    "stem": "一条距离向量路由从某接口学到，更新时不把它再通告回该接口。这个规则叫什么？",
+    "options": {
+      "A": "毒性逆转",
+      "B": "定期全表通告",
+      "C": "水平分割",
+      "D": "等价负载分担"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "水平分割不沿学习方向重新通告；毒性逆转是在该方向显式发送不可达度量。",
+    "conceptId": "rip",
+    "source": {
+      "date": "2017-05",
+      "number": "25-26",
+      "url": "https://www.ruankaoba.com/paper/paperId/2b906e76391a7d7bd05df9af6a5b2337/chiefId/197bec97a3dbdfa23e146b9b119bce61",
+      "part": 25
+    },
+    "number": 20,
+    "group": "RIP 距离向量路由"
+  },
+  {
+    "id": "net-190aca245b0b",
+    "type": "single",
+    "stem": "下列哪个事件最符合 OSPF 及时向区域内传播新的链路状态的触发条件？",
+    "options": {
+      "A": "所有路由器必须等固定 30 秒",
+      "B": "固定 60 秒定时到期才开始",
+      "C": "只有邻居显式索要时才可以传播",
+      "D": "本地链路状态发生需要通告的变化"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "OSPF 能在状态变化后触发 LSA 泛洪，也有刷新等机制。Hello 周期与状态变化的 LSA 刷新不是同一条定时规则。",
+    "conceptId": "ospf",
+    "source": {
+      "date": "2021-11",
+      "number": "19",
+      "url": "https://www.ruankaoba.com/paper/paperId/0de4e5419c5c105253fcddcab1db7861/chiefId/190aca245b0b8a01bbb7b52a21c2bad0"
+    },
+    "number": 21,
+    "group": "OSPF 链路状态路由"
+  },
+  {
+    "id": "net-95e76a8f086f",
+    "type": "single",
+    "stem": "同一 OSPF 广播网段首次选举，四台路由器均在选举前可互见，且没有已任职的 DR 或 BDR。A、B、C、D 的优先级依次为 2、1、1、0，Router ID 依次为 192.168.1.1、192.168.2.1、192.168.3.1、192.168.4.1。谁成为 BDR？",
+    "options": {
+      "A": "A",
+      "B": "B",
+      "C": "C",
+      "D": "D"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "A 的优先级最高，成为 DR。其余有资格的候选 B、C 同为优先级 1，C 的 Router ID 更大。D 的优先级为 0，没有参选资格。",
+    "conceptId": "ospf",
+    "source": {
+      "date": "2022-11",
+      "number": "47",
+      "url": "https://www.ruankaoba.com/paper/paperId/a000deecc334f441cbb3e8c30d3c412e/chiefId/95e76a8f086fb848be7395dd027a31ce",
+      "referenceAnswer": "C"
+    },
+    "number": 22,
+    "group": "OSPF 链路状态路由"
+  },
+  {
+    "id": "net-e4d5f9c7506f",
+    "type": "single",
+    "stem": "查看下表的 OSPF 路由摘要，合计显示了多少条到 OSPF 内部网络的路由？",
+    "options": {
+      "A": "0 条",
+      "B": "3 条",
+      "C": "4 条",
+      "D": "1 条"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "前三行列在区域网络路由中，包含 Transit 和 Stub 两类，共 3 条。10.0.0.0/8 是 ASE 外部路由，不属于区域内的网络记录。",
+    "conceptId": "ospf",
+    "source": {
+      "date": "2022-11",
+      "number": "58",
+      "url": "https://www.ruankaoba.com/paper/paperId/a000deecc334f441cbb3e8c30d3c412e/chiefId/e4d5f9c7506ffd2286a6481ae7e9c915",
+      "referenceAnswer": "B"
+    },
+    "material": {
+      "headers": [
+        "目的前缀",
+        "类型",
+        "区域或来源"
+      ],
+      "rows": [
+        [
+          "10.12.12.0/24",
+          "Transit",
+          "0.0.0.1"
+        ],
+        [
+          "10.13.13.0/24",
+          "Stub",
+          "0.0.0.0"
+        ],
+        [
+          "10.11.11.0/24",
+          "Transit",
+          "0.0.0.1"
+        ],
+        [
+          "10.0.0.0/8",
+          "ASE Type 2",
+          "自治系统外部"
+        ]
+      ]
+    },
+    "number": 23,
+    "group": "OSPF 链路状态路由"
+  },
+  {
+    "id": "net-cfbf740b23c3",
+    "type": "single",
+    "stem": "某 BGP 路由器要识别前缀是否已经通告过自己所在的自治系统，应检查哪项路径属性？",
+    "options": {
+      "A": "ORIGIN",
+      "B": "AS_PATH",
+      "C": "NEXT_HOP",
+      "D": "COMMUNITY"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "AS_PATH 记录通告遍历过的 AS。若路径包含本 AS，一般拒绝该通告，防止域间回路。",
+    "conceptId": "bgp",
+    "source": {
+      "date": "2022-05",
+      "number": "26",
+      "url": "https://www.ruankaoba.com/paper/paperId/865df990b9eb271cf9949561c58d19b7/chiefId/cfbf740b23c3bf8fd1ea9a825a88968e"
+    },
+    "number": 24,
+    "group": "BGP 域间路由"
+  },
+  {
+    "id": "net-896e74fadd35",
+    "type": "single",
+    "stem": "关于 BGP 的基本工作方式，哪项描述不成立？",
+    "options": {
+      "A": "用于管理域之间的路由交换",
+      "B": "对等体可以用 TCP 179 建立传输连接",
+      "C": "KEEPALIVE 用于维护邻居会话",
+      "D": "BGP 完全不支持聚合前缀"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "BGP 路由以可达前缀为单位，可以按策略聚合。其他选项分别描述其领域、传输连接与会话维持。",
+    "conceptId": "bgp",
+    "source": {
+      "date": "2021-11",
+      "number": "27",
+      "url": "https://www.ruankaoba.com/paper/paperId/0de4e5419c5c105253fcddcab1db7861/chiefId/896e74fadd355012f6321dba706ccb41"
+    },
+    "number": 25,
+    "group": "BGP 域间路由"
+  },
+  {
+    "id": "net-6904cc2e9137",
+    "type": "single",
+    "stem": "IPv4 基本首部没有可选字段。此时 IHL 字段按协议编码应填多少？",
+    "options": {
+      "A": "5",
+      "B": "20",
+      "C": "32",
+      "D": "128"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "IHL 的单位是 4 B，也就是 32 位字。最短首部为 20 B，所以 IHL=20÷4=5。",
+    "conceptId": "ipv4-header",
+    "source": {
+      "date": "2018-11",
+      "number": "65",
+      "url": "https://www.ruankaoba.com/paper/paperId/06ec1c6e54cacf48884e0e08bf845779/chiefId/6904cc2e9137829e1d5d7cbf914ec418"
+    },
+    "number": 26,
+    "group": "IPv4 首部与分片"
+  },
+  {
+    "id": "net-81b2232d9bc8-24",
+    "type": "single",
+    "stem": "一个首部为 20 B、总长度为 3000 B 的 IPv4 数据报要通过 MTU 1500 B 的链路。允许分片并尽量填满每片，最少需要几片？",
+    "options": {
+      "A": "2",
+      "B": "3",
+      "C": "4",
+      "D": "5"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "原载荷是 2980 B，而单片最多装 1480 B。两片只覆盖 2960 B，还剩 20 B，因此需要三片。",
+    "conceptId": "ipv4-header",
+    "source": {
+      "date": "2021-05",
+      "number": "24-25",
+      "url": "https://www.ruankaoba.com/paper/paperId/b47f9cf80bb236dddd457b09af75ef99/chiefId/81b2232d9bc8b9af6115f1a9deb08ab3",
+      "part": 24
+    },
+    "number": 27,
+    "group": "IPv4 首部与分片"
+  },
+  {
+    "id": "net-81b2232d9bc8-25",
+    "type": "single",
+    "stem": "对总长 3000 B、首部 20 B 的 IPv4 报文，按 MTU 1500 B 做最少片分片。首两片净荷都尽量装满时，末片头写入的片偏移是多少？",
+    "options": {
+      "A": "370",
+      "B": "740",
+      "C": "1480",
+      "D": "2960"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "前两片各承载 1480 B。末片起点相对于原数据起点为 2960 B，按 8 B 编码为 370。",
+    "conceptId": "ipv4-header",
+    "source": {
+      "date": "2021-05",
+      "number": "24-25",
+      "url": "https://www.ruankaoba.com/paper/paperId/b47f9cf80bb236dddd457b09af75ef99/chiefId/81b2232d9bc8b9af6115f1a9deb08ab3",
+      "part": 25
+    },
+    "number": 28,
+    "group": "IPv4 首部与分片"
+  },
+  {
+    "id": "net-c73d0207452b",
+    "type": "single",
+    "stem": "普通 IPv4 单播数据报经过路由器时 TTL 降为零，且允许产生 ICMP 差错报告。路由器应怎样处理？",
+    "options": {
+      "A": "转发原包，并同时发出差错通知",
+      "B": "丢弃原包，并向源地址发出超时消息",
+      "C": "在原包中标记后继续转发",
+      "D": "丢弃原包，并在所有情况下保持沉默"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "到期的数据报不能继续转发。满足发送条件时，向原源地址报告 ICMP Time Exceeded。",
+    "conceptId": "icmp",
+    "source": {
+      "date": "2022-11",
+      "number": "20",
+      "url": "https://www.ruankaoba.com/paper/paperId/a000deecc334f441cbb3e8c30d3c412e/chiefId/c73d0207452b3d5bbb4996ff0d222bf1"
+    },
+    "number": 29,
+    "group": "ICMP、ping 与路径探测"
+  },
+  {
+    "id": "net-7f664ee5cdab",
+    "type": "single",
+    "stem": "IPv4 的 ICMP 消息在网络上传送时，直接被封装在哪种协议数据单元中？",
+    "options": {
+      "A": "以太帧的净荷，跳过 IP 首部",
+      "B": "IP 数据报",
+      "C": "UDP 数据报",
+      "D": "TCP 报文段"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "ICMP 直接由 IP 承载，IPv4 的 Protocol 字段用 1 来标识 ICMP，不经过 TCP 或 UDP。",
+    "conceptId": "icmp",
+    "source": {
+      "date": "2021-05",
+      "number": "20",
+      "url": "https://www.ruankaoba.com/paper/paperId/b47f9cf80bb236dddd457b09af75ef99/chiefId/7f664ee5cdab3db94c37b00bebccf18b"
+    },
+    "number": 30,
+    "group": "ICMP、ping 与路径探测"
+  },
+  {
+    "id": "net-093634410148",
+    "type": "single",
+    "stem": "根据 RFC 1918 的 IPv4 私有地址范围，以下哪一项属于私有网络？",
+    "options": {
+      "A": "10.10.1.10",
+      "B": "172.0.16.248",
+      "C": "172.15.32.4",
+      "D": "192.186.2.254"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "三个私有块为 10/8、172.16/12、192.168/16。只有 10.10.1.10 在其中，172.15 和 172.0 均不在要求的第二八位组 16–31 内。",
+    "conceptId": "nat-vpn",
+    "source": {
+      "date": "2022-05",
+      "number": "54",
+      "url": "https://www.ruankaoba.com/paper/paperId/865df990b9eb271cf9949561c58d19b7/chiefId/09363441014841e06f8b8c4405664b5a"
+    },
+    "number": 31,
+    "group": "私有地址、VPN 与 NAT"
+  },
+  {
+    "id": "net-b9adf4d25579-41",
+    "type": "single",
+    "stem": "一台内部服务地址为 10.0.10.2，对外公布 113.201.123.14。外部客户端访问公网地址时，边界设备要把请求交给内部服务器，应应用哪种转换？",
+    "options": {
+      "A": "源 NAT",
+      "B": "一对一源 NAT",
+      "C": "一对一目的 NAT",
+      "D": "原样转发"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "从公网进入的请求包应将目的地址改为内部地址，属于目的 NAT。回包需用对应映射恢复为公开的源地址。",
+    "conceptId": "nat-vpn",
+    "source": {
+      "date": "2022-11",
+      "number": "41-42",
+      "url": "https://www.ruankaoba.com/paper/paperId/a000deecc334f441cbb3e8c30d3c412e/chiefId/b9adf4d25579762fd75149c60c08c6ef",
+      "part": 41
+    },
+    "number": 32,
+    "group": "私有地址、VPN 与 NAT"
+  },
+  {
+    "id": "net-b9adf4d25579-42",
+    "type": "single",
+    "stem": "内部服务位于 10.0.10.2，对公网公布 113.201.123.14。需要允许任意外部访问方命中入站 DNAT 规则。规则的匹配源地址应填什么？",
+    "options": {
+      "A": "任意来源",
+      "B": "10.0.10.2",
+      "C": "192.168.0.1",
+      "D": "113.201.123.14"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "请求发起者是外部客户端，匹配源地址应为任意。公网服务地址写在入站目的匹配条件中，转换后的目的才是内网服务地址。",
+    "conceptId": "nat-vpn",
+    "source": {
+      "date": "2022-11",
+      "number": "41-42",
+      "url": "https://www.ruankaoba.com/paper/paperId/a000deecc334f441cbb3e8c30d3c412e/chiefId/b9adf4d25579762fd75149c60c08c6ef",
+      "referenceAnswer": "A",
+      "part": 42
+    },
+    "number": 33,
+    "group": "私有地址、VPN 与 NAT"
+  }
+]

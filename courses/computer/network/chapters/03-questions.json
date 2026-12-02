@@ -1,0 +1,698 @@
+[
+  {
+    "id": "net-443e63ba061b-67",
+    "type": "single",
+    "stem": "网桥读取 MAC 地址判断出口端口。进入其链路层转发逻辑的数据单位是什么？",
+    "options": {
+      "A": "帧",
+      "B": "网络层分组",
+      "C": "运输层字节流",
+      "D": "ATM 信元"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "网桥和交换机在链路层查看帧首部，然后按 MAC 地址转发。网络层分组可封装在帧的净荷中。",
+    "conceptId": "link-basics",
+    "source": {
+      "date": "2004-11",
+      "number": "66-70",
+      "url": "https://www.ruankaoba.com/paper/paperId/d90ac682450b9809ee49f42535b1488e/chiefId/443e63ba061be75449f3e40b125fa340",
+      "part": 67
+    },
+    "number": 1,
+    "group": "数据链路层的职责"
+  },
+  {
+    "id": "net-429c9bfe23d3",
+    "type": "single",
+    "stem": "普通以太网，未启用巨型帧。帧所能承载的网络层数据报长度上限通常是多少？",
+    "options": {
+      "A": "46 B",
+      "B": "64 B",
+      "C": "1500 B",
+      "D": "1518 B"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "常见以太网 MTU 是 1500 B。1518 B 包括标准以太网 MAC 首部和 FCS，不等于可装载的网络层长度。",
+    "conceptId": "frames",
+    "source": {
+      "date": "2006-11",
+      "number": "57",
+      "url": "https://www.ruankaoba.com/paper/paperId/76982b3a7b431d49f72cab12a00904c5/chiefId/429c9bfe23d3ca0df0dc371f0cbbd6d1"
+    },
+    "number": 2,
+    "group": "封装成帧与透明传输"
+  },
+  {
+    "id": "net-b85923032e9d",
+    "type": "single",
+    "stem": "用生成多项式 x⁵+x³+1 对数据 10101110 生成 CRC，并用生成多项式的阶数规定余数位数。应附加什么？",
+    "options": {
+      "A": "01000",
+      "B": "01001",
+      "C": "1001",
+      "D": "1000"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "对应除数为 101001。将数据末尾补五个 0，模 2 长除得余数 1000，补齐为 5 位 01000。",
+    "conceptId": "crc",
+    "source": {
+      "date": "2019-11",
+      "number": "16",
+      "url": "https://www.ruankaoba.com/paper/paperId/bb1caddf5c330b7f749d5c1172c1e60f/chiefId/b85923032e9d3f4796954f71144fd97d"
+    },
+    "number": 3,
+    "group": "奇偶校验与 CRC"
+  },
+  {
+    "id": "net-c2fa24733829-30",
+    "type": "single",
+    "stem": "在卫星链路上传送 4000 bit 的帧，发送速率为 64 kb/s，单程传播需 270 ms。使用停等且忽略确认帧发送及处理时间，最大链路利用率最接近多少？",
+    "options": {
+      "A": "10.4%",
+      "B": "11.6%",
+      "C": "18.8%",
+      "D": "23.1%"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "一帧发送 62.5 ms，周期约 62.5+2×270=602.5 ms，有效利用率 62.5/602.5≈10.4%。",
+    "conceptId": "stop-and-wait",
+    "source": {
+      "date": "2004-11",
+      "number": "30-31",
+      "url": "https://www.ruankaoba.com/paper/paperId/d90ac682450b9809ee49f42535b1488e/chiefId/c2fa247338298daa91b3e38a81fbd69d",
+      "part": 30
+    },
+    "number": 4,
+    "group": "可靠传输与停止等待"
+  },
+  {
+    "id": "net-8fc33454b4d9",
+    "type": "single",
+    "stem": "GBN 帧序号字段使用 7 位且接收窗口为 1。发送窗口不可超过多少帧？",
+    "options": {
+      "A": "7",
+      "B": "8",
+      "C": "127",
+      "D": "128"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "编号空间有 2⁷=128 个值。GBN 为区分旧帧和序号环绕后的新帧，最多用 2⁷−1=127 作为发送窗口。",
+    "conceptId": "go-back-n",
+    "source": {
+      "date": "2005-11",
+      "number": "17",
+      "url": "https://www.ruankaoba.com/paper/paperId/706d31c33d4c376c5b02fdb61262742a/chiefId/8fc33454b4d933b22a38cbfe121dcb58"
+    },
+    "number": 5,
+    "group": "回退 N 帧协议 GBN"
+  },
+  {
+    "id": "net-c2fa24733829-31",
+    "type": "single",
+    "stem": "同一卫星链路的帧长为 4000 bit、速率 64 kb/s、单程传播 270 ms。忽略 ACK 的发送时间，若 GBN 发送窗口为 8，理想链路利用率最接近多少？",
+    "options": {
+      "A": "41.6%",
+      "B": "46.4%",
+      "C": "75.2%",
+      "D": "83.2%"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "每轮可连续发送 8 帧，忙碌时间为 8×62.5=500 ms。相对 602.5 ms 的周期约为 83.0%，最接近 83.2%。",
+    "conceptId": "go-back-n",
+    "source": {
+      "date": "2004-11",
+      "number": "30-31",
+      "url": "https://www.ruankaoba.com/paper/paperId/d90ac682450b9809ee49f42535b1488e/chiefId/c2fa247338298daa91b3e38a81fbd69d",
+      "part": 31
+    },
+    "number": 6,
+    "group": "回退 N 帧协议 GBN"
+  },
+  {
+    "id": "net-1dea3efb4813",
+    "type": "single",
+    "stem": "采用选择重传 ARQ，帧编号占 K 位，收发窗口大小相同。单侧窗口最大是多少？",
+    "options": {
+      "A": "2^K",
+      "B": "2^(K−1)",
+      "C": "2^K−1",
+      "D": "K−1"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "接收端必须能区分旧帧重发和新一轮编号。对称收发窗口之和不能超过 2^K，所以单侧不超过一半。",
+    "conceptId": "selective-repeat",
+    "source": {
+      "date": "2009-11",
+      "number": "21",
+      "url": "https://www.ruankaoba.com/paper/paperId/cf1a12b2f61f5308b8191fc4d7846668/chiefId/1dea3efb48137ff06fe9c1d4cae49b29"
+    },
+    "number": 7,
+    "group": "选择重传协议 SR"
+  },
+  {
+    "id": "net-381b6a33ec62",
+    "type": "single",
+    "stem": "PPP 已连接的两端要先建立并协商数据链路选项。LCP 在其中承担哪一项职责？",
+    "options": {
+      "A": "解析 IP 地址",
+      "B": "选择网络层封装的目的端口",
+      "C": "把分组转换成信元",
+      "D": "建立和配置点对点数据链路"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "LCP 协商并管理链路控制参数。各网络层协议的参数由相应 NCP 处理。",
+    "conceptId": "ppp",
+    "source": {
+      "date": "2016-11",
+      "number": "12",
+      "url": "https://www.ruankaoba.com/paper/paperId/8d9aa1dc53dd876d271892d5cad59abb/chiefId/381b6a33ec626b9cfde44167a6475375"
+    },
+    "number": 8,
+    "group": "点对点协议 PPP"
+  },
+  {
+    "id": "net-69d153e32b45",
+    "type": "single",
+    "stem": "下列哪一条关于 PPP 的描述不成立？",
+    "options": {
+      "A": "能协商建立数据链路",
+      "B": "可协商承载某种网络层协议所需的参数",
+      "C": "载荷只能是 IPv4",
+      "D": "能检查收到的帧是否出现可检测差错"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "PPP 的 Protocol 字段用于区别上层或控制协议，可封装 IPv4、IPv6 等。FCS 负责检错，LCP 负责链路协商。",
+    "conceptId": "ppp",
+    "source": {
+      "date": "2014-11",
+      "number": "19",
+      "url": "https://www.ruankaoba.com/paper/paperId/33fc7651b1f2b1df08e638a30d17f38a/chiefId/69d153e32b45e4d7462dd3c2e475e7ce"
+    },
+    "number": 9,
+    "group": "点对点协议 PPP"
+  },
+  {
+    "id": "net-578643c904a7",
+    "type": "single",
+    "stem": "5 条 64 kb/s 子信道按统计时分复用，平均负载均为 90%。若主线路的额外开销占总容量的 4%，平均需要多少主线路容量？",
+    "options": {
+      "A": "128 kb/s",
+      "B": "248 kb/s",
+      "C": "300 kb/s",
+      "D": "320 kb/s"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "净业务量为 5×64×0.9=288 kb/s。容量有 96% 用于业务，因此至少需要 288÷0.96=300 kb/s。",
+    "conceptId": "multiplex",
+    "source": {
+      "date": "2017-11",
+      "number": "17",
+      "url": "https://www.ruankaoba.com/paper/paperId/aae1c0acc08b9273da6bba1b418cafe7/chiefId/578643c904a7a5a30d9ff130d3ae2805"
+    },
+    "number": 10,
+    "group": "媒体接入与静态信道划分"
+  },
+  {
+    "id": "net-ec462ce0b2b8-12",
+    "type": "single",
+    "stem": "8 路模拟信号最高频率为 16 kHz。按常规低通采样、不用带通欠采样，每个采样占 1 B，由 8 份采样加 1 bit 同步位组成 TDM 帧。采样率取理论下限时，复用线路需要多大比特率？",
+    "options": {
+      "A": "0.52 Mb/s",
+      "B": "0.65 Mb/s",
+      "C": "1.30 Mb/s",
+      "D": "2.08 Mb/s"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "每路取 32 ksample/s，于是每秒生成 32000 个 TDM 帧。每帧长度 8×8+1=65 bit，总数据率是 2.08 Mb/s。",
+    "conceptId": "multiplex",
+    "source": {
+      "date": "2020-11",
+      "number": "11-12",
+      "url": "https://www.ruankaoba.com/paper/paperId/005d25b988db9e2fb739f129b04ed209/chiefId/ec462ce0b2b8b1308a3e3730d1391222",
+      "part": 12
+    },
+    "number": 11,
+    "group": "媒体接入与静态信道划分"
+  },
+  {
+    "id": "net-4ddd8dcbd2fd",
+    "type": "single",
+    "stem": "SONET 同步光传送要在一条高速线路中承载多个低速流。将多个低速帧字节按固定位置交替装入高速帧属于哪类复用？",
+    "options": {
+      "A": "码分复用",
+      "B": "空分复用",
+      "C": "时分复用",
+      "D": "频分复用"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "低速流的字节按周期在不同时间位置出现，属于同步时分复用。解复用侧依照相同帧结构取回各路数据。",
+    "conceptId": "multiplex",
+    "source": {
+      "date": "2022-11",
+      "number": "18",
+      "url": "https://www.ruankaoba.com/paper/paperId/a000deecc334f441cbb3e8c30d3c412e/chiefId/4ddd8dcbd2fd8027b2c14bad516aef06",
+      "referenceAnswer": "C"
+    },
+    "number": 12,
+    "group": "媒体接入与静态信道划分"
+  },
+  {
+    "id": "net-ae47bf4c4eff",
+    "type": "single",
+    "stem": "与普通的先听后发相比，CSMA/CD 在检测到冲突后能带来什么好处？",
+    "options": {
+      "A": "提前停止无效发送，减少占据共享介质的时间",
+      "B": "彻底消除传播时延引起的碰撞",
+      "C": "让每个站不用退避即可再次发送",
+      "D": "按端口为每个站预留固定带宽"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "冲突发生后立即中止完整帧发送并退避，可以减少无效占用。信号传播时延仍可能让多个站看见同一空闲介质。",
+    "conceptId": "csma-cd",
+    "source": {
+      "date": "2021-11",
+      "number": "62",
+      "url": "https://www.ruankaoba.com/paper/paperId/0de4e5419c5c105253fcddcab1db7861/chiefId/ae47bf4c4effc2afb61a5312305b45ff"
+    },
+    "number": 13,
+    "group": "共享以太网的 CSMA/CD"
+  },
+  {
+    "id": "net-9c7ebe9d2e4a",
+    "type": "single",
+    "stem": "多个以太网站运行 CSMA/CD 时，媒体访问机会按哪种方式取得？",
+    "options": {
+      "A": "依次轮流",
+      "B": "预先定量分配",
+      "C": "通过随机竞争取得",
+      "D": "由集中设备逐一调度"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "站点先感知信道，再争用发送机会。检测到冲突便独立退避并重试，属于随机竞争。",
+    "conceptId": "csma-cd",
+    "source": {
+      "date": "2020-11",
+      "number": "64",
+      "url": "https://www.ruankaoba.com/paper/paperId/005d25b988db9e2fb739f129b04ed209/chiefId/9c7ebe9d2e4a764aa161f54030c5505e"
+    },
+    "number": 14,
+    "group": "共享以太网的 CSMA/CD"
+  },
+  {
+    "id": "net-bc82216ddc5d",
+    "type": "single",
+    "stem": "无线局域网中 A 和 C 互相侦听不到，但都能向 B 发送。CSMA/CA 配合预约机制针对的是哪种现象？",
+    "options": {
+      "A": "物理层编码无同步",
+      "B": "路由表收敛缓慢",
+      "C": "隐藏站在共同接收点产生冲突",
+      "D": "交换机划分广播域后不再转发"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "A 和 C 是彼此的隐藏站。B 的 CTS 可帮助其他能听到 B 的站点延后发送，降低接收处碰撞概率。",
+    "conceptId": "csma-ca",
+    "source": {
+      "date": "2013-05",
+      "number": "66",
+      "url": "https://www.ruankaoba.com/paper/paperId/d1fefc860633e4f55a81f38cbe687ba0/chiefId/bc82216ddc5dc0caa763119e541592e8"
+    },
+    "number": 15,
+    "group": "无线局域网的 CSMA/CA"
+  },
+  {
+    "id": "net-617967b71fa5-1",
+    "type": "case",
+    "source": {
+      "date": "2022-11",
+      "number": "2-4",
+      "url": "https://www.ruankaoba.com/paper/paperId/a8639e71f5e685fa07ddabb8a4529ec4/chiefId/617967b71fa5bdce7fca6e76d38ab861",
+      "part": 1
+    },
+    "conceptId": "csma-ca",
+    "stem": "某校园新部署的无线网络需兼容仍使用 2.4 GHz 的终端。AP 密度上升，同时楼宇汇聚的千兆上联在高峰期已经饱和。已有交换设备支持链路聚合，并有空闲的上联端口。",
+    "prompts": [
+      "如何规划相邻 2.4 GHz AP 的信道，减少重叠和相互争用？",
+      "不替换交换设备时，怎样增加上联的总容量，有什么使用限制？"
+    ],
+    "explanationSupplement": "先按当地允许的信道和实际信道宽度选取互不重叠的信道，常见 20 MHz 规划使用 1、6、11，并依据覆盖与干扰合理复用。可在两端把多条兼容的物理上联配置为链路聚合，分担不同流量。多数负载分担按流散列，单流速率通常仍受单成员链路容量限制。",
+    "number": 16,
+    "group": "无线局域网的 CSMA/CA"
+  },
+  {
+    "id": "net-39f69cc5f9a0",
+    "type": "single",
+    "stem": "核对 IEEE 802.11a 的能力时，哪条描述与该无线物理层不符？",
+    "options": {
+      "A": "标准工作在 2.4 GHz 频段",
+      "B": "采用 OFDM",
+      "C": "标称物理层速率可达 54 Mb/s",
+      "D": "无线局域网可以承载语音和普通数据"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "经典 802.11a 使用 5 GHz 频段，采用 OFDM，物理层标称最高 54 Mb/s。",
+    "conceptId": "csma-ca",
+    "source": {
+      "date": "2022-11",
+      "number": "19",
+      "url": "https://www.ruankaoba.com/paper/paperId/a000deecc334f441cbb3e8c30d3c412e/chiefId/39f69cc5f9a0e24d8523159051f02ce9",
+      "referenceAnswer": "A"
+    },
+    "number": 17,
+    "group": "无线局域网的 CSMA/CA"
+  },
+  {
+    "id": "net-8d4da9a02694",
+    "type": "single",
+    "stem": "同一个 IPv4 数据报经普通路由器从一个以太网转到另一个。假设没有地址转换，比较两跳的地址，哪项成立？",
+    "options": {
+      "A": "源和目的 IP 会换成路由器两侧的地址，两跳 MAC 也会变化",
+      "B": "IP 地址变化，下一跳 MAC 保持不变",
+      "C": "出站帧重写本跳 MAC，端到端源与目的 IP 保持",
+      "D": "两个网络都沿用进入路由器的 MAC 和 IP 首部"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "路由器按出接口和下一跳重建以太网帧。普通转发保留源、目的 IP，仍会调整 TTL 和首部校验和。",
+    "conceptId": "ip-mac-boundary",
+    "source": {
+      "date": "2022-11",
+      "number": "21",
+      "url": "https://www.ruankaoba.com/paper/paperId/a000deecc334f441cbb3e8c30d3c412e/chiefId/8d4da9a02694cb5c83effeeedea5cc1e",
+      "referenceAnswer": "C"
+    },
+    "number": 18,
+    "group": "MAC 与 IP 的寻址范围"
+  },
+  {
+    "id": "net-f6ef9495a874-20",
+    "type": "single",
+    "stem": "IPv4 主机缺少同一广播域中目标 IP 的 MAC 映射。普通 ARP 请求通常怎样发出？",
+    "options": {
+      "A": "以太网广播",
+      "B": "订阅组播地址后发出",
+      "C": "发给目标 IP 的专用组播组",
+      "D": "封装到只指向目标 MAC 的单播帧"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "主机正因为未知目标 MAC 才发送 ARP；在本地用广播到达广播域中的各站点。",
+    "conceptId": "mac-arp",
+    "source": {
+      "date": "2021-11",
+      "number": "20-21",
+      "url": "https://www.ruankaoba.com/paper/paperId/0de4e5419c5c105253fcddcab1db7861/chiefId/f6ef9495a874e19315c43382a6703f61",
+      "part": 20
+    },
+    "number": 19,
+    "group": "ARP 请求、应答与缓存"
+  },
+  {
+    "id": "net-f6ef9495a874-21",
+    "type": "single",
+    "stem": "普通 ARP 请求到达本广播域的目标主机。目标已经从请求里知道请求方的 MAC，通常怎样送出应答？",
+    "options": {
+      "A": "仍对所有节点广播",
+      "B": "交给路由器跨网转发",
+      "C": "向固定组播地址发送",
+      "D": "单播给请求方"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "ARP 请求携带发送者的硬件地址，目标可用该地址构造本地单播应答。",
+    "conceptId": "mac-arp",
+    "source": {
+      "date": "2021-11",
+      "number": "20-21",
+      "url": "https://www.ruankaoba.com/paper/paperId/0de4e5419c5c105253fcddcab1db7861/chiefId/f6ef9495a874e19315c43382a6703f61",
+      "part": 21
+    },
+    "number": 20,
+    "group": "ARP 请求、应答与缓存"
+  },
+  {
+    "id": "net-c76b3ac2aef8-22",
+    "type": "single",
+    "stem": "在普通 IPv4 以太网环境中，ARP 消息最直接地封装在哪种数据单元里？",
+    "options": {
+      "A": "以太网帧",
+      "B": "IPv4 数据报",
+      "C": "TCP 报文段",
+      "D": "UDP 数据报"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "IPv4 的 ARP 报文直接作为以太网帧载荷，可由以太类型区分，不经过 IP 或运输层。",
+    "conceptId": "mac-arp",
+    "source": {
+      "date": "2019-05",
+      "number": "22-24",
+      "url": "https://www.ruankaoba.com/paper/paperId/7f501286976ca82d035595d5c6096bfd/chiefId/c76b3ac2aef8845444e95be13506f6db",
+      "part": 22
+    },
+    "number": 21,
+    "group": "ARP 请求、应答与缓存"
+  },
+  {
+    "id": "net-618565c79424",
+    "type": "single",
+    "stem": "在 Windows 的 ARP 缓存中，要建立 157.55.85.212 与 00-AA-00-62-C6-09 的静态映射，应选哪个参数？",
+    "options": {
+      "A": "arp -a",
+      "B": "arp -g",
+      "C": "arp -v",
+      "D": "arp -s"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "arp -s 接收 IPv4 地址和对应物理地址，用于添加静态条目。-a、-g 和 -v 用于显示缓存。",
+    "conceptId": "mac-arp",
+    "source": {
+      "date": "2022-11",
+      "number": "40",
+      "url": "https://www.ruankaoba.com/paper/paperId/a000deecc334f441cbb3e8c30d3c412e/chiefId/618565c79424bd74d0551cdbf992785d",
+      "referenceAnswer": "D"
+    },
+    "number": 22,
+    "group": "ARP 请求、应答与缓存"
+  },
+  {
+    "id": "net-7b13a89aedfb",
+    "type": "single",
+    "stem": "对照集线器与网桥的主要转发逻辑，哪项描述正确？",
+    "options": {
+      "A": "两者都按 IP 最长前缀查表",
+      "B": "集线器重复物理层信号，网桥按链路层地址处理帧",
+      "C": "集线器是多端口网桥",
+      "D": "网桥只放大物理信号，集线器保有 MAC 表"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "集线器不解释帧首部，网桥会读取源和目的 MAC，根据链路层转发表选择出口。",
+    "conceptId": "ethernet-devices",
+    "source": {
+      "date": "2015-11",
+      "number": "11",
+      "url": "https://www.ruankaoba.com/paper/paperId/54b615b0c72b53d6e05a56eab0fc34ce/chiefId/7b13a89aedfb965b8dae1456cdd82e39"
+    },
+    "number": 23,
+    "group": "集线器与交换机"
+  },
+  {
+    "id": "net-6081d1c2560e",
+    "type": "single",
+    "stem": "历史标准 IEEE 802.3z 对应哪个以太网速率等级？",
+    "options": {
+      "A": "10 Mb/s 以太网",
+      "B": "100 Mb/s 快速以太网",
+      "C": "1 Gb/s 千兆以太网",
+      "D": "10 Gb/s 万兆以太网"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "IEEE 802.3z 引入 1 Gb/s 以太网及 1000BASE-X 相关物理层，例如 1000BASE-SX、1000BASE-LX。",
+    "conceptId": "ethernet-devices",
+    "source": {
+      "date": "2022-11",
+      "number": "64",
+      "url": "https://www.ruankaoba.com/paper/paperId/a000deecc334f441cbb3e8c30d3c412e/chiefId/6081d1c2560e494659bc40c38f104e81",
+      "referenceAnswer": "C"
+    },
+    "number": 24,
+    "group": "集线器与交换机"
+  },
+  {
+    "id": "net-9b903c8a7bb1",
+    "type": "single",
+    "stem": "经典 802.1D 中，交换机端口处于什么状态时既能根据源 MAC 学习，又能转发正常数据帧？",
+    "options": {
+      "A": "阻塞",
+      "B": "学习",
+      "C": "转发",
+      "D": "监听"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "经典 STP 的 Learning 可学习源 MAC，但还不转发普通数据。Forwarding 具备两项能力。",
+    "conceptId": "switch-learning",
+    "source": {
+      "date": "2010-05",
+      "number": "12",
+      "url": "https://www.ruankaoba.com/paper/paperId/a154c177c286237030d10bc16dc0d6cf/chiefId/9b903c8a7bb192b7ae49bca656bdaa3e"
+    },
+    "number": 25,
+    "group": "以太网交换机自学习与转发"
+  },
+  {
+    "id": "net-3c6d24eae8e6",
+    "type": "single",
+    "stem": "交换网络为避免二层冗余连接同时形成转发环，STP 在收敛后会做什么？",
+    "options": {
+      "A": "主动索取所有主机的 IP 地址",
+      "B": "让冗余路径的部分端口停止转发普通数据",
+      "C": "将全部未知单播直接交给路由器",
+      "D": "要求拆除所有不在主链路上的物理连接"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "STP 保留物理连接但形成一棵无环的活跃转发树。链路故障后可重新收敛并启用某些冗余路径。",
+    "conceptId": "stp",
+    "source": {
+      "date": "2022-05",
+      "number": "62",
+      "url": "https://www.ruankaoba.com/paper/paperId/865df990b9eb271cf9949561c58d19b7/chiefId/3c6d24eae8e68db5ddd8b7fb97d11f64"
+    },
+    "number": 26,
+    "group": "生成树协议 STP"
+  },
+  {
+    "id": "net-d05168a70d9e",
+    "type": "single",
+    "stem": "下列 IEEE 标准中，哪一项规定了经典网桥生成树协议？",
+    "options": {
+      "A": "802.1D",
+      "B": "802.1Q",
+      "C": "802.1w",
+      "D": "802.1s"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "802.1D 对应经典 STP。802.1w 是快速生成树演进，802.1s 是多生成树演进，802.1Q 与 VLAN 桥接相关。",
+    "conceptId": "stp",
+    "source": {
+      "date": "2022-11",
+      "number": "62",
+      "url": "https://www.ruankaoba.com/paper/paperId/a000deecc334f441cbb3e8c30d3c412e/chiefId/d05168a70d9ed768376d4a97b6aeecae"
+    },
+    "number": 27,
+    "group": "生成树协议 STP"
+  },
+  {
+    "id": "net-e1c1232dee5f-1",
+    "type": "case",
+    "source": {
+      "date": "2022-11",
+      "number": "4-5",
+      "url": "https://www.ruankaoba.com/paper/paperId/a8639e71f5e685fa07ddabb8a4529ec4/chiefId/e1c1232dee5f66c77f26b172de9d4f37",
+      "part": 1
+    },
+    "conceptId": "stp",
+    "stem": "公司有多台通过冗余链路互连的交换机，需要消除二层环路，并希望在链路故障后尽快恢复转发。",
+    "prompts": [
+      "运行 STP 的网桥交换哪种消息？设备优先级和 MAC 地址如何决定根桥？",
+      "经典 STP、RSTP、MSTP 如何分别处理冗余、收敛和多个 VLAN 的流量分配？"
+    ],
+    "explanationSupplement": "交换 BPDU。先比较桥优先级，相同时比较桥标识中的 MAC 地址，取较小者；常见默认优先级为 32768。经典 STP 通过非转发端口打破环路，RSTP 改进端口角色与状态推进以加快收敛。MSTP 可将多个 VLAN 映射到若干生成树实例，不同实例选用不同转发路径，从而分担冗余物理链路上的流量。",
+    "number": 28,
+    "group": "生成树协议 STP"
+  },
+  {
+    "id": "net-a79666825336",
+    "type": "single",
+    "stem": "一个普通以太网交换部署使用 IEEE 802.1Q VLAN。哪项判断需要纠正？",
+    "options": {
+      "A": "不同 VLAN 划分不同广播域",
+      "B": "跨 VLAN 通信可在三层进行",
+      "C": "1 到 4095 都能作为常规业务 VID",
+      "D": "一些设备预置 VLAN 1"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "VID 是 12 位，其中 0 和 4095 有保留用途，常规 VLAN ID 范围为 1–4094。设备对预置 VLAN 的限制另有规定。",
+    "conceptId": "vlan",
+    "source": {
+      "date": "2022-05",
+      "number": "59",
+      "url": "https://www.ruankaoba.com/paper/paperId/865df990b9eb271cf9949561c58d19b7/chiefId/a796668253365415233dc1777fc42926"
+    },
+    "number": 29,
+    "group": "VLAN 与 IEEE 802.1Q"
+  },
+  {
+    "id": "net-9a3608d1ea52-61",
+    "type": "single",
+    "stem": "一个交换机端口已配为 Trunk。允许列表写入 VLAN 10 到 VLAN 30，实际放行的是哪些 VLAN？",
+    "options": {
+      "A": "VLAN 10 至 VLAN 30，含两端",
+      "B": "只有 VLAN 10 和 VLAN 30",
+      "C": "只允许 VLAN 10 以下和 VLAN 30 以上",
+      "D": "所有业务 VLAN 都自动放行"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "连续范围包含端点，因此放行 10 至 30 共 21 个 VID。Trunk 的允许列表描述哪些标签可通过。",
+    "conceptId": "vlan",
+    "source": {
+      "date": "2022-11",
+      "number": "60-61",
+      "url": "https://www.ruankaoba.com/paper/paperId/a000deecc334f441cbb3e8c30d3c412e/chiefId/9a3608d1ea529409ae97a4b6bf60e9ad",
+      "referenceAnswer": "A",
+      "part": 61
+    },
+    "number": 30,
+    "group": "VLAN 与 IEEE 802.1Q"
+  }
+]

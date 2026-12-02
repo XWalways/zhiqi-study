@@ -18,20 +18,34 @@
     return node;
   };
 
-  function renderCase(card, q, stem, value, readOnly) {
-    if (q.material) {
+  function renderMaterial(card, question) {
+    if (question.figure) {
+      const figure = el('figure', 'quiz-figure');
+      const media = el('div', 'quiz-figure-media');
+      media.tabIndex = 0;
+      media.setAttribute('role', 'region');
+      media.setAttribute('aria-label', '题目配图');
+      const image = el('img');
+      image.src = (document.body.dataset.root || './') + question.figure.asset;
+      image.alt = question.figure.alt;
+      media.append(image);
+      figure.append(media, el('p', 'diagram-scroll-hint', '左右滑动查看完整配图。'));
+      if (question.figure.caption) figure.append(el('figcaption', '', question.figure.caption));
+      card.append(figure);
+    }
+    if (question.material) {
       const wrap = el('div', 'table-wrap lesson-body');
       const table = el('table');
       const head = el('thead');
       const heading = el('tr');
-      q.material.headers.forEach(text => {
+      question.material.headers.forEach(text => {
         const cell = el('th', '', text);
         cell.scope = 'col';
         heading.append(cell);
       });
       head.append(heading);
       const body = el('tbody');
-      q.material.rows.forEach(values => {
+      question.material.rows.forEach(values => {
         const row = el('tr');
         values.forEach(text => row.append(el('td', '', text)));
         body.append(row);
@@ -40,6 +54,9 @@
       wrap.append(table);
       card.append(wrap);
     }
+  }
+
+  function renderCase(card, q, stem, value, readOnly) {
     if (q.prompts?.length) {
       const prompts = el('ol', 'quiz-case-prompts');
       q.prompts.forEach(prompt => prompts.append(el('li', '', prompt)));
@@ -300,6 +317,7 @@
       const favorite = button(s.favorites.includes(q.id) ? '★ 已收藏' : '☆ 收藏此题', 'favorite', 'button button-secondary quiz-favorite');
       favorite.setAttribute('aria-pressed', String(s.favorites.includes(q.id))); head.append(favorite); card.append(head);
       const stem = el('h3', 'quiz-stem', q.stem); stem.id = 'quiz-current-stem'; card.append(stem);
+      renderMaterial(card, q);
       const selected = chosen(q, s);
       const show = revealed(q, s);
       if (q.type === 'case') {
@@ -512,6 +530,7 @@
       const stem = el('h4', 'quiz-stem inline-quiz-stem', q.stem);
       stem.id = `inline-stem-${sectionId}-${q.id}`;
       card.append(stem);
+      renderMaterial(card, q);
 
       const selected = chosen(q, s);
       const show = revealed(q, s);

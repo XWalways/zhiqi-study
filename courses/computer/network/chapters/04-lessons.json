@@ -1,0 +1,1785 @@
+{
+  "title": "网络层",
+  "subtitle": "从 IPv4 地址与转发走到自治系统、路由选择和网络诊断。",
+  "sections": [
+    {
+      "id": "network-services",
+      "title": "网络层概述与两类服务",
+      "summary": "了解网络互连、路由计算、逐跳转发，以及虚电路和数据报模式。",
+      "keyTakeaway": "先区分选择路径和查表转发，再看网络层是否维护逐连接状态。",
+      "example": "两个连续 IP 数据报可能经过不同的路由器，也可能因队列不同而乱序到达。",
+      "pitfall": "TCP 建立连接与 IP 网络层是否提供虚电路没有必然关系。",
+      "bodyHtml": "<h4>路由与转发</h4><p>路由选择负责计算到达各前缀的路径，转发负责用分组的目的地址在转发表查出下一跳和出接口。主机交付数据给网关后，多台路由器逐跳决定后续路径，直到目的网络。</p><h4>虚电路与数据报</h4><p>虚电路服务在传输前建立连接，中间设备维护虚电路转发状态，分组按连接标识经过已建立路径。数据报服务无需预先建立网络层连接，逐个数据报携带目的地址，可能走不同路径。因特网 IP 提供尽力而为的数据报服务，端到端可靠性由需要它的上层实现。</p>"
+    },
+    {
+      "id": "ipv4-classes",
+      "title": "IPv4 地址与分类编址",
+      "summary": "从 32 位点分十进制入手，理解历史类别和特殊地址。",
+      "keyTakeaway": "地址计算依据题设中的前缀或掩码；题目明确采用历史类别时才使用默认边界。",
+      "example": "172.16.0.0 在历史 B 类划分下网络前缀长 16 位；写成 172.16.32.0/20 时应按 /20 的边界计算。",
+      "pitfall": "分类编址的类别边界与私有地址范围属于不同规则。",
+      "bodyHtml": "<h4>地址表示与分类</h4><p>IPv4 地址是分配给网络接口的 32 位标识，用四个十进制八位组表示。历史分类编址中，A、B、C 类网络默认前缀分别为 /8、/16、/24；D 类用于多播，E 类保留。现代路由使用显式前缀，类别主要用于理解历史题设。</p><h4>网络号、主机号和特殊地址</h4><p>固定网络前缀后，主机位全 0 通常代表网络号，全 1 表示定向广播。127.0.0.0/8 用于回环，255.255.255.255 是本地受限广播。现代点到点 /31 和主机路由 /32 有特殊语义。</p>"
+    },
+    {
+      "id": "subnet",
+      "title": "划分子网与子网掩码",
+      "summary": "用按位与定位网络号，再求广播地址和可分配主机范围。",
+      "keyTakeaway": "先求网络地址和块长，再从边界推导广播和可用范围。",
+      "example": "192.168.27.45/27 的块长是 32，所属区间为 .32–.63，可用 .33–.62，掩码 255.255.255.224。",
+      "pitfall": "网络号的主机位全为 0。不能将给定主机地址直接当作前缀的起点。",
+      "bodyHtml": "<h4>掩码与块大小</h4><p>掩码中连续的 1 标记网络及子网位，后续的 0 标记主机位。IP 与掩码逐位作 AND 得到网络地址。将网络地址的主机位全置 1 得到广播地址。常规广播型子网有 h 个主机位时，可用地址通常有 2^h−2 个。</p><h4>定长划分</h4><p>在原有网络前缀后借 s 位，可切分为 2^s 个等大子网（现代惯例可用全零和全一子网）。每增加一个前缀位，地址块减半。需要保留历史教材约定时应以题设明确说明为准。</p>"
+    },
+    {
+      "id": "cidr",
+      "title": "CIDR、路由聚合与最长前缀",
+      "summary": "从前缀位数推导地址块范围，并判断多个网络能否无空洞聚合。",
+      "keyTakeaway": "聚合查公共位和地址边界，转发比较所有匹配项的前缀长度。",
+      "example": "10.1.0.0/24 与 10.1.1.0/24 连续且对齐，可合并为 10.1.0.0/23；10.1.1.0/24 与 10.1.2.0/24 则不能精确地合成单个 /23。",
+      "pitfall": "数字上相邻仍要看边界对齐；路由协议的度量不能让较短前缀覆盖已匹配的较长前缀。",
+      "bodyHtml": "<h4>地址块和路由聚合</h4><p>CIDR 用地址/前缀长度表示网络，前缀相同的地址构成一个块。聚合时取覆盖范围所需的最长公共前缀。要准确聚合一组子网，地址块需连续，总大小为 2 的幂，起点与聚合边界对齐。若有空洞，汇总可能额外覆盖地址。</p><h4>最长前缀匹配</h4><p>同一目的地址可能命中多个路由项，选择最长的匹配前缀。例如同时匹配 /16 和 /24，/24 更具体。默认路由 /0 匹配所有目的，但优先级低于任何更具体的匹配。</p>"
+    },
+    {
+      "id": "address-plan",
+      "title": "VLSM 地址规划",
+      "summary": "按业务所需主机规模，从同一地址块切出不同长度的子网。",
+      "keyTakeaway": "先按容量倒序，再按边界分配和核对重叠。",
+      "example": "10.0.0.0/24 中规划 100、28、12 台设备的常规子网，可用 .0/25、.128/27 和 .160/28，余下地址保留。",
+      "pitfall": "剩余地址总数够用时，仍可能因被切成零散小块而无法分出所需前缀。",
+      "bodyHtml": "<h4>从最大网段开始</h4><p>将需求从大到小排序。为每个常规子网选最小 h，使 2^h−2 不小于所需地址数，规模里计入网关等需占用地址的接口。依次在合法边界分配前缀，检查所有块均落在父网段内且互不重叠。</p><h4>为余量选择位置</h4><p>定长划分较易管理，VLSM 可减少浪费。把同一地点或同一出口的地址尽量连续规划，可为路由汇总和扩容保留空间。点到点链路如明确支持 /31，可按其专门规则估算。</p>"
+    },
+    {
+      "id": "forwarding",
+      "title": "IP 数据报的发送与转发",
+      "summary": "跟随一个数据报逐跳变化，判断直连交付和经网关交付。",
+      "keyTakeaway": "沿每一跳分别写出源/目的 MAC、源/目的 IP 和 TTL。",
+      "example": "A 经 R 到 B。第一帧目的 MAC 是 R 的入口，第二帧源 MAC 是 R 的出口、目的 MAC 是 B，目的 IP 两跳都为 B。",
+      "pitfall": "连接了多个接口的路由器在每个网段有不同的链路地址。",
+      "bodyHtml": "<h4>主机如何决定下一跳</h4><p>主机通常根据本地路由表判断目的是否可在当前链路直达。直达时解析目的 IP 所对应的 MAC；跨网段时先选下一跳网关，再解析网关的 MAC。帧的目的 MAC 负责本跳交付，IP 目的地址指向远端目的接口。</p><h4>路由器转发流程</h4><p>收帧、解封装、检查 IP 首部，降低 TTL 并更新 IPv4 首部校验和。然后对目的 IP 执行最长前缀匹配，找到下一跳或直连目标，经出接口重新封装。没有可用路由或 TTL 到期时丢弃，并可按规则发送 ICMP。</p>"
+    },
+    {
+      "id": "static-routing",
+      "title": "静态路由、默认路由与环路",
+      "summary": "理解静态表项、特定主机路由、缺省匹配与错误下一跳。",
+      "keyTakeaway": "检查每一跳的最长前缀匹配和回程路径，避免只在源端验证一张表。",
+      "example": "R1 对 10.20.0.0/16 选 R2，R2 对同一前缀也选 R1，目的为 10.20.7.8 的包将在两者间循环。",
+      "pitfall": "默认路由用于其余匹配失败的目的，只有存在下一跳并且回程可达时，应用连接才能完成。",
+      "bodyHtml": "<h4>静态表项与特例</h4><p>静态路由手工维护目的前缀、下一跳或出接口。默认路由用 0.0.0.0/0 表示，主机路由用 /32 表示。指向下一跳地址的路径需要该下一跳可达，直连网络由接口配置自动形成相应表项。</p><h4>为什么会循环</h4><p>若两台路由器都把同一目的前缀交给对方，分组会在它们之间循环，直到 TTL 降到零。父前缀汇总可能造成发往实际未分配子网的流量来回转发，适当的丢弃路由能在汇总设备终止这些流量。</p>"
+    },
+    {
+      "id": "routing-scope",
+      "title": "自治系统与路由协议分类",
+      "summary": "用网络运营边界区分域内路由和域间路由。",
+      "keyTakeaway": "路由协议解决如何计算路由，路由器转发时使用产出的表项。",
+      "example": "某园区内部使用 OSPF，让不同运营商交换园区可达前缀时，可由边界路由器使用 BGP。",
+      "pitfall": "IGP 和 EGP 是协议类别，RIP、OSPF、BGP 是具体协议。",
+      "bodyHtml": "<h4>管理边界与指标</h4><p>自治系统 AS 由一个管理域实施一致路由策略。AS 内常用 IGP，例如 RIP 或 OSPF。AS 间为连接多个管理域使用 BGP，决策可受商业关系、策略和可达性约束。域内度量例如跳数或链路成本，取决于协议。</p><h4>两种归纳算法</h4><p>距离向量让路由器同邻居交换到各目的的距离，依本地链路和邻居通告更新。链路状态让路由器传播局部邻接状态，形成拓扑数据库，再在本地计算最短路径。根据协议的运行范围、收敛过程和控制流量选择。</p>"
+    },
+    {
+      "id": "rip",
+      "title": "RIP 距离向量路由",
+      "summary": "根据邻居通告更新跳数与下一跳，理解坏消息传播和防环机制。",
+      "keyTakeaway": "对每条邻居通告先加 1，再按原下一跳与候选距离更新。",
+      "example": "邻居通告到目标网络是 3 跳，本地经它到目标为 4 跳。邻居通告 16 时，本地不把该候选视为可达。",
+      "pitfall": "RIP 计算跳数，与 OSPF 根据链路成本选路的度量不同。",
+      "bodyHtml": "<h4>更新规则与计数到无穷</h4><p>RIP 用跳数作为度量，15 跳是可达上限，16 表示不可达。路由器把邻居通告的距离加上本跳代价，选择更优路线；来自现用下一跳的通告变差时，也要更新该条路径的状态。周期更新和触发更新传播距离变化。</p><h4>抑制短环</h4><p>水平分割避免把路由通告回获知它的接口，毒性逆转可以将该方向的度量明确通告为不可达。它们能缓解典型的两节点循环，较长循环仍可能计数到无穷。RIPv2 支持掩码和组播更新。</p>"
+    },
+    {
+      "id": "ospf",
+      "title": "OSPF 链路状态路由",
+      "summary": "跟踪建立邻接、泛洪 LSA、同步拓扑和计算最短路径的过程。",
+      "keyTakeaway": "OSPF 传播的是链路状态信息，最短路径树由每台路由器独立计算。",
+      "example": "A 到 B 的直达成本为 10，经 C 的两条链路成本分别为 3 和 4，则 SPF 选择经 C 的总成本 7。",
+      "pitfall": "DR/BDR 是特定链路类型上的选举角色，与 Area 0 的边界路由器角色不同。",
+      "bodyHtml": "<h4>从 Hello 到链路状态数据库</h4><p>路由器通过 Hello 发现邻居和维护关系。在具备条件时建立邻接并交换数据库信息。LSA 描述链路、网络等状态，在相应范围可靠泛洪。邻接和数据库同步完成后，区域内路由器具有一致的拓扑视图。</p><h4>SPF、区域与选举</h4><p>每台路由器以自己为根运行 SPF 算法，从链路成本总和求到目的的路径。区域结构限制泛洪范围，骨干区域为 Area 0。广播网络上可选出 DR 和 BDR，减少邻接数量。端口速率与开销关系由实现配置，计算时使用给定度量。</p>"
+    },
+    {
+      "id": "bgp",
+      "title": "BGP 域间路由",
+      "summary": "解释 AS 路径、策略选路和相邻自治系统交换可达信息的方式。",
+      "keyTakeaway": "域间选路要区分前缀可达性、传播策略和 AS 路径防环。",
+      "example": "AS 65010 收到一条 AS_PATH 已包含 65010 的通告，可依据这一属性识别环路并拒绝该路径。",
+      "pitfall": "最短 AS 路径不等于最低物理延迟，且不能越过更高优先级的策略属性。",
+      "bodyHtml": "<h4>路径向量与防环</h4><p>BGP 在对等体之间交换前缀和路径属性，使用 TCP 179 建立会话。eBGP 连接不同 AS，iBGP 可在同一 AS 内分发 BGP 路由。AS_PATH 记录通告经过的自治系统，收到包含自身 AS 的路径通常拒收，可阻止 AS 级循环。</p><h4>成本与管理策略</h4><p>BGP 选择可受本地优先级、AS_PATH、下一跳和导入导出策略影响。域间最优路径可能先满足策略，再进行其他比较。邻居通过 UPDATE 宣告前缀和撤销失效路径。</p>"
+    },
+    {
+      "id": "ipv4-header",
+      "title": "IPv4 首部与分片",
+      "summary": "读取字段单位，计算链路 MTU 下的片长、偏移和标志位。",
+      "keyTakeaway": "分片先减首部，再按 8 字节对齐，最后填写偏移和 MF。",
+      "example": "3000 B 的 IPv4 报文带 20 B 首部，经 MTU 1500 B 链路。数据分为 1480、1480、20 B 三片，偏移分别是 0、185、370。",
+      "pitfall": "每片都另带一份首部，偏移按原数据位置计，不累计每片首部。",
+      "bodyHtml": "<h4>字段与长度</h4><p>IPv4 基本首部为 20 B，IHL 以 4 B 为单位，包含选项时相应增大。总长度含首部和数据；协议号指示上层载荷；TTL 限制逐跳寿命；首部校验和只覆盖 IPv4 首部。标识、DF、MF 和片偏移用于分片。</p><h4>分片与重组</h4><p>允许分片时，按每段链路 MTU 切分，每个片都带 IPv4 首部。除最终片外数据长度是 8 B 的整数倍，片偏移为该片数据起点距原数据起点的字节数除以 8。最后一片 MF=0，其余 MF=1，最终目的主机重组。DF=1 且超 MTU 时丢弃，可发送需分片的 ICMP 消息。</p>"
+    },
+    {
+      "id": "icmp",
+      "title": "ICMP、ping 与路径探测",
+      "summary": "从差错消息与查询消息理解网络层诊断能反映什么。",
+      "keyTakeaway": "RTT 反映往返行为；路径探测依赖逐跳 TTL 到期和相应的 ICMP 回报。",
+      "example": "TTL=1 的探测在第一跳到期。TTL=2 时若第二跳返回超时，可由消息源地址识别它。",
+      "pitfall": "没有 ICMP 回应并不能单独证明主机宕机，有些网络会限速或过滤诊断消息。",
+      "bodyHtml": "<h4>错误报告与回显</h4><p>ICMP 由 IP 承载，用于目的不可达、超时、参数问题、重定向等差错反馈，也支持回显请求和应答。反馈有发送条件，例如通常不会为另一个 ICMP 差错报文再次生成 ICMP 差错。</p><h4>路径探测</h4><p>ping 用 Echo Request / Echo Reply 测试网络层可达性并估算 RTT。路径探测逐次增大 TTL，利用各跳返回的 Time Exceeded 记录中间路由器。探测承载可用 ICMP、UDP 或 TCP，取决于工具实现。</p>"
+    },
+    {
+      "id": "nat-vpn",
+      "title": "私有地址、VPN 与 NAT",
+      "summary": "区分私有网段、隧道承载以及统一出口的地址和端口映射。",
+      "keyTakeaway": "VPN 描述跨网络承载，NAT 描述首部地址转换，NAPT 还利用端口区分连接。",
+      "example": "两台主机都从源端口 51000 访问外部服务器，网关可分别映射为公网端口 61001 与 61002。",
+      "pitfall": "172.16.0.0/12 只覆盖第二八位组 16–31，并非整个 172.0.0.0/8。",
+      "bodyHtml": "<h4>私有地址和隧道</h4><p>IPv4 私有地址范围是 10.0.0.0/8、172.16.0.0/12、192.168.0.0/16。私有网络经公共网络连接时，可通过 VPN 将内部报文封装在外层报文中，让公共网络通过外层地址转发。具体的隧道协议可提供认证及保密能力。</p><h4>地址与端口转换</h4><p>NAT 修改通过边界的地址并更新相关校验。NAPT 用地址和端口对来自多台内部主机的连接建立映射，让它们共享一个或多个公网地址。返回流量按映射送回原连接；新建入站访问需要具备可用的静态映射或对应配置。</p>"
+    }
+  ],
+  "mindmap": [
+    {
+      "label": "网络服务和编址",
+      "target": "network-services",
+      "children": [
+        {
+          "label": "网络层概述与两类服务",
+          "target": "network-services",
+          "children": [
+            {
+              "label": "路由选择建立转发表",
+              "target": "network-services",
+              "highlight": true
+            },
+            {
+              "label": "虚电路先建路径",
+              "target": "network-services"
+            },
+            {
+              "label": "IP 数据报逐个转发",
+              "target": "network-services"
+            }
+          ]
+        },
+        {
+          "label": "IPv4 地址与分类编址",
+          "target": "ipv4-classes",
+          "children": [
+            {
+              "label": "IPv4 为 32 bit",
+              "target": "ipv4-classes",
+              "highlight": true
+            },
+            {
+              "label": "A/B/C 历史默认前缀",
+              "target": "ipv4-classes"
+            },
+            {
+              "label": "网络号、广播与回环",
+              "target": "ipv4-classes"
+            }
+          ]
+        },
+        {
+          "label": "划分子网与子网掩码",
+          "target": "subnet",
+          "children": [
+            {
+              "label": "IP 与掩码按位与",
+              "target": "subnet",
+              "highlight": true
+            },
+            {
+              "label": "块长 2^h",
+              "target": "subnet"
+            },
+            {
+              "label": "网络号与广播地址",
+              "target": "subnet"
+            }
+          ]
+        },
+        {
+          "label": "CIDR、路由聚合与最长前缀",
+          "target": "cidr",
+          "children": [
+            {
+              "label": "CIDR 前缀与地址块",
+              "target": "cidr",
+              "highlight": true
+            },
+            {
+              "label": "聚合的连续和对齐条件",
+              "target": "cidr"
+            },
+            {
+              "label": "最长前缀与 /0",
+              "target": "cidr"
+            }
+          ]
+        },
+        {
+          "label": "VLSM 地址规划",
+          "target": "address-plan",
+          "children": [
+            {
+              "label": "容量倒序分配",
+              "target": "address-plan",
+              "highlight": true
+            },
+            {
+              "label": "前缀边界和网关占用",
+              "target": "address-plan"
+            },
+            {
+              "label": "连续地址便于汇总",
+              "target": "address-plan"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "转发与路由选择",
+      "target": "forwarding",
+      "children": [
+        {
+          "label": "IP 数据报的发送与转发",
+          "target": "forwarding",
+          "children": [
+            {
+              "label": "本地直连或默认网关",
+              "target": "forwarding",
+              "highlight": true
+            },
+            {
+              "label": "解封装、TTL、查表、重封装",
+              "target": "forwarding"
+            },
+            {
+              "label": "L2 逐跳变化",
+              "target": "forwarding"
+            }
+          ]
+        },
+        {
+          "label": "静态路由、默认路由与环路",
+          "target": "static-routing",
+          "children": [
+            {
+              "label": "手工下一跳和出接口",
+              "target": "static-routing",
+              "highlight": true
+            },
+            {
+              "label": "/0 与 /32",
+              "target": "static-routing"
+            },
+            {
+              "label": "错指下一跳和汇总空洞",
+              "target": "static-routing"
+            }
+          ]
+        },
+        {
+          "label": "自治系统与路由协议分类",
+          "target": "routing-scope",
+          "children": [
+            {
+              "label": "AS 是管理与策略边界",
+              "target": "routing-scope",
+              "highlight": true
+            },
+            {
+              "label": "IGP 与域间路由",
+              "target": "routing-scope"
+            },
+            {
+              "label": "距离向量和链路状态",
+              "target": "routing-scope"
+            }
+          ]
+        },
+        {
+          "label": "RIP 距离向量路由",
+          "target": "rip",
+          "children": [
+            {
+              "label": "15 可达、16 不可达",
+              "target": "rip",
+              "highlight": true
+            },
+            {
+              "label": "从邻居报告加一跳",
+              "target": "rip"
+            },
+            {
+              "label": "水平分割、毒性逆转和触发更新",
+              "target": "rip"
+            }
+          ]
+        },
+        {
+          "label": "OSPF 链路状态路由",
+          "target": "ospf",
+          "children": [
+            {
+              "label": "Hello、邻接、LSA 和 LSDB",
+              "target": "ospf",
+              "highlight": true
+            },
+            {
+              "label": "Dijkstra 按成本计算",
+              "target": "ospf"
+            },
+            {
+              "label": "Area 0 与 DR/BDR",
+              "target": "ospf"
+            }
+          ]
+        },
+        {
+          "label": "BGP 域间路由",
+          "target": "bgp",
+          "children": [
+            {
+              "label": "eBGP、iBGP 与 TCP 179",
+              "target": "bgp",
+              "highlight": true
+            },
+            {
+              "label": "AS_PATH 防环",
+              "target": "bgp"
+            },
+            {
+              "label": "路由选择由策略约束",
+              "target": "bgp"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "数据报与网络控制",
+      "target": "ipv4-header",
+      "children": [
+        {
+          "label": "IPv4 首部与分片",
+          "target": "ipv4-header",
+          "children": [
+            {
+              "label": "IHL 以 4 B 为单位",
+              "target": "ipv4-header",
+              "highlight": true
+            },
+            {
+              "label": "DF/MF 和片标识",
+              "target": "ipv4-header"
+            },
+            {
+              "label": "片偏移以 8 B 为单位",
+              "target": "ipv4-header"
+            }
+          ]
+        },
+        {
+          "label": "ICMP、ping 与路径探测",
+          "target": "icmp",
+          "children": [
+            {
+              "label": "ICMP 差错与查询",
+              "target": "icmp",
+              "highlight": true
+            },
+            {
+              "label": "ping 测往返",
+              "target": "icmp"
+            },
+            {
+              "label": "逐次递增 TTL 探测路径",
+              "target": "icmp"
+            }
+          ]
+        },
+        {
+          "label": "私有地址、VPN 与 NAT",
+          "target": "nat-vpn",
+          "children": [
+            {
+              "label": "三段私有地址",
+              "target": "nat-vpn",
+              "highlight": true
+            },
+            {
+              "label": "VPN 内外层首部",
+              "target": "nat-vpn"
+            },
+            {
+              "label": "NAPT 双向映射",
+              "target": "nat-vpn"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "type": "net-network-services",
+      "sectionId": "network-services",
+      "title": "一对端点之间的不同数据报路径",
+      "caption": "IP 转发逐跳做决定。虚电路服务用事先建立的路径及连接状态转发。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "a",
+            "x": 85,
+            "y": 95,
+            "title": "发送主机",
+            "note": "同一源地址"
+          },
+          {
+            "id": "r1",
+            "x": 280,
+            "y": 48,
+            "title": "路由器 R1",
+            "note": "上方路径"
+          },
+          {
+            "id": "r2",
+            "x": 280,
+            "y": 143,
+            "title": "路由器 R2",
+            "note": "下方路径"
+          },
+          {
+            "id": "r3",
+            "x": 461,
+            "y": 95,
+            "title": "出口路由器",
+            "note": "通往目的网络"
+          },
+          {
+            "id": "b",
+            "x": 637,
+            "y": 95,
+            "title": "目的主机",
+            "note": "同一目的地址"
+          }
+        ],
+        "links": [
+          {
+            "from": "a",
+            "to": "r1",
+            "directed": true
+          },
+          {
+            "from": "a",
+            "to": "r2",
+            "directed": true
+          },
+          {
+            "from": "r1",
+            "to": "r3",
+            "directed": true
+          },
+          {
+            "from": "r2",
+            "to": "r3",
+            "directed": true
+          },
+          {
+            "from": "r3",
+            "to": "b",
+            "directed": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "net-ipv4-classes",
+      "sectionId": "ipv4-classes",
+      "title": "历史 A/B/C 类 IPv4 位边界",
+      "caption": "颜色标记网络前缀。现代通信优先使用明确给出的前缀长度。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "A → /8",
+            "fields": [
+              {
+                "label": "网络 8 位",
+                "weight": 1.0,
+                "emphasis": true
+              },
+              {
+                "label": "主机 24 位",
+                "weight": 3.0
+              }
+            ]
+          },
+          {
+            "name": "B → /16",
+            "fields": [
+              {
+                "label": "网络 16 位",
+                "weight": 2.0,
+                "emphasis": true
+              },
+              {
+                "label": "主机 16 位",
+                "weight": 2.0
+              }
+            ]
+          },
+          {
+            "name": "C → /24",
+            "fields": [
+              {
+                "label": "网络 24 位",
+                "weight": 3.0,
+                "emphasis": true
+              },
+              {
+                "label": "主机 8 位",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "net-subnet",
+      "sectionId": "subnet",
+      "title": "192.168.27.45/27 的按位与",
+      "caption": "前三个八位组按掩码原样保留。最后一组的高三位属于网络，低五位用于主机。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "地址 .45",
+            "fields": [
+              {
+                "label": "001",
+                "weight": 3.0,
+                "emphasis": true
+              },
+              {
+                "label": "01101",
+                "weight": 5.0
+              }
+            ]
+          },
+          {
+            "name": "掩码 .224",
+            "fields": [
+              {
+                "label": "111",
+                "weight": 3.0,
+                "emphasis": true
+              },
+              {
+                "label": "00000",
+                "weight": 5.0
+              }
+            ]
+          },
+          {
+            "name": "网络号 .32",
+            "fields": [
+              {
+                "label": "001",
+                "weight": 3.0,
+                "emphasis": true
+              },
+              {
+                "label": "00000",
+                "weight": 5.0
+              }
+            ]
+          },
+          {
+            "name": "广播 .63",
+            "fields": [
+              {
+                "label": "001",
+                "weight": 3.0,
+                "emphasis": true
+              },
+              {
+                "label": "11111",
+                "weight": 5.0
+              }
+            ]
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "识别掩码",
+          "parts": [
+            "2-1",
+            "2-2"
+          ],
+          "detail": "/27 等于前三组 24 位再加后三位 1。"
+        },
+        {
+          "label": "清零主机位",
+          "parts": [
+            "1-1",
+            "1-2",
+            "3-1",
+            "3-2"
+          ],
+          "detail": "00101101 和 11100000 按位与，得到 00100000，也就是 .32。"
+        },
+        {
+          "label": "求广播边界",
+          "parts": [
+            "4-1",
+            "4-2"
+          ],
+          "detail": "保留高三位，把低五位全置 1，得到 .63。"
+        }
+      ]
+    },
+    {
+      "type": "net-cidr",
+      "sectionId": "cidr",
+      "title": "两个连续 /24 聚合为 /23",
+      "caption": "示例只展示被聚合的第三八位组。共同的高七位与前两个八位组共同构成 /23。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "10.1.0.0/24",
+            "fields": [
+              {
+                "label": "0000000",
+                "weight": 7.0,
+                "emphasis": true
+              },
+              {
+                "label": "0",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "name": "10.1.1.0/24",
+            "fields": [
+              {
+                "label": "0000000",
+                "weight": 7.0,
+                "emphasis": true
+              },
+              {
+                "label": "1",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "name": "10.1.0.0/23",
+            "fields": [
+              {
+                "label": "共同前缀",
+                "weight": 7.0,
+                "emphasis": true
+              },
+              {
+                "label": "可变",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "net-address-plan",
+      "sectionId": "address-plan",
+      "title": "用 VLSM 切分 10.0.0.0/24",
+      "caption": "按照容量从大到小切分。条带是示意，地址块的大小由前缀长度决定。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "地址分配",
+            "fields": [
+              {
+                "label": ".0/25",
+                "weight": 6.0,
+                "emphasis": true
+              },
+              {
+                "label": ".128/27",
+                "weight": 3.0,
+                "emphasis": true
+              },
+              {
+                "label": ".160/28",
+                "weight": 3.0,
+                "emphasis": true
+              },
+              {
+                "label": "保留",
+                "weight": 4.0
+              }
+            ]
+          },
+          {
+            "name": "容量",
+            "fields": [
+              {
+                "label": "126 可用",
+                "weight": 6.0
+              },
+              {
+                "label": "30 可用",
+                "weight": 3.0
+              },
+              {
+                "label": "14 可用",
+                "weight": 3.0
+              },
+              {
+                "label": "剩余 80 地址",
+                "weight": 4.0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "net-forwarding",
+      "sectionId": "forwarding",
+      "title": "IPv4 两跳转发与逐跳 MAC",
+      "caption": "比对本跳的链路层地址、端到端 IP 和 TTL。",
+      "wide": true,
+      "diagram": {
+        "kind": "sequence",
+        "lanes": [
+          "主机 A",
+          "路由器 R",
+          "主机 B"
+        ],
+        "events": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "MAC A → R 的入口"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label": "MAC R 的出口 → B"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "第一跳",
+          "parts": [
+            "1"
+          ],
+          "detail": "目的 IP 是 B。A 查到经网关交付并封装首跳帧。"
+        },
+        {
+          "label": "第二跳",
+          "parts": [
+            "2"
+          ],
+          "detail": "R 将 TTL 减一，更新头部校验和，并在出口链路重新封装。"
+        }
+      ]
+    },
+    {
+      "type": "net-static-routing",
+      "sectionId": "static-routing",
+      "title": "错误静态路由形成环路",
+      "caption": "两个路由器分别将同一目的前缀指向对方，分组在路径上减 TTL 直到被丢弃。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "a",
+            "x": 92,
+            "y": 55,
+            "title": "源主机",
+            "note": "发往 10.20.7.8"
+          },
+          {
+            "id": "r1",
+            "x": 269,
+            "y": 55,
+            "title": "R1",
+            "note": "下一跳 R2"
+          },
+          {
+            "id": "r2",
+            "x": 449,
+            "y": 138,
+            "title": "R2",
+            "note": "下一跳 R1"
+          },
+          {
+            "id": "d",
+            "x": 630,
+            "y": 138,
+            "title": "目标网络",
+            "note": "未能到达"
+          }
+        ],
+        "links": [
+          {
+            "from": "a",
+            "to": "r1",
+            "directed": true
+          },
+          {
+            "from": "r1",
+            "to": "r2",
+            "label": "TTL 继续递减",
+            "directed": true,
+            "twoWay": true
+          },
+          {
+            "from": "r2",
+            "to": "d",
+            "dashed": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "net-routing-scope",
+      "sectionId": "routing-scope",
+      "title": "域内与域间路由的分界",
+      "caption": "域内路由器可使用 IGP 计算内部可达性，两个自治系统的边界设备以 BGP 交换前缀。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "a",
+            "x": 88,
+            "y": 62,
+            "title": "AS 甲内部",
+            "note": "路由器 A"
+          },
+          {
+            "id": "b",
+            "x": 263,
+            "y": 62,
+            "title": "AS 甲边界",
+            "note": "对外通告"
+          },
+          {
+            "id": "c",
+            "x": 455,
+            "y": 62,
+            "title": "AS 乙边界",
+            "note": "接收并实施策略"
+          },
+          {
+            "id": "d",
+            "x": 632,
+            "y": 62,
+            "title": "AS 乙内部",
+            "note": "路由器 B"
+          }
+        ],
+        "links": [
+          {
+            "from": "a",
+            "to": "b",
+            "label": "IGP"
+          },
+          {
+            "from": "b",
+            "to": "c",
+            "label": "eBGP"
+          },
+          {
+            "from": "c",
+            "to": "d",
+            "label": "IGP"
+          }
+        ]
+      }
+    },
+    {
+      "type": "net-rip",
+      "sectionId": "rip",
+      "title": "RIP 邻居距离更新",
+      "caption": "把邻居的通告加上本跳成本，注意同一下一跳后来发出的不可达通知。",
+      "wide": false,
+      "diagram": {
+        "kind": "sequence",
+        "lanes": [
+          "本地路由器",
+          "邻居 R"
+        ],
+        "events": [
+          {
+            "from": 1,
+            "to": 0,
+            "label": "邻居通告目的距离为 3"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "邻居更新目的距离为 16"
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "水平分割或毒性逆转"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "学到路线",
+          "parts": [
+            "1"
+          ],
+          "detail": "本地经该邻居的候选距离为 4。"
+        },
+        {
+          "label": "链路变化",
+          "parts": [
+            "2"
+          ],
+          "detail": "RIP 用 16 表示不可达，从这个下一跳失去可用路线。"
+        },
+        {
+          "label": "抑制环路",
+          "parts": [
+            "3"
+          ],
+          "detail": "若该路线从 R 得知，本地方向可不宣告，或明确宣告为不可达。"
+        }
+      ]
+    },
+    {
+      "type": "net-ospf",
+      "sectionId": "ospf",
+      "title": "OSPF 选总成本较低的路径",
+      "caption": "双方同步对应链路状态后，根据各自视角执行 SPF。示例从 A 到 B，直连成本 10，大于经 C 的 7。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "a",
+            "x": 100,
+            "y": 64,
+            "title": "路由器 A",
+            "note": "计算根"
+          },
+          {
+            "id": "b",
+            "x": 615,
+            "y": 64,
+            "title": "路由器 B",
+            "note": "目的端"
+          },
+          {
+            "id": "c",
+            "x": 358,
+            "y": 159,
+            "title": "路由器 C",
+            "note": "候选中继"
+          }
+        ],
+        "links": [
+          {
+            "from": "a",
+            "to": "b",
+            "label": "成本 10"
+          },
+          {
+            "from": "a",
+            "to": "c",
+            "label": "成本 3"
+          },
+          {
+            "from": "c",
+            "to": "b",
+            "label": "成本 4"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "直接路径",
+          "parts": [
+            "a",
+            "b",
+            "edge-1"
+          ],
+          "detail": "经直连链路总成本为 10。"
+        },
+        {
+          "label": "经 C 的路径",
+          "parts": [
+            "a",
+            "b",
+            "c",
+            "edge-2",
+            "edge-3"
+          ],
+          "detail": "成本相加为 3 + 4 = 7，优于直连链路。"
+        }
+      ]
+    },
+    {
+      "type": "net-bgp",
+      "sectionId": "bgp",
+      "title": "AS_PATH 携带传播路径",
+      "caption": "收到包含本 AS 编号的通告时，路由器可识别自治系统级的传播环路。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "o",
+            "x": 95,
+            "y": 51,
+            "title": "起源 AS 65010",
+            "note": "前缀 P"
+          },
+          {
+            "id": "m",
+            "x": 340,
+            "y": 51,
+            "title": "中间 AS 65020",
+            "note": "前置自己的 AS"
+          },
+          {
+            "id": "d",
+            "x": 596,
+            "y": 51,
+            "title": "接收 AS 65030",
+            "note": "看到 65020、65010"
+          },
+          {
+            "id": "loop",
+            "x": 365,
+            "y": 151,
+            "title": "返回起源 AS",
+            "note": "可拒绝重复编号"
+          }
+        ],
+        "links": [
+          {
+            "from": "o",
+            "to": "m",
+            "label": "65010",
+            "directed": true
+          },
+          {
+            "from": "m",
+            "to": "d",
+            "label": "65020 65010",
+            "directed": true
+          },
+          {
+            "from": "d",
+            "to": "loop",
+            "dashed": true
+          }
+        ]
+      }
+    },
+    {
+      "type": "net-ipv4-header",
+      "sectionId": "ipv4-header",
+      "title": "IPv4 基本首部的 32 位行",
+      "caption": "字段长度按位标注。IHL 计算整个首部，Total Length 计算首部和载荷。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "",
+            "fields": [
+              {
+                "label": "版本",
+                "weight": 4.0
+              },
+              {
+                "label": "IHL",
+                "weight": 4.0
+              },
+              {
+                "label": "DS 字段",
+                "weight": 8.0
+              },
+              {
+                "label": "总长度",
+                "weight": 16.0
+              }
+            ]
+          },
+          {
+            "name": "",
+            "fields": [
+              {
+                "label": "标识",
+                "weight": 16.0
+              },
+              {
+                "label": "标志",
+                "weight": 3.0
+              },
+              {
+                "label": "片偏移",
+                "weight": 13.0
+              }
+            ]
+          },
+          {
+            "name": "",
+            "fields": [
+              {
+                "label": "TTL",
+                "weight": 8.0
+              },
+              {
+                "label": "协议",
+                "weight": 8.0
+              },
+              {
+                "label": "首部校验和",
+                "weight": 16.0
+              }
+            ]
+          },
+          {
+            "name": "",
+            "fields": [
+              {
+                "label": "源 IPv4 地址",
+                "weight": 32.0
+              }
+            ]
+          },
+          {
+            "name": "",
+            "fields": [
+              {
+                "label": "目的 IPv4 地址",
+                "weight": 32.0
+              }
+            ]
+          },
+          {
+            "name": "",
+            "fields": [
+              {
+                "label": "可选字段与填充",
+                "weight": 32.0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "net-ipv4-header-fragments",
+      "sectionId": "ipv4-header",
+      "title": "3000 字节数据报的分片",
+      "caption": "每片都带 20 B 首部。条带示意结构，片偏移一律按原载荷的 8 B 单位表示。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "分片 1",
+            "fields": [
+              {
+                "label": "20 B 首部",
+                "weight": 1.0
+              },
+              {
+                "label": "1480 B 数据",
+                "weight": 3.0,
+                "emphasis": true
+              },
+              {
+                "label": "MF=1，偏移 0",
+                "weight": 2.0
+              }
+            ]
+          },
+          {
+            "name": "分片 2",
+            "fields": [
+              {
+                "label": "20 B 首部",
+                "weight": 1.0
+              },
+              {
+                "label": "1480 B 数据",
+                "weight": 3.0,
+                "emphasis": true
+              },
+              {
+                "label": "MF=1，偏移 185",
+                "weight": 2.0
+              }
+            ]
+          },
+          {
+            "name": "分片 3",
+            "fields": [
+              {
+                "label": "20 B 首部",
+                "weight": 1.0
+              },
+              {
+                "label": "20 B 数据",
+                "weight": 3.0
+              },
+              {
+                "label": "MF=0，偏移 370",
+                "weight": 2.0,
+                "emphasis": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "net-icmp",
+      "sectionId": "icmp",
+      "title": "递增 TTL 发现中间路由器",
+      "caption": "每个探测分组的 TTL 在被转发时递减，到期的位置会尝试发送 ICMP 超时消息。",
+      "wide": true,
+      "diagram": {
+        "kind": "sequence",
+        "lanes": [
+          "探测主机",
+          "第一跳 R1",
+          "第二跳 R2"
+        ],
+        "events": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "TTL=1"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "ICMP 超时"
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "TTL=2"
+          },
+          {
+            "from": 1,
+            "to": 2,
+            "label": "转发剩余 TTL=1"
+          },
+          {
+            "from": 2,
+            "to": 0,
+            "label": "ICMP 超时"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "第一次探测",
+          "parts": [
+            "1"
+          ],
+          "detail": "第一跳将 TTL 减到 0，无法继续转发。"
+        },
+        {
+          "label": "识别 R1",
+          "parts": [
+            "2"
+          ],
+          "detail": "回报源地址标识第一跳。"
+        },
+        {
+          "label": "第二次探测",
+          "parts": [
+            "3"
+          ],
+          "detail": "第一跳转发时 TTL 从 2 到 1。"
+        },
+        {
+          "label": "经 R1 到 R2",
+          "parts": [
+            "4"
+          ],
+          "detail": "第二跳将 TTL 减到 0。"
+        },
+        {
+          "label": "识别 R2",
+          "parts": [
+            "5"
+          ],
+          "detail": "回报源地址标识第二跳。"
+        }
+      ]
+    },
+    {
+      "type": "net-nat-vpn",
+      "sectionId": "nat-vpn",
+      "title": "NAPT 如何区分两条连接",
+      "caption": "两端内部使用相同的源端口，网关分配不同公网端口，返回流量可据此还原。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "连接 A",
+            "fields": [
+              {
+                "label": "10.0.0.2:51000",
+                "weight": 1.0
+              },
+              {
+                "label": "203.0.113.7:61001",
+                "weight": 1.0,
+                "emphasis": true
+              },
+              {
+                "label": "服务器:443",
+                "weight": 1.0
+              }
+            ]
+          },
+          {
+            "name": "连接 B",
+            "fields": [
+              {
+                "label": "10.0.0.3:51000",
+                "weight": 1.0
+              },
+              {
+                "label": "203.0.113.7:61002",
+                "weight": 1.0,
+                "emphasis": true
+              },
+              {
+                "label": "服务器:443",
+                "weight": 1.0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "net-nat-vpn-tunnel",
+      "sectionId": "nat-vpn",
+      "title": "VPN 隧道封装的两层地址",
+      "caption": "公网设备按外层地址转发。内层地址在隧道出口解封后用于内部转发。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "进入隧道前",
+            "fields": [
+              {
+                "label": "内层 IP 首部",
+                "weight": 2.0
+              },
+              {
+                "label": "应用载荷",
+                "weight": 3.0
+              }
+            ]
+          },
+          {
+            "name": "隧道内",
+            "fields": [
+              {
+                "label": "外层 IP 首部",
+                "weight": 2.0,
+                "emphasis": true
+              },
+              {
+                "label": "隧道字段",
+                "weight": 1.5
+              },
+              {
+                "label": "内层 IP 首部",
+                "weight": 2.0
+              },
+              {
+                "label": "应用载荷",
+                "weight": 3.0
+              }
+            ]
+          },
+          {
+            "name": "离开隧道后",
+            "fields": [
+              {
+                "label": "内层 IP 首部",
+                "weight": 2.0
+              },
+              {
+                "label": "应用载荷",
+                "weight": 3.0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "net-vrrp-lab",
+      "sectionId": "forwarding",
+      "title": "VRRP 网关切换",
+      "caption": "两个网关共享虚拟 IP 192.168.10.254。终端从头到尾使用同一个默认网关。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "client",
+            "x": 95,
+            "y": 105,
+            "title": "客户端",
+            "note": "网关 192.168.10.254"
+          },
+          {
+            "id": "r1",
+            "x": 360,
+            "y": 48,
+            "title": "R1 · 192.168.10.2",
+            "note": "优先级 120 → 90"
+          },
+          {
+            "id": "r2",
+            "x": 360,
+            "y": 162,
+            "title": "R2 · 192.168.10.3",
+            "note": "优先级 100"
+          },
+          {
+            "id": "upstream",
+            "x": 625,
+            "y": 105,
+            "title": "上游网络",
+            "note": "两条上联"
+          }
+        ],
+        "links": [
+          {
+            "from": "client",
+            "to": "r1",
+            "label": "",
+            "dashed": false,
+            "directed": true
+          },
+          {
+            "from": "r1",
+            "to": "upstream",
+            "label": "被跟踪的上联",
+            "dashed": false,
+            "directed": true
+          },
+          {
+            "from": "client",
+            "to": "r2",
+            "label": "",
+            "dashed": true,
+            "directed": true
+          },
+          {
+            "from": "r2",
+            "to": "upstream",
+            "label": "",
+            "dashed": true,
+            "directed": true
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "正常转发",
+          "detail": "R1 的优先级为 120，高于 R2。R1 持有虚拟网关并转发流量。",
+          "parts": [
+            "client",
+            "r1",
+            "upstream",
+            "edge-1",
+            "edge-2"
+          ]
+        },
+        {
+          "label": "R1 上联故障",
+          "detail": "R1 降至 90，允许抢占的 R2 接管虚拟网关并转发流量。",
+          "parts": [
+            "client",
+            "r2",
+            "upstream",
+            "edge-3",
+            "edge-4"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "net-pbr-lab",
+      "sectionId": "forwarding",
+      "title": "普通查表与策略路由",
+      "caption": "两类流量从同一个接口进入 R1。只有满足策略的流量改用指定下一跳。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "lan",
+            "x": 95,
+            "y": 107,
+            "title": "客户端网段",
+            "note": "192.168.10.0/24"
+          },
+          {
+            "id": "r1",
+            "x": 335,
+            "y": 107,
+            "title": "R1 入口",
+            "note": "匹配源、目标前缀"
+          },
+          {
+            "id": "policy",
+            "x": 625,
+            "y": 49,
+            "title": "策略下一跳",
+            "note": "192.0.2.6"
+          },
+          {
+            "id": "default",
+            "x": 625,
+            "y": 167,
+            "title": "普通下一跳",
+            "note": "按路由表查找"
+          }
+        ],
+        "links": [
+          {
+            "from": "lan",
+            "to": "r1",
+            "label": "",
+            "dashed": false,
+            "directed": true
+          },
+          {
+            "from": "r1",
+            "to": "policy",
+            "label": "匹配 ACL",
+            "dashed": false,
+            "directed": true
+          },
+          {
+            "from": "r1",
+            "to": "default",
+            "label": "未匹配 ACL",
+            "dashed": false,
+            "directed": true
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "命中策略",
+          "detail": "到 198.51.100.0/24 的指定源流量改送 192.0.2.6。",
+          "parts": [
+            "lan",
+            "r1",
+            "policy",
+            "edge-1",
+            "edge-2"
+          ]
+        },
+        {
+          "label": "普通查表",
+          "detail": "到其他目的网段的流量使用路由表。",
+          "parts": [
+            "lan",
+            "r1",
+            "default",
+            "edge-1",
+            "edge-3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "net-bfd-lab",
+      "sectionId": "static-routing",
+      "title": "BFD 会话与静态路由",
+      "caption": "两端在直连链路上检测邻居。路由引用 BFD 会话状态来决定能否使用主下一跳。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "r1",
+            "x": 100,
+            "y": 86,
+            "title": "R1 · 192.0.2.1",
+            "note": "本地标识 11"
+          },
+          {
+            "id": "r2",
+            "x": 365,
+            "y": 86,
+            "title": "R2 · 192.0.2.2",
+            "note": "本地标识 22"
+          },
+          {
+            "id": "lan",
+            "x": 620,
+            "y": 86,
+            "title": "目标网络",
+            "note": "198.51.100.0/24"
+          }
+        ],
+        "links": [
+          {
+            "from": "r1",
+            "to": "r2",
+            "label": "单跳 BFD",
+            "dashed": false,
+            "directed": true,
+            "twoWay": true
+          },
+          {
+            "from": "r2",
+            "to": "lan",
+            "label": "",
+            "dashed": false,
+            "directed": true
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "会话 Up",
+          "detail": "R1 可以安装经 192.0.2.2 到目标网络的受跟踪路由。",
+          "parts": [
+            "r1",
+            "r2",
+            "lan",
+            "edge-1",
+            "edge-2"
+          ]
+        },
+        {
+          "label": "会话 Down",
+          "detail": "R1 撤下受跟踪路由。若有可用备份，路由表选择备份下一跳。",
+          "parts": [
+            "r1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "net-ipsec-sites",
+      "sectionId": "nat-vpn",
+      "title": "站点网段与 IKEv2 对等地址",
+      "caption": "站点网段用于匹配需加密流量，WAN 地址用于协商和传递加密报文。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "lan-a",
+            "x": 76,
+            "y": 82,
+            "title": "站点 A 内网",
+            "note": "192.168.10.0/24"
+          },
+          {
+            "id": "gw-a",
+            "x": 257,
+            "y": 82,
+            "title": "华为 USG",
+            "note": "WAN 192.0.2.1"
+          },
+          {
+            "id": "gw-b",
+            "x": 463,
+            "y": 82,
+            "title": "思科路由器",
+            "note": "WAN 192.0.2.2"
+          },
+          {
+            "id": "lan-b",
+            "x": 644,
+            "y": 82,
+            "title": "站点 B 内网",
+            "note": "192.168.20.0/24"
+          }
+        ],
+        "links": [
+          {
+            "from": "lan-a",
+            "to": "gw-a",
+            "label": "",
+            "dashed": false,
+            "directed": true
+          },
+          {
+            "from": "gw-a",
+            "to": "gw-b",
+            "label": "IPsec",
+            "dashed": false,
+            "directed": true,
+            "twoWay": true
+          },
+          {
+            "from": "gw-b",
+            "to": "lan-b",
+            "label": "",
+            "dashed": false,
+            "directed": true
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "协商",
+          "detail": "外网地址互相可达，由 IKEv2 认证对端并建立安全关联。",
+          "parts": [
+            "gw-a",
+            "gw-b",
+            "edge-2"
+          ]
+        },
+        {
+          "label": "传送内网数据",
+          "detail": "A 端选择器匹配从 10 网段到 20 网段的报文，B 端使用镜像方向。",
+          "parts": [
+            "lan-a",
+            "gw-a",
+            "gw-b",
+            "lan-b",
+            "edge-1",
+            "edge-2",
+            "edge-3"
+          ]
+        }
+      ]
+    }
+  ]
+}

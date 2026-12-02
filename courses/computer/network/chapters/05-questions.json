@@ -1,0 +1,351 @@
+[
+  {
+    "id": "net-ec68cf46db59",
+    "type": "single",
+    "stem": "用教学分层术语描述 TCP 运输层的协议数据单元，应选哪一种？",
+    "options": {
+      "A": "线路上的比特",
+      "B": "链路帧",
+      "C": "IP 数据报",
+      "D": "TCP 报文段"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "TCP 把字节流装入报文段；网络层再把报文段封为数据报，链路层进一步封为帧。",
+    "conceptId": "transport",
+    "source": {
+      "date": "2021-11",
+      "number": "13",
+      "url": "https://www.ruankaoba.com/paper/paperId/0de4e5419c5c105253fcddcab1db7861/chiefId/ec68cf46db59d8623d4a18f761e7a9f9"
+    },
+    "number": 1,
+    "group": "运输层的进程间通信"
+  },
+  {
+    "id": "net-f439f36fc0be",
+    "type": "single",
+    "stem": "TCP 首部中的端口号在端到端交付中主要解决什么问题？",
+    "options": {
+      "A": "确定接收方剩余窗口",
+      "B": "决定网络中的下一跳",
+      "C": "替代连接建立过程",
+      "D": "识别应交付给哪个应用进程或会话"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "接收端按端口和连接信息分用数据。TCP 连接通过四元组区分，同一服务端口可承载多个连接。",
+    "conceptId": "ports",
+    "source": {
+      "date": "2019-11",
+      "number": "25",
+      "url": "https://www.ruankaoba.com/paper/paperId/bb1caddf5c330b7f749d5c1172c1e60f/chiefId/f439f36fc0be84d8dd8079fbdbc07b3c"
+    },
+    "number": 2,
+    "group": "端口、复用和分用"
+  },
+  {
+    "id": "net-f2c7bafda3a5",
+    "type": "single",
+    "stem": "在 IPv4 流量分类中，一个包含运输协议在内的标准五元组由哪些字段组成？",
+    "options": {
+      "A": "源 MAC、目的 MAC、协议号、源 IP、目的 IP",
+      "B": "入接口、MAC 地址、IP 地址、端口号、协议号",
+      "C": "源 IP、目的 IP、源端口、目的端口、协议号",
+      "D": "入接口、源 IP、目的 IP、源端口、目的端口"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "流量分类还要区分运输协议，例如相同地址和数字端口可同时有 TCP 与 UDP 流。五元组在 TCP 四元组的基础上加入运输协议标识。",
+    "conceptId": "ports",
+    "source": {
+      "date": "2022-11",
+      "number": "48",
+      "url": "https://www.ruankaoba.com/paper/paperId/a000deecc334f441cbb3e8c30d3c412e/chiefId/f2c7bafda3a5bbcdc17045d677bb113f",
+      "referenceAnswer": "C"
+    },
+    "number": 3,
+    "group": "端口、复用和分用"
+  },
+  {
+    "id": "net-e06f61d0173d",
+    "type": "single",
+    "stem": "下列能力中，TCP 和 UDP 都在基本协议中提供的是哪一个？",
+    "options": {
+      "A": "维护连接状态",
+      "B": "保证所有丢失数据均重传",
+      "C": "进行运输层流量控制",
+      "D": "通过端口号寻址"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "两者首部都含源端口和目的端口。连接、重传和流量控制是 TCP 的能力，UDP 基础协议不提供。",
+    "conceptId": "udp-tcp",
+    "source": {
+      "date": "2019-05",
+      "number": "20",
+      "url": "https://www.ruankaoba.com/paper/paperId/7f501286976ca82d035595d5c6096bfd/chiefId/e06f61d0173d68c04810af214423feee"
+    },
+    "number": 4,
+    "group": "UDP 和 TCP 的差异"
+  },
+  {
+    "id": "net-f09704558871",
+    "type": "single",
+    "stem": "与基础 TCP 相比，基础 UDP 用在重视低协议开销的业务中，直接优势是什么？",
+    "options": {
+      "A": "保证完整有序重传",
+      "B": "首部和连接控制开销较小",
+      "C": "内建窗口式拥塞控制",
+      "D": "内建接收端流量控制"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "UDP 首部通常仅 8 B，且无 TCP 的连接握手与可靠控制状态。需要可靠性或拥塞控制的应用应另行处理。",
+    "conceptId": "udp-tcp",
+    "source": {
+      "date": "2017-11",
+      "number": "20",
+      "url": "https://www.ruankaoba.com/paper/paperId/aae1c0acc08b9273da6bba1b418cafe7/chiefId/f09704558871cce504c229ab48604f16"
+    },
+    "number": 5,
+    "group": "UDP 和 TCP 的差异"
+  },
+  {
+    "id": "net-c7c1270c5faa-21",
+    "type": "single",
+    "stem": "接收应用消费数据的速度会变。TCP 用哪种机制调整发方允许发送的数据范围？",
+    "options": {
+      "A": "停等单段确认",
+      "B": "可变大小的滑动窗口",
+      "C": "固定不变的发送窗口",
+      "D": "只按丢失位置重传"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "接收端通告可用窗口，发送端依据 ACK 和窗口更新移动可发送范围。这和重传算法是不同机制。",
+    "conceptId": "flow-control",
+    "source": {
+      "date": "2021-05",
+      "number": "21-22",
+      "url": "https://www.ruankaoba.com/paper/paperId/b47f9cf80bb236dddd457b09af75ef99/chiefId/c7c1270c5faaada95501fe4e43e88e80",
+      "part": 21
+    },
+    "number": 6,
+    "group": "TCP 接收窗口与流量控制"
+  },
+  {
+    "id": "net-c7c1270c5faa-22",
+    "type": "single",
+    "stem": "接收端通过 TCP 首部哪个字段通告自己的接收窗口？",
+    "options": {
+      "A": "源端口",
+      "B": "数据偏移",
+      "C": "窗口字段",
+      "D": "紧急指针"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "TCP Window 字段承载接收通告，协商窗口扩大后根据比例解释。发送端内部的拥塞窗口不写入这个字段。",
+    "conceptId": "flow-control",
+    "source": {
+      "date": "2021-05",
+      "number": "21-22",
+      "url": "https://www.ruankaoba.com/paper/paperId/b47f9cf80bb236dddd457b09af75ef99/chiefId/c7c1270c5faaada95501fe4e43e88e80",
+      "part": 22
+    },
+    "number": 7,
+    "group": "TCP 接收窗口与流量控制"
+  },
+  {
+    "id": "net-215c141d5501",
+    "type": "single",
+    "stem": "TCP 发送端要用 cwnd 限制网络中的在途数据。这个值由哪里维护？",
+    "options": {
+      "A": "随每个报文一起放在 TCP 首部窗口字段",
+      "B": "由接收端按 ACK 直接指定",
+      "C": "由中间路由器填入 IP 首部",
+      "D": "由发送端本地的拥塞控制算法维护"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "cwnd 根据拥塞反馈更新，是本地状态。对端通告的 TCP 窗口是 rwnd，发方同时考虑两个约束。",
+    "conceptId": "congestion",
+    "source": {
+      "date": "2020-11",
+      "number": "25",
+      "url": "https://www.ruankaoba.com/paper/paperId/005d25b988db9e2fb739f129b04ed209/chiefId/215c141d5501deb35dca4df110f96529"
+    },
+    "number": 8,
+    "group": "TCP 拥塞控制"
+  },
+  {
+    "id": "net-312b497b7845",
+    "type": "single",
+    "stem": "按初始 cwnd 为 1 MSS 的教学模型，MSS=1000 B。发送首段并收到确认后，接收端通告 3000 B 窗口；此时无未确认数据。慢启动允许接下来最多发送多少字节？",
+    "options": {
+      "A": "1000 B",
+      "B": "2000 B",
+      "C": "3000 B",
+      "D": "4000 B"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "首段获确认使 cwnd 从 1 MSS 增至 2 MSS。可用窗口由 min(2000,3000) 决定，且没有待扣的在途数据。",
+    "conceptId": "congestion",
+    "source": {
+      "date": "2017-05",
+      "number": "24",
+      "url": "https://www.ruankaoba.com/paper/paperId/2b906e76391a7d7bd05df9af6a5b2337/chiefId/312b497b78455bb13ecee48c5b4783d3"
+    },
+    "number": 9,
+    "group": "TCP 拥塞控制"
+  },
+  {
+    "id": "net-e876744f00c5",
+    "type": "single",
+    "stem": "服务端执行被动打开，等待客户端的第一个 SYN。在收到它之前，TCP 处于什么状态？",
+    "options": {
+      "A": "LISTEN",
+      "B": "CLOSED",
+      "C": "SYN-RECEIVED",
+      "D": "LAST-ACK"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "监听套接字在 LISTEN。收到 SYN 并回复 SYN+ACK 后才进入 SYN-RECEIVED。",
+    "conceptId": "tcp-open",
+    "source": {
+      "date": "2019-11",
+      "number": "22",
+      "url": "https://www.ruankaoba.com/paper/paperId/bb1caddf5c330b7f749d5c1172c1e60f/chiefId/e876744f00c525c1aed375769e4948e3"
+    },
+    "number": 10,
+    "group": "TCP 三次握手"
+  },
+  {
+    "id": "net-050e5d97ece2",
+    "type": "single",
+    "stem": "在普通三次握手中，客户端主动打开并发出第一个 SYN、尚未收到对端应答时，当前状态是哪一个？",
+    "options": {
+      "A": "SYN-SENT",
+      "B": "ESTABLISHED",
+      "C": "CLOSE-WAIT",
+      "D": "LAST-ACK"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "主动端在 SYN-SENT 等待握手响应。连接还未建立，关闭阶段的状态也尚未发生。",
+    "conceptId": "tcp-open",
+    "source": {
+      "date": "2019-05",
+      "number": "21",
+      "url": "https://www.ruankaoba.com/paper/paperId/7f501286976ca82d035595d5c6096bfd/chiefId/050e5d97ece2c63379ff91986c51e551"
+    },
+    "number": 11,
+    "group": "TCP 三次握手"
+  },
+  {
+    "id": "net-5d37599f9794",
+    "type": "case",
+    "source": {
+      "date": "2015-11",
+      "number": "20-21",
+      "url": "https://www.ruankaoba.com/paper/paperId/54b615b0c72b53d6e05a56eab0fc34ce/chiefId/5d37599f9794b6a0ea09d208521d6440"
+    },
+    "conceptId": "tcp-open",
+    "stem": "主机 A 主动打开 TCP 连接，主机 B 在监听。图中两端的初始序号分别是 100 和 300，第二段报文的确认号待填。",
+    "figure": {
+      "asset": "assets/network/handshake-exercise.svg",
+      "alt": "A 发送 SYN，序号 100。B 回复 SYN 和 ACK，序号 300，确认号未知。A 最后发送 ACK，序号 101，确认号 301。",
+      "caption": "三条箭头按从上到下的时间顺序排列。"
+    },
+    "prompts": [
+      "B 发出 SYN+ACK 并等待 A 的最后确认时，处于什么状态？",
+      "B 的回复应填写哪个确认号？A 的最终确认号为何是 301？"
+    ],
+    "explanationSupplement": "B 处于 SYN-RECEIVED。A 的 SYN 占用序号 100，B 在第二段报文中确认下一期待序号 101。B 的 SYN 同样占一个序号，A 最终确认 B 的下一期待序号 301。",
+    "number": 12,
+    "group": "TCP 三次握手"
+  },
+  {
+    "id": "net-47d9f0b1a715",
+    "type": "single",
+    "stem": "TCP 中某端发出结束本方向字节流的报文段。哪个标志用来表达这一动作？",
+    "options": {
+      "A": "FIN 置 1",
+      "B": "FIN 置 0",
+      "C": "只将 ACK 置 1",
+      "D": "将 ACK 置 0"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "FIN 表示该发送方向不再有新的用户数据，并消耗一个序号。ACK 标志本身只决定确认号是否有效。",
+    "conceptId": "tcp-close",
+    "source": {
+      "date": "2022-05",
+      "number": "20",
+      "url": "https://www.ruankaoba.com/paper/paperId/865df990b9eb271cf9949561c58d19b7/chiefId/47d9f0b1a71528d87eaf3db30a59485c"
+    },
+    "number": 13,
+    "group": "TCP 半关闭与连接释放"
+  },
+  {
+    "id": "net-c97233325e1a",
+    "type": "single",
+    "stem": "为 IPv4 上的 TCP 计算校验和，需要构造伪首部。以下哪个字段不在这个伪首部中？",
+    "options": {
+      "A": "源 IP 地址",
+      "B": "目的 IP 地址",
+      "C": "IPv4 分片标识",
+      "D": "运输协议号"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "IPv4 伪首部包括源和目的地址、协议号和 TCP 长度等。IPv4 分片标识属于真实的 IP 首部，和伪首部校验用途不同。",
+    "conceptId": "tcp-header",
+    "source": {
+      "date": "2021-05",
+      "number": "23",
+      "url": "https://www.ruankaoba.com/paper/paperId/b47f9cf80bb236dddd457b09af75ef99/chiefId/c97233325e1a8e190f1672fbb6f2b476"
+    },
+    "number": 14,
+    "group": "TCP 报文段首部"
+  },
+  {
+    "id": "net-9c5099af08b8-22",
+    "type": "single",
+    "stem": "标准以太网 MAC 帧总长度最多 1518 B，含 14 B 首部与 4 B FCS。若 IPv4 和 TCP 首部都取最小长度，单帧内 TCP 净数据最多多少？",
+    "options": {
+      "A": "1434 B",
+      "B": "1460 B",
+      "C": "1480 B",
+      "D": "1500 B"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先扣除以太网的 18 B，得到 1500 B IP 数据报。再扣 20 B IPv4 首部与 20 B TCP 首部，留下 1460 B。",
+    "conceptId": "tcp-header",
+    "source": {
+      "date": "2013-11",
+      "number": "21-22",
+      "url": "https://www.ruankaoba.com/paper/paperId/1f6d9b851d4f8083bad82c004ea8e471/chiefId/9c5099af08b81e92ae71c8d3bb5dede0",
+      "part": 22
+    },
+    "number": 15,
+    "group": "TCP 报文段首部"
+  }
+]
