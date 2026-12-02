@@ -4,66 +4,66 @@
   "sections": [
     {
       "id": "app-basics",
-      "title": "应用层协议的作用",
-      "summary": "从生成消息和选择运输服务两步理解应用如何通信。",
-      "keyTakeaway": "应用协议描述消息和对话规则，运输层提供消息承载能力。",
-      "example": "浏览器和服务器能协作，是因为它们共同遵守 HTTP 消息格式与语义规则。",
-      "pitfall": "应用层既包含网页和文件传送的数据协议，也包含域名解析和地址配置等基础服务。",
-      "bodyHtml": "<h4>协议回答什么</h4><p>应用层规范消息类型、语法、字段意义和交换时机。应用进程调用运输层接口发送请求、响应或流式数据。相同应用可以在不同平台运行，只要它们的报文与状态行为彼此兼容。</p><h4>从名字到服务</h4><p>一次网页请求可能需要 DNS 解析、建立或复用运输连接、提交 HTTP 请求，再读取状态和内容。每个应用层协议处理自己的一段任务。选择运输服务时考虑可靠性、延迟以及数据边界。</p>"
+      "title": "应用层协议的作用与常见端口总表",
+      "summary": "理解应用层如何选择传输服务，并系统掌握 TCP / UDP 常见应用层协议及其默认端口号。",
+      "keyTakeaway": "熟记高频协议的传输层归属与默认端口：TCP（FTP 21/20、SSH 22、Telnet 23、SMTP 25、HTTP 80、POP3 110、IMAP 143、BGP 179、HTTPS 443）、UDP（DHCP 67/68、TFTP 69、NTP 123、SNMP 161/162、RIP 520）及双协议（DNS 53）。",
+      "example": "一次浏览器访问网页常串联多个应用协议：终端先通过 DHCP（UDP 67/68）拿地址与 DNS，再经 DNS（UDP 53）解析域名，最后与 Web 服务器建立 HTTPS（TCP 443 或 UDP 443/QUIC）拉取页面。",
+      "pitfall": "注意三大路由协议的封装层级差异：OSPF 直接封装在 IP（协议号 89，无端口）、RIP 用 UDP 520、BGP 用 TCP 179；DNS 常规查询用 UDP 53，但区传送或超长响应截断时改用 TCP 53。",
+      "bodyHtml": "<h4>协议回答什么</h4><p>应用层规范消息类型、语法、字段意义和交换时机。应用进程调用传输层接口发送请求、响应或流式数据。相同应用可以在不同平台运行，只要它们的报文与状态行为彼此兼容。选择传输层时主要权衡可靠性、时延与报文边界。</p><h4>应用层常见协议与默认端口全景总表</h4><p class=\"port-group-title\">一、基于 TCP 的常见应用层协议 <span class=\"proto-badge is-tcp\">TCP</span></p><table class=\"reference-table\"><thead><tr><th scope=\"col\">协议</th><th scope=\"col\">默认端口</th><th scope=\"col\">主要用途</th><th scope=\"col\">关键特点与考点</th></tr></thead><tbody><tr><td><code>FTP</code></td><td><span class=\"port-num\">21</span> / <span class=\"port-num\">20</span></td><td>文件传输协议</td><td>21 为控制连接，20 为主动模式默认数据端口；被动模式由服务器另分配高位端口，明文传输</td></tr><tr><td><code>SSH</code></td><td><span class=\"port-num\">22</span></td><td>安全外壳远程登录</td><td>加密替代 Telnet，支持 SFTP / SCP 安全传文件与端口转发</td></tr><tr><td><code>Telnet</code></td><td><span class=\"port-num\">23</span></td><td>远程终端登录</td><td>早期远程管理协议，账号密码与指令均明文传输</td></tr><tr><td><code>SMTP</code></td><td><span class=\"port-num\">25</span> / <span class=\"port-num\">587</span></td><td>电子邮件发送与中继</td><td>25 用于服务器间投递，587 用于客户端认证提交（465 为隐式 TLS 的 SMTPS）</td></tr><tr><td><code>HTTP</code></td><td><span class=\"port-num\">80</span></td><td>超文本传输（明文网页）</td><td>无状态请求/响应，HTTP/1.1 支持持久连接复用</td></tr><tr><td><code>POP3</code></td><td><span class=\"port-num\">110</span></td><td>邮局协议（收信）</td><td>默认把邮件下载到本地管理（加密版 POP3S 用 995）</td></tr><tr><td><code>IMAP</code></td><td><span class=\"port-num\">143</span></td><td>因特网邮件访问（收信）</td><td>支持在服务端同步目录、已读状态与按需拉取（加密版 IMAPS 用 993）</td></tr><tr><td><code>BGP</code></td><td><span class=\"port-num\">179</span></td><td>边界网关域间路由</td><td>AS 间路径向量协议，利用 TCP 保证路由更新可靠有序</td></tr><tr><td><code>HTTPS</code></td><td><span class=\"port-num\">443</span></td><td>安全超文本传输</td><td>HTTP over TLS 加密认证（HTTP/3 另走 UDP 443 / QUIC）</td></tr><tr><td><code>SMB</code></td><td><span class=\"port-num\">445</span></td><td>局域网文件与打印共享</td><td>常见于 Windows 文件共享，公网出口通常应限制暴露</td></tr><tr><td><code>RDP</code></td><td><span class=\"port-num\">3389</span></td><td>Windows 远程桌面</td><td>图形化远程管理协议，需配合强认证或 VPN 接入</td></tr><tr><td><code>MySQL / Redis</code></td><td><span class=\"port-num\">3306</span> / <span class=\"port-num\">6379</span></td><td>常见数据库与内存缓存</td><td>高频注册端口示例（PostgreSQL 为 5432、Oracle 常为 1521）</td></tr></tbody></table><p class=\"port-group-title\">二、基于 UDP 的常见应用层协议 <span class=\"proto-badge is-udp\">UDP</span></p><table class=\"reference-table\"><thead><tr><th scope=\"col\">协议</th><th scope=\"col\">默认端口</th><th scope=\"col\">主要用途</th><th scope=\"col\">关键特点与考点</th></tr></thead><tbody><tr><td><code>DHCP</code></td><td><span class=\"port-num\">67</span> / <span class=\"port-num\">68</span></td><td>动态主机地址与参数配置</td><td>服务器监听 UDP 67，客户端使用 UDP 68，DORA 四步获取 IP/掩码/网关/DNS</td></tr><tr><td><code>TFTP</code></td><td><span class=\"port-num\">69</span></td><td>简单文件传输协议</td><td>极简无认证、基于 UDP 停等分块，常用于 PXE 网络启动与设备固件下发</td></tr><tr><td><code>NTP</code></td><td><span class=\"port-num\">123</span></td><td>网络时间同步协议</td><td>逐层同步设备与服务器时钟，保障日志审计与证书校验一致</td></tr><tr><td><code>SNMP</code></td><td><span class=\"port-num\">161</span> / <span class=\"port-num\">162</span></td><td>简单网络管理协议</td><td>161 用于网管站轮询/配置设备（Agent），162 用于设备主动上报异步告警（Trap）</td></tr><tr><td><code>Syslog</code></td><td><span class=\"port-num\">514</span></td><td>系统与网络设备日志</td><td>路由器、交换机和主机集中发送运行与安全日志（可靠/加密扩展可用 TCP/TLS）</td></tr><tr><td><code>RIP</code></td><td><span class=\"port-num\">520</span></td><td>距离向量域内路由</td><td>按跳数选路（最大 15 跳），通过 UDP 520 周期交换路由表</td></tr></tbody></table><p class=\"port-group-title\">三、同时使用 TCP 与 UDP 的高频协议 <span class=\"proto-badge is-tcp\">TCP</span> <span class=\"proto-badge is-udp\">UDP</span></p><table class=\"reference-table\"><thead><tr><th scope=\"col\">协议</th><th scope=\"col\">默认端口</th><th scope=\"col\">主要用途</th><th scope=\"col\">TCP 与 UDP 各自触发场景</th></tr></thead><tbody><tr><td><code>DNS</code></td><td><span class=\"port-num\">53</span></td><td>域名解析系统</td><td>常规域名查询用 <strong>UDP 53</strong>（开销小）；响应截断（TC 置位）或主辅服务器区传送用 <strong>TCP 53</strong></td></tr><tr><td><code>HTTPS / HTTP/3</code></td><td><span class=\"port-num\">443</span></td><td>加密网页与 API 访问</td><td>HTTP/1.1 与 HTTP/2 走 <strong>TCP 443</strong>；HTTP/3 承载于 QUIC 之上走 <strong>UDP 443</strong></td></tr></tbody></table><h4>高频易混点速记</h4><ul><li><strong>路由协议封装对比</strong>：<code>OSPF</code> 直接封装在 IP（协议号 89，无端口）；<code>RIP</code> 走 <code>UDP 520</code>；<code>BGP</code> 走 <code>TCP 179</code>。</li><li><strong>文件传输对比</strong>：<code>FTP</code>（TCP 21/20，明文双连接）vs <code>TFTP</code>（UDP 69，无认证轻量）vs <code>SFTP</code>（复用 SSH 的 TCP 22，加密）。</li><li><strong>邮件协议分工</strong>：发信与中继用 <code>SMTP</code>（25/587），收信下载用 <code>POP3</code>（110），多端同步用 <code>IMAP</code>（143）。</li></ul>"
     },
     {
       "id": "app-models",
       "title": "客户/服务器与 P2P",
-      "summary": "用端点角色说明两种应用组织方式及它们的资源分布。",
-      "keyTakeaway": "判断一次交互中的发起与服务角色，并区分控制协调与实际数据传输。",
+      "summary": "全面对比客户/服务器（C/S）、浏览器/服务器（B/S）与对等（P2P）三种应用架构在扩展性、运维成本、单点瓶颈与典型应用上的差异。",
+      "keyTakeaway": "C/S 集中管理易管控但服务端易成瓶颈；B/S 零客户端升级成本；P2P 各节点兼具消费与供给能力、自带扩展性，工程上常采用“中心协调 + P2P 传输”的混合模式。",
       "example": "对等文件系统中，一台设备从 B 下载第 2 块，同时可把自己已有的第 1 块上传给 C。",
       "pitfall": "“P2P”不足以推出完全没有服务器或目录服务。",
-      "bodyHtml": "<h4>客户/服务器</h4><p>服务器在约定位置监听，客户端发起请求并等待响应。一个服务器可同时处理多个客户，服务也可由多台机器共同提供。集中服务便于管理，扩展时需要考虑容量和可用性。</p><h4>对等方式</h4><p>P2P 结点可同时请求和提供资源。文件可能分块从多个对等方下载，结点离线或带宽变化会影响完成时间。系统仍可有集中式协调服务，数据获取可以主要来自对等方。</p>"
+      "bodyHtml": "<h4>C/S、B/S 与 P2P 三大应用架构对比</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">架构模式</th><th scope=\"col\">角色分工</th><th scope=\"col\">核心优势</th><th scope=\"col\">局限与典型应用</th></tr></thead><tbody><tr><td><code>C/S</code>（客户/服务器）</td><td>专用客户端主动发起请求，固定 IP 服务器持续监听响应</td><td>交互性能好、权限与数据集中安全管控</td><td>客户端需逐台安装升级，服务器并发扩展依赖集群与负载均衡（如数据库、邮件、游戏客户端）</td></tr><tr><td><code>B/S</code>（浏览器/服务器）</td><td>C/S 的特例：客户端统一为通用 Web 浏览器，业务逻辑集中在服务端</td><td><strong>客户端零部署维护</strong>、跨平台访问极便捷</td><td>重度离线/本地硬件交互受限（如在线办公、教务与云控制台）</td></tr><tr><td><code>P2P</code>（对等架构）</td><td>节点地位对等，既作客户端下载又作服务器向他人上传</td><td><strong>自带横向扩展能力</strong>（节点越多总上传带宽越大）、无单一带宽瓶颈、成本低</td><td>节点频繁上下线（Churn）、NAT 穿透复杂、安全与版权管控难（如 BitTorrent、区块链）</td></tr></tbody></table><p><strong>混合 P2P 模式</strong>：实际 P2P 系统很少完全去中心化，往往把“<strong>控制发现</strong>（如 Tracker 服务器、目录索引或登录认证）”与“<strong>大文件分块传输</strong>（节点间 P2P 互传）”分离，兼顾检索效率与分发带宽。</p>"
     },
     {
       "id": "dhcp",
       "title": "DHCP 地址配置与租约",
-      "summary": "跟踪客户端从无地址到取得租约，以及跨网段与续租。",
-      "keyTakeaway": "区分 Discover、Offer、Request、ACK 四步，以及初始广播、续租和中继三类路径。",
+      "summary": "掌握 DHCP 全部报文类型（DORA 四步及 NAK/Decline/Release）、租期续约时间点（50% T1 单播 / 87.5% T2 广播）、APIPA 退回、DHCP 中继与排查命令。",
+      "keyTakeaway": "DHCP 走 UDP 67(服务端)/68(客户端)；牢记租期续约点：50% 单播向原服务器续租、87.5% 广播重绑定、100% 停止使用；获取失败 Windows 退回 169.254.0.0/16。",
       "example": "同一子网有两个 Offer，客户端发 Request 表明选中的服务器，最终收到确认后使用地址。",
       "pitfall": "DHCP Offer 仅是建议，客户端应在确认生效后使用分配的配置。",
-      "bodyHtml": "<h4>首次获取参数</h4><p>客户端通常以 Discover 寻找服务器，服务器以 Offer 建议地址和参数，客户端发 Request 表示选择，服务器以 ACK 确认。服务器可同时给出掩码、默认网关、DNS 和租期。IPv4 DHCP 客户端通常用 UDP 68，服务器用 UDP 67。</p><h4>跨网段和续租</h4><p>初始广播通常只在本地网段传播。DHCP 中继可把请求转送远端服务器并标注客户端网段。已获地址后，客户端先尝试向原服务器续租，进入重绑定阶段再寻找其他服务器，租约过期后停止使用该地址。</p>"
+      "bodyHtml": "<h4>DHCP 核心交互（DORA 四步）与全部报文速查</h4><p>DHCP（动态主机配置协议）基于 <strong>UDP（服务器 67、客户端 68）</strong>为终端自动下发 IPv4 地址、子网掩码、默认网关、DNS 服务器及租期。首次获取地址经历 <strong>DORA 四步</strong>：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">报文名称</th><th scope=\"col\">方向与传播方式</th><th scope=\"col\">核心作用</th></tr></thead><tbody><tr><td><code>1. DHCP Discover</code></td><td>客户端 → 服务器（<strong>广播</strong>，源 <code>0.0.0.0</code> → 目的 <code>255.255.255.255</code>）</td><td>开机无 IP 时寻找本地网段内可用的 DHCP 服务器</td></tr><tr><td><code>2. DHCP Offer</code></td><td>服务器 → 客户端（单播或广播）</td><td>服务器从地址池预留一个可用 IP 并附上掩码/网关/DNS/租期作报价</td></tr><tr><td><code>3. DHCP Request</code></td><td>客户端 → 服务器（<strong>广播</strong>）</td><td>客户端向全网广播声明<strong>正式选中某台服务器的 Offer</strong>，同时通知其他未中选服务器收回预留地址</td></tr><tr><td><code>4. DHCP ACK</code></td><td>服务器 → 客户端（单播或广播）</td><td>服务器正式确认分配生效，客户端收到后方可启用该 IP</td></tr><tr><td><code>DHCP NAK</code></td><td>服务器 → 客户端</td><td>拒绝客户端的请求（如租约过期或地址已移交他用），客户端需重启 Discover</td></tr><tr><td><code>DHCP Decline</code></td><td>客户端 → 服务器</td><td>客户端发<strong>免费 ARP</strong> 检测到分配的 IP 已被他人占用，拒绝该地址并重新申请</td></tr><tr><td><code>DHCP Release</code></td><td>客户端 → 服务器（单播）</td><td>客户端主动提前退还 IP 租约（对应 <code>ipconfig /release</code>）</td></tr><tr><td><code>DHCP Inform</code></td><td>客户端 → 服务器</td><td>客户端已有静态 IP，仅向服务器请求网关、DNS 等其他配置参数</td></tr></tbody></table><h4>租期续约时间轴、APIPA 与跨网段中继（高频必考）</h4><ul><li><strong>租期 50%（T1 续租计时器）</strong>：客户端向原分配服务器发<strong>单播</strong> <code>DHCP Request</code> 续租；收到 ACK 则重置租期。</li><li><strong>租期 87.5%（T2 重绑定计时器）</strong>：若 T1 未获响应，客户端改发<strong>广播</strong> <code>DHCP Request</code> 向任意可用 DHCP 服务器求续。</li><li><strong>租期 100%（到期）</strong>：仍未续租成功时必须立即停用当前 IP，从头广播 <code>Discover</code>；若始终无 DHCP 服务器响应，Windows 会自动生成 <strong>APIPA 地址 <code>169.254.0.0/16</code></strong>（看到此类地址即说明 DHCP 获取失败）。</li><li><strong>DHCP 中继（Relay Agent）</strong>：路由器默认隔离广播，企业为集中管理地址池，会在网关路由器上开启 DHCP 中继（思科 <code>ip helper-address</code> / 华为 <code>dhcp select relay</code>），将本地广播 <code>Discover</code> 转为<strong>单播</strong>发往远端 DHCP 服务器，并在报文 <code>giaddr</code> 字段填入网关接口 IP，供服务器识别客户端所属子网并匹配正确地址池。</li><li><strong>常用客户端命令</strong>：Windows 下 <code>ipconfig /release</code>（释放租约）、<code>ipconfig /renew</code>（重新申请）、<code>ipconfig /all</code>（查看 DHCP 服务器与租期起止）。</li></ul>"
     },
     {
       "id": "dns",
       "title": "DNS 层次、资源记录与解析",
-      "summary": "沿查询路径区分递归解析器、根、顶级域和权威服务器。",
-      "keyTakeaway": "从终端到解析器看递归，从解析器到层次服务器看迭代，并考虑缓存。",
+      "summary": "掌握 DNS 层次域结构、全部高频资源记录（A/AAAA/CNAME/MX/NS/PTR/SOA/TXT）、递归与迭代解析过程及 nslookup/dig 排障命令。",
+      "keyTakeaway": "主机→本地解析器是递归查询，本地解析器→根/顶级/权威是迭代查询；熟记 A(IPv4)、AAAA(IPv6)、CNAME(别名)、MX(邮件，数值越小越优)、PTR(IP 反查域名)。",
       "example": "查询 www.example.net 时，解析器先拿到 .net 的指引，再拿到 example.net 的权威指引，最后取目标记录。",
       "pitfall": "DNS TTL 表示记录的缓存寿命，与 IP 包的逐跳 TTL 含义不同。",
-      "bodyHtml": "<h4>名字与记录</h4><p>DNS 名称从具体标签向右逐级归于根。根服务器给出顶级域的指引，顶级域服务器进一步指向权威服务器。A/AAAA 记录对应 IPv4/IPv6 地址，CNAME 指别名，MX 指邮件交换器，NS 指权威服务器。</p><h4>递归、迭代和缓存</h4><p>终端常把递归请求交给本地解析器。解析器无有效缓存时，沿根、顶级域和权威服务器逐步迭代。缓存依据 DNS TTL 过期，同一查询在不同时间可能受缓存与调度影响。DNS 常用 UDP 53，报文截断或区传送等场景可用 TCP 53。</p>"
+      "bodyHtml": "<h4>DNS 层次空间与高频资源记录（RR）全表</h4><p>DNS 采用倒置树状分布式命名空间（自右向左层级递增：<code>根 . → 顶级域 TLD（如 .com/.cn/.edu）→ 二级域 → 主机名</code>）。解析默认使用 <strong>UDP 53</strong>（开销小），当响应超长截断或主/辅 DNS 服务器执行<strong>区域传送（AXFR/IXFR）</strong>时改用 <strong>TCP 53</strong>。</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">记录类型</th><th scope=\"col\">中文名称</th><th scope=\"col\">核心作用与高频考点</th></tr></thead><tbody><tr><td><code>A</code></td><td>主机 IPv4 地址记录</td><td>将域名映射为 32 位 <strong>IPv4 地址</strong>（如 <code>www.example.com → 93.184.216.34</code>）</td></tr><tr><td><code>AAAA</code></td><td>主机 IPv6 地址记录</td><td>将域名映射为 128 位 <strong>IPv6 地址</strong></td></tr><tr><td><code>CNAME</code></td><td>规范名（别名）记录</td><td>将别名指向另一目标域名（常用于 CDN 调度与多域名复用）</td></tr><tr><td><code>MX</code></td><td>邮件交换器记录</td><td>指定接收该域电子邮件的 SMTP 服务器域名，带有优先级数值（<strong>数值越小优先级越高</strong>）</td></tr><tr><td><code>NS</code></td><td>域名服务器记录</td><td>指明负责解析某个区域的<strong>权威 DNS 服务器</strong></td></tr><tr><td><code>PTR</code></td><td>指针记录（反向解析）</td><td>将 <strong>IP 地址反向解析为域名</strong>（使用特殊反向域 <code>in-addr.arpa</code>，防垃圾邮件校验常用）</td></tr><tr><td><code>SOA</code></td><td>起始授权机构记录</td><td>每个区域文件的首条记录，标明主权威服务器、管理员邮箱、序列号及辅服务器刷新/重试/过期时间</td></tr><tr><td><code>TXT</code></td><td>文本记录</td><td>存放域名所有权验证或邮件防伪策略（如 SPF、DKIM、DMARC）</td></tr></tbody></table><h4>递归查询 vs 迭代查询与本地解析顺序</h4><ul><li><strong>解析顺序</strong>：浏览器访问域名时，主机通常依次查询：<code>浏览器缓存 → 操作系统 DNS 缓存 → 本地 hosts 文件（Linux /etc/hosts，Windows C:WindowsSystem32driversetchosts）→ 本地配置 DNS 服务器（Linux /etc/resolv.conf）</code>。</li><li><strong>递归查询（Recursive）</strong>：主机委托本地 DNS 解析器全权代办，必须返回最终 IP 结果或错误（主机→本地域名服务器之间采用）。</li><li><strong>迭代查询（Iterative）</strong>：被查询的根/顶级域服务器不替你跑腿，而是回复“我不知道最终答案，但你可以去问下一级某权威服务器”（本地解析器→根/TLD/权威服务器之间采用，极大减轻根服务器压力）。</li><li><strong>常用排障命令</strong>：<code>nslookup</code>（交互模式下 <code>set type=mx</code> 查邮件记录、<code>set type=ptr</code> 反查、<code>server 8.8.8.8</code> 指定解析服务器）、Linux <code>dig</code>、Windows <code>ipconfig /displaydns</code>（看缓存）与 <code>ipconfig /flushdns</code>（清缓存）。</li></ul>"
     },
     {
       "id": "ftp",
       "title": "FTP 控制连接与数据连接",
-      "summary": "区分登录、目录和文件数据在 FTP 中如何建立连接。",
-      "keyTakeaway": "FTP 控制连接固定从客户端发起；主动和被动主要区别在数据连接的发起方向。",
+      "summary": "掌握 FTP 双连接分离结构、主动模式（PORT）与被动模式（PASV）的连接方向和防火墙穿越差异，以及 FTP/TFTP/SFTP 横向对比。",
+      "keyTakeaway": "FTP 控制连接恒由客户端连服务器 TCP 21；主动模式服务器用 TCP 20 反向连客户端（易被 NAT/防火墙拦），被动模式客户端主动连服务器高位端口（穿墙友好）。",
       "example": "被动模式里客户端先在控制连接发送 PASV，读到服务器端口后再发起数据连接。",
       "pitfall": "服务器端口 21 是常见控制端口。端口 20 不是所有 FTP 数据连接的固定端口。",
-      "bodyHtml": "<h4>两条连接</h4><p>FTP 客户端通常用 TCP 21 连接服务器的控制端，发送认证、目录或传输命令。文件内容与目录列表走独立的数据连接。一次控制会话可以建立多个数据连接。</p><h4>主动与被动</h4><p>主动模式下，客户端告诉服务器自己的接收地址和端口，传统默认数据连接可由服务器 TCP 20 向客户端发起。被动模式下，服务器告知等待连接的端口，数据连接改由客户端发起，与许多防火墙或 NAT 部署更易配合。常规 FTP 的凭证和内容缺少协议内加密。</p>"
+      "bodyHtml": "<h4>双连接分离与传输模式</h4><p>FTP 采用<strong>带外控制</strong>架构，把命令控制与文件数据拆分为两条独立的 TCP 连接：<strong>控制连接（TCP 21）</strong>在登录到注销全程保持打开，用来发送账号、目录与指令；<strong>数据连接</strong>仅在传输文件或列目录时临时建立，传完即关闭。数据编码分为 <strong>ASCII 文本模式</strong>（自动转换换行符）与 <strong>Binary 二进制模式</strong>（图片、压缩包、安装包必须用 Binary 否则损坏）；匿名 FTP 常用用户名 <code>anonymous</code> 登录公共只读目录。</p><h4>主动模式（PORT）vs 被动模式（PASV）核心对比</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">对比项</th><th scope=\"col\">主动模式（PORT / Active）</th><th scope=\"col\">被动模式（PASV / Passive）</th></tr></thead><tbody><tr><td>协商指令</td><td>客户端通过控制连接发 <code>PORT</code> 告知自己的监听 IP 与端口</td><td>客户端发 <code>PASV</code>，服务器打开临时高位端口并告知客户端</td></tr><tr><td><strong>数据连接发起方</strong></td><td><strong>服务器主动连接客户端</strong>（服务器源端口默认 <strong>TCP 20</strong> → 客户端随机高位端口）</td><td><strong>客户端主动连接服务器</strong>（客户端随机端口 → 服务器临时高位端口）</td></tr><tr><td>防火墙 / NAT 穿透</td><td>差：客户端多位于 NAT/防火墙后，外部服务器主动入站连接极易被拦截</td><td><strong>好</strong>：控制与数据连接均由客户端向外主动发起，现代网络绝对主流</td></tr></tbody></table><h4>文件传输协议速查对比：FTP vs TFTP vs SFTP</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">协议</th><th scope=\"col\">传输层与端口</th><th scope=\"col\">认证与加密</th><th scope=\"col\">核心特点与适用场景</th></tr></thead><tbody><tr><td><code>FTP</code></td><td>TCP <code>21</code> / <code>20</code>（或高位端口）</td><td>账号/匿名，<strong>全明文</strong>（加密版为 FTPS）</td><td>功能完整（目录浏览、断点续传），但不安全</td></tr><tr><td><code>TFTP</code></td><td><strong>UDP <code>69</code></strong></td><td><strong>无身份认证</strong>、明文</td><td>极简轻量、基于 UDP 停等分块（每块 512 B），适合局域网内 PXE 启动与交换机/路由器固件下发</td></tr><tr><td><code>SFTP</code></td><td><strong>TCP <code>22</code></strong>（复用 SSH）</td><td>强认证 + <strong>全程加密</strong></td><td>单端口极易过防火墙，现代生产服务器安全传文件首选</td></tr></tbody></table>"
     },
     {
       "id": "email",
       "title": "电子邮件的发送与接收",
-      "summary": "区分 SMTP 提交与转发、收件客户端读取和 MIME 内容表示。",
-      "keyTakeaway": "SMTP 负责提交和转发，POP3/IMAP 支持读取，MIME 负责内容表示。",
+      "summary": "梳理电子邮件全链路流转路径，对比 SMTP、POP3 与 IMAP 协议差异，并掌握 MIME 编码扩展与 PGP / S/MIME 邮件安全机制。",
+      "keyTakeaway": "发信与服务器间中继走 SMTP（TCP 25/587，靠 DNS MX 找目的域邮件服务器）；收信下载用 POP3（110），多端云端同步用 IMAP（143）；附件靠 MIME 编码。",
       "example": "一封带附件的邮件会被组织成多段 MIME 内容，由 SMTP 送到收件服务器，再由收件客户端通过 IMAP 查看。",
       "pitfall": "邮件信封与邮件头中的地址字段用途不同，DNS MX 用来发现邮件服务器。",
-      "bodyHtml": "<h4>从发件人到收件服务器</h4><p>发件客户端把邮件提交给自己的邮件服务器，服务器通常依据 DNS MX 记录找到收件域的服务器，再通过 SMTP 投递。SMTP 的服务器间传输常用 TCP 25，客户端提交常用 TCP 587，取决于部署。服务若暂不可达，中继可保留并重试。</p><h4>从邮箱到用户</h4><p>POP3 可下载邮箱中的邮件，默认为 TCP 110，IMAP 可同步服务器上的文件夹和邮件状态，默认为 TCP 143。MIME 定义内容类型、编码和多部分邮件结构，使邮件可以携带附件以及不同格式正文。</p>"
+      "bodyHtml": "<h4>电子邮件全链路架构</h4><p>一封跨网域电子邮件的典型旅程分为三个阶段：<strong>① 提交</strong>（发件人客户端 UA 通过 <code>SMTP 587/25</code> 交给己方发件服务器）→ <strong>② 中继投递</strong>（发件服务器查询收件域的 <strong>DNS MX 记录</strong>定位目标邮件服务器，再用 <code>SMTP 25</code> 推送过去）→ <strong>③ 拉取阅读</strong>（收件人客户端 UA 通过 <code>POP3</code> 或 <code>IMAP</code> 从收件服务器读取邮箱）。</p><h4>三大核心邮件协议对比表</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">协议</th><th scope=\"col\">角色与方向</th><th scope=\"col\">默认端口（明文 / 加密）</th><th scope=\"col\">工作模式与核心特点</th></tr></thead><tbody><tr><td><code>SMTP</code></td><td>发信与服务器间中继（<strong>推模式 Push</strong>）</td><td>TCP <code>25</code>（中继）/ <code>587</code>（客户端提交）/ <code>465</code>（SMTPS）</td><td>基于文本命令（HELO/MAIL FROM/RCPT TO/DATA），原生仅支持 7 位 ASCII 字符</td></tr><tr><td><code>POP3</code></td><td>客户端收信（<strong>拉模式 Pull</strong>）</td><td>TCP <code>110</code> / <code>995</code>（POP3S）</td><td>默认把邮件从服务器下载到本地后删除（可配保留副本），适合单终端离线阅读，不跨端同步已读/文件夹状态</td></tr><tr><td><code>IMAP</code></td><td>客户端收信（<strong>拉模式 Pull</strong>）</td><td>TCP <code>143</code> / <code>993</code>（IMAPS）</td><td>邮件保存在服务器，支持<strong>多设备双向同步</strong>文件夹、已读/星标状态，且支持先拉标题按需下载大附件</td></tr></tbody></table><h4>MIME 扩展与邮件安全机制</h4><ul><li><strong>MIME（多用途因特网邮件扩展）</strong>：由于传统 SMTP 只能传输 7 位 ASCII 文本，MIME 通过新增 <code>MIME-Version</code>、<code>Content-Type</code>（如 <code>multipart/mixed</code>、<code>text/html</code>）和 <code>Content-Transfer-Encoding</code>（如 <strong>Base64</strong>、Quoted-Printable）首部，把中文字符、富文本和任意二进制附件编码为 ASCII 文本透明穿越 SMTP。</li><li><strong>邮件安全防护</strong>：传输链路层常用 <code>STARTTLS</code> 升级加密；端到端内容加密与数字签名两大标准为 <strong>PGP</strong>（基于“信任网”去中心化公钥分发）与 <strong>S/MIME</strong>（基于 X.509 CA 证书体系，广泛内置于企业邮件客户端）。</li></ul>"
     },
     {
       "id": "http",
       "title": "万维网、HTTP 与 Cookie",
-      "summary": "把 URL、请求响应、连接复用、状态维护和缓存放进一次访问过程。",
-      "keyTakeaway": "先跟踪 URL、解析和请求响应，再区分连接复用、应用会话和内容缓存。",
+      "summary": "掌握 HTTP 常用方法、五大类状态码、HTTP/1.0→3 演进与缓存/Cookie 机制，并附网络管理（SNMP/FCAPS）与日常运维排障命令速查。",
+      "keyTakeaway": "记住高频状态码（200/301/302/304/401/403/404/500/502/503）、HTTP/1.1 持久连接→HTTP/2 多路复用→HTTP/3 QUIC，以及 SNMP（161 轮询/162 Trap、FCAPS 五大功能）和排障命令。",
       "example": "首次登录成功的响应设置会话 Cookie。后续请求带上会话标识，服务器查到对应登录状态；静态资源可另走条件请求。",
       "pitfall": "HTTP 连接复用与登录状态独立。关闭一个 TCP 连接不会自动清除浏览器中的 Cookie。",
-      "bodyHtml": "<h4>资源与访问</h4><p>URL 由方案、主机及可选端口、路径、查询等部分组成。浏览器可先解析域名，随后建立或复用连接，并向服务器请求指定资源。请求含方法、目标和首部，可携带内容；响应含状态、首部及可选内容。200 表示成功，301/302 可重定向，304 表示条件请求可继续使用缓存，404 表示资源未找到。</p><h4>连接、会话与缓存</h4><p>HTTP/1.1 常复用 TCP 连接以减少反复建连。HTTPS 使用 TLS 保护 HTTP，常见默认端口是 443。HTTP 请求默认不依赖前次请求的会话状态，服务器可用 Set-Cookie 发标识，浏览器后续在符合范围的请求中带 Cookie，由应用关联会话。Cookie 范围和安全属性决定何时发送。</p><p>浏览器或代理可以按缓存策略保存响应。过期资源可通过 ETag 或 Last-Modified 提交条件请求，未修改时服务器可返回 304，从而避免重复传输内容。</p>"
+      "bodyHtml": "<h4>HTTP 常用请求方法与高频状态码</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">方法</th><th scope=\"col\">核心语义</th><th scope=\"col\">安全 / 幂等性及要点</th></tr></thead><tbody><tr><td><code>GET</code></td><td>获取指定资源</td><td>安全且幂等；参数通常附在 URL 查询串中，可被缓存</td></tr><tr><td><code>POST</code></td><td>提交表单/新建资源</td><td>非幂等；数据放在请求体中，常用于登录、提交订单</td></tr><tr><td><code>PUT / DELETE</code></td><td>完整替换 / 删除资源</td><td>幂等（重复执行多次结果一致），RESTful API 核心方法</td></tr><tr><td><code>HEAD / OPTIONS</code></td><td>仅取响应头 / 查询支持的方法</td><td>HEAD 常用于检测资源大小或缓存是否更新；OPTIONS 用于 CORS 预检</td></tr></tbody></table><table class=\"reference-table\"><thead><tr><th scope=\"col\">状态码分类</th><th scope=\"col\">高频代码与含义</th></tr></thead><tbody><tr><td><code>1xx</code>（信息）</td><td><code>100 Continue</code>、<code>101 Switching Protocols</code>（升级 WebSocket）</td></tr><tr><td><code>2xx</code>（成功）</td><td><strong><code>200 OK</code></strong>（成功）、<code>204 No Content</code>（无返回体）、<code>206 Partial Content</code>（断点续传分片）</td></tr><tr><td><code>3xx</code>（重定向）</td><td><strong><code>301</code></strong>（永久重定向）、<strong><code>302</code></strong>（临时重定向）、<strong><code>304 Not Modified</code></strong>（资源未改，直接命中本地协商缓存）</td></tr><tr><td><code>4xx</code>（客户端错）</td><td><code>400</code>（请求语法错）、<strong><code>401</code></strong>（未认证/缺凭证）、<strong><code>403</code></strong>（已认证但无权限禁止访问）、<strong><code>404</code></strong>（资源不存在）</td></tr><tr><td><code>5xx</code>（服务端错）</td><td><strong><code>500</code></strong>（服务器内部异常）、<strong><code>502</code></strong>（上游网关无效响应）、<strong><code>503</code></strong>（过载/维护不可用）、<code>504</code>（网关超时）</td></tr></tbody></table><h4>HTTP/1.0 → HTTP/1.1 → HTTP/2 → HTTP/3 演进对比</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">版本</th><th scope=\"col\">底层传输</th><th scope=\"col\">关键技术演进</th></tr></thead><tbody><tr><td><code>HTTP/1.0</code></td><td>TCP（短连接）</td><td>每次请求/响应都新建并关闭一次 TCP 连接，握手开销极大</td></tr><tr><td><code>HTTP/1.1</code></td><td>TCP（<strong>持久连接</strong>）</td><td>默认 <code>Keep-Alive</code> 复用 TCP、支持 <code>Host</code> 虚拟主机与断点续传，但存在应用层队头阻塞</td></tr><tr><td><code>HTTP/2</code></td><td>TCP + TLS</td><td><strong>二进制分帧</strong>、单连接<strong>多路复用</strong>（并发无应用层阻塞）、HPACK 首部压缩与服务端推送</td></tr><tr><td><code>HTTP/3</code></td><td><strong>UDP 443（QUIC）</strong></td><td>基于 QUIC 内置 TLS 1.3 与连接迁移（切 Wi-Fi/5G 不掉线），彻底消除 TCP 丢包引发的传输层队头阻塞</td></tr></tbody></table><h4>会话（Cookie/Session）与缓存策略</h4><ul><li><strong>Cookie vs Session</strong>：HTTP 本身无状态。服务器通过响应头 <code>Set-Cookie</code> 让浏览器在本地保存小段键值（Cookie，含 <code>HttpOnly</code> 防 XSS、<code>Secure</code> 仅 HTTPS、<code>SameSite</code> 防 CSRF 等属性）；<strong>Session</strong> 将敏感状态保存在服务端，仅把随机 <code>Session ID</code> 通过 Cookie 下发给浏览器作为查表凭证。</li><li><strong>强缓存 vs 协商缓存</strong>：<strong>强缓存</strong>（<code>Cache-Control: max-age=...</code>、<code>Expires</code>）在有效期内直接读本地不发请求；过期后发起<strong>协商缓存</strong>条件请求（携带 <code>If-None-Match / ETag</code> 或 <code>If-Modified-Since / Last-Modified</code>），若资源未变动服务器仅返回轻量 <code>304 Not Modified</code>。</li></ul><h4>延伸必考：网络管理（SNMP / FCAPS）与排障命令速查</h4><ul><li><strong>OSI 网络管理五大功能域（FCAPS）</strong>：<strong>F</strong>ault（故障管理）、<strong>C</strong>onfiguration（配置管理）、<strong>A</strong>ccounting（计费管理）、<strong>P</strong>erformance（性能管理）、<strong>S</strong>ecurity（安全管理）。</li><li><strong>SNMP 简单网络管理协议</strong>：由<strong>网管站（NMS）</strong>、被管设备上的<strong>代理（Agent）</strong>与结构化数据树<strong>管理信息库（MIB）</strong>构成。NMS 通过 <strong>UDP 161</strong> 发送 <code>Get / GetNext / Set</code> 轮询或修改设备参数；设备遇故障通过 <strong>UDP 162</strong> 主动上报异步 <strong><code>Trap</code> 告警</strong>。版本演进：SNMPv1/v2c 仅用明文团体名（Community）鉴权，<strong>SNMPv3</strong> 引入 USM（身份认证与加密）和 VACM（细粒度访问控制）。</li></ul><table class=\"reference-table\"><thead><tr><th scope=\"col\">排障目标</th><th scope=\"col\">Windows 命令</th><th scope=\"col\">Linux / macOS 命令</th></tr></thead><tbody><tr><td>查看 IP / 掩码 / 网关 / MAC</td><td><code>ipconfig /all</code></td><td><code>ip addr</code>（或 <code>ifconfig</code>）</td></tr><tr><td>连通性与往返时延</td><td><code>ping &lt;目标&gt;</code></td><td><code>ping -c 4 &lt;目标&gt;</code></td></tr><tr><td>逐跳路由路径追踪</td><td><code>tracert &lt;目标&gt;</code></td><td><code>traceroute &lt;目标&gt;</code></td></tr><tr><td>查看本机 ARP 缓存表</td><td><code>arp -a</code></td><td><code>ip neigh</code> / <code>arp -a</code></td></tr><tr><td>查看本机路由表</td><td><code>route print</code></td><td><code>ip route</code> / <code>netstat -rn</code></td></tr><tr><td>查看监听端口与 TCP 状态</td><td><code>netstat -ano</code></td><td><code>ss -tulnp</code> / <code>netstat -antp</code></td></tr><tr><td>域名解析与记录查询</td><td><code>nslookup</code></td><td><code>dig</code> / <code>nslookup</code></td></tr></tbody></table>"
     }
   ],
   "mindmap": [
@@ -72,20 +72,20 @@
       "target": "app-basics",
       "children": [
         {
-          "label": "应用层协议的作用",
+          "label": "应用层协议的作用与常见端口总表",
           "target": "app-basics",
           "children": [
             {
-              "label": "消息类型、字段和时序",
+              "label": "TCP 熟知端口：FTP 21/20、SSH 22、Telnet 23、SMTP 25、HTTP 80、POP3 110、IMAP 143、BGP 179、HTTPS 443",
               "target": "app-basics",
               "highlight": true
             },
             {
-              "label": "使用运输层接口",
+              "label": "UDP 熟知端口：DHCP 67/68、TFTP 69、NTP 123、SNMP 161/162、Syslog 514、RIP 520",
               "target": "app-basics"
             },
             {
-              "label": "多个应用协议协同",
+              "label": "双协议与分层对照：DNS 53（UDP/TCP）、HTTP/3（UDP 443）、OSPF(IP 89) / RIP(UDP 520) / BGP(TCP 179)",
               "target": "app-basics"
             }
           ]
@@ -95,16 +95,16 @@
           "target": "app-models",
           "children": [
             {
-              "label": "C/S 按请求角色分工",
+              "label": "C/S（集中易控但有瓶颈）vs B/S（零客户端运维）",
               "target": "app-models",
               "highlight": true
             },
             {
-              "label": "P2P 结点可同时供给和获取",
+              "label": "P2P（兼具下载与上传，自带横向扩展能力）",
               "target": "app-models"
             },
             {
-              "label": "混合式发现与数据传输",
+              "label": "混合 P2P：中心协调发现 + 对等分块分发",
               "target": "app-models"
             }
           ]
@@ -114,16 +114,16 @@
           "target": "dhcp",
           "children": [
             {
-              "label": "DORA 四步",
+              "label": "DORA 四步（Discover/Offer/Request/ACK）与 UDP 67/68、Decline/Release",
               "target": "dhcp",
               "highlight": true
             },
             {
-              "label": "UDP 67/68 和中继",
+              "label": "租期续约点：50% T1 单播续租 → 87.5% T2 广播重绑 → 100% 释放（失败退回 APIPA 169.254/16）",
               "target": "dhcp"
             },
             {
-              "label": "续租、重绑定与过期",
+              "label": "跨网段 DHCP 中继（giaddr）与 ipconfig /release·/renew 排障",
               "target": "dhcp"
             }
           ]
@@ -133,16 +133,16 @@
           "target": "dns",
           "children": [
             {
-              "label": "根、顶级域和权威",
+              "label": "层次树与解析方式：主机→本地（递归），本地→根/TLD/权威（迭代），UDP/TCP 53",
               "target": "dns",
               "highlight": true
             },
             {
-              "label": "递归请求与迭代查找",
+              "label": "高频记录：A/AAAA、CNAME、MX（优先级越小越优）、NS、PTR（反查）、SOA、TXT",
               "target": "dns"
             },
             {
-              "label": "A/AAAA、CNAME、MX、NS 与缓存",
+              "label": "排障工具：nslookup（set type=mx）、dig、ipconfig /flushdns 与 hosts/resolv.conf",
               "target": "dns"
             }
           ]
@@ -158,16 +158,16 @@
           "target": "ftp",
           "children": [
             {
-              "label": "TCP 21 控制连接",
+              "label": "双连接带外控制（TCP 21 控制 + 独立数据连接）与 ASCII/Binary 模式",
               "target": "ftp",
               "highlight": true
             },
             {
-              "label": "独立数据连接",
+              "label": "主动 PORT（服务器 TCP 20 反连）vs 被动 PASV（客户端连服务器高位口，穿墙友好）",
               "target": "ftp"
             },
             {
-              "label": "主动和被动的发起方向",
+              "label": "FTP（TCP 21/20 明文）vs TFTP（UDP 69 无认证）vs SFTP（TCP 22 加密）",
               "target": "ftp"
             }
           ]
@@ -177,16 +177,16 @@
           "target": "email",
           "children": [
             {
-              "label": "SMTP 提交和服务器间转发",
+              "label": "全链路：UA → SMTP(587/25) → DNS MX → SMTP(25) → POP3(110)/IMAP(143)",
               "target": "email",
               "highlight": true
             },
             {
-              "label": "POP3/IMAP 与邮件状态",
+              "label": "POP3（下载管理）vs IMAP（云端多端状态同步）",
               "target": "email"
             },
             {
-              "label": "MIME 内容类型和附件",
+              "label": "MIME 编码承载中文/附件与安全邮件（PGP / S/MIME / STARTTLS）",
               "target": "email"
             }
           ]
@@ -196,16 +196,16 @@
           "target": "http",
           "children": [
             {
-              "label": "URL、请求和响应状态",
+              "label": "请求方法（GET/POST/PUT/DELETE）、高频状态码（200/301/302/304/401/403/404/500/502/503）",
               "target": "http",
               "highlight": true
             },
             {
-              "label": "持久连接与 HTTPS",
+              "label": "演进：HTTP/1.1 持久连接 → HTTP/2 多路复用 → HTTP/3 QUIC(UDP 443)；Cookie/Session 与缓存",
               "target": "http"
             },
             {
-              "label": "Set-Cookie、Cookie 与条件请求",
+              "label": "网管与排障：SNMP（161 轮询/162 Trap、v3 安全、FCAPS）及 ping/tracert/arp/netstat 命令",
               "target": "http"
             }
           ]

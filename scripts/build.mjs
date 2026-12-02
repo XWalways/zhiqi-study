@@ -125,9 +125,12 @@ const escapeHtml = value => value.replace(/[&<>"']/g, character => ({
 
 function renderNetworkLabs(labs) {
   if (!labs?.length) return '';
+  const renderLine = line => line.trimStart().startsWith('#')
+    ? `<span class="code-comment">${escapeHtml(line)}</span>`
+    : escapeHtml(line);
   const content = labs.map(({ title, context, blocks, checks, notes, references }) => {
     const commands = blocks.map(({ label, platform, lines }) =>
-      `<h5>${escapeHtml(label)}</h5><pre><code class="language-${escapeHtml(platform)}">${escapeHtml(lines.join('\n'))}</code></pre>`
+      `<h5>${escapeHtml(label)}</h5><pre><code class="language-${escapeHtml(platform)}">${lines.map(renderLine).join('\n')}</code></pre>`
     ).join('');
     const referencesHtml = references?.length
       ? `<p class="network-lab-references"><span>参考资料：</span>${references.map(({ label, url }) =>
@@ -202,7 +205,7 @@ function publishQuestions(questions) {
 
 function renderPage(relHtmlPath, pageType, payload, visuals = []) {
   const rootPrefix = rootPrefixFor(relHtmlPath);
-  const chapterVersions = { 'computer/security': '?v=security-26-14', 'computer/network': '?v=network-3' };
+  const chapterVersions = { 'computer/security': '?v=security-26-14', 'computer/network': '?v=network-4' };
   const chapterVersion = pageType === 'chapter' ? chapterVersions[payload.course.route] : '';
   const inlineTemplates = visuals
     .filter(v => diagramTemplates[v.type])

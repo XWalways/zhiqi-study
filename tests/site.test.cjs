@@ -204,7 +204,7 @@ test('computer/security builds 26 grouped chapters and preserves the previous qu
 test('computer/network builds the lecture in order with diagram and quiz links', () => {
   const { lecture, questionBank } = require('../courses/computer/network/source-coverage.json');
   const course = require('../courses/computer/network/course.json');
-  const chapterOrder = ['概述', '物理层', '数据链路层', '网络层', '运输层', '应用层'];
+  const chapterOrder = ['概述', '物理层', '数据链路层', '网络层', '传输层', '应用层'];
   assert.deepEqual(course.chapters.map(chapter => chapter.title), chapterOrder);
   assert.deepEqual(lecture.chapters.map(chapter => chapter.chapter), course.chapters.map(chapter => chapter.id));
   const ids = new Set();

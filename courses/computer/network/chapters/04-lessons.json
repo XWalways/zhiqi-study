@@ -4,129 +4,129 @@
   "sections": [
     {
       "id": "network-services",
-      "title": "网络层概述与两类服务",
-      "summary": "了解网络互连、路由计算、逐跳转发，以及虚电路和数据报模式。",
-      "keyTakeaway": "先区分选择路径和查表转发，再看网络层是否维护逐连接状态。",
-      "example": "两个连续 IP 数据报可能经过不同的路由器，也可能因队列不同而乱序到达。",
-      "pitfall": "TCP 建立连接与 IP 网络层是否提供虚电路没有必然关系。",
-      "bodyHtml": "<h4>路由与转发</h4><p>路由选择负责计算到达各前缀的路径，转发负责用分组的目的地址在转发表查出下一跳和出接口。主机交付数据给网关后，多台路由器逐跳决定后续路径，直到目的网络。</p><h4>虚电路与数据报</h4><p>虚电路服务在传输前建立连接，中间设备维护虚电路转发状态，分组按连接标识经过已建立路径。数据报服务无需预先建立网络层连接，逐个数据报携带目的地址，可能走不同路径。因特网 IP 提供尽力而为的数据报服务，端到端可靠性由需要它的上层实现。</p>"
+      "title": "网络层概述、服务与常见协议",
+      "summary": "了解网络互连、路由计算、逐跳转发，区分虚电路/数据报模式，并掌握网络层常见协议与 IP 协议号。",
+      "keyTakeaway": "先区分选择路径和查表转发；网络层协议不使用端口号，而是靠 IP 首部协议号（如 ICMP 1、IGMP 2、OSPF 89）或以太网类型字段区分。",
+      "example": "两个连续 IP 数据报可能经过不同的路由器而乱序到达；路由器收到 IP 协议号为 89 的报文会交给 OSPF 进程，收到 6 或 17 则交由上层 TCP/UDP 分用。",
+      "pitfall": "TCP 建立连接与 IP 网络层是否提供虚电路没有必然关系；切勿把 IP 协议号（如 TCP=6、UDP=17、OSPF=89）与传输层端口号混为一谈。",
+      "bodyHtml": "<h4>路由与转发</h4><p>路由选择负责计算到达各前缀的路径，转发负责用分组的目的地址在转发表查出下一跳和出接口。主机交付数据给网关后，多台路由器逐跳决定后续路径，直到目的网络。</p><h4>虚电路与数据报</h4><p>虚电路服务在传输前建立连接，中间设备维护虚电路转发状态，分组按连接标识经过已建立路径。数据报服务无需预先建立网络层连接，逐个数据报携带目的地址，可能走不同路径。因特网 IP 提供尽力而为的数据报服务，端到端可靠性由需要它的上层实现。</p><h4>网络层常见协议与 IP 协议号（无端口号）</h4><p>网络层协议<strong>不使用传输层端口号</strong>，而是由数据链路层的 <code>EtherType</code>（如 IPv4 为 <code>0x0800</code>、ARP 为 <code>0x0806</code>、IPv6 为 <code>0x86DD</code>）或 IPv4 首部 8 位 <strong>协议号（Protocol）</strong> / IPv6 <strong>Next Header</strong> 字段指明载荷归属：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">协议</th><th scope=\"col\">标识方式 / 协议号</th><th scope=\"col\">主要作用</th><th scope=\"col\">封装与考点辨析</th></tr></thead><tbody><tr><td><code>IPv4 / IPv6</code></td><td>EtherType <code>0x0800</code> / <code>0x86DD</code></td><td>网际编址、分组封装、分片与逐跳转发</td><td>无连接、尽力而为；IPv4 32 位地址，IPv6 128 位地址</td></tr><tr><td><code>ICMP / ICMPv6</code></td><td>IP 协议号 <code>1</code> / <code>58</code></td><td>差错报告（不可达、超时、重定向）与回显诊断</td><td>直接封装在 IP 中，支撑 <code>ping</code> 与 <code>traceroute</code>；IPv6 邻居发现（NDP）由 ICMPv6 承载</td></tr><tr><td><code>IGMP</code></td><td>IP 协议号 <code>2</code></td><td>IPv4 组播组成员管理（加入/离开组播组）</td><td>主机与本地组播路由器间通信，对应 IPv6 的 MLD</td></tr><tr><td><code>OSPF</code></td><td>IP 协议号 <code>89</code></td><td>自治系统内链路状态动态路由协议</td><td><strong>直接封装在 IP 中</strong>，不使用 TCP/UDP 端口（对照：RIP 用 UDP 520，BGP 用 TCP 179）</td></tr><tr><td><code>GRE</code></td><td>IP 协议号 <code>47</code></td><td>通用路由封装，跨公网承载私网或组播报文</td><td>常见三层隧道协议，本身不加密，常与 IPsec 组合（GRE over IPsec）</td></tr><tr><td><code>IPsec ESP / AH</code></td><td>IP 协议号 <code>50</code> / <code>51</code></td><td>网络层机密性加密（ESP）与完整性认证（AH/ESP）</td><td>支持传输模式与隧道模式，用于站点到站点 VPN（IKE 密钥协商走 UDP 500/4500）</td></tr><tr><td><code>ARP / RARP</code></td><td>EtherType <code>0x0806</code> / <code>0x8035</code></td><td>ARP 将已知 IPv4 解析为本链路 MAC；RARP 反向解析</td><td>介于链路层与网络层之间，<strong>直接封装在以太网帧中</strong>，不经过 IP</td></tr></tbody></table><p><strong>与上层分用衔接</strong>：当 IPv4 报文承载传输层载荷时，IP 首部协议号填 <code>6</code> 表示交给 <strong>TCP</strong>，填 <code>17</code> 表示交给 <strong>UDP</strong>，随后才由传输层按 16 位端口号交付给具体应用进程。</p>"
     },
     {
       "id": "ipv4-classes",
       "title": "IPv4 地址与分类编址",
-      "summary": "从 32 位点分十进制入手，理解历史类别和特殊地址。",
-      "keyTakeaway": "地址计算依据题设中的前缀或掩码；题目明确采用历史类别时才使用默认边界。",
+      "summary": "掌握 IPv4 五类编址与全部高频特殊地址（含 APIPA、私有、回环、组播），并系统梳理 IPv6 地址格式、常见前缀与三种过渡技术。",
+      "keyTakeaway": "记住 A(1–126)/B(128–191)/C(192–223)/D(224–239 组播)/E(240–255) 与特殊地址（127 回环、169.254 APIPA）；IPv6 为 128 位、40 B 固定首部、:: 最多用一次，三大过渡技术为双栈/隧道/翻译。",
       "example": "172.16.0.0 在历史 B 类划分下网络前缀长 16 位；写成 172.16.32.0/20 时应按 /20 的边界计算。",
       "pitfall": "分类编址的类别边界与私有地址范围属于不同规则。",
-      "bodyHtml": "<h4>地址表示与分类</h4><p>IPv4 地址是分配给网络接口的 32 位标识，用四个十进制八位组表示。历史分类编址中，A、B、C 类网络默认前缀分别为 /8、/16、/24；D 类用于多播，E 类保留。现代路由使用显式前缀，类别主要用于理解历史题设。</p><h4>网络号、主机号和特殊地址</h4><p>固定网络前缀后，主机位全 0 通常代表网络号，全 1 表示定向广播。127.0.0.0/8 用于回环，255.255.255.255 是本地受限广播。现代点到点 /31 和主机路由 /32 有特殊语义。</p>"
+      "bodyHtml": "<h4>IPv4 历史五类编址速查表</h4><p>IPv4 地址长 <strong>32 位</strong>（4 个十进制八位组）。现代路由虽已全面转向 CIDR 无类前缀，但理解分类边界仍是识别默认掩码与地址类型的基础：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">类别</th><th scope=\"col\">高位特征</th><th scope=\"col\">第一字节范围</th><th scope=\"col\">默认掩码</th><th scope=\"col\">典型用途与备注</th></tr></thead><tbody><tr><td><code>A 类</code></td><td class=\"nowrap\"><code>0…</code></td><td class=\"nowrap\"><code>1 – 126</code></td><td class=\"nowrap\"><code>/8</code> (255.0.0.0)</td><td>大型网络（每网 <code>2²⁴−2</code> 主机）；<code>0</code> 与 <code>127</code> 保留</td></tr><tr><td><code>B 类</code></td><td class=\"nowrap\"><code>10…</code></td><td class=\"nowrap\"><code>128 – 191</code></td><td class=\"nowrap\"><code>/16</code> (255.255.0.0)</td><td>中型网络（每网 <code>2¹⁶−2 = 65534</code> 主机）</td></tr><tr><td><code>C 类</code></td><td class=\"nowrap\"><code>110…</code></td><td class=\"nowrap\"><code>192 – 223</code></td><td class=\"nowrap\"><code>/24</code> (255.255.255.0)</td><td>小型局域网（每网 <code>2⁸−2 = 254</code> 主机）</td></tr><tr><td><code>D 类</code></td><td class=\"nowrap\"><code>1110…</code></td><td class=\"nowrap\"><code>224 – 239</code></td><td class=\"nowrap\">无掩码</td><td><strong>IPv4 组播（多播）</strong>地址，不可配置给普通单播主机接口</td></tr><tr><td><code>E 类</code></td><td class=\"nowrap\"><code>1111…</code></td><td class=\"nowrap\"><code>240 – 255</code></td><td class=\"nowrap\">无掩码</td><td>科研与实验保留</td></tr></tbody></table><h4>高频特殊 IPv4 地址速查</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">特殊地址 / 网段</th><th scope=\"col\">名称与核心含义</th></tr></thead><tbody><tr><td><code>0.0.0.0</code></td><td>未指定地址（DHCP 初始化源地址、服务器监听全网卡、默认路由 <code>0.0.0.0/0</code>）</td></tr><tr><td><code>127.0.0.0/8</code></td><td><strong>本地回环地址</strong>（常用 <code>127.0.0.1</code>），测试本机 TCP/IP 协议栈，不发送到物理网卡</td></tr><tr><td><code>169.254.0.0/16</code></td><td><strong>APIPA（自动专用 IP）</strong>：Windows 等主机在 DHCP 获取地址失败时自动生成的链路本地地址，仅限本网段互通</td></tr><tr><td><code>255.255.255.255</code></td><td><strong>受限广播地址</strong>：发往本物理网段所有主机，路由器绝不跨网段转发</td></tr><tr><td>三段私有地址</td><td><code>10.0.0.0/8</code>（A 类）、<code>172.16.0.0/12</code>（172.16–172.31，B 类）、<code>192.168.0.0/16</code>（C 类），公网不可路由</td></tr><tr><td>常用预留组播</td><td><code>224.0.0.1</code>（本网所有主机）、<code>224.0.0.2</code>（所有路由器）、<code>224.0.0.5 / .6</code>（OSPF）、<code>224.0.0.9</code>（RIPv2）、<code>224.0.0.18</code>（VRRP）</td></tr></tbody></table><h4>IPv6 核心特性、地址前缀与过渡技术</h4><ul><li><strong>格式与压缩规则</strong>：IPv6 长 <strong>128 位</strong>，写为 8 组 4 位十六进制数（冒号分隔）。缩写规则：① 每组前导 <code>0</code> 可省略（<code>00ab → ab</code>）；② 连续全 <code>0</code> 组可压缩为 <code>::</code>，但<strong>一条地址中最多只允许出现一次 <code>::</code></strong>（例如 <code>2001:0db8:0000:0000:0000:0000:0000:0001</code> 缩写为 <code>2001:db8::1</code>）。</li><li><strong>首部与协议改进</strong>：IPv6 采用固定 <strong>40 B 基本首部</strong>，取消首部校验和与路由器中途分片以提升高速转发效率；<strong>彻底取消广播</strong>，改用组播和<strong>任播（Anycast）</strong>；用基于 ICMPv6 的邻居发现协议（NDP）替代 ARP。</li></ul><table class=\"reference-table\"><thead><tr><th scope=\"col\">IPv6 地址前缀</th><th scope=\"col\">地址类型</th><th scope=\"col\">对应 IPv4 概念与用途</th></tr></thead><tbody><tr><td><code>::/128</code> / <code>::1/128</code></td><td>未指定 / 本地回环</td><td>对应 IPv4 的 <code>0.0.0.0</code> 与 <code>127.0.0.1</code></td></tr><tr><td><code>2000::/3</code></td><td>全局单播地址（GUA）</td><td>可在全球公网路由的 IPv6 地址</td></tr><tr><td><code>FC00::/7</code>（常用 <code>FD00::/8</code>）</td><td>唯一本地地址（ULA）</td><td>类似 IPv4 私有地址，用于企业内部互连</td></tr><tr><td><code>FE80::/10</code></td><td><strong>链路本地地址（Link-Local）</strong></td><td>每个 IPv6 接口自动生成，仅在当前链路生效，支撑 NDP 与路由协议下一跳</td></tr><tr><td><code>FF00::/8</code></td><td>组播地址（Multicast）</td><td>对应 IPv4 的 D 类组播（如 <code>FF02::1</code> 链路所有节点、<code>FF02::2</code> 所有路由器）</td></tr></tbody></table><p><strong>IPv4 向 IPv6 演进的三大过渡技术</strong>：① <strong>双协议栈（Dual Stack）</strong>：主机/路由器同时运行 IPv4 与 IPv6 两套协议栈；② <strong>隧道技术（Tunneling）</strong>：将 IPv6 分组封装在 IPv4 分组载荷中穿越 IPv4 海洋（如手工隧道、6to4、ISATAP、Teredo）；③ <strong>协议翻译技术（Translation）</strong>：通过 <code>NAT64 / DNS64</code> 等边界网关在纯 IPv6 主机与纯 IPv4 服务间转换报文首部。</p>"
     },
     {
       "id": "subnet",
       "title": "划分子网与子网掩码",
-      "summary": "用按位与定位网络号，再求广播地址和可分配主机范围。",
-      "keyTakeaway": "先求网络地址和块长，再从边界推导广播和可用范围。",
+      "summary": "熟记 /24–/30 常用掩码块长与可用主机数速查表，掌握“算块长 → 定起点 → 求广播 → 写范围”四步秒算子网法。",
+      "keyTakeaway": "记住主机位 h = 32 − 前缀长，块长 = 2^h，常规可用主机数 = 2^h − 2；先找不超过原 IP 的最大块长整数倍即网络号，下一块起点减 1 即广播地址。",
       "example": "192.168.27.45/27 的块长是 32，所属区间为 .32–.63，可用 .33–.62，掩码 255.255.255.224。",
       "pitfall": "网络号的主机位全为 0。不能将给定主机地址直接当作前缀的起点。",
-      "bodyHtml": "<h4>掩码与块大小</h4><p>掩码中连续的 1 标记网络及子网位，后续的 0 标记主机位。IP 与掩码逐位作 AND 得到网络地址。将网络地址的主机位全置 1 得到广播地址。常规广播型子网有 h 个主机位时，可用地址通常有 2^h−2 个。</p><h4>定长划分</h4><p>在原有网络前缀后借 s 位，可切分为 2^s 个等大子网（现代惯例可用全零和全一子网）。每增加一个前缀位，地址块减半。需要保留历史教材约定时应以题设明确说明为准。</p>"
+      "bodyHtml": "<h4>高频子网掩码速查表（/24 至 /32）</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">前缀长度</th><th scope=\"col\">点分十进制掩码</th><th scope=\"col\">主机位 h</th><th scope=\"col\">块长（2^h）</th><th scope=\"col\">可用主机数（2^h−2）</th><th scope=\"col\">典型用途</th></tr></thead><tbody><tr><td><code>/24</code></td><td><code>255.255.255.0</code></td><td class=\"nowrap\">8</td><td class=\"nowrap\">256</td><td class=\"nowrap\">254</td><td>常规办公 VLAN / 部门子网</td></tr><tr><td><code>/25</code></td><td><code>255.255.255.128</code></td><td class=\"nowrap\">7</td><td class=\"nowrap\">128</td><td class=\"nowrap\">126</td><td>将 C 类一分为二（.0 / .128）</td></tr><tr><td><code>/26</code></td><td><code>255.255.255.192</code></td><td class=\"nowrap\">6</td><td class=\"nowrap\">64</td><td class=\"nowrap\">62</td><td>中小部门子网（步长 64）</td></tr><tr><td><code>/27</code></td><td><code>255.255.255.224</code></td><td class=\"nowrap\">5</td><td class=\"nowrap\">32</td><td class=\"nowrap\">30</td><td>小型分支或服务器区（步长 32）</td></tr><tr><td><code>/28</code></td><td><code>255.255.255.240</code></td><td class=\"nowrap\">4</td><td class=\"nowrap\">16</td><td class=\"nowrap\">14</td><td>DMZ / 设备管理小网段</td></tr><tr><td><code>/29</code></td><td><code>255.255.255.248</code></td><td class=\"nowrap\">3</td><td class=\"nowrap\">8</td><td class=\"nowrap\">6</td><td>出口公网小段 / 防火墙互联</td></tr><tr><td><code>/30</code></td><td><code>255.255.255.252</code></td><td class=\"nowrap\">2</td><td class=\"nowrap\">4</td><td class=\"nowrap\"><strong>2</strong></td><td><strong>路由器点对点广域网互联</strong>（最省地址）</td></tr><tr><td><code>/31</code> / <code>/32</code></td><td><code>.254</code> / <code>.255</code></td><td class=\"nowrap\">1 / 0</td><td class=\"nowrap\">2 / 1</td><td class=\"nowrap\">2(点对点) / 1(主机)</td><td>RFC 3021 点对点无广播 / Loopback 主机路由</td></tr></tbody></table><h4>四步秒算任意子网实战</h4><p><strong>例题</strong>：求 <code>192.168.27.45/27</code> 的子网掩码、网络地址、广播地址与可用主机范围。</p><ol><li><strong>定关注字节与块长</strong>：<code>/27</code> 落在第 4 字节（借了 <code>27 − 24 = 3</code> 位，剩 <code>h = 5</code> 位），块长 <code>= 2⁵ = 32</code>，掩码末字节 <code>= 256 − 32 = 224</code>（即 <code>255.255.255.224</code>）。</li><li><strong>求网络地址（块起点）</strong>：列出 32 的倍数（<code>0, 32, 64, 96…</code>），45 落在 <code>[32, 63]</code> 内 → 网络地址为 <strong><code>192.168.27.32</code></strong>。</li><li><strong>求广播地址（块终点）</strong>：下一块起点减 1，即 <code>64 − 1 = 63</code> → 广播地址为 <strong><code>192.168.27.63</code></strong>。</li><li><strong>写可用主机范围</strong>：去头去尾得 <strong><code>192.168.27.33 – 192.168.27.62</code></strong>，共 <code>30</code> 个可用主机地址。</li></ol>"
     },
     {
       "id": "cidr",
       "title": "CIDR、路由聚合与最长前缀",
-      "summary": "从前缀位数推导地址块范围，并判断多个网络能否无空洞聚合。",
-      "keyTakeaway": "聚合查公共位和地址边界，转发比较所有匹配项的前缀长度。",
+      "summary": "掌握 CIDR 无类域间路由、二进制公共前缀手算路由聚合（超网）与对齐条件，以及路由器查表的最长前缀匹配原则。",
+      "keyTakeaway": "精确路由聚合三条件：地址块连续、数量为 2^k、起始地址能被汇总块长整除；转发查表始终优先匹配掩码最长的路由条目。",
       "example": "10.1.0.0/24 与 10.1.1.0/24 连续且对齐，可合并为 10.1.0.0/23；10.1.1.0/24 与 10.1.2.0/24 则不能精确地合成单个 /23。",
       "pitfall": "数字上相邻仍要看边界对齐；路由协议的度量不能让较短前缀覆盖已匹配的较长前缀。",
-      "bodyHtml": "<h4>地址块和路由聚合</h4><p>CIDR 用地址/前缀长度表示网络，前缀相同的地址构成一个块。聚合时取覆盖范围所需的最长公共前缀。要准确聚合一组子网，地址块需连续，总大小为 2 的幂，起点与聚合边界对齐。若有空洞，汇总可能额外覆盖地址。</p><h4>最长前缀匹配</h4><p>同一目的地址可能命中多个路由项，选择最长的匹配前缀。例如同时匹配 /16 和 /24，/24 更具体。默认路由 /0 匹配所有目的，但优先级低于任何更具体的匹配。</p>"
+      "bodyHtml": "<h4>CIDR 路由聚合（超网汇总）手算方法</h4><p>CIDR（无类域间路由）用 <code>网络前缀/前缀长度</code> 彻底打破 A/B/C 分类限制，把多个连续子网汇总为一条更短前缀的路由条目，大幅缩减互联网骨干路由表规模。</p><p><strong>手算示例</strong>：将 <code>172.16.12.0/24</code>、<code>172.16.13.0/24</code>、<code>172.16.14.0/24</code>、<code>172.16.15.0/24</code> 聚合成一条精确路由：</p><ol><li>前两个字节 <code>172.16</code> 完全相同（共 16 位）；将发生变化的第 3 字节转为 8 位二进制：<ul><li><code>12 = 000011<strong>00</strong></code>、<code>13 = 000011<strong>01</strong></code>、<code>14 = 000011<strong>10</strong></code>、<code>15 = 000011<strong>11</strong></code></li></ul></li><li>从左向右数公共比特位：第 3 字节前 <strong>6 位</strong>（<code>000011</code>）完全相同 → 总公共前缀长 <code>16 + 6 = 22</code>。</li><li>把剩余变化位全清零得网络起点 <code>00001100 = 12</code> → 精确汇总路由为 <strong><code>172.16.12.0/22</code></strong>（掩码 <code>255.255.252.0</code>）。</li></ol><p><strong>精确聚合三条件校验</strong>：① 待聚合网段必须<strong>连续无空洞</strong>；② 包含的等大子网个数为 <strong>2 的幂（2、4、8…）</strong>；③ 起始地址在变化字节上必须能被汇总块长整除（如 12 是 4 的倍数；若从 <code>172.16.13.0/24</code> 到 <code>172.16.16.0/24</code> 虽有 4 个连续网段，但 13 不能被 4 整除，不能合并成单个 /22，强行汇总到 /19 会产生额外黑洞覆盖）。</p><h4>最长前缀匹配（Longest Prefix Match）</h4><p>路由表中常同时存在汇总路由、明细路由与默认路由（<code>0.0.0.0/0</code>）。路由器收到分组后，会用每条路由的掩码与目的 IP 做按位与，在所有命中条目中<strong>选择前缀长度最长（最精确）的那一条</strong>，而不是看跳数或路由协议优先级！</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">路由表条目</th><th scope=\"col\">对目的 <code>10.1.2.100</code> 是否命中</th><th scope=\"col\">前缀长度</th><th scope=\"col\">选路结果</th></tr></thead><tbody><tr><td><code>0.0.0.0/0</code> → 出口 A</td><td>命中（兜底）</td><td class=\"nowrap\">/0</td><td>未选</td></tr><tr><td><code>10.1.0.0/16</code> → 出口 B</td><td>命中</td><td class=\"nowrap\">/16</td><td>未选</td></tr><tr><td><code>10.1.2.0/24</code> → 出口 C</td><td>命中</td><td class=\"nowrap\">/24</td><td>未选</td></tr><tr><td><code>10.1.2.64/26</code> → 出口 D</td><td>命中（范围 .64–.127）</td><td class=\"nowrap\"><strong>/26（最长）</strong></td><td><strong>选中出口 D</strong></td></tr></tbody></table>"
     },
     {
       "id": "address-plan",
       "title": "VLSM 地址规划",
-      "summary": "按业务所需主机规模，从同一地址块切出不同长度的子网。",
-      "keyTakeaway": "先按容量倒序，再按边界分配和核对重叠。",
+      "summary": "通过完整的企业部门 VLSM 规划实战演练表，掌握“按主机数倒序排列 → 计入网关选块长 → 边界对齐不重叠”的工程规划套路。",
+      "keyTakeaway": "VLSM 规划务必从最大子网开始依次分配，需求数需包含网关接口，并确保所有子网按块长边界对齐、连续紧凑以便向上级汇聚路由。",
       "example": "10.0.0.0/24 中规划 100、28、12 台设备的常规子网，可用 .0/25、.128/27 和 .160/28，余下地址保留。",
       "pitfall": "剩余地址总数够用时，仍可能因被切成零散小块而无法分出所需前缀。",
-      "bodyHtml": "<h4>从最大网段开始</h4><p>将需求从大到小排序。为每个常规子网选最小 h，使 2^h−2 不小于所需地址数，规模里计入网关等需占用地址的接口。依次在合法边界分配前缀，检查所有块均落在父网段内且互不重叠。</p><h4>为余量选择位置</h4><p>定长划分较易管理，VLSM 可减少浪费。把同一地点或同一出口的地址尽量连续规划，可为路由汇总和扩容保留空间。点到点链路如明确支持 /31，可按其专门规则估算。</p>"
+      "bodyHtml": "<h4>VLSM 可变长子网掩码规划四原则</h4><ol><li><strong>需求倒序排列</strong>：先给主机数最多的部门分配最大地址块，防止先分小块把大块边界切碎导致后续无法对齐。</li><li><strong>计入网关与预留冗余</strong>：实际所需可用地址数 = 终端数 + 网关接口（及扩容余量），取最小 <code>h</code> 满足 <code>2^h − 2 ≥ 所需总数</code>。</li><li><strong>严格边界对齐</strong>：每个 <code>/n</code> 块起点必须是块长 <code>2^(32−n)</code> 的整数倍，严禁跨边界重叠。</li><li><strong>连续规划便于聚合</strong>：把同一楼层或同一分部的多个小网段安排在同一父块内，利于核心路由器路由汇总。</li></ol><h4>完整企业 VLSM 规划实战案例</h4><p><strong>题目</strong>：将 <code>192.168.10.0/24</code> 分配给研发部（100 台主机）、市场部（50 台）、财务部（20 台）以及两条路由器互联专线（各需 2 个地址），要求地址利用率最高且无重叠。</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">分配顺序与网段</th><th scope=\"col\">需求（含网关）</th><th scope=\"col\">选用掩码与块长</th><th scope=\"col\">分配网段（网络号）</th><th scope=\"col\">可用主机范围</th><th scope=\"col\">广播地址</th></tr></thead><tbody><tr><td>1. 研发部</td><td>101 → 选 <code>2⁷−2=126</code></td><td><code>/25</code>（块长 128）</td><td><code>192.168.10.0/25</code></td><td><code>.1 – .126</code></td><td><code>.127</code></td></tr><tr><td>2. 市场部</td><td>51 → 选 <code>2⁶−2=62</code></td><td><code>/26</code>（块长 64）</td><td><code>192.168.10.128/26</code></td><td><code>.129 – .190</code></td><td><code>.191</code></td></tr><tr><td>3. 财务部</td><td>21 → 选 <code>2⁵−2=30</code></td><td><code>/27</code>（块长 32）</td><td><code>192.168.10.192/27</code></td><td><code>.193 – .222</code></td><td><code>.223</code></td></tr><tr><td>4. 专线 A</td><td>2 → 选 <code>2²−2=2</code></td><td><code>/30</code>（块长 4）</td><td><code>192.168.10.224/30</code></td><td><code>.225 – .226</code></td><td><code>.227</code></td></tr><tr><td>5. 专线 B</td><td>2 → 选 <code>2²−2=2</code></td><td><code>/30</code>（块长 4）</td><td><code>192.168.10.228/30</code></td><td><code>.229 – .230</code></td><td><code>.231</code></td></tr><tr><td>余量保留</td><td>—</td><td>剩余 24 个地址</td><td colspan=\"3\"><code>192.168.10.232 – .255</code>（可再拆为 <code>.232/29</code> 与 <code>.240/28</code> 留作扩容）</td></tr></tbody></table>"
     },
     {
       "id": "forwarding",
       "title": "IP 数据报的发送与转发",
-      "summary": "跟随一个数据报逐跳变化，判断直连交付和经网关交付。",
-      "keyTakeaway": "沿每一跳分别写出源/目的 MAC、源/目的 IP 和 TTL。",
+      "summary": "掌握路由器查表转发流程、华为与思科路由优先级（管理距离）核心对照表，以及 VRRP 网关冗余与 BFD 快速检测。",
+      "keyTakeaway": "选路顺序：先最长前缀匹配 → 同一前缀再比管理距离/优先级（越小越优：直连 0、华为 OSPF 10 / 静态 60、思科静态 1 / OSPF 110）→ 相同协议再比度量值（Cost/跳数）。",
       "example": "A 经 R 到 B。第一帧目的 MAC 是 R 的入口，第二帧源 MAC 是 R 的出口、目的 MAC 是 B，目的 IP 两跳都为 B。",
       "pitfall": "连接了多个接口的路由器在每个网段有不同的链路地址。",
-      "bodyHtml": "<h4>主机如何决定下一跳</h4><p>主机通常根据本地路由表判断目的是否可在当前链路直达。直达时解析目的 IP 所对应的 MAC；跨网段时先选下一跳网关，再解析网关的 MAC。帧的目的 MAC 负责本跳交付，IP 目的地址指向远端目的接口。</p><h4>路由器转发流程</h4><p>收帧、解封装、检查 IP 首部，降低 TTL 并更新 IPv4 首部校验和。然后对目的 IP 执行最长前缀匹配，找到下一跳或直连目标，经出接口重新封装。没有可用路由或 TTL 到期时丢弃，并可按规则发送 ICMP。</p>"
+      "bodyHtml": "<h4>主机交付判断与路由器转发五步</h4><p>主机发送 IP 分组前先将目标 IP 与本机子网掩码按位与：若与本机网络号相同则<strong>直接交付</strong>（ARP 解析目标主机 MAC）；不同则<strong>间接交付</strong>（ARP 解析默认网关 MAC，把包送给路由器）。路由器收到帧后的标准动作：① 校验并剥离入站 L2 帧头帧尾 → ② 校验 IPv4 首部，将 <code>TTL − 1</code>（若归零则丢弃并回 ICMP 超时）并重算首部校验和 → ③ 按目的 IP 在路由表执行<strong>最长前缀匹配</strong> → ④ 查出接口与下一跳并解析下一跳 MAC → ⑤ 重新封装新链路帧发送。</p><h4>路由优先级（管理距离 AD）华为 vs 思科速查表</h4><p>当路由器通过不同路由来源同时学到<strong>完全相同的目的前缀</strong>时，优先采用<strong>管理距离（思科称 AD）/ 优先级（华为称 Preference）数值更小</strong>的路由写入转发表：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">路由来源</th><th scope=\"col\">华为 VRP 默认优先级</th><th scope=\"col\">思科 IOS 默认管理距离（AD）</th><th scope=\"col\">备考要点</th></tr></thead><tbody><tr><td><code>直连路由（Direct）</code></td><td class=\"nowrap\"><strong><code>0</code></strong></td><td class=\"nowrap\"><strong><code>0</code></strong></td><td>最高优先级，接口 UP 且配 IP 自动生成</td></tr><tr><td><code>静态路由（Static）</code></td><td class=\"nowrap\"><code>60</code></td><td class=\"nowrap\"><strong><code>1</code></strong></td><td><strong>易混高频</strong>：思科静态(1)优于 OSPF(110)；华为 OSPF 内部(10)优于静态(60)</td></tr><tr><td><code>OSPF（内部）</code></td><td class=\"nowrap\"><strong><code>10</code></strong></td><td class=\"nowrap\"><code>110</code></td><td>华为 OSPF 外部引入路由（ASE/NSSA）默认优先级为 <code>150</code></td></tr><tr><td><code>IS-IS</code></td><td class=\"nowrap\"><code>15</code></td><td class=\"nowrap\"><code>115</code></td><td>运营商骨干网常用链路状态协议</td></tr><tr><td><code>RIP</code></td><td class=\"nowrap\"><code>100</code></td><td class=\"nowrap\"><code>120</code></td><td>优先级低于 OSPF，仅适于小型网络</td></tr><tr><td><code>BGP</code></td><td class=\"nowrap\"><code>255</code></td><td class=\"nowrap\">eBGP <code>20</code> / iBGP <code>200</code></td><td>华为无论 eBGP/iBGP 默认均为 255；思科 eBGP 20 远高于 iBGP 200</td></tr></tbody></table><h4>网关高可用（VRRP / HSRP）与快速检测（BFD）</h4><ul><li><strong>VRRP（虚拟路由冗余协议，RFC 标准）</strong>：将两台或多台出口路由器编为一个虚拟组（VRID），对外提供统一的<strong>虚拟网关 IP 与虚拟 MAC（<code>00-00-5E-00-01-{VRID}</code>）</strong>。优先级高者（默认 100，范围 1–254）当选 <strong>Master</strong> 负责转发并周期发组播通告（<code>224.0.0.18</code>，IP 协议号 <code>112</code>），其余为 <strong>Backup</strong> 热备；主网关故障或上联链路中断触发降权时秒级接管，终端无需修改默认网关。<strong>HSRP</strong> 为思科私有同类协议（Active/Standby）。</li><li><strong>BFD（双向转发检测）</strong>：独立于路由协议的轻量级毫秒级保活机制，可与静态路由、OSPF、BGP、VRRP 联动，将原本秒级甚至数十秒的故障感知缩短至几十毫秒。</li></ul>"
     },
     {
       "id": "static-routing",
       "title": "静态路由、默认路由与环路",
-      "summary": "理解静态表项、特定主机路由、缺省匹配与错误下一跳。",
-      "keyTakeaway": "检查每一跳的最长前缀匹配和回程路径，避免只在源端验证一张表。",
+      "summary": "掌握静态路由、缺省路由、主机路由、浮动备份静态路由与黑洞路由（Null0）的工程用法，以及路由环路的成因与排查方法。",
+      "keyTakeaway": "记住四大实用静态路由：默认路由（0.0.0.0/0）、主机路由（/32）、浮动静态路由（调大优先级作备份）与黑洞路由（指向 Null0 消除汇总空洞环路）。",
       "example": "R1 对 10.20.0.0/16 选 R2，R2 对同一前缀也选 R1，目的为 10.20.7.8 的包将在两者间循环。",
       "pitfall": "默认路由用于其余匹配失败的目的，只有存在下一跳并且回程可达时，应用连接才能完成。",
-      "bodyHtml": "<h4>静态表项与特例</h4><p>静态路由手工维护目的前缀、下一跳或出接口。默认路由用 0.0.0.0/0 表示，主机路由用 /32 表示。指向下一跳地址的路径需要该下一跳可达，直连网络由接口配置自动形成相应表项。</p><h4>为什么会循环</h4><p>若两台路由器都把同一目的前缀交给对方，分组会在它们之间循环，直到 TTL 降到零。父前缀汇总可能造成发往实际未分配子网的流量来回转发，适当的丢弃路由能在汇总设备终止这些流量。</p>"
+      "bodyHtml": "<h4>四类高频静态路由与应用场景</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">静态路由类型</th><th scope=\"col\">配置特征</th><th scope=\"col\">典型用途</th></tr></thead><tbody><tr><td><code>常规明细静态路由</code></td><td>指定具体网段前缀与下一跳/出接口</td><td>拓扑稳定、分支结构简单的小型企业网，无动态路由协议开销</td></tr><tr><td><code>缺省路由（默认路由）</code></td><td>目的前缀 <strong><code>0.0.0.0/0</code></strong></td><td>末梢网络通往互联网出口的兜底路由（仅在所有更长前缀均未命中时生效）</td></tr><tr><td><code>主机路由</code></td><td>掩码 <strong><code>/32</code></strong>（255.255.255.255）</td><td>精确牵引访问某台特定服务器或管理地址的流量</td></tr><tr><td><code>浮动静态路由</code></td><td>配置比主路由<strong>更大的优先级 / AD</strong>（如华为设 <code>preference 80</code>）</td><td>作为主链路或动态路由的<strong>冷备/热备路由</strong>；主路由正常时隐藏，主路由失效时自动浮现接管</td></tr><tr><td><code>黑洞路由（Null0）</code></td><td>出接口指向逻辑空接口 <code>NULL 0</code></td><td>配合路由汇总丢弃落入未分配子网空洞的报文，防止与上游默认路由互踢成环</td></tr></tbody></table><h4>静态路由配置陷阱与环路排查</h4><ul><li><strong>通信永远是双向的</strong>：配置完去程静态路由后，必须同步核对对端路由器是否存在返回源网段的回程路由；否则请求能到达服务器，应答包却在途中被丢弃。</li><li><strong>以太网多址链路优先写下一跳 IP</strong>：在广播型以太网接口上若只指定出接口而不写下一跳 IP，路由器会对每个远端目的 IP 发送 ARP 请求（依赖对端代理 ARP），易引发 ARP 表爆满。</li><li><strong>汇总空洞环路</strong>：若边界路由器向核心汇总发布了 <code>10.1.0.0/22</code>（实际内部仅启用了 <code>.0/24</code> 和 <code>.1/24</code>），且自身又有指向核心的 <code>0.0.0.0/0</code>，则发往未用段 <code>10.1.2.5</code> 的包会在两台路由器间反复乒乓直至 TTL 归零。在边界路由器补一条 <code>ip route-static 10.1.0.0 22 NULL 0</code> 即可立即终结环路。</li></ul>"
     },
     {
       "id": "routing-scope",
       "title": "自治系统与路由协议分类",
-      "summary": "用网络运营边界区分域内路由和域间路由。",
-      "keyTakeaway": "路由协议解决如何计算路由，路由器转发时使用产出的表项。",
+      "summary": "掌握 AS、IGP/EGP 路由协议分类与算法对比，并系统理解 MPLS（多协议标签交换）标签头、LSR/LER、FEC、LSP 与倒数第二跳弹出（PHP）。",
+      "keyTakeaway": "IGP（RIP/OSPF/IS-IS）管 AS 内部，EGP（BGP）管 AS 之间；MPLS 位于 L2 与 L3 之间（2.5 层），用 32 位定长标签快速交换，核心角色为 CE/PE(LER)/P(LSR)。",
       "example": "某园区内部使用 OSPF，让不同运营商交换园区可达前缀时，可由边界路由器使用 BGP。",
       "pitfall": "IGP 和 EGP 是协议类别，RIP、OSPF、BGP 是具体协议。",
-      "bodyHtml": "<h4>管理边界与指标</h4><p>自治系统 AS 由一个管理域实施一致路由策略。AS 内常用 IGP，例如 RIP 或 OSPF。AS 间为连接多个管理域使用 BGP，决策可受商业关系、策略和可达性约束。域内度量例如跳数或链路成本，取决于协议。</p><h4>两种归纳算法</h4><p>距离向量让路由器同邻居交换到各目的的距离，依本地链路和邻居通告更新。链路状态让路由器传播局部邻接状态，形成拓扑数据库，再在本地计算最短路径。根据协议的运行范围、收敛过程和控制流量选择。</p>"
+      "bodyHtml": "<h4>自治系统（AS）与路由协议全景对比</h4><p><strong>自治系统（AS）</strong>是在单一管理机构管辖下执行统一路由策略的网络集合。运行在 AS 内部的是<strong>内部网关协议（IGP）</strong>，运行在 AS 之间的是<strong>外部网关协议（EGP，现行唯一标准为 BGP）</strong>：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">路由算法类型</th><th scope=\"col\">代表协议</th><th scope=\"col\">交换信息与封装</th><th scope=\"col\">核心度量与适用范围</th></tr></thead><tbody><tr><td><code>距离向量（Bellman-Ford）</code></td><td>RIPv1 / RIPv2</td><td>周期向直连邻居发完整路由表；<code>UDP 520</code></td><td>跳数（≤15 跳），收敛慢，仅适于小型网络</td></tr><tr><td><code>链路状态（Dijkstra / SPF）</code></td><td>OSPF、IS-IS</td><td>全区域泛洪链路状态通告（LSA）建一致拓扑图；OSPF 走 <code>IP 89</code></td><td>带宽反比开销（Cost），无环且收敛快，大中型园区与骨干主流</td></tr><tr><td><code>路径向量</code></td><td>BGP-4</td><td>增量通告前缀与完整 <code>AS_PATH</code> 等策略属性；<code>TCP 179</code></td><td>按商业策略与属性选路（LOCAL_PREF / AS_PATH / MED），互联网 AS 间互联</td></tr></tbody></table><h4>MPLS（多协议标签交换）与 MPLS VPN 核心要点</h4><p>传统 IP 转发每一跳都需做复杂的最长前缀查表，<strong>MPLS</strong> 在二层帧头与三层 IP 首部之间插入 <strong>32 位（4 B）定长标签头</strong>（常被称为“<strong>2.5 层</strong>”），让核心路由器仅凭精确匹配的标签高速转发，同时天然支撑运营商多租户 <strong>MPLS L3VPN</strong> 与流量工程（TE）：</p><ul><li><strong>32 位 MPLS 标签头结构</strong>：<code>Label</code>（20 bit 标签值）+ <code>EXP / TC</code>（3 bit 服务质量 QoS）+ <code>S</code>（1 bit 栈底标识，<code>1</code> 表示最底层标签，支持多层标签嵌套）+ <code>TTL</code>（8 bit 防环）。</li><li><strong>核心网络角色</strong>：<strong>LER（标签边界路由器）</strong>位于 MPLS 域边缘，负责入站压入标签（Push）与出站弹出标签（Pop）；<strong>LSR（标签交换路由器）</strong>位于核心，仅做标签置换（Swap）；在 MPLS VPN 架构中，用户边界设备称 <strong>CE</strong>，运营商接入边缘 LER 称 <strong>PE</strong>（维护每租户隔离的 VRF 路由表），运营商核心 LSR 称 <strong>P</strong>。</li><li><strong>三大关键机制</strong>：<strong>FEC（转发等价类）</strong>将采用相同转发路径的分组归为一类并分配同一标签；<strong>LSP（标签交换路径）</strong>是标签分组穿越 MPLS 域的单向路径（常用 LDP 协议分发标签）；<strong>PHP（倒数第二跳弹出）</strong>由倒数第二跳 LSR 提前弹出外层标签，使出口 PE 直接做一次 IP 查表即可交付，避免二次查表开销。</li></ul>"
     },
     {
       "id": "rip",
       "title": "RIP 距离向量路由",
-      "summary": "根据邻居通告更新跳数与下一跳，理解坏消息传播和防环机制。",
-      "keyTakeaway": "对每条邻居通告先加 1，再按原下一跳与候选距离更新。",
+      "summary": "掌握 RIP 的 2 种消息类型、30 秒周期更新与跳数规则，理解坏消息传播和防环机制。",
+      "keyTakeaway": "RIP 基于 UDP 520，仅有 Request 与 Response 两种报文；对邻居通告先加 1，15 跳可达、16 跳不可达。",
       "example": "邻居通告到目标网络是 3 跳，本地经它到目标为 4 跳。邻居通告 16 时，本地不把该候选视为可达。",
-      "pitfall": "RIP 计算跳数，与 OSPF 根据链路成本选路的度量不同。",
-      "bodyHtml": "<h4>更新规则与计数到无穷</h4><p>RIP 用跳数作为度量，15 跳是可达上限，16 表示不可达。路由器把邻居通告的距离加上本跳代价，选择更优路线；来自现用下一跳的通告变差时，也要更新该条路径的状态。周期更新和触发更新传播距离变化。</p><h4>抑制短环</h4><p>水平分割避免把路由通告回获知它的接口，毒性逆转可以将该方向的度量明确通告为不可达。它们能缓解典型的两节点循环，较长循环仍可能计数到无穷。RIPv2 支持掩码和组播更新。</p>"
+      "pitfall": "RIP 计算跳数，与 OSPF 根据链路成本选路的度量不同；RIPv1 广播且不携带掩码，RIPv2 组播（224.0.0.9）且携带掩码。",
+      "bodyHtml": "<h4>RIP 消息类型与工作机制</h4><p>RIP 封装在 <strong>UDP 520</strong> 中，按版本分为 RIPv1（广播 <code>255.255.255.255</code>、有类不带掩码）和 RIPv2（组播 <code>224.0.0.9</code>、支持子网掩码与认证）。RIP 仅有 <strong>2 种消息类型</strong>：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">消息类型</th><th scope=\"col\">Command 值</th><th scope=\"col\">主要作用与触发时机</th></tr></thead><tbody><tr><td><code>Request</code>（请求）</td><td class=\"nowrap\">1</td><td>路由器刚启动或需要刷新特定表项时发给邻居，请求对方返回全部或部分路由表</td></tr><tr><td><code>Response</code>（响应/更新）</td><td class=\"nowrap\">2</td><td>携带路由条目（目的网络、掩码、下一跳、跳数）；用于回复 Request、默认每 <strong>30 s</strong> 周期通告，以及链路变化时的<strong>触发更新</strong></td></tr></tbody></table><h4>更新规则、计时器与防环</h4><p>RIP 用跳数作为度量，15 跳是可达上限，<strong>16 表示不可达</strong>（因此只适用于小型网络）。路由器把邻居通告的距离加上本跳代价（+1），选择更优路线；来自现用下一跳的通告变差时也必须立刻更新。默认 180 s 未收到某条路由更新即置为不可达（超时），再经一段时间（如 60–120 s 垃圾回收计时）后彻底删除。</p><p>为缓解“坏消息传得慢”和计数到无穷问题，RIP 采用<strong>水平分割</strong>（不把从某接口学到的路由再通告回该接口）与<strong>毒性逆转</strong>（通告回原接口时直接标为 16 跳不可达），可有效抑制两节点短环。</p>"
     },
     {
       "id": "ospf",
       "title": "OSPF 链路状态路由",
-      "summary": "跟踪建立邻接、泛洪 LSA、同步拓扑和计算最短路径的过程。",
-      "keyTakeaway": "OSPF 传播的是链路状态信息，最短路径树由每台路由器独立计算。",
+      "summary": "掌握 OSPF 的 5 种报文类型、邻接建立、LSA 泛洪与 Dijkstra 最短路径计算。",
+      "keyTakeaway": "牢记 OSPF 直接封装在 IP（协议号 89）的 5 种报文：Hello 发现邻居、DD 换摘要、LSR 请求缺页、LSU 发完整 LSA、LSAck 做确认。",
       "example": "A 到 B 的直达成本为 10，经 C 的两条链路成本分别为 3 和 4，则 SPF 选择经 C 的总成本 7。",
-      "pitfall": "DR/BDR 是特定链路类型上的选举角色，与 Area 0 的边界路由器角色不同。",
-      "bodyHtml": "<h4>从 Hello 到链路状态数据库</h4><p>路由器通过 Hello 发现邻居和维护关系。在具备条件时建立邻接并交换数据库信息。LSA 描述链路、网络等状态，在相应范围可靠泛洪。邻接和数据库同步完成后，区域内路由器具有一致的拓扑视图。</p><h4>SPF、区域与选举</h4><p>每台路由器以自己为根运行 SPF 算法，从链路成本总和求到目的的路径。区域结构限制泛洪范围，骨干区域为 Area 0。广播网络上可选出 DR 和 BDR，减少邻接数量。端口速率与开销关系由实现配置，计算时使用给定度量。</p>"
+      "pitfall": "DR/BDR 是广播网上的选举角色，与 Area 0 区域边界路由器（ABR）不同；OSPF 不走 TCP，靠 LSAck 报文自行保障泛洪可靠性。",
+      "bodyHtml": "<h4>OSPF 的 5 种报文类型</h4><p>OSPF 直接封装在 <strong>IP 数据报（协议号 89）</strong>中，不依赖 TCP/UDP；常规组播地址为 <code>224.0.0.5</code>（所有 OSPF 路由器）和 <code>224.0.0.6</code>（DR/BDR）。全过程由 <strong>5 种报文</strong>协同完成（记忆链：<code>Hello 交朋友 → DD 报目录 → LSR 要缺页 → LSU 给全文 → LSAck 回确认</code>）：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">报文类型</th><th scope=\"col\">Type 值</th><th scope=\"col\">中文名称</th><th scope=\"col\">核心作用</th></tr></thead><tbody><tr><td><code>Hello</code></td><td class=\"nowrap\">1</td><td>问候报文</td><td>周期性发现并维持邻居关系（广播网默认 10 s 发一次、40 s 死亡），并在广播/NBMA 网络中选举 <strong>DR / BDR</strong></td></tr><tr><td><code>DD / DBD</code></td><td class=\"nowrap\">2</td><td>数据库描述报文</td><td>仅携带本地链路状态数据库（LSDB）中各条 LSA 的<strong>摘要目录</strong>，快速比对双方差异并协商主从</td></tr><tr><td><code>LSR</code></td><td class=\"nowrap\">3</td><td>链路状态请求报文</td><td>比对 DD 摘要后，向邻居请求本机缺少或版本过旧的完整 LSA 条目</td></tr><tr><td><code>LSU</code></td><td class=\"nowrap\">4</td><td>链路状态更新报文</td><td>真正携带一条或多条<strong>完整 LSA（链路状态通告）</strong>，用于回复 LSR 或拓扑变动时向区域内可靠泛洪</td></tr><tr><td><code>LSAck</code></td><td class=\"nowrap\">5</td><td>链路状态确认报文</td><td>对收到的 LSU 显式确认，弥补 OSPF 直接走 IP 无传输层重传的可靠性需求</td></tr></tbody></table><h4>LSDB 同步、SPF 计算与区域划分</h4><p>邻接建立并完成 LSDB 同步后，同一区域内所有路由器拥有完全一致的拓扑视图。每台路由器以自身为根独立运行 <strong>Dijkstra（SPF，最短路径优先）</strong>算法，按链路开销（Cost，通常与接口带宽成反比）累计最小值生成路由表。</p><p>大型网络按区域（Area）划分以限制 LSA 泛洪范围，所有非骨干区域需连接至骨干区域 <strong>Area 0</strong>。广播多址网络中通过选举 <strong>DR（指定路由器）</strong>和 <strong>BDR（备份指定路由器）</strong>减少全互联邻接数量，普通路由器（DROther）之间停留在 <code>2-Way</code> 状态属于正常现象。</p>"
     },
     {
       "id": "bgp",
       "title": "BGP 域间路由",
-      "summary": "解释 AS 路径、策略选路和相邻自治系统交换可达信息的方式。",
-      "keyTakeaway": "域间选路要区分前缀可达性、传播策略和 AS 路径防环。",
-      "example": "AS 65010 收到一条 AS_PATH 已包含 65010 的通告，可依据这一属性识别环路并拒绝该路径。",
-      "pitfall": "最短 AS 路径不等于最低物理延迟，且不能越过更高优先级的策略属性。",
-      "bodyHtml": "<h4>路径向量与防环</h4><p>BGP 在对等体之间交换前缀和路径属性，使用 TCP 179 建立会话。eBGP 连接不同 AS，iBGP 可在同一 AS 内分发 BGP 路由。AS_PATH 记录通告经过的自治系统，收到包含自身 AS 的路径通常拒收，可阻止 AS 级循环。</p><h4>成本与管理策略</h4><p>BGP 选择可受本地优先级、AS_PATH、下一跳和导入导出策略影响。域间最优路径可能先满足策略，再进行其他比较。邻居通过 UPDATE 宣告前缀和撤销失效路径。</p>"
+      "summary": "掌握 BGP 的 4 种基本消息类型，理解 AS_PATH 防环与基于策略的域间选路。",
+      "keyTakeaway": "BGP 基于 TCP 179，核心由 OPEN、UPDATE、KEEPALIVE、NOTIFICATION 四种消息驱动，靠 AS_PATH 防止自治系统级环路。",
+      "example": "AS 65010 收到一条 AS_PATH 已包含 65010 的 UPDATE 通告，可依据这一属性识别环路并拒绝该路径。",
+      "pitfall": "最短 AS 路径不等于最低物理延迟，且不能越过更高优先级的策略属性（如 LOCAL_PREF）；BGP 本身不周期重发整张路由表，靠 KEEPALIVE 维持会话、UPDATE 增量通告。",
+      "bodyHtml": "<h4>BGP 的 4 种基本消息（及路由刷新扩展）</h4><p>BGP 在对等体之间通过 <strong>TCP 179</strong> 建立会话（可靠传输交给 TCP，无需类似 OSPF 的确认报文）。会话建立、增量更新与保活依靠以下消息完成：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">消息类型</th><th scope=\"col\">Type 值</th><th scope=\"col\">中文名称</th><th scope=\"col\">核心作用</th></tr></thead><tbody><tr><td><code>OPEN</code></td><td class=\"nowrap\">1</td><td>打开报文</td><td>TCP 连接建立后发出的首条消息，用于协商 BGP 版本、本地 AS 号、保持时间（Hold Time）、Router ID 及能力参数</td></tr><tr><td><code>UPDATE</code></td><td class=\"nowrap\">2</td><td>更新报文</td><td>BGP 最核心报文，用于<strong>增量宣告</strong>新可达前缀及其路径属性（AS_PATH、NEXT_HOP 等），或<strong>撤销</strong>失效路由</td></tr><tr><td><code>NOTIFICATION</code></td><td class=\"nowrap\">3</td><td>通知/差错报文</td><td>检测到协议错误、参数不匹配或超时异常时发送错误码并<strong>立即断开</strong> BGP 会话</td></tr><tr><td><code>KEEPALIVE</code></td><td class=\"nowrap\">4</td><td>保活报文</td><td>仅 19 B 的轻量报文（默认每 60 s 发送、Hold Time 180 s），既用于确认收到的 OPEN，也持续验证邻居存活</td></tr><tr><td><code>ROUTE-REFRESH</code></td><td class=\"nowrap\">5（扩展）</td><td>路由刷新报文</td><td>RFC 2918 扩展：入向策略调整后请求对等体重新发送路由，无需断开重建 BGP 会话</td></tr></tbody></table><h4>路径向量、防环与策略选路</h4><p><strong>eBGP</strong> 连接不同自治系统（AS），<strong>iBGP</strong> 在同一 AS 内部传递外部路由。<code>AS_PATH</code> 记录一条路由依次经过的所有 AS 编号：边界路由器若收到包含自身 AS 号的通告即直接拒收，从根本上阻止 AS 级环路。</p><p>域间选路并非单纯看跳数，而是综合商业关系与管理策略依次比较<strong>本地优先级（LOCAL_PREF）</strong>、<code>AS_PATH</code> 长度、起源类型、多出口鉴别器（MED）等属性。</p>"
     },
     {
       "id": "ipv4-header",
       "title": "IPv4 首部与分片",
-      "summary": "读取字段单位，计算链路 MTU 下的片长、偏移和标志位。",
-      "keyTakeaway": "分片先减首部，再按 8 字节对齐，最后填写偏移和 MF。",
+      "summary": "掌握 IPv4 固定 20 B 首部全部字段位宽与功能，并通过完整三片手算填表彻底攻克 IP 分片（总长、MF 与 8 字节偏移单位）。",
+      "keyTakeaway": "IHL 单位 4 B、总长度单位 1 B、片偏移单位 8 B；分片时除末片外载荷必须是 8 B 整数倍，IPv4 校验和只校验首部，重组只在最终目的主机完成。",
       "example": "3000 B 的 IPv4 报文带 20 B 首部，经 MTU 1500 B 链路。数据分为 1480、1480、20 B 三片，偏移分别是 0、185、370。",
       "pitfall": "每片都另带一份首部，偏移按原数据位置计，不累计每片首部。",
-      "bodyHtml": "<h4>字段与长度</h4><p>IPv4 基本首部为 20 B，IHL 以 4 B 为单位，包含选项时相应增大。总长度含首部和数据；协议号指示上层载荷；TTL 限制逐跳寿命；首部校验和只覆盖 IPv4 首部。标识、DF、MF 和片偏移用于分片。</p><h4>分片与重组</h4><p>允许分片时，按每段链路 MTU 切分，每个片都带 IPv4 首部。除最终片外数据长度是 8 B 的整数倍，片偏移为该片数据起点距原数据起点的字节数除以 8。最后一片 MF=0，其余 MF=1，最终目的主机重组。DF=1 且超 MTU 时丢弃，可发送需分片的 ICMP 消息。</p>"
+      "bodyHtml": "<h4>IPv4 首部全部字段详解表</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">字段名</th><th scope=\"col\">位宽</th><th scope=\"col\">核心含义与高频考点</th></tr></thead><tbody><tr><td><code>Version</code>（版本）</td><td class=\"nowrap\">4 bit</td><td>固定为 <code>4</code>（IPv6 为 6）</td></tr><tr><td><code>IHL</code>（首部长度）</td><td class=\"nowrap\">4 bit</td><td><strong>单位为 4 B</strong>，取值 5–15 → 对应首部长 <strong>20–60 B</strong>（无选项时为 5，即 20 B）</td></tr><tr><td><code>DSCP / ECN</code>（服务类型）</td><td class=\"nowrap\">8 bit</td><td>旧称 TOS；现分 6 bit DSCP（QoS 差分服务）与 2 bit ECN（显式拥塞通知）</td></tr><tr><td><code>Total Length</code>（总长度）</td><td class=\"nowrap\">16 bit</td><td>首部 + 数据的总字节数，单位 <strong>1 B</strong>，最大 65535 B</td></tr><tr><td><code>Identification</code>（标识）</td><td class=\"nowrap\">16 bit</td><td>同一原始数据报切分出的所有分片携带<strong>完全相同的标识值</strong>，用于目的端重组</td></tr><tr><td><code>Flags</code>（标志）</td><td class=\"nowrap\">3 bit</td><td>最高位保留 0；<strong><code>DF</code>（Don't Fragment）</strong>=1 禁止分片；<strong><code>MF</code>（More Fragments）</strong>=1 表示后面还有分片，末片 <code>MF=0</code></td></tr><tr><td><code>Fragment Offset</code>（片偏移）</td><td class=\"nowrap\">13 bit</td><td><strong>单位为 8 B</strong>；表示该片载荷首字节在原始数据报载荷中的字节偏移量除以 8</td></tr><tr><td><code>TTL</code>（生存时间）</td><td class=\"nowrap\">8 bit</td><td>每经一台路由器减 1，减至 0 丢弃并回发 ICMP 超时，防止路由环路无限转发</td></tr><tr><td><code>Protocol</code>（协议号）</td><td class=\"nowrap\">8 bit</td><td>指明载荷归属：<code>1</code> ICMP、<code>2</code> IGMP、<code>6</code> TCP、<code>17</code> UDP、<code>89</code> OSPF</td></tr><tr><td><code>Header Checksum</code></td><td class=\"nowrap\">16 bit</td><td><strong>仅校验 IPv4 首部</strong>（不管数据载荷）；因 TTL 每跳变化，<strong>每台路由器都必须重新计算</strong></td></tr><tr><td><code>源 IP / 目的 IP</code></td><td class=\"nowrap\">各 32 bit</td><td>标识网络层通信双方接口地址；可选字段（0–40 B）后补齐至 4 B 整数倍</td></tr></tbody></table><h4>IPv4 分片手算实战（经典必考题型）</h4><p><strong>题目</strong>：一个总长 <strong>3000 B</strong> 的 IPv4 数据报（20 B 首部 + <strong>2980 B 载荷</strong>，标识 <code>ID = 12345</code>）需通过 <code>MTU = 1500 B</code> 的以太网链路，写出分片结果。</p><p><strong>步骤</strong>：① 每片可承载最大载荷须为 8 的整数倍：<code>⌊(1500 − 20) / 8⌋ × 8 = 1480 B</code>（恰好被 8 整除）；② 将 2980 B 载荷依次切为 <code>1480 B</code>、<code>1480 B</code>、<code>20 B</code> 三片；③ 每片各自加上 20 B IP 首部，并按原载荷起点除以 8 填入片偏移：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">分片序号</th><th scope=\"col\">标识 ID</th><th scope=\"col\">数据载荷长度</th><th scope=\"col\">本片总长度（含 20 B 头）</th><th scope=\"col\">DF / MF</th><th scope=\"col\">原载荷字节区间</th><th scope=\"col\">片偏移（÷ 8）</th></tr></thead><tbody><tr><td>第 1 片</td><td>12345</td><td class=\"nowrap\">1480 B</td><td class=\"nowrap\"><strong>1500 B</strong></td><td class=\"nowrap\">DF=0, <strong>MF=1</strong></td><td>0 – 1479</td><td class=\"nowrap\"><code>0 ÷ 8 = 0</code></td></tr><tr><td>第 2 片</td><td>12345</td><td class=\"nowrap\">1480 B</td><td class=\"nowrap\"><strong>1500 B</strong></td><td class=\"nowrap\">DF=0, <strong>MF=1</strong></td><td>1480 – 2959</td><td class=\"nowrap\"><code>1480 ÷ 8 = 185</code></td></tr><tr><td>第 3 片（末片）</td><td>12345</td><td class=\"nowrap\">20 B</td><td class=\"nowrap\"><strong>40 B</strong></td><td class=\"nowrap\">DF=0, <strong>MF=0</strong></td><td>2960 – 2979</td><td class=\"nowrap\"><code>2960 ÷ 8 = 370</code></td></tr></tbody></table><p><strong>注意</strong>：中途路由器只负责按需再分片，<strong>绝不重组</strong>；所有分片只在最终目的主机按相同 <code>ID</code> 和偏移量完成重组。若某片丢失，目的端重组超时后会丢弃整个数据报。</p>"
     },
     {
       "id": "icmp",
       "title": "ICMP、ping 与路径探测",
-      "summary": "从差错消息与查询消息理解网络层诊断能反映什么。",
-      "keyTakeaway": "RTT 反映往返行为；路径探测依赖逐跳 TTL 到期和相应的 ICMP 回报。",
+      "summary": "熟记 ICMP 常见报文类型（Type）与代码（Code）速查表、四种不发差错报告的例外，以及 ping 与 tracert/traceroute 诊断原理。",
+      "keyTakeaway": "ICMP 封装在 IP（协议号 1）；重点记住 Type 8/0（ping 回显）、Type 3（目的不可达）、Type 5（重定向）、Type 11（TTL 超时支撑路径探测）。",
       "example": "TTL=1 的探测在第一跳到期。TTL=2 时若第二跳返回超时，可由消息源地址识别它。",
       "pitfall": "没有 ICMP 回应并不能单独证明主机宕机，有些网络会限速或过滤诊断消息。",
-      "bodyHtml": "<h4>错误报告与回显</h4><p>ICMP 由 IP 承载，用于目的不可达、超时、参数问题、重定向等差错反馈，也支持回显请求和应答。反馈有发送条件，例如通常不会为另一个 ICMP 差错报文再次生成 ICMP 差错。</p><h4>路径探测</h4><p>ping 用 Echo Request / Echo Reply 测试网络层可达性并估算 RTT。路径探测逐次增大 TTL，利用各跳返回的 Time Exceeded 记录中间路由器。探测承载可用 ICMP、UDP 或 TCP，取决于工具实现。</p>"
+      "bodyHtml": "<h4>ICMP 常见报文 Type / Code 速查表</h4><p>ICMP（网际控制报文协议）直接封装在 IP 数据报中（<strong>IP 协议号 1</strong>），分为<strong>差错报告报文</strong>与<strong>查询/诊断报文</strong>两大类：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">Type 值</th><th scope=\"col\">报文名称</th><th scope=\"col\">常见 Code 与触发场景</th></tr></thead><tbody><tr><td class=\"nowrap\"><code>8 / 0</code></td><td>回显请求 / 回显应答</td><td>查询类报文：<code>ping</code> 发出 Type 8（Echo Request），对端回复 Type 0（Echo Reply）</td></tr><tr><td class=\"nowrap\"><code>3</code></td><td><strong>目的不可达</strong>（Destination Unreachable）</td><td><code>Code 0</code> 网络不可达、<code>Code 1</code> 主机不可达、<code>Code 2</code> 协议不可达、<code>Code 3</code> <strong>端口不可达</strong>（UDP 目标端口未监听）、<code>Code 4</code> <strong>需要分片但 DF=1</strong>（支撑路径 MTU 发现 PMTUD）</td></tr><tr><td class=\"nowrap\"><code>5</code></td><td>重定向（Redirect）</td><td>路由器通知同网段主机：“到该目的另有更优的同网段网关”，引导主机更新路由缓存</td></tr><tr><td class=\"nowrap\"><code>11</code></td><td><strong>超时</strong>（Time Exceeded）</td><td><code>Code 0</code> <strong>TTL 减至 0</strong>（防环及 <code>tracert</code> 核心原理）；<code>Code 1</code> 目的端分片重组超时</td></tr><tr><td class=\"nowrap\"><code>12</code></td><td>参数问题</td><td>IP 首部字段取值非法或必选选项缺失</td></tr></tbody></table><h4>不发送 ICMP 差错报告的四种情形（防风暴原则）</h4><p>为避免差错报文引发链式广播风暴，协议规定遇到以下报文出错时<strong>不发送 ICMP 差错报告</strong>：① ICMP 差错报告报文自身；② 除第 1 片之外的后续 IP 分片；③ 目的地址为组播或广播的 IP 数据报；④ 源地址为特殊地址（如 <code>0.0.0.0</code> 或 <code>127.0.0.0/8</code>）的数据报。</p><h4>ping 与 tracert / traceroute 诊断排查</h4><ul><li><strong><code>ping</code> 排障顺序</strong>：依次 <code>ping 127.0.0.1</code>（验本机协议栈）→ <code>ping 本机 IP</code>（验网卡驱动）→ <code>ping 默认网关</code>（验本地局域网与 ARP）→ <code>ping 远端公网 IP</code>（验路由与 NAT）→ <code>ping 域名</code>（验 DNS 解析）。</li><li><strong>路径探测差异</strong>：Windows 的 <code>tracert</code> 逐次发出 <code>TTL = 1, 2, 3…</code> 的 ICMP Echo 请求，沿途路由器回复 <code>Type 11 Code 0</code>（超时），到达终点收到 <code>Type 0</code> 终止；Linux/macOS 的 <code>traceroute</code> 默认发出目的为高位未用 UDP 端口的探测包，到达终点时由目标主机回复 <code>Type 3 Code 3</code>（端口不可达）终止。</li></ul>"
     },
     {
       "id": "nat-vpn",
       "title": "私有地址、VPN 与 NAT",
-      "summary": "区分私有网段、隧道承载以及统一出口的地址和端口映射。",
-      "keyTakeaway": "VPN 描述跨网络承载，NAT 描述首部地址转换，NAPT 还利用端口区分连接。",
+      "summary": "对比静态 NAT、动态 NAT 与 NAPT（PAT/Easy IP），系统梳理二层/三层/应用层 VPN 协议栈（L2TP、GRE、IPsec AH/ESP 与两种模式、SSL VPN）。",
+      "keyTakeaway": "NAPT 通过“IP + 端口”映射让海量内网共享单公网 IP；IPsec 中 AH 只认证不加密、ESP 既加密又认证，传输模式保载荷、隧道模式封装整包用于网关间 VPN。",
       "example": "两台主机都从源端口 51000 访问外部服务器，网关可分别映射为公网端口 61001 与 61002。",
       "pitfall": "172.16.0.0/12 只覆盖第二八位组 16–31，并非整个 172.0.0.0/8。",
-      "bodyHtml": "<h4>私有地址和隧道</h4><p>IPv4 私有地址范围是 10.0.0.0/8、172.16.0.0/12、192.168.0.0/16。私有网络经公共网络连接时，可通过 VPN 将内部报文封装在外层报文中，让公共网络通过外层地址转发。具体的隧道协议可提供认证及保密能力。</p><h4>地址与端口转换</h4><p>NAT 修改通过边界的地址并更新相关校验。NAPT 用地址和端口对来自多台内部主机的连接建立映射，让它们共享一个或多个公网地址。返回流量按映射送回原连接；新建入站访问需要具备可用的静态映射或对应配置。</p>"
+      "bodyHtml": "<h4>三种 NAT 地址转换模式对比</h4><p>IPv4 私有网段（<code>10.0.0.0/8</code>、<code>172.16.0.0/12</code>、<code>192.168.0.0/16</code>）不能在公网直接路由，需在出口网关通过 NAT 转换为公网 IP：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">NAT 类型</th><th scope=\"col\">映射关系</th><th scope=\"col\">核心特点与适用场景</th></tr></thead><tbody><tr><td><code>静态 NAT</code></td><td>内网 IP ↔ 公网 IP（<strong>1 对 1 固定</strong>）</td><td>不节省公网 IP，支持外网主动访问内网，常用于 DMZ 对外发布 Web/邮件服务器（华为称 <code>nat server</code> 可精确到端口映射）</td></tr><tr><td><code>动态 NAT</code></td><td>内网池 ↔ 公网池（多对多轮换）</td><td>从公网地址池临时借用，同一时刻并发主机数不能超过公网 IP 数</td></tr><tr><td><code>NAPT / PAT / Easy IP</code></td><td>内网 IP:端口 ↔ 公网 IP:端口（<strong>多对一</strong>）</td><td><strong>同时转换 IP 与传输层端口号</strong>，成百上千台内网终端共享 1 个公网出口 IP，绝对主流</td></tr></tbody></table><h4>常见 VPN 隧道协议分层对比（高频考点）</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">VPN 协议</th><th scope=\"col\">工作层次 / 端口</th><th scope=\"col\">封装特点与适用场景</th></tr></thead><tbody><tr><td><code>PPTP</code></td><td>L2（TCP 1723 + GRE）</td><td>早期点对点隧道协议，加密强度偏弱，逐步淘汰</td></tr><tr><td><code>L2TP</code></td><td>L2（<strong>UDP 1701</strong>）</td><td>封装格式 <code>外层 IP + UDP + L2TP + PPP + 内层 IP</code>；本身不加密，工程上常组成 <strong>L2TP over IPsec</strong></td></tr><tr><td><code>GRE</code></td><td>L3（IP 协议号 <code>47</code>）</td><td>通用路由封装，<strong>支持承载组播与 OSPF/RIP 动态路由</strong>，但不加密，常组合为 <strong>GRE over IPsec</strong></td></tr><tr><td><code>IPsec VPN</code></td><td>L3（ESP <code>50</code> / AH <code>51</code>，IKE <code>UDP 500/4500</code>）</td><td>企业分支到总部的<strong>站点间（Site-to-Site）VPN</strong> 标准框架，透明保护所有上层 IP 业务</td></tr><tr><td><code>SSL / TLS VPN</code></td><td>应用/传输层（<strong>TCP 443</strong>）</td><td>基于 HTTPS，浏览器或轻量客户端即可接入，<strong>极易穿透 NAT 与防火墙</strong>，移动远程办公首选</td></tr></tbody></table><h4>IPsec 核心四要素精讲</h4><ul><li><strong>AH（认证头，IP 51）vs ESP（封装安全载荷，IP 50）</strong>：AH 提供数据源认证、完整性校验与防重放，但<strong>不加密</strong>（且保护外层 IP 头，无法直接穿越 NAT）；<strong>ESP 同时提供机密性加密与完整性认证</strong>，且支持 UDP 4500 封装实现 <strong>NAT-T（NAT 穿越）</strong>，工程最常用。</li><li><strong>传输模式（Transport）vs 隧道模式（Tunnel）</strong>：<strong>传输模式</strong>保留原 IP 首部、仅对 IP 载荷（TCP/UDP）加密认证，开销小，用于端到端主机通信；<strong>隧道模式</strong>将整个原始 IP 包加密封装并加上新的公网外层 IP 首部，隐藏内网真实 IP 拓扑，用于<strong>网关到网关的站点间 VPN</strong>。</li><li><strong>安全关联（SA）与 IKE</strong>：SA 是单向安全策略合同，由三元组 <strong><code>&lt;SPI 安全参数索引, 目的 IP, 安全协议 AH/ESP&gt;</code></strong> 唯一标识；<strong>IKE（因特网密钥交换，UDP 500）</strong>负责自动化双向身份认证与会话密钥协商。</li></ul>"
     }
   ],
   "mindmap": [
@@ -135,20 +135,20 @@
       "target": "network-services",
       "children": [
         {
-          "label": "网络层概述与两类服务",
+          "label": "网络层概述、服务与常见协议",
           "target": "network-services",
           "children": [
             {
-              "label": "路由选择建立转发表",
+              "label": "路由选择建立转发表，转发查表走下一跳",
               "target": "network-services",
               "highlight": true
             },
             {
-              "label": "虚电路先建路径",
+              "label": "虚电路先建状态，IP 数据报无连接转发",
               "target": "network-services"
             },
             {
-              "label": "IP 数据报逐个转发",
+              "label": "网络层协议无端口：靠 IP 协议号（ICMP 1 / IGMP 2 / OSPF 89 / IPsec 50·51）与 EtherType 区分",
               "target": "network-services"
             }
           ]
@@ -158,16 +158,16 @@
           "target": "ipv4-classes",
           "children": [
             {
-              "label": "IPv4 为 32 bit",
+              "label": "A(1–126)/B(128–191)/C(192–223)/D(组播)/E 与特殊地址（127 回环 / 169.254 APIPA / 私有）",
               "target": "ipv4-classes",
               "highlight": true
             },
             {
-              "label": "A/B/C 历史默认前缀",
+              "label": "IPv6 128 位压缩（:: 至多一次）、40 B 首部、前缀（2000::/3、FE80::/10、FF00::/8）",
               "target": "ipv4-classes"
             },
             {
-              "label": "网络号、广播与回环",
+              "label": "IPv4 → IPv6 三大过渡技术：双栈、隧道（6to4/ISATAP）、翻译（NAT64）",
               "target": "ipv4-classes"
             }
           ]
@@ -177,16 +177,16 @@
           "target": "subnet",
           "children": [
             {
-              "label": "IP 与掩码按位与",
+              "label": "常用掩码 /24–/30 块长（2^h）与可用主机数（2^h − 2）速查",
               "target": "subnet",
               "highlight": true
             },
             {
-              "label": "块长 2^h",
+              "label": "四步秒算子网：算块长 → 定网络号 → 求广播地址 → 写主机范围",
               "target": "subnet"
             },
             {
-              "label": "网络号与广播地址",
+              "label": "点对点 /30（2 可用）、/31 与主机路由 /32",
               "target": "subnet"
             }
           ]
@@ -196,16 +196,16 @@
           "target": "cidr",
           "children": [
             {
-              "label": "CIDR 前缀与地址块",
+              "label": "路由聚合手算：展开变化字节取公共前缀，需满足连续、2^k 个与边界对齐",
               "target": "cidr",
               "highlight": true
             },
             {
-              "label": "聚合的连续和对齐条件",
+              "label": "最长前缀匹配原则：同时命中多条路由时掩码最长者绝对优先",
               "target": "cidr"
             },
             {
-              "label": "最长前缀与 /0",
+              "label": "默认路由 0.0.0.0/0 优先级最低作兜底",
               "target": "cidr"
             }
           ]
@@ -215,16 +215,16 @@
           "target": "address-plan",
           "children": [
             {
-              "label": "容量倒序分配",
+              "label": "VLSM 规划四步：容量倒序（含网关）→ 选最小 2^h−2 → 边界对齐 → 查重叠",
               "target": "address-plan",
               "highlight": true
             },
             {
-              "label": "前缀边界和网关占用",
+              "label": "典型 C 类混合拆分实战（/25 + /26 + /27 + 多个 /30）",
               "target": "address-plan"
             },
             {
-              "label": "连续地址便于汇总",
+              "label": "连续紧凑划分便于上级路由汇总与扩容预留",
               "target": "address-plan"
             }
           ]
@@ -240,16 +240,16 @@
           "target": "forwarding",
           "children": [
             {
-              "label": "本地直连或默认网关",
+              "label": "路由器转发五步：拆帧 → 减 TTL 重算校验 → 最长前缀查表 → 重封 L2",
               "target": "forwarding",
               "highlight": true
             },
             {
-              "label": "解封装、TTL、查表、重封装",
+              "label": "管理距离/优先级（越小越优）：华为 OSPF 10 / 静态 60 vs 思科静态 1 / OSPF 110",
               "target": "forwarding"
             },
             {
-              "label": "L2 逐跳变化",
+              "label": "高可用技术：VRRP 虚拟网关冗余（224.0.0.18）与 BFD 毫秒级检测",
               "target": "forwarding"
             }
           ]
@@ -259,16 +259,16 @@
           "target": "static-routing",
           "children": [
             {
-              "label": "手工下一跳和出接口",
+              "label": "静态明细路由、缺省路由（/0）与主机路由（/32）",
               "target": "static-routing",
               "highlight": true
             },
             {
-              "label": "/0 与 /32",
+              "label": "浮动静态路由（调大优先级作热备）与黑洞路由（Null0 防汇总环路）",
               "target": "static-routing"
             },
             {
-              "label": "错指下一跳和汇总空洞",
+              "label": "检查双向回程路径，广播网优先指定下一跳 IP",
               "target": "static-routing"
             }
           ]
@@ -278,16 +278,16 @@
           "target": "routing-scope",
           "children": [
             {
-              "label": "AS 是管理与策略边界",
+              "label": "AS 边界、IGP（RIP/OSPF/IS-IS）vs EGP（BGP）与三大算法对比",
               "target": "routing-scope",
               "highlight": true
             },
             {
-              "label": "IGP 与域间路由",
+              "label": "MPLS 2.5 层 32 位标签头（20b Label / 3b EXP / 1b S / 8b TTL）",
               "target": "routing-scope"
             },
             {
-              "label": "距离向量和链路状态",
+              "label": "MPLS 角色（CE/PE-LER/P-LSR）、FEC、LSP 与倒数第二跳弹出 PHP",
               "target": "routing-scope"
             }
           ]
@@ -297,12 +297,12 @@
           "target": "rip",
           "children": [
             {
-              "label": "15 可达、16 不可达",
+              "label": "2 种消息（UDP 520）：Request 请求 / Response 更新（30 s 周期）",
               "target": "rip",
               "highlight": true
             },
             {
-              "label": "从邻居报告加一跳",
+              "label": "15 跳可达、16 不可达，邻居报告加一跳",
               "target": "rip"
             },
             {
@@ -316,16 +316,16 @@
           "target": "ospf",
           "children": [
             {
-              "label": "Hello、邻接、LSA 和 LSDB",
+              "label": "5 种报文（IP 89）：Hello、DD、LSR、LSU、LSAck",
               "target": "ospf",
               "highlight": true
             },
             {
-              "label": "Dijkstra 按成本计算",
+              "label": "LSDB 同步与 Dijkstra（SPF）按成本计算",
               "target": "ospf"
             },
             {
-              "label": "Area 0 与 DR/BDR",
+              "label": "Area 0 骨干区域与 DR/BDR 选举",
               "target": "ospf"
             }
           ]
@@ -335,16 +335,16 @@
           "target": "bgp",
           "children": [
             {
-              "label": "eBGP、iBGP 与 TCP 179",
+              "label": "4 种基本消息（TCP 179）：OPEN、UPDATE、KEEPALIVE、NOTIFICATION（+ ROUTE-REFRESH）",
               "target": "bgp",
               "highlight": true
             },
             {
-              "label": "AS_PATH 防环",
+              "label": "eBGP / iBGP 与 AS_PATH 防环",
               "target": "bgp"
             },
             {
-              "label": "路由选择由策略约束",
+              "label": "基于策略属性（LOCAL_PREF、MED 等）选路",
               "target": "bgp"
             }
           ]
@@ -360,16 +360,16 @@
           "target": "ipv4-header",
           "children": [
             {
-              "label": "IHL 以 4 B 为单位",
+              "label": "字段单位：IHL ×4 B、总长度 ×1 B、片偏移 ×8 B；校验和仅保首部",
               "target": "ipv4-header",
               "highlight": true
             },
             {
-              "label": "DF/MF 和片标识",
+              "label": "分片三字段（ID / DF·MF / 片偏移）与 3000 B 三片完整手算",
               "target": "ipv4-header"
             },
             {
-              "label": "片偏移以 8 B 为单位",
+              "label": "中途路由器只分片不重组，重组仅在最终目的主机进行",
               "target": "ipv4-header"
             }
           ]
@@ -379,16 +379,16 @@
           "target": "icmp",
           "children": [
             {
-              "label": "ICMP 差错与查询",
+              "label": "常见 Type：8/0 回显、3 目的不可达（Code 3 端口/Code 4 DF 需分片）、5 重定向、11 超时",
               "target": "icmp",
               "highlight": true
             },
             {
-              "label": "ping 测往返",
+              "label": "不发 ICMP 差错的 4 种防风暴例外（ICMP 错包、非首片、组广播、特殊源）",
               "target": "icmp"
             },
             {
-              "label": "逐次递增 TTL 探测路径",
+              "label": "ping 逐层排障与 tracert(ICMP) / traceroute(UDP) 原理对比",
               "target": "icmp"
             }
           ]
@@ -398,16 +398,16 @@
           "target": "nat-vpn",
           "children": [
             {
-              "label": "三段私有地址",
+              "label": "静态 NAT（1:1）、动态 NAT 与 NAPT/PAT/Easy IP（端口复用多对一）",
               "target": "nat-vpn",
               "highlight": true
             },
             {
-              "label": "VPN 内外层首部",
+              "label": "VPN 分层：L2TP（UDP 1701）、GRE（IP 47）、IPsec VPN、SSL VPN（TCP 443）",
               "target": "nat-vpn"
             },
             {
-              "label": "NAPT 双向映射",
+              "label": "IPsec 核心：AH(认证) vs ESP(加密+认证)、传输 vs 隧道模式、SA 三元组与 IKE",
               "target": "nat-vpn"
             }
           ]
@@ -504,12 +504,12 @@
             "fields": [
               {
                 "label": "网络 8 位",
-                "weight": 1.0,
+                "weight": 1,
                 "emphasis": true
               },
               {
                 "label": "主机 24 位",
-                "weight": 3.0
+                "weight": 3
               }
             ]
           },
@@ -518,12 +518,12 @@
             "fields": [
               {
                 "label": "网络 16 位",
-                "weight": 2.0,
+                "weight": 2,
                 "emphasis": true
               },
               {
                 "label": "主机 16 位",
-                "weight": 2.0
+                "weight": 2
               }
             ]
           },
@@ -532,12 +532,12 @@
             "fields": [
               {
                 "label": "网络 24 位",
-                "weight": 3.0,
+                "weight": 3,
                 "emphasis": true
               },
               {
                 "label": "主机 8 位",
-                "weight": 1.0
+                "weight": 1
               }
             ]
           }
@@ -558,12 +558,12 @@
             "fields": [
               {
                 "label": "001",
-                "weight": 3.0,
+                "weight": 3,
                 "emphasis": true
               },
               {
                 "label": "01101",
-                "weight": 5.0
+                "weight": 5
               }
             ]
           },
@@ -572,12 +572,12 @@
             "fields": [
               {
                 "label": "111",
-                "weight": 3.0,
+                "weight": 3,
                 "emphasis": true
               },
               {
                 "label": "00000",
-                "weight": 5.0
+                "weight": 5
               }
             ]
           },
@@ -586,12 +586,12 @@
             "fields": [
               {
                 "label": "001",
-                "weight": 3.0,
+                "weight": 3,
                 "emphasis": true
               },
               {
                 "label": "00000",
-                "weight": 5.0
+                "weight": 5
               }
             ]
           },
@@ -600,12 +600,12 @@
             "fields": [
               {
                 "label": "001",
-                "weight": 3.0,
+                "weight": 3,
                 "emphasis": true
               },
               {
                 "label": "11111",
-                "weight": 5.0
+                "weight": 5
               }
             ]
           }
@@ -654,12 +654,12 @@
             "fields": [
               {
                 "label": "0000000",
-                "weight": 7.0,
+                "weight": 7,
                 "emphasis": true
               },
               {
                 "label": "0",
-                "weight": 1.0
+                "weight": 1
               }
             ]
           },
@@ -668,12 +668,12 @@
             "fields": [
               {
                 "label": "0000000",
-                "weight": 7.0,
+                "weight": 7,
                 "emphasis": true
               },
               {
                 "label": "1",
-                "weight": 1.0
+                "weight": 1
               }
             ]
           },
@@ -682,12 +682,12 @@
             "fields": [
               {
                 "label": "共同前缀",
-                "weight": 7.0,
+                "weight": 7,
                 "emphasis": true
               },
               {
                 "label": "可变",
-                "weight": 1.0
+                "weight": 1
               }
             ]
           }
@@ -708,22 +708,22 @@
             "fields": [
               {
                 "label": ".0/25",
-                "weight": 6.0,
+                "weight": 6,
                 "emphasis": true
               },
               {
                 "label": ".128/27",
-                "weight": 3.0,
+                "weight": 3,
                 "emphasis": true
               },
               {
                 "label": ".160/28",
-                "weight": 3.0,
+                "weight": 3,
                 "emphasis": true
               },
               {
                 "label": "保留",
-                "weight": 4.0
+                "weight": 4
               }
             ]
           },
@@ -732,19 +732,19 @@
             "fields": [
               {
                 "label": "126 可用",
-                "weight": 6.0
+                "weight": 6
               },
               {
                 "label": "30 可用",
-                "weight": 3.0
+                "weight": 3
               },
               {
                 "label": "14 可用",
-                "weight": 3.0
+                "weight": 3
               },
               {
                 "label": "剩余 80 地址",
-                "weight": 4.0
+                "weight": 4
               }
             ]
           }
@@ -1109,19 +1109,19 @@
             "fields": [
               {
                 "label": "版本",
-                "weight": 4.0
+                "weight": 4
               },
               {
                 "label": "IHL",
-                "weight": 4.0
+                "weight": 4
               },
               {
                 "label": "DS 字段",
-                "weight": 8.0
+                "weight": 8
               },
               {
                 "label": "总长度",
-                "weight": 16.0
+                "weight": 16
               }
             ]
           },
@@ -1130,15 +1130,15 @@
             "fields": [
               {
                 "label": "标识",
-                "weight": 16.0
+                "weight": 16
               },
               {
                 "label": "标志",
-                "weight": 3.0
+                "weight": 3
               },
               {
                 "label": "片偏移",
-                "weight": 13.0
+                "weight": 13
               }
             ]
           },
@@ -1147,15 +1147,15 @@
             "fields": [
               {
                 "label": "TTL",
-                "weight": 8.0
+                "weight": 8
               },
               {
                 "label": "协议",
-                "weight": 8.0
+                "weight": 8
               },
               {
                 "label": "首部校验和",
-                "weight": 16.0
+                "weight": 16
               }
             ]
           },
@@ -1164,7 +1164,7 @@
             "fields": [
               {
                 "label": "源 IPv4 地址",
-                "weight": 32.0
+                "weight": 32
               }
             ]
           },
@@ -1173,7 +1173,7 @@
             "fields": [
               {
                 "label": "目的 IPv4 地址",
-                "weight": 32.0
+                "weight": 32
               }
             ]
           },
@@ -1182,7 +1182,7 @@
             "fields": [
               {
                 "label": "可选字段与填充",
-                "weight": 32.0
+                "weight": 32
               }
             ]
           }
@@ -1203,16 +1203,16 @@
             "fields": [
               {
                 "label": "20 B 首部",
-                "weight": 1.0
+                "weight": 1
               },
               {
                 "label": "1480 B 数据",
-                "weight": 3.0,
+                "weight": 3,
                 "emphasis": true
               },
               {
                 "label": "MF=1，偏移 0",
-                "weight": 2.0
+                "weight": 2
               }
             ]
           },
@@ -1221,16 +1221,16 @@
             "fields": [
               {
                 "label": "20 B 首部",
-                "weight": 1.0
+                "weight": 1
               },
               {
                 "label": "1480 B 数据",
-                "weight": 3.0,
+                "weight": 3,
                 "emphasis": true
               },
               {
                 "label": "MF=1，偏移 185",
-                "weight": 2.0
+                "weight": 2
               }
             ]
           },
@@ -1239,15 +1239,15 @@
             "fields": [
               {
                 "label": "20 B 首部",
-                "weight": 1.0
+                "weight": 1
               },
               {
                 "label": "20 B 数据",
-                "weight": 3.0
+                "weight": 3
               },
               {
                 "label": "MF=0，偏移 370",
-                "weight": 2.0,
+                "weight": 2,
                 "emphasis": true
               }
             ]
@@ -1348,16 +1348,16 @@
             "fields": [
               {
                 "label": "10.0.0.2:51000",
-                "weight": 1.0
+                "weight": 1
               },
               {
                 "label": "203.0.113.7:61001",
-                "weight": 1.0,
+                "weight": 1,
                 "emphasis": true
               },
               {
                 "label": "服务器:443",
-                "weight": 1.0
+                "weight": 1
               }
             ]
           },
@@ -1366,16 +1366,16 @@
             "fields": [
               {
                 "label": "10.0.0.3:51000",
-                "weight": 1.0
+                "weight": 1
               },
               {
                 "label": "203.0.113.7:61002",
-                "weight": 1.0,
+                "weight": 1,
                 "emphasis": true
               },
               {
                 "label": "服务器:443",
-                "weight": 1.0
+                "weight": 1
               }
             ]
           }
@@ -1396,11 +1396,11 @@
             "fields": [
               {
                 "label": "内层 IP 首部",
-                "weight": 2.0
+                "weight": 2
               },
               {
                 "label": "应用载荷",
-                "weight": 3.0
+                "weight": 3
               }
             ]
           },
@@ -1409,7 +1409,7 @@
             "fields": [
               {
                 "label": "外层 IP 首部",
-                "weight": 2.0,
+                "weight": 2,
                 "emphasis": true
               },
               {
@@ -1418,11 +1418,11 @@
               },
               {
                 "label": "内层 IP 首部",
-                "weight": 2.0
+                "weight": 2
               },
               {
                 "label": "应用载荷",
-                "weight": 3.0
+                "weight": 3
               }
             ]
           },
@@ -1431,11 +1431,11 @@
             "fields": [
               {
                 "label": "内层 IP 首部",
-                "weight": 2.0
+                "weight": 2
               },
               {
                 "label": "应用载荷",
-                "weight": 3.0
+                "weight": 3
               }
             ]
           }

@@ -5,65 +5,65 @@
     {
       "id": "internet",
       "title": "因特网的组成与标准化",
-      "summary": "从两个相连的结点出发，理解网络、互联网和全球因特网之间的关系。",
-      "keyTakeaway": "区分网络、互连网与因特网，理解 ISP、端系统和路由器各自的职责。",
+      "summary": "从网络、互连网与因特网的概念出发，理解边缘与核心分工、ISP 层级、通信/资源子网以及国际标准化组织。",
+      "keyTakeaway": "区分网络/互连网/因特网、边缘部分（端系统）与核心部分（路由器），记住 IEEE、IETF（RFC）、ISO、ITU-T、ICANN 的职责分工。",
       "example": "家中主机访问校内网站时，经接入网络和运营商网络将分组送到学校边缘，再由校内网络交付服务器。",
       "pitfall": "“某协议有 RFC 编号”不足以判断它的标准状态。",
-      "bodyHtml": "<h4>从链路到全球互联</h4><p>结点可以是主机、交换机或路由器，链路把结点相连。一个网络中的计算机通过本网络通信，路由器可以把多个网络连成互连网。使用通用协议族互联的全球公共网络称为因特网（Internet），也称互联网。</p><p>早期 ARPANET 从单一分组交换网发展到通过 TCP/IP 互联多个网络。随后出现三级接入结构，再演进为多层 ISP、网络互联点与内容网络共同组成的互联体系。用户经接入 ISP 接入，网络之间可经互联点交换流量。</p><h4>边缘部分与核心部分</h4><p>边缘部分包含终端系统，负责运行应用和发起通信。核心部分由路由器和互连链路构成，负责为分组选择路径并逐跳转发。两台主机的应用逻辑上直接对话，数据在物理上经过多个中间网络。</p><p>因特网标准化工作由 IETF 等组织推动。Internet-Draft 是有时效的草案，RFC 是公开技术文档的编号系列。并非所有 RFC 都是标准，有些用于说明最佳实践、历史信息或实验方案。</p>"
+      "bodyHtml": "<h4>从网络、互连网到因特网</h4><p>结点可以是主机、交换机或路由器，链路把结点相连。若干计算机通过链路和交换设备连在一起构成<strong>网络</strong>；通过路由器把多个网络互连起来构成<strong>互连网（internet）</strong>；使用 TCP/IP 协议族互联而成的全球公共网络称为<strong>因特网（Internet）</strong>，也称互联网。</p><p>因特网从早期 ARPANET 演进到如今的<strong>多层 ISP（互联网服务提供商）</strong>结构：顶层主干 ISP 彼此对等互联，地区 ISP 与接入 ISP 逐级提供接入服务，不同网络之间通过 <strong>IXP（互联网交换点）</strong>直接交换跨网流量，配合内容分发网络（CDN）将热点内容推近用户边缘。</p><h4>边缘部分、核心部分与两类子网</h4><ul><li><strong>边缘部分（端系统）</strong>：由连接在因特网上的主机与终端组成，直接运行应用程序，通信方式主要分为客户/服务器（C/S）与对等（P2P）两类。</li><li><strong>核心部分</strong>：由大量路由器与高速链路构成，负责通过分组交换为边缘部分提供连通性和逐跳转发服务。</li><li><strong>通信子网 vs 资源子网</strong>：早期架构将负责数据传输的物理层、数据链路层和网络层设备统称为<strong>通信子网</strong>，将运行应用并共享软硬件资源的主机和终端称为<strong>资源子网</strong>。</li></ul><h4>常见国际网络标准化组织速查</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">组织简称</th><th scope=\"col\">名称与定位</th><th scope=\"col\">代表标准与关键职责</th></tr></thead><tbody><tr><td><code>ISO</code></td><td>国际标准化组织</td><td>制定 <strong>OSI 七层参考模型</strong>、HDLC 等基础标准</td></tr><tr><td><code>IEEE</code></td><td>电气电子工程师学会</td><td>制定 <strong>IEEE 802 系列</strong>局域网/城域网标准（802.3 以太网、802.11 Wi-Fi 等）</td></tr><tr><td><code>IETF</code></td><td>因特网工程任务组</td><td>负责因特网协议制定，文档以 <strong>RFC</strong> 编号发布（<code>Internet-Draft</code> 为有效期 6 个月的草案；并非所有 RFC 都是正式标准，还有实验性、信息性和最佳实践类）</td></tr><tr><td><code>ITU-T</code></td><td>国际电信联盟电信标准部门</td><td>制定电信与广域网标准（如 X.25、ISDN、SDH/G.984 GPON、H.264）</td></tr><tr><td><code>ICANN / IANA</code></td><td>互联网名称与数字地址分配机构</td><td>统筹管理全球顶级域名（DNS 根区）、公网 IP 地址块分配及 TCP/UDP 端口号注册</td></tr></tbody></table>"
     },
     {
       "id": "switching",
       "title": "电路交换、报文交换和分组交换",
-      "summary": "比较资源预留、转发粒度和存储转发带来的差异。",
-      "keyTakeaway": "电路交换先预约资源，报文交换以整份报文为单位，分组交换利用分段流水线。",
+      "summary": "全面比较电路交换、报文交换与分组交换（数据报/虚电路），掌握流水线传输时间计算公式与信元交换要点。",
+      "keyTakeaway": "电路交换先建链独占资源，分组交换分段存储转发形成流水线；流水线核心耗时为 (p + h − 1) × T + 总传播时延。",
       "example": "3 个分组经过 2 段等速链路，每帧发送时间 1 ms。忽略其余时延时，第 4 ms 发完所有分组。",
       "pitfall": "分组并非越小越好。分段越细，累计首部字节占比越高。",
-      "bodyHtml": "<h4>电路交换</h4><p>通信前建立端到端电路，通话期间持续占用预留资源，通信后释放。已建立连接后转发路径确定、排队变化小。应用间歇发送数据时，空闲电路资源仍被占用。</p><h4>存储转发与流水线</h4><p>报文交换让中间结点完整接收整个报文后再转发。分组交换先把报文分段，为每段加首部。路由器按分组存储转发，后一分组在进入第一段链路时，前一分组可同时走下一段。分组首部、排队、乱序和丢失都需要计入实际代价。</p><p>若报文分为 p 个等长分组，经过 h 条同速链路，忽略首部、处理、传播和排队，每个分组发送时间为 T，则完成时间为 (p + h − 1) × T。第一个分组先走完整 h 跳，其余分组每隔 T 到达。</p>"
+      "bodyHtml": "<h4>三种交换方式核心对比</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">交换方式</th><th scope=\"col\">工作流程与资源占用</th><th scope=\"col\">主要优点</th><th scope=\"col\">主要缺点与适用场景</th></tr></thead><tbody><tr><td><code>电路交换</code></td><td><strong>建立连接 → 通话占用 → 释放连接</strong>；通信期间独占物理通路与带宽</td><td>建链后路径固定、传输时延小且无抖动、数据有序到达</td><td>建链耗时长、突发数据信道利用率低、单点链路故障即断话；适合传统语音专线</td></tr><tr><td><code>报文交换</code></td><td>无需建链，整份报文附带目的地址在中间结点<strong>存储—转发</strong></td><td>动态分配线路、利用率高、支持多目标与速率转换</td><td>报文长度不限导致转发时延大、对结点缓存要求高、出错需重传整份报文</td></tr><tr><td><code>分组交换</code></td><td>将报文切分为较短的固定上限<strong>分组（Packet）</strong>，各加首部后存储转发；分为无连接<strong>数据报</strong>与面向连接<strong>虚电路</strong></td><td><strong>流水线并行转发</strong>时延大幅降低、线路共享利用率高、出错只重传单个分组、健壮性强</td><td>存在分组首部额外开销、排队抖动，数据报模式下可能乱序或丢失；现代因特网核心机制</td></tr></tbody></table><h4>分组交换中的两种模式与信元交换</h4><ul><li><strong>数据报方式（如 IP）</strong>：每个分组携带完整目的地址，路由器独立选路，同一报文的多个分组可能走不同路径而乱序到达。</li><li><strong>虚电路方式（如 X.25、帧中继、MPLS LSP）</strong>：发送前沿途建立逻辑虚电路并分配虚电路号，分组按固定路径有序转发，但物理链路仍由多条虚电路统计复用。</li><li><strong>信元交换（ATM）</strong>：特殊的固定长度分组交换，每个信元固定 <strong>53 B</strong>（5 B 首部 + 48 B 载荷），便于硬件定长高速交换。</li></ul><h4>传输时间对比公式与例题</h4><ul><li><strong>电路交换总耗时</strong>：<code>t_电路 = 建链时间 s + M / R + 总传播时延</code>（M 为报文总比特数，R 为链路速率）。</li><li><strong>分组交换流水线耗时</strong>：若报文分为 <code>p</code> 个等长分组，每个分组在速率 R 链路上的发送时间 <code>T = L / R</code>，经过 <code>h</code> 条等速链路，忽略处理、排队与首部增量，则完成时间为：<code>t_分组 = (p + h − 1) × T + 总传播时延</code>。</li><li><strong>理解要点</strong>：第 1 个分组需连续走完 <code>h</code> 跳（耗时 <code>h × T</code>），此后由于流水线重叠，剩余 <code>p − 1</code> 个分组每隔 <code>T</code> 到达目的端。分组并非越小越好——分段过细会使首部字节占比飙升，反而拉长总发送时间。</li></ul>"
     },
     {
       "id": "network-types",
       "title": "计算机网络的定义与分类",
-      "summary": "按覆盖范围、服务对象、传输方式和拓扑认识同一个网络。",
-      "keyTakeaway": "分类维度可以叠加。先判断题目衡量的范围，再判断物理或逻辑拓扑。",
+      "summary": "按覆盖范围、物理/逻辑拓扑与宽带接入技术系统分类计算机网络，掌握五大拓扑的优缺点与常见接入方案。",
+      "keyTakeaway": "LAN/MAN/WAN 按覆盖范围划分而非速率；物理布线（如集线器星形）与逻辑通信方式（共享总线）可以不同。",
       "example": "办公室里电脑连接一台交换机，构成星形 LAN。公司通过运营商连接各地办公点时，其跨地区互连属于广域范围。",
       "pitfall": "LAN 与 WAN 主要是覆盖范围的概念，无法单凭传输速率判别。",
-      "bodyHtml": "<h4>网络看什么特征</h4><p>计算机网络将独立的设备通过通信设施组成可交换数据和共享资源的系统。按覆盖范围可区分个域网 PAN、局域网 LAN、城域网 MAN 和广域网 WAN。按使用者区分公用网与专用网，按消息在介质上的交付方式区分广播网络与点对点网络。</p><h4>拓扑与故障范围</h4><p>总线结构由结点共享干线，星形结构围绕一个中心结点，环形结构沿一圈连接，网状结构让多个结点之间有替代路径。物理连接和逻辑交付可能不同，例如连接到集线器的主机在布线上呈星形，却共享传输介质。</p>"
+      "bodyHtml": "<h4>按覆盖范围分类</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">类型</th><th scope=\"col\">覆盖范围</th><th scope=\"col\">典型技术与场景</th></tr></thead><tbody><tr><td><code>PAN</code>（个域网）</td><td>约 1–10 m</td><td>蓝牙（Bluetooth）、ZigBee、NFC 等个人周边无线设备互联</td></tr><tr><td><code>LAN</code>（局域网）</td><td>几十米至 1–2 km</td><td>以太网（IEEE 802.3）、Wi-Fi（IEEE 802.11）；校园网、企业办公网，高带宽低时延</td></tr><tr><td><code>MAN</code>（城域网）</td><td>约 5–50 km</td><td>覆盖城市或大型园区，常见城域以太网、SDH/MSTP 环网、城域光传输网</td></tr><tr><td><code>WAN</code>（广域网）</td><td>几十至数千公里</td><td>跨省/跨国骨干网；常见 PPP、HDLC、MPLS VPN、运营商光骨干与卫星链路</td></tr></tbody></table><h4>五大网络拓扑结构对比</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">拓扑类型</th><th scope=\"col\">连接结构</th><th scope=\"col\">优点</th><th scope=\"col\">缺点与故障影响</th></tr></thead><tbody><tr><td><code>总线型</code></td><td>所有结点挂接在一条公共干线上</td><td>布线简单、增删结点容易、线缆成本低</td><td>共享介质易冲突；<strong>干线任意处断开全网瘫痪</strong>，故障定位难</td></tr><tr><td><code>星形</code></td><td>各终端独立连向中心集线器或交换机</td><td>单条分支故障不影响其他终端、易于集中管理与排查</td><td><strong>中心结点单点故障导致全网中断</strong>，线缆用量较大</td></tr><tr><td><code>环形</code></td><td>结点首尾相连闭合（如令牌环、FDDI 双环）</td><td>路径单一控制简单、无竞争冲突（配合令牌）</td><td>单环任意节点/链路故障影响全环（双环可自愈），扩容需断开环路</td></tr><tr><td><code>树形</code></td><td>分层级联的星形（核心—汇聚—接入）</td><td>层次清晰、易于大规模园区扩展与流量汇聚</td><td>高层节点故障影响其下属整棵子树</td></tr><tr><td><code>网状</code></td><td>结点间存在多条冗余互连路径</td><td><strong>可靠性最高</strong>、支持负载均衡与容错绕行</td><td>链路数量多（全网状需 <code>n(n−1)/2</code> 条）、建网与路由维护成本高</td></tr></tbody></table><p><strong>物理拓扑 vs 逻辑拓扑</strong>：连接到集线器（Hub）的多台主机在布线上呈<strong>星形物理拓扑</strong>，但集线器只是广播式再生电信号，因此逻辑上仍是<strong>总线型共享介质</strong>。另按使用者可分为公用网与专用网，按传输方式可分为广播式网络与点对点网络。</p><h4>常见宽带接入技术概览</h4><ul><li><strong>xDSL（数字用户线）</strong>：利用现有电话铜线频分复用，其中 <strong>ADSL</strong> 为非对称（下行速率远高于上行，契合家庭上网），VDSL 速率更高但距离更短。</li><li><strong>HFC（光纤同轴混合网）</strong>：骨干段用光纤，入户段复用有线电视 75 Ω 同轴电缆，通过 Cable Modem 接入。</li><li><strong>FTTx 与无源光网络（PON）</strong>：光纤到楼（FTTB）/ 光纤到户（FTTH）已成为主流；<strong>EPON / GPON</strong> 在局端 OLT 与用户端 ONU/ONT 之间使用无源分光器，<strong>下行广播、上行 TDMA 时分多址</strong>。</li></ul>"
     },
     {
       "id": "performance",
       "title": "速率、时延与利用率",
-      "summary": "沿一次发送计算发送时延、传播时延、吞吐量和链路中的在途数据。",
-      "keyTakeaway": "先统一 bit、B、秒及数量级，再分开计算发送、传播、处理与排队。",
+      "summary": "掌握通信 1000 进制与存储 1024 进制换算、四大时延、时延带宽积、吞吐量、利用率及系统串并联可靠性公式。",
+      "keyTakeaway": "先统一 bit/B 与进制（通信 1000 进制、存储 1024 进制），再套公式：发送 L/R、传播 d/v（铜缆光纤约 2×10⁸ m/s）、BDP = R × d/v。",
       "example": "1500 B 经 100 Mb/s 链路送出耗时 120 μs；光纤长 200 km、传播速度约 2 × 10⁸ m/s 时，单程传播另耗 1 ms。",
       "pitfall": "带宽提高缩短发送时延，传播时延主要由距离和介质波速决定。",
-      "bodyHtml": "<h4>容量、速率和吞吐量</h4><p>速率常用 bit/s，数据量可用 byte，1 B = 8 bit。链路带宽在网络性能语境中表示可支持的数据率，在信号语境中可表示频带宽度 Hz。吞吐量是单位时间成功交付的数据量，受瓶颈链路、协议开销、重传和并发竞争影响。</p><h4>一跳和往返各花多久</h4><p>发送时延 = 分组长度 L ÷ 发送速率 R，传播时延 = 距离 d ÷ 传播速度 v。结点还要处理首部并等待出队。多跳需按题设计入各段。RTT 是消息出去到应答返回的时间；时延带宽积 R × d/v 给出单程链路可容纳的在途比特量。</p><p>链路利用率 = 实际忙碌时间 ÷ 观察时间。排队时延随负载升高而增长，接近容量时不能靠简单线性外推。讨论端到端窗口时，常用 R × RTT 估算维持满速所需的未确认数据量。</p>"
+      "bodyHtml": "<h4>单位换算陷阱（先看清再列式）</h4><ul><li><strong>字节与比特</strong>：<code>1 B (Byte) = 8 bit</code>；小写 <code>b</code> 通常指 bit，大写 <code>B</code> 指 Byte。</li><li><strong>通信速率用 1000 进制</strong>：<code>1 kb/s = 10³ bit/s</code>，<code>1 Mb/s = 10⁶ bit/s</code>，<code>1 Gb/s = 10⁹ bit/s</code>。</li><li><strong>存储容量常按 1024 进制</strong>：<code>1 KB (KiB) = 2¹⁰ B = 1024 B</code>，<code>1 MB (MiB) = 2²⁰ B</code>（若题干注明按 10³ 简算则从题设）。</li></ul><h4>六大核心性能指标与公式速查</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">指标</th><th scope=\"col\">计算公式</th><th scope=\"col\">核心要点与常见常数值</th></tr></thead><tbody><tr><td><code>发送时延</code>（传输时延）</td><td class=\"nowrap\"><code>t_trans = L / R</code></td><td>把整帧比特推上链路的时间；与链路长度无关，<strong>提高带宽 R 可直接缩短发送时延</strong></td></tr><tr><td><code>传播时延</code></td><td class=\"nowrap\"><code>t_prop = d / v</code></td><td>电磁波在介质中传播距离 d 所需时间；<strong>铜缆与光纤典型波速 v ≈ 2 × 10⁸ m/s（200 m/μs）</strong>，自由空间/无线电波约 3 × 10⁸ m/s；<strong>地球同步卫星单程约 270 ms</strong></td></tr><tr><td><code>处理与排队时延</code></td><td><code>t_proc + t_queue</code></td><td>路由器查表校验为处理时延；在出接口缓冲等待为排队时延，随负载呈非线性陡增</td></tr><tr><td><code>往返时间 RTT</code></td><td><code>≈ 2 × t_prop + 处理/排队</code></td><td>发送首比特到收到对端确认的总耗时；满速流水窗口估算为 <code>R × RTT</code></td></tr><tr><td><code>时延带宽积 BDP</code></td><td class=\"nowrap\"><code>BDP = R × t_prop</code></td><td>单程管道中最多能同时容纳的<strong>在途比特数</strong>（单位 bit），又称“以比特为单位的链路长度”</td></tr><tr><td><code>吞吐量与利用率</code></td><td><code>吞吐量 = min(R₁, …, Rₙ)</code><br><code>D = D₀ / (1 − U)</code></td><td>端到端吞吐量受路径中最慢的<strong>瓶颈链路</strong>限制；当信道利用率 U 趋近 1 时，排队时延 D 趋于无穷大（通常建议控制在 50%–70% 以下）</td></tr></tbody></table><h4>系统可靠性与可用性计算（网络规划高频）</h4><ul><li><strong>串联系统</strong>（任意环节故障即中断，如交换机—路由器—专线串联）：总可靠度 <code>R = R₁ × R₂ × … × Rₙ</code>（环节越多越低）。</li><li><strong>并联冗余系统</strong>（如双核心交换机或双上联链路备份，全部故障才中断）：总可靠度 <code>R = 1 − (1 − R₁)(1 − R₂)…(1 − Rₙ)</code>（例如两台可靠度 0.9 的设备并联后升至 <code>1 − 0.1 × 0.1 = 0.99</code>）。</li><li><strong>系统可用性（Availability）</strong>：<code>A = MTBF / (MTBF + MTTR)</code>，其中 <code>MTBF</code> 为平均无故障时间，<code>MTTR</code> 为平均修复时间（“五个 9” 99.999% 表示年均停机不超过约 5.26 分钟）。</li></ul>"
     },
     {
       "id": "architecture",
-      "title": "OSI、TCP/IP 与分层结构",
-      "summary": "先从一次端到端通信需要解决的问题出发，再识别两种经典分层框架。",
-      "keyTakeaway": "先问每层解决什么问题，再将不同模型的层次和职责对应。",
-      "example": "把两台路由器间的链路由铜缆换成光纤，只要其链路服务等价，主机的 IP 和 TCP 逻辑可继续运行。",
-      "pitfall": "各模型的层数与命名不同，不能仅凭相同的层序号判断职责。",
-      "bodyHtml": "<h4>为什么分层</h4><p>从低到高依次解决信号表示、相邻链路交付、跨网络到达、对端进程通信和应用消息处理。高层通过接口使用下层服务，无须了解下层使用铜缆还是光纤。为不同介质换一套接口实现时，上层协议通常可以继续沿用。</p><h4>三种层次表示</h4><p>OSI 从低到高分为物理、数据链路、网络、运输、会话、表示、应用层。会话层管理交互过程，表示层处理数据表示和转换。TCP/IP 常归为网络接口、网际、运输、应用四层，应用层常包含会话、表示相关能力。教学五层把网络接口再拆为物理层和数据链路层。</p>"
+      "title": "OSI 七层功能、TCP/IP 与分层结构",
+      "summary": "掌握 OSI 七层各自的核心功能（加解密、压缩、会话同步、路由、流控、拥塞控制、检错纠错等），并与 TCP/IP 及五层模型对照。",
+      "keyTakeaway": "牢记 OSI 七层职责分工：表示层管加解密/压缩/格式转换，会话层管对话与检查点，传输层管端到端可靠与流控/拥塞，网络层管逻辑寻址与路由，链路层管成帧、MAC 与检错纠错，物理层管比特信号。",
+      "example": "把两台路由器间的链路由铜缆换成光纤，只要物理层与链路层接口等价，主机的 IP 路由和 TCP 逻辑可继续运行；若考题问“数据加密和压缩属于 OSI 哪一层”，答案是表示层（第 6 层）。",
+      "pitfall": "流量控制（L2 与 L4）、拥塞控制（L3 与 L4）、差错检测（L2 与 L4）并非只出现在单一层次，解题时要看清题干限定的是“相邻节点/一跳”还是“端到端”。",
+      "bodyHtml": "<h4>为什么分层与三种模型对照</h4><p>分层把复杂的网络通信拆解为互不干扰的模块：高层通过接口调用下层服务，无需关心下层采用铜缆、光纤还是无线。常见三种体系结构：</p><ul><li><strong>OSI 七层参考模型</strong>（自下而上）：物理层 → 数据链路层 → 网络层 → 传输层 → 会话层 → 表示层 → 应用层。</li><li><strong>TCP/IP 四层模型</strong>：网络接口层（对应 OSI L1–L2）→ 网际层（L3）→ 传输层（L4）→ 应用层（合并 OSI L5–L7）。</li><li><strong>教学五层模型</strong>：将 TCP/IP 的网络接口层拆回物理层和数据链路层，保留应用层整合会话/表示能力，兼顾原理学习与工程实践。</li></ul><h4>OSI 七层核心功能、数据单位与典型设备/协议</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">层次</th><th scope=\"col\">数据单位（PDU）</th><th scope=\"col\">核心实现功能</th><th scope=\"col\">典型设备与协议</th></tr></thead><tbody><tr><td><code>L7 应用层</code></td><td>报文（Message）</td><td>直接面向用户与进程提供网络应用服务与消息语义</td><td>HTTP/HTTPS、DNS、FTP、SMTP、DHCP、SSH、SNMP</td></tr><tr><td><code>L6 表示层</code></td><td>报文 / 数据</td><td><strong>数据格式转换与编码</strong>（字符集/字节序）、<strong>数据加密与解密</strong>、<strong>数据压缩与解压缩</strong></td><td>TLS/SSL（安全表示）、MIME、JSON/ASN.1、Gzip、JPEG</td></tr><tr><td><code>L5 会话层</code></td><td>报文 / 数据</td><td>建立/维护/终止逻辑会话、对话控制（半/全双工）、<strong>同步与检查点（Checkpoint）断点恢复</strong></td><td>NetBIOS、RPC、SOCKS、PPTP</td></tr><tr><td><code>L4 传输层</code></td><td>报文段（TCP）/ 用户数据报（UDP）</td><td><strong>端到端进程通信</strong>（端口复用/分用）、分段重组、<strong>端到端流量控制</strong>、<strong>端到端拥塞控制</strong>、可靠重传</td><td>TCP、UDP、SCTP、QUIC</td></tr><tr><td><code>L3 网络层</code></td><td>分组 / 数据报（Packet）</td><td><strong>逻辑编址（IP）</strong>、<strong>路由选择与逐跳转发</strong>、分片重组、异构网络互联、网络层拥塞管理与 QoS</td><td>路由器、三层交换机；IPv4/IPv6、ICMP、IGMP、OSPF、RIP、BGP、IPsec</td></tr><tr><td><code>L2 数据链路层</code></td><td>帧（Frame）</td><td><strong>封装成帧与透明传输</strong>、物理编址（MAC）、<strong>差错检测与纠正</strong>（CRC/海明码）、<strong>相邻跳流量控制</strong>、介质访问控制</td><td>二层交换机、网桥、网卡；Ethernet（802.3）、Wi-Fi（802.11）、PPP、VLAN、STP、ARP</td></tr><tr><td><code>L1 物理层</code></td><td>比特流（Bit）</td><td>在物理介质上传输原始比特流；定义机械/电气/功能/过程特性、<strong>编码调制、位同步与速率</strong></td><td>集线器、中继器、双绞线/同轴/光纤；100BASE-TX、1000BASE-SX/LX</td></tr></tbody></table><h4>高频跨层易混功能辨析</h4><ul><li><strong>加解密与数据压缩</strong>：在 OSI 理论分工中均归属<strong>表示层（L6）</strong>；在 TCP/IP 实际工程中无独立表示层，常由应用层（如 HTTP Gzip、TLS）或网络层（IPsec）实现。</li><li><strong>路由选择与转发</strong>：归属<strong>网络层（L3）</strong>，按目的 IP 跨网计算路径并逐跳转发；数据链路层（L2）交换机只在同一局域网内按 MAC 转发。</li><li><strong>流量控制（Flow Control）</strong>：防止发送方压垮接收方缓存。<strong>数据链路层（L2）</strong>可做相邻节点间的逐跳流控，<strong>传输层（L4）</strong>做源到目的的端到端流控（如 TCP 接收窗口 <code>rwnd</code>）。</li><li><strong>拥塞控制（Congestion Control）</strong>：防止整个网络过载丢包。由<strong>网络层（L3）</strong>（路由器排队调度、ECN 显式拥塞标记）与<strong>传输层（L4）</strong>（TCP 拥塞窗口 <code>cwnd</code> 慢启动与拥塞避免）协同完成。</li><li><strong>检错与纠错（Error Control）</strong>：<strong>数据链路层（L2）</strong>用 CRC（FCS）检验单跳误码，无线/噪声链路还可结合前向纠错（FEC）或链路重传；<strong>传输层（L4）</strong>用端到端校验和与超时重传保证完整交付；<strong>网络层（L3）</strong>IPv4 首部校验和只校验 IP 首部，不管上层数据。</li></ul>"
     },
     {
       "id": "encapsulation",
       "title": "封装、转发与解封装",
-      "summary": "沿一次网页请求识别逐层加入的控制信息，以及路由器重组本跳帧的过程。",
-      "keyTakeaway": "同一段内容在不同层的名称不同。跟踪哪些首部逐跳更换，哪些服务于端到端通信。",
+      "summary": "沿完整五层封装过程拆解以太网最大帧长、IP MTU 与 TCP MSS 的字节关系，追踪路由器转发时哪些首部不变、哪些逐跳重封装。",
+      "keyTakeaway": "记住标准以太网字节链：最大帧 1518 B = 帧头 14 B + MTU 1500 B（IP 头 20 B + TCP 头 20 B + MSS 1460 B）+ FCS 4 B；正常转发时 IP 不变、MAC 逐跳换。",
       "example": "浏览器发出 HTTP 请求，路由器通常处理 IP 与两端链路帧。服务器再把 IP 载荷交给正确的 TCP 连接，从中读取应用字节。",
-      "pitfall": "TCP 段是运输层单位，IP 数据报是网络层单位，二者都可作为下层的载荷。",
-      "bodyHtml": "<h4>发送端逐层封装</h4><p>以 HTTP 经 TCP、IP 和以太网传输为例：运输层把应用数据封装为 TCP 段，网络层加 IP 首部形成数据报，链路层加帧首部和尾部，再由物理层沿介质发送比特信号。每一层都可把上层交来的内容作为本层载荷。</p><h4>途中交付和接收</h4><p>路由器解开入站帧，识别 IP 目的地址并选择下一跳，然后根据出口链路重新封装。目的主机逐层检查并移除控制信息，把剩余载荷交给上层。服务器处理请求后，可用相反方向和相同分层逻辑发送应答。</p>"
+      "pitfall": "TCP 段是传输层单位，IP 数据报是网络层单位，二者都可作为下层的载荷。",
+      "bodyHtml": "<h4>发送端自上而下封装与典型字节拆解</h4><p>发送端每向下一层就给上层交付的数据（SDU）加上本层首部（链路层还会加尾部 FCS），接收端则自下而上逐层校验并剥离。以标准以太网 II 承载无选项 IPv4 与 TCP 为例，各层长度关系极为固定：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">层次</th><th scope=\"col\">本层 PDU 名称</th><th scope=\"col\">本层新增开销</th><th scope=\"col\">最大长度拆解（标准以太网）</th></tr></thead><tbody><tr><td><code>应用层</code></td><td>报文（Message）</td><td>应用协议头（如 HTTP）</td><td>最大纯应用单段负荷：<strong><code>MSS = 1460 B</code></strong></td></tr><tr><td><code>传输层</code></td><td>报文段（TCP）/ 数据报（UDP）</td><td>TCP 基本首部 <strong>20 B</strong>（UDP 为 8 B）</td><td>TCP 段最大：<code>20 + 1460 = 1480 B</code></td></tr><tr><td><code>网络层</code></td><td>IP 分组 / 数据报</td><td>IPv4 基本首部 <strong>20 B</strong></td><td>以太网 <strong><code>MTU = 1500 B</code></strong>（<code>20 + 1480</code>）</td></tr><tr><td><code>数据链路层</code></td><td>以太网帧（Frame）</td><td>目的 MAC 6 B + 源 MAC 6 B + 类型 2 B = <strong>14 B</strong> 首部；<strong>4 B</strong> FCS 尾部</td><td>标准最大帧长 <strong><code>1518 B</code></strong>（带 4 B 802.1Q VLAN 标签时为 <code>1522 B</code>）</td></tr><tr><td><code>物理层</code></td><td>比特流（Bit）</td><td>前导码 7 B + 帧开始定界符 1 B（不计入 MAC 帧长）</td><td>经线路编码转换为电/光/无线信号发送</td></tr></tbody></table><h4>途中转发规律与网络字节序</h4><ul><li><strong>路由器转发规则</strong>：路由器工作在网络层，收到帧后剥离入站链路层首尾，检查 IP 首部、将 <code>TTL − 1</code> 并重算 IPv4 首部校验和，按目的 IP 查路由表选出下一跳，再按出接口介质重新封装新的链路层帧头和帧尾。</li><li><strong>变与不变速记</strong>：在未经过 NAT/代理的常规转发中，<strong>源/目的 IP 与源/目的端口端到端保持不变</strong>，而<strong>源/目的 MAC 地址每一跳都会更换</strong>。</li><li><strong>网络字节序</strong>：因特网协议统一采用<strong>大端序（Big-Endian）</strong>，即多字节整数的高位字节存放在低地址并先在链路上发送，确保不同 CPU 架构主机解析首部字段一致。</li></ul>"
     },
     {
       "id": "protocol-service",
       "title": "对等实体、协议与层间服务",
-      "summary": "区分一条逻辑上的对等通信和一条本机上下层之间的服务接口。",
-      "keyTakeaway": "同层遵循协议，相邻层通过接口提供与使用服务。",
-      "example": "运输层端口可作为教学模型中的服务访问标识。TCP 实体根据收到的首部确认和重传，再向应用层供应可靠字节流。",
+      "summary": "掌握协议三要素（语法、语义、时序）、水平协议与垂直服务（SAP/PDU/SDU/PCI）的区别，以及各层典型互联设备的层次定位。",
+      "keyTakeaway": "协议是水平对等实体间的约定（语法/语义/时序），服务是垂直上下层通过 SAP 提供的能力（PDU = PCI + SDU）；牢记 L1–L4 互联设备层次。",
+      "example": "传输层端口可作为教学模型中的服务访问标识。TCP 实体根据收到的首部确认和重传，再向应用层供应可靠字节流。",
       "pitfall": "协议的“连接建立”是对等实体间约定，应用调用连接操作则发生在本机服务接口。",
-      "bodyHtml": "<h4>实体与协议三要素</h4><p>实体是能发送或接收信息的软硬件进程；同层对等实体按协议规定的语法、语义和同步关系通信。语法决定字段格式，语义决定字段和动作的意义，同步规定交互的次序和时机。</p><h4>服务、接口和数据单元</h4><p>服务是下层向相邻上层提供的能力。服务访问点 SAP 用于定位使用服务的接口。PDU 是同层之间处理的协议数据单元，SDU 是通过服务接口交付的数据，PCI 是本层加入的控制信息。逻辑上的同层交流由实际的逐层服务实现。</p>"
+      "bodyHtml": "<h4>协议三要素</h4><p>任何能够发送或接收信息的硬件或软件进程都称为<strong>实体（Entity）</strong>。不同主机上同一层的<strong>对等实体</strong>必须遵循相同的网络协议才能通信，协议由三要素组成：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">协议要素</th><th scope=\"col\">核心含义</th><th scope=\"col\">典型示例</th></tr></thead><tbody><tr><td><code>语法（Syntax）</code></td><td>数据与控制信息的结构、字段长度、格式与信号电平（“怎么写”）</td><td>IPv4 首部占 20 B，前 4 位为版本号，目的 IP 位于第 17–20 字节</td></tr><tr><td><code>语义（Semantics）</code></td><td>需要发出何种控制信息、完成何种动作及如何响应差错（“什么意思”）</td><td>TCP 首部 <code>SYN=1</code> 表示请求建立连接，<code>RST=1</code> 表示异常重置连接</td></tr><tr><td><code>同步 / 时序（Timing）</code></td><td>事件发生的先后顺序、计时约束与收发速度匹配（“何时发、发多快”）</td><td>TCP 三次握手顺序、停等协议超时重传、滑动窗口流量控制</td></tr></tbody></table><h4>协议（水平）vs 服务（垂直）与数据单元关系</h4><ul><li><strong>方向不同</strong>：协议是<strong>水平方向</strong>的，控制两台主机同层对等实体间的对话；服务是<strong>垂直方向</strong>的，由下层通过<strong>服务访问点（SAP）</strong>向上层提供，且下层协议的实现细节对上层透明。</li><li><strong>典型 SAP 示例</strong>：链路层给网络层的 SAP 可对应以太网类型/LSAP，网络层给传输层的 SAP 对应 IP 协议号，传输层给应用层的 SAP 对应<strong>端口号</strong>。</li><li><strong>PDU、SDU 与 PCI</strong>：上层交给下层的数据称为服务数据单元（<strong>SDU</strong>），本层为其添加的首部/尾部控制信息称为协议控制信息（<strong>PCI</strong>），合并形成本层协议数据单元：<code>本层 PDU = 本层 PCI + 本层 SDU</code>（也是下一层的 SDU）。</li></ul><h4>各层常见网络互联设备定位速查</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">工作层次</th><th scope=\"col\">代表设备</th><th scope=\"col\">核心处理依据与隔离能力</th></tr></thead><tbody><tr><td><code>L1 物理层</code></td><td>中继器（Repeater）、集线器（Hub）</td><td>仅对原始比特电/光信号放大整形再广播；<strong>既不隔离冲突域，也不隔离广播域</strong></td></tr><tr><td><code>L2 数据链路层</code></td><td>网桥（Bridge）、二层交换机（Switch）</td><td>按帧内 <strong>MAC 地址</strong>查表转发并校验 FCS；<strong>隔离冲突域</strong>，但默认不隔离广播域（需靠 VLAN）</td></tr><tr><td><code>L3 网络层</code></td><td>路由器（Router）、三层交换机</td><td>按分组 <strong>IP 地址</strong>查路由表跨网段转发；<strong>既隔离冲突域，又隔离广播域</strong></td></tr><tr><td><code>L4–L7 高层</code></td><td>网关（Gateway）、应用层代理/防火墙</td><td>完成传输层及以上不同协议体系的转换、深度报文检测（DPI）与访问控制</td></tr></tbody></table>"
     }
   ],
   "mindmap": [
@@ -76,16 +76,16 @@
           "target": "internet",
           "children": [
             {
-              "label": "路由器互连多个网络",
+              "label": "网络 / 互连网 / 因特网与多层 ISP、IXP",
               "target": "internet",
               "highlight": true
             },
             {
-              "label": "边缘生产和消费数据，核心负责转发",
+              "label": "边缘端系统与核心路由器；通信子网 vs 资源子网",
               "target": "internet"
             },
             {
-              "label": "RFC 系列承载不同状态的文档",
+              "label": "标准化组织：ISO、IEEE 802、IETF(RFC)、ITU-T、ICANN",
               "target": "internet"
             }
           ]
@@ -95,16 +95,16 @@
           "target": "switching",
           "children": [
             {
-              "label": "电路建立、通信、释放",
+              "label": "电路交换（独占资源）vs 报文交换 vs 分组交换（数据报/虚电路）",
               "target": "switching",
               "highlight": true
             },
             {
-              "label": "分组交换的流水线",
+              "label": "分组流水线耗时 (p + h − 1) × T + 总传播时延",
               "target": "switching"
             },
             {
-              "label": "首部与排队抵消部分收益",
+              "label": "ATM 53 B 固定信元交换与首部开销权衡",
               "target": "switching"
             }
           ]
@@ -114,16 +114,16 @@
           "target": "network-types",
           "children": [
             {
-              "label": "PAN、LAN、MAN、WAN",
+              "label": "按范围：PAN、LAN、MAN、WAN（非按速率区分）",
               "target": "network-types",
               "highlight": true
             },
             {
-              "label": "公用网与专用网",
+              "label": "五大拓扑（总线/星形/环形/树形/网状）与物理 vs 逻辑拓扑",
               "target": "network-types"
             },
             {
-              "label": "物理拓扑和逻辑拓扑",
+              "label": "宽带接入：xDSL(ADSL)、HFC、FTTx（EPON/GPON）",
               "target": "network-types"
             }
           ]
@@ -139,35 +139,35 @@
           "target": "performance",
           "children": [
             {
-              "label": "发送 L/R 与传播 d/v",
+              "label": "通信 1000 进制 vs 存储 1024 进制；发送 L/R 与传播 d/v（2×10⁸ m/s）",
               "target": "performance",
               "highlight": true
             },
             {
-              "label": "吞吐量受瓶颈约束",
+              "label": "BDP = R × d/v、瓶颈吞吐量与利用率排队 D = D₀/(1−U)",
               "target": "performance"
             },
             {
-              "label": "单程在途比特与 RTT 窗口",
+              "label": "串并联可靠度公式与可用性 A = MTBF/(MTBF+MTTR)",
               "target": "performance"
             }
           ]
         },
         {
-          "label": "OSI、TCP/IP 与分层结构",
+          "label": "OSI 七层功能、TCP/IP 与分层结构",
           "target": "architecture",
           "children": [
             {
-              "label": "物理信号到应用消息逐层分工",
+              "label": "OSI 七层：物理(比特) / 链路(成帧·MAC·检错) / 网络(IP·路由) / 传输(端口·流控·拥塞) / 会话(同步) / 表示(加密·压缩) / 应用",
               "target": "architecture",
               "highlight": true
             },
             {
-              "label": "OSI 七层与 TCP/IP 四层",
+              "label": "跨层辨析：流控(L2·L4)、拥塞(L3·L4)、检错纠错(L2·L4)、加密压缩(L6)",
               "target": "architecture"
             },
             {
-              "label": "五层模型拆开物理和链路",
+              "label": "TCP/IP 四层合并 L1–L2 与 L5–L7；教学五层拆开物理与链路",
               "target": "architecture"
             }
           ]
@@ -177,16 +177,16 @@
           "target": "encapsulation",
           "children": [
             {
-              "label": "发送端自上而下加控制信息",
+              "label": "以太网最大帧 1518 B = 14 B 头 + 1500 B MTU（IP 20 + TCP 20 + MSS 1460）+ 4 B FCS",
               "target": "encapsulation",
               "highlight": true
             },
             {
-              "label": "路由器换本跳帧",
+              "label": "路由器拆帧减 TTL 重算校验再重封装：MAC 逐跳变、IP 端到端不变",
               "target": "encapsulation"
             },
             {
-              "label": "接收主机自下而上解封装",
+              "label": "网络字节序统一为大端序（Big-Endian）",
               "target": "encapsulation"
             }
           ]
@@ -196,16 +196,16 @@
           "target": "protocol-service",
           "children": [
             {
-              "label": "语法、语义、同步",
+              "label": "协议三要素：语法、语义、同步（时序）",
               "target": "protocol-service",
               "highlight": true
             },
             {
-              "label": "协议是水平方向，服务是垂直方向",
+              "label": "水平协议 vs 垂直服务（SAP、PDU = PCI + SDU）",
               "target": "protocol-service"
             },
             {
-              "label": "PDU、SDU 和 PCI",
+              "label": "互联设备分层：L1 集线器 / L2 交换机 / L3 路由器 / L4+ 网关",
               "target": "protocol-service"
             }
           ]
@@ -296,19 +296,19 @@
             "fields": [
               {
                 "label": "1",
-                "weight": 1.0
+                "weight": 1
               },
               {
                 "label": "2",
-                "weight": 1.0
+                "weight": 1
               },
               {
                 "label": "3",
-                "weight": 1.0
+                "weight": 1
               },
               {
                 "label": "4",
-                "weight": 1.0
+                "weight": 1
               }
             ]
           },
@@ -317,22 +317,22 @@
             "fields": [
               {
                 "label": "分组 1",
-                "weight": 1.0,
+                "weight": 1,
                 "emphasis": true
               },
               {
                 "label": "分组 2",
-                "weight": 1.0,
+                "weight": 1,
                 "emphasis": true
               },
               {
                 "label": "分组 3",
-                "weight": 1.0,
+                "weight": 1,
                 "emphasis": true
               },
               {
                 "label": "空闲",
-                "weight": 1.0
+                "weight": 1
               }
             ]
           },
@@ -341,21 +341,21 @@
             "fields": [
               {
                 "label": "等待",
-                "weight": 1.0
+                "weight": 1
               },
               {
                 "label": "分组 1",
-                "weight": 1.0,
+                "weight": 1,
                 "emphasis": true
               },
               {
                 "label": "分组 2",
-                "weight": 1.0,
+                "weight": 1,
                 "emphasis": true
               },
               {
                 "label": "分组 3",
-                "weight": 1.0,
+                "weight": 1,
                 "emphasis": true
               }
             ]
@@ -442,12 +442,12 @@
             "label": "第一个比特",
             "points": [
               [
-                0.0,
-                0.0
+                0,
+                0
               ],
               [
-                3.0,
-                1.0
+                3,
+                1
               ]
             ]
           },
@@ -455,12 +455,12 @@
             "label": "最后一个比特",
             "points": [
               [
-                1.0,
-                0.0
+                1,
+                0
               ],
               [
-                4.0,
-                1.0
+                4,
+                1
               ]
             ]
           }
@@ -468,33 +468,33 @@
         "ticks": [
           [
             "x",
-            1.0,
+            1,
             "1"
           ],
           [
             "x",
-            3.0,
+            3,
             "3"
           ],
           [
             "x",
-            4.0,
+            4,
             "4"
           ],
           [
             "y",
-            0.0,
+            0,
             "发送端"
           ],
           [
             "y",
-            1.0,
+            1,
             "接收端"
           ]
         ],
-        "maxX": 5.0,
+        "maxX": 5,
         "xLabel": "时间 / ms",
-        "maxY": 1.0,
+        "maxY": 1,
         "yLabel": "链路位置"
       }
     },
@@ -512,21 +512,21 @@
             "fields": [
               {
                 "label": "HTTP 数据",
-                "weight": 1.0,
+                "weight": 1,
                 "emphasis": true
               }
             ]
           },
           {
-            "name": "运输层",
+            "name": "传输层",
             "fields": [
               {
                 "label": "TCP 首部",
-                "weight": 2.0
+                "weight": 2
               },
               {
                 "label": "HTTP 数据",
-                "weight": 7.0,
+                "weight": 7,
                 "emphasis": true
               }
             ]
@@ -536,15 +536,15 @@
             "fields": [
               {
                 "label": "IP 首部",
-                "weight": 2.0
+                "weight": 2
               },
               {
                 "label": "TCP 首部",
-                "weight": 2.0
+                "weight": 2
               },
               {
                 "label": "HTTP 数据",
-                "weight": 7.0,
+                "weight": 7,
                 "emphasis": true
               }
             ]
@@ -554,24 +554,24 @@
             "fields": [
               {
                 "label": "帧首部",
-                "weight": 2.0
+                "weight": 2
               },
               {
                 "label": "IP 首部",
-                "weight": 2.0
+                "weight": 2
               },
               {
                 "label": "TCP 首部",
-                "weight": 2.0
+                "weight": 2
               },
               {
                 "label": "HTTP 数据",
-                "weight": 7.0,
+                "weight": 7,
                 "emphasis": true
               },
               {
                 "label": "FCS",
-                "weight": 1.0
+                "weight": 1
               }
             ]
           },
@@ -580,7 +580,7 @@
             "fields": [
               {
                 "label": "比特流",
-                "weight": 1.0,
+                "weight": 1,
                 "note": "经线路编码沿介质传播"
               }
             ]
@@ -664,32 +664,32 @@
             "fields": [
               {
                 "label": "物理",
-                "weight": 1.0
+                "weight": 1
               },
               {
                 "label": "链路",
-                "weight": 1.0
+                "weight": 1
               },
               {
                 "label": "网络",
-                "weight": 1.0,
+                "weight": 1,
                 "emphasis": true
               },
               {
-                "label": "运输",
-                "weight": 1.0
+                "label": "传输",
+                "weight": 1
               },
               {
                 "label": "会话",
-                "weight": 1.0
+                "weight": 1
               },
               {
                 "label": "表示",
-                "weight": 1.0
+                "weight": 1
               },
               {
                 "label": "应用",
-                "weight": 1.0
+                "weight": 1
               }
             ]
           },
@@ -698,20 +698,20 @@
             "fields": [
               {
                 "label": "网络接口",
-                "weight": 2.0
+                "weight": 2
               },
               {
                 "label": "网际",
-                "weight": 1.0,
+                "weight": 1,
                 "emphasis": true
               },
               {
-                "label": "运输",
-                "weight": 1.0
+                "label": "传输",
+                "weight": 1
               },
               {
                 "label": "应用",
-                "weight": 3.0
+                "weight": 3
               }
             ]
           },
@@ -720,24 +720,24 @@
             "fields": [
               {
                 "label": "物理",
-                "weight": 1.0
+                "weight": 1
               },
               {
                 "label": "链路",
-                "weight": 1.0
+                "weight": 1
               },
               {
                 "label": "网络",
-                "weight": 1.0,
+                "weight": 1,
                 "emphasis": true
               },
               {
-                "label": "运输",
-                "weight": 1.0
+                "label": "传输",
+                "weight": 1
               },
               {
                 "label": "应用",
-                "weight": 3.0
+                "weight": 3
               }
             ]
           }
