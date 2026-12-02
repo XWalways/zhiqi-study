@@ -113,11 +113,11 @@
     {
       "id": "mac-arp",
       "title": "ARP 请求、应答与缓存",
-      "summary": "掌握 ARP/RARP 报文封装与操作码，区分常规 ARP、免费 ARP 与代理 ARP，并了解 ARP 欺骗及常见防御手段。",
+      "summary": "掌握 ARP、RARP 与帧中继逆向地址解析 InARP 的操作码与区别，区分免费 ARP、代理 ARP 及 ARP 欺骗防御。",
       "keyTakeaway": "ARP 直接封装在以太网帧（0x0806）：请求广播、应答单播；同网段解析目标 MAC，跨网段解析默认网关 MAC；免费 ARP 用于 IP 冲突检测与缓存刷新。",
       "example": "A 位于 192.168.1.0/24，B 位于 192.168.2.0/24。A 在第一跳 ARP 中问网关地址，随后发送的 IP 数据报仍以 B 为目的。",
       "pitfall": "ARP 由链路帧直接承载，IPv6 使用邻居发现。",
-      "bodyHtml": "<h4>ARP 工作流程与操作码（Opcode）</h4><p>地址解析协议（ARP）负责在当前局域网内把已知的 <strong>IPv4 地址解析为 MAC 地址</strong>，直接封装在以太网帧中（<code>EtherType = 0x0806</code>，不经过 IP 层）。主机发送数据前先用本机掩码判断目标 IP 是否同网段：<strong>同网段则解析目标主机 MAC，跨网段则解析默认网关 MAC</strong>。</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">Opcode</th><th scope=\"col\">报文名称</th><th scope=\"col\">封装与传播方式</th><th scope=\"col\">核心作用</th></tr></thead><tbody><tr><td class=\"nowrap\"><code>1</code></td><td>ARP Request（请求）</td><td>目的 MAC <code>FF-FF-FF-FF-FF-FF</code>（<strong>广播</strong>）</td><td>询问“谁拥有目标 IP？请告知你的 MAC”，同时携带发送方 IP/MAC 供周边顺带学习</td></tr><tr><td class=\"nowrap\"><code>2</code></td><td>ARP Reply（应答）</td><td>目的 MAC 为请求方单播 MAC（<strong>单播</strong>）</td><td>目标主机返回自己的 MAC 地址，请求方写入 ARP 缓存并开始发包</td></tr><tr><td class=\"nowrap\"><code>3 / 4</code></td><td>RARP 请求 / 应答</td><td><code>EtherType = 0x8035</code></td><td>逆向地址解析（已知 MAC 求 IP，早期无盘工作站使用，现已被 DHCP 取代）</td></tr></tbody></table><h4>高频扩展：免费 ARP、代理 ARP 与 ARP 安全</h4><ul><li><strong>免费 ARP（Gratuitous ARP）</strong>：主机发送“目标 IP = 自己 IP”的 ARP 请求广播。两大用途：① 开机/获地址时<strong>检测局域网内是否存在 IP 地址冲突</strong>（若收到应答说明地址已被占用）；② 网卡更换或 VRRP 主备网关切换后，主动通知周边主机和交换机刷新 ARP 缓存与 MAC 表。</li><li><strong>代理 ARP（Proxy ARP）</strong>：当源主机未配置默认网关（或子网掩码配错误以为目标在本地）而发出 ARP 请求时，开启代理 ARP 的路由器会代替远端目标回复<strong>路由器自身的接口 MAC</strong>，再代为三层转发。</li><li><strong>ARP 缓存与欺骗防御</strong>：Windows/Linux 可用 <code>arp -a</code> 查看动态缓存（默认老化数分钟至数十分钟）。攻击者可伪造 ARP 应答把主机流量劫持至自身（ARP 欺骗/中间人攻击），工程上常用<strong>静态 ARP 绑定</strong>或在接入交换机开启 <strong>DHCP Snooping + DAI（动态 ARP 检测）</strong>防御。</li></ul>"
+      "bodyHtml": "<h4>ARP 工作流程与操作码（Opcode）</h4><p>地址解析协议（ARP）负责在当前局域网内把已知的 <strong>IPv4 地址解析为 MAC 地址</strong>，直接封装在以太网帧中（<code>EtherType = 0x0806</code>，不经过 IP 层）。主机发送数据前先用本机掩码判断目标 IP 是否同网段：<strong>同网段则解析目标主机 MAC，跨网段则解析默认网关 MAC</strong>。</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">Opcode</th><th scope=\"col\">报文名称</th><th scope=\"col\">封装与传播方式</th><th scope=\"col\">核心作用</th></tr></thead><tbody><tr><td class=\"nowrap\"><code>1</code></td><td>ARP Request（请求）</td><td>目的 MAC <code>FF-FF-FF-FF-FF-FF</code>（<strong>广播</strong>）</td><td>询问“谁拥有目标 IP？请告知你的 MAC”，同时携带发送方 IP/MAC 供周边顺带学习</td></tr><tr><td class=\"nowrap\"><code>2</code></td><td>ARP Reply（应答）</td><td>目的 MAC 为请求方单播 MAC（<strong>单播</strong>）</td><td>目标主机返回自己的 MAC 地址，请求方写入 ARP 缓存并开始发包</td></tr><tr><td class=\"nowrap\"><code>3 / 4</code></td><td>RARP 请求 / 应答</td><td><code>EtherType = 0x8035</code></td><td>逆向地址解析（已知<strong>自身 MAC</strong> 求自身 IP，早期无盘工作站使用，已被 BOOTP/DHCP 取代）</td></tr><tr><td class=\"nowrap\"><code>8 / 9</code></td><td><strong>InARP</strong> 请求 / 应答</td><td>帧中继 / ATM 二层虚电路</td><td>反向 ARP（Inverse ARP）：已知<strong>对端二层虚电路号（如帧中继 DLCI）</strong>动态解析出对端 IPv4 地址，免去手工静态映射</td></tr></tbody></table><h4>高频扩展：免费 ARP、代理 ARP 与 ARP 安全</h4><ul><li><strong>免费 ARP（Gratuitous ARP）</strong>：主机发送“目标 IP = 自己 IP”的 ARP 请求广播。两大用途：① 开机/获地址时<strong>检测局域网内是否存在 IP 地址冲突</strong>（若收到应答说明地址已被占用）；② 网卡更换或 VRRP 主备网关切换后，主动通知周边主机和交换机刷新 ARP 缓存与 MAC 表。</li><li><strong>代理 ARP（Proxy ARP）</strong>：当源主机未配置默认网关（或子网掩码配错误以为目标在本地）而发出 ARP 请求时，开启代理 ARP 的路由器会代替远端目标回复<strong>路由器自身的接口 MAC</strong>，再代为三层转发。</li><li><strong>ARP 缓存与欺骗防御</strong>：Windows/Linux 可用 <code>arp -a</code> 查看动态缓存（默认老化数分钟至数十分钟）。攻击者可伪造 ARP 应答把主机流量劫持至自身（ARP 欺骗/中间人攻击），工程上常用<strong>静态 ARP 绑定</strong>或在接入交换机开启 <strong>DHCP Snooping + DAI（动态 ARP 检测）</strong>防御。</li></ul>"
     },
     {
       "id": "ethernet-devices",
@@ -415,7 +415,7 @@
               "highlight": true
             },
             {
-              "label": "同网段解析目的主机 MAC，跨网段解析默认网关 MAC",
+              "label": "三兄弟辨析：ARP（IP→MAC）、RARP（自 MAC→自 IP）、InARP（帧中继 DLCI→对端 IP）",
               "target": "mac-arp"
             },
             {
