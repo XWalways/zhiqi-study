@@ -1,0 +1,990 @@
+[
+  {
+    "id": "db-c1a1600830acba92",
+    "number": 1,
+    "type": "single",
+    "group": "分布式数据库体系与事务",
+    "conceptId": "distributed-database",
+    "stem": "银行将分支机构的数据分布在多个站点，分支机构在其他站点暂不可用时仍可办理本地业务。这体现哪项性质？",
+    "options": {
+      "A": "共享性",
+      "B": "自治性",
+      "C": "可用性",
+      "D": "分布性"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "站点自治指各站点能在本地管理数据，并处理只依赖本地信息的请求。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/41dc8153949d6dc2a0f211325d0fff06?style=CHOICE",
+      "chiefId": "41dc8153949d6dc2a0f211325d0fff06",
+      "partId": "c1a1600830acba922837df81eb29ed4a",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "1",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-d903195bbc874a84",
+    "number": 2,
+    "type": "single",
+    "group": "分布式数据库体系与事务",
+    "conceptId": "distributed-database",
+    "stem": "将一个关系按列拆成多个垂直分片时，哪种做法能让不同分片的列准确拼回同一条记录？",
+    "options": {
+      "A": "要有两个分片具有相同关系模式以进行并操作",
+      "B": "任意两个分片不能有相同的属性名",
+      "C": "各分片必须包含原关系的码",
+      "D": "对于任一分片，总存在另一个分片能够和它进行无损连接"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "各分片保留原关系的键。恢复原行时按该键做连接，可避免错配。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/1979880e154eed0bf08f96bf6308e34d?style=CHOICE",
+      "chiefId": "1979880e154eed0bf08f96bf6308e34d",
+      "partId": "d903195bbc874a84d3227bb721404587",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "4",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-05a7aba37e9731ec",
+    "number": 3,
+    "type": "single",
+    "group": "分布式数据库体系与事务",
+    "conceptId": "distributed-database",
+    "stem": "分布设计将大部分常用数据放在访问它的应用站点附近，减少长距离访问。这着眼于提高什么？",
+    "options": {
+      "A": "局部性",
+      "B": "全局性",
+      "C": "重构性",
+      "D": "完整性"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "访问局部性使更多请求能在本地处理，降低跨站网络传输与响应开销。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/8bc04e041809569b0ce78f78616108a3?style=CHOICE",
+      "chiefId": "8bc04e041809569b0ce78f78616108a3",
+      "partId": "05a7aba37e9731ec88912251564c7d9e",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "10",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-f9420337ab844968",
+    "number": 4,
+    "type": "single",
+    "group": "分布式数据库体系与事务",
+    "conceptId": "distributed-database",
+    "stem": "除了介质、系统和单个事务故障，跨站点事务还需要处理哪项由节点间交互带来的故障？",
+    "options": {
+      "A": "介质故障",
+      "B": "系统故障",
+      "C": "事务故障",
+      "D": "通信故障"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "分布式事务依赖节点间消息。连接中断或网络分区能阻碍参与节点交换准备与提交决定。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/0f50a6d380a9b09b4441d1752c430e5a?style=CHOICE",
+      "chiefId": "0f50a6d380a9b09b4441d1752c430e5a",
+      "partId": "f9420337ab8449681cce31ada312cea0",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "20",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-89e4695da5e8d9f9",
+    "number": 5,
+    "type": "single",
+    "group": "分布式数据库体系与事务",
+    "conceptId": "distributed-database",
+    "stem": "在一次全部参与者同意的两阶段提交中，以下哪条是有效的主要消息序列？①发送 prepare ②收到所有 ready ③收到 abort ④广播 commit ⑤广播 rollback。",
+    "options": {
+      "A": "①②⑤",
+      "B": "①②④",
+      "C": "②③⑤",
+      "D": "②③④"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "协调器先询问是否准备好，收到所有同意后才广播提交。收到明确拒绝时需要决定中止。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/cd1d27ed632e06fd40d592ef6b6fd665?style=CHOICE",
+      "chiefId": "cd1d27ed632e06fd40d592ef6b6fd665",
+      "partId": "89e4695da5e8d9f9072b7e5bc06678f4",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "22",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-2706ecc5bc5cf490",
+    "number": 6,
+    "type": "single",
+    "group": "分布式数据库体系与事务",
+    "conceptId": "distributed-database",
+    "stem": "当数据量与并发流量都明显增长时，下列哪项是采用分布式数据库的常见理由？",
+    "options": {
+      "A": "成本低",
+      "B": "结构简单",
+      "C": "拓展性强",
+      "D": "数据冗余低"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "合理分片可以让更多节点分担数据容量和负载，提供水平扩展能力。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/a5121f850d3d7f84d3ac210765be453e?style=CHOICE",
+      "chiefId": "a5121f850d3d7f84d3ac210765be453e",
+      "partId": "2706ecc5bc5cf49014dc9d262a7e3df9",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "5",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-f367d5668c91c2e6",
+    "number": 7,
+    "type": "single",
+    "group": "分布式数据库体系与事务",
+    "conceptId": "distributed-database",
+    "stem": "关于分布式数据库的存储位置与用户看到的结构，下列哪项对具备分布透明性的系统描述正确？",
+    "options": {
+      "A": "客户机是分布在不同场地的",
+      "B": "多个数据库服务器间的数据交互通过客户端程序来实现",
+      "C": "数据的物理存储分布在不同的服务器上，而用户只关心访问的逻辑结构",
+      "D": "每个服务器上必须运行相同的DBMS"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "物理数据可散布在多个节点，用户通过统一逻辑模式访问。站点无需都采用同一 DBMS。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/b735bef5a93475a237148416343be1db?style=CHOICE",
+      "chiefId": "b735bef5a93475a237148416343be1db",
+      "partId": "f367d5668c91c2e68113a63c42d800d7",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "2",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-4f4d81515d59bd65",
+    "number": 8,
+    "type": "single",
+    "group": "分布式数据库体系与事务",
+    "conceptId": "distributed-database",
+    "stem": "分布式数据库可支持扩展、透明访问和灵活部署。下面哪项通常不能列为它相对集中式数据库的优势？",
+    "options": {
+      "A": "可拓展性好",
+      "B": "具有数据分布透明性",
+      "C": "体系结构灵活",
+      "D": "存取结构简单"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "分片、复制、路由和跨节点事务会增加访问路径的协调复杂度。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/a226681b5ac802434d8aa0ebff12b0b9?style=CHOICE",
+      "chiefId": "a226681b5ac802434d8aa0ebff12b0b9",
+      "partId": "4f4d81515d59bd653002a4806e54c292",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "6",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-1f02ec4012f343d4",
+    "number": 9,
+    "type": "single",
+    "group": "分布式数据库体系与事务",
+    "conceptId": "distributed-database",
+    "stem": "全局查询屏蔽了各站点本地数据库采用的数据模型和逻辑接口。这个性质叫什么？",
+    "options": {
+      "A": "分片透明性",
+      "B": "场地透明性",
+      "C": "场地自治",
+      "D": "局部数据模型透明性"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "局部数据模型透明性隐藏站点内部的建模差异。位置透明性只隐藏数据在哪个站点。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/fd6b9c43820f1c81e613999139de68fe?style=CHOICE",
+      "chiefId": "fd6b9c43820f1c81e613999139de68fe",
+      "partId": "1f02ec4012f343d4e5009d68eb2b8e67",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "9",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-50f380a9f6b81851",
+    "number": 10,
+    "type": "single",
+    "group": "分布式数据库体系与事务",
+    "conceptId": "distributed-database",
+    "stem": "在为多个站点提供本地自治、分片透明与位置透明时，下面哪项并非分布式 DBMS 必须遵循的准则？",
+    "options": {
+      "A": "本地自治",
+      "B": "依赖中心结点",
+      "C": "分片透明",
+      "D": "位置透明"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "本地查询不必依赖唯一中心节点。设计可以在具体负载下引入协调器，但中心依赖并非必要特征。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/440a803ebc29439fad0f4e9a103fe44c?style=CHOICE",
+      "chiefId": "440a803ebc29439fad0f4e9a103fe44c",
+      "partId": "50f380a9f6b818517328d4428d80c089",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "11",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-355cb35d37e7defd",
+    "number": 11,
+    "type": "single",
+    "group": "分布式数据库体系与事务",
+    "conceptId": "distributed-database",
+    "stem": "在教材讨论的全局抽象中，需分别描述统一的概念结构、关系如何分片以及分片如何分配到站点。下列哪个名称不属于这三个模式？",
+    "options": {
+      "A": "全局概念",
+      "B": "分片",
+      "C": "分配",
+      "D": "访问"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "这三个层次是全局概念模式、分片模式和分配模式。访问不是这里独立的模式名。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/bdda153452a7b2a1e4d74e9dc3b0c47f?style=CHOICE",
+      "chiefId": "bdda153452a7b2a1e4d74e9dc3b0c47f",
+      "partId": "355cb35d37e7defd44357e7b733f74fb",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "12",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-5fd1aa3ad5602445",
+    "number": 12,
+    "type": "single",
+    "group": "分布式数据库体系与事务",
+    "conceptId": "distributed-database",
+    "stem": "分布式数据库用哪一期模式描述全体数据的逻辑结构，使应用看到统一的数据库？",
+    "options": {
+      "A": "全局外模式",
+      "B": "全局概念模式",
+      "C": "分片",
+      "D": "分布"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "全局概念模式给出数据库的整体逻辑描述。分配模式另外描述位置。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/1110879d7769818e82dd380df6bffcca?style=CHOICE",
+      "chiefId": "1110879d7769818e82dd380df6bffcca",
+      "partId": "5fd1aa3ad5602445520630353723f231",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "13",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-c6e0b4b07964e7bf",
+    "number": 13,
+    "type": "single",
+    "group": "分布式数据库体系与事务",
+    "conceptId": "distributed-database",
+    "stem": "分布式数据库的一个站点要以自己的逻辑结构处理仅依赖本地数据的业务。对应哪一个抽象层？",
+    "options": {
+      "A": "全局外层",
+      "B": "全局概念层",
+      "C": "局部概念层",
+      "D": "局部内层"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "局部概念层描述该站点本地的逻辑模式。局部内层则描述存储与访问的物理细节。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/4d769dc393d703a567e357ddeee4d46b?style=CHOICE",
+      "chiefId": "4d769dc393d703a567e357ddeee4d46b",
+      "partId": "c6e0b4b07964e7bfe2729970129b7668",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "14",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-65a22664e196ee3c",
+    "number": 14,
+    "type": "single",
+    "group": "分布式数据库体系与事务",
+    "conceptId": "distributed-database",
+    "stem": "应用只按逻辑名称访问一张表，系统自动找到保存所需数据的站点。该透明性叫什么？",
+    "options": {
+      "A": "分片透明",
+      "B": "复制透明",
+      "C": "位置透明",
+      "D": "异构式分布"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "位置透明性让用户无需指定数据库对象的物理站点。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/c892f81fd4c8cb0f2d973060e4aa4792?style=CHOICE",
+      "chiefId": "c892f81fd4c8cb0f2d973060e4aa4792",
+      "partId": "65a22664e196ee3c462b6871b48ba844",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "16-17",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-0caef69cc4f07715",
+    "number": 15,
+    "type": "single",
+    "group": "分布式数据库体系与事务",
+    "conceptId": "distributed-database",
+    "stem": "两阶段提交中的一个参与者重启。日志有已准备记录，却没有全局提交或回滚决定。正常恢复时应如何确定结果？",
+    "options": {
+      "A": "事务Ti已完成提交，该站点无需做任何操作",
+      "B": "事务Ti已完成提交，该站点应做REDO操作",
+      "C": "事务Ti未完成提交，该站点应做UNDO操作",
+      "D": "应向协调器询问以决定Ti的最终结果"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "参与者一旦承诺准备，不能根据本地日志中的缺失单方面决定。应向协调器查询全局决定，再提交或回滚。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/c892f81fd4c8cb0f2d973060e4aa4792?style=CHOICE",
+      "chiefId": "c892f81fd4c8cb0f2d973060e4aa4792",
+      "partId": "0caef69cc4f077150d2252bba72f8151",
+      "part": 2,
+      "catalogChapter": 14,
+      "number": "16-17",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-12033c9daa4f9255",
+    "number": 16,
+    "type": "single",
+    "group": "分布式数据库体系与事务",
+    "conceptId": "distributed-database",
+    "stem": "同一片数据存有多个相同逻辑内容的副本，应用无需知道副本数量，也不负责选择副本。属于何种透明性？",
+    "options": {
+      "A": "分片透明",
+      "B": "复制透明",
+      "C": "位置透明",
+      "D": "全局共享"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "复制透明性隐藏副本存在与副本管理。分片透明性隐藏数据拆分方式。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/99ee0bc74a7ba552e87c967fc3bed941?style=CHOICE",
+      "chiefId": "99ee0bc74a7ba552e87c967fc3bed941",
+      "partId": "12033c9daa4f925596ed97a43ca5e471",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "18",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-0f2256207ccf00d6",
+    "number": 17,
+    "type": "single",
+    "group": "分布式数据库体系与事务",
+    "conceptId": "distributed-database",
+    "stem": "两阶段提交协议先收集参与者对能否提交的答复，再通知大家执行统一决定。这两个阶段分别是什么？",
+    "options": {
+      "A": "加锁阶段、解锁阶段",
+      "B": "扩展阶段、收缩阶段",
+      "C": "获取阶段、运行阶段",
+      "D": "表决阶段、执行阶段"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "第一阶段是准备或表决，第二阶段执行全体提交或全体中止的决定。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/d4c8e007e5ce38a0fa40df83dcc352c5?style=CHOICE",
+      "chiefId": "d4c8e007e5ce38a0fa40df83dcc352c5",
+      "partId": "0f2256207ccf00d62971399e2d8e1f73",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "23",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-8f1c719745ce0867",
+    "number": 18,
+    "type": "single",
+    "group": "分布式数据库体系与事务",
+    "conceptId": "distributed-database",
+    "stem": "在多个站点保存一份热门只读数据，使查询可以从邻近站点读取。这种提高部分查询效率的手段是什么？",
+    "options": {
+      "A": "数据分片",
+      "B": "数据副本",
+      "C": "基于同构模式",
+      "D": "基于异构模式"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "数据副本支持就近读取，减少跨站开销。题干给出的手段是在多个站点保存同一份逻辑数据。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/ac212aefb55bfd61a19376b651a2495c?style=CHOICE",
+      "chiefId": "ac212aefb55bfd61a19376b651a2495c",
+      "partId": "8f1c719745ce0867d1735a406d4546c9",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "8",
+      "answerVerification": "目录参考答案与课程推导",
+      "reviewNote": "已比对站方选项，收紧题目适用条件。此前发现：分片裁剪与副本就近读取都可能提高某些查询效率，原题未约束查询类型和场景。",
+      "referenceAnswer": [
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "db-ac693fa93de1bcd6",
+    "number": 19,
+    "type": "single",
+    "group": "分布式数据库体系与事务",
+    "conceptId": "distributed-database",
+    "stem": "分布式数据库可以让用户忽略数据如何分片、实际位于哪个站点，以及各站点的局部数据模型。下列哪项不属于这些数据透明层次？",
+    "options": {
+      "A": "代码透明性",
+      "B": "分片透明性",
+      "C": "位置透明性",
+      "D": "模型透明性"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "分片、位置和局部数据模型可以作为透明层次。代码透明不描述这里的分布数据访问机制。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/4da894ab7422eac0845d6a1bee6daf41?style=CHOICE",
+      "chiefId": "4da894ab7422eac0845d6a1bee6daf41",
+      "partId": "ac693fa93de1bcd65b9ebbb009428747",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "15",
+      "answerVerification": "目录参考答案与课程推导",
+      "reviewNote": "已比对站方选项，收紧题目适用条件。此前发现：未限定机型和模型透明标准，代码透明与数据模型透明两个词的含义含混。",
+      "referenceAnswer": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "db-05de81364b6eed7d",
+    "number": 20,
+    "type": "single",
+    "group": "分布式数据库体系与事务",
+    "conceptId": "distributed-database",
+    "stem": "一种分布式提交协议在表决和最终提交之间增加预提交阶段，要求参与者明确进入预提交状态。它是哪一种协议？",
+    "options": {
+      "A": "一次封锁协议",
+      "B": "两段锁协议",
+      "C": "两阶段提交协议",
+      "D": "三阶段提交协议"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "三阶段提交相较于两阶段提交多出预提交阶段，利用参与者状态和相应超时规则处理故障。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/5ad195a4a511a081ad4ac523358f6e51?style=CHOICE",
+      "chiefId": "5ad195a4a511a081ad4ac523358f6e51",
+      "partId": "05de81364b6eed7de7bcc0f49f558991",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "21",
+      "answerVerification": "目录参考答案与课程推导",
+      "reviewNote": "已比对站方选项，收紧题目适用条件。此前发现：两阶段和三阶段提交协议都可要求获知参与者状态，题面没有进一步区分。",
+      "referenceAnswer": [
+        "D"
+      ]
+    }
+  },
+  {
+    "id": "db-da8d8966992aea6b",
+    "number": 21,
+    "type": "single",
+    "group": "XML 存储与关系转换",
+    "conceptId": "xml-database",
+    "stem": "将 XML 文档转存到关系数据库时，下列哪项通常可忽略？这里讨论的是 XML 元素上普通属性的排列次序。",
+    "options": {
+      "A": "基本属性的次序",
+      "B": "XML文档结构和数据库结构之间的映射",
+      "C": "利用数据库保存文档还是数据",
+      "D": "XML中类型的约束与数据库的约束"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "XML 元素的属性顺序没有语义。转换要保留有意义的子元素顺序、结构和约束。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/427dbb658fe501905c7da4783d97a5ed?style=CHOICE",
+      "chiefId": "427dbb658fe501905c7da4783d97a5ed",
+      "partId": "da8d8966992aea6bbed2f2d5e23792b4",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "25",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-d35cd2b736855077",
+    "number": 22,
+    "type": "single",
+    "group": "对象数据库与对象关系数据库",
+    "conceptId": "object-database",
+    "stem": "关于面向对象数据库能够组织哪些对象结构，下列哪项不成立？",
+    "options": {
+      "A": "具有表达和管理对象的能力",
+      "B": "具有表达复杂对象结构的能力",
+      "C": "不具有表达对象嵌套的能力",
+      "D": "具有表达和管理数据库变化的能力"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "面向对象数据库能够表示复杂对象，例如包含嵌套地址和多条明细的订单对象。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/89be7efa129b448a1c59ffebe757c465?style=CHOICE",
+      "chiefId": "89be7efa129b448a1c59ffebe757c465",
+      "partId": "d35cd2b736855077f1659bf69fcf3312",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "26",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-8dba81b64c9b1a2f",
+    "number": 23,
+    "type": "single",
+    "group": "对象数据库与对象关系数据库",
+    "conceptId": "object-database",
+    "stem": "对象关系模型较传统关系模型增加了哪些表达能力？在下列选项中选出一项。",
+    "options": {
+      "A": "对象一关系模型支持关系嵌套，关系模型不支持",
+      "B": "关系模型支持BLOB类型，对象一关系模型不支持",
+      "C": "对象—关系模型不支持数组类型，关系模型支持",
+      "D": "对象一关系模型不是数据模型，关系模型是数据模型"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "对象关系扩展使 SQL 可描述集合、复杂值和嵌套结构，同时保留表和关系运算。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/cce3bb5404f7fe0745e05a6c91dce32f?style=CHOICE",
+      "chiefId": "cce3bb5404f7fe0745e05a6c91dce32f",
+      "partId": "8dba81b64c9b1a2fe6a52c2beabe8dc5",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "34",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-029d9d6ea64200f7",
+    "number": 24,
+    "type": "single",
+    "group": "对象数据库与对象关系数据库",
+    "conceptId": "object-database",
+    "stem": "A 与 B 形成一对多关系。对象模型要支持双向导航，从 A 得到全部对应 B，从每个 B 得到所属 A。怎样为双方设置引用？",
+    "options": {
+      "A": "在B对象中增加一个引用属性外，对A对象不作任何处理",
+      "B": "在B对象中增加一个引用属性外，对A对象中增加一组引用属性",
+      "C": "在A对象中增加一组引用属性外，在B对象不作任何处理",
+      "D": "在A对象中增加一组引用属性外，在B对象中增加一组引用属性"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "B 端保存指向一个 A 的引用，A 端保存指向多个 B 的引用集合。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/e02f9dfc8b4471463315c4c9126480a5?style=CHOICE",
+      "chiefId": "e02f9dfc8b4471463315c4c9126480a5",
+      "partId": "029d9d6ea64200f7c8e67bddfbbf8abf",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "27",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-4603fbf61f8fce77",
+    "number": 25,
+    "type": "single",
+    "group": "对象数据库与对象关系数据库",
+    "conceptId": "object-database",
+    "stem": "采用数据库管理的对象标识 OID 时，下面关于类、对象类型和对象身份的说法哪项有误？",
+    "options": {
+      "A": "类是一组具有相同或相似性质的对象的抽象。一个对象是某一类的一个实例",
+      "B": "类的属性可以是基本类，如整数、字符串等，也可以是包含属性和方法的一般类",
+      "C": "类的某个属性的定义可以是该类自身",
+      "D": "一个对象通常对应实际领域的一个实体，有唯一的标识，即对象标识OID，用户可以修改OID"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "OID 用于稳定标识对象身份，由系统维护，应用修改普通字段不会直接改变对象身份。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/02714dca7aaf40e40093b7884bc74908?style=CHOICE",
+      "chiefId": "02714dca7aaf40e40093b7884bc74908",
+      "partId": "4603fbf61f8fce77fb0c1e5bc602f13f",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "28",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-ccac83c112731d47",
+    "number": 26,
+    "type": "single",
+    "group": "对象数据库与对象关系数据库",
+    "conceptId": "object-database",
+    "stem": "下面关于对象数据库的类层次、嵌套结构、属性和方法的说法哪一项错误？",
+    "options": {
+      "A": "类之间可以具有层次结构",
+      "B": "类内部可以具有有嵌套层次结构",
+      "C": "类的属性不能是类",
+      "D": "类包含属性和方法"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "类可拥有以另一个类为类型的属性，也可表示嵌套结构。属性并不限于基本类型。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/0cb573bdfe768a3c7f9f1e5b4681d4f5?style=CHOICE",
+      "chiefId": "0cb573bdfe768a3c7f9f1e5b4681d4f5",
+      "partId": "ccac83c112731d47f27fda1354634a1c",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "29",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-77d5d30d697492bb",
+    "number": 27,
+    "type": "single",
+    "group": "对象数据库与对象关系数据库",
+    "conceptId": "object-database",
+    "stem": "数据库中的订单对象包含属性和嵌套明细，能够表达由多个基本值构成的对象。此时对象按数据结构复杂度属于哪类？",
+    "options": {
+      "A": "基本",
+      "B": "复杂",
+      "C": "引用",
+      "D": "其他"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "对象可将多个属性和嵌套对象组合起来，因此作为复合数据属于复杂类型。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/4d6312016cb7330072b8194ab976df04?style=CHOICE",
+      "chiefId": "4d6312016cb7330072b8194ab976df04",
+      "partId": "77d5d30d697492bbbe3b52fea9a4e789",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "30",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-5879d33201ea8c34",
+    "number": 28,
+    "type": "single",
+    "group": "对象数据库与对象关系数据库",
+    "conceptId": "object-database",
+    "stem": "关于对象模型与外部调用，下列哪项把封装的含义说得过强？",
+    "options": {
+      "A": "一个对象对应着E-R模型中的一个实体",
+      "B": "对象类是一系列相似对象的集合",
+      "C": "对象中的属性和方法对外界是不可见的",
+      "D": "对象之间的相互作用通过消息来实现"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "封装可以将内部表示隐藏起来，但对象仍可通过公开方法和消息与外部交互，不能断言所有方法都不可见。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/f89764e2ca2fae6cba18a7008687070f?style=CHOICE",
+      "chiefId": "f89764e2ca2fae6cba18a7008687070f",
+      "partId": "5879d33201ea8c34f9bfedf05c091d55",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "31",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-1a1b2f401ffb542a",
+    "number": 29,
+    "type": "single",
+    "group": "对象数据库与对象关系数据库",
+    "conceptId": "object-database",
+    "stem": "在 SQL-86、SQL-89、SQL-92 和 SQL:1999 中，哪一版首次标准化了结构化用户自定义类型等对象关系特性？",
+    "options": {
+      "A": "SQL86",
+      "B": "SQL89",
+      "C": "SQL92",
+      "D": "SQL99"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "SQL:1999 引入较系统的对象关系扩展，包括结构化类型、引用和继承等机制。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/9e4ec90bc2a6c4ed13c265fd09a7b08b?style=CHOICE",
+      "chiefId": "9e4ec90bc2a6c4ed13c265fd09a7b08b",
+      "partId": "1a1b2f401ffb542a56ca644c34c3e288",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "32",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-046043e7a2ddf8e0",
+    "number": 30,
+    "type": "single",
+    "group": "对象数据库与对象关系数据库",
+    "conceptId": "object-database",
+    "stem": "在只描述对象类型、属性、可用方法及消息协议的模式层中，哪一项属于运行数据而非类型定义？",
+    "options": {
+      "A": "属性集合",
+      "B": "方法集合",
+      "C": "消息集合",
+      "D": "对象实例"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "对象实例具有具体数据和标识，是类型的实例。属性、方法和消息协议用于描述类型对外的结构与行为。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/f4ebe871c1882e1ea3435949a9a1821b?style=CHOICE",
+      "chiefId": "f4ebe871c1882e1ea3435949a9a1821b",
+      "partId": "046043e7a2ddf8e0babb152edd21ea68",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "33",
+      "answerVerification": "目录参考答案与课程推导",
+      "reviewNote": "已比对站方选项，收紧题目适用条件。此前发现：对象、属性、方法和消息均可在常见对象模型中出现，题面没有把范围限定为单个对象或类的定义。",
+      "referenceAnswer": [
+        "D"
+      ]
+    }
+  },
+  {
+    "id": "db-ea6fa06eab7684ab",
+    "number": 31,
+    "type": "single",
+    "group": "数据仓库、数据转移与 OLTP/OLAP",
+    "conceptId": "oltp-olap",
+    "stem": "报表按时间、地区和商品类别分组汇总销售，再向下钻取门店数据。这属于哪类处理？",
+    "options": {
+      "A": "ETL",
+      "B": "联机事务处理（OLTP）",
+      "C": "联机分析处理（OLAP）",
+      "D": "数据挖掘"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "按多个维度比较聚合结果并逐层下钻属于 OLAP。OLTP 主要处理日常业务写入和状态变更。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/a962ceaca3439f61404008e47578b748?style=CHOICE",
+      "chiefId": "a962ceaca3439f61404008e47578b748",
+      "partId": "ea6fa06eab7684abfa6cf923dfa41042",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "35",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-90384b8147079734",
+    "number": 32,
+    "type": "single",
+    "group": "数据仓库、数据转移与 OLTP/OLAP",
+    "conceptId": "oltp-olap",
+    "stem": "比较 OLTP 和 OLAP 的交互负载，下列哪个关于响应时间目标的描述通常成立？",
+    "options": {
+      "A": "OLAP针对数据库，OLTP针对数据仓库",
+      "B": "OLAP要求响应时间合理，OLTP要求响应时间快",
+      "C": "OLAP主要用于更新事务，OLTP用于分析数据",
+      "D": "OLAP面向操作人员，OLTP面向决策人员"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "OLTP 侧通常执行大量短事务并要求低延迟。复杂 OLAP 查询可能扫描大量数据，需要在可接受时间内完成。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/2f746fccf0c147b164c76eb6c6bf05fd?style=CHOICE",
+      "chiefId": "2f746fccf0c147b164c76eb6c6bf05fd",
+      "partId": "90384b8147079734ad14f64d9d0781ac",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "36",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-b064eca3d0317bd5",
+    "number": 33,
+    "type": "single",
+    "group": "数据仓库、数据转移与 OLTP/OLAP",
+    "conceptId": "oltp-olap",
+    "stem": "哪种工作负载对应缩写 OLTP，例如订单确认、库存扣减和付款状态更新？",
+    "options": {
+      "A": "联机事务处理",
+      "B": "联机分析处理",
+      "C": "实时事务处理",
+      "D": "批量事务处理"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "OLTP 是联机事务处理，重点是短事务、并发和事务一致性。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/33f8f657c5167e76ea0e5e1a5762fcd3?style=CHOICE",
+      "chiefId": "33f8f657c5167e76ea0e5e1a5762fcd3",
+      "partId": "b064eca3d0317bd5b8697db3bf234716",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "38-39",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-440edf416c8a6099",
+    "number": 34,
+    "type": "single",
+    "group": "数据仓库、数据转移与 OLTP/OLAP",
+    "conceptId": "oltp-olap",
+    "stem": "哪种工作负载对应缩写 OLAP，例如跨地区比较季度流水和下钻分析？",
+    "options": {
+      "A": "联机事务处理",
+      "B": "联机分析处理",
+      "C": "实时事务处理",
+      "D": "批量事务处理"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "OLAP 是联机分析处理，常通过扫描、分组及聚合支持决策。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/33f8f657c5167e76ea0e5e1a5762fcd3?style=CHOICE",
+      "chiefId": "33f8f657c5167e76ea0e5e1a5762fcd3",
+      "partId": "440edf416c8a6099bddbdcdf63d440d3",
+      "part": 2,
+      "catalogChapter": 14,
+      "number": "38-39",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-47ead918dd62cebc",
+    "number": 35,
+    "type": "single",
+    "group": "数据仓库、数据转移与 OLTP/OLAP",
+    "conceptId": "oltp-olap",
+    "stem": "比较典型的 OLAP 与 OLTP 系统，在使用者与任务上哪个说法成立？",
+    "options": {
+      "A": "OLAP针对数据库，OLTP针对数据仓库",
+      "B": "OLAP要求处理影响时间快，OLTP要求响应时间合理",
+      "C": "OLAP主要用于更新事务，OLTP用于分析数据",
+      "D": "OLAP面向决策人员，OLTP面向操作人员"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "分析系统支持分析员或决策人员探索历史指标，交易系统服务于日常业务操作。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/c881d19622e3399533dc32b60deb1146?style=CHOICE",
+      "chiefId": "c881d19622e3399533dc32b60deb1146",
+      "partId": "47ead918dd62cebcedc834c99d1e372e",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "40",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-bb913bfe9a1837b5",
+    "number": 36,
+    "type": "single",
+    "group": "数据仓库、数据转移与 OLTP/OLAP",
+    "conceptId": "oltp-olap",
+    "stem": "通常分别为 OLAP 和 OLTP 选取哪类时间范围的数据？",
+    "options": {
+      "A": "OLAP面向操作人员，OLTP面向决策人员",
+      "B": "OLAP使用历史性的数据，OLTP使用当前数据",
+      "C": "OLAP经常对数据进行插入、删除等操作，而OLTP仅对数据进行汇总和分析",
+      "D": "OLAP不会从已有数据中发掘新的信息，而OLTP可以"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "OLAP 常整合历史数据以便比较趋势。OLTP 主要读写业务当前状态。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/5a7f0830eee146bdafd723b9d5b34b38/chiefId/96c9f12c21dd6033565a4bf42844e6f4?style=CHOICE",
+      "chiefId": "96c9f12c21dd6033565a4bf42844e6f4",
+      "partId": "bb913bfe9a1837b55a6d84d93dd1033f",
+      "part": 1,
+      "catalogChapter": 14,
+      "number": "41",
+      "answerVerification": "课程推导"
+    }
+  }
+]

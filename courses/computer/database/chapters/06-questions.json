@@ -1,0 +1,2840 @@
+[
+  {
+    "id": "db-d8dec650b90ef5b9",
+    "number": 1,
+    "type": "single",
+    "group": "事务、ACID 与状态",
+    "conceptId": "transaction-acid",
+    "stem": "关于数据库事务与 SQL 语句的关系，下列说法哪项正确？",
+    "options": {
+      "A": "一个数据库应用程序只能包含一个数据库事务",
+      "B": "一个数据库事务仅包含一条SQL语句",
+      "C": "一个数据库事务仅包含一个存储过程",
+      "D": "一个数据库事务可以包含一组SQL语句"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "事务是统一提交或回滚的工作单元，可以由多条 SQL 语句构成。一个应用也可以运行多个事务。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/e50defefb90a2e1cf65c984db6855224?style=CHOICE",
+      "chiefId": "e50defefb90a2e1cf65c984db6855224",
+      "partId": "d8dec650b90ef5b9c220dd4b83cb9d88",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "1",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-99860228c1a71c38",
+    "number": 2,
+    "type": "single",
+    "group": "事务、ACID 与状态",
+    "conceptId": "transaction-acid",
+    "stem": "在禁止脏读的执行环境中，未提交的更新不会被其他事务看见。题目考查的是 ACID 的哪项性质？",
+    "options": {
+      "A": "原子性",
+      "B": "一致性",
+      "C": "隔离性",
+      "D": "持久性"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "隔离性定义并发事务间的可见性。不同隔离级别允许的现象不同。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/f21b8aac551868c0803d1234de44abc4?style=CHOICE",
+      "chiefId": "f21b8aac551868c0803d1234de44abc4",
+      "partId": "99860228c1a71c38987a8fba8afb888e",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "10",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-2ce2a3f5a966263f",
+    "number": 3,
+    "type": "single",
+    "group": "事务、ACID 与状态",
+    "conceptId": "transaction-acid",
+    "stem": "某事务写入几条记录后失败，恢复过程使用日志消除这些未提交的写入。这个动作叫什么？",
+    "options": {
+      "A": "中止",
+      "B": "回滚",
+      "C": "重启",
+      "D": "终止"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "回滚撤销事务已执行的修改，使失败事务的部分效果退出数据库状态。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/239d15a0d7bee47621770d85f46ce86e?style=CHOICE",
+      "chiefId": "239d15a0d7bee47621770d85f46ce86e",
+      "partId": "2ce2a3f5a966263fb806dd1f005b2fd9",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "31",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-cdc045314977fb3c",
+    "number": 4,
+    "type": "single",
+    "group": "事务、ACID 与状态",
+    "conceptId": "transaction-acid",
+    "stem": "考虑用户主动发起的数据库事务。它可以由用户交互发出，也常由哪类负责实现业务逻辑的软件发出？请选英文术语。",
+    "options": {
+      "A": "application developer",
+      "B": "all users",
+      "C": "application program",
+      "D": "DBMS"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "application program 是运行应用业务逻辑的程序。程序通常将相关数据库动作放在同一事务中执行。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/17f7c011b27545ccbe3da21fd8a47403/chiefId/40ecafd4ecbfba9a1612f3e44da8ac1e?style=CHOICE",
+      "chiefId": "40ecafd4ecbfba9a1612f3e44da8ac1e",
+      "partId": "cdc045314977fb3c2b0f183ba857dc5c",
+      "part": 1,
+      "catalogChapter": 9,
+      "number": "16-20",
+      "answerVerification": "课程推导",
+      "reviewNote": "题面考查事务与 ACID。改写后的单题不依赖英文短文。"
+    }
+  },
+  {
+    "id": "db-6801fa5f050ea208",
+    "number": 5,
+    "type": "single",
+    "group": "事务、ACID 与状态",
+    "conceptId": "transaction-acid",
+    "stem": "原子性要求一个事务的操作要么整体起效，要么整体撤销。英文中描述这种不能拆分执行效果的单元，用哪个形容词？",
+    "options": {
+      "A": "indivisible",
+      "B": "permanent",
+      "C": "infrequent",
+      "D": "infinite"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "indivisible 表示不可分割，直接对应事务原子性。已提交结果能否长期保存则涉及持久性。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/17f7c011b27545ccbe3da21fd8a47403/chiefId/40ecafd4ecbfba9a1612f3e44da8ac1e?style=CHOICE",
+      "chiefId": "40ecafd4ecbfba9a1612f3e44da8ac1e",
+      "partId": "6801fa5f050ea208c89f2c32418b6988",
+      "part": 2,
+      "catalogChapter": 9,
+      "number": "16-20",
+      "answerVerification": "课程推导",
+      "reviewNote": "题面考查事务与 ACID。改写后的单题不依赖英文短文。"
+    }
+  },
+  {
+    "id": "db-0623e08feae6a3ce",
+    "number": 6,
+    "type": "single",
+    "group": "事务、ACID 与状态",
+    "conceptId": "transaction-acid",
+    "stem": "在禁止脏读的隔离级别下，其他事务不能看到一个事务已经写入但还未提交的局部结果。此时被屏蔽的是哪种状态的事务效果？请选英文形容词。",
+    "options": {
+      "A": "completed",
+      "B": "incomplete",
+      "C": "aborted",
+      "D": "committed"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "incomplete 最符合题设中已经开始写入但尚未完成的状态。committed 表示已提交，aborted 表示已经终止并回滚。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/17f7c011b27545ccbe3da21fd8a47403/chiefId/40ecafd4ecbfba9a1612f3e44da8ac1e?style=CHOICE",
+      "chiefId": "40ecafd4ecbfba9a1612f3e44da8ac1e",
+      "partId": "0623e08feae6a3ce8f14686aa7c196e8",
+      "part": 3,
+      "catalogChapter": 9,
+      "number": "16-20",
+      "answerVerification": "课程推导",
+      "reviewNote": "题面考查事务与 ACID。改写后的单题不依赖英文短文。"
+    }
+  },
+  {
+    "id": "db-335ff29689ff3016",
+    "number": 7,
+    "type": "single",
+    "group": "事务、ACID 与状态",
+    "conceptId": "transaction-acid",
+    "stem": "事务并发调度时，控制不同事务能否观察彼此的中间写入，属于 ACID 中的哪项特性？请选英文术语。",
+    "options": {
+      "A": "atomicity",
+      "B": "consistency",
+      "C": "isolation",
+      "D": "durability"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "isolation 是隔离性，规定并发事务之间的可观察效果。并发控制机制用于实施隔离约束。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/17f7c011b27545ccbe3da21fd8a47403/chiefId/40ecafd4ecbfba9a1612f3e44da8ac1e?style=CHOICE",
+      "chiefId": "40ecafd4ecbfba9a1612f3e44da8ac1e",
+      "partId": "335ff29689ff30161f6a35a77fc3ef8a",
+      "part": 4,
+      "catalogChapter": 9,
+      "number": "16-20",
+      "answerVerification": "课程推导",
+      "reviewNote": "题面考查事务与 ACID。改写后的单题不依赖英文短文。"
+    }
+  },
+  {
+    "id": "db-401539639327604f",
+    "number": 8,
+    "type": "single",
+    "group": "事务、ACID 与状态",
+    "conceptId": "transaction-acid",
+    "stem": "数据库一致性要由应用开发者编写正确的事务规则，也要由数据库端执行已声明的约束。下列术语中，哪一个指负责执行数据库约束的软件系统？",
+    "options": {
+      "A": "DBMS",
+      "B": "DBA",
+      "C": "end user",
+      "D": "DBS"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "DBMS 即数据库管理系统，负责约束等数据库机制的执行。应用程序仍需维护系统不能仅凭内建约束判断的业务规则。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/17f7c011b27545ccbe3da21fd8a47403/chiefId/40ecafd4ecbfba9a1612f3e44da8ac1e?style=CHOICE",
+      "chiefId": "40ecafd4ecbfba9a1612f3e44da8ac1e",
+      "partId": "401539639327604f0d0ed7ca414b1b88",
+      "part": 5,
+      "catalogChapter": 9,
+      "number": "16-20",
+      "answerVerification": "课程推导",
+      "reviewNote": "题面考查事务与 ACID。改写后的单题不依赖英文短文。"
+    }
+  },
+  {
+    "id": "db-d094fa3f6ddc3d25",
+    "number": 9,
+    "type": "single",
+    "group": "事务、ACID 与状态",
+    "conceptId": "transaction-acid",
+    "stem": "关于事务的定义、基本性质和正常结束方式，以下哪项表述有误？",
+    "options": {
+      "A": "数据库事务是恢复和并发控制的基本单位",
+      "B": "数据库事务必须由用户显式地定义",
+      "C": "数据库事务具有ACID特性",
+      "D": "COMMIT和ROLLBACK都代表数据库事务的结束"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "DBMS 可隐式开启事务，例如自动提交模式下，每条语句通常处于单独的事务中。事务用于恢复和并发控制，并可因提交或回滚而结束。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/3cdd76edb512a552ac9a70b1794f8cc2?style=CHOICE",
+      "chiefId": "3cdd76edb512a552ac9a70b1794f8cc2",
+      "partId": "d094fa3f6ddc3d257fc59679823114de",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "2",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-5139eba608e84186",
+    "number": 10,
+    "type": "single",
+    "group": "事务、ACID 与状态",
+    "conceptId": "transaction-acid",
+    "stem": "在采用 COMMIT TRANSACTION 和 ROLLBACK TRANSACTION 语法的 SQL 方言中，哪组语句分别结束事务并确认结果、结束事务并撤销尚未提交的写入？",
+    "options": {
+      "A": "END TRANSACTION 和 ROLLBACK TRANSACTION",
+      "B": "COMMIT TRANSACTION 和 ROLLBACK TRANSACTION",
+      "C": "SAVE TRANSACTION 和 ROLLUP TRANSACTION",
+      "D": "COMMIT TRANSACTION 和 ROLLUP TRANSACTION"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "COMMIT TRANSACTION 确认事务结果，ROLLBACK TRANSACTION 撤销该事务尚未提交的修改。ROLLUP 用于分组汇总，不是回滚语句。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/896be2acc46d35e32c76561a75065cab?style=CHOICE",
+      "chiefId": "896be2acc46d35e32c76561a75065cab",
+      "partId": "5139eba608e84186fd1b64cb4cdc583d",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "3",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-eaef3d746fe79441",
+    "number": 11,
+    "type": "single",
+    "group": "事务、ACID 与状态",
+    "conceptId": "transaction-acid",
+    "stem": "以 SQL 的提交和完全回滚为例，哪项正确说明了 ROLLBACK 对当前事务的作用？",
+    "options": {
+      "A": "某事务执行了ROLLBACK语句，表示事务正确地执行完毕",
+      "B": "某事务执行了ROLLBACK语句，可将其对数据库的更新写入数据库",
+      "C": "某事务执行了ROLLBACK语句，可将其对数据库的更新撤销",
+      "D": "某事务执行了COMMIT语句，其影响可用ROLLBACK语句来撤销"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "完全回滚会撤销该事务尚未提交的更新。一个已经提交的事务不属于当前回滚的撤销范围。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/f58152aece820fa89535ab5ebd733efa?style=CHOICE",
+      "chiefId": "f58152aece820fa89535ab5ebd733efa",
+      "partId": "eaef3d746fe79441c58e3a59f2402dbf",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "4",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-ed92da8914c99542",
+    "number": 12,
+    "type": "single",
+    "group": "事务、ACID 与状态",
+    "conceptId": "transaction-acid",
+    "stem": "假定更新信息先记入日志，数据库页在事务提交之前不应用该事务的更新。这是什么更新策略？",
+    "options": {
+      "A": "延迟修改",
+      "B": "立即修改",
+      "C": "撤销",
+      "D": "重做"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "延迟修改将更新的实际应用推迟到事务提交。提交前故障时未提交更新尚未作用于数据库，提交后的更新可根据日志重做。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/1bf10ca06126b04935d3e5d7d3911c7d?style=CHOICE",
+      "chiefId": "1bf10ca06126b04935d3e5d7d3911c7d",
+      "partId": "ed92da8914c995425fb6b6e814a951d0",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "11",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-2dbc804a920d12aa",
+    "number": 13,
+    "type": "single",
+    "group": "事务、ACID 与状态",
+    "conceptId": "transaction-acid",
+    "stem": "在要求并发执行的事务互不干扰时，主要涉及 ACID 的哪一项？",
+    "options": {
+      "A": "原子性",
+      "B": "一致性",
+      "C": "隔离性",
+      "D": "持续性"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "隔离性规定并发事务之间能够观察到的影响。最强的可串行化隔离要求并发结果与某种串行次序等价。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/2c991c1b2a247afbafac8c16c9f0762c?style=CHOICE",
+      "chiefId": "2c991c1b2a247afbafac8c16c9f0762c",
+      "partId": "2dbc804a920d12aaebb6270f39db66e0",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "12",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-c7f87c875076afd2",
+    "number": 14,
+    "type": "single",
+    "group": "事务、ACID 与状态",
+    "conceptId": "transaction-acid",
+    "stem": "组成 ACID 的性质包括原子性、一致性、持久性，还包括哪一项？",
+    "options": {
+      "A": "只读性",
+      "B": "封装性",
+      "C": "隔离性",
+      "D": "恢复性"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "I 对应 Isolation，即隔离性，用于约束并发事务之间的可见性和相互影响。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/47b2c89d07d37213b999f6aee14da2af?style=CHOICE",
+      "chiefId": "47b2c89d07d37213b999f6aee14da2af",
+      "partId": "c7f87c875076afd2381601fe7603b750",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "13",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-d9d3324feb9646a5",
+    "number": 15,
+    "type": "single",
+    "group": "事务、ACID 与状态",
+    "conceptId": "transaction-acid",
+    "stem": "事务的 ACID 缩写中，C 代表哪一项性质？",
+    "options": {
+      "A": "原子性",
+      "B": "持续性",
+      "C": "隔离性",
+      "D": "一致性"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "C 对应 Consistency，即一致性。正确事务应当使数据库从一个满足约束的状态转移至另一个满足约束的状态。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/662464bfa53bce9b7c04b926155a9da7?style=CHOICE",
+      "chiefId": "662464bfa53bce9b7c04b926155a9da7",
+      "partId": "d9d3324feb9646a560451276776fba4a",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "14",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-73ad5cad0f5eff0f",
+    "number": 16,
+    "type": "single",
+    "group": "事务、ACID 与状态",
+    "conceptId": "transaction-acid",
+    "stem": "事务成功提交后，即使应用崩溃或服务器发生可恢复的系统故障，已经确认的更新也应当保留。这属于事务的哪项性质？",
+    "options": {
+      "A": "原子性",
+      "B": "一致性",
+      "C": "隔离性",
+      "D": "持久性"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "Durability 即持久性。提交确认之前，系统通常已经保证恢复所需的提交信息和日志可在故障后取得。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/b965d8a1df3dfee77939129414eb176f?style=CHOICE",
+      "chiefId": "b965d8a1df3dfee77939129414eb176f",
+      "partId": "73ad5cad0f5eff0f1de87fa1643e29cf",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "15",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-284af0be9ddab102",
+    "number": 17,
+    "type": "single",
+    "group": "事务、ACID 与状态",
+    "conceptId": "transaction-acid",
+    "stem": "把一次账户转账的扣款、入账作为同一个事务执行。关于这组操作作为数据库逻辑工作单位的性质，哪项描述正确？",
+    "options": {
+      "A": "“可以做，也可以不做”，是数据库环境中可分割的逻辑工作单位",
+      "B": "“可以只做其中的一部分”，是数据库环境中可分割的逻辑工作单位",
+      "C": "“要么都做，要么都不做”，是数据库环境中可分割的逻辑工作单位",
+      "D": "“要么都做，要么都不做”，是数据库环境中不可分割的逻辑工作单位"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "原子性要求扣款与入账整体生效或整体撤销，因此事务从提交效果看是不可分割的逻辑工作单位。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/3251f3aec4c74efe1a7eb4c850aee669?style=CHOICE",
+      "chiefId": "3251f3aec4c74efe1a7eb4c850aee669",
+      "partId": "284af0be9ddab10223cf010c8f0f4e41",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "18-19",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-0f88b77ec596c21f",
+    "number": 18,
+    "type": "single",
+    "group": "事务、ACID 与状态",
+    "conceptId": "transaction-acid",
+    "stem": "为什么数据库要对并发执行的事务进行调度控制？在正确编写的事务能独立维护约束的前提下，调度控制希望保证数据库达到哪种状态？",
+    "options": {
+      "A": "处于一致的状态",
+      "B": "不存在冗余的信息",
+      "C": "操作不出现死循环",
+      "D": "备份的完整性"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "并发控制确保并发效果不破坏事务原本能够维持的约束。在可串行化条件下，执行结果等价于某个串行顺序，所以仍可保持数据库一致。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/af87cd8b1520ecb245e84b9df98906b3?style=CHOICE",
+      "chiefId": "af87cd8b1520ecb245e84b9df98906b3",
+      "partId": "0f88b77ec596c21fbf7abe9efa3f7c4a",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "23-24",
+      "answerVerification": "目录参考答案与课程推导",
+      "reviewNote": "本小题问数据库并发控制要保证的一致状态，与同组另一小题的调度图无关。",
+      "referenceAnswer": [
+        "A"
+      ]
+    }
+  },
+  {
+    "id": "db-dc30b2883453b13a",
+    "number": 19,
+    "type": "single",
+    "group": "事务、ACID 与状态",
+    "conceptId": "transaction-acid",
+    "stem": "一个事务依赖自己已经读出的值，另一个事务却在它仍执行时修改该数据，导致前者得到不符合预期的结果。题目考查的是哪项事务性质？",
+    "options": {
+      "A": "原子性",
+      "B": "一致性",
+      "C": "隔离性",
+      "D": "持久性"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "限制一个事务的中间执行影响其他事务，属于隔离性。实际允许出现哪些现象取决于选定的隔离级别。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/52ad33a283183775c794d7c4534cad26?style=CHOICE",
+      "chiefId": "52ad33a283183775c794d7c4534cad26",
+      "partId": "dc30b2883453b13aeea705325fd56947",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "29",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-2a7fe07195d16e3b",
+    "number": 20,
+    "type": "single",
+    "group": "事务、ACID 与状态",
+    "conceptId": "transaction-acid",
+    "stem": "关于事务的原子性，哪项说法准确？",
+    "options": {
+      "A": "指数据库的内容不出现矛盾的状态",
+      "B": "若事务正常结束，即使发生故障，更新结果也不会从数据库中消失",
+      "C": "事务中的所有操作要么都执行，要么都不执行",
+      "D": "若多个事务同时进行，与顺序实现的处理结果是一致的"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "数据库在提交时保留事务的全部业务效果，失败时不会保留部分已执行的事务效果。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/010cebf0e882c86a09b6612d2312d799?style=CHOICE",
+      "chiefId": "010cebf0e882c86a09b6612d2312d799",
+      "partId": "2a7fe07195d16e3bf05d3fe96199665f",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "30",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-368aceb8048604a5",
+    "number": 21,
+    "type": "single",
+    "group": "事务、ACID 与状态",
+    "conceptId": "transaction-acid",
+    "stem": "按事务状态模型，一个事务因回滚恢复到事务开始前的状态后，进入哪一状态？",
+    "options": {
+      "A": "提交",
+      "B": "中止",
+      "C": "活动",
+      "D": "失败"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "失败是无法正常继续执行的状态。撤销完成并将事务效果从数据库中消除后，事务处于中止状态。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/659a8ebde0098c662a519627e9a98e54?style=CHOICE",
+      "chiefId": "659a8ebde0098c662a519627e9a98e54",
+      "partId": "368aceb8048604a53b3f333aee9006ce",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "32",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-22fd6c7dac480a85",
+    "number": 22,
+    "type": "single",
+    "group": "事务、ACID 与状态",
+    "conceptId": "transaction-acid",
+    "stem": "对一个已开启、尚未结束的普通数据库事务，哪项完整列出了正常确认结束与放弃结束的两类命令？",
+    "options": {
+      "A": "END TRANSACTION",
+      "B": "COMMIT",
+      "C": "ROLLBACK",
+      "D": "COMMIT或ROLLBACK"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "用 COMMIT 可确认事务，用完全 ROLLBACK 可撤销事务。回滚到保存点是部分回滚，通常不会终止整个事务。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/dabf31eb6df7d0feaddb7366bc6d9053?style=CHOICE",
+      "chiefId": "dabf31eb6df7d0feaddb7366bc6d9053",
+      "partId": "22fd6c7dac480a858be1206fc2549422",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "8",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-4cafa136ce4b4341",
+    "number": 23,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "关于串行调度、可串行化和两段锁规则，哪项判断有误？",
+    "options": {
+      "A": "串行调度是指一个事务执行完再执行下一个事务",
+      "B": "可串行化调度是正确的调度",
+      "C": "2PL能够保证可串行化调度",
+      "D": "2PL能够保证不产生死锁"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "两段锁可保证冲突可串行化，事务仍可能在增长阶段互相等待形成死锁。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/18d0c6d31b3c5f271953179164488ca1?style=CHOICE",
+      "chiefId": "18d0c6d31b3c5f271953179164488ca1",
+      "partId": "4cafa136ce4b4341fbbf900280591769",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "35",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-f3daab8ca64ce57e",
+    "number": 24,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "按 SQL 标准对隔离现象的分类，禁止脏读和不可重复读、仍可能允许幻读的是哪一级？",
+    "options": {
+      "A": "Read Uncommitted",
+      "B": "Read Committed",
+      "C": "Repeatable Read",
+      "D": "Serializable"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "标准的可重复读禁止前两种现象。具体数据库可能对幻读提供更强的保护。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/05951afe0c697a9425706cb0ec6862d1?style=CHOICE",
+      "chiefId": "05951afe0c697a9425706cb0ec6862d1",
+      "partId": "f3daab8ca64ce57e734e2ea51d277ec5",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "36",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-4786a093f6bf9d8c",
+    "number": 25,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "T1 将余额改为 200 后尚未提交，T2 已读到了 200。发生了哪种并发异常？",
+    "options": {
+      "A": "脏读",
+      "B": "丢失修改",
+      "C": "不可重复读",
+      "D": "幻像读"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "T2 使用了尚未提交的值，T1 回滚时该值可能从未成为数据库的正式状态，这就是脏读。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/4f3f6b33adfea45c433fbe52f069203a?style=CHOICE",
+      "chiefId": "4f3f6b33adfea45c433fbe52f069203a",
+      "partId": "4786a093f6bf9d8c23987c47f887aa42",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "38",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-89770a958128e0d7",
+    "number": 26,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "判断并发执行能否视作可串行调度时，应采用下列哪项条件？",
+    "options": {
+      "A": "以不同串行方式调度执行两个事务，结果都相同",
+      "B": "并发调度结果与某一种串行调度结果相同，是并发调度正确的必要条件",
+      "C": "不满足两段锁协议的并发调度，其结果一定是错误的",
+      "D": "满足两段锁协议的并发调度不会产生死锁"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "可串行调度应等价于某个串行次序。不同串行次序可产生不同结果，两段锁也不消除死锁。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/41c5ad73e38ae9878f234574fef0c31c?style=CHOICE",
+      "chiefId": "41c5ad73e38ae9878f234574fef0c31c",
+      "partId": "89770a958128e0d7b1e49d2151131c38",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "65",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-4652064e900abd92",
+    "number": 27,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "事务已持有记录 R 的排他锁。在锁机制允许的操作范围内，它可以对 R 做什么？",
+    "options": {
+      "A": "只能读不能写",
+      "B": "只能写不能读",
+      "C": "即可读又可写",
+      "D": "不能读不能写"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "排他锁允许持有它的事务读取和写入，并阻止其他事务同时获得冲突锁。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/468030867ae5fb07da4f0c4e4409255d?style=CHOICE",
+      "chiefId": "468030867ae5fb07da4f0c4e4409255d",
+      "partId": "4652064e900abd924bf14e9796b969f5",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "66",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-66ff1881980d3337",
+    "number": 28,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "某封锁规则要求访问前先加锁，事务一旦开始释放锁就不能获取任何新锁。这是什么协议？",
+    "options": {
+      "A": "一级封锁",
+      "B": "二级封锁",
+      "C": "三级封锁",
+      "D": "两段锁"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "两段锁将事务划分为加锁的增长阶段和释放锁的收缩阶段，两阶段不能倒退。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/fd53285e1681ac5599e5d62614a092c2?style=CHOICE",
+      "chiefId": "fd53285e1681ac5599e5d62614a092c2",
+      "partId": "66ff1881980d333725d296900c86faac",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "80",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-90b4fcca988584e7",
+    "number": 29,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "等待图中 T0 等 T1、T1 等 T2、T2 等 T3、T3 等 T4、T4 又等 T0，且每笔事务只有获得对方的锁才能继续。这是什么状态？",
+    "options": {
+      "A": "并发处理",
+      "B": "封锁",
+      "C": "循环",
+      "D": "死锁"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "五个等待依赖形成有向环。环内事务都不能自行前进，系统需要检测和解除死锁。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/4ded0c6f9d66cd422754c96beade3d05?style=CHOICE",
+      "chiefId": "4ded0c6f9d66cd422754c96beade3d05",
+      "partId": "90b4fcca988584e743d40ab38ebf3625",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "89",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-e4fbd6c7351022c0",
+    "number": 30,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "一级封锁协议要求事务在修改数据前取得排他锁，直到结束才释放。它主要能防止哪种并发异常？",
+    "options": {
+      "A": "数据丢失修改",
+      "B": "数据不可重复读",
+      "C": "读脏数据",
+      "D": "数据重复修改"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "写入加锁并持有到事务结束，阻止并发写入在同一数据项上互相覆盖。读操作仍需额外的封锁规则。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/4f230b0770cadea4b381c247ab0eb833?style=CHOICE",
+      "chiefId": "4f230b0770cadea4b381c247ab0eb833",
+      "partId": "e4fbd6c7351022c0a990463415b9455f",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "91",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-bae221c5c38361a3",
+    "number": 31,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "按照 SQL 标准的隔离现象，以下哪一级允许读到其他事务尚未提交的更新？",
+    "options": {
+      "A": "Serializable",
+      "B": "Repeatable read",
+      "C": "Read committed",
+      "D": "Read uncommitted"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "READ UNCOMMITTED 允许脏读。READ COMMITTED、REPEATABLE READ 和 SERIALIZABLE 都禁止这一现象。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/52acf076f870e07a689373e4266a1c68?style=CHOICE",
+      "chiefId": "52acf076f870e07a689373e4266a1c68",
+      "partId": "bae221c5c38361a368f5d5584eeb9ad8",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "37",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-1ab44946281893f9",
+    "number": 32,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "T1 将 A 从 50 改为 30，T2 读到 30 后，T1 回滚使 A 恢复为 50。为了避免其他事务读取这种未提交值，主要需要改善哪种控制？",
+    "options": {
+      "A": "并发控制",
+      "B": "完整性约束",
+      "C": "安全性控制",
+      "D": "数据库的恢复"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "这属于对并发事务的可见性控制。完备的并发锁定或合适的多版本隔离级别可以阻止读到未提交版本。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/c6411c296380f67947050ba47eacaaa9?style=CHOICE",
+      "chiefId": "c6411c296380f67947050ba47eacaaa9",
+      "partId": "1ab44946281893f9ebb9be8ed607e408",
+      "part": 2,
+      "catalogChapter": 12,
+      "number": "39-41",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-5c507efe8d6de270",
+    "number": 33,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "T1 将 A 从 50 改成 30，T2 读到 30，随后 T1 回滚为 50。采用教材定义的一级、二级、三级封锁协议时，哪些级别能够避免这种现象？",
+    "options": {
+      "A": "一级封锁协议和二级封锁协议",
+      "B": "二级封锁协议和三级封锁协议",
+      "C": "一级封锁协议和三级封锁协议",
+      "D": "一级封锁协议、二级封锁协议和三级封锁协议"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "二级封锁要求读取前申请共享锁，读取的锁会与其他事务未释放的排他锁冲突。三级在其基础上将共享锁保持到事务结束，因此两级均能避免脏读。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/c6411c296380f67947050ba47eacaaa9?style=CHOICE",
+      "chiefId": "c6411c296380f67947050ba47eacaaa9",
+      "partId": "5c507efe8d6de270740a5fa51a8e0319",
+      "part": 3,
+      "catalogChapter": 12,
+      "number": "39-41",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-09c730d6660f5fa2",
+    "number": 34,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "在缺少适当并发控制的数据库中，哪一组选项列出的都是典型数据访问异常？",
+    "options": {
+      "A": "丢失修改、不可重复读、读脏数据",
+      "B": "丢失修改、死锁、故障",
+      "C": "丢失修改、不可重复读、冗余",
+      "D": "故障、死锁、冗余"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "典型异常包括后写覆盖前写造成的丢失修改、两次读取同一数据结果不同的不可重复读、以及读取未提交值的脏读。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/01aab3dd96d04693d1f7807a78382184?style=CHOICE",
+      "chiefId": "01aab3dd96d04693d1f7807a78382184",
+      "partId": "09c730d6660f5fa2bfa8b6f9c4951067",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "42-43",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-2002c9f00dbd3def",
+    "number": 35,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "若希望数据库在事务读写某数据项前先判断它能否与其他事务同时访问，应采用哪项基本并发控制技术？",
+    "options": {
+      "A": "加密",
+      "B": "封锁",
+      "C": "转储",
+      "D": "审计"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "封锁通过共享锁、排他锁等模式约束同时访问。加密、转储和审计分别服务于安全、备份和追踪。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/01aab3dd96d04693d1f7807a78382184?style=CHOICE",
+      "chiefId": "01aab3dd96d04693d1f7807a78382184",
+      "partId": "2002c9f00dbd3defe61a777264f034b5",
+      "part": 2,
+      "catalogChapter": 12,
+      "number": "42-43",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-7daed3754e8a2ef8",
+    "number": 36,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "T1 两次统计所有满足“性别为男”的学生记录。两次执行间，T2 插入一条满足条件的记录并提交，第二次查询多算到一条记录。该现象叫作什么？",
+    "options": {
+      "A": "可重复读",
+      "B": "读脏数据",
+      "C": "丢失修改",
+      "D": "幻影现象"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "同一谓词重复执行时，符合条件的记录集合因其他事务的插入而变化，属于幻读。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/1b1e1c4858367d65ad75dda84807f226?style=CHOICE",
+      "chiefId": "1b1e1c4858367d65ad75dda84807f226",
+      "partId": "7daed3754e8a2ef866cd55a40e691aa1",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "49-50",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-df0e8d6c04f00cd4",
+    "number": 37,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "若按 SQL 标准定义的隔离级别选择，要保证同一事务重复执行范围查询时不出现其他事务插入的匹配记录，必须至少使用哪一级？",
+    "options": {
+      "A": "Read Uncommitted",
+      "B": "Read Committed",
+      "C": "Repeatable Read",
+      "D": "Serializable"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "标准定义下，REPEATABLE READ 仍允许幻读，SERIALIZABLE 同时禁止脏读、不可重复读和幻读。具体 DBMS 可能在较低级别作出更强保证。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/1b1e1c4858367d65ad75dda84807f226?style=CHOICE",
+      "chiefId": "1b1e1c4858367d65ad75dda84807f226",
+      "partId": "df0e8d6c04f00cd4e9524ec6c098b0f2",
+      "part": 2,
+      "catalogChapter": 12,
+      "number": "49-50",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-e082cfb41d9f173b",
+    "number": 38,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "T1 读取 A 后，T2 修改 A 并提交；T1 再对同一条记录读取 A，读到了与第一次不同的值。这是哪种现象？",
+    "options": {
+      "A": "丢失修改",
+      "B": "读脏数据",
+      "C": "不可重复读",
+      "D": "幻影现象"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "不可重复读考查的是同一记录被并发修改后前后两次读到不同版本。这里 T2 已提交，所以不能把第二次读到的版本视为脏数据。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/5753f4fd3f2139cc38e162686d917e5e?style=CHOICE",
+      "chiefId": "5753f4fd3f2139cc38e162686d917e5e",
+      "partId": "e082cfb41d9f173bbab3b96aa9f0577c",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "51-52",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-b14ecebdc490f5e5",
+    "number": 39,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "两个售票事务同时读取同一个余票数，各自卖出两张票后都把“原余票数减二”写回数据库。最终余票只少两张。这是哪种异常？",
+    "options": {
+      "A": "系统信息显示出错",
+      "B": "丢失了某售票点修改",
+      "C": "售票点重复读数据",
+      "D": "售票点读了“脏”数据"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "两个事务基于同一个旧值计算并写回，后一次写入覆盖前一次写入，造成一次扣减被丢失。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/523bcad731c74994816ce4ae37ce6af5?style=CHOICE",
+      "chiefId": "523bcad731c74994816ce4ae37ce6af5",
+      "partId": "b14ecebdc490f5e55336557d6ccfd10b",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "60",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-b5f1e8fb36cd7fbe",
+    "number": 40,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "若每个事务串行执行时都能保持约束，并发调度与某种串行次序等价主要有助于维护哪两项性质？",
+    "options": {
+      "A": "原子性和一致性",
+      "B": "原子性和持久性",
+      "C": "隔离性和持久性",
+      "D": "隔离性和一致性"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "可串行化属于强隔离保证。它让多个合法事务的结果等价于某种串行执行，因而在题设下也保持数据库一致性。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/bc61b8b34bba251396a91f5722627c81?style=CHOICE",
+      "chiefId": "bc61b8b34bba251396a91f5722627c81",
+      "partId": "b5f1e8fb36cd7fbeb7988e8639ac79e9",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "63",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-c84b707b9d971876",
+    "number": 41,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "事务 T1 已在数据项 R 上取得共享锁。其锁未释放时，其他事务能获得什么类型的锁？",
+    "options": {
+      "A": "可获得R上的排它锁",
+      "B": "可获得R上的共享锁",
+      "C": "不能获得R上的锁",
+      "D": "待该共享锁释放后才可获得R上的锁"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "共享锁和共享锁相容，多个事务可同时读取同一数据。排他锁和现存的共享锁冲突。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/a618cee53278f7793d9d90fe3d6f88ff?style=CHOICE",
+      "chiefId": "a618cee53278f7793d9d90fe3d6f88ff",
+      "partId": "c84b707b9d9718761c4036cee4c0aa16",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "67",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-fb65b1308cd21ae4",
+    "number": 42,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "在传统 S/X 锁模型中，事务 T 对数据项 R 持有共享锁，但未升级为排他锁。它能对 R 执行什么操作？",
+    "options": {
+      "A": "只能读不能写",
+      "B": "只能写不能读",
+      "C": "即可读又可写",
+      "D": "不能读不能写"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "共享锁允许读取。要修改数据项，需要先取得排他锁或把已有共享锁成功升级为排他锁。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/bbbe7b71b2dd18082028594ee61cdffd?style=CHOICE",
+      "chiefId": "bbbe7b71b2dd18082028594ee61cdffd",
+      "partId": "fb65b1308cd21ae4fe2a6c62580239a7",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "68",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-589195b84aa33486",
+    "number": 43,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "要控制并行运行的多个事务之间的相互影响，应使用哪类数据库机制？",
+    "options": {
+      "A": "索引机制",
+      "B": "故障恢复",
+      "C": "并发控制",
+      "D": "完整性约束"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "并发控制安排不同事务访问共享数据的次序或版本可见性，从而降低或防止不一致的执行结果。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/cb9f7818bc6d4246194014789e6b9a38?style=CHOICE",
+      "chiefId": "cb9f7818bc6d4246194014789e6b9a38",
+      "partId": "589195b84aa3348614a28d457c7a3361",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "69",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-f3e52c300b822a81",
+    "number": 44,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "T1 持有 D1 的共享锁，T2 持有 D2 的排他锁，T3 持有 D3 的排他锁。已有锁都还未释放时，T1 向 D2 或 D3 申请新锁会怎样？",
+    "options": {
+      "A": "D2、D3加排它锁都成功",
+      "B": "D2、D3加共享锁都成功",
+      "C": "D2加共享锁成功，D3加排它锁失败",
+      "D": "D2、D3加排它锁和共享锁都失败"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "D2 和 D3 均已被其他事务独占，T1 对两者申请共享锁或排他锁都会因冲突而无法立即获准。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/c45eca1feac51e6eddce212a245d90fa?style=CHOICE",
+      "chiefId": "c45eca1feac51e6eddce212a245d90fa",
+      "partId": "f3e52c300b822a8123e7ace55fe15c08",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "70-71",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-955cb567b6e38f4c",
+    "number": 45,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "T1 持有 D1 的共享锁，T2 持有 D2 的排他锁，T3 持有 D3 的排他锁。已有锁都还未释放时，T2 对 D1 申请共享锁、对 D3 申请排他锁，各自能否立即成功？",
+    "options": {
+      "A": "D1、D3加共享锁都失败",
+      "B": "D1、D3加共享锁都成功",
+      "C": "D1加共享锁成功，D3加排它锁失败",
+      "D": "D1加排它锁成功，D3加共享锁失败"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "D1 已有共享锁，与新共享锁相容。D3 已有来自 T3 的排他锁，因此 T2 的排他锁请求与之冲突。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/c45eca1feac51e6eddce212a245d90fa?style=CHOICE",
+      "chiefId": "c45eca1feac51e6eddce212a245d90fa",
+      "partId": "955cb567b6e38f4c6b3f28cc857fc38c",
+      "part": 2,
+      "catalogChapter": 12,
+      "number": "70-71",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-a623961a2e1f4128",
+    "number": 46,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "T1 对 D1 持有排他锁、对 D2 持有共享锁，两把锁都尚未释放。T2 分别尝试在 D1 上加共享锁、排他锁，可能立即得到哪把锁？",
+    "options": {
+      "A": "加共享锁成功，加排它锁失败",
+      "B": "加共享锁、加排它锁都失败",
+      "C": "加共享锁、加排它锁都成功",
+      "D": "加排它锁成功，加共享锁失败"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "别的事务已经持有排他锁时，新的共享锁和排他锁都冲突，因此两个请求都不能立即成功。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/7a4f4035ef5e04153ff850d20ecb2fa1?style=CHOICE",
+      "chiefId": "7a4f4035ef5e04153ff850d20ecb2fa1",
+      "partId": "a623961a2e1f412895a5508255237984",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "72-73",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-d6c5e289223a2d98",
+    "number": 47,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "T1 对 D1 持有排他锁、对 D2 持有共享锁，两把锁都尚未释放。T2 分别尝试在 D2 上加共享锁、排他锁，结果如何？",
+    "options": {
+      "A": "加共享锁成功，加排它锁失败",
+      "B": "加共享锁、加排它锁都失败",
+      "C": "加共享锁、加排它锁都成功",
+      "D": "加排它锁成功，加共享锁失败"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "两个共享锁相容，T2 的共享锁可获准。T2 的排他锁与 T1 的共享锁冲突，因此不能立即获准。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/7a4f4035ef5e04153ff850d20ecb2fa1?style=CHOICE",
+      "chiefId": "7a4f4035ef5e04153ff850d20ecb2fa1",
+      "partId": "d6c5e289223a2d9841610c41c9bac603",
+      "part": 2,
+      "catalogChapter": 12,
+      "number": "72-73",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-e016095d47bce96f",
+    "number": 48,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "封锁规则要求事务在读数据前取得 S 锁，读完就可以释放；写数据则须取得 X 锁并保持到事务结束。按教材中的三级分类，这属于哪一级？",
+    "options": {
+      "A": "一级封锁协议",
+      "B": "二级封锁协议",
+      "C": "三级封锁协议",
+      "D": "两段锁协议"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "二级封锁在一级写锁规则上增加读取时的短期共享锁，能够避免脏读。三级则要求读锁同样保持到事务结束。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/c6564889b91ef5a1f1670ef8cb1b8543?style=CHOICE",
+      "chiefId": "c6564889b91ef5a1f1670ef8cb1b8543",
+      "partId": "e016095d47bce96ff3cdab4e309d2ad1",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "82",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-814a9c18f5abff39",
+    "number": 49,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "假设参与调度的事务都符合基本两段锁协议，仅由这一条件，可以保证哪项调度性质？",
+    "options": {
+      "A": "无死锁的调度",
+      "B": "可串行化调度",
+      "C": "可恢复调度",
+      "D": "可避免级联回滚的调度"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "从第一个解锁开始，事务不再申请新锁，所以可按各事务的封锁点排序，得到等价串行次序。基本两段锁仍可能死锁，也不等同于严格两段锁。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/f096d02f383b9e6ec1e3c84d65dc8f22?style=CHOICE",
+      "chiefId": "f096d02f383b9e6ec1e3c84d65dc8f22",
+      "partId": "814a9c18f5abff398787c9cfcbf3d80c",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "85",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-ff485ea7cac8f068",
+    "number": 50,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "哪种封锁方法要求事务开始前一次性获得以后所需的全部锁，从而破坏死锁的占有并等待条件？",
+    "options": {
+      "A": "两段锁协议",
+      "B": "一次封锁法",
+      "C": "2级封锁协议",
+      "D": "3级封锁协议"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "一次封锁法只有在所需锁均可取得时才放行。事务不会持有一部分锁再等待另一部分锁，因而切断形成死锁的条件。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/cbc1c298ff9f7a47b73ab0a3d57cc724?style=CHOICE",
+      "chiefId": "cbc1c298ff9f7a47b73ab0a3d57cc724",
+      "partId": "ff485ea7cac8f0684236b1dadecf46a5",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "90",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-057327296342d308",
+    "number": 51,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "有两个转账事务：T1 从 A 扣除 20 后给 B 增加 20，T2 按它读到的 A 计算 20% 的转出额并转入 B。每笔事务都依次读写 A、读写 B。记 Ri(X)、Wi(X) 为 Ti 读、写共享数据项 X；本地计算顺序不变。哪种交织调度是冲突可串行化的？",
+    "options": {
+      "A": "r₁(A) → r₂(A) → w₂(A) → r₂(B) → w₁(A) → r₁(B) → w₁(B) → w₂(B)",
+      "B": "r₁(A) → w₁(A) → r₂(A) → w₂(A) → r₁(B) → w₁(B) → r₂(B) → w₂(B)",
+      "C": "r₂(A) → r₁(A) → w₁(A) → r₁(B) → w₂(A) → r₂(B) → w₂(B) → w₁(B)",
+      "D": "r₁(A) → r₂(A) → w₁(A) → w₂(A) → r₂(B) → r₁(B) → w₁(B) → w₂(B)"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "选项 B 在 A 和 B 上的冲突方向都为 T1→T2，所以与串行 T1、T2 等价。其余选项在同一项的读写或在不同项的写入上都同时产生两个相反方向的冲突边。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/af87cd8b1520ecb245e84b9df98906b3?style=CHOICE",
+      "chiefId": "af87cd8b1520ecb245e84b9df98906b3",
+      "partId": "057327296342d308db86e5ce8e111823",
+      "part": 2,
+      "catalogChapter": 12,
+      "number": "23-24",
+      "answerVerification": "目录参考答案与课程推导",
+      "reviewNote": "已将四张图中的读写操作按先后顺序逐一转录，局部计算在题干中给出。",
+      "referenceAnswer": [
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "db-4662313604ebf60a",
+    "number": 52,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "A 初值为 3，B 初值为 4，X、Y 是事务各自的局部变量。依次执行：①T1 读取 X=A、Y=B；②T2 读取 X=A、Y=B；③T1 计算 X=X+2 并写 A=X；④T2 计算 X=X+Y 并写 A=X；⑤T1 计算 Y=X×Y，写 B=Y 后提交；⑥T2 计算 Y=X−1，写 B=Y 后提交。最终 A、B 分别是多少？",
+    "options": {
+      "A": "A=5，B=20",
+      "B": "A=7，B=6",
+      "C": "A=25，B=24",
+      "D": "A=90，B=4"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "两者起初都读取了 A=3、B=4。T1 写 A=5、B=20；T2 利用自己的局部变量写 A=7、B=6，覆盖了 T1 的写入。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/c6ffd1c253ab2a144b4dde7d187852a1?style=CHOICE",
+      "chiefId": "c6ffd1c253ab2a144b4dde7d187852a1",
+      "partId": "4662313604ebf60ac11829e3424f7a9b",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "33-34",
+      "answerVerification": "课程推导",
+      "reviewNote": "题干已完整重述两个事务的局部变量、执行次序和读写计算，另改写了源 D 项不完整的数值。"
+    }
+  },
+  {
+    "id": "db-4d5fb11c9aea77ba",
+    "number": 53,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "A 初值 3，B 初值 4。T1 先读两值，再让本地 X=A+2，写 A=X 和 B=X×读到的 B。T2 也先读两值，再以本地 X=读到的 A+读到的 B，写 A=X 和 B=X−1。若两个事务均在任一写入前完成读取，写入顺序依次为 T1 写 A、T2 写 A、T1 写 B、T2 写 B，这个并发执行属于哪种调度？",
+    "options": {
+      "A": "是正确的",
+      "B": "是可串行化的",
+      "C": "是不正确的",
+      "D": "会产生死锁"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "T1 读 A 在 T2 写 A 之前，形成 T1→T2；T2 读 A 又在 T1 写 A 之前，形成 T2→T1。有向冲突图存在环，因此该执行不属于正确的冲突可串行化调度。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/c6ffd1c253ab2a144b4dde7d187852a1?style=CHOICE",
+      "chiefId": "c6ffd1c253ab2a144b4dde7d187852a1",
+      "partId": "4d5fb11c9aea77baea989aea58f51726",
+      "part": 2,
+      "catalogChapter": 12,
+      "number": "33-34",
+      "answerVerification": "课程推导",
+      "reviewNote": "已转录两个事务的运算、读与写的主要先后次序，足以建立冲突图。"
+    }
+  },
+  {
+    "id": "db-68c3ec9d214c3cc3",
+    "number": 54,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "T1 读取 X、Y 并计算和。随后 T2 读取 Y，以其两倍改写 X 并提交。T1 在同一事务内再次读取 X、Y，发现 X 发生变化。T1 遇到的现象是什么？",
+    "options": {
+      "A": "丢失修改",
+      "B": "读脏数据",
+      "C": "没有问题",
+      "D": "不可重复读"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "第二次读的是同一数据项 X，却读到了 T2 已提交的新值，因此属于不可重复读；它不是读取未提交内容。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/338d6747d4c14f25a86ec26a7f4b165a?style=CHOICE",
+      "chiefId": "338d6747d4c14f25a86ec26a7f4b165a",
+      "partId": "68c3ec9d214c3cc38d92395c1225aaf3",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "45",
+      "answerVerification": "课程推导",
+      "reviewNote": "已文字化两次读操作与中间的更新。原图不含提交标记，明确要求更新已提交后才重读，以区分不可重复读与脏读。"
+    }
+  },
+  {
+    "id": "db-620e784e2a90b9c0",
+    "number": 55,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "共享数据 X=100、Y=200。T1 先读 X 并写回 X−30；T2 接着读出当前 X 和 Y。T1 把从 Y 读出的值加 30 后写回 Y；T2 再用其先前读出的 X 和 Y 的和值写回 Y。该交织完成后，X 和 Y 等于多少？",
+    "options": {
+      "A": "X=70，Y=300",
+      "B": "X=70，Y=330",
+      "C": "X=70，Y=270",
+      "D": "X=70，Y=230"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "T1 先将 X 改为 70，T2 因此读到 X=70 和旧 Y=200。T1 后来把 Y 写成 230，T2 最终以 70+200=270 覆盖该值。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/1400681eae6314e9a966dd9066cd9e24?style=CHOICE",
+      "chiefId": "1400681eae6314e9a966dd9066cd9e24",
+      "partId": "620e784e2a90b9c0e306456b9c7518c9",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "47-48",
+      "answerVerification": "课程推导",
+      "reviewNote": "已转录 X、Y 初值，两事务读取位置及写回计算。"
+    }
+  },
+  {
+    "id": "db-336d30f3d7cc1a21",
+    "number": 56,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "共享数据 X=100、Y=200。T1 先写 X=70，T2 随后读取 X=70、Y=200。T1 将 Y 写成 230，T2 仍用先前读到的两个值算出 270 并覆盖 Y。只考查针对 Y 的两次写入，出现了哪种异常？",
+    "options": {
+      "A": "丢失修改",
+      "B": "读脏数据",
+      "C": "不可重复读",
+      "D": "破坏事务原子性"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "T2 用旧的 Y 参与计算，最后写入的 270 没有包含 T1 对 Y 增加的 30，因此 T1 对 Y 的修改效果被后一次写入覆盖。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/1400681eae6314e9a966dd9066cd9e24?style=CHOICE",
+      "chiefId": "1400681eae6314e9a966dd9066cd9e24",
+      "partId": "336d30f3d7cc1a210862afd6c6a00999",
+      "part": 2,
+      "catalogChapter": 12,
+      "number": "47-48",
+      "answerVerification": "课程推导",
+      "reviewNote": "已转录两次针对 Y 的写入先后，并指定只判断这一数据项的覆盖，避免在源图缺少提交标记时对 X 的可见性产生额外争议。"
+    }
+  },
+  {
+    "id": "db-51df6cfbba97c66d",
+    "number": 57,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "R1=120、R2=50。T1 先读取两项并求和。T2 随后读这两项，计算 R2=R1−R2，写回 70 并提交。T1 同一事务再次读取 R2 时得到 70。就 T1 与 T2 的交互而言，哪项描述成立？",
+    "options": {
+      "A": "不存在任何",
+      "B": "存在T1不能重复读的",
+      "C": "存在T1丢失修改的",
+      "D": "存在T2读“脏”"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "T1 对同一项 R2 先读到 50，后读到 T2 已提交的 70，体现同一笔事务内的不可重复读。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/ee7f7d50b25826f8a95b85adc8d1cbba?style=CHOICE",
+      "chiefId": "ee7f7d50b25826f8a95b85adc8d1cbba",
+      "partId": "51df6cfbba97c66d55eec3ecc713cc2e",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "53-54",
+      "answerVerification": "课程推导",
+      "reviewNote": "已重述 R2 前后两次读取，补清 T2 在第二次读之前提交，以区分不可重复读与脏读。"
+    }
+  },
+  {
+    "id": "db-1700bf825859d723",
+    "number": 58,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "R2 初值为 50。T2 读取 R1=120、R2=50 后准备将 R2 写为 70，T3 在 T2 写入前也读到旧 R2=50。T2 先写回 70，T3 再以原来读到的 R2 加 80 并写回。就 T2 和 T3 的交互而言，哪项描述成立？",
+    "options": {
+      "A": "不存在任何",
+      "B": "存在T2读“脏”数据的",
+      "C": "存在T2丢失修改的",
+      "D": "存在T3丢失修改的"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "T3 用旧值 50 计算并写入 130，覆盖 T2 已经写入的 70。因此丢失的是 T2 对数据项 R2 的修改。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/ee7f7d50b25826f8a95b85adc8d1cbba?style=CHOICE",
+      "chiefId": "ee7f7d50b25826f8a95b85adc8d1cbba",
+      "partId": "1700bf825859d72311863410e8b1ffe9",
+      "part": 2,
+      "catalogChapter": 12,
+      "number": "53-54",
+      "answerVerification": "课程推导",
+      "reviewNote": "已重述 T2、T3 对同一旧值的读取及其覆盖写入。"
+    }
+  },
+  {
+    "id": "db-73806e73f0dc223e",
+    "number": 59,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "T2 先读出 A，并基于旧值计算按比例扣减后的值。T1 随后也读出 A，扣减 20 并写回；T2 最后把暂存的计算结果写回 A。这个交织出现了哪种数据异常？",
+    "options": {
+      "A": "丢失修改",
+      "B": "不可重复读",
+      "C": "读脏数据",
+      "D": "幻影读"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "T2 在 T1 写入前取得旧值，最后又覆盖 T1 写入的结果。T1 的扣减没有体现在最后的 A 中，属于丢失修改。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/a4341368ef43851cfad7469fb19d4ca7?style=CHOICE",
+      "chiefId": "a4341368ef43851cfad7469fb19d4ca7",
+      "partId": "73806e73f0dc223ee116f2db6c9c52fa",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "55",
+      "answerVerification": "课程推导",
+      "reviewNote": "已重述两个事务均基于旧值、先扣固定值后覆盖的顺序。所问异常与比例具体数值无关。"
+    }
+  },
+  {
+    "id": "db-325995af77a0e8b0",
+    "number": 60,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "记 r 和 w 为读、写操作。两个事务对 A、B 的操作次序为 r₁(A)、r₂(B)、w₂(B)、w₁(A)、r₁(B)、r₂(A)、w₁(B)、w₂(A)。按冲突可串行化判据，该调度属于哪一类？",
+    "options": {
+      "A": "可串行化调度",
+      "B": "串行调度",
+      "C": "非可串行化调度",
+      "D": "产生死锁的调度"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "B 上 T2 的写入先于 T1 的读取，形成 T2→T1；A 上 T1 的写入先于 T2 的读取，形成 T1→T2。有向环表明不存在冲突等价的串行顺序。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/2ea7cb6a14f3ea9f564559f79a70b654?style=CHOICE",
+      "chiefId": "2ea7cb6a14f3ea9f564559f79a70b654",
+      "partId": "325995af77a0e8b06d1204a171010b3a",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "64",
+      "answerVerification": "课程推导",
+      "reviewNote": "已按图逐一转录 A 和 B 的读写交织，可直接构建冲突图。"
+    }
+  },
+  {
+    "id": "db-bc696efeaa2453f5",
+    "number": 61,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "T1 先取得 X 的排他锁和 Y 的共享锁，读取两项并更新 X，提交时才释放两把锁。T2 等待 Y 的排他锁，获准后又取得 X 的共享锁，并在完成读取和更新后提交释放。按教材三级封锁的分类，两者持有用于读取的锁直到事务结束，符合哪种针对不可重复读的协议？",
+    "options": {
+      "A": "三级封锁协议",
+      "B": "二级封锁协议",
+      "C": "两段锁协议",
+      "D": "一次封锁法"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "三级封锁要求读用共享锁和写用排他锁均保持到事务结束。二级封锁允许读取结束立即放开共享锁，不能保证后续重读保持稳定。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/ce8fc73d45c832a021face5f7164cfee?style=CHOICE",
+      "chiefId": "ce8fc73d45c832a021face5f7164cfee",
+      "partId": "bc696efeaa2453f549b9a58bcc4020c5",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "77-79",
+      "answerVerification": "课程推导",
+      "reviewNote": "已重述共享锁、排他锁及解锁时点。"
+    }
+  },
+  {
+    "id": "db-097a6db272ad52cf",
+    "number": 62,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "T1 和 T2 在该并发执行中，都是先按业务次序取得所需的共享锁和排他锁，再到提交时按次序释放；一旦开始解锁，就不再申请新锁。直接保证调度冲突可串行化的是哪类协议？",
+    "options": {
+      "A": "二级封锁协议",
+      "B": "三级封锁协议",
+      "C": "两段锁协议",
+      "D": "排他锁"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "两段锁以首次解锁为分界，将取得锁的增长阶段和释放锁的收缩阶段分开。按封锁点为事务排序可得到冲突等价的串行调度。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/ce8fc73d45c832a021face5f7164cfee?style=CHOICE",
+      "chiefId": "ce8fc73d45c832a021face5f7164cfee",
+      "partId": "097a6db272ad52cfec098917f50a1b30",
+      "part": 2,
+      "catalogChapter": 12,
+      "number": "77-79",
+      "answerVerification": "课程推导",
+      "reviewNote": "已重述加锁和释放锁的两个阶段，并限定首次解锁后不再申请锁。"
+    }
+  },
+  {
+    "id": "db-d1d1b5f65abc30c5",
+    "number": 63,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "T1 取得 X 的排他锁和 Y 的共享锁后继续执行，无需等待 T2；T2 等待 Y 的排他锁，直到 T1 提交并释放这些锁才继续。为什么这次遵守两段锁的执行没有产生死锁？",
+    "options": {
+      "A": "排他锁",
+      "B": "共享锁",
+      "C": "两段锁协议",
+      "D": "偶然的调度"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "这次等待图中只有 T2→T1，看不到 T1 等待 T2 的反向边，因此不存在环。是否死锁取决于具体交织，遵守两段锁本身不会排除死锁。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/ce8fc73d45c832a021face5f7164cfee?style=CHOICE",
+      "chiefId": "ce8fc73d45c832a021face5f7164cfee",
+      "partId": "d1d1b5f65abc30c5858560a72b2d3b37",
+      "part": 3,
+      "catalogChapter": 12,
+      "number": "77-79",
+      "answerVerification": "课程推导",
+      "reviewNote": "已保留唯一的等待方向与释放顺序，以便判断是否等待成环。"
+    }
+  },
+  {
+    "id": "db-d64c6a0a3dd77bb3",
+    "number": 64,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "T1 已取得 B 的排他锁并更新 B，T2 已取得 A 的共享锁并读取 A。随后 T2 申请 B 的共享锁等候，T1 再申请 A 的排他锁等候。两者此前都没有释放过锁。该交织符合两段锁吗，会发生死锁吗？",
+    "options": {
+      "A": "满足两段锁协议、不发生死锁",
+      "B": "满足两段锁协议、会发生死锁",
+      "C": "不满足两段锁协议、不发生死锁",
+      "D": "不满足两段锁协议、会产生死锁"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "两者还在申请新锁的增长阶段，没有先解锁再申请锁，因此并不违反两段锁。T2 等 T1 放开 B，T1 等 T2 放开 A，等待图成环。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/f4fd4db800777f7f69a99ed9f56266a4?style=CHOICE",
+      "chiefId": "f4fd4db800777f7f69a99ed9f56266a4",
+      "partId": "d64c6a0a3dd77bb3e3127682aa491ed1",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "86-87",
+      "answerVerification": "课程推导",
+      "reviewNote": "已重述各自持有的锁、第二把锁的请求顺序及等待关系。"
+    }
+  },
+  {
+    "id": "db-3fb1a3a8f8317724",
+    "number": 65,
+    "type": "single",
+    "group": "并发异常、可串行性与封锁",
+    "conceptId": "concurrency-control",
+    "stem": "死锁中，T1 持有 B 的排他锁、已把 B 减少 50，接着等待 A；T2 持有 A 的共享锁，只读取过 A，接着等待 B。若回滚成本只按需要撤销的数据写入量衡量，应优先回滚哪个事务？",
+    "options": {
+      "A": "T1",
+      "B": "T2",
+      "C": "T1和T2",
+      "D": "T1或T2"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "回滚 T2 就能释放 A 的共享锁，打破死锁环，并且 T2 没有产生要撤销的数据写入。T1 则至少有一次更新需要撤销。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/f4fd4db800777f7f69a99ed9f56266a4?style=CHOICE",
+      "chiefId": "f4fd4db800777f7f69a99ed9f56266a4",
+      "partId": "3fb1a3a8f83177249f7bb735ed99c76c",
+      "part": 2,
+      "catalogChapter": 12,
+      "number": "86-87",
+      "answerVerification": "课程推导",
+      "reviewNote": "已保留读写情况和等待环，并说明以撤销写入量衡量成本。"
+    }
+  },
+  {
+    "id": "db-db3329beba10843f",
+    "number": 66,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "数据库服务器发生 CPU 故障，运行中的事务被打断，磁盘上的持久数据仍正常。这通常归入哪类故障？",
+    "options": {
+      "A": "事务故障",
+      "B": "系统故障",
+      "C": "介质故障",
+      "D": "计算机病毒"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "机器运行被中断属于系统故障。介质故障通常意味着数据库磁盘等永久存储上的内容受损。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/64aafc6abb46ec94e270fccfdb1b828d?style=CHOICE",
+      "chiefId": "64aafc6abb46ec94e270fccfdb1b828d",
+      "partId": "db3329beba10843fd1a62c5e75ce18d0",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "92",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-598a450357be66aa",
+    "number": 67,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "备份执行期间仍允许其他事务更新数据。这种备份按是否在线运行应归为哪一类？",
+    "options": {
+      "A": "动态备份",
+      "B": "静态备份",
+      "C": "增量备份",
+      "D": "日志备份"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "动态备份在数据库运行时进行，通常利用日志和一致性快照保证备份可恢复。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/d8c74a8e3d58a1bd718a7e01982bfe01?style=CHOICE",
+      "chiefId": "d8c74a8e3d58a1bd718a7e01982bfe01",
+      "partId": "598a450357be66aaee334ffb839b8038",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "111",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-395c8a3b7deb95a2",
+    "number": 68,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "关于采用前像和后像的常见恢复日志，哪一项对介质损坏后的恢复能力描述过度？",
+    "options": {
+      "A": "保存了更新前的数据",
+      "B": "保存了更新后的数据",
+      "C": "无需其它文件可恢复事务故障",
+      "D": "无需其它文件可恢复介质故障"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "磁盘或存储文件损坏时，一般需要先恢复基准备份，再应用日志。更新日志通常不包含完整数据库副本。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/0590d1e4513f046076fb721d6d10c597?style=CHOICE",
+      "chiefId": "0590d1e4513f046076fb721d6d10c597",
+      "partId": "395c8a3b7deb95a282172f920eaed994",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "119",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-3850c21347d21c31",
+    "number": 69,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "要在故障后重建持久数据，预先保留备份与日志体现了哪项基本措施？",
+    "options": {
+      "A": "建立冗余",
+      "B": "并发控制",
+      "C": "加密",
+      "D": "创建完整性约束"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "备份与日志在不同形式上保留冗余，为数据重建提供原始材料。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/7706abefd3a6e613546bb370dc7879d6?style=CHOICE",
+      "chiefId": "7706abefd3a6e613546bb370dc7879d6",
+      "partId": "3850c21347d21c31bb457fea9db2c470",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "123",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-c81c6ff5fabb00d8",
+    "number": 70,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "一个事务已提交，但其修改过的数据页还未写入磁盘。若数据库采用先写日志策略，重启后重新应用该事务修改时主要依赖什么？",
+    "options": {
+      "A": "镜像",
+      "B": "数据库备份",
+      "C": "日志",
+      "D": "两段锁协议"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "恢复时读取持久化日志，识别已提交事务及其变更，再重做尚未反映在数据文件中的更新。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/4e3c5786cdf5b45593e8c3de03d45c18?style=CHOICE",
+      "chiefId": "4e3c5786cdf5b45593e8c3de03d45c18",
+      "partId": "c81c6ff5fabb00d8daf02d8707dbc1d1",
+      "part": 2,
+      "catalogChapter": 12,
+      "number": "16-17",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-055c8270443072f7",
+    "number": 71,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "比较下面的故障原因，哪一项典型地发生在某条事务自身的业务逻辑中？",
+    "options": {
+      "A": "读错误",
+      "B": "写错误",
+      "C": "逻辑错误",
+      "D": "系统掉电"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "事务内部逻辑错误能导致当前事务无法继续，而不必引发数据库实例崩溃。存储损坏和系统掉电影响的范围更大。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/d77c045942d533302ce706724d457843?style=CHOICE",
+      "chiefId": "d77c045942d533302ce706724d457843",
+      "partId": "055c8270443072f70f804f4c2c0ca860",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "93",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-ec45437739308b08",
+    "number": 72,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "某事务因内部错误被迫终止。恢复管理器要清除它已经执行、尚未提交的更新，通常执行哪一种日志动作？",
+    "options": {
+      "A": "BEGIN TRANSACTION",
+      "B": "UNDO",
+      "C": "COMMIT",
+      "D": "REDO"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "UNDO 按已记录的旧值或逆操作撤销未完成事务的修改。REDO 用于重做需要保留的更新。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/50459143697e9591e8c7b4740d769ecb?style=CHOICE",
+      "chiefId": "50459143697e9591e8c7b4740d769ecb",
+      "partId": "ec45437739308b086ae7527753369442",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "94",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-b474e96e6b275380",
+    "number": 73,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "机房突然停电，数据库服务器停止运行。若磁盘介质本身完好，这属于哪一类数据库故障？",
+    "options": {
+      "A": "系统故障",
+      "B": "介质故障",
+      "C": "事务内部故障",
+      "D": "计算机病毒"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "突然停机中断多个事务并可能丢失内存缓冲区，属于系统故障。盘上数据永久损坏才属于介质故障。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/055b27055a7ef9b880b091727e92fc9d?style=CHOICE",
+      "chiefId": "055b27055a7ef9b880b091727e92fc9d",
+      "partId": "b474e96e6b275380cc9e6f13fa4d85b2",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "95",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-19d10f29f8a52c55",
+    "number": 74,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "一个事务在计算金额时发生数值溢出并中止，数据库进程与磁盘仍正常。这是哪一类故障？",
+    "options": {
+      "A": "事务故障",
+      "B": "系统故障",
+      "C": "介质故障",
+      "D": "硬件故障"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "错误发生在单个事务的运算逻辑内。DBMS 可以只回滚受影响的事务，不需要重启系统或还原数据文件。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/9847bdeeaf2b5c5257d83a72ac803ecc?style=CHOICE",
+      "chiefId": "9847bdeeaf2b5c5257d83a72ac803ecc",
+      "partId": "19d10f29f8a52c558428f1aa457777b3",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "96",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-4d86de01bb4b0109",
+    "number": 75,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "采用立即更新，以及允许未提交页写盘、提交时不强制所有修改页写盘的系统，在 CPU 故障后从日志恢复通常涉及哪些操作？",
+    "options": {
+      "A": "UNDO",
+      "B": "REDO",
+      "C": "UNDO+REDO",
+      "D": "后备副本+UNDO+REDO"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "未提交事务可能已有修改写盘，需要 UNDO。已提交事务也可能有部分页未写盘，需要 REDO。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/97cba1687bd00ef5a46eb35a15cea793?style=CHOICE",
+      "chiefId": "97cba1687bd00ef5a46eb35a15cea793",
+      "partId": "4d86de01bb4b01099e8828a8e50044e5",
+      "part": 2,
+      "catalogChapter": 12,
+      "number": "97-98",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-296472c9542ad4d4",
+    "number": 76,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "以下对事务故障、系统崩溃和介质故障的判断，哪一项不成立？",
+    "options": {
+      "A": "系统故障指软硬件错误导致的系统崩溃",
+      "B": "由于事务内部的逻辑错误造成该事务无法执行的故障属于事务故障",
+      "C": "可通过数据的异地备份来减少磁盘故障可能给数据库系统造成数据丢失",
+      "D": "系统故障一定会导致磁盘数据丢失"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "系统崩溃通常造成临时内存数据丢失，磁盘上的数据文件可以仍然完好。异地备份则有助于减轻独立磁盘故障的影响。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/b4a76a7f5becf8553de2dc713ae2c6f2?style=CHOICE",
+      "chiefId": "b4a76a7f5becf8553de2dc713ae2c6f2",
+      "partId": "296472c9542ad4d4788d543508116cbc",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "100",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-d137dfe2c08b6ff1",
+    "number": 77,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "多个事务在运行时，其中一个由于自身处理错误而被强制退出，其余事务可继续处理。这属于哪一类故障？",
+    "options": {
+      "A": "事务故障",
+      "B": "系统故障",
+      "C": "介质故障",
+      "D": "程序BUG"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "受影响的是一个事务而非整套数据库服务。通常由事务恢复清除该事务到失败前的部分更新。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/868fb9a9e3cce5b23f56dd9c3c844f40?style=CHOICE",
+      "chiefId": "868fb9a9e3cce5b23f56dd9c3c844f40",
+      "partId": "d137dfe2c08b6ff16d5f5468f596089b",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "101-102",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-d9ae1a17a5de8674",
+    "number": 78,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "当数据库因某个事务自身故障而强制终止该事务时，哪一方通常负责撤销它尚未提交的数据库修改？",
+    "options": {
+      "A": "由用户对该事务进行回滚",
+      "B": "由程序对该事务进行补偿操作",
+      "C": "由DBMS对该事务进行回滚",
+      "D": "由DBA对该事务进行回滚"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "DBMS 的事务与恢复组件负责自动回滚，使事务的部分更新不残留在数据库中。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/868fb9a9e3cce5b23f56dd9c3c844f40?style=CHOICE",
+      "chiefId": "868fb9a9e3cce5b23f56dd9c3c844f40",
+      "partId": "d9ae1a17a5de867417e063614a7f00b5",
+      "part": 2,
+      "catalogChapter": 12,
+      "number": "101-102",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-6a903b4a8918b61f",
+    "number": 79,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "等待图中出现死锁后，数据库选一个参与事务作为牺牲者并强制中止，数据库服务仍然运行。被选中事务属于哪类故障范围？",
+    "options": {
+      "A": "事务故障",
+      "B": "系统故障",
+      "C": "介质故障",
+      "D": "病毒"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "系统没有整体失效，恢复动作只针对选中的事务。它被中止和回滚后释放锁，其他事务即可继续。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/f8ef53b5ddebdf9e6dff6518b29a18eb?style=CHOICE",
+      "chiefId": "f8ef53b5ddebdf9e6dff6518b29a18eb",
+      "partId": "6a903b4a8918b61fce2528180e8ca1fa",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "103-104",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-171c3d33d5dbcb73",
+    "number": 80,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "某个未提交事务多次更新同一数据项，随后失败。使用前像进行事务恢复时，应按什么方向读取相关日志，执行什么动作？",
+    "options": {
+      "A": "事务故障的恢复不需要访问日志文件",
+      "B": "事务故障恢复时需要REDO已提交的事务",
+      "C": "事务故障恢复时需要正向扫描日志，对该事务进行UNDO操作",
+      "D": "事务故障恢复时需要反向扫描日志，对该事务进行UNDO操作"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "应从该事务最后一次修改开始按逆序执行 UNDO。若按正向撤销，多次更新同一行时可能留下中间值。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/07b88a460df60bc961d14707aae3c675?style=CHOICE",
+      "chiefId": "07b88a460df60bc961d14707aae3c675",
+      "partId": "171c3d33d5dbcb73f2d73be2449210f0",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "107",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-8fee985c7f53c680",
+    "number": 81,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "若只是单个事务失败，且数据库文件和日志介质均完好，采用传统日志恢复时通常需要什么材料和人工参与？",
+    "options": {
+      "A": "事务故障的恢复必须DBA参与",
+      "B": "事务故障的恢复需要数据库复本",
+      "C": "事务故障的恢复只需要日志，不需DBA参与",
+      "D": "事务故障的恢复需要日志和数据库复本"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "DBMS 利用事务日志自动撤销该事务的更新。没有介质损坏时不必先装入备份，也不要求管理员逐条参与。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/25b09ac3255d9f31b65d581c0e71a8af?style=CHOICE",
+      "chiefId": "25b09ac3255d9f31b65d581c0e71a8af",
+      "partId": "8fee985c7f53c6808de01d8c0929aa4d",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "108",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-7992cdc49e0153e6",
+    "number": 82,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "某个事务录入的数据违反完整性约束，导致该事务失败，而其余事务和存储均正常。这属于何种故障？",
+    "options": {
+      "A": "事务故障",
+      "B": "系统故障",
+      "C": "介质故障",
+      "D": "网络故障"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "错误由某笔事务提交的业务数据触发，属于事务故障。数据库可根据约束报错，并按系统事务语义撤销相应范围。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/e06713f1503edfc2d8e8fc2652cb7388?style=CHOICE",
+      "chiefId": "e06713f1503edfc2d8e8fc2652cb7388",
+      "partId": "7992cdc49e0153e623c1bf37267ed212",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "109",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-89207e2dac242e10",
+    "number": 83,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "关于静态与动态转储，以及全量与增量转储，下列哪项说法错误？",
+    "options": {
+      "A": "静态转储在转储期间不允许对数据库进行更新",
+      "B": "动态转储在转储期间允许对数据库进行读取，但不允许更新",
+      "C": "海量转储是指每次转储全部数据",
+      "D": "增量转储是指每次只转储上次转储后更新过的数据"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "动态转储允许事务继续运行，包括更新事务，通常通过快照和日志保证后续恢复的一致性。全量与增量描述的是备出的数据范围。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/e53ca4d3fc71dee9e298a0047350b893?style=CHOICE",
+      "chiefId": "e53ca4d3fc71dee9e298a0047350b893",
+      "partId": "89207e2dac242e1092e6bae49b15e447",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "112",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-387d5dc220930b65",
+    "number": 84,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "数据库维护事务日志有助于多种故障恢复。下面哪一项不属于日志的直接用途？",
+    "options": {
+      "A": "事务故障恢复",
+      "B": "系统故障恢复",
+      "C": "介质故障恢复",
+      "D": "删除计算机病毒"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "日志描述事务状态与修改，可用于事务、系统和介质故障恢复，但不会自行识别及删除计算机病毒。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/78c7c3ea24daf1d644b896ef81eef01f?style=CHOICE",
+      "chiefId": "78c7c3ea24daf1d644b896ef81eef01f",
+      "partId": "387d5dc220930b65be62026a0f5e63fa",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "113",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-9ad51cddaeefbf9b",
+    "number": 85,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "系统中有事务持续运行，管理员希望不停业务并备份全部数据库。该方案应属于哪一种转储？",
+    "options": {
+      "A": "静态全局转储",
+      "B": "静态增量转储",
+      "C": "动态全局转储",
+      "D": "动态增量转储"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "允许事务继续运行体现动态，备份全部数据库体现全局。动态与全局是两个独立的分类维度。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/7b8656332721ce89506b4ffd711fe0af?style=CHOICE",
+      "chiefId": "7b8656332721ce89506b4ffd711fe0af",
+      "partId": "9ad51cddaeefbf9b20a40683dcfb2d82",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "114",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-42b857ea1e7463b8",
+    "number": 86,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "某数据库把更新复制给从库，配置了故障检测与故障切换。关于数据库镜像的主要收益，哪项描述正确？",
+    "options": {
+      "A": "能够降低单个事务自身发生错误的概率",
+      "B": "一定能提高写事务的并发度",
+      "C": "维护副本一致性不产生额外开销",
+      "D": "一个副本故障时，可利用健康副本及故障切换维持服务"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "独立副本可在主副本故障时接替服务，从而降低停机风险。维持镜像一致性通常仍有传输、写入或延迟成本。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/16fbea7b77089a5297f7216276fdff3c?style=CHOICE",
+      "chiefId": "16fbea7b77089a5297f7216276fdff3c",
+      "partId": "42b857ea1e7463b8cf4fbaf4ee8f6b32",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "115",
+      "answerVerification": "课程推导",
+      "reviewNote": "将可用性收益明确限定在配置了故障检测和切换、仍有健康副本时。"
+    }
+  },
+  {
+    "id": "db-9979adc28723e873",
+    "number": 87,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "业务频繁且不能长时间停止事务时，较适合采用哪项备份策略方面的判断？",
+    "options": {
+      "A": "静态备份应经常进行",
+      "B": "动态备份适合在事务请求频繁时进行",
+      "C": "数据更新量小时适合做动态备份",
+      "D": "海量备份适合在事务请求频繁时进行"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "动态备份允许数据库在线处理事务，比要求停写的静态备份更适合不能停业的场景。具体执行时间仍需结合业务负载与资源。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/7ae53c735cc26d79f00204f359d11089?style=CHOICE",
+      "chiefId": "7ae53c735cc26d79f00204f359d11089",
+      "partId": "9979adc28723e873ea9fee6cafba8418",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "116",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-1398cdf1a39491b0",
+    "number": 88,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "动态增量备份期间应用仍可以运行，但服务器 I/O 资源有限。如果可以选择执行时段，应采用哪项建议？",
+    "options": {
+      "A": "动态增量备份过程不允许外部事务程序访问数据库",
+      "B": "动态增量备份会备出全部数据",
+      "C": "动态增量备份装载后数据库即处于一致性状态",
+      "D": "动态增量备份宜在事务不繁忙时进行"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "低负载时段通常能减小备份与业务事务的 I/O 争用。动态允许业务继续运行，增量只备份规定基线之后发生的变化。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/3266ff21d32743b5f03d5c06da1e82f7?style=CHOICE",
+      "chiefId": "3266ff21d32743b5f03d5c06da1e82f7",
+      "partId": "1398cdf1a39491b036af1102738e1035",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "118",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-5926aad81e423a18",
+    "number": 89,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "数据库把事务的开始、结束以及受恢复控制的插入、删除和更新操作记录在哪种文件中？",
+    "options": {
+      "A": "日志",
+      "B": "目录",
+      "C": "用户",
+      "D": "系统"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "事务日志记录事务边界和恢复所需的变更信息，以便故障后识别并重做已提交操作或撤销未完成操作。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/0cdbdb48b17eeb1e63e424f49919d990?style=CHOICE",
+      "chiefId": "0cdbdb48b17eeb1e63e424f49919d990",
+      "partId": "5926aad81e423a18dd9dee2293f6da9a",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "121",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-9a6ee3e9a420f1cf",
+    "number": 90,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "在传统数据库恢复模型中，以下哪项关于事务日志记录或存放的说法正确？",
+    "options": {
+      "A": "事务日志记录了对数据库的所有操作",
+      "B": "事务日志必须严格按照对数据库进行修改的时间次序记录",
+      "C": "事务日志文件应该与数据库文件放在同一存储设备上",
+      "D": "事务日志的主要目的是应用于审计"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "更新记录按可重放的日志顺序记录，恢复依此维持修改间的依赖。日志主要服务于恢复，普通读操作也不必像更新那样逐项记录。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/2aade588cf3a66341a25c0faf5083040?style=CHOICE",
+      "chiefId": "2aade588cf3a66341a25c0faf5083040",
+      "partId": "9a6ee3e9a420f1cf659fa44f5c52685a",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "122",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-d9e3edf64177f0e2",
+    "number": 91,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "将数据备份、登记事务日志、建立数据库镜像与并发封锁相比，哪项主要用于控制并发访问？",
+    "options": {
+      "A": "数据转储",
+      "B": "登记日志文件",
+      "C": "数据库镜像",
+      "D": "封锁机制"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "封锁决定不同事务能否同时读写同一数据。备份、日志与镜像则直接提供恢复或故障切换所需的信息与副本。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/cd845546986b724b2d59e1d6e399a512?style=CHOICE",
+      "chiefId": "cd845546986b724b2d59e1d6e399a512",
+      "partId": "d9e3edf64177f0e2abd1621b8399941a",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "124",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-c2f9bfcd6937039f",
+    "number": 92,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "故障恢复过程中，系统根据日志清除未提交操作的效果。这项内部恢复动作通常称作什么？",
+    "options": {
+      "A": "REDO",
+      "B": "ROLLBACK",
+      "C": "UNDO",
+      "D": "COMMIT"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "UNDO 利用旧值或其他逆操作撤销修改。ROLLBACK 是事务回滚命令或整体过程，可调用这一内部动作。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/7c87bf9f2513a3a509e25a5735af4f50?style=CHOICE",
+      "chiefId": "7c87bf9f2513a3a509e25a5735af4f50",
+      "partId": "c2f9bfcd6937039f754e4ba03cb1085f",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "125",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-da83fcbf464344ec",
+    "number": 93,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "当数据库出现故障时，系统需要把数据库带回可继续服务的一致状态。实现这一目标的机制通常叫什么？",
+    "options": {
+      "A": "恢复机制",
+      "B": "备份机制",
+      "C": "封锁机制",
+      "D": "事务机制"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "恢复机制根据故障类型利用存量数据、备份、日志等重建一致状态。备份是其中的输入手段之一。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/fb44fd0bd28130b95a8cccb665aea192?style=CHOICE",
+      "chiefId": "fb44fd0bd28130b95a8cccb665aea192",
+      "partId": "da83fcbf464344ec1a6c870616027399",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "127",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-e753b47d24d6cd75",
+    "number": 94,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "服务器重启后，从日志发现一笔未提交事务的部分数据修改已经写进数据库文件。为了保证这笔事务全部撤销，需要执行哪项日志操作？",
+    "options": {
+      "A": "Undo",
+      "B": "Redo",
+      "C": "CoDunit",
+      "D": "Rollback"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "根据日志执行 UNDO，撤销故障前该事务已经写入的修改，从而保证事务的原子性。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/22daa1c3623ade5d922e17e16d01b58b?style=CHOICE",
+      "chiefId": "22daa1c3623ade5d922e17e16d01b58b",
+      "partId": "e753b47d24d6cd75c7f95d41f02cb200",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "128-129",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-67ed2c2f531471bb",
+    "number": 95,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "在传统恢复流程中，系统突然崩溃，但原有磁盘数据文件完好。除了继续使用现有数据文件，恢复时还应使用哪项材料？",
+    "options": {
+      "A": "仅需要使用日志",
+      "B": "仅需要使用备份",
+      "C": "必须使用日志和备份",
+      "D": "仅需要使用日志或备份"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "系统故障主要丢失内存状态，保留的数据文件可配合日志恢复。无需先从备份还原整个数据库。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/d0fa973092be4c3354288b18c94bfa45?style=CHOICE",
+      "chiefId": "d0fa973092be4c3354288b18c94bfa45",
+      "partId": "67ed2c2f531471bbc0dbe74dc967728d",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "130",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-96501b750728fae2",
+    "number": 96,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "数据库发生故障后，数据库恢复的主要目标是什么？",
+    "options": {
+      "A": "重新安装数据库管理系统和应用程序",
+      "B": "重新安装应用程序，并将数据库做镜像",
+      "C": "重新安装数据库管理系统，并将数据库做镜像",
+      "D": "在尽可能短的时间内，把数据库恢复到故障发生前的状态"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "恢复要尽快回到一致状态。在典型系统故障模型中，应保留已经提交的事务、清除未完成事务的部分效果。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/f046b41227fb788e482d28e74e63f1e3?style=CHOICE",
+      "chiefId": "f046b41227fb788e482d28e74e63f1e3",
+      "partId": "96501b750728fae2a7f2795871bf9be7",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "131-133",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-02cf1efeaf36616c",
+    "number": 97,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "以下哪一种状态能确定数据库内容处于一个已知的一致状态？假定静态备份来自无活动事务的一致时点，且恢复时完整装载。",
+    "options": {
+      "A": "采用静态副本恢复后",
+      "B": "事务执行过程中",
+      "C": "突然断电后",
+      "D": "缓冲区数据写入数据库后"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "静态副本保留了一个一致时点的数据。装载它即可回到该时点的一致状态；突然断电或仅写出缓冲区并不保证所有事务效果都完整。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/e01f3d2c849619a08a510e966117fb75?style=CHOICE",
+      "chiefId": "e01f3d2c849619a08a510e966117fb75",
+      "partId": "02cf1efeaf36616c7866f84eae008cdc",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "135",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-c945617bc5e4c8dc",
+    "number": 98,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "故障前日志依次记录：T0 开始，T0 把 A 从 1000 改为 950，T1 开始，T1 把 C 从 700 改为 600，T0 把 B 从 2000 改为 2050，T0 提交。若采用需重做已提交、撤销未提交的恢复模型，故障后应如何处理 T0、T1？",
+    "options": {
+      "A": "Undo T0，Redo T1",
+      "B": "Undo T1，Redo T0",
+      "C": "Redo T0，Redo T1",
+      "D": "Undo T1，Undo T0"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "T0 有提交日志，应确保 A=950、B=2050 的更新被重做。T1 没有提交记录，需要撤销其对 C 的修改，使 C 恢复为 700。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/18439538e7e324ced9e9fa7a9408b3ef?style=CHOICE",
+      "chiefId": "18439538e7e324ced9e9fa7a9408b3ef",
+      "partId": "c945617bc5e4c8dcb1942ab908b04d56",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "120",
+      "answerVerification": "课程推导",
+      "reviewNote": "已逐条转录日志，保留事务标识、前后值以及唯一的提交记录。"
+    }
+  },
+  {
+    "id": "db-de9bd4bdc809e7f7",
+    "number": 99,
+    "type": "single",
+    "group": "日志、备份与恢复",
+    "conceptId": "database-recovery",
+    "stem": "传统日志恢复在数据库正常运行期间定期记录恢复所需的事务和缓冲区状态。给这类能够帮助减少恢复扫描范围的记录起什么名字？",
+    "options": {
+      "A": "事务开始记录",
+      "B": "更新后像记录",
+      "C": "检查点记录",
+      "D": "用户登录审计记录"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "检查点给恢复过程提供已知状态和日志位置，可记录活跃事务或尚待刷写的数据页，具体内容取决于恢复算法。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/f046b41227fb788e482d28e74e63f1e3?style=CHOICE",
+      "chiefId": "f046b41227fb788e482d28e74e63f1e3",
+      "partId": "de9bd4bdc809e7f7f38c8f614e407fc3",
+      "part": 3,
+      "catalogChapter": 12,
+      "number": "131-133",
+      "answerVerification": "课程推导",
+      "reviewNote": "将原题中混用的“检查点文件”和检查点记录统一成写入日志中的检查点，避免暗示必须另建文件。"
+    }
+  },
+  {
+    "id": "db-d6252d2b2813c7e8",
+    "number": 100,
+    "type": "single",
+    "group": "数据库安全性与完整性",
+    "conceptId": "database-protection",
+    "stem": "对角色分别授予查询、更新和对象管理权限，主要实现数据库的哪项目标？",
+    "options": {
+      "A": "一致性",
+      "B": "完整性",
+      "C": "安全性",
+      "D": "可靠性"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "授权限制各主体可执行的操作，属于数据库安全控制。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/1866efa76788ceca8b63e6455bc14b2b?style=CHOICE",
+      "chiefId": "1866efa76788ceca8b63e6455bc14b2b",
+      "partId": "d6252d2b2813c7e89278d848bde589e3",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "137",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-0f50b04ad541f55f",
+    "number": 101,
+    "type": "single",
+    "group": "数据库安全性与完整性",
+    "conceptId": "database-protection",
+    "stem": "用户发起数据库连接时，系统需要确认对方提供的账户身份有可信凭据。该步骤属于哪个机制？",
+    "options": {
+      "A": "用户标识与鉴别",
+      "B": "存取控制",
+      "C": "数据加密",
+      "D": "审计"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "用户标识说明申请连接的是哪个账户，鉴别则验证密码、证书或其他凭据。身份成立后再由授权机制判断它能做什么。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/c0ca23a28bd942da2e14093e8d805dc8?style=CHOICE",
+      "chiefId": "c0ca23a28bd942da2e14093e8d805dc8",
+      "partId": "0f50b04ad541f55fd0f1f2a39900ce3e",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "138",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-dc82c09b8fc62324",
+    "number": 102,
+    "type": "single",
+    "group": "数据库安全性与完整性",
+    "conceptId": "database-protection",
+    "stem": "由对象所有者或有授权权力的管理员给具体用户授予某张数据库表的操作权限。这属于哪类安全机制？",
+    "options": {
+      "A": "用户标识与鉴别",
+      "B": "自主存取控制",
+      "C": "强制存取控制",
+      "D": "审计"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "自主存取控制由有相应权限的主体授予或撤销对象级权限。强制存取控制则依照安全标签与系统统一规则实施。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/d9512553e1b065b321730d2693df4527?style=CHOICE",
+      "chiefId": "d9512553e1b065b321730d2693df4527",
+      "partId": "dc82c09b8fc62324033c6104b4d3e213",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "139",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-966bee8590ad6276",
+    "number": 103,
+    "type": "single",
+    "group": "数据库安全性与完整性",
+    "conceptId": "database-protection",
+    "stem": "某系统有录入、处理和查询三类人员，同类人员通常需要相同的数据库权限。怎样配置更易统一维护？",
+    "options": {
+      "A": "针对所有人员建立用户名并授权",
+      "B": "对关系进行分解，每类人员对应一组关系",
+      "C": "建立每类人员的视图并授权给每个人",
+      "D": "建立用户角色并授权"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "为不同工作职责建立角色，先把对象权限授给角色，再让账户加入相应角色。职责变化时只需调整角色成员关系。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/2ac15651c4a71b59d86338735fed729d?style=CHOICE",
+      "chiefId": "2ac15651c4a71b59d86338735fed729d",
+      "partId": "966bee8590ad627643666544d13710e5",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "141",
+      "answerVerification": "课程推导"
+    }
+  },
+  {
+    "id": "db-62f59e07edb0a0d0",
+    "number": 104,
+    "type": "single",
+    "group": "数据库安全性与完整性",
+    "conceptId": "database-protection",
+    "stem": "以下哪项主要用于确保写入数据满足业务或模式约束，而不用于验证身份、限制访问或控制可见数据？",
+    "options": {
+      "A": "完整性约束",
+      "B": "视图",
+      "C": "密码验证",
+      "D": "用户授权"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "完整性约束维护数据取值、关系和引用的正确性。密码验证、授权和按需要设置的受限视图属于常见安全控制。",
+    "source": {
+      "url": "https://www.ruankaoba.com/paper/chapterId/29338ded82f742f898361586b729c259/chiefId/5cbedacf91de3ba6345f04b6dc519e10?style=CHOICE",
+      "chiefId": "5cbedacf91de3ba6345f04b6dc519e10",
+      "partId": "62f59e07edb0a0d01c97f4510209de63",
+      "part": 1,
+      "catalogChapter": 12,
+      "number": "144",
+      "answerVerification": "课程推导"
+    }
+  }
+]

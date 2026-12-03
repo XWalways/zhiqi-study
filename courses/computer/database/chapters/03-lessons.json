@@ -1,0 +1,188 @@
+{
+  "title": "SQL 语言",
+  "subtitle": "从表、索引与视图，到查询、约束、授权和过程化扩展。",
+  "sections": [
+    {
+      "id": "database-languages",
+      "title": "数据库语言的分类",
+      "summary": "按语句改变的是模式、数据、权限还是事务状态来区分。",
+      "keyTakeaway": "DDL 定义结构，DML 访问或修改数据，DCL 管理权限，TCL 控制事务。",
+      "example": "CREATE TABLE 创建结构，UPDATE 修改行，GRANT 授予权限。",
+      "pitfall": "不同教材会把 SELECT 独立归入 DQL，或并入广义 DML。",
+      "bodyHtml": "<h4>数据库语言的分类</h4><p>数据库语言将用户意图翻译为 DBMS 可执行的操作。DDL 包括 CREATE、ALTER、DROP，改变数据字典。INSERT、UPDATE、DELETE 改变数据内容，SELECT 检索数据。GRANT、REVOKE 管理访问。COMMIT、ROLLBACK 与 SAVEPOINT 确定事务边界。</p>"
+    },
+    {
+      "id": "sql-basics",
+      "title": "SQL 的组成与特点",
+      "summary": "利用声明式语句表达所需结果，识别 NULL 和重复行。",
+      "keyTakeaway": "SQL 查询按条件产生结果，未指定 ORDER BY 时行序不稳定。",
+      "example": "SELECT DISTINCT department_id FROM employee 返回不同的部门号。",
+      "pitfall": "NULL 表示未知或缺失。比较空值用 IS NULL。等于 NULL 的表达式不会为真。",
+      "bodyHtml": "<h4>SQL 的组成与特点</h4><p>SQL 用一套语言描述结构、查询、修改、约束和权限。它采用声明式风格，由优化器挑选物理执行方案。SELECT 默认保留重复行，DISTINCT 可对整个输出行去重。SQL 采用真、假和未知三值逻辑，WHERE 只保留真。</p>"
+    },
+    {
+      "id": "sql-ddl",
+      "title": "表、索引与视图",
+      "summary": "用 DDL 建立数据对象，区别逻辑视图和物理访问路径。",
+      "keyTakeaway": "基本表保存数据，普通视图保存查询定义，索引支持访问路径。",
+      "example": "为订单创建（客户号，订单日期）索引，支持按客户查找日期范围。",
+      "pitfall": "索引与约束承担不同职责。给字段建普通索引不会自动限制重复值。",
+      "bodyHtml": "<h4>表、索引与视图</h4><p>常用域类型包括整数、定点数、字符、日期和时间。定点金额适合 DECIMAL。CREATE TABLE 定义列与约束，ALTER TABLE 调整结构，DROP TABLE 删除表对象。视图用 CREATE VIEW 定义，可封装连接和限制暴露字段。普通视图与显式储存查询结果的物化视图区分。更新频繁的表需要权衡索引的写入开销。</p><pre><code class=\"language-sql\">CREATE TABLE account (\n  id INTEGER PRIMARY KEY,\n  owner_id INTEGER NOT NULL,\n  balance DECIMAL(12, 2) NOT NULL CHECK (balance &gt;= 0)\n);\nCREATE INDEX account_owner_idx ON account (owner_id);\nCREATE VIEW positive_accounts AS\nSELECT id, owner_id FROM account WHERE balance &gt; 0;</code></pre>"
+    },
+    {
+      "id": "sql-queries",
+      "title": "查询、连接与聚合",
+      "summary": "按逻辑阶段理解查询、分组、子查询与集合操作。",
+      "keyTakeaway": "WHERE 过滤输入行，HAVING 过滤分组，ORDER BY 决定输出顺序。",
+      "example": "LEFT JOIN 保留无订单客户，COUNT(o.id) 给这些客户计为 0。",
+      "pitfall": "将右表匹配条件写在 WHERE 中，可能移除外连接补 NULL 的行。",
+      "bodyHtml": "<h4>查询、连接与聚合</h4><p>逻辑求值通常从 FROM、JOIN 与 ON 开始，再经过 WHERE、GROUP BY、HAVING、SELECT、DISTINCT 和 ORDER BY。COUNT(*) 统计行，COUNT(列) 跳过 NULL。连接可用别名区分同名列；LIKE 中 % 表示零个或多个字符，_ 表示一个字符。</p><p>EXISTS 测试子查询是否返回记录。NOT IN 的列表若包含 NULL 可能产生 UNKNOWN，反匹配可用相关 NOT EXISTS。UNION 去重，UNION ALL 保留重复，INTERSECT 和 EXCEPT 计算交集与差集。带聚合或分组的视图通常无法直接逐行更新。</p><pre><code class=\"language-sql\">SELECT c.id, COUNT(o.id) AS order_count\nFROM customer AS c\nLEFT JOIN order_header AS o ON o.customer_id = c.id\nGROUP BY c.id\nHAVING COUNT(o.id) &gt;= 1\nORDER BY order_count DESC, c.id;</code></pre>"
+    },
+    {
+      "id": "sql-constraints",
+      "title": "SQL 完整性约束",
+      "summary": "使用列级与表级约束表达业务规则。",
+      "keyTakeaway": "PRIMARY KEY、FOREIGN KEY、UNIQUE、NOT NULL 和 CHECK 分工不同。",
+      "example": "选课表用 PRIMARY KEY(student_id, course_id) 阻止重复选课。",
+      "pitfall": "CHECK (score >= 0) 不会替代 NOT NULL。唯一性对 NULL 的规则也因数据库而异。",
+      "bodyHtml": "<h4>SQL 完整性约束</h4><p>主键提供行标识，外键约束引用关系，UNIQUE 防止受约束值重复。涉及多列的键和值条件可定义为表级约束。删除父行时可限制、级联、设为空或按产品规则延迟检查。全局断言是 SQL 标准中的跨表规则表达方式，具体产品可用约束、触发器或受控事务实现。</p><pre><code class=\"language-sql\">CREATE TABLE enrollment (\n  student_id INTEGER REFERENCES student(id),\n  course_id INTEGER REFERENCES course(id),\n  score INTEGER CHECK (score BETWEEN 0 AND 100),\n  PRIMARY KEY (student_id, course_id)\n);</code></pre>"
+    },
+    {
+      "id": "sql-privileges",
+      "title": "授权、撤销与角色",
+      "summary": "把操作权限限定到角色、对象和实际任务。",
+      "keyTakeaway": "通过角色集中授予权限，WITH GRANT OPTION 允许继续转授权。",
+      "example": "给报表角色授予特定汇总视图的 SELECT 权限。",
+      "pitfall": "撤销某一路径上的权限后，用户仍可能通过其他角色拥有同一权限。",
+      "bodyHtml": "<h4>授权、撤销与角色</h4><p>GRANT 指定对象、操作和接收者，REVOKE 撤销授权。不同系统在级联撤销、对象所有者和角色继承方面有差异。视图可以减少暴露列或行。管理权限和日常查询权限应分别授予。</p><pre><code class=\"language-sql\">GRANT SELECT ON order_summary TO reporting;\nREVOKE SELECT ON order_summary FROM reporting;</code></pre>"
+    },
+    {
+      "id": "sql-triggers",
+      "title": "触发器的事件与执行时机",
+      "summary": "按事件、时间、粒度和动作阅读触发器。",
+      "keyTakeaway": "区分 BEFORE 与 AFTER、行级与语句级，再判断旧值和新值可用性。",
+      "example": "更新库存后，行级 AFTER UPDATE 触发器可记录变化前后的数量。",
+      "pitfall": "批量 UPDATE 可能只触发一次语句级触发器，却触发多次行级触发器。",
+      "bodyHtml": "<h4>触发器的事件与执行时机</h4><p>常见触发事件是 INSERT、UPDATE、DELETE。行级触发器按受影响行执行，语句级触发器针对整个语句。BEFORE 可用于校验或按产品语法调整新记录，AFTER 适合审计，部分产品在视图上支持 INSTEAD OF。更新有旧值和新值，插入仅有新值，删除仅有旧值。创建、替换和删除触发器的语法随数据库产品而变化。</p>"
+    },
+    {
+      "id": "embedded-sql",
+      "title": "嵌入式 SQL 与动态 SQL",
+      "summary": "理解宿主程序的参数、结果集和动态查询。",
+      "keyTakeaway": "固定结构的查询通过参数绑定传值，多行结果可通过游标或结果集迭代。",
+      "example": "按用户选择的时间区间筛选订单时，起止时间作为绑定参数传入。",
+      "pitfall": "绑定参数用于值，通常不能代替表名、列名或排序方向。",
+      "bodyHtml": "<h4>嵌入式 SQL 与动态 SQL</h4><p>嵌入式 SQL 由预编译器或数据库接口处理宿主变量和 SQL 之间的类型转换。单行查询可写入宿主变量，多行查询通过打开、提取、关闭游标处理。动态 SQL 在运行时构造或准备语句，再绑定、执行和读取结果。结构确需变化时，应用应从明确允许的列名和排序项中选择。</p>"
+    },
+    {
+      "id": "object-sql",
+      "title": "SQL 对象关系扩展",
+      "summary": "理解复杂类型、引用、继承、函数和过程。",
+      "keyTakeaway": "对象关系扩展在关系模型上加入结构类型、集合及方法等表达能力。",
+      "example": "地址可表达为包含城市和邮编的结构值，也可按查询需求拆为独立列。",
+      "pitfall": "结构值、引用标识和传统主外键是不同机制，SQL 实现支持程度不同。",
+      "bodyHtml": "<h4>SQL 对象关系扩展</h4><p>SQL-99 及后续标准扩展了集合、结构化用户定义类型与引用表达。继承表示类型之间的层次关系，复杂类型查询可访问字段或展开集合。函数用于计算返回值，存储过程封装一系列数据库操作；参数风格、事务控制和过程语言要按产品语义判断。</p>"
+    }
+  ],
+  "mindmap": [
+    {
+      "label": "数据库语言的分类",
+      "target": "database-languages",
+      "highlight": true,
+      "children": [
+        {
+          "label": "DDL 定义结构，DML 访问或修改数据，DCL 管理权限，TCL 控制事务。",
+          "target": "database-languages"
+        }
+      ]
+    },
+    {
+      "label": "SQL 的组成与特点",
+      "target": "sql-basics",
+      "highlight": false,
+      "children": [
+        {
+          "label": "SQL 查询按条件产生结果，未指定 ORDER BY 时行序不稳定。",
+          "target": "sql-basics"
+        }
+      ]
+    },
+    {
+      "label": "表、索引与视图",
+      "target": "sql-ddl",
+      "highlight": false,
+      "children": [
+        {
+          "label": "基本表保存数据，普通视图保存查询定义，索引支持访问路径。",
+          "target": "sql-ddl"
+        }
+      ]
+    },
+    {
+      "label": "查询、连接与聚合",
+      "target": "sql-queries",
+      "highlight": false,
+      "children": [
+        {
+          "label": "WHERE 过滤输入行，HAVING 过滤分组，ORDER BY 决定输出顺序。",
+          "target": "sql-queries"
+        }
+      ]
+    },
+    {
+      "label": "SQL 完整性约束",
+      "target": "sql-constraints",
+      "highlight": true,
+      "children": [
+        {
+          "label": "PRIMARY KEY、FOREIGN KEY、UNIQUE、NOT NULL 和 CHECK 分工不同。",
+          "target": "sql-constraints"
+        }
+      ]
+    },
+    {
+      "label": "授权、撤销与角色",
+      "target": "sql-privileges",
+      "highlight": false,
+      "children": [
+        {
+          "label": "通过角色集中授予权限，WITH GRANT OPTION 允许继续转授权。",
+          "target": "sql-privileges"
+        }
+      ]
+    },
+    {
+      "label": "触发器的事件与执行时机",
+      "target": "sql-triggers",
+      "highlight": false,
+      "children": [
+        {
+          "label": "区分 BEFORE 与 AFTER、行级与语句级，再判断旧值和新值可用性。",
+          "target": "sql-triggers"
+        }
+      ]
+    },
+    {
+      "label": "嵌入式 SQL 与动态 SQL",
+      "target": "embedded-sql",
+      "highlight": false,
+      "children": [
+        {
+          "label": "固定结构的查询通过参数绑定传值，多行结果可通过游标或结果集迭代。",
+          "target": "embedded-sql"
+        }
+      ]
+    },
+    {
+      "label": "SQL 对象关系扩展",
+      "target": "object-sql",
+      "highlight": false,
+      "children": [
+        {
+          "label": "对象关系扩展在关系模型上加入结构类型、集合及方法等表达能力。",
+          "target": "object-sql"
+        }
+      ]
+    }
+  ]
+}

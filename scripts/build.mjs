@@ -205,7 +205,7 @@ function publishQuestions(questions) {
 
 function renderPage(relHtmlPath, pageType, payload, visuals = []) {
   const rootPrefix = rootPrefixFor(relHtmlPath);
-  const chapterVersions = { 'computer/security': '?v=security-26-14', 'computer/network': '?v=network-7' };
+  const chapterVersions = { 'computer/security': '?v=security-26-14', 'computer/network': '?v=network-7', 'computer/database': '?v=database-1' };
   const chapterVersion = pageType === 'chapter' ? chapterVersions[payload.course.route] : '';
   const inlineTemplates = visuals
     .filter(v => diagramTemplates[v.type])
@@ -288,9 +288,11 @@ for (const course of courses) {
     const questions = publishQuestions(readJson(`courses/${course.route}/chapters/${ch.id}-questions.json`));
     for (const { figure } of questions) {
       if (!figure) continue;
-      const asset = /^assets\/network\/([a-z\d-]+\.svg)$/.exec(figure.asset);
-      if (!asset) throw new Error(`Invalid question figure asset: ${figure.asset}`);
-      writeOut(figure.asset, read(`courses/${course.route}/figures/${asset[1]}`));
+      const asset = /^assets\/(network|database)\/([a-z\d-]+\.svg)$/.exec(figure.asset);
+      if (!asset || course.route !== `computer/${asset[1]}`) {
+        throw new Error(`Invalid question figure asset: ${figure.asset}`);
+      }
+      writeOut(figure.asset, read(`courses/${course.route}/figures/${asset[2]}`));
     }
     const key = `${course.route}/${ch.id}`;
     const visuals = lessonVisuals || visualsMap[key] || [];

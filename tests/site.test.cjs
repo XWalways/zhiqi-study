@@ -201,6 +201,103 @@ test('computer/security builds 26 grouped chapters and preserves the previous qu
   assert.deepEqual(referencedPdfs, new Set(pdfPages.keys()));
 });
 
+test('computer/database publishes nine chapters with linked lessons and a source-traceable choice bank', () => {
+  const databasePath = path.join(root, 'courses', 'computer', 'database');
+  const { chapters: indexed } = require(path.join(databasePath, 'source-coverage.json'));
+  const course = require(path.join(databasePath, 'course.json'));
+  const loadChapter = id => {
+    const file = path.join(dist, 'computer', 'database', `${id}.html`);
+    const html = fs.readFileSync(file, 'utf8');
+    return { html, data: JSON.parse(html.match(/<script>window\.STUDY_CONTENT=(.*);<\/script>/)[1]) };
+  };
+  assert.equal(course.title, '数据库系统');
+  assert.equal(loadChapter('index').data.course.title, course.title);
+  assert.deepEqual(indexed.map(chapter => chapter.textbookChapter), [6, 7, 8, 9, 11, 12, 13, 14, 16]);
+  assert.deepEqual(course.chapters.map(chapter => chapter.id), indexed.map(chapter => chapter.chapter));
+  const sourceQuestions = new Map();
+  const seenQuestions = new Set();
+  const chapterLessons = new Map();
+  const references = [];
+  for (const id of course.chapters.map(chapter => chapter.id)) {
+    const { html, data } = loadChapter(id);
+    const source = indexed.find(chapter => chapter.chapter === id);
+    const ids = new Set(data.lessons.sections.map(section => section.id));
+    chapterLessons.set(id, ids);
+    assert.ok(data.chapter.ready);
+    assert.deepEqual(ids, new Set(Object.values(source.sections)));
+    assert.equal(data.questions.length, source.publishedChoices);
+    const mapTargets = [];
+    const checkMap = nodes => nodes.forEach(node => {
+      assert.ok(ids.has(node.target), node.label);
+      mapTargets.push(node.target);
+      if (node.children) checkMap(node.children);
+    });
+    checkMap(data.lessons.mindmap);
+    assert.deepEqual(new Set(mapTargets), ids);
+    for (const section of data.lessons.sections) {
+      assert.ok(section.summary && section.keyTakeaway && section.example && section.pitfall);
+      references.push(...section.bodyHtml.matchAll(/href="\.\/(\d{2})\.html#([\w-]+)"/g));
+    }
+    const originals = require(path.join(databasePath, 'chapters', `${id}-questions.json`));
+    for (const [i, question] of data.questions.entries()) {
+      assert.ok(!seenQuestions.has(question.id), question.id);
+      seenQuestions.add(question.id);
+      assert.ok(ids.has(question.conceptId), question.id);
+      assert.equal(question.number, i + 1);
+      assert.deepEqual(Object.keys(question.options), ['A', 'B', 'C', 'D']);
+      assert.ok(quiz.isScored(question) && quiz.grade(question, question.answer), question.id);
+      assert.ok(question.explanationSupplement.trim());
+      assert.equal(question.source, undefined);
+      assert.equal(question.id, originals[i].id);
+      if (originals[i].source.referenceAnswer) {
+        assert.deepEqual([...originals[i].source.referenceAnswer].sort(), [...question.answer].sort());
+      }
+      assert.ok(!sourceQuestions.has(originals[i].source.partId));
+      sourceQuestions.set(originals[i].source.partId, {
+        id: question.id,
+        chapter: originals[i].source.catalogChapter,
+        group: originals[i].source.chiefId,
+      });
+      if (question.figure) {
+        assert.ok(question.figure.alt.trim());
+        assert.match(fs.readFileSync(path.join(dist, question.figure.asset), 'utf8'), /<svg\b/);
+        assert.ok(html.includes(`as="image" href="../../${question.figure.asset}"`));
+      }
+    }
+  }
+  assert.equal(fs.existsSync(path.join(dist, 'computer', 'database', 'source-coverage.json')), false);
+  for (const [, chapter, id] of references) assert.ok(chapterLessons.get(chapter)?.has(id), id);
+  const reviewed = new Set();
+  const trackedParts = new Set();
+  for (const chapter of indexed) {
+    const totals = {};
+    for (const group of chapter.groups || []) {
+      for (const part of group.parts) {
+        assert.ok(!trackedParts.has(part.id), part.id);
+        trackedParts.add(part.id);
+        assert.match(part.status, /^(published|duplicate|sourceIssue|outOfScope)$/);
+        totals[part.status] = (totals[part.status] || 0) + 1;
+        if (part.status === 'published') {
+          assert.deepEqual(sourceQuestions.get(part.id), {
+            id: part.questionId, chapter: chapter.textbookChapter, group: group.chiefId,
+          });
+          reviewed.add(part.id);
+        } else {
+          assert.ok(part.reason?.trim(), part.id);
+          if (part.status === 'duplicate') {
+            assert.notEqual(part.equivalentPartId, part.id);
+            assert.ok(part.retainedQuestionId, part.id);
+            assert.equal(sourceQuestions.get(part.equivalentPartId)?.id, part.retainedQuestionId);
+          }
+        }
+      }
+    }
+    assert.deepEqual(totals, chapter.reviewTotals);
+    assert.equal(Object.values(totals).reduce((sum, count) => sum + count, 0), chapter.listedChoices ?? 0);
+  }
+  assert.deepEqual(reviewed, new Set(sourceQuestions.keys()));
+});
+
 test('computer/network builds the lecture and supplements with diagram and quiz links', () => {
   const { lecture, questionBank, referenceReview } = require('../courses/computer/network/source-coverage.json');
   const course = require('../courses/computer/network/course.json');

@@ -14,7 +14,7 @@
  const KEY=chapter?chapterKey(course,chapter.id):null;
  const recordKeys=new Set(site.courses.flatMap(entry=>entry.chapters
   .filter(ch=>ch.ready).map(ch=>chapterKey(entry,ch.id))));
- const bankSize=['computer/security','computer/network'].includes(course?.route)?C.questions?.length:undefined;
+ const bankSize=['computer/security','computer/network','computer/database'].includes(course?.route)?C.questions?.length:undefined;
  const scoredBankSize=bankSize===undefined?undefined:C.questions.filter(window.StudyQuiz.isScored).length;
  const empty=()=>({version:1,answers:{},drafts:{},caseDrafts:{},favorites:[],reading:{seen:[],lastConcept:'',scrollY:0},test:{drafts:{},caseDrafts:{},submitted:false,bankSize,scoredBankSize}});
  let storageAvailable=true,state=empty(),quizCleanup=null,view='learn',toastTimer,ppfTimer=null;

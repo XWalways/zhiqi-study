@@ -1,0 +1,48 @@
+{
+  "title": "数据库设计与案例分析",
+  "subtitle": "通过两个完整案例把业务规则、关系设计和 SQL 验证连起来。",
+  "sections": [
+    {
+      "id": "sql-case",
+      "title": "SQL 应用案例",
+      "summary": "用订单、客户和明细练习连接、汇总及反向匹配。",
+      "keyTakeaway": "先确认统计粒度与需要保留的行，再选择连接与分组方法。",
+      "example": "输出每个客户的订单行金额，保留没有订单的客户并把金额填为零。",
+      "pitfall": "跨越 1:N 关系后直接统计订单数会重复计数，先按订单汇总或按订单号去重。",
+      "bodyHtml": "<h4>SQL 应用案例</h4><p>建立客户、订单与明细三个关系。客户到订单为 1:N，订单到明细也为 1:N。成交金额由数量和成交价计算。报表要保留所有客户，因此从客户开始左连接。验证有订单、无订单和多行明细三类输入。若需查没有购买某产品的客户，用以客户为相关变量的 NOT EXISTS。</p><pre><code class=\"language-sql\">SELECT c.id, COALESCE(SUM(l.quantity * l.unit_price), 0) AS amount\nFROM customer AS c\nLEFT JOIN order_header AS o ON o.customer_id = c.id\nLEFT JOIN order_line AS l ON l.order_id = o.id\nGROUP BY c.id\nORDER BY c.id;</code></pre><p>涉及关联与分组时可练习<a href=\"./03.html#sql-queries\">查询、连接与聚合</a>。</p>"
+    },
+    {
+      "id": "design-case",
+      "title": "数据库设计应用案例",
+      "summary": "用比赛、孵化基地与停车场三个场景理解规则和表结构。",
+      "keyTakeaway": "先识别实体身份与约束，再用不同业务场景检验模式与事务。",
+      "example": "同一车位允许多次历史停车，用单独记录标识每次入场，并限制同一时刻只有一笔开放停车。",
+      "pitfall": "只存当前占用状态无法重建历史入住和收费记录。",
+      "bodyHtml": "<h4>数据库设计应用案例</h4><p>联赛场景可建球队、赛季、参赛和比赛。比赛分别引用主队和客队，校验两队不同且均属于该赛季。孵化基地场景可建企业、场地、入驻合同，合同保留起止期并验证同一场地的有效租期不会重叠。</p><p>停车场场景可建车位、车辆和停车记录，停车记录保留入场、出场和收费信息。开单与更新车位状态需在同一事务里完成，以约束或并发控制避免重复占用。验证空车位、重复入场、正常离场、历史核算和并发申请。</p><p>可回到<a href=\"./05.html#design-logical\">逻辑设计与 E-R 转换</a>及<a href=\"./06.html#concurrency-control\">并发控制</a>查看相关练习。</p>"
+    }
+  ],
+  "mindmap": [
+    {
+      "label": "SQL 应用案例",
+      "target": "sql-case",
+      "highlight": true,
+      "children": [
+        {
+          "label": "先确认统计粒度与需要保留的行，再选择连接与分组方法。",
+          "target": "sql-case"
+        }
+      ]
+    },
+    {
+      "label": "数据库设计应用案例",
+      "target": "design-case",
+      "highlight": true,
+      "children": [
+        {
+          "label": "先识别实体身份与约束，再用不同业务场景检验模式与事务。",
+          "target": "design-case"
+        }
+      ]
+    }
+  ]
+}
