@@ -201,8 +201,8 @@ test('computer/security builds 26 grouped chapters and preserves the previous qu
   assert.deepEqual(referencedPdfs, new Set(pdfPages.keys()));
 });
 
-test('computer/network builds the lecture in order with diagram and quiz links', () => {
-  const { lecture, questionBank } = require('../courses/computer/network/source-coverage.json');
+test('computer/network builds the lecture and supplements with diagram and quiz links', () => {
+  const { lecture, questionBank, referenceReview } = require('../courses/computer/network/source-coverage.json');
   const course = require('../courses/computer/network/course.json');
   const chapterOrder = ['概述', '物理层', '数据链路层', '网络层', '传输层', '应用层'];
   assert.deepEqual(course.chapters.map(chapter => chapter.title), chapterOrder);
@@ -211,6 +211,8 @@ test('computer/network builds the lecture in order with diagram and quiz links',
   const questionsByText = new Set();
   const sourceParts = new Set();
   const visualTypes = new Set();
+  const supplementIds = new Set();
+  const normalizeQuestionText = text => text.normalize('NFKC').replace(/\s/g, '').toLowerCase();
   let nextPage = 1;
   for (const [index, chapter] of course.chapters.entries()) {
     const { id } = chapter;
@@ -218,7 +220,15 @@ test('computer/network builds the lecture in order with diagram and quiz links',
     const data = JSON.parse(html.match(/<script>window\.STUDY_CONTENT=(.*);<\/script>/)[1]);
     const sections = new Set(data.lessons.sections.map(section => section.id));
     const coverage = lecture.chapters[index].sections;
-    assert.deepEqual(coverage.map(section => section.id), [...sections]);
+    const supplemental = data.lessons.sections.filter(section => section.supplement);
+    const lectureIds = data.lessons.sections.filter(section => !section.supplement).map(section => section.id);
+    assert.deepEqual(coverage.map(section => section.id), lectureIds);
+    for (const section of supplemental) {
+      assert.ok(!supplementIds.has(section.id), section.id);
+      supplementIds.add(section.id);
+      assert.ok(data.chapter.visuals.some(visual => visual.sectionId === section.id), section.id);
+      assert.ok(data.questions.some(question => question.conceptId === section.id && quiz.isScored(question)), section.id);
+    }
     for (const { pages: [start, end] } of coverage) {
       assert.equal(start, nextPage);
       assert.ok(end >= start);
@@ -258,13 +268,21 @@ test('computer/network builds the lecture in order with diagram and quiz links',
       const key = `${source.url}#${source.part || ''}`;
       assert.ok(!sourceParts.has(key), key);
       sourceParts.add(key);
-      const normalized = question.stem.normalize('NFKC').replace(/[\s\p{P}]/gu, '').toLowerCase();
+      const normalized = JSON.stringify([
+        normalizeQuestionText(question.stem).replace(/[。．?？!！]+$/, ''),
+        Object.values(question.options || {}).map(normalizeQuestionText).sort(),
+        question.figure?.asset,
+      ]);
       assert.ok(!questionsByText.has(normalized), question.id);
       questionsByText.add(normalized);
       assert.ok(question.explanationSupplement.trim(), question.id);
       if (quiz.isScored(question)) {
         assert.ok(quiz.grade(question, question.answer), question.id);
         assert.equal(new Set(Object.values(question.options)).size, 4);
+      } else if (question.type === 'pending') {
+        assert.equal(question.answer, undefined);
+        assert.equal(Object.keys(question.options).length, 4);
+        assert.ok(quiz.hasChoices(question));
       } else {
         assert.equal(question.type, 'case');
         assert.ok(question.prompts.length);
@@ -277,7 +295,110 @@ test('computer/network builds the lecture in order with diagram and quiz links',
     }
   }
   assert.equal(nextPage, lecture.pages + 1);
+  assert.deepEqual(supplementIds, new Set(referenceReview.supplementSections));
   assert.equal(ids.size, questionBank.publishedQuestions);
+});
+
+test('computer/network accounts for each deduplicated item and assigns each published item once', () => {
+  const base = '../courses/computer/network';
+  const { questionBank } = require(`${base}/source-coverage.json`);
+  const { papers, duplicates, uniqueItems } = require(`${base}/source-choice-index.json`);
+  const selection = require(`${base}/course-question-selection.json`);
+  const rejectedOriginals = new Set(duplicates.map(pair => pair.item));
+  const canonicalRefs = new Set(papers.flatMap(({session, chiefIds}) =>
+    chiefIds.map((_, i) => `${session}/${i+1}`).filter(ref => !rejectedOriginals.has(ref))));
+  assert.equal(canonicalRefs.size, uniqueItems);
+  assert.deepEqual(new Set(Object.keys(selection)), canonicalRefs);
+
+  const questionsById = new Map();
+  const { chapters } = require(`${base}/course.json`);
+  const { courseSelection } = questionBank;
+  for (const { id } of chapters) {
+    const questions = require(`${base}/chapters/${id}-questions.json`);
+    assert.equal(questions.length, courseSelection.countByChapter[id]);
+    for (const question of questions) {
+      assert.ok(!questionsById.has(question.id), question.id);
+      questionsById.set(question.id, question);
+    }
+  }
+
+  const seen = new Set();
+  const combined = new Map();
+  const totals = {};
+  for (const [ref, entry] of Object.entries(selection)) {
+    totals[entry.status] = (totals[entry.status] || 0) + 1;
+    if (entry.status === 'duplicate') {
+      assert.match(selection[entry.retained]?.status || '', /^(?:previous|addedScored|addedPending)$/);
+    } else if (entry.id) {
+      const question = questionsById.get(entry.id);
+      assert.ok(question, ref);
+      assert.equal(question.conceptId, entry.conceptId, ref);
+      if (entry.status === 'previousCombined') {
+        const [session, number] = ref.split('/');
+        const [first, last] = question.source.number.split('-').map(Number);
+        assert.equal(question.source.date, session);
+        assert.ok(Number(number) >= first && Number(number) <= last, ref);
+        combined.set(entry.id, (combined.get(entry.id) || 0) + 1);
+      } else {
+        assert.ok(!seen.has(entry.id), ref);
+      }
+      seen.add(entry.id);
+      if (entry.status.startsWith('added')) {
+        assert.equal(question.source.choiceRef, ref);
+        const [session, number] = ref.split('/');
+        const paper = papers.find(item => item.session === session);
+        assert.ok(question.source.url.endsWith(`/paperId/${paper.paperId}/chiefId/${paper.chiefIds[number-1]}`), ref);
+        assert.equal(quiz.isScored(question), entry.status === 'addedScored');
+      }
+    } else {
+      assert.ok(['missingFigure', 'outOfScope', 'unusable'].includes(entry.status), ref);
+    }
+  }
+  for (const [id, count] of combined) {
+    assert.equal(count, questionsById.get(id).source.referenceAnswer.length, id);
+  }
+  assert.deepEqual(totals, courseSelection.totals);
+  assert.equal(seen.size + [...questionsById.values()].filter(q => q.type === 'case').length, courseSelection.published);
+  assert.ok(!fs.existsSync(path.join(dist, 'computer/network', 'course-question-selection.json')));
+});
+
+test('computer/network publishes verified answers and keeps exercises with unavailable figures out of the quizzes', () => {
+  const base = '../courses/computer/network';
+  const { chapters } = require(`${base}/course.json`);
+  const { questionBank: { siteReview } } = require(`${base}/source-coverage.json`);
+  const selection = require(`${base}/course-question-selection.json`);
+  const questions = chapters.flatMap(({ id }) => require(`${base}/chapters/${id}-questions.json`));
+  const verified = questions.filter(q => q.source.answerVerification?.method === '指定题库参考答案');
+  assert.equal(verified.length, siteReview.requestedPending);
+  assert.equal(verified.length, siteReview.choicesScored);
+  for (const q of verified) {
+    assert.deepEqual(q.answer, [q.source.answerVerification.answer], q.id);
+    assert.equal(quiz.isScored(q), true, q.id);
+  }
+  assert.equal(questions.filter(q => q.type === 'pending').length, siteReview.pendingAfterReview);
+
+  const cases = questions.filter(q => q.type === 'case');
+  assert.equal(cases.length, siteReview.requestedCases);
+  assert.equal(cases.filter(q => q.source.answerReview.referenceAnswerAvailable).length, siteReview.casesWithSourceAnswer);
+  for (const q of cases) {
+    assert.ok(q.explanationSupplement.split('\n').filter(Boolean).length > 1, q.id);
+  }
+
+  const missing = Object.values(selection).filter(entry => entry.status === 'missingFigure');
+  assert.equal(missing.length, siteReview.missingFiguresConfirmed);
+  for (const entry of missing) {
+    assert.match(entry.siteReview.originalUrl, /^https:\/\/www\.ruankaoba\.com\//);
+    assert.equal(entry.siteReview.publicDetailChecked, true);
+    assert.equal(entry.siteReview.studyDetailChecked, true);
+    assert.equal(entry.siteReview.originalFigureAvailable, false);
+    assert.equal(entry.id, undefined);
+  }
+
+  const corrected = questions.find(q => q.id === selection['2019-11/52'].id);
+  assert.match(corrected.source.originalStem, /202\.15\.2\.160/);
+  assert.match(corrected.stem, /202\.115\.2\.160/);
+  assert.deepEqual(corrected.answer, ['B']);
+  assert.equal(corrected.options.B, '202.115.2.128/26');
 });
 
 test('computer/network publishes each device lab in its lesson with copyable commands', () => {

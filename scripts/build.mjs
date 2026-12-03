@@ -205,7 +205,7 @@ function publishQuestions(questions) {
 
 function renderPage(relHtmlPath, pageType, payload, visuals = []) {
   const rootPrefix = rootPrefixFor(relHtmlPath);
-  const chapterVersions = { 'computer/security': '?v=security-26-14', 'computer/network': '?v=network-4' };
+  const chapterVersions = { 'computer/security': '?v=security-26-14', 'computer/network': '?v=network-7' };
   const chapterVersion = pageType === 'chapter' ? chapterVersions[payload.course.route] : '';
   const inlineTemplates = visuals
     .filter(v => diagramTemplates[v.type])

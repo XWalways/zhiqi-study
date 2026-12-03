@@ -154,6 +154,26 @@
       "example": "接在不同交换机的 VLAN 10 主机通过同一条允许 VLAN 10 的 Trunk 通信，VLAN 20 主机不会收到它们的广播。",
       "pitfall": "Trunk 允许多 VLAN 共用一条物理链路，并不意味着不同 VLAN 自动互通。",
       "bodyHtml": "<h4>VLAN 划分方式与 IEEE 802.1Q 标签结构</h4><p>虚拟局域网（VLAN）在二层交换机上把物理网络逻辑切分为多个独立广播域，常见划分方式包括<strong>基于端口（静态，最常用）</strong>、基于 MAC 地址、基于 IP 子网和基于协议/策略。跨交换机传递 VLAN 归属信息遵循 <strong>IEEE 802.1Q</strong> 标准，在源 MAC 与原类型字段之间插入 <strong>4 字节标签</strong>：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">802.1Q 字段</th><th scope=\"col\">位宽</th><th scope=\"col\">取值与作用</th></tr></thead><tbody><tr><td><code>TPID</code>（标签协议标识）</td><td class=\"nowrap\">16 bit</td><td>固定为 <strong><code>0x8100</code></strong>，告诉接收设备其后紧跟 802.1Q 标签而非直接是原以太网类型</td></tr><tr><td><code>PCP / PRI</code>（优先级）</td><td class=\"nowrap\">3 bit</td><td>取值 <code>0–7</code>，定义 8 个二层 QoS 服务优先级（IEEE 802.1p）</td></tr><tr><td><code>DEI / CFI</code></td><td class=\"nowrap\">1 bit</td><td>以太网中通常为 <code>0</code>（标识丢弃优先级/规范格式）</td></tr><tr><td><code>VID</code>（VLAN ID）</td><td class=\"nowrap\">12 bit</td><td>共 4096 个编码，<code>0</code> 和 <code>4095</code> 保留，<strong>有效可用 VLAN 范围为 <code>1–4094</code></strong>（默认 VLAN 1）</td></tr></tbody></table><h4>Access / Trunk / Hybrid 端口收发处理规则</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">端口类型</th><th scope=\"col\">典型连接对象</th><th scope=\"col\">入方向（接收帧）</th><th scope=\"col\">出方向（发送帧）</th></tr></thead><tbody><tr><td><code>Access</code></td><td>PC、打印机等普通终端</td><td>收无标签帧并打上本口 <strong>PVID</strong> 标签；带标签且非 PVID 则丢弃</td><td>仅放行与 PVID 相同的帧，发出前<strong>剥离 802.1Q 标签</strong></td></tr><tr><td><code>Trunk</code></td><td>交换机↔交换机、交换机↔路由器</td><td>无标签帧打上本口 PVID（Native VLAN）；带标签帧若在允许列表内则保留标签接收</td><td>在允许列表内放行：<strong>与 PVID 相同的帧去标发送</strong>，其余 VLAN <strong>保留标签发送</strong></td></tr><tr><td><code>Hybrid</code>（华为特色）</td><td>既可连终端又可连交换机</td><td>与 Trunk 类似，无标签帧打上本口 PVID</td><td>可按 VLAN 灵活分别配置 <code>tagged</code>（带标）或 <code>untagged</code>（去标）发出</td></tr></tbody></table><h4>跨 VLAN 通信、VTP 与 QinQ</h4><ul><li><strong>跨 VLAN 三层路由两种方式</strong>：① <strong>三层交换机 VLANIF / SVI</strong>（在交换机内部直接为各 VLAN 建虚拟三层网关接口，硬件线速转发，园区主流）；② <strong>单臂路由（Router-on-a-Stick）</strong>（在路由器单个物理口划分多个 802.1Q 子接口分别作各 VLAN 网关，适合低成本小型分支）。</li><li><strong>思科 VTP（VLAN 中继协议）三种模式</strong>：<strong>Server</strong>（可增删改 VLAN 并向同域通告同步）、<strong>Client</strong>（不能本地修改，自动同步学习并转发通告）、<strong>Transparent（透明模式）</strong>（仅在本地独立维护 VLAN，透传域内通告但不同步修改自身配置）。</li><li><strong>QinQ（IEEE 802.1ad）</strong>：在用户私网 802.1Q 标签外再封装一层运营商公网 VLAN 标签（双层 802.1Q），既突破 4094 数量限制，又实现多租户二层透传。</li></ul>"
+    },
+    {
+      "id": "wan-access",
+      "title": "PON 接入、PPPoE 与传统广域链路",
+      "summary": "识别接入光网、会话和承载的不同职责，掌握 PON 上行、PPPoE 发现与广域接入的 MTU 边界。",
+      "keyTakeaway": "OLT 连接局端，ONU/ONT 连接用户侧，分光器位于无源光配线网。上行由 OLT 给 ONU 分配发送时间。",
+      "example": "当 Ethernet 载荷上限为 1500 B 时，PPPoE 的 6 B 加 PPP 协议字段 2 B 使常见 IP MTU 为 1492 B。",
+      "pitfall": "ONU 的 PON 注册、路由器的 PPP 会话、IP 地址分配是不同阶段。小包能通也可能遇到路径 MTU 问题。",
+      "bodyHtml": "<table class=\"reference-table\"><thead><tr><th scope=\"col\">接入或承载</th><th scope=\"col\">识别依据</th><th scope=\"col\">应用与边界</th></tr></thead><tbody><tr><td>EPON / GPON</td><td>局端 OLT、无源分光器、用户侧 ONU/ONT。下行物理共享，上行采用按时隙调度</td><td>光纤接入，核查光功率、ONU 注册与上行分配</td></tr><tr><td>PPPoE</td><td>PADI → PADO → PADR → PADS 发现会话，随后进行 PPP 协商与配置</td><td>检查发现报文在哪一段中断，再核对 LCP、认证与 IPCP</td></tr><tr><td>帧中继</td><td>二层虚电路 DLCI，LMI 管理接口状态，CIR 指约定速率</td><td>传统广域场景，DLCI 常具有本地意义</td></tr><tr><td>传统接入</td><td>ISDN B 通道承载用户数据，D 通道通常用于信令。xDSL 利用电话线，速率受线路与距离影响</td><td>读懂旧网络设计与题目，注意线路制式</td></tr></tbody></table><h4>处理 MTU 与 MSS</h4><p>1500 B 是本例的以太网载荷上限。PPPoE 常见 IPv4 无选项 TCP MSS 为 1492 − 20 − 20 = 1452 B。VPN 或其他封装还会消耗空间。双方支持扩展载荷时，PPPoE 可以协商超过 1492 B 的 MTU。</p><h4>参考资料</h4><ul><li><a href=\"https://www.rfc-editor.org/rfc/rfc2516\">PPPoE 发现与会话，RFC 2516</a></li><li><a href=\"https://www.rfc-editor.org/rfc/rfc4638\">PPPoE 扩展 MTU，RFC 4638</a></li></ul>",
+      "supplement": true
+    },
+    {
+      "id": "wlan-design",
+      "title": "WLAN 组网、企业认证与漫游",
+      "summary": "用 SSID、BSSID、射频信道和 AC/AP 关系理解企业 WLAN，按接入阶段诊断故障。",
+      "keyTakeaway": "SSID 表示服务名称，BSSID 标识具体基本服务集。多 AP 共享 SSID 时，客户端仍需要评估信号并选择合适的 AP。",
+      "example": "手机连上办公 SSID 却只获得链路本地地址，可先核对用户 VLAN 与 DHCP 中继，避免仅凭信号格数判断。",
+      "pitfall": "AP 同名并不保证无感漫游。信道规划、认证能力、漫游特性和网络边界都影响切换。",
+      "bodyHtml": "<h4>从射频覆盖走到接入服务</h4><p>相邻 AP 的覆盖要满足漫游和容量要求。2.4 GHz 优先使用 20 MHz 带宽并按当地规则规划低重叠信道。5 GHz 和 6 GHz 的可用信道、功率及 DFS 条件以部署区域与设备为准。验收时记录 RSSI、信噪比、重传率、信道利用率和忙时并发。</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">对象</th><th scope=\"col\">角色</th><th scope=\"col\">排查入口</th></tr></thead><tbody><tr><td>AP 与 AC</td><td>独立 AP 可本机管理；受控 AP 由 AC 管理。采用 CAPWAP 时区分控制和数据通道，业务可本地或集中转发</td><td>AP 能否发现并注册到控制器</td></tr><tr><td>WPA2/WPA3-Personal</td><td>面向预共享凭据场景。WPA2 常用 AES-CCMP，WPA3-Personal 使用 SAE 进行认证</td><td>同一 SSID 的认证方式、密码与客户端支持</td></tr><tr><td>802.1X / Enterprise</td><td>终端运行 Supplicant，接入设备充当 Authenticator，认证服务器常为 RADIUS</td><td>身份认证、服务器证书、RADIUS 响应和业务 VLAN</td></tr></tbody></table><h4>按现象定位</h4><p>看不到 SSID 时查 AP、广播、信道和终端支持。能关联但身份认证不通过时看安全配置及认证日志。已通过认证但无业务地址时，查 VLAN、DHCP 池、Trunk 与中继。跨 AP 掉线时同时核对漫游时间与 IP 子网边界。</p><h4>参考资料</h4><ul><li><a href=\"https://www.rfc-editor.org/rfc/rfc5415\">CAPWAP 控制与数据通道，RFC 5415</a></li></ul><h4>标准、频段与实际吞吐</h4><p>有线回程与无线空口分开估。802.11b 常见最高 PHY 速率 11 Mb/s，802.11a/g 为 54 Mb/s，其中 802.11g 工作于 2.4 GHz。802.11n 可使用 2.4 或 5 GHz 并引入多空间流。802.11ac 主要在 5 GHz，802.11ax 引入 OFDMA，部署在不同频段时需核对当地规则和客户端。PHY 速率还要扣除共享信道、重传、确认和协议开销。基础设施模式通过 AP 接入，传统 Ad Hoc 模式允许设备直接组网。</p>",
+      "supplement": true
     }
   ],
   "mindmap": [
@@ -497,6 +517,32 @@
             {
               "label": "跨 VLAN 三层路由（SVI/单臂路由）、VTP 三模式与 QinQ",
               "target": "vlan"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "有线与无线接入实践",
+      "target": "wan-access",
+      "children": [
+        {
+          "label": "PON 接入、PPPoE 与传统广域链路",
+          "target": "wan-access",
+          "children": [
+            {
+              "label": "OLT 连接局端，ONU/ONT 连接用户侧，分光器位于无源光配线网。上行由 OLT 给 ONU 分配发送时间。",
+              "target": "wan-access"
+            }
+          ]
+        },
+        {
+          "label": "WLAN 组网、企业认证与漫游",
+          "target": "wlan-design",
+          "children": [
+            {
+              "label": "SSID 表示服务名称，BSSID 标识具体基本服务集。多 AP 共享 SSID 时，客户端仍需要评估信号并选择合适的 AP。",
+              "target": "wlan-design"
             }
           ]
         }
@@ -1806,6 +1852,156 @@
           }
         ]
       }
+    },
+    {
+      "type": "net-wan-access",
+      "sectionId": "wan-access",
+      "title": "一棵 PON 的光接入路径",
+      "caption": "OLT 上行调度共享光纤。分光器只分配光路。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "olt",
+            "x": 85,
+            "y": 95,
+            "title": "OLT",
+            "note": "运营商局端"
+          },
+          {
+            "id": "split",
+            "x": 346,
+            "y": 95,
+            "title": "无源分光器",
+            "note": "光配线网"
+          },
+          {
+            "id": "onu-a",
+            "x": 630,
+            "y": 46,
+            "title": "ONU A",
+            "note": "用户 A"
+          },
+          {
+            "id": "onu-b",
+            "x": 630,
+            "y": 150,
+            "title": "ONU B",
+            "note": "用户 B"
+          }
+        ],
+        "links": [
+          {
+            "from": "olt",
+            "to": "split",
+            "label": "共享光纤",
+            "directed": true,
+            "dashed": false
+          },
+          {
+            "from": "split",
+            "to": "onu-a",
+            "label": "",
+            "directed": true,
+            "dashed": false
+          },
+          {
+            "from": "split",
+            "to": "onu-b",
+            "label": "",
+            "directed": true,
+            "dashed": false
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "下行",
+          "detail": "OLT 发出的信号经无源分光器到达多台 ONU。终端按本机配置接收相应业务。",
+          "parts": [
+            "olt",
+            "split",
+            "onu-a",
+            "onu-b",
+            "edge-1",
+            "edge-2",
+            "edge-3"
+          ]
+        },
+        {
+          "label": "上行",
+          "detail": "ONU 依据局端分配的时隙发送，使共享光纤上的上行突发互相错开。",
+          "parts": [
+            "olt",
+            "split",
+            "onu-a",
+            "onu-b"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "net-wlan-design",
+      "sectionId": "wlan-design",
+      "title": "企业无线从关联到获取地址",
+      "caption": "沿同一终端的接入顺序检查，标出已经成功的最后一步。",
+      "wide": true,
+      "diagram": {
+        "kind": "sequence",
+        "lanes": [
+          "终端",
+          "AP / 接入设备",
+          "认证服务",
+          "DHCP 服务"
+        ],
+        "events": [
+          {
+            "label": "扫描后关联",
+            "from": 0,
+            "to": 1
+          },
+          {
+            "label": "转送认证请求",
+            "from": 1,
+            "to": 2
+          },
+          {
+            "label": "认证结果",
+            "from": 2,
+            "to": 1
+          },
+          {
+            "label": "终端经业务 VLAN 获取配置",
+            "from": 0,
+            "to": 3
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "先连上 AP",
+          "detail": "若扫描不到 SSID，先查射频、信道和 AP。",
+          "parts": [
+            "1"
+          ]
+        },
+        {
+          "label": "定位认证",
+          "detail": "关联成功后检查 802.1X 与 RADIUS 结果。",
+          "parts": [
+            "2",
+            "3"
+          ]
+        },
+        {
+          "label": "确认地址",
+          "detail": "通过认证后，沿已分配的业务 VLAN 取得地址。",
+          "parts": [
+            "4"
+          ]
+        }
+      ]
     }
   ]
 }

@@ -98,17 +98,25 @@
       "date": "2022-11",
       "number": "1-4",
       "url": "https://www.ruankaoba.com/paper/paperId/a8639e71f5e685fa07ddabb8a4529ec4/chiefId/076f163941ae6d171bd862f4c32cf649",
-      "part": 3
+      "part": 3,
+      "answerReview": {
+        "parts": [
+          3
+        ],
+        "referenceAnswerAvailable": true,
+        "textExplanationAvailable": false,
+        "method": "指定题库核对；解题步骤结合课程题面整理"
+      }
     },
-    "conceptId": "performance",
+    "conceptId": "campus-design",
     "stem": "仓储企业准备部署 160 路 1080p 视频，每个仓库 16 路。某仓库的流量从接入交换机经一条百兆上联进入办公楼核心。假设全部摄像头同时上传至办公楼的同一录像系统。",
     "prompts": [
       "仅凭分辨率能否判断百兆上联够用？还应收集哪些参数？",
       "设单路视频峰值为 R Mb/s，写出一个仓库上联以及集中录像链路需要承载的净流量，并说明如何计入余量。"
     ],
-    "explanationSupplement": "1080p 只描述像素分辨率，码率还取决于帧率、编解码设置和场景。一个仓库的上联需承载约 16R，全部汇合时录像入口要考虑 160R。分别以各接口的可用吞吐量为准，加链路协议开销和繁忙时的安全余量，并核对其他流量与设备总转发能力。",
+    "explanationSupplement": "先确定单路码率。1080p 只给出分辨率，仍要查编码、帧率、码率设置、峰值并发和是否同时回放。\n每个仓库的上联至少承载 16R Mb/s，录像入口至少承载 160R Mb/s。以资料中的每路 6 Mb/s 为例，两处视频净流量分别为 96 Mb/s 和 960 Mb/s。\n单仓百兆上联的理论余量为 4 Mb/s，须将协议开销、突发和其他业务一起核算。全量录像入口若也是百兆，容量明显不足。链路、交换机转发能力和录像服务器网口都要验收。",
     "number": 5,
-    "group": "速率、时延与利用率"
+    "group": "园区网分层、容量估算与验收"
   },
   {
     "id": "net-f6e385971494",
@@ -178,5 +186,2601 @@
     },
     "number": 8,
     "group": "对等实体、协议与层间服务"
+  },
+  {
+    "id": "net-db3d4a5cb45c",
+    "type": "single",
+    "stem": "在接入、汇聚、核心三层园区模型中，核心层通常负责什么？",
+    "options": {
+      "A": "在不同汇聚区之间高速转发",
+      "B": "终端接入口的供电",
+      "C": "给客户端分配 IP 地址",
+      "D": "维护员工账号"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "核心层连接多个汇聚模块，通常关注可用性与跨区高速转发。",
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2019-11",
+      "number": "67",
+      "url": "https://www.ruankaoba.com/paper/paperId/bb1caddf5c330b7f749d5c1172c1e60f/chiefId/db3d4a5cb45c27f4e62d3fb79de9a082"
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 9
+  },
+  {
+    "id": "net-b5a9b11b2524",
+    "type": "single",
+    "stem": "一栋楼内部已经把用户分入多个 VLAN。园区三层模型中，哪个汇聚层任务可控制这些 VLAN 之间的访问？",
+    "options": {
+      "A": "为桌面终端提供插座",
+      "B": "在网卡上生成 MAC 地址",
+      "C": "部署无线信道",
+      "D": "在网关上应用按网段的访问策略"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "汇聚常承担三层网关和策略边界，可在此检查或实施跨网段访问策略。",
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2019-05",
+      "number": "68",
+      "url": "https://www.ruankaoba.com/paper/paperId/7f501286976ca82d035595d5c6096bfd/chiefId/b5a9b11b2524238d77aa494d176f2c27"
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 10
+  },
+  {
+    "id": "net-ce7827309a89",
+    "type": "single",
+    "stem": "在网络工程项目全流程中，项目测试的测试目标来自于____阶段。",
+    "options": {
+      "A": "需求分析",
+      "B": "网络设计",
+      "C": "实施",
+      "D": "运维"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2022-11",
+      "number": "7",
+      "url": "https://www.ruankaoba.com/paper/paperId/a000deecc334f441cbb3e8c30d3c412e/chiefId/ce7827309a894a1e0ac02c92d15b453c",
+      "choiceRef": "2022-11/7",
+      "answerVerification": {
+        "answer": "A",
+        "doc": "sample-choice.txt",
+        "method": "题号与参考答案"
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 11,
+    "explanationSupplement": "参考选项为「需求分析」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-a48c45f8aa99",
+    "type": "single",
+    "stem": "网络建设完成后需要进行日常维护，维护的内容不包括____。",
+    "options": {
+      "A": "网络设备管理",
+      "B": "操作系统维护",
+      "C": "网络安全管理",
+      "D": "网络规划设计"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2022-11",
+      "number": "8",
+      "url": "https://www.ruankaoba.com/paper/paperId/a000deecc334f441cbb3e8c30d3c412e/chiefId/a48c45f8aa994b8bab0d1d07075f3e30",
+      "choiceRef": "2022-11/8",
+      "answerVerification": {
+        "answer": "D",
+        "doc": "sample-choice.txt",
+        "method": "题号与参考答案"
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 12,
+    "explanationSupplement": "参考选项为「网络规划设计」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-2f5e185d5f43",
+    "type": "single",
+    "stem": "以下关于网络需求分析的说法中，错误的是____。",
+    "options": {
+      "A": "应收集不用用户的业务需求",
+      "B": "根据不同类型应用的业务特性，归纳和梳理出各自的网络需求",
+      "C": "应撰写输出网络系统规划与设计报告",
+      "D": "应充分考虑数据备份的网络需求"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2022-11",
+      "number": "69",
+      "url": "https://www.ruankaoba.com/paper/paperId/a000deecc334f441cbb3e8c30d3c412e/chiefId/2f5e185d5f434c5de8c5417cfa8cf9b3",
+      "choiceRef": "2022-11/69",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "sample-choice.txt",
+        "method": "题号与参考答案"
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 13,
+    "explanationSupplement": "参考选项为「应撰写输出网络系统规划与设计报告」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-53232b597e3b",
+    "type": "single",
+    "stem": "以下关于层次化网络设计模型的描述中，不正确的是____。",
+    "options": {
+      "A": "终端用户网关通常部署在核心层，实现不同区域间的数据高速转发",
+      "B": "流量负载和VLAN间路由在汇聚层实现",
+      "C": "MAC地址过滤、路由发现在接入层实现",
+      "D": "接入层连接无线AP等终端设备"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2022-05",
+      "number": "67",
+      "url": "https://www.ruankaoba.com/paper/paperId/865df990b9eb271cf9949561c58d19b7/chiefId/53232b597e3bc16adc1336f21034f4b8",
+      "choiceRef": "2022-05/67",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2022-05-key-0.txt",
+        "method": "题号与参考答案"
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 14,
+    "explanationSupplement": "参考选项为「MAC地址过滤、路由发现在接入层实现」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-3b902bda4403",
+    "type": "single",
+    "stem": "网络规划中，冗余设计不能____。",
+    "options": {
+      "A": "提高链路可靠性",
+      "B": "增强负载能力",
+      "C": "提高数据安全性",
+      "D": "加快路由收效"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2021-11",
+      "number": "68",
+      "url": "https://www.ruankaoba.com/paper/paperId/0de4e5419c5c105253fcddcab1db7861/chiefId/3b902bda440307bf64fa6c41eaa898af",
+      "choiceRef": "2021-11/68",
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2021-11-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 15,
+    "explanationSupplement": "参考选项为「加快路由收效」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-36383d04b154",
+    "type": "single",
+    "stem": "在网络系统设计时，不可能使所有设计目标都能达到最优，下列措施中较为合理的是____。",
+    "options": {
+      "A": "尽量让最低建设成本目标达到最优",
+      "B": "尽量让最短的故障时间目标达到最优",
+      "C": "尽量让最大的安全性目标达到最优",
+      "D": "尽量让优先级较高的目标达到最优"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2021-05",
+      "number": "68",
+      "url": "https://www.ruankaoba.com/paper/paperId/b47f9cf80bb236dddd457b09af75ef99/chiefId/36383d04b15404009daf5a1d00f45ab6",
+      "choiceRef": "2021-05/68",
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2021-05-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 16,
+    "explanationSupplement": "参考选项为「尽量让优先级较高的目标达到最优」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-fddadf7e9549",
+    "type": "single",
+    "stem": "对某银行业务系统的网络方案设计时，应该优先考虑____原则。",
+    "options": {
+      "A": "开放性",
+      "B": "先进性",
+      "C": "经济性",
+      "D": "高可用性"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2020-11",
+      "number": "68",
+      "url": "https://www.ruankaoba.com/paper/paperId/005d25b988db9e2fb739f129b04ed209/chiefId/fddadf7e9549d21fa7ad6534ec80729d",
+      "choiceRef": "2020-11/68",
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2020-11-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 17,
+    "explanationSupplement": "参考选项为「高可用性」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-05af4dabe64d",
+    "type": "single",
+    "stem": "逻辑网络设计是体现网络设计核心思想的关键阶段，下列选项中不属于逻辑网络设计内容的是____。",
+    "options": {
+      "A": "网络结构设计",
+      "B": "物理层技术选择",
+      "C": "结构化布线设计",
+      "D": "确定路由选择协议"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2019-11",
+      "number": "47",
+      "url": "https://www.ruankaoba.com/paper/paperId/bb1caddf5c330b7f749d5c1172c1e60f/chiefId/05af4dabe64d847a963d64f9c5130c7d",
+      "choiceRef": "2019-11/47",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2019-11-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 18,
+    "explanationSupplement": "参考选项为「结构化布线设计」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-778bbc0363ff",
+    "type": "single",
+    "stem": "计算机网络机房建设过程中，单独设置接地体时，安全接地电阻要求小于____。",
+    "options": {
+      "A": "1Ω",
+      "B": "4Ω",
+      "C": "5Ω",
+      "D": "10Ω"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2019-11",
+      "number": "59",
+      "url": "https://www.ruankaoba.com/paper/paperId/bb1caddf5c330b7f749d5c1172c1e60f/chiefId/778bbc0363ff9b54137df3a839119e6d",
+      "choiceRef": "2019-11/59",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2019-11-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 19,
+    "explanationSupplement": "参考选项为「4Ω」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-724136d9409e",
+    "type": "single",
+    "stem": "确定网络的层次结构及各层采用的协议是网络设计中____阶段的主要任务。",
+    "options": {
+      "A": "网络需求分析",
+      "B": "网络体系结构设计",
+      "C": "网络设备选型",
+      "D": "网络安全性设计"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2019-11",
+      "number": "60",
+      "url": "https://www.ruankaoba.com/paper/paperId/bb1caddf5c330b7f749d5c1172c1e60f/chiefId/724136d9409ec2dfc4ef74982e6c6d92",
+      "choiceRef": "2019-11/60",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2019-11-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 20,
+    "explanationSupplement": "参考选项为「网络体系结构设计」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-3faeb5a9a33c",
+    "type": "single",
+    "stem": "五阶段迭代周期模型把网络开发过程分为需求分析、通信规范分析、逻辑网络设计、物理网络设计、安装和维护等五个阶段。以下叙述中正确的是____。",
+    "options": {
+      "A": "需求分析阶段应尽量明确定义用户需求，输出需求规范、通信规范",
+      "B": "逻辑网络设计阶段设计人员一般更加关注于网络层的连接图",
+      "C": "物理网络设计阶段要输出网络物理结构图、布线方案、IP地址方案等",
+      "D": "安装和维护阶段要确定设备和部件清单、安装测试计划，进行安装调试"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2019-11",
+      "number": "68",
+      "url": "https://www.ruankaoba.com/paper/paperId/bb1caddf5c330b7f749d5c1172c1e60f/chiefId/3faeb5a9a33c1aa11b0cdee199ab50bd",
+      "choiceRef": "2019-11/68",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2019-11-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 21,
+    "explanationSupplement": "参考选项为「逻辑网络设计阶段设计人员一般更加关注于网络层的连接图」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-39d0fc462cb6",
+    "type": "single",
+    "stem": "以下关于网络冗余设计的叙述中，错误的是____。",
+    "options": {
+      "A": "网络冗余设计避免网络组件单点失效造成应用失效",
+      "B": "通常情况下主路径与备用路径承担相同的网络负载",
+      "C": "负载分担是通过并行链路提供流量分担来提高性能",
+      "D": "网络中存在备用链路时，可以考虑加入负载分担设计"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2019-11",
+      "number": "69",
+      "url": "https://www.ruankaoba.com/paper/paperId/bb1caddf5c330b7f749d5c1172c1e60f/chiefId/39d0fc462cb600ff61032e022440aa71",
+      "choiceRef": "2019-11/69",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2019-11-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 22,
+    "explanationSupplement": "参考选项为「通常情况下主路径与备用路径承担相同的网络负载」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-b60e5635b745",
+    "type": "single",
+    "stem": "网络规划与设计过程中应遵循一些设计原则，保证网络的先进性、可靠性、容错性、安全性和性能等。以下原则中有误的是____。",
+    "options": {
+      "A": "应用最新的技术，保证网络设计技术的先进性",
+      "B": "提供充足的带宽和先进的流量控制及拥塞管理功能",
+      "C": "采用基于通用标准和技术的统一网络管理平台",
+      "D": "网络设备的选择应考虑具有一定的可扩展空间"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2019-11",
+      "number": "70",
+      "url": "https://www.ruankaoba.com/paper/paperId/bb1caddf5c330b7f749d5c1172c1e60f/chiefId/b60e5635b745c8fcf7ddbc49cc0e8c47",
+      "choiceRef": "2019-11/70",
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2019-11-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 23,
+    "explanationSupplement": "参考选项为「应用最新的技术，保证网络设计技术的先进性」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-c9387eb2c058",
+    "type": "single",
+    "stem": "下列无线网络技术中，覆盖范围最小的是____。",
+    "options": {
+      "A": "802.15.1 蓝牙",
+      "B": "802.11n 无线局域网",
+      "C": "802.15.4 ZigBee",
+      "D": "802.16m 无线城域网"
+    },
+    "conceptId": "network-types",
+    "source": {
+      "date": "2019-05",
+      "number": "65",
+      "url": "https://www.ruankaoba.com/paper/paperId/7f501286976ca82d035595d5c6096bfd/chiefId/c9387eb2c058507653b3e88d55d03618",
+      "choiceRef": "2019-05/65",
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2019-05-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "计算机网络的定义与分类",
+    "number": 24,
+    "explanationSupplement": "参考选项为「802.15.1 蓝牙」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-2c729e75d22d",
+    "type": "single",
+    "stem": "以下关于网络工程需求分析的叙述中，错误的是____。",
+    "options": {
+      "A": "任何网络都不可能是一个能够满足各项功能需求的万能网",
+      "B": "需求分析要充分考虑用户的业务需求",
+      "C": "需求的定义越明确和详细，网络建成后用户的满意度越高",
+      "D": "网络需求分析时可以先不考虑成本因素"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2019-05",
+      "number": "69",
+      "url": "https://www.ruankaoba.com/paper/paperId/7f501286976ca82d035595d5c6096bfd/chiefId/2c729e75d22dc49b2c4a373e286d6cf4",
+      "choiceRef": "2019-05/69",
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2019-05-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 25,
+    "explanationSupplement": "参考选项为「网络需求分析时可以先不考虑成本因素」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-90ddf56e85ba",
+    "type": "single",
+    "stem": "在相隔20km的两地间通过电缆以100Mb/s的速率传送1518字节长的以太帧，从开始发送到接收完数据需要的时间约是____（信号速率为200m/us）。",
+    "options": {
+      "A": "131us",
+      "B": "221us",
+      "C": "1310us",
+      "D": "2210us"
+    },
+    "conceptId": "performance",
+    "source": {
+      "date": "2018-05",
+      "number": "17",
+      "url": "https://www.ruankaoba.com/paper/paperId/3ad2caf18050b5cbecf9bd95ad5e8099/chiefId/90ddf56e85ba8918acdf7514060a3dea",
+      "choiceRef": "2018-05/17",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2018-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "速率、时延与利用率",
+    "number": 26,
+    "explanationSupplement": "参考选项为「221us」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-67021c090a22",
+    "type": "single",
+    "stem": "在层次化园区网络设计中，____是汇聚层的功能。",
+    "options": {
+      "A": "高速数据传输",
+      "B": "出口路由",
+      "C": "广播域的定义",
+      "D": "MAC地址过滤"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2018-05",
+      "number": "70",
+      "url": "https://www.ruankaoba.com/paper/paperId/3ad2caf18050b5cbecf9bd95ad5e8099/chiefId/67021c090a2209aaa2d77fca51e7cc0d",
+      "choiceRef": "2018-05/70",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2018-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 27,
+    "explanationSupplement": "参考选项为「广播域的定义」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-9ffcc9427458-71",
+    "type": "single",
+    "stem": "With circuit switching，a〔本空〕path is established between two stations for communication.Switchingand transmission resources within the network are〔其他空〕for the exclusive use of the circuit for the duration of the connection.The connection is〔其他空〕：Once it is established，it appears to attached devices as if there were a direct connection.Packet switching was designed to provide a more efficient facility than circuit switching for〔其他空〕data traffic.Each packet contains some portion of the user data plus control information needed for proper functioning of the network.A key distinguishing element of packet-switching networks is whether the internal operation is datagram or virtual circuit.With internal virtual circuits，a route is defined between two endpoints and all packets for that virtual circuit follow the〔其他空〕route，With internal datagrams，each packet is treated in dependently，and packets intended for the same destination may follow different routes.",
+    "options": {
+      "A": "unique",
+      "B": "dedicated",
+      "C": "nondedicated",
+      "D": "independent"
+    },
+    "conceptId": "switching",
+    "source": {
+      "date": "2018-05",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/3ad2caf18050b5cbecf9bd95ad5e8099/chiefId/9ffcc9427458aab0d35e58a3514bccb8",
+      "choiceRef": "2018-05/71",
+      "part": 71,
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2018-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "电路交换、报文交换和分组交换",
+    "number": 28,
+    "explanationSupplement": "参考选项为「dedicated」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-9ffcc9427458-72",
+    "type": "single",
+    "stem": "With circuit switching，a〔其他空〕path is established between two stations for communication.Switchingand transmission resources within the network are〔本空〕for the exclusive use of the circuit for the duration of the connection.The connection is〔其他空〕：Once it is established，it appears to attached devices as if there were a direct connection.Packet switching was designed to provide a more efficient facility than circuit switching for〔其他空〕data traffic.Each packet contains some portion of the user data plus control information needed for proper functioning of the network.A key distinguishing element of packet-switching networks is whether the internal operation is datagram or virtual circuit.With internal virtual circuits，a route is defined between two endpoints and all packets for that virtual circuit follow the〔其他空〕route，With internal datagrams，each packet is treated in dependently，and packets intended for the same destination may follow different routes.",
+    "options": {
+      "A": "discarded",
+      "B": "abandoned",
+      "C": "reserved",
+      "D": "broken"
+    },
+    "conceptId": "switching",
+    "source": {
+      "date": "2018-05",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/3ad2caf18050b5cbecf9bd95ad5e8099/chiefId/9ffcc9427458aab0d35e58a3514bccb8",
+      "choiceRef": "2018-05/72",
+      "part": 72,
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2018-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "电路交换、报文交换和分组交换",
+    "number": 29,
+    "explanationSupplement": "参考选项为「reserved」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-9ffcc9427458-73",
+    "type": "single",
+    "stem": "With circuit switching，a〔其他空〕path is established between two stations for communication.Switchingand transmission resources within the network are〔其他空〕for the exclusive use of the circuit for the duration of the connection.The connection is〔本空〕：Once it is established，it appears to attached devices as if there were a direct connection.Packet switching was designed to provide a more efficient facility than circuit switching for〔其他空〕data traffic.Each packet contains some portion of the user data plus control information needed for proper functioning of the network.A key distinguishing element of packet-switching networks is whether the internal operation is datagram or virtual circuit.With internal virtual circuits，a route is defined between two endpoints and all packets for that virtual circuit follow the〔其他空〕route，With internal datagrams，each packet is treated in dependently，and packets intended for the same destination may follow different routes.",
+    "options": {
+      "A": "indistinct",
+      "B": "direct",
+      "C": "indirect",
+      "D": "transparent"
+    },
+    "conceptId": "switching",
+    "source": {
+      "date": "2018-05",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/3ad2caf18050b5cbecf9bd95ad5e8099/chiefId/9ffcc9427458aab0d35e58a3514bccb8",
+      "choiceRef": "2018-05/73",
+      "part": 73,
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2018-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "电路交换、报文交换和分组交换",
+    "number": 30,
+    "explanationSupplement": "参考选项为「transparent」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-9ffcc9427458-74",
+    "type": "single",
+    "stem": "With circuit switching，a〔其他空〕path is established between two stations for communication.Switchingand transmission resources within the network are〔其他空〕for the exclusive use of the circuit for the duration of the connection.The connection is〔其他空〕：Once it is established，it appears to attached devices as if there were a direct connection.Packet switching was designed to provide a more efficient facility than circuit switching for〔本空〕data traffic.Each packet contains some portion of the user data plus control information needed for proper functioning of the network.A key distinguishing element of packet-switching networks is whether the internal operation is datagram or virtual circuit.With internal virtual circuits，a route is defined between two endpoints and all packets for that virtual circuit follow the〔其他空〕route，With internal datagrams，each packet is treated in dependently，and packets intended for the same destination may follow different routes.",
+    "options": {
+      "A": "casual",
+      "B": "bursty",
+      "C": "limited",
+      "D": "abundant"
+    },
+    "conceptId": "switching",
+    "source": {
+      "date": "2018-05",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/3ad2caf18050b5cbecf9bd95ad5e8099/chiefId/9ffcc9427458aab0d35e58a3514bccb8",
+      "choiceRef": "2018-05/74",
+      "part": 74,
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2018-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "电路交换、报文交换和分组交换",
+    "number": 31,
+    "explanationSupplement": "参考选项为「bursty」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-9ffcc9427458-75",
+    "type": "single",
+    "stem": "With circuit switching，a〔其他空〕path is established between two stations for communication.Switchingand transmission resources within the network are〔其他空〕for the exclusive use of the circuit for the duration of the connection.The connection is〔其他空〕：Once it is established，it appears to attached devices as if there were a direct connection.Packet switching was designed to provide a more efficient facility than circuit switching for〔其他空〕data traffic.Each packet contains some portion of the user data plus control information needed for proper functioning of the network.A key distinguishing element of packet-switching networks is whether the internal operation is datagram or virtual circuit.With internal virtual circuits，a route is defined between two endpoints and all packets for that virtual circuit follow the〔本空〕route，With internal datagrams，each packet is treated in dependently，and packets intended for the same destination may follow different routes.",
+    "options": {
+      "A": "same",
+      "B": "different",
+      "C": "single",
+      "D": "multiple"
+    },
+    "conceptId": "switching",
+    "source": {
+      "date": "2018-05",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/3ad2caf18050b5cbecf9bd95ad5e8099/chiefId/9ffcc9427458aab0d35e58a3514bccb8",
+      "choiceRef": "2018-05/75",
+      "part": 75,
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2018-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "电路交换、报文交换和分组交换",
+    "number": 32,
+    "explanationSupplement": "参考选项为「same」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-d79444270fe5-29",
+    "type": "single",
+    "stem": "某网络拓扑如下图所示。 要得到如下所示的输出信息，应在设备〔本空〕上执行〔其他空〕命令。",
+    "options": {
+      "A": "R1",
+      "B": "R2",
+      "C": "R3",
+      "D": "R4"
+    },
+    "conceptId": "network-types",
+    "source": {
+      "date": "2017-11",
+      "number": "29-30",
+      "url": "https://www.ruankaoba.com/paper/paperId/aae1c0acc08b9273da6bba1b418cafe7/chiefId/d79444270fe5c809b8d378e6d9e1c178",
+      "choiceRef": "2017-11/29",
+      "part": 29,
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2017-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "计算机网络的定义与分类",
+    "number": 33,
+    "explanationSupplement": "参考选项为「R4」。作答时结合本题条件核对该选项。",
+    "figure": {
+      "asset": "assets/network/practice-5bb913c9ac1114e5.svg",
+      "alt": "题干所需的题目配图"
+    },
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-6f58d2dff954",
+    "type": "single",
+    "stem": "以下关于层次化网络设计的叙述中，错误的是____。",
+    "options": {
+      "A": "核心层实现数据分组从一个区域到另一个区域的高速转发",
+      "B": "接入层应提供丰富接口和多条路径来缓解通信瓶颈",
+      "C": "汇聚层提供接入层之间的互访",
+      "D": "汇聚层通常进行资源的访问控制"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2017-11",
+      "number": "64",
+      "url": "https://www.ruankaoba.com/paper/paperId/aae1c0acc08b9273da6bba1b418cafe7/chiefId/6f58d2dff95400295121a2855dd77b7e",
+      "choiceRef": "2017-11/64",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2017-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 34,
+    "explanationSupplement": "参考选项为「接入层应提供丰富接口和多条路径来缓解通信瓶颈」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-ffe0a1f55a3e-71",
+    "type": "single",
+    "stem": "Routing in circuit-switching networks has traditionally involved a static routing strategy with the use of〔本空〕paths to respond to increased load. Modern routing strategies provide more adaptive and flexible approaches . The routing function of a packet-switching network attempts to find the least-cost route through the network，with cost based on the number of 〔其他空〕，expected delay，or other metrics. In virtually all packet-switching networks，some sort f adaptive routing technique is used.Adaptive routing algorithms typically rely on the〔其他空〕information about traffic conditions among nodes.In most cases，adaptive strategies depend on status information that is〔其他空〕at one place but used at another.There is a tradeoff here tween the quality of the information and the amount of〔其他空〕. The exchanged information itself a load on the constituent networks，causing a performance degradation.",
+    "options": {
+      "A": "only",
+      "B": "single",
+      "C": "alternate",
+      "D": "series"
+    },
+    "conceptId": "switching",
+    "source": {
+      "date": "2017-11",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/aae1c0acc08b9273da6bba1b418cafe7/chiefId/ffe0a1f55a3e37b6f34578bcb0e67723",
+      "choiceRef": "2017-11/71",
+      "part": 71,
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2017-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "电路交换、报文交换和分组交换",
+    "number": 35,
+    "explanationSupplement": "参考选项为「single」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-ffe0a1f55a3e-72",
+    "type": "single",
+    "stem": "Routing in circuit-switching networks has traditionally involved a static routing strategy with the use of〔其他空〕paths to respond to increased load. Modern routing strategies provide more adaptive and flexible approaches . The routing function of a packet-switching network attempts to find the least-cost route through the network，with cost based on the number of 〔本空〕，expected delay，or other metrics. In virtually all packet-switching networks，some sort f adaptive routing technique is used.Adaptive routing algorithms typically rely on the〔其他空〕information about traffic conditions among nodes.In most cases，adaptive strategies depend on status information that is〔其他空〕at one place but used at another.There is a tradeoff here tween the quality of the information and the amount of〔其他空〕. The exchanged information itself a load on the constituent networks，causing a performance degradation.",
+    "options": {
+      "A": "hops",
+      "B": "sites",
+      "C": "members",
+      "D": "points"
+    },
+    "conceptId": "switching",
+    "source": {
+      "date": "2017-11",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/aae1c0acc08b9273da6bba1b418cafe7/chiefId/ffe0a1f55a3e37b6f34578bcb0e67723",
+      "choiceRef": "2017-11/72",
+      "part": 72,
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2017-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "电路交换、报文交换和分组交换",
+    "number": 36,
+    "explanationSupplement": "参考选项为「hops」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-ffe0a1f55a3e-73",
+    "type": "single",
+    "stem": "Routing in circuit-switching networks has traditionally involved a static routing strategy with the use of〔其他空〕paths to respond to increased load. Modern routing strategies provide more adaptive and flexible approaches . The routing function of a packet-switching network attempts to find the least-cost route through the network，with cost based on the number of 〔其他空〕，expected delay，or other metrics. In virtually all packet-switching networks，some sort f adaptive routing technique is used.Adaptive routing algorithms typically rely on the〔本空〕information about traffic conditions among nodes.In most cases，adaptive strategies depend on status information that is〔其他空〕at one place but used at another.There is a tradeoff here tween the quality of the information and the amount of〔其他空〕. The exchanged information itself a load on the constituent networks，causing a performance degradation.",
+    "options": {
+      "A": "exchange",
+      "B": "transportation",
+      "C": "reception",
+      "D": "transmissio"
+    },
+    "conceptId": "switching",
+    "source": {
+      "date": "2017-11",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/aae1c0acc08b9273da6bba1b418cafe7/chiefId/ffe0a1f55a3e37b6f34578bcb0e67723",
+      "choiceRef": "2017-11/73",
+      "part": 73,
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2017-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "电路交换、报文交换和分组交换",
+    "number": 37,
+    "explanationSupplement": "参考选项为「exchange」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-ffe0a1f55a3e-74",
+    "type": "single",
+    "stem": "Routing in circuit-switching networks has traditionally involved a static routing strategy with the use of〔其他空〕paths to respond to increased load. Modern routing strategies provide more adaptive and flexible approaches . The routing function of a packet-switching network attempts to find the least-cost route through the network，with cost based on the number of 〔其他空〕，expected delay，or other metrics. In virtually all packet-switching networks，some sort f adaptive routing technique is used.Adaptive routing algorithms typically rely on the〔其他空〕information about traffic conditions among nodes.In most cases，adaptive strategies depend on status information that is〔本空〕at one place but used at another.There is a tradeoff here tween the quality of the information and the amount of〔其他空〕. The exchanged information itself a load on the constituent networks，causing a performance degradation.",
+    "options": {
+      "A": "rejected",
+      "B": "collected",
+      "C": "discarded",
+      "D": "transmitted"
+    },
+    "conceptId": "switching",
+    "source": {
+      "date": "2017-11",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/aae1c0acc08b9273da6bba1b418cafe7/chiefId/ffe0a1f55a3e37b6f34578bcb0e67723",
+      "choiceRef": "2017-11/74",
+      "part": 74,
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2017-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "电路交换、报文交换和分组交换",
+    "number": 38,
+    "explanationSupplement": "参考选项为「collected」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-ffe0a1f55a3e-75",
+    "type": "single",
+    "stem": "Routing in circuit-switching networks has traditionally involved a static routing strategy with the use of〔其他空〕paths to respond to increased load. Modern routing strategies provide more adaptive and flexible approaches . The routing function of a packet-switching network attempts to find the least-cost route through the network，with cost based on the number of 〔其他空〕，expected delay，or other metrics. In virtually all packet-switching networks，some sort f adaptive routing technique is used.Adaptive routing algorithms typically rely on the〔其他空〕information about traffic conditions among nodes.In most cases，adaptive strategies depend on status information that is〔其他空〕at one place but used at another.There is a tradeoff here tween the quality of the information and the amount of〔本空〕. The exchanged information itself a load on the constituent networks，causing a performance degradation.",
+    "options": {
+      "A": "packets",
+      "B": "information",
+      "C": "data",
+      "D": "overhead"
+    },
+    "conceptId": "switching",
+    "source": {
+      "date": "2017-11",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/aae1c0acc08b9273da6bba1b418cafe7/chiefId/ffe0a1f55a3e37b6f34578bcb0e67723",
+      "choiceRef": "2017-11/75",
+      "part": 75,
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2017-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "电路交换、报文交换和分组交换",
+    "number": 39,
+    "explanationSupplement": "参考选项为「packets」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-a06af568c1ae",
+    "type": "single",
+    "stem": "下图为某公司网络管理员规划的新办公大楼网络拓扑图，针对该网络规划，以下说法中不合理的是____。",
+    "options": {
+      "A": "核心交换机之间可以采用VRRP、虚拟化等技术手段",
+      "B": "网络内各VLAN之间访问需要经过两台核心交换设备中的一台",
+      "C": "接入交换机多采用三层交换机",
+      "D": "网络拓扑结构可靠"
+    },
+    "conceptId": "network-types",
+    "source": {
+      "date": "2017-05",
+      "number": "69",
+      "url": "https://www.ruankaoba.com/paper/paperId/2b906e76391a7d7bd05df9af6a5b2337/chiefId/a06af568c1aea4f756448514b4f62c89",
+      "choiceRef": "2017-05/69",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2017-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "计算机网络的定义与分类",
+    "number": 40,
+    "explanationSupplement": "参考选项为「接入交换机多采用三层交换机」。作答时结合本题条件核对该选项。",
+    "figure": {
+      "asset": "assets/network/practice-3529a84bd3496293.svg",
+      "alt": "题干所需的题目配图"
+    },
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-e7b837d096bf",
+    "type": "single",
+    "stem": "如果路由器显示“serial1 is down，line protocol is down”故障信息，则问题出在OSI参考模型的____。",
+    "options": {
+      "A": "物理层",
+      "B": "数据链路层",
+      "C": "网络层",
+      "D": "会话层"
+    },
+    "conceptId": "architecture",
+    "source": {
+      "date": "2016-11",
+      "number": "58",
+      "url": "https://www.ruankaoba.com/paper/paperId/8d9aa1dc53dd876d271892d5cad59abb/chiefId/e7b837d096bf3b839f15837fdfc68fc7",
+      "choiceRef": "2016-11/58",
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2016-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "OSI 七层功能、TCP/IP 与分层结构",
+    "number": 41,
+    "explanationSupplement": "参考选项为「物理层」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-58858ecb9916",
+    "type": "single",
+    "stem": "在网络设计和实施过程中要采取多种安仝措施，下面的选项中属于系统安全需求措施的是____。",
+    "options": {
+      "A": "设备防雷击",
+      "B": "入侵检测",
+      "C": "漏洞发现与补丁管理",
+      "D": "流量控制"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2016-11",
+      "number": "68",
+      "url": "https://www.ruankaoba.com/paper/paperId/8d9aa1dc53dd876d271892d5cad59abb/chiefId/58858ecb991618be87eb4ade707822a4",
+      "choiceRef": "2016-11/68",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2016-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 42,
+    "explanationSupplement": "参考选项为「漏洞发现与补丁管理」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-21cb05de2cad",
+    "type": "single",
+    "stem": "在网络的分层设计模型中，对核心层工作规程的建议是____。",
+    "options": {
+      "A": "要进行数据压缩以提高链路利用率",
+      "B": "尽量避免使用访问控制列表以减少转发延迟",
+      "C": "可以允许最终用户直接访问",
+      "D": "尽量避免冗余连接"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2016-11",
+      "number": "69",
+      "url": "https://www.ruankaoba.com/paper/paperId/8d9aa1dc53dd876d271892d5cad59abb/chiefId/21cb05de2cad7a704b5713f7f3391be4",
+      "choiceRef": "2016-11/69",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2016-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 43,
+    "explanationSupplement": "参考选项为「尽量避免使用访问控制列表以减少转发延迟」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-7af005e50e40",
+    "type": "single",
+    "stem": "在网络规划和设计过程中，选择网络技术时要考虑多种因素。下面的各种考虑中不正确的是____。",
+    "options": {
+      "A": "网络带宽要保证用户能够快速访问网络资源",
+      "B": "要选择具有前瞻性的网络新技术",
+      "C": "选择网络技术时要考虑未来网络扩充的需要",
+      "D": "通过投入产出分析确定使用何种技术"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2016-11",
+      "number": "70",
+      "url": "https://www.ruankaoba.com/paper/paperId/8d9aa1dc53dd876d271892d5cad59abb/chiefId/7af005e50e404afb3dd34de450e8de7f",
+      "choiceRef": "2016-11/70",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2016-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 44,
+    "explanationSupplement": "参考选项为「要选择具有前瞻性的网络新技术」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-a4013b5b8411-29",
+    "type": "single",
+    "stem": "某网络拓扑结构如下图所示。 在路由器R2上采用命令〔其他空〕得到如下图所示结果。PC1可能的IP地址为〔本空〕，路由器R2的S0口的IP地址为〔其他空〕。若在PCL上查看主机的路由表，采用的命令为〔其他空〕。",
+    "options": {
+      "A": "192.168.0.1",
+      "B": "192.168.1.1",
+      "C": "202.117.112.1",
+      "D": "202.117.112.2"
+    },
+    "conceptId": "network-types",
+    "source": {
+      "date": "2016-05",
+      "number": "28-31",
+      "url": "https://www.ruankaoba.com/paper/paperId/2163ec1639f979d14d51902ac328c7d3/chiefId/a4013b5b841142dab07634a9805702a1",
+      "choiceRef": "2016-05/29",
+      "part": 29,
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2016-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "计算机网络的定义与分类",
+    "number": 45,
+    "explanationSupplement": "参考选项为「192.168.1.1」。作答时结合本题条件核对该选项。",
+    "figure": {
+      "asset": "assets/network/practice-70b7b2abd927d754.svg",
+      "alt": "题干所需的题目配图"
+    },
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-a4013b5b8411-30",
+    "type": "single",
+    "stem": "某网络拓扑结构如下图所示。 在路由器R2上采用命令〔其他空〕得到如下图所示结果。PC1可能的IP地址为〔其他空〕，路由器R2的S0口的IP地址为〔本空〕。若在PCL上查看主机的路由表，采用的命令为〔其他空〕。",
+    "options": {
+      "A": "192.168.0.1",
+      "B": "192.168.1.1",
+      "C": "202.117.112.1",
+      "D": "202.117.112.2"
+    },
+    "conceptId": "network-types",
+    "source": {
+      "date": "2016-05",
+      "number": "28-31",
+      "url": "https://www.ruankaoba.com/paper/paperId/2163ec1639f979d14d51902ac328c7d3/chiefId/a4013b5b841142dab07634a9805702a1",
+      "choiceRef": "2016-05/30",
+      "part": 30,
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2016-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "计算机网络的定义与分类",
+    "number": 46,
+    "explanationSupplement": "参考选项为「202.117.112.2」。作答时结合本题条件核对该选项。",
+    "figure": {
+      "asset": "assets/network/practice-70b7b2abd927d754.svg",
+      "alt": "题干所需的题目配图"
+    },
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-04c80045617e-69",
+    "type": "single",
+    "stem": "网络设计过程包括逻辑网络设计和物理网络设计两个阶段，各个阶段都要产生相应的文档。下面的选项中，属于逻辑网络设计文档的是〔本空〕，属于物理网络设计文档〔其他空〕。",
+    "options": {
+      "A": "网络IP地址分配方案",
+      "B": "设备列表清单",
+      "C": "集中访谈的信息资料",
+      "D": "网络内部的通信流量分布"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2016-05",
+      "number": "69-70",
+      "url": "https://www.ruankaoba.com/paper/paperId/2163ec1639f979d14d51902ac328c7d3/chiefId/04c80045617ec560dffef824aabeca8b",
+      "choiceRef": "2016-05/69",
+      "part": 69,
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2016-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 47,
+    "explanationSupplement": "参考选项为「网络IP地址分配方案」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-04c80045617e-70",
+    "type": "single",
+    "stem": "网络设计过程包括逻辑网络设计和物理网络设计两个阶段，各个阶段都要产生相应的文档。下面的选项中，属于逻辑网络设计文档的是〔其他空〕，属于物理网络设计文档〔本空〕。",
+    "options": {
+      "A": "网络ip地址分配方案",
+      "B": "设备列表清单",
+      "C": "集中访谈的信息资料",
+      "D": "网络内部的通信流量分布"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2016-05",
+      "number": "69-70",
+      "url": "https://www.ruankaoba.com/paper/paperId/2163ec1639f979d14d51902ac328c7d3/chiefId/04c80045617ec560dffef824aabeca8b",
+      "choiceRef": "2016-05/70",
+      "part": 70,
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2016-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 48,
+    "explanationSupplement": "参考选项为「设备列表清单」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-e882ff8a24a4",
+    "type": "single",
+    "stem": "以下叙述中，不属于无源光网络优势的是____。",
+    "options": {
+      "A": "设备简单，安装维护费用低，投资相对较小",
+      "B": "组网灵活，支持多种拓扑结构",
+      "C": "安装方便，不要另外租用或建造机房",
+      "D": "无源光网络适用于点对点通信"
+    },
+    "conceptId": "network-types",
+    "source": {
+      "date": "2015-05",
+      "number": "35",
+      "url": "https://www.ruankaoba.com/paper/paperId/3383668b566cb281d72aa3c74409fd3e/chiefId/e882ff8a24a4892e7d88d9baa4cc43b4",
+      "choiceRef": "2015-05/35",
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2015-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "计算机网络的定义与分类",
+    "number": 49,
+    "explanationSupplement": "参考选项为「无源光网络适用于点对点通信」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-d06f57149eff",
+    "type": "single",
+    "stem": "关于移动Ad Hoc网络MANET，____不是MANET的特点。",
+    "options": {
+      "A": "网络拓扑结构是动态变化的",
+      "B": "电源能量限制了无线终端必须以最节能的方式工作",
+      "C": "可以直接应用传统的路由协议支持最佳路由选择",
+      "D": "每个结点既是主机又是路由器"
+    },
+    "conceptId": "network-types",
+    "source": {
+      "date": "2015-05",
+      "number": "65",
+      "url": "https://www.ruankaoba.com/paper/paperId/3383668b566cb281d72aa3c74409fd3e/chiefId/d06f57149eff5ccae6f323bd5ffdb5cf",
+      "choiceRef": "2015-05/65",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2015-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "计算机网络的定义与分类",
+    "number": 50,
+    "explanationSupplement": "参考选项为「可以直接应用传统的路由协议支持最佳路由选择」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-091b9963497b",
+    "type": "single",
+    "stem": "下面的广域网络中属于电路交换网络的是____。",
+    "options": {
+      "A": "ADSL",
+      "B": "X.25",
+      "C": "FRN",
+      "D": "ATM"
+    },
+    "conceptId": "switching",
+    "source": {
+      "date": "2014-11",
+      "number": "13",
+      "url": "https://www.ruankaoba.com/paper/paperId/33fc7651b1f2b1df08e638a30d17f38a/chiefId/091b9963497bd5fa52769ccd8fd8fe8a",
+      "choiceRef": "2014-11/13",
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2014-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "电路交换、报文交换和分组交换",
+    "number": 51,
+    "explanationSupplement": "参考选项为「ADSL」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-278579f220a1",
+    "type": "single",
+    "stem": "搭建试验平台、进行网络仿真是网络生命周期中____阶段的任务。",
+    "options": {
+      "A": "需求规范",
+      "B": "逻辑网络设计",
+      "C": "物理网络设计",
+      "D": "实施"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2014-11",
+      "number": "34",
+      "url": "https://www.ruankaoba.com/paper/paperId/33fc7651b1f2b1df08e638a30d17f38a/chiefId/278579f220a15acea00b6e3cf9b2fd96",
+      "choiceRef": "2014-11/34",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2014-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 52,
+    "explanationSupplement": "参考选项为「逻辑网络设计」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-7dae14bd502b",
+    "type": "single",
+    "stem": "网络系统设计过程中，逻辑网络设计阶段的任务是____。",
+    "options": {
+      "A": "对现有网络资源进行分析，确定网络的逻辑结构",
+      "B": "根椐需求说明书确定网络的安全系统架构",
+      "C": "根椐需求规范和通信规范，分析各个网段的通信流量",
+      "D": "根据用户的需求，选择特定的网络技术，网络互连设备和拓扑结构"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2014-11",
+      "number": "69",
+      "url": "https://www.ruankaoba.com/paper/paperId/33fc7651b1f2b1df08e638a30d17f38a/chiefId/7dae14bd502b4f64c915a6fac62b8965",
+      "choiceRef": "2014-11/69",
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2014-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 53,
+    "explanationSupplement": "参考选项为「根据用户的需求，选择特定的网络技术，网络互连设备和拓扑结构」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-d0e3ed28cff5",
+    "type": "single",
+    "stem": "下列关于网络汇聚层的描述中，正确的是____。",
+    "options": {
+      "A": "要负责收集用户信息，例如用户IP地址、访问日志等",
+      "B": "实现资源访问控制和流量控制等功能",
+      "C": "将分组从一个区域高速地转发到另一区域",
+      "D": "提供一部分管理功能，例如认证和计费管理等"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2014-11",
+      "number": "70",
+      "url": "https://www.ruankaoba.com/paper/paperId/33fc7651b1f2b1df08e638a30d17f38a/chiefId/d0e3ed28cff5ac0d770a2e1b051f22a9",
+      "choiceRef": "2014-11/70",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2014-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 54,
+    "explanationSupplement": "参考选项为「实现资源访问控制和流量控制等功能」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-e3bdc630bd0e",
+    "type": "single",
+    "stem": "网络系统设计过程中，物理网络设计阶段的任务是____。",
+    "options": {
+      "A": "依据逻辑网络设计的要求，确定设备的具体物理分布和运行环境",
+      "B": "分析现有网络和新网络的各类资源分布，掌握网络所处的状态",
+      "C": "根据需求规范和通信规范，实施资源分配和安全规划",
+      "D": "理解网络应该具有的功能和性能，最终设计出符合用户需求的网络"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2014-05",
+      "number": "70",
+      "url": "https://www.ruankaoba.com/paper/paperId/00d4a85866681f197b67b939299ba51f/chiefId/e3bdc630bd0e0b129f44e962c83eaa15",
+      "choiceRef": "2014-05/70",
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2014-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 55,
+    "explanationSupplement": "参考选项为「依据逻辑网络设计的要求，确定设备的具体物理分布和运行环境」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-e1a79e87956d",
+    "type": "single",
+    "stem": "计算机网络机房建设中，为了屏蔽外界干扰、漏电及电火花等，要求所有计算机网络设备的机箱、机柜、机壳等都需接地，该接地系统称为安全地，安全地接地电阻要求小于____。",
+    "options": {
+      "A": "1ω",
+      "B": "4ω",
+      "C": "5ω",
+      "D": "10ω"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2013-11",
+      "number": "39",
+      "url": "https://www.ruankaoba.com/paper/paperId/1f6d9b851d4f8083bad82c004ea8e471/chiefId/e1a79e87956ddb110b8397567501a3f5",
+      "choiceRef": "2013-11/39",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2013-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 56,
+    "explanationSupplement": "参考选项为「4ω」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-378496f7868a",
+    "type": "single",
+    "stem": "网络拓扑设计对网络的影响主要表现在____。 ①网络性能②系统可靠性③出口带宽④网络协议",
+    "options": {
+      "A": "①②",
+      "B": "①②③",
+      "C": "③④",
+      "D": "①②④"
+    },
+    "conceptId": "network-types",
+    "source": {
+      "date": "2013-05",
+      "number": "38",
+      "url": "https://www.ruankaoba.com/paper/paperId/d1fefc860633e4f55a81f38cbe687ba0/chiefId/378496f7868ae5f4589da6b8e3b239df",
+      "choiceRef": "2013-05/38",
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2013-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "计算机网络的定义与分类",
+    "number": 57,
+    "explanationSupplement": "参考选项为「①②④」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-e2abc2a80783",
+    "type": "single",
+    "stem": "一个以太网交换机，读取整个数据帧，对数据帧进行差错校验后再转发出去，这种交换方式称为____。",
+    "options": {
+      "A": "存储转发交换",
+      "B": "直通交换",
+      "C": "无碎片交换",
+      "D": "无差错交换"
+    },
+    "conceptId": "switching",
+    "source": {
+      "date": "2011-11",
+      "number": "12",
+      "url": "https://www.ruankaoba.com/paper/paperId/4188d0dde76ab5a6eb194943fa267154/chiefId/e2abc2a80783e30928fa77574807f9f0",
+      "choiceRef": "2011-11/12",
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2011-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "电路交换、报文交换和分组交换",
+    "number": 58,
+    "explanationSupplement": "参考选项为「存储转发交换」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-a0fa63928325-20",
+    "type": "single",
+    "stem": "IP协议属于T/IP网络中的〔本空〕协议，IP报文封装在〔其他空〕包中传送。",
+    "options": {
+      "A": "数据链路层",
+      "B": "网络层",
+      "C": "传输层",
+      "D": "会话层"
+    },
+    "conceptId": "architecture",
+    "source": {
+      "date": "2011-11",
+      "number": "20-21",
+      "url": "https://www.ruankaoba.com/paper/paperId/4188d0dde76ab5a6eb194943fa267154/chiefId/a0fa63928325531cbead0673119304a8",
+      "choiceRef": "2011-11/20",
+      "part": 20,
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2011-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "OSI 七层功能、TCP/IP 与分层结构",
+    "number": 59,
+    "explanationSupplement": "参考选项为「网络层」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-a0fa63928325-21",
+    "type": "single",
+    "stem": "IP协议属于T/IP网络中的〔其他空〕协议，IP报文封装在〔本空〕包中传送。",
+    "options": {
+      "A": "ip",
+      "B": "t",
+      "C": "u",
+      "D": "ppp"
+    },
+    "conceptId": "encapsulation",
+    "source": {
+      "date": "2011-11",
+      "number": "20-21",
+      "url": "https://www.ruankaoba.com/paper/paperId/4188d0dde76ab5a6eb194943fa267154/chiefId/a0fa63928325531cbead0673119304a8",
+      "choiceRef": "2011-11/21",
+      "part": 21,
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2011-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "封装、转发与解封装",
+    "number": 60,
+    "explanationSupplement": "参考选项为「ip」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-0452eb66abe8-39",
+    "type": "single",
+    "stem": "某网络拓扑结构如下图所示： 在主机host1的命令行窗口输入trertwww.shgxueom命令后，得到如下结果：\\mentssettings\\user>trertwww.shgxueom tringroutetoum.shgxueom[208.30.101] overmimumof30hops: 11ms1ms22ms1ms1ms172.116.11.2 371ms1ms1ms119.145.65.86 41ms1ms1ms172.116.141.6 51ms1ms1ms192.168.66.14 61ms1ms<1ms208.30.1.101 tremplete 则路由器router1e0接口的ip地址为〔本空〕，www.shgxue.com的ip地址为〔其他空〕。",
+    "options": {
+      "A": "172.116.11.2",
+      "B": "119.215.67.254",
+      "C": "210.120.1.30",
+      "D": "208.30.1.101"
+    },
+    "conceptId": "network-types",
+    "source": {
+      "date": "2011-11",
+      "number": "39-40",
+      "url": "https://www.ruankaoba.com/paper/paperId/4188d0dde76ab5a6eb194943fa267154/chiefId/0452eb66abe820319fa69adb8bbf1d66",
+      "choiceRef": "2011-11/39",
+      "part": 39,
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2011-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "计算机网络的定义与分类",
+    "number": 61,
+    "explanationSupplement": "参考选项为「119.215.67.254」。作答时结合本题条件核对该选项。",
+    "figure": {
+      "asset": "assets/network/practice-4b7c869114a5a85c.svg",
+      "alt": "题干所需的题目配图"
+    },
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-0452eb66abe8-40",
+    "type": "single",
+    "stem": "某网络拓扑结构如下图所示： 在主机host1的命令行窗口输入trertwww.shgxueom命令后，得到如下结果：\\mentssettings\\user>trertwww.shgxueom tringroutetoum.shgxueom[208.30.101] overmimumof30hops: 11ms1ms22ms1ms1ms172.116.11.2 371ms1ms1ms119.145.65.86 41ms1ms1ms172.116.141.6 51ms1ms1ms192.168.66.14 61ms1ms<1ms208.30.1.101 tremplete 则路由器router1e0接口的ip地址为〔其他空〕，www.shgxue.com的ip地址为〔本空〕。",
+    "options": {
+      "A": "172.116.11.2",
+      "B": "119.215.67.254",
+      "C": "210.120.1.30",
+      "D": "208.30.1.101"
+    },
+    "conceptId": "network-types",
+    "source": {
+      "date": "2011-11",
+      "number": "39-40",
+      "url": "https://www.ruankaoba.com/paper/paperId/4188d0dde76ab5a6eb194943fa267154/chiefId/0452eb66abe820319fa69adb8bbf1d66",
+      "choiceRef": "2011-11/40",
+      "part": 40,
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2011-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "计算机网络的定义与分类",
+    "number": 62,
+    "explanationSupplement": "参考选项为「208.30.1.101」。作答时结合本题条件核对该选项。",
+    "figure": {
+      "asset": "assets/network/practice-4b7c869114a5a85c.svg",
+      "alt": "题干所需的题目配图"
+    },
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-2548c3068a74",
+    "type": "single",
+    "stem": "大型局域网通常组织成分层结构（核心层、汇聚层和接入层），以下关于网络核心层的叙述中，正确的是____。",
+    "options": {
+      "A": "为了保障安全性，应该以分组进行尽可能多的处理",
+      "B": "将数据分组从一个区域高速地转发到另一个区域",
+      "C": "由多台二、三层交换机组成",
+      "D": "提供用户的访问控制"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2011-11",
+      "number": "68",
+      "url": "https://www.ruankaoba.com/paper/paperId/4188d0dde76ab5a6eb194943fa267154/chiefId/2548c3068a7491fa175773cd406f8e0c",
+      "choiceRef": "2011-11/68",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2011-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 63,
+    "explanationSupplement": "参考选项为「将数据分组从一个区域高速地转发到另一个区域」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-2a4a7a0a68d8",
+    "type": "single",
+    "stem": "以太网交换机的交换方式有三种，这种交换方式不包括____。",
+    "options": {
+      "A": "存储转发式交换",
+      "B": "IP交换",
+      "C": "直通式交换",
+      "D": "碎片过滤式交换"
+    },
+    "conceptId": "switching",
+    "source": {
+      "date": "2011-05",
+      "number": "17",
+      "url": "https://www.ruankaoba.com/paper/paperId/9b25d537dfbb14b76b18cd9306e6581c/chiefId/2a4a7a0a68d8b71e8f2ff1110e7f33ca",
+      "choiceRef": "2011-05/17",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2011-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "电路交换、报文交换和分组交换",
+    "number": 64,
+    "explanationSupplement": "参考选项为「IP交换」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-7f084130baff",
+    "type": "single",
+    "stem": "在网络设计阶段进行通信流量分析时可以采用简单的80/20规则，下面关于这种规则的说明中，正确的是____。",
+    "options": {
+      "A": "这种设计思路可以最大限度满足用户的远程联网需求",
+      "B": "这个规则可以随时控制网络的运行状态",
+      "C": "这个规则适用于内部交流较多而外部访问较少的网络",
+      "D": "这个规则适用的网络允许存在具有特殊应用的网段"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2011-05",
+      "number": "69",
+      "url": "https://www.ruankaoba.com/paper/paperId/9b25d537dfbb14b76b18cd9306e6581c/chiefId/7f084130baff39edd2aaf7e5a3fc3be5",
+      "choiceRef": "2011-05/69",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2011-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 65,
+    "explanationSupplement": "参考选项为「这个规则适用于内部交流较多而外部访问较少的网络」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-f8c9322a310c",
+    "type": "single",
+    "stem": "根据用户需求选择正确的网络技术是保证网络建设成功的关键，在选择网络技术时应考虑多种因素，下面的各种考虑中，不正确的是____。",
+    "options": {
+      "A": "选择的网络技术必须保证足够的带宽，使得用户能够快速地访问应用系统",
+      "B": "选择网络技术时不仅要考虑当前需求，而且要考虑未来的发展",
+      "C": "越是大型网络工程，越是要选择具有前瞻性的新的网络技术",
+      "D": "选择网络技术要考虑投入产出比，通过投入产出分析确定使用何种技术"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2011-05",
+      "number": "70",
+      "url": "https://www.ruankaoba.com/paper/paperId/9b25d537dfbb14b76b18cd9306e6581c/chiefId/f8c9322a310c267bf0d4e8efc69f88eb",
+      "choiceRef": "2011-05/70",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2011-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 66,
+    "explanationSupplement": "参考选项为「越是大型网络工程，越是要选择具有前瞻性的新的网络技术」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-59f4f96bab0e",
+    "type": "single",
+    "stem": "网络系统生命周期可以划分为5个阶段，实施这5个阶段的合理顺序是____。",
+    "options": {
+      "A": "需求规范、通信规范、逻辑网络设计、物理网络设计、实施阶段",
+      "B": "需求规范、逻辑网络设计、通信规范、物理网络设计、实施阶段",
+      "C": "通信规范、物理网络设计、需求规范、逻辑网络设计、实施阶段",
+      "D": "通信规范、需求规范、逻辑网络设计、物理网络设计、实施阶段"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2010-11",
+      "number": "67",
+      "url": "https://www.ruankaoba.com/paper/paperId/41abaca978666df4a41e5034a4348d58/chiefId/59f4f96bab0e7f79a48c1172625bead9",
+      "choiceRef": "2010-11/67",
+      "answerVerification": {
+        "answer": "A",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 67,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n接入连接终端，汇聚定义路由和策略边界，核心提供模块间的可靠高速转发。规模较小可合并汇聚与核心。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-abbed28353c7",
+    "type": "single",
+    "stem": "大型局域网通常划分为核心层、汇聚层和接入层，以下关于各个网络层次的描述中，不正确的是____。",
+    "options": {
+      "A": "核心层承担访问控制列表检查",
+      "B": "汇聚层定义了网络的访问策略",
+      "C": "接入层提供局域网络接入功能",
+      "D": "接入层可以使用集线器代替交换机"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2010-11",
+      "number": "68",
+      "url": "https://www.ruankaoba.com/paper/paperId/41abaca978666df4a41e5034a4348d58/chiefId/abbed28353c770ebadbd19597ecb4f1b",
+      "choiceRef": "2010-11/68",
+      "answerVerification": {
+        "answer": "A",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 68,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n接入连接终端，汇聚定义路由和策略边界，核心提供模块间的可靠高速转发。规模较小可合并汇聚与核心。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-73e4b32d4970",
+    "type": "single",
+    "stem": "在地面上相隔2000km的两地之间通过卫星信道传送4000比特长的数据包，如果数据速率为64kb/s，则从开始发送到接收完成需要的时间是____。",
+    "options": {
+      "A": "48ms",
+      "B": "640ms",
+      "C": "322.5ms",
+      "D": "332.5ms"
+    },
+    "conceptId": "performance",
+    "source": {
+      "date": "2010-05",
+      "number": "14",
+      "url": "https://www.ruankaoba.com/paper/paperId/a154c177c286237030d10bc16dc0d6cf/chiefId/73e4b32d4970fd25e771d281c39b57d1",
+      "choiceRef": "2010-05/14",
+      "answerVerification": {
+        "answer": "D",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "速率、时延与利用率",
+    "number": 69,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n先统一 bit/B 与进制（通信 1000 进制、存储 1024 进制），再套公式：发送 L/R、传播 d/v（铜缆光纤约 2×10⁸ m/s）、BDP = R × d/v。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-744701eb4ea3",
+    "type": "single",
+    "stem": "汇聚层交换机应该实现多种功能，下面选项中，不属于汇聚层功能的是____。",
+    "options": {
+      "A": "VLAN间的路由选择",
+      "B": "用户访问控制",
+      "C": "分组过滤",
+      "D": "组播管理"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2009-11",
+      "number": "58",
+      "url": "https://www.ruankaoba.com/paper/paperId/cf1a12b2f61f5308b8191fc4d7846668/chiefId/744701eb4ea3000bdeb4a6b8a2d2eba3",
+      "choiceRef": "2009-11/58",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2009-11-source.pdf",
+        "method": "出版方题号答案"
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 70,
+    "explanationSupplement": "参考选项为「用户访问控制」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-d0a44bef2159",
+    "type": "single",
+    "stem": "以下关于网络安全设计原则的说法，错误的是____。",
+    "options": {
+      "A": "充分、全面、完整地对系统的安全漏洞和安全威胁进行分析、评估和检测，是设计网络安全系统的必要前提条件",
+      "B": "强调安全防护、监测和应急恢复。要求在网络发生被攻击的情况下，必须尽可能快地恢复网络信息中心的服务，减少损失",
+      "C": "考虑安全问题解决方案时无需考虑性能价格的平衡，强调安全与保密系统的设计应与网络设计相结合",
+      "D": "网络安全应以不能影响系统的正常运行和合法用户的操作活动为前提"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2009-05",
+      "number": "39",
+      "url": "https://www.ruankaoba.com/paper/paperId/809696eb658f3f1bf74e4ede77e2840e/chiefId/d0a44bef2159f871fcb7c6baf9213c16",
+      "choiceRef": "2009-05/39",
+      "answerVerification": {
+        "answer": "C",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 71,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n接入连接终端，汇聚定义路由和策略边界，核心提供模块间的可靠高速转发。规模较小可合并汇聚与核心。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-f395bdd0fba0",
+    "type": "single",
+    "stem": "下列有关网络设备选型原则中，不正确的是____。",
+    "options": {
+      "A": "所有网络设备尽可能选取同一厂家的产品，这样在设备可互连性、协议互操作性、技术支持、价格等方面都更有优势",
+      "B": "在网络的层次结构中，主干设备选择可以不考虑扩展性需求",
+      "C": "尽可能保留并延长用户原有网络设备的投资，减少在资金投入上的浪费",
+      "D": "选择性能价格比高、质量过硬的产品，使资金的投入产出达到最大值"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2009-05",
+      "number": "69",
+      "url": "https://www.ruankaoba.com/paper/paperId/809696eb658f3f1bf74e4ede77e2840e/chiefId/f395bdd0fba04291f2f491f58e8960c0",
+      "choiceRef": "2009-05/69",
+      "answerVerification": {
+        "answer": "B",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 72,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n接入连接终端，汇聚定义路由和策略边界，核心提供模块间的可靠高速转发。规模较小可合并汇聚与核心。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-c2f28ff6f51e",
+    "type": "single",
+    "stem": "在层次化网络设计中，____不是分布层/接入层交换机的选型策略。",
+    "options": {
+      "A": "提供多种固定端口数量搭配供组网选择，可堆叠、易扩展，以便由于信息点的增加而进行扩容",
+      "B": "在满足技术性能要求的基础上，最好价格便宜、使用方便、即插即用、配置简单",
+      "C": "具备一定的网络服务质量和控制能力以及端到端的qos",
+      "D": "具备高速的数据转发能力"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2009-05",
+      "number": "70",
+      "url": "https://www.ruankaoba.com/paper/paperId/809696eb658f3f1bf74e4ede77e2840e/chiefId/c2f28ff6f51e9a64270858dad1234160",
+      "choiceRef": "2009-05/70",
+      "answerVerification": {
+        "answer": "D",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 73,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n接入连接终端，汇聚定义路由和策略边界，核心提供模块间的可靠高速转发。规模较小可合并汇聚与核心。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-0f7f87293d1e",
+    "type": "single",
+    "stem": "文档的编制在网络项目开发工作中占有突出的地位。下列有关网络工程文档的叙述中，不正确的是____。",
+    "options": {
+      "A": "网络工程文档不能作为检查项目设计进度和设计质量的依据",
+      "B": "网络工程文档是设计人员在一定阶段的工作成果和结束标识",
+      "C": "网络工程文档的编制有助于提高设计效率",
+      "D": "按照规范要求生成一套文档的过程，就是按照网络分析与设计规范完成网络项目分析与设计的过程"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2008-11",
+      "number": "67",
+      "url": "https://www.ruankaoba.com/paper/paperId/2e36905cfb114aad69eadc368c75719f/chiefId/0f7f87293d1e9cd7bcfe441f808f1052",
+      "choiceRef": "2008-11/67",
+      "answerVerification": {
+        "answer": "A",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 74,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n接入连接终端，汇聚定义路由和策略边界，核心提供模块间的可靠高速转发。规模较小可合并汇聚与核心。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-146abcd06f17",
+    "type": "single",
+    "stem": "在层次化网络设计中，____不是核心层交换机的设备选型策略。",
+    "options": {
+      "A": "高速数据转发",
+      "B": "高可靠性",
+      "C": "良好的可管理性",
+      "D": "实现网络的访问策略控制"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2008-11",
+      "number": "68",
+      "url": "https://www.ruankaoba.com/paper/paperId/2e36905cfb114aad69eadc368c75719f/chiefId/146abcd06f17788842bb82ca9e092882",
+      "choiceRef": "2008-11/68",
+      "answerVerification": {
+        "answer": "D",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 75,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n接入连接终端，汇聚定义路由和策略边界，核心提供模块间的可靠高速转发。规模较小可合并汇聚与核心。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-14639500fbf2",
+    "type": "single",
+    "stem": "下面关于网络系统设计原则的说法中，正确的是____。",
+    "options": {
+      "A": "网络设备应该尽量采用先进的网络设备，获得最高的网络性能",
+      "B": "网络总体设计过程中，只需要考虑近期目标即可，不需要考虑扩展性",
+      "C": "网络系统应采用开放标准和技术",
+      "D": "网络需求分析独立于应用系统的需求分析"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2008-11",
+      "number": "69",
+      "url": "https://www.ruankaoba.com/paper/paperId/2e36905cfb114aad69eadc368c75719f/chiefId/14639500fbf27123f2b24c80e86437ee",
+      "choiceRef": "2008-11/69",
+      "answerVerification": {
+        "answer": "C",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 76,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n接入连接终端，汇聚定义路由和策略边界，核心提供模块间的可靠高速转发。规模较小可合并汇聚与核心。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-dc677ceeb136",
+    "type": "single",
+    "stem": "____是错误的网络设备选型原则。",
+    "options": {
+      "A": "选择网络设备，应尽可能地选择同一厂家的产品",
+      "B": "为了保证网络性能，应尽可能地选择性能高的产品",
+      "C": "核心设备的选取要考虑系统日后的扩展性",
+      "D": "核心设备选取要充分其可靠性"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2008-05",
+      "number": "68",
+      "url": "https://www.ruankaoba.com/paper/paperId/967f599b9a46dd9a7358b430285c6fa4/chiefId/dc677ceeb1363189f085b6cc72018725",
+      "choiceRef": "2008-05/68",
+      "answerVerification": {
+        "answer": "B",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 77,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n接入连接终端，汇聚定义路由和策略边界，核心提供模块间的可靠高速转发。规模较小可合并汇聚与核心。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-99b0d3cd8634",
+    "type": "single",
+    "stem": "下面关于网络工程需求分析的论述中，正确的是____。",
+    "options": {
+      "A": "任何网络都不可能是一个能够满足各项功能需求的万能网",
+      "B": "必须采用最先进的网络设备，获得最高的网络性能",
+      "C": "网络需求分析独立于应用系统的需求分析",
+      "D": "网络需求分析时可以先不考虑系统的扩展性"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2008-05",
+      "number": "69",
+      "url": "https://www.ruankaoba.com/paper/paperId/967f599b9a46dd9a7358b430285c6fa4/chiefId/99b0d3cd86348a223dcc461027200b2b",
+      "choiceRef": "2008-05/69",
+      "answerVerification": {
+        "answer": "A",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 78,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n接入连接终端，汇聚定义路由和策略边界，核心提供模块间的可靠高速转发。规模较小可合并汇聚与核心。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-0fe0e2898e70-69",
+    "type": "single",
+    "stem": "在进行金融业务系统的网络设计时，应该优先考虑〔本空〕原则。在进行企业网络的的需求分析时，应该首先进行〔其他空〕。",
+    "options": {
+      "A": "先进性",
+      "B": "开放性",
+      "C": "经济性",
+      "D": "高可用性"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2007-11",
+      "number": "69-70",
+      "url": "https://www.ruankaoba.com/paper/paperId/922ddc7cd3a677d541c98c803ae29e20/chiefId/0fe0e2898e7029ec5de403246d4473ef",
+      "choiceRef": "2007-11/69",
+      "part": 69,
+      "answerVerification": {
+        "answer": "D",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 79,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n接入连接终端，汇聚定义路由和策略边界，核心提供模块间的可靠高速转发。规模较小可合并汇聚与核心。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-0fe0e2898e70-70",
+    "type": "single",
+    "stem": "在进行金融业务系统的网络设计时，应该优先考虑〔其他空〕原则。在进行企业网络的的需求分析时，应该首先进行〔本空〕。",
+    "options": {
+      "A": "企业应用分析",
+      "B": "网络流量分析",
+      "C": "外部通信环境调研",
+      "D": "数据流向图分析"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2007-11",
+      "number": "69-70",
+      "url": "https://www.ruankaoba.com/paper/paperId/922ddc7cd3a677d541c98c803ae29e20/chiefId/0fe0e2898e7029ec5de403246d4473ef",
+      "choiceRef": "2007-11/70",
+      "part": 70,
+      "answerVerification": {
+        "answer": "A",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 80,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n接入连接终端，汇聚定义路由和策略边界，核心提供模块间的可靠高速转发。规模较小可合并汇聚与核心。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-19337be718b7-71",
+    "type": "single",
+    "stem": "serialization delay and 〔本空〕 delay are the two components of network delay that areimprovedby increasing bandwidth. serialization delay， i.e. the amount of time it takes to put the 〔其他空〕onthe wire， and queuing delay （depth of the queue） are improved by increasing the 〔其他空〕froma128kbpscircuit to a t1. however， three other components of delay， routing/switching delay， distancedelay，andprotocol delay are components that can not be positively affected by an 〔其他空〕in bandwidth.ifthecircuits are not over-utilized， then increasing the bandwidth to improve the 〔其他空〕of theapplicationwill only result in an increased bandwidth with no positive effects on performance.",
+    "options": {
+      "A": "buffering",
+      "B": "queuing",
+      "C": "receiving",
+      "D": "timing"
+    },
+    "conceptId": "performance",
+    "source": {
+      "date": "2007-05",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/df8ca7053199c98dc78d571bd20b98b7/chiefId/19337be718b721beee753f62b6f0c774",
+      "choiceRef": "2007-05/71",
+      "part": 71,
+      "answerVerification": {
+        "answer": "B",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "速率、时延与利用率",
+    "number": 81,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n先统一 bit/B 与进制（通信 1000 进制、存储 1024 进制），再套公式：发送 L/R、传播 d/v（铜缆光纤约 2×10⁸ m/s）、BDP = R × d/v。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-19337be718b7-72",
+    "type": "single",
+    "stem": "serialization delay and 〔其他空〕 delay are the two components of network delay that areimprovedby increasing bandwidth. serialization delay， i.e. the amount of time it takes to put the 〔本空〕onthe wire， and queuing delay （depth of the queue） are improved by increasing the 〔其他空〕froma128kbpscircuit to a t1. however， three other components of delay， routing/switching delay， distancedelay，andprotocol delay are components that can not be positively affected by an 〔其他空〕in bandwidth.ifthecircuits are not over-utilized， then increasing the bandwidth to improve the 〔其他空〕of theapplicationwill only result in an increased bandwidth with no positive effects on performance.",
+    "options": {
+      "A": "electricity",
+      "B": "digital",
+      "C": "data",
+      "D": "variable"
+    },
+    "conceptId": "performance",
+    "source": {
+      "date": "2007-05",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/df8ca7053199c98dc78d571bd20b98b7/chiefId/19337be718b721beee753f62b6f0c774",
+      "choiceRef": "2007-05/72",
+      "part": 72,
+      "answerVerification": {
+        "answer": "C",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "速率、时延与利用率",
+    "number": 82,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n先统一 bit/B 与进制（通信 1000 进制、存储 1024 进制），再套公式：发送 L/R、传播 d/v（铜缆光纤约 2×10⁸ m/s）、BDP = R × d/v。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-19337be718b7-73",
+    "type": "single",
+    "stem": "serialization delay and 〔其他空〕 delay are the two components of network delay that areimprovedby increasing bandwidth. serialization delay， i.e. the amount of time it takes to put the 〔其他空〕onthe wire， and queuing delay （depth of the queue） are improved by increasing the 〔本空〕froma128kbpscircuit to a t1. however， three other components of delay， routing/switching delay， distancedelay，andprotocol delay are components that can not be positively affected by an 〔其他空〕in bandwidth.ifthecircuits are not over-utilized， then increasing the bandwidth to improve the 〔其他空〕of theapplicationwill only result in an increased bandwidth with no positive effects on performance.",
+    "options": {
+      "A": "memory",
+      "B": "cache",
+      "C": "bandwidth",
+      "D": "delay"
+    },
+    "conceptId": "performance",
+    "source": {
+      "date": "2007-05",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/df8ca7053199c98dc78d571bd20b98b7/chiefId/19337be718b721beee753f62b6f0c774",
+      "choiceRef": "2007-05/73",
+      "part": 73,
+      "answerVerification": {
+        "answer": "C",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "速率、时延与利用率",
+    "number": 83,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n先统一 bit/B 与进制（通信 1000 进制、存储 1024 进制），再套公式：发送 L/R、传播 d/v（铜缆光纤约 2×10⁸ m/s）、BDP = R × d/v。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-19337be718b7-74",
+    "type": "single",
+    "stem": "serialization delay and 〔其他空〕 delay are the two components of network delay that areimprovedby increasing bandwidth. serialization delay， i.e. the amount of time it takes to put the 〔其他空〕onthe wire， and queuing delay （depth of the queue） are improved by increasing the 〔其他空〕froma128kbpscircuit to a t1. however， three other components of delay， routing/switching delay， distancedelay，andprotocol delay are components that can not be positively affected by an 〔本空〕in bandwidth.ifthecircuits are not over-utilized， then increasing the bandwidth to improve the 〔其他空〕of theapplicationwill only result in an increased bandwidth with no positive effects on performance.",
+    "options": {
+      "A": "increase",
+      "B": "decrease",
+      "C": "maintenance",
+      "D": "extension"
+    },
+    "conceptId": "performance",
+    "source": {
+      "date": "2007-05",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/df8ca7053199c98dc78d571bd20b98b7/chiefId/19337be718b721beee753f62b6f0c774",
+      "choiceRef": "2007-05/74",
+      "part": 74,
+      "answerVerification": {
+        "answer": "A",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "速率、时延与利用率",
+    "number": 84,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n先统一 bit/B 与进制（通信 1000 进制、存储 1024 进制），再套公式：发送 L/R、传播 d/v（铜缆光纤约 2×10⁸ m/s）、BDP = R × d/v。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-19337be718b7-75",
+    "type": "single",
+    "stem": "serialization delay and 〔其他空〕 delay are the two components of network delay that areimprovedby increasing bandwidth. serialization delay， i.e. the amount of time it takes to put the 〔其他空〕onthe wire， and queuing delay （depth of the queue） are improved by increasing the 〔其他空〕froma128kbpscircuit to a t1. however， three other components of delay， routing/switching delay， distancedelay，andprotocol delay are components that can not be positively affected by an 〔其他空〕in bandwidth.ifthecircuits are not over-utilized， then increasing the bandwidth to improve the 〔本空〕of theapplicationwill only result in an increased bandwidth with no positive effects on performance.",
+    "options": {
+      "A": "capability",
+      "B": "cost",
+      "C": "amount",
+      "D": "performance"
+    },
+    "conceptId": "performance",
+    "source": {
+      "date": "2007-05",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/df8ca7053199c98dc78d571bd20b98b7/chiefId/19337be718b721beee753f62b6f0c774",
+      "choiceRef": "2007-05/75",
+      "part": 75,
+      "answerVerification": {
+        "answer": "D",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "速率、时延与利用率",
+    "number": 85,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n先统一 bit/B 与进制（通信 1000 进制、存储 1024 进制），再套公式：发送 L/R、传播 d/v（铜缆光纤约 2×10⁸ m/s）、BDP = R × d/v。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-578996891a49-18",
+    "type": "single",
+    "stem": "在TCP/IP体系结构中，BGP协议是一种〔本空〕，BGP报文封装在〔其他空〕中传送。",
+    "options": {
+      "A": "网络应用",
+      "B": "地址转换协议",
+      "C": "路由协议",
+      "D": "名字服务"
+    },
+    "conceptId": "architecture",
+    "source": {
+      "date": "2006-11",
+      "number": "18-19",
+      "url": "https://www.ruankaoba.com/paper/paperId/76982b3a7b431d49f72cab12a00904c5/chiefId/578996891a49bc38eac7291a6ba7098f",
+      "choiceRef": "2006-11/18",
+      "part": 18,
+      "answerVerification": {
+        "answer": "C",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "OSI 七层功能、TCP/IP 与分层结构",
+    "number": 86,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n牢记 OSI 七层职责分工：表示层管加解密/压缩/格式转换，会话层管对话与检查点，传输层管端到端可靠与流控/拥塞，网络层管逻辑寻址与路由，链路层管成帧、MAC 与检错纠错，物理层管比特信号。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-578996891a49-19",
+    "type": "single",
+    "stem": "在TCP/IP体系结构中，BGP协议是一种〔其他空〕，BGP报文封装在〔本空〕中传送。",
+    "options": {
+      "A": "以太帧",
+      "B": "IP数据报",
+      "C": "UDP报文",
+      "D": "TCP报文"
+    },
+    "conceptId": "architecture",
+    "source": {
+      "date": "2006-11",
+      "number": "18-19",
+      "url": "https://www.ruankaoba.com/paper/paperId/76982b3a7b431d49f72cab12a00904c5/chiefId/578996891a49bc38eac7291a6ba7098f",
+      "choiceRef": "2006-11/19",
+      "part": 19,
+      "answerVerification": {
+        "answer": "D",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "OSI 七层功能、TCP/IP 与分层结构",
+    "number": 87,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n牢记 OSI 七层职责分工：表示层管加解密/压缩/格式转换，会话层管对话与检查点，传输层管端到端可靠与流控/拥塞，网络层管逻辑寻址与路由，链路层管成帧、MAC 与检错纠错，物理层管比特信号。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-097235f46db1",
+    "type": "single",
+    "stem": "在层次化园区网络设计中，____是接入层的功能。",
+    "options": {
+      "A": "高速数据传输",
+      "B": "VLAN路由",
+      "C": "广播域的定义",
+      "D": "MAC地址过滤"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2006-11",
+      "number": "60",
+      "url": "https://www.ruankaoba.com/paper/paperId/76982b3a7b431d49f72cab12a00904c5/chiefId/097235f46db1c0198ad5ec86f28e34d0",
+      "choiceRef": "2006-11/60",
+      "answerVerification": {
+        "answer": "D",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 88,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n接入连接终端，汇聚定义路由和策略边界，核心提供模块间的可靠高速转发。规模较小可合并汇聚与核心。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-b5fadddb4309",
+    "type": "single",
+    "stem": "层次化网络设计方案中，____是核心层的主要任务。",
+    "options": {
+      "A": "高速数据转发",
+      "B": "接入internet",
+      "C": "工作站接入网络",
+      "D": "实现网络的访问策略控制"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2006-05",
+      "number": "59",
+      "url": "https://www.ruankaoba.com/paper/paperId/7d611dc7ff91b041b10dd207b66e2a07/chiefId/b5fadddb430995392d0b427dae954ff1",
+      "choiceRef": "2006-05/59",
+      "answerVerification": {
+        "answer": "A",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 89,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n接入连接终端，汇聚定义路由和策略边界，核心提供模块间的可靠高速转发。规模较小可合并汇聚与核心。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-e6521b7918a8",
+    "type": "single",
+    "stem": "在ISO OSI/RM中，____实现数据压缩功能。",
+    "options": {
+      "A": "应用层",
+      "B": "表示层",
+      "C": "会话层",
+      "D": "网络层"
+    },
+    "conceptId": "architecture",
+    "source": {
+      "date": "2005-11",
+      "number": "18",
+      "url": "https://www.ruankaoba.com/paper/paperId/706d31c33d4c376c5b02fdb61262742a/chiefId/e6521b7918a8c76eeb98fe88fcd97706",
+      "choiceRef": "2005-11/18",
+      "answerVerification": {
+        "answer": "B",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "OSI 七层功能、TCP/IP 与分层结构",
+    "number": 90,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n牢记 OSI 七层职责分工：表示层管加解密/压缩/格式转换，会话层管对话与检查点，传输层管端到端可靠与流控/拥塞，网络层管逻辑寻址与路由，链路层管成帧、MAC 与检错纠错，物理层管比特信号。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-6463dec9a55c",
+    "type": "single",
+    "stem": "以太网中的帧属于____协议数据单元。",
+    "options": {
+      "A": "物理层",
+      "B": "数据链路层",
+      "C": "网络层",
+      "D": "应用层"
+    },
+    "conceptId": "encapsulation",
+    "source": {
+      "date": "2005-11",
+      "number": "19",
+      "url": "https://www.ruankaoba.com/paper/paperId/706d31c33d4c376c5b02fdb61262742a/chiefId/6463dec9a55cb9fcc8db67130f4feded",
+      "choiceRef": "2005-11/19",
+      "answerVerification": {
+        "answer": "B",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "封装、转发与解封装",
+    "number": 91,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n记住标准以太网字节链：最大帧 1518 B = 帧头 14 B + MTU 1500 B（IP 头 20 B + TCP 头 20 B + MSS 1460 B）+ FCS 4 B；正常转发时 IP 不变、MAC 逐跳换。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-ad80fa7f658e",
+    "type": "single",
+    "stem": "按照网络分级设计模型，通常把网络设计分为3层，即核心层、汇聚层和接入层，以下关于分级网络的描述中，不正确的是____。",
+    "options": {
+      "A": "核心层承担访问控制列表检查功能",
+      "B": "汇聚层实现网络的访问策略控制",
+      "C": "工作组服务器放置在接入层",
+      "D": "在接入层可以使用集线器代替交换机"
+    },
+    "conceptId": "campus-design",
+    "source": {
+      "date": "2005-11",
+      "number": "55",
+      "url": "https://www.ruankaoba.com/paper/paperId/706d31c33d4c376c5b02fdb61262742a/chiefId/ad80fa7f658e1c4b80016b3c3972f34c",
+      "choiceRef": "2005-11/55",
+      "answerVerification": {
+        "answer": "A",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "园区网分层、容量估算与验收",
+    "number": 92,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n接入连接终端，汇聚定义路由和策略边界，核心提供模块间的可靠高速转发。规模较小可合并汇聚与核心。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-1927f3243ece",
+    "type": "single",
+    "stem": "在OSI参考模型中，数据链路层处理的数据单位是____。",
+    "options": {
+      "A": "比特",
+      "B": "帧",
+      "C": "分组",
+      "D": "报文"
+    },
+    "conceptId": "architecture",
+    "source": {
+      "date": "2005-11",
+      "number": "64",
+      "url": "https://www.ruankaoba.com/paper/paperId/706d31c33d4c376c5b02fdb61262742a/chiefId/1927f3243eceb4e5131301b962157aaf",
+      "choiceRef": "2005-11/64",
+      "answerVerification": {
+        "answer": "B",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "OSI 七层功能、TCP/IP 与分层结构",
+    "number": 93,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n牢记 OSI 七层职责分工：表示层管加解密/压缩/格式转换，会话层管对话与检查点，传输层管端到端可靠与流控/拥塞，网络层管逻辑寻址与路由，链路层管成帧、MAC 与检错纠错，物理层管比特信号。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-fd53a53fc75e",
+    "type": "single",
+    "stem": "在OSI参考模型中，实现端到端的应答、分组排序和流量控制功能的协议层是____。",
+    "options": {
+      "A": "数据链路层",
+      "B": "网络层",
+      "C": "传输层",
+      "D": "会话层"
+    },
+    "conceptId": "architecture",
+    "source": {
+      "date": "2005-05",
+      "number": "22",
+      "url": "https://www.ruankaoba.com/paper/paperId/5d76a4d24ad4d2f4a12a0ee4f9fb11da/chiefId/fd53a53fc75e92e1b3a41d2a0b2f68da",
+      "choiceRef": "2005-05/22",
+      "answerVerification": {
+        "answer": "C",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "OSI 七层功能、TCP/IP 与分层结构",
+    "number": 94,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n牢记 OSI 七层职责分工：表示层管加解密/压缩/格式转换，会话层管对话与检查点，传输层管端到端可靠与流控/拥塞，网络层管逻辑寻址与路由，链路层管成帧、MAC 与检错纠错，物理层管比特信号。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-389942339878",
+    "type": "single",
+    "stem": "在Internet上有许多协议，下面的选项中能正确表示协议层次关系的是____。",
+    "options": {
+      "A": "见配图中的选项 A",
+      "B": "见配图中的选项 B",
+      "C": "见配图中的选项 C",
+      "D": "见配图中的选项 D"
+    },
+    "conceptId": "architecture",
+    "source": {
+      "date": "2005-05",
+      "number": "23",
+      "url": "https://www.ruankaoba.com/paper/paperId/5d76a4d24ad4d2f4a12a0ee4f9fb11da/chiefId/3899423398789b80b6fc32530b84d050",
+      "choiceRef": "2005-05/23",
+      "answerVerification": {
+        "answer": "A",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "OSI 七层功能、TCP/IP 与分层结构",
+    "number": 95,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n牢记 OSI 七层职责分工：表示层管加解密/压缩/格式转换，会话层管对话与检查点，传输层管端到端可靠与流控/拥塞，网络层管逻辑寻址与路由，链路层管成帧、MAC 与检错纠错，物理层管比特信号。",
+    "figure": {
+      "asset": "assets/network/practice-092c8bcc8d617570.svg",
+      "alt": "题干所需的题目配图"
+    },
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-f7fa113e84ad",
+    "type": "single",
+    "stem": "对路由选择协议的一个要求是必须能够快速收敛，所谓“路由收敛”是指____。",
+    "options": {
+      "A": "路由器能把分组发送到预订的目标b",
+      "B": "路由器处理分组的速度足够快",
+      "C": "网络设备的路由表与网络拓扑结构保持一致",
+      "D": "能把多个子网汇聚成一个超网"
+    },
+    "conceptId": "network-types",
+    "source": {
+      "date": "2005-05",
+      "number": "60",
+      "url": "https://www.ruankaoba.com/paper/paperId/5d76a4d24ad4d2f4a12a0ee4f9fb11da/chiefId/f7fa113e84ad768adec01e0c2c565109",
+      "choiceRef": "2005-05/60",
+      "answerVerification": {
+        "answer": "C",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "计算机网络的定义与分类",
+    "number": 96,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\nLAN/MAN/WAN 按覆盖范围划分而非速率；物理布线（如集线器星形）与逻辑通信方式（共享总线）可以不同。",
+    "answer": [
+      "C"
+    ]
   }
 ]

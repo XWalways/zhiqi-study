@@ -91,6 +91,16 @@
       "example": "Data Offset=8 表示首部长 32 B，其中 20 B 为固定部分，其余为选项和填充。",
       "pitfall": "首部里的 Window 是接收端通告 rwnd，cwnd 是发送端内部变量。",
       "bodyHtml": "<h4>TCP 固定首部（20 B）字段全解</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">字段名称</th><th scope=\"col\">位宽</th><th scope=\"col\">核心作用与计算单位</th></tr></thead><tbody><tr><td><code>源端口 / 目的端口</code></td><td class=\"nowrap\">各 16 bit</td><td>标识通信两端进程（0–65535）</td></tr><tr><td><code>序号（Sequence Number）</code></td><td class=\"nowrap\">32 bit</td><td>本段载荷第 1 个字节在整条字节流中的编号（握手中为初始序号 ISN）</td></tr><tr><td><code>确认号（Ack Number）</code></td><td class=\"nowrap\">32 bit</td><td>期望收到对端下一个字节的序号（仅当 <code>ACK=1</code> 时有效）</td></tr><tr><td><code>数据偏移（首部长度）</code></td><td class=\"nowrap\">4 bit</td><td><strong>单位为 4 B</strong>，取值 5–15 → TCP 首部长 <strong>20–60 B</strong>（选项最多 40 B）</td></tr><tr><td><code>保留与控制标志位</code></td><td class=\"nowrap\">12 bit</td><td>含 6 个核心标志位（<code>URG, ACK, PSH, RST, SYN, FIN</code>）及拥塞通告位 <code>CWR, ECE</code></td></tr><tr><td><code>窗口（Window）</code></td><td class=\"nowrap\">16 bit</td><td>接收端通告的<strong>接收窗口 <code>rwnd</code></strong>（字节数，默认上限 65535 B，启用 Window Scale 可扩展至 1 GB）</td></tr><tr><td><code>校验和（Checksum）</code></td><td class=\"nowrap\">16 bit</td><td>强制校验，覆盖 <strong>12 B IP 伪首部</strong>（源 IP 4B + 目的 IP 4B + 0 1B + 协议号 6 1B + TCP 长度 2B）+ TCP 首部 + 数据</td></tr><tr><td><code>紧急指针（Urgent Pointer）</code></td><td class=\"nowrap\">16 bit</td><td>仅当 <code>URG=1</code> 时有效，指出本段末尾紧急数据的偏移位置</td></tr><tr><td><code>选项与填充（Options）</code></td><td class=\"nowrap\">0–40 B</td><td>协商 <strong>MSS</strong>、窗口扩大因子、SACK、时间戳等，补齐为 4 B 整数倍</td></tr></tbody></table><h4>六大核心控制标志位速记表</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">标志位</th><th scope=\"col\">全称</th><th scope=\"col\">核心含义与典型触发</th></tr></thead><tbody><tr><td><code>URG</code></td><td>Urgent</td><td>紧急指针有效，提示接收方优先处理紧急数据</td></tr><tr><td><code>ACK</code></td><td>Acknowledgment</td><td>确认号有效；除三次握手第 1 个 SYN 外，连接建立后几乎所有报文 <code>ACK=1</code></td></tr><tr><td><code>PSH</code></td><td>Push</td><td>催促接收方不必等缓冲区填满，立即把数据推送给上层应用（如交互式 SSH/Telnet）</td></tr><tr><td><code>RST</code></td><td>Reset</td><td>强制异常复位中断连接（如访问未监听端口、连接半开异常或防火墙阻断）</td></tr><tr><td><code>SYN</code></td><td>Synchronize</td><td>发起连接并同步初始序号（消耗 1 个序号）</td></tr><tr><td><code>FIN</code></td><td>Finish</td><td>发送方数据已毕，请求关闭本方向字节流（消耗 1 个序号）</td></tr></tbody></table><p><strong>以太网典型 MSS 推导</strong>：以太网 MTU = 1500 B，扣除无选项 IPv4 首部 20 B 与无选项 TCP 首部 20 B，单段最大应用净荷 <strong><code>MSS = 1500 − 20 − 20 = 1460 B</code></strong>。</p>"
+    },
+    {
+      "id": "qos",
+      "title": "QoS 分类标记、限速与排队",
+      "summary": "从链路瓶颈理解 DiffServ、队列调度、令牌桶、监管和整形，并用计数器判断策略是否生效。",
+      "keyTakeaway": "DSCP 表示预期的逐跳行为。监管对超额流量丢弃或重标记，整形通过缓存延后发送。",
+      "example": "出口 20 Mb/s，语音与备份共享队列时，先划分流量类别，给语音有限优先队列，剩余带宽由其他队列使用。",
+      "pitfall": "标记 DSCP 不会自动预留带宽。每个瓶颈设备都需要合理的队列映射和调度策略。",
+      "bodyHtml": "<table class=\"reference-table\"><thead><tr><th scope=\"col\">阶段</th><th scope=\"col\">目的</th><th scope=\"col\">常见机制</th></tr></thead><tbody><tr><td>分类与标记</td><td>用业务条件区分流，设定可识别的等级</td><td>IP DSCP 为 DS 字段高 6 位，低 2 位用于 ECN；802.1Q 标签的 PCP 为 3 位</td></tr><tr><td>流量合规</td><td>用令牌增长速率和桶深控制长期速率与突发</td><td>Policing 超额后丢弃或重标记，Shaping 超额短时排队</td></tr><tr><td>排队与调度</td><td>争用出口时决定先发谁</td><td>FIFO、按权重调度、为低时延业务设有界优先队列</td></tr><tr><td>拥塞管理</td><td>持续观察队列长度或丢包</td><td>在缓冲区接近满载时丢弃，或用主动队列管理提前丢弃/标记</td></tr></tbody></table><h4>量化一次整形</h4><p>令牌率 10 Mb/s，桶深 125 kB，忽略额外封装时可积累约 1 Mb 突发额度。桶有额度时短时发送能高于长期承诺速率，耗尽后整形等待令牌。缓存有限，等待过久或队列满时仍可能丢包。</p><h4>结合传输层读指标</h4><p>TCP 和 QUIC 会根据路径反馈调整发送，出口队列仍决定时延和丢包。评估语音等实时流观察抖动与丢包，批量传输关注吞吐。先压满实验出口，再比较分类命中、排队时延和不同队列的丢弃计数。</p><h4>参考资料</h4><ul><li><a href=\"https://www.rfc-editor.org/rfc/rfc2475\">DiffServ 架构，RFC 2475</a></li><li><a href=\"https://www.rfc-editor.org/rfc/rfc2474\">DS 字段，RFC 2474</a></li><li><a href=\"https://www.rfc-editor.org/rfc/rfc3168\">ECN，RFC 3168</a></li></ul><h4>端到端预约与逐跳处理</h4><p>IntServ 可使用 RSVP 为流请求资源，接收端沿返回路径发起预约。DiffServ 在入口分类和标记，域内节点按码点聚合处理。两者的状态粒度不同。</p>",
+      "supplement": true
     }
   ],
   "mindmap": [
@@ -297,6 +307,22 @@
             {
               "label": "接收窗口 Window(rwnd) 与含 12 B IP 伪首部的强制校验和",
               "target": "tcp-header"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "端到端性能与服务质量",
+      "target": "qos",
+      "children": [
+        {
+          "label": "QoS 分类标记、限速与排队",
+          "target": "qos",
+          "children": [
+            {
+              "label": "DSCP 表示预期的逐跳行为。监管对超额流量丢弃或重标记，整形通过缓存延后发送。",
+              "target": "qos"
             }
           ]
         }
@@ -1121,6 +1147,107 @@
             "2"
           ],
           "detail": "进入经典 Reno 快速恢复时可临时令 cwnd=阈值+3 MSS。确认新数据后回到阈值，再进入拥塞避免。"
+        }
+      ]
+    },
+    {
+      "type": "net-qos",
+      "sectionId": "qos",
+      "title": "同一出口的分类与调度",
+      "caption": "把实时流和批量流分到不同队列，再由出口调度。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "class",
+            "x": 90,
+            "y": 100,
+            "title": "分类",
+            "note": "可信源与 DSCP"
+          },
+          {
+            "id": "voice",
+            "x": 360,
+            "y": 48,
+            "title": "实时队列",
+            "note": "有界优先"
+          },
+          {
+            "id": "bulk",
+            "x": 360,
+            "y": 153,
+            "title": "批量队列",
+            "note": "按权重调度"
+          },
+          {
+            "id": "out",
+            "x": 630,
+            "y": 100,
+            "title": "出口",
+            "note": "20 Mb/s"
+          }
+        ],
+        "links": [
+          {
+            "from": "class",
+            "to": "voice",
+            "label": "",
+            "directed": true,
+            "dashed": false
+          },
+          {
+            "from": "class",
+            "to": "bulk",
+            "label": "",
+            "directed": true,
+            "dashed": false
+          },
+          {
+            "from": "voice",
+            "to": "out",
+            "label": "",
+            "directed": true,
+            "dashed": false
+          },
+          {
+            "from": "bulk",
+            "to": "out",
+            "label": "",
+            "directed": true,
+            "dashed": false
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "识别实时流",
+          "detail": "边界分类后为允许的语音流保留有界优先队列。",
+          "parts": [
+            "class",
+            "voice",
+            "edge-1"
+          ]
+        },
+        {
+          "label": "识别批量流",
+          "detail": "备份等负荷按相应队列权重和出口可用容量调度。",
+          "parts": [
+            "class",
+            "bulk",
+            "edge-2"
+          ]
+        },
+        {
+          "label": "观察出口",
+          "detail": "用队列命中、出接口速率、丢弃计数和端到端时延验证。",
+          "parts": [
+            "voice",
+            "bulk",
+            "out",
+            "edge-3",
+            "edge-4"
+          ]
         }
       ]
     }

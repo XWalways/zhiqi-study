@@ -52,17 +52,25 @@
       "date": "2022-11",
       "number": "1-4",
       "url": "https://www.ruankaoba.com/paper/paperId/a8639e71f5e685fa07ddabb8a4529ec4/chiefId/076f163941ae6d171bd862f4c32cf649",
-      "part": 2
+      "part": 2,
+      "answerReview": {
+        "parts": [
+          2
+        ],
+        "referenceAnswerAvailable": true,
+        "textExplanationAvailable": false,
+        "method": "指定题库核对；解题步骤结合课程题面整理"
+      }
     },
-    "conceptId": "media",
+    "conceptId": "cabling-optics",
     "stem": "仓储企业的核心交换机在办公楼机房，各独立仓库的接入交换机要通过建筑之间的线路接回核心。线路可能跨越普通铜缆以太网的传输距离，且仓库有较强电磁干扰。",
     "prompts": [
       "这段线路属于建筑内水平子系统，还是连接独立建筑的园区骨干子系统？",
       "选择合适的传输媒体，并列出交换机两端需要核对的器件与参数。"
     ],
-    "explanationSupplement": "线路连接独立建筑，属于建筑群骨干布线。宜使用室外光缆；结合距离、速率、线路损耗选择单模或多模光纤及兼容的两端光模块，并配对波长、接口规格、光纤跳线、配线架和链路预算。光可以隔离不同建筑之间的电气连接，对电磁干扰也不敏感。",
+    "explanationSupplement": "办公楼与仓库是独立建筑，这一段属于建筑群骨干布线。水平布线位于同一建筑内，通常从楼层配线间接到工作区。\n园区长距离及强干扰场景可采用室外单模光缆。两端需要兼容的光模块（例如 SFP）、光纤跳线和配线或终接部件；接线前核对速率、波长、光纤类型和接口。\n验收时检查 Tx/Rx 极性并测量收光功率，确认链路衰减、接收灵敏度和过载上限都满足。",
     "number": 3,
-    "group": "有线与无线传输媒体"
+    "group": "结构化布线、光模块与链路预算"
   },
   {
     "id": "net-5d73e09b5ace",
@@ -396,5 +404,3915 @@
     },
     "number": 17,
     "group": "信道的极限容量"
+  },
+  {
+    "id": "net-c372fcfe9d12",
+    "type": "single",
+    "stem": "某铜缆布线按 100 m 通道预算设计，永久链路为 90 m。两端所有跳线合计还可使用多长？",
+    "options": {
+      "A": "90 m",
+      "B": "60 m",
+      "C": "30 m",
+      "D": "10 m"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "从含跳线的通道总长中减去固定链路，100 − 90 = 10 m。",
+    "conceptId": "cabling-optics",
+    "source": {
+      "date": "2021-05",
+      "number": "69",
+      "url": "https://www.ruankaoba.com/paper/paperId/b47f9cf80bb236dddd457b09af75ef99/chiefId/c372fcfe9d1210fdecfe5d4c78436ab1"
+    },
+    "group": "结构化布线、光模块与链路预算",
+    "number": 18
+  },
+  {
+    "id": "net-d648c4cb45ab",
+    "type": "single",
+    "stem": "验收双绞线时，要衡量相邻线对在发送端附近产生的干扰，应查看哪个指标？",
+    "options": {
+      "A": "光模块接收功率",
+      "B": "光纤工作窗口",
+      "C": "端到端往返时延",
+      "D": "近端串扰"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "NEXT 衡量一对铜线在信号发送端附近对另一对线的耦合干扰。",
+    "conceptId": "cabling-optics",
+    "source": {
+      "date": "2019-05",
+      "number": "15",
+      "url": "https://www.ruankaoba.com/paper/paperId/7f501286976ca82d035595d5c6096bfd/chiefId/d648c4cb45ab9f3203a2f6d180db3c55"
+    },
+    "group": "结构化布线、光模块与链路预算",
+    "number": 19
+  },
+  {
+    "id": "net-e78d41b58742",
+    "type": "single",
+    "stem": "5G无线通信采用的载波调制技术是____。",
+    "options": {
+      "A": "OFDM",
+      "B": "F-OFDM",
+      "C": "QPSK",
+      "D": "256QAM"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2022-11",
+      "number": "15",
+      "url": "https://www.ruankaoba.com/paper/paperId/a000deecc334f441cbb3e8c30d3c412e/chiefId/e78d41b58742cdd44dc1575af5c45147",
+      "choiceRef": "2022-11/15",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "sample-choice.txt",
+        "method": "题号与参考答案"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 20,
+    "explanationSupplement": "参考选项为「F-OFDM」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-61a92f7f751d",
+    "type": "single",
+    "stem": "5G 采用的正交振幅调制（Quadrature Amplitude Modulation，QAM）技术中，2560QAM 的 一个载波上可以调制____比特信息。",
+    "options": {
+      "A": "2",
+      "B": "4",
+      "C": "6",
+      "D": "8"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2022-05",
+      "number": "15",
+      "url": "https://www.ruankaoba.com/paper/paperId/865df990b9eb271cf9949561c58d19b7/chiefId/61a92f7f751dd52656d865cbcef3811b",
+      "choiceRef": "2022-05/15",
+      "answerVerification": {
+        "answer": "D",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 21,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n曼彻斯特与差分曼彻斯特编码效率均为 50%（波特率 = 2 × 比特率）；QAM 比特率 = 波特率 × log₂ M；标准 PCM 语音 = 8000 Hz × 8 bit = 64 kb/s。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-ccfc8f6d83c9",
+    "type": "single",
+    "stem": "在10GBase-ER标准中，使用单模光纤最大传输距离是____。",
+    "options": {
+      "A": "300米",
+      "B": "5公里",
+      "C": "10公里",
+      "D": "40公里"
+    },
+    "conceptId": "cabling-optics",
+    "source": {
+      "date": "2021-11",
+      "number": "12",
+      "url": "https://www.ruankaoba.com/paper/paperId/0de4e5419c5c105253fcddcab1db7861/chiefId/ccfc8f6d83c9b2f21716b83ac668164d",
+      "choiceRef": "2021-11/12",
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2021-11-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "结构化布线、光模块与链路预算",
+    "number": 22,
+    "explanationSupplement": "参考选项为「40公里」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-bf390871c357",
+    "type": "single",
+    "stem": "光信号在单模光纤中是以____方式传播。",
+    "options": {
+      "A": "直线传播",
+      "B": "渐变反射",
+      "C": "突变反射",
+      "D": "无线收发"
+    },
+    "conceptId": "media",
+    "source": {
+      "date": "2021-05",
+      "number": "12",
+      "url": "https://www.ruankaoba.com/paper/paperId/b47f9cf80bb236dddd457b09af75ef99/chiefId/bf390871c357b5d7e4366b2308fe2b91",
+      "choiceRef": "2021-05/12",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2021-05-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "number": 23,
+    "explanationSupplement": "参考选项为「突变反射」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-d7d35c4534ff",
+    "type": "single",
+    "stem": "在曼彻斯特编码中，若波特率为10Mbps，其数据速率为____Mbps。",
+    "options": {
+      "A": "5",
+      "B": "10",
+      "C": "16",
+      "D": "20"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2021-05",
+      "number": "13",
+      "url": "https://www.ruankaoba.com/paper/paperId/b47f9cf80bb236dddd457b09af75ef99/chiefId/d7d35c4534ff7c426e6f49192575f2e1",
+      "choiceRef": "2021-05/13",
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2021-05-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 24,
+    "explanationSupplement": "参考选项为「5」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-c440cb89af63",
+    "type": "single",
+    "stem": "100BASE-FX采用的编码技术为____。",
+    "options": {
+      "A": "曼彻斯特编码",
+      "B": "4B5B+NRZI",
+      "C": "MLT-3+NRZI",
+      "D": "8B6T"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2021-05",
+      "number": "14",
+      "url": "https://www.ruankaoba.com/paper/paperId/b47f9cf80bb236dddd457b09af75ef99/chiefId/c440cb89af6396ec0ed24b33230560e5",
+      "choiceRef": "2021-05/14",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2021-05-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 25,
+    "explanationSupplement": "参考选项为「4B5B+NRZI」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-cd142f3655ce",
+    "type": "single",
+    "stem": "在PCM中，若对模拟信号的采样值使用64级量化，则至少需使用____位二进制。",
+    "options": {
+      "A": "4",
+      "B": "5",
+      "C": "6",
+      "D": "7"
+    },
+    "conceptId": "capacity",
+    "source": {
+      "date": "2021-05",
+      "number": "15",
+      "url": "https://www.ruankaoba.com/paper/paperId/b47f9cf80bb236dddd457b09af75ef99/chiefId/cd142f3655cecc318a6ac051e00304d2",
+      "choiceRef": "2021-05/15",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2021-05-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "信道的极限容量",
+    "number": 26,
+    "explanationSupplement": "参考选项为「6」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-399c0841fe4b",
+    "type": "single",
+    "stem": "以下编码中，编码效率最高的是____。",
+    "options": {
+      "A": "BAMI",
+      "B": "曼彻斯特编码",
+      "C": "4B5B",
+      "D": "NRZI"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2021-05",
+      "number": "18",
+      "url": "https://www.ruankaoba.com/paper/paperId/b47f9cf80bb236dddd457b09af75ef99/chiefId/399c0841fe4b9e1b1a81bab3e904ef0f",
+      "choiceRef": "2021-05/18",
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2021-05-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 27,
+    "explanationSupplement": "参考选项为「NRZI」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-09478991b5c0-62",
+    "type": "single",
+    "stem": "在千兆以太网标准中，采用屏蔽双绞线作为传输介质的是〔本空〕，使用长波1330nm光纤的是〔其他空〕。",
+    "options": {
+      "A": "1000BASE-SX",
+      "B": "1000BASE-LX",
+      "C": "1000BASE-CX",
+      "D": "1000BASE-T"
+    },
+    "conceptId": "media",
+    "source": {
+      "date": "2021-05",
+      "number": "62-63",
+      "url": "https://www.ruankaoba.com/paper/paperId/b47f9cf80bb236dddd457b09af75ef99/chiefId/09478991b5c08930962528a7c0596abf",
+      "choiceRef": "2021-05/62",
+      "part": 62,
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2021-05-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "number": 28,
+    "explanationSupplement": "参考选项为「1000BASE-CX」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-09478991b5c0-63",
+    "type": "single",
+    "stem": "在千兆以太网标准中，采用屏蔽双绞线作为传输介质的是〔其他空〕，使用长波1330nm光纤的是〔本空〕。",
+    "options": {
+      "A": "1000BASE-SX",
+      "B": "1000BASE-LX",
+      "C": "1000BASE-CX",
+      "D": "1000BASE-T"
+    },
+    "conceptId": "media",
+    "source": {
+      "date": "2021-05",
+      "number": "62-63",
+      "url": "https://www.ruankaoba.com/paper/paperId/b47f9cf80bb236dddd457b09af75ef99/chiefId/09478991b5c08930962528a7c0596abf",
+      "choiceRef": "2021-05/63",
+      "part": 63,
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2021-05-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "number": 29,
+    "explanationSupplement": "参考选项为「1000BASE-LX」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-cd70823910b2",
+    "type": "single",
+    "stem": "以太网的最大树长为1518字节，每个数据帧前面有8个字节的前导字段，帧间隔为96μs，在100BASE-T网络中发送1帧需要的时间为____。",
+    "options": {
+      "A": "123μs",
+      "B": "132μs",
+      "C": "12.3ms",
+      "D": "13.2ms"
+    },
+    "conceptId": "media",
+    "source": {
+      "date": "2021-05",
+      "number": "64",
+      "url": "https://www.ruankaoba.com/paper/paperId/b47f9cf80bb236dddd457b09af75ef99/chiefId/cd70823910b248c2ed26cf619b27b850",
+      "choiceRef": "2021-05/64",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2021-05-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "number": 30,
+    "explanationSupplement": "参考选项为「132μs」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-d123e495d1b2-14",
+    "type": "single",
+    "stem": "在异步传输中，1位起始位，7位数据位，2位停止位，1位校验位，每秒传输200字符，采用曼彻斯特编码，有效数据速率是〔其他空〕kb/s，最大波特率为〔本空〕Baud。",
+    "options": {
+      "A": "700",
+      "B": "2200",
+      "C": "1400",
+      "D": "4400"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2020-11",
+      "number": "13-14",
+      "url": "https://www.ruankaoba.com/paper/paperId/005d25b988db9e2fb739f129b04ed209/chiefId/d123e495d1b2e3fc289274c224b6ecd5",
+      "choiceRef": "2020-11/14",
+      "part": 14,
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2020-11-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 31,
+    "explanationSupplement": "参考选项为「4400」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-be53ffde8268",
+    "type": "single",
+    "stem": "在卫星通信中，通常采用的差错控制机制为____。",
+    "options": {
+      "A": "停等ARQ",
+      "B": "后退N帧ARQ",
+      "C": "选择重发ARQ",
+      "D": "最大限额ARQ"
+    },
+    "conceptId": "media",
+    "source": {
+      "date": "2020-11",
+      "number": "15",
+      "url": "https://www.ruankaoba.com/paper/paperId/005d25b988db9e2fb739f129b04ed209/chiefId/be53ffde826850b888b6c71576721304",
+      "choiceRef": "2020-11/15",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2020-11-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "number": 32,
+    "explanationSupplement": "参考选项为「选择重发ARQ」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-e0a44f842b55",
+    "type": "single",
+    "stem": "以下千兆以太网标准中，支持1000m以上传输距离的是____。",
+    "options": {
+      "A": "1000BASE-T",
+      "B": "1000BASE-CX",
+      "C": "100BASE-SX",
+      "D": "1000BASELX"
+    },
+    "conceptId": "media",
+    "source": {
+      "date": "2020-11",
+      "number": "16",
+      "url": "https://www.ruankaoba.com/paper/paperId/005d25b988db9e2fb739f129b04ed209/chiefId/e0a44f842b55cfb5308027dc4a9c89c5",
+      "choiceRef": "2020-11/16",
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2020-11-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "number": 33,
+    "explanationSupplement": "参考选项为「1000BASELX」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-defcd1da9b04",
+    "type": "single",
+    "stem": "综合布线系统中，用于连接各层配线室，并连接主配线室的子系统为____。",
+    "options": {
+      "A": "工作区子系统",
+      "B": "水平子系统",
+      "C": "垂直子系统",
+      "D": "管理子系统"
+    },
+    "conceptId": "cabling-optics",
+    "source": {
+      "date": "2020-11",
+      "number": "17",
+      "url": "https://www.ruankaoba.com/paper/paperId/005d25b988db9e2fb739f129b04ed209/chiefId/defcd1da9b04049f45e338efe2e74c0e",
+      "choiceRef": "2020-11/17",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2020-11-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "结构化布线、光模块与链路预算",
+    "number": 34,
+    "explanationSupplement": "参考选项为「垂直子系统」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-e2f8c38e368d",
+    "type": "single",
+    "stem": "光纤传输测试指标中，回波损耗是指____。",
+    "options": {
+      "A": "信号反射引起的衰减",
+      "B": "传输距离引起的发射端的能量与接收端的能量差",
+      "C": "光信号通过活动连接器之后功率的减少",
+      "D": "传输数据时线对间信号的相互泄漏"
+    },
+    "conceptId": "cabling-optics",
+    "source": {
+      "date": "2020-11",
+      "number": "18",
+      "url": "https://www.ruankaoba.com/paper/paperId/005d25b988db9e2fb739f129b04ed209/chiefId/e2f8c38e368d9feb18138dddc194351f",
+      "choiceRef": "2020-11/18",
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2020-11-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "结构化布线、光模块与链路预算",
+    "number": 35,
+    "explanationSupplement": "参考选项为「信号反射引起的衰减」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-3c40368cef29",
+    "type": "single",
+    "stem": "快速以太网100BASE-T4采用的传输介质为____。",
+    "options": {
+      "A": "3类UTP",
+      "B": "5类UTP",
+      "C": "光纤",
+      "D": "网轴电缆"
+    },
+    "conceptId": "media",
+    "source": {
+      "date": "2020-11",
+      "number": "63",
+      "url": "https://www.ruankaoba.com/paper/paperId/005d25b988db9e2fb739f129b04ed209/chiefId/3c40368cef29d2fcfef849e2b1f4ae7e",
+      "choiceRef": "2020-11/63",
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2020-11-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "number": 36,
+    "explanationSupplement": "参考选项为「3类UTP」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-3a3910229a0f",
+    "type": "single",
+    "stem": "传输信道频率范围为10~16MHz，采用QPSK调制，支持的最大速率为____Mbps。",
+    "options": {
+      "A": "12",
+      "B": "16",
+      "C": "24",
+      "D": "32"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2019-11",
+      "number": "11",
+      "url": "https://www.ruankaoba.com/paper/paperId/bb1caddf5c330b7f749d5c1172c1e60f/chiefId/3a3910229a0f255bda0a77a4402e7b82",
+      "choiceRef": "2019-11/11",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2019-11-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 37,
+    "explanationSupplement": "参考选项为「24」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-9f187fa452de",
+    "type": "single",
+    "stem": "以太网采用的编码技术为____。",
+    "options": {
+      "A": "曼彻斯特",
+      "B": "差分曼彻斯特",
+      "C": "归零码",
+      "D": "多电平编码"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2019-11",
+      "number": "12",
+      "url": "https://www.ruankaoba.com/paper/paperId/bb1caddf5c330b7f749d5c1172c1e60f/chiefId/9f187fa452defaee0d9484a84349f1a6",
+      "choiceRef": "2019-11/12",
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2019-11-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 38,
+    "explanationSupplement": "参考选项为「曼彻斯特」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-122887be6d98",
+    "type": "single",
+    "stem": "下列千兆以太网标准中，传输距离最长的是____。",
+    "options": {
+      "A": "1000BASE-T",
+      "B": "1000BASE-CX",
+      "C": "1000BASE-SX",
+      "D": "1000BASE-LX"
+    },
+    "conceptId": "media",
+    "source": {
+      "date": "2019-11",
+      "number": "15",
+      "url": "https://www.ruankaoba.com/paper/paperId/bb1caddf5c330b7f749d5c1172c1e60f/chiefId/122887be6d98783067d3107bb055ba87",
+      "choiceRef": "2019-11/15",
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2019-11-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "number": 39,
+    "explanationSupplement": "参考选项为「1000BASE-LX」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-3b25836efe1b",
+    "type": "single",
+    "stem": "假设模拟信号的频率为10-16MHz，采样频率必须大于____时，才能使得到的样本信号不失真。",
+    "options": {
+      "A": "8MHz",
+      "B": "10MHz",
+      "C": "20MHz",
+      "D": "32MHz"
+    },
+    "conceptId": "capacity",
+    "source": {
+      "date": "2019-05",
+      "number": "12",
+      "url": "https://www.ruankaoba.com/paper/paperId/7f501286976ca82d035595d5c6096bfd/chiefId/3b25836efe1b45a75d4fd2313eb4a5bf",
+      "choiceRef": "2019-05/12",
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2019-05-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "信道的极限容量",
+    "number": 40,
+    "explanationSupplement": "参考选项为「32MHz」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-dd45afe7f4a0",
+    "type": "single",
+    "stem": "下列千兆以太网标准中，传输距离最短的是____。",
+    "options": {
+      "A": "1000BASE-FX",
+      "B": "1000BASE-CX",
+      "C": "1000BASE-SX",
+      "D": "1000BASE-LX"
+    },
+    "conceptId": "media",
+    "source": {
+      "date": "2019-05",
+      "number": "13",
+      "url": "https://www.ruankaoba.com/paper/paperId/7f501286976ca82d035595d5c6096bfd/chiefId/dd45afe7f4a035e5c72dc4374942ce93",
+      "choiceRef": "2019-05/13",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2019-05-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "number": 41,
+    "explanationSupplement": "参考选项为「1000BASE-CX」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-3503691a5f50",
+    "type": "single",
+    "stem": "下面列出的4种快速以太网物理层标准中，采用4B5B编码技术的是____。",
+    "options": {
+      "A": "100BASE-FX",
+      "B": "100BASE-T4",
+      "C": "100BASE-TX",
+      "D": "100BASE-T2"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2019-05",
+      "number": "60",
+      "url": "https://www.ruankaoba.com/paper/paperId/7f501286976ca82d035595d5c6096bfd/chiefId/3503691a5f50d8d52d1c798335bdf13b",
+      "choiceRef": "2019-05/60",
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2019-05-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 42,
+    "explanationSupplement": "参考选项为「100BASE-FX」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-e24e7a0638f4",
+    "type": "single",
+    "stem": "设信号的波特率为800Baud，采用幅度一相位复合调制技术，由4种幅度和8种相位组成16种码元，则信道的数据速率为____。",
+    "options": {
+      "A": "1600b/s",
+      "B": "2400b/s",
+      "C": "3200b/s",
+      "D": "4800b/s"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2018-11",
+      "number": "11",
+      "url": "https://www.ruankaoba.com/paper/paperId/06ec1c6e54cacf48884e0e08bf845779/chiefId/e24e7a0638f45a3771d7af90f17e5552",
+      "choiceRef": "2018-11/11",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2018-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 43,
+    "explanationSupplement": "参考选项为「3200b/s」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-02f6f2917f8d",
+    "type": "single",
+    "stem": "采用双极型AMI编码进行数据传输，若接收的波形如下图所示，出错的是第____位。",
+    "options": {
+      "A": "2",
+      "B": "5",
+      "C": "7",
+      "D": "9"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2018-11",
+      "number": "12",
+      "url": "https://www.ruankaoba.com/paper/paperId/06ec1c6e54cacf48884e0e08bf845779/chiefId/02f6f2917f8d760e21c7cb6e3dae6424",
+      "choiceRef": "2018-11/12",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2018-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 44,
+    "explanationSupplement": "参考选项为「7」。作答时结合本题条件核对该选项。",
+    "figure": {
+      "asset": "assets/network/practice-9b6f078214041df4.svg",
+      "alt": "题干所需的题目配图"
+    },
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-f80ee206e5ba",
+    "type": "single",
+    "stem": "以下关于DPSK调制技术的描述中，正确的是____。",
+    "options": {
+      "A": "采用2种相位，一种固定表示数据“0”，一种固定表示数据“1”",
+      "B": "采用2种相位，通过前沿有无相位的改变来表示数据“0”和“1”",
+      "C": "采用4种振幅，每个码元表示2比特",
+      "D": "采用4种频率，每个码元表示2比特"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2018-11",
+      "number": "13",
+      "url": "https://www.ruankaoba.com/paper/paperId/06ec1c6e54cacf48884e0e08bf845779/chiefId/f80ee206e5baedde27f6edd7eec99f33",
+      "choiceRef": "2018-11/13",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2018-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 45,
+    "explanationSupplement": "参考选项为「采用2种相位，通过前沿有无相位的改变来表示数据“0”和“1”」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-38e6288cb441",
+    "type": "single",
+    "stem": "下面关于Manchester编码的叙述中，错误的是____。",
+    "options": {
+      "A": "Manchester编码是一种双相码",
+      "B": "Manchester编码是一种归零码",
+      "C": "Manchester编码提供了比特同步信息",
+      "D": "Manchester编码应用在以太网中"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2018-11",
+      "number": "14",
+      "url": "https://www.ruankaoba.com/paper/paperId/06ec1c6e54cacf48884e0e08bf845779/chiefId/38e6288cb441aeb66e8b0698748898f1",
+      "choiceRef": "2018-11/14",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2018-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 46,
+    "explanationSupplement": "参考选项为「Manchester编码是一种归零码」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-8d0ac3e217cd",
+    "type": "single",
+    "stem": "假设模拟信号的频率范围为2~8MHz，采样频率必须大于____时，才能使得到的样本信号不失真。",
+    "options": {
+      "A": "4MHz",
+      "B": "6MHz",
+      "C": "12MHz",
+      "D": "16MHz"
+    },
+    "conceptId": "capacity",
+    "source": {
+      "date": "2018-11",
+      "number": "15",
+      "url": "https://www.ruankaoba.com/paper/paperId/06ec1c6e54cacf48884e0e08bf845779/chiefId/8d0ac3e217cd5d115bdc8670dce27cea",
+      "choiceRef": "2018-11/15",
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2018-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "信道的极限容量",
+    "number": 47,
+    "explanationSupplement": "参考选项为「16MHz」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-8be874b92807",
+    "type": "single",
+    "stem": "设信道带宽为5000Hz，采用PCM编码，采样周期为125μs，每个样本量化为256个等级，则信道的数据速率为____。",
+    "options": {
+      "A": "10Kb/s",
+      "B": "40Kb/s",
+      "C": "56Kb/s",
+      "D": "64Kb/s"
+    },
+    "conceptId": "capacity",
+    "source": {
+      "date": "2018-11",
+      "number": "17",
+      "url": "https://www.ruankaoba.com/paper/paperId/06ec1c6e54cacf48884e0e08bf845779/chiefId/8be874b9280748132a6f25204426ace8",
+      "choiceRef": "2018-11/17",
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2018-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "信道的极限容量",
+    "number": 48,
+    "explanationSupplement": "参考选项为「64Kb/s」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-476addccc812",
+    "type": "single",
+    "stem": "路由器的____接口通过光纤连接广城网。",
+    "options": {
+      "A": "SFP端口",
+      "B": "同步串行口",
+      "C": "Console接口",
+      "D": "AUX端口"
+    },
+    "conceptId": "cabling-optics",
+    "source": {
+      "date": "2018-11",
+      "number": "58",
+      "url": "https://www.ruankaoba.com/paper/paperId/06ec1c6e54cacf48884e0e08bf845779/chiefId/476addccc81263603a3990a554f3cd16",
+      "choiceRef": "2018-11/58",
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2018-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "结构化布线、光模块与链路预算",
+    "number": 49,
+    "explanationSupplement": "参考选项为「SFP端口」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-5f3d5c41a0e9",
+    "type": "single",
+    "stem": "以下关于曼彻斯特编码的描述中，正确的是____。",
+    "options": {
+      "A": "每个比特都由一个码元组成",
+      "B": "检测比特前沿的跳变来区分0和1",
+      "C": "用电平的高低来区分0和1",
+      "D": "不需要额外传输同步信号"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2018-05",
+      "number": "11",
+      "url": "https://www.ruankaoba.com/paper/paperId/3ad2caf18050b5cbecf9bd95ad5e8099/chiefId/5f3d5c41a0e95760fd2a5766ca4f31e8",
+      "choiceRef": "2018-05/11",
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2018-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 50,
+    "explanationSupplement": "参考选项为「不需要额外传输同步信号」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-0ed37992ca21",
+    "type": "single",
+    "stem": "快速以太网标准100BASE-FX采用的传输介质是____。",
+    "options": {
+      "A": "同轴电缆",
+      "B": "无屏蔽双绞线",
+      "C": "CATV电缆",
+      "D": "光纤"
+    },
+    "conceptId": "media",
+    "source": {
+      "date": "2018-05",
+      "number": "13",
+      "url": "https://www.ruankaoba.com/paper/paperId/3ad2caf18050b5cbecf9bd95ad5e8099/chiefId/0ed37992ca21be00cea26bec43ddf16c",
+      "choiceRef": "2018-05/13",
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2018-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "number": 51,
+    "explanationSupplement": "参考选项为「光纤」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-986614b021ef",
+    "type": "single",
+    "stem": "关于单模光纤，下面的描述中错误的是____。",
+    "options": {
+      "A": "芯线由玻璃或塑料制成",
+      "B": "比多模光纤芯径小",
+      "C": "光波在芯线中以多种反射路径传播",
+      "D": "比多模光纤的传输距离远"
+    },
+    "conceptId": "media",
+    "source": {
+      "date": "2018-05",
+      "number": "15",
+      "url": "https://www.ruankaoba.com/paper/paperId/3ad2caf18050b5cbecf9bd95ad5e8099/chiefId/986614b021ef0bacb66d228a63e4f770",
+      "choiceRef": "2018-05/15",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2018-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "number": 52,
+    "explanationSupplement": "参考选项为「光波在芯线中以多种反射路径传播」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-67da4e81a2f6",
+    "type": "single",
+    "stem": "下列快速以太网物理层标准中，使用5类无屏蔽双绞线作为传输介质的是____。",
+    "options": {
+      "A": "100BASE-FX",
+      "B": "100BASE-T4",
+      "C": "100BASE-TX",
+      "D": "100BASE-T2"
+    },
+    "conceptId": "media",
+    "source": {
+      "date": "2018-05",
+      "number": "61",
+      "url": "https://www.ruankaoba.com/paper/paperId/3ad2caf18050b5cbecf9bd95ad5e8099/chiefId/67da4e81a2f6fa3b59c0aa9034f5fafb",
+      "choiceRef": "2018-05/61",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2018-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "number": 53,
+    "explanationSupplement": "参考选项为「100BASE-TX」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-62b128c1bbb7",
+    "type": "single",
+    "stem": "以下关于网络布线子系统的说法中，错误的是____。",
+    "options": {
+      "A": "工作区子系统指终端到信息插座的区域",
+      "B": "水平子系统实现计算机设备与各管理子系统间的连接",
+      "C": "干线子系统用于连接楼层之间的设备间",
+      "D": "建筑群子系统连接建筑物"
+    },
+    "conceptId": "cabling-optics",
+    "source": {
+      "date": "2018-05",
+      "number": "63",
+      "url": "https://www.ruankaoba.com/paper/paperId/3ad2caf18050b5cbecf9bd95ad5e8099/chiefId/62b128c1bbb7c6dcf28828a73cb32c40",
+      "choiceRef": "2018-05/63",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2018-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "结构化布线、光模块与链路预算",
+    "number": 54,
+    "explanationSupplement": "参考选项为「水平子系统实现计算机设备与各管理子系统间的连接」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-f9fe8d0abd11-11",
+    "type": "single",
+    "stem": "下图所示的调制方式是〔本空〕，若数据速率为1kb/s，则载波速率为〔其他空〕Hz。",
+    "options": {
+      "A": "DPSK",
+      "B": "BPSK",
+      "C": "QPSK",
+      "D": "MPSK"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2017-11",
+      "number": "11-12",
+      "url": "https://www.ruankaoba.com/paper/paperId/aae1c0acc08b9273da6bba1b418cafe7/chiefId/f9fe8d0abd1195b775e94277c08c70a1",
+      "choiceRef": "2017-11/11",
+      "part": 11,
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2017-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 55,
+    "explanationSupplement": "参考选项为「DPSK」。作答时结合本题条件核对该选项。",
+    "figure": {
+      "asset": "assets/network/practice-0e379a2f5dee41fc.svg",
+      "alt": "题干所需的题目配图"
+    },
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-f9fe8d0abd11-12",
+    "type": "single",
+    "stem": "下图所示的调制方式是〔其他空〕，若数据速率为1kb/s，则载波速率为〔本空〕Hz。",
+    "options": {
+      "A": "1000",
+      "B": "2000",
+      "C": "4000",
+      "D": "8000"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2017-11",
+      "number": "11-12",
+      "url": "https://www.ruankaoba.com/paper/paperId/aae1c0acc08b9273da6bba1b418cafe7/chiefId/f9fe8d0abd1195b775e94277c08c70a1",
+      "choiceRef": "2017-11/12",
+      "part": 12,
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2017-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 56,
+    "explanationSupplement": "参考选项为「2000」。作答时结合本题条件核对该选项。",
+    "figure": {
+      "asset": "assets/network/practice-0e379a2f5dee41fc.svg",
+      "alt": "题干所需的题目配图"
+    },
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-a7392ecd10a7-14",
+    "type": "single",
+    "stem": "100BASE-T4采用的编码技术为〔本空〕，利用〔其他空〕传输介质进行数据传输。",
+    "options": {
+      "A": "4B5B",
+      "B": "8B6T",
+      "C": "8B10B",
+      "D": "MLT-3"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2017-11",
+      "number": "14-15",
+      "url": "https://www.ruankaoba.com/paper/paperId/aae1c0acc08b9273da6bba1b418cafe7/chiefId/a7392ecd10a7992a90be60e94798c6df",
+      "choiceRef": "2017-11/14",
+      "part": 14,
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2017-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 57,
+    "explanationSupplement": "参考选项为「8B6T」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-a7392ecd10a7-15",
+    "type": "single",
+    "stem": "100BASE-T4采用的编码技术为〔其他空〕，利用〔本空〕传输介质进行数据传输。",
+    "options": {
+      "A": "光纤",
+      "B": "UTP-5",
+      "C": "UTP-3",
+      "D": "同轴电缆"
+    },
+    "conceptId": "media",
+    "source": {
+      "date": "2017-11",
+      "number": "14-15",
+      "url": "https://www.ruankaoba.com/paper/paperId/aae1c0acc08b9273da6bba1b418cafe7/chiefId/a7392ecd10a7992a90be60e94798c6df",
+      "choiceRef": "2017-11/15",
+      "part": 15,
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2017-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "number": 58,
+    "explanationSupplement": "参考选项为「UTP-3」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-1b5e23654d08",
+    "type": "single",
+    "stem": "在异步通信中，每个字符包含1位起始位、8位数据位、1位奇偶位和2位终止位，若有效数据速率为800b/s，采用QPSK调制，则码元速率为____波特。",
+    "options": {
+      "A": "600",
+      "B": "800",
+      "C": "1200",
+      "D": "1600"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2017-11",
+      "number": "16",
+      "url": "https://www.ruankaoba.com/paper/paperId/aae1c0acc08b9273da6bba1b418cafe7/chiefId/1b5e23654d087020199faa8772458837",
+      "choiceRef": "2017-11/16",
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2017-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 59,
+    "explanationSupplement": "参考选项为「600」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-6213dcbe935b",
+    "type": "single",
+    "stem": "两台交换机的光口对接，其中一台设备的光UP，另一台设备的光口DOWN，定位此类故障的思路包括____。 ①光纤是否交叉对接 ②两端使用的光模块波长和速率是否一样 ③两端COMBO口是否都设置为光口 ④两个光口是否未同时配置自协商或者强制协商",
+    "options": {
+      "A": "①②③④",
+      "B": "②③④",
+      "C": "②③",
+      "D": "①③④"
+    },
+    "conceptId": "cabling-optics",
+    "source": {
+      "date": "2017-11",
+      "number": "69",
+      "url": "https://www.ruankaoba.com/paper/paperId/aae1c0acc08b9273da6bba1b418cafe7/chiefId/6213dcbe935b5fb500bdc6a38ade6adf",
+      "choiceRef": "2017-11/69",
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2017-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "结构化布线、光模块与链路预算",
+    "number": 60,
+    "explanationSupplement": "参考选项为「①②③④」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-ad4a012128c9",
+    "type": "single",
+    "stem": "数字语音的采样频率定义为8kHz，这是因为____。",
+    "options": {
+      "A": "语音信号定义的频率最高值为4kHz",
+      "B": "语音信号定义的频率最高值为8kHz",
+      "C": "数字语音传输线路的带宽只有8kHz",
+      "D": "一般声卡的来样频率最高为每秒8kHz"
+    },
+    "conceptId": "capacity",
+    "source": {
+      "date": "2017-05",
+      "number": "6",
+      "url": "https://www.ruankaoba.com/paper/paperId/2b906e76391a7d7bd05df9af6a5b2337/chiefId/ad4a012128c9bcedbcb4ef9320a515b4",
+      "choiceRef": "2017-05/6",
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2017-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "信道的极限容量",
+    "number": 61,
+    "explanationSupplement": "参考选项为「语音信号定义的频率最高值为4kHz」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-477df73bac05",
+    "type": "single",
+    "stem": "以下关于光纤的说法中，错误的是____。",
+    "options": {
+      "A": "单模光纤的纤芯直径更细",
+      "B": "单模光纤采用LED作为光源",
+      "C": "多模光纤比单模光纤的传输距离近",
+      "D": "多模光纤中光波在光导纤维中以多种模式传播"
+    },
+    "conceptId": "media",
+    "source": {
+      "date": "2017-05",
+      "number": "11",
+      "url": "https://www.ruankaoba.com/paper/paperId/2b906e76391a7d7bd05df9af6a5b2337/chiefId/477df73bac055a02cc23294c91e0fe15",
+      "choiceRef": "2017-05/11",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2017-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "number": 62,
+    "explanationSupplement": "参考选项为「单模光纤采用LED作为光源」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-b92ed796ff68-12",
+    "type": "single",
+    "stem": "电话信道的频率为0-4kHz，若信噪比为30dB，则信道容量为〔本空〕kb/s，要达到此容量，至少需要〔其他空〕个信号状态。",
+    "options": {
+      "A": "4",
+      "B": "20",
+      "C": "40",
+      "D": "80"
+    },
+    "conceptId": "capacity",
+    "source": {
+      "date": "2017-05",
+      "number": "12-13",
+      "url": "https://www.ruankaoba.com/paper/paperId/2b906e76391a7d7bd05df9af6a5b2337/chiefId/b92ed796ff68e6e115cc98a517f88c15",
+      "choiceRef": "2017-05/12",
+      "part": 12,
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2017-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "信道的极限容量",
+    "number": 63,
+    "explanationSupplement": "参考选项为「40」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-7624bb543260",
+    "type": "single",
+    "stem": "4B/5B编码先将数据按4位分组，将每个分组映射到5单位的代码，然后采用____进行编码。",
+    "options": {
+      "A": "PCM",
+      "B": "Manchester",
+      "C": "QAM",
+      "D": "NRZ-I"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2017-05",
+      "number": "14",
+      "url": "https://www.ruankaoba.com/paper/paperId/2b906e76391a7d7bd05df9af6a5b2337/chiefId/7624bb5432609b1e6fd0a3e192586276",
+      "choiceRef": "2017-05/14",
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2017-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 64,
+    "explanationSupplement": "参考选项为「NRZ-I」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-867452925dff",
+    "type": "single",
+    "stem": "1996年3月，IEEE成立了802.3z工作组开始制定1000Mb/s标准。下列千兆以太网中不属于该标准的是____。",
+    "options": {
+      "A": "1000 Base-SX",
+      "B": "1000 Base-LX",
+      "C": "1000 Base-T",
+      "D": "1000 Base-CX"
+    },
+    "conceptId": "media",
+    "source": {
+      "date": "2017-05",
+      "number": "19",
+      "url": "https://www.ruankaoba.com/paper/paperId/2b906e76391a7d7bd05df9af6a5b2337/chiefId/867452925dff198a81b259be0648551f",
+      "choiceRef": "2017-05/19",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2017-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "number": 65,
+    "explanationSupplement": "参考选项为「1000 Base-T」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-1284afe4bf1d",
+    "type": "single",
+    "stem": "当传输介质出现老化、破损、介质规格不匹配时会导致物理接口处于DOWN状态，常使用____命令检查光纤模块状态、参数是否正常。",
+    "options": {
+      "A": "virtual-cable-test",
+      "B": "display transceiver interface",
+      "C": "display device",
+      "D": "display interface"
+    },
+    "conceptId": "media",
+    "source": {
+      "date": "2017-05",
+      "number": "47",
+      "url": "https://www.ruankaoba.com/paper/paperId/2b906e76391a7d7bd05df9af6a5b2337/chiefId/1284afe4bf1df587717511b5dca81aa2",
+      "choiceRef": "2017-05/47",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2017-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "number": 66,
+    "explanationSupplement": "参考选项为「display transceiver interface」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-6a4ad1396918-67",
+    "type": "single",
+    "stem": "结构化综合布线系统分为六个子系统，其中水平子系统的作用是〔本空〕，干线子系统的作用是〔其他空〕。",
+    "options": {
+      "A": "实现各楼层设备间子系统之间的互联",
+      "B": "实现中央主配线架和各种不同设备之间的连接",
+      "C": "连接干线子系统和用户工作区",
+      "D": "连接各个建筑物中的通信系统"
+    },
+    "conceptId": "cabling-optics",
+    "source": {
+      "date": "2017-05",
+      "number": "67-68",
+      "url": "https://www.ruankaoba.com/paper/paperId/2b906e76391a7d7bd05df9af6a5b2337/chiefId/6a4ad1396918a0a6a1d667a4e030415c",
+      "choiceRef": "2017-05/67",
+      "part": 67,
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2017-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "结构化布线、光模块与链路预算",
+    "number": 67,
+    "explanationSupplement": "参考选项为「连接干线子系统和用户工作区」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-401ac5023f37-14",
+    "type": "single",
+    "stem": "在异步通信中，每个字符包含1位起始位、7位数据位、1位奇偶位和1位终止位，每秒钟传送100个字符，采用DPSK调制，则码元速率为〔本空〕，有效数据速率为〔其他空〕。",
+    "options": {
+      "A": "200波特",
+      "B": "500波特",
+      "C": "1000波特",
+      "D": "2000波特"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2016-11",
+      "number": "14-15",
+      "url": "https://www.ruankaoba.com/paper/paperId/8d9aa1dc53dd876d271892d5cad59abb/chiefId/401ac5023f37f21c2cd9c3810ac8fd64",
+      "choiceRef": "2016-11/14",
+      "part": 14,
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2016-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 68,
+    "explanationSupplement": "参考选项为「1000波特」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-401ac5023f37-15",
+    "type": "single",
+    "stem": "在异步通信中，每个字符包含1位起始位、7位数据位、1位奇偶位和1位终止位，每秒钟传送100个字符，采用DPSK调制，则码元速率为〔其他空〕，有效数据速率为〔本空〕。",
+    "options": {
+      "A": "200b/s",
+      "B": "500b/s",
+      "C": "700b/s",
+      "D": "1000b/s"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2016-11",
+      "number": "14-15",
+      "url": "https://www.ruankaoba.com/paper/paperId/8d9aa1dc53dd876d271892d5cad59abb/chiefId/401ac5023f37f21c2cd9c3810ac8fd64",
+      "choiceRef": "2016-11/15",
+      "part": 15,
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2016-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 69,
+    "explanationSupplement": "参考选项为「700b/s」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-46df1a1b5f39",
+    "type": "single",
+    "stem": "通过正交幅度调制技术把ASK和PSK两种调制模式结合起来组成16种不同的码元，这时数据速率是码元速率的____倍。",
+    "options": {
+      "A": "2",
+      "B": "4",
+      "C": "8",
+      "D": "16"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2016-05",
+      "number": "14",
+      "url": "https://www.ruankaoba.com/paper/paperId/2163ec1639f979d14d51902ac328c7d3/chiefId/46df1a1b5f39ca2f3de3b11223c7c266",
+      "choiceRef": "2016-05/14",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2016-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 70,
+    "explanationSupplement": "参考选项为「4」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-46c7a2e497b6",
+    "type": "single",
+    "stem": "设信号的波特率为500Baud，采用幅度-相位复合调制技术，由4种幅度和8种相位组成16种码元，则信道的数据速率为____。",
+    "options": {
+      "A": "500b/s",
+      "B": "1000b/s",
+      "C": "2000b/s",
+      "D": "4800b/s"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2015-11",
+      "number": "15",
+      "url": "https://www.ruankaoba.com/paper/paperId/54b615b0c72b53d6e05a56eab0fc34ce/chiefId/46c7a2e497b6065c6f06e4407fa2160e",
+      "choiceRef": "2015-11/15",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2015-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 71,
+    "explanationSupplement": "参考选项为「2000b/s」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-6cbb5499974e",
+    "type": "single",
+    "stem": "正交幅度调制16-QAM的数据速率是码元速率的____倍。",
+    "options": {
+      "A": "2",
+      "B": "4",
+      "C": "8",
+      "D": "16"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2015-05",
+      "number": "15",
+      "url": "https://www.ruankaoba.com/paper/paperId/3383668b566cb281d72aa3c74409fd3e/chiefId/6cbb5499974e3ae89592230b7ca61266",
+      "choiceRef": "2015-05/15",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2015-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 72,
+    "explanationSupplement": "参考选项为「4」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-611a5e2849fc",
+    "type": "single",
+    "stem": "电话线路使用的带通虑波器的宽带为3kHz（300～3300hz），根据奈奎斯特采样定理，最小采样频率应为____。",
+    "options": {
+      "A": "300Hz",
+      "B": "3390Hz",
+      "C": "6000Hz",
+      "D": "6600Hz"
+    },
+    "conceptId": "capacity",
+    "source": {
+      "date": "2015-05",
+      "number": "16",
+      "url": "https://www.ruankaoba.com/paper/paperId/3383668b566cb281d72aa3c74409fd3e/chiefId/611a5e2849fcf2bde7ee89114e0088da",
+      "choiceRef": "2015-05/16",
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2015-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "信道的极限容量",
+    "number": 73,
+    "explanationSupplement": "参考选项为「6600Hz」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-7a3eb805973c",
+    "type": "single",
+    "stem": "双绞线电缆配置如下图所示，这种配置支持____之间的连接。",
+    "options": {
+      "A": "PC到路由器",
+      "B": "PC到交换机",
+      "C": "服务器到交换机",
+      "D": "交换机到路由器"
+    },
+    "conceptId": "media",
+    "source": {
+      "date": "2015-05",
+      "number": "26",
+      "url": "https://www.ruankaoba.com/paper/paperId/3383668b566cb281d72aa3c74409fd3e/chiefId/7a3eb805973c31a590fb5fdb9559a57b",
+      "choiceRef": "2015-05/26",
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2015-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "number": 74,
+    "explanationSupplement": "参考选项为「PC到路由器」。作答时结合本题条件核对该选项。",
+    "figure": {
+      "asset": "assets/network/practice-b3ccc8e3ff4d5e4a.svg",
+      "alt": "题干所需的题目配图"
+    },
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-ebd36e7e2986",
+    "type": "single",
+    "stem": "4G移动通信标准TD-LTE与FDD-LTE的区别是____。",
+    "options": {
+      "A": "频率的利用方式不同",
+      "B": "划分上下行信道的方式不同",
+      "C": "采用的调制方式有区别",
+      "D": "拥有专利技术的厂家不同"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2015-05",
+      "number": "64",
+      "url": "https://www.ruankaoba.com/paper/paperId/3383668b566cb281d72aa3c74409fd3e/chiefId/ebd36e7e298692e15263d13b92cd8359",
+      "choiceRef": "2015-05/64",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2015-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 75,
+    "explanationSupplement": "参考选项为「划分上下行信道的方式不同」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-d2493b95a4a0",
+    "type": "single",
+    "stem": "PCM编码是把模拟信号数字化的过程，通常模拟语音信道的带宽是400HZ，则在数字化时采样频率至少为____次/秒。",
+    "options": {
+      "A": "2000",
+      "B": "4000",
+      "C": "8000",
+      "D": "16000"
+    },
+    "conceptId": "capacity",
+    "source": {
+      "date": "2014-11",
+      "number": "14",
+      "url": "https://www.ruankaoba.com/paper/paperId/33fc7651b1f2b1df08e638a30d17f38a/chiefId/d2493b95a4a02ebf01fd3c660bb2e4d4",
+      "choiceRef": "2014-11/14",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2014-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "信道的极限容量",
+    "number": 76,
+    "explanationSupplement": "参考选项为「8000」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-d49f51fcae7b",
+    "type": "single",
+    "stem": "设信道带宽为400hz，信噪比为30db，按照香农定理，信道容量为____。",
+    "options": {
+      "A": "4kb/s",
+      "B": "16kb/s",
+      "C": "40kb/s",
+      "D": "120kb/s"
+    },
+    "conceptId": "capacity",
+    "source": {
+      "date": "2014-11",
+      "number": "15",
+      "url": "https://www.ruankaoba.com/paper/paperId/33fc7651b1f2b1df08e638a30d17f38a/chiefId/d49f51fcae7b6112df0c5b22df988588",
+      "choiceRef": "2014-11/15",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2014-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "信道的极限容量",
+    "number": 77,
+    "explanationSupplement": "参考选项为「40kb/s」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-a838f36dbd04",
+    "type": "single",
+    "stem": "所谓正交幅度调制是把两个____的模拟信号合成为一个载波信号。",
+    "options": {
+      "A": "幅度相同相位相差90°",
+      "B": "幅度相同相位相差180°",
+      "C": "频率相同相位相差90°",
+      "D": "频率相同相位相差180°"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2014-11",
+      "number": "16",
+      "url": "https://www.ruankaoba.com/paper/paperId/33fc7651b1f2b1df08e638a30d17f38a/chiefId/a838f36dbd044d95473e6c04bb07fed4",
+      "choiceRef": "2014-11/16",
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2014-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 78,
+    "explanationSupplement": "参考选项为「幅度相同相位相差90°」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-1590922dacb0-68",
+    "type": "single",
+    "stem": "结构化布线系统分为六个子系统，其中水平子系统的作用是〔其他空〕，园区子系统的作用是〔本空〕。",
+    "options": {
+      "A": "连接各个建筑物中的通信系统",
+      "B": "实现干线子系统和用户工作区",
+      "C": "实现中央主配线架与各种不同设备之间的连接",
+      "D": "实现各楼层设备间子系统之间的连接"
+    },
+    "conceptId": "cabling-optics",
+    "source": {
+      "date": "2014-11",
+      "number": "67-68",
+      "url": "https://www.ruankaoba.com/paper/paperId/33fc7651b1f2b1df08e638a30d17f38a/chiefId/1590922dacb009d525d367fdae2e5cca",
+      "choiceRef": "2014-11/68",
+      "part": 68,
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2014-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "结构化布线、光模块与链路预算",
+    "number": 79,
+    "explanationSupplement": "参考选项为「连接各个建筑物中的通信系统」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-a3ae38bec208",
+    "type": "single",
+    "stem": "结构化综合布线系统中的干线子系统是指____。",
+    "options": {
+      "A": "管理楼层内各种设备的子系统",
+      "B": "连接各个建筑物的子系统",
+      "C": "工作区信息插座之间的线缆子系统",
+      "D": "实现楼层设备间连接的子系统"
+    },
+    "conceptId": "cabling-optics",
+    "source": {
+      "date": "2014-05",
+      "number": "33",
+      "url": "https://www.ruankaoba.com/paper/paperId/00d4a85866681f197b67b939299ba51f/chiefId/a3ae38bec208aa23525a4a9e216ac002",
+      "choiceRef": "2014-05/33",
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2014-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "结构化布线、光模块与链路预算",
+    "number": 80,
+    "explanationSupplement": "参考选项为「实现楼层设备间连接的子系统」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-19e769c1338d",
+    "type": "single",
+    "stem": "设信道带宽为3000hz，信噪比为30db，则信道可达到的最大数据速率为____b/s。",
+    "options": {
+      "A": "100000",
+      "B": "200000",
+      "C": "300000",
+      "D": "400000"
+    },
+    "conceptId": "capacity",
+    "source": {
+      "date": "2013-11",
+      "number": "15",
+      "url": "https://www.ruankaoba.com/paper/paperId/1f6d9b851d4f8083bad82c004ea8e471/chiefId/19e769c1338d79750770ce64bd7cc346",
+      "choiceRef": "2013-11/15",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2013-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "信道的极限容量",
+    "number": 81,
+    "explanationSupplement": "参考选项为「300000」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-00d6f39ecf71",
+    "type": "single",
+    "stem": "假设模拟信号的频率范围为3~9MHz，采样频率必须大于____时，才能使得到的样本信号不失真。",
+    "options": {
+      "A": "6MHz",
+      "B": "12MHz",
+      "C": "18MHz",
+      "D": "20MHz"
+    },
+    "conceptId": "capacity",
+    "source": {
+      "date": "2013-05",
+      "number": "12",
+      "url": "https://www.ruankaoba.com/paper/paperId/d1fefc860633e4f55a81f38cbe687ba0/chiefId/00d6f39ecf71d8880656e18de5c48868",
+      "choiceRef": "2013-05/12",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2013-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "信道的极限容量",
+    "number": 82,
+    "explanationSupplement": "参考选项为「18MHz」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-fd8ad2ab3c0e",
+    "type": "single",
+    "stem": "下面的光纤以太网标准中，支持1000m以上传输距离的是____。",
+    "options": {
+      "A": "1000base-fx",
+      "B": "1000base-cx",
+      "C": "1000base-sx",
+      "D": "1000base-lx"
+    },
+    "conceptId": "media",
+    "source": {
+      "date": "2013-05",
+      "number": "65",
+      "url": "https://www.ruankaoba.com/paper/paperId/d1fefc860633e4f55a81f38cbe687ba0/chiefId/fd8ad2ab3c0eebe514f2443afca67a7f",
+      "choiceRef": "2013-05/65",
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2013-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "number": 83,
+    "explanationSupplement": "参考选项为「1000base-lx」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-6ba5d76e83e5",
+    "type": "single",
+    "stem": "设信道带宽为4000hz，采用pcm编码，采样周期为125us，每个样本量化为128个等级，则信道的数据速率为____。",
+    "options": {
+      "A": "10kb/s",
+      "B": "16kb/s",
+      "C": "56kb/s",
+      "D": "64kb/s"
+    },
+    "conceptId": "capacity",
+    "source": {
+      "date": "2012-11",
+      "number": "15",
+      "url": "https://www.ruankaoba.com/paper/paperId/d781c7c9083f7d2ae766780755d9ecf0/chiefId/6ba5d76e83e531d469587ff7eaebf48b",
+      "choiceRef": "2012-11/15",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2012-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "信道的极限容量",
+    "number": 84,
+    "explanationSupplement": "参考选项为「56kb/s」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-653bf90075f2-16",
+    "type": "single",
+    "stem": "在异步通信中，每个字符包含1位起始位、7位数据位、1位奇偶位和1位终止位，每秒钟传送200个字符，采用dpsk调制，则码元速率为〔本空〕，有效数据速率为〔其他空〕。",
+    "options": {
+      "A": "200波特",
+      "B": "500波特",
+      "C": "1000波特",
+      "D": "2000波特"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2012-11",
+      "number": "16-17",
+      "url": "https://www.ruankaoba.com/paper/paperId/d781c7c9083f7d2ae766780755d9ecf0/chiefId/653bf90075f25cdc22febcc485ae8ce9",
+      "choiceRef": "2012-11/16",
+      "part": 16,
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2012-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 85,
+    "explanationSupplement": "参考选项为「2000波特」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-653bf90075f2-17",
+    "type": "single",
+    "stem": "在异步通信中，每个字符包含1位起始位、7位数据位、1位奇偶位和1位终止位，每秒钟传送200个字符，采用dpsk调制，则码元速率为〔其他空〕，有效数据速率为〔本空〕。",
+    "options": {
+      "A": "200b/s",
+      "B": "1000b/s",
+      "C": "1400b/s",
+      "D": "2000b/s"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2012-11",
+      "number": "16-17",
+      "url": "https://www.ruankaoba.com/paper/paperId/d781c7c9083f7d2ae766780755d9ecf0/chiefId/653bf90075f25cdc22febcc485ae8ce9",
+      "choiceRef": "2012-11/17",
+      "part": 17,
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2012-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 86,
+    "explanationSupplement": "参考选项为「1400b/s」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-220d6a308753",
+    "type": "single",
+    "stem": "设信道带宽为3400hz，采用pcm编码，采样周期为125μs，每个样本量化为256个等级，则信道的数据速率为____。",
+    "options": {
+      "A": "10kb/s",
+      "B": "16kb/s",
+      "C": "56kb/s",
+      "D": "64kb/s"
+    },
+    "conceptId": "capacity",
+    "source": {
+      "date": "2012-05",
+      "number": "15",
+      "url": "https://www.ruankaoba.com/paper/paperId/8bd0ad5e1dd5f76ce3a41700e3170140/chiefId/220d6a30875339a8c37319e0b24b122c",
+      "choiceRef": "2012-05/15",
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2012-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "信道的极限容量",
+    "number": 87,
+    "explanationSupplement": "参考选项为「64kb/s」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-bbb1fff518f4-16",
+    "type": "single",
+    "stem": "曼彻斯特编码的效率是〔本空〕%，4b/5b编码的效率是〔其他空〕%。",
+    "options": {
+      "A": "40",
+      "B": "50",
+      "C": "80",
+      "D": "100"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2012-05",
+      "number": "16-17",
+      "url": "https://www.ruankaoba.com/paper/paperId/8bd0ad5e1dd5f76ce3a41700e3170140/chiefId/bbb1fff518f4f65ca1dab4d6d48b773b",
+      "choiceRef": "2012-05/16",
+      "part": 16,
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2012-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 88,
+    "explanationSupplement": "参考选项为「50」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-bbb1fff518f4-17",
+    "type": "single",
+    "stem": "曼彻斯特编码的效率是〔其他空〕%，4b/5b编码的效率是〔本空〕%。",
+    "options": {
+      "A": "40",
+      "B": "50",
+      "C": "80",
+      "D": "100"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2012-05",
+      "number": "16-17",
+      "url": "https://www.ruankaoba.com/paper/paperId/8bd0ad5e1dd5f76ce3a41700e3170140/chiefId/bbb1fff518f4f65ca1dab4d6d48b773b",
+      "choiceRef": "2012-05/17",
+      "part": 17,
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2012-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 89,
+    "explanationSupplement": "参考选项为「80」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-8d50f9ac3c9f-65",
+    "type": "single",
+    "stem": "在无线局域网中，ap的作用是〔本空〕。新标准ieee802.lln提供的最高数据速率可达到〔其他空〕。",
+    "options": {
+      "A": "无线接入",
+      "B": "用户认证",
+      "C": "路由选择",
+      "D": "业务管理"
+    },
+    "conceptId": "capacity",
+    "source": {
+      "date": "2012-05",
+      "number": "65-66",
+      "url": "https://www.ruankaoba.com/paper/paperId/8bd0ad5e1dd5f76ce3a41700e3170140/chiefId/8d50f9ac3c9ff1486f09b5b3f9dddf1e",
+      "choiceRef": "2012-05/65",
+      "part": 65,
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2012-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "信道的极限容量",
+    "number": 90,
+    "explanationSupplement": "参考选项为「无线接入」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-8d50f9ac3c9f-66",
+    "type": "single",
+    "stem": "在无线局域网中，ap的作用是〔其他空〕。新标准ieee802.lln提供的最高数据速率可达到〔本空〕。",
+    "options": {
+      "A": "54Mb/s",
+      "B": "100Mb/s",
+      "C": "200Mb/s",
+      "D": "300Mb/s"
+    },
+    "conceptId": "capacity",
+    "source": {
+      "date": "2012-05",
+      "number": "65-66",
+      "url": "https://www.ruankaoba.com/paper/paperId/8bd0ad5e1dd5f76ce3a41700e3170140/chiefId/8d50f9ac3c9ff1486f09b5b3f9dddf1e",
+      "choiceRef": "2012-05/66",
+      "part": 66,
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2012-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "信道的极限容量",
+    "number": 91,
+    "explanationSupplement": "参考选项为「300Mb/s」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-6ba10c3e30b5",
+    "type": "single",
+    "stem": "建筑物综合布线系统中的园区子系统是指____。",
+    "options": {
+      "A": "由终端到信息插座之间的连线系统",
+      "B": "楼层接线间到工作区的线缆系统",
+      "C": "各楼层设备之间的互连系统",
+      "D": "连接各个建筑物的通信系统"
+    },
+    "conceptId": "cabling-optics",
+    "source": {
+      "date": "2012-05",
+      "number": "69",
+      "url": "https://www.ruankaoba.com/paper/paperId/8bd0ad5e1dd5f76ce3a41700e3170140/chiefId/6ba10c3e30b5ba2c24cee2b96bb538b1",
+      "choiceRef": "2012-05/69",
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2012-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "结构化布线、光模块与链路预算",
+    "number": 92,
+    "explanationSupplement": "参考选项为「连接各个建筑物的通信系统」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-5959a58aec6e",
+    "type": "single",
+    "stem": "以下关于光纤通信的叙述中，正确的是____。",
+    "options": {
+      "A": "多模光纤传输距离远，而单模光纤传输距离近",
+      "B": "多模光纤的价格便宜，而单模光纤的价格较贵",
+      "C": "多模光纤的包层外径较粗，而单模光纤包层外径较细",
+      "D": "多模光纤的纤芯较细，单模光纤的纤芯较粗"
+    },
+    "conceptId": "media",
+    "source": {
+      "date": "2011-11",
+      "number": "13",
+      "url": "https://www.ruankaoba.com/paper/paperId/4188d0dde76ab5a6eb194943fa267154/chiefId/5959a58aec6e135f50e3bc18f3efe952",
+      "choiceRef": "2011-11/13",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2011-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "number": 93,
+    "explanationSupplement": "参考选项为「多模光纤的价格便宜，而单模光纤的价格较贵」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-7e39385eb0b4",
+    "type": "single",
+    "stem": "可以用数字信号对模拟载波的不同参量时行调制，下图所示的调制方式称为____。",
+    "options": {
+      "A": "k",
+      "B": "fsk",
+      "C": "psk",
+      "D": "sk"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2011-11",
+      "number": "14",
+      "url": "https://www.ruankaoba.com/paper/paperId/4188d0dde76ab5a6eb194943fa267154/chiefId/7e39385eb0b466039771266fc1c3983d",
+      "choiceRef": "2011-11/14",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2011-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 94,
+    "explanationSupplement": "参考选项为「psk」。作答时结合本题条件核对该选项。",
+    "figure": {
+      "asset": "assets/network/practice-6d9b943d1bcdc4f5.svg",
+      "alt": "题干所需的题目配图"
+    },
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-498a903a2b52",
+    "type": "single",
+    "stem": "下图画出了曼彻斯特编码和差分曼彻斯特编码的波形图，实际传送的比特串为____。",
+    "options": {
+      "A": "10101100",
+      "B": "01110010",
+      "C": "01010011",
+      "D": "10001101"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2011-11",
+      "number": "15",
+      "url": "https://www.ruankaoba.com/paper/paperId/4188d0dde76ab5a6eb194943fa267154/chiefId/498a903a2b52142dd39de4a9d5c4924c",
+      "choiceRef": "2011-11/15",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2011-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 95,
+    "explanationSupplement": "参考选项为「01010011」。作答时结合本题条件核对该选项。",
+    "figure": {
+      "asset": "assets/network/practice-ceb7f196ede728ca.svg",
+      "alt": "题干所需的题目配图"
+    },
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-bee0c1e70191",
+    "type": "single",
+    "stem": "建筑物综合布线系统中工作区子系统是指____。",
+    "options": {
+      "A": "由终端到信息插座之间的连线系统",
+      "B": "楼层接线间的配线架和线缆系统",
+      "C": "各楼层设备之间的互连系统",
+      "D": "连接各个建筑物的通信系统"
+    },
+    "conceptId": "cabling-optics",
+    "source": {
+      "date": "2011-11",
+      "number": "56",
+      "url": "https://www.ruankaoba.com/paper/paperId/4188d0dde76ab5a6eb194943fa267154/chiefId/bee0c1e7019109411abdbe380350a84b",
+      "choiceRef": "2011-11/56",
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2011-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "结构化布线、光模块与链路预算",
+    "number": 96,
+    "explanationSupplement": "参考选项为「由终端到信息插座之间的连线系统」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-e1b47c34102f",
+    "type": "single",
+    "stem": "以下属于万兆以太网物理层标准的是____。",
+    "options": {
+      "A": "IEEE802.3U",
+      "B": "IEEE802.3A",
+      "C": "IEEE802.3E",
+      "D": "IEEE802.3"
+    },
+    "conceptId": "physical-basics",
+    "source": {
+      "date": "2011-11",
+      "number": "65",
+      "url": "https://www.ruankaoba.com/paper/paperId/4188d0dde76ab5a6eb194943fa267154/chiefId/e1b47c34102fb2a5d3c70260c1152241",
+      "choiceRef": "2011-11/65",
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2011-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "物理层的接口特性",
+    "number": 97,
+    "explanationSupplement": "参考选项为「IEEE802.3」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-f26969130d6c-11",
+    "type": "single",
+    "stem": "10BASE-T以太网使用曼切斯特编码，其编码效率为〔本空〕%，在快速以太网中使用4B/5B编码，其编码效率为〔其他空〕。",
+    "options": {
+      "A": "30",
+      "B": "50",
+      "C": "80",
+      "D": "90"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2011-05",
+      "number": "11-12",
+      "url": "https://www.ruankaoba.com/paper/paperId/9b25d537dfbb14b76b18cd9306e6581c/chiefId/f26969130d6cbb753df5f91d02aa9f03",
+      "choiceRef": "2011-05/11",
+      "part": 11,
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2011-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 98,
+    "explanationSupplement": "参考选项为「50」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-f26969130d6c-12",
+    "type": "single",
+    "stem": "10BASE-T以太网使用曼切斯特编码，其编码效率为〔其他空〕%，在快速以太网中使用4B/5B编码，其编码效率为〔本空〕。",
+    "options": {
+      "A": "30",
+      "B": "50",
+      "C": "80",
+      "D": "90"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2011-05",
+      "number": "11-12",
+      "url": "https://www.ruankaoba.com/paper/paperId/9b25d537dfbb14b76b18cd9306e6581c/chiefId/f26969130d6cbb753df5f91d02aa9f03",
+      "choiceRef": "2011-05/12",
+      "part": 12,
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2011-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 99,
+    "explanationSupplement": "参考选项为「80」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-16daf5ebc455",
+    "type": "single",
+    "stem": "假设模拟信号的最高频率为5MHz，采样频率必须大于____，才能使得到的样本信号不失真。",
+    "options": {
+      "A": "5MHz",
+      "B": "10MHz",
+      "C": "15MHz",
+      "D": "20MHz"
+    },
+    "conceptId": "capacity",
+    "source": {
+      "date": "2011-05",
+      "number": "14",
+      "url": "https://www.ruankaoba.com/paper/paperId/9b25d537dfbb14b76b18cd9306e6581c/chiefId/16daf5ebc4557c31b7a68ed7498e9520",
+      "choiceRef": "2011-05/14",
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2011-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "信道的极限容量",
+    "number": 100,
+    "explanationSupplement": "参考选项为「20MHz」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-58dfd02ece59",
+    "type": "single",
+    "stem": "快速以太网标准100BASE-TX规定的传输介质是____。",
+    "options": {
+      "A": "2类UTP",
+      "B": "3类UTP",
+      "C": "5类UTP",
+      "D": "光纤"
+    },
+    "conceptId": "media",
+    "source": {
+      "date": "2011-05",
+      "number": "16",
+      "url": "https://www.ruankaoba.com/paper/paperId/9b25d537dfbb14b76b18cd9306e6581c/chiefId/58dfd02ece59b940de0faf18d2510f4d",
+      "choiceRef": "2011-05/16",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2011-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "number": 101,
+    "explanationSupplement": "参考选项为「5类UTP」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-ffd1a1d9da2d",
+    "type": "single",
+    "stem": "光纤分为单模光纤和多模光纤，这两种光纤的区别是____。",
+    "options": {
+      "A": "单模光纤的数据速率比多模光纤低",
+      "B": "多模光纤比单模光纤传输距离更远",
+      "C": "单模光纤比多模光纤的价格更便宜",
+      "D": "多模光纤比单模光纤的纤芯直径粗"
+    },
+    "conceptId": "media",
+    "source": {
+      "date": "2010-11",
+      "number": "11",
+      "url": "https://www.ruankaoba.com/paper/paperId/41abaca978666df4a41e5034a4348d58/chiefId/ffd1a1d9da2db67eee8dca2a5cddf23c",
+      "choiceRef": "2010-11/11",
+      "answerVerification": {
+        "answer": "D",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "number": 102,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n记住命名格式“速率 + BASE + 介质/波长代号”：双绞线常规 100 m，多模光纤百米级，单模光纤公里级。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-07b2c1f6ac05",
+    "type": "single",
+    "stem": "下面关于manchester编码的叙述中，错误的是____。",
+    "options": {
+      "A": "manchester编码是一种双相码",
+      "B": "manchester编码提供了比特同步信息",
+      "C": "manchester编码的效率为50%",
+      "D": "manchester编码应用在高速以太网中"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2010-11",
+      "number": "14",
+      "url": "https://www.ruankaoba.com/paper/paperId/41abaca978666df4a41e5034a4348d58/chiefId/07b2c1f6ac05c529c43f9cd59a0d4a13",
+      "choiceRef": "2010-11/14",
+      "answerVerification": {
+        "answer": "D",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 103,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n曼彻斯特与差分曼彻斯特编码效率均为 50%（波特率 = 2 × 比特率）；QAM 比特率 = 波特率 × log₂ M；标准 PCM 语音 = 8000 Hz × 8 bit = 64 kb/s。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-73dbf20a9bf6",
+    "type": "single",
+    "stem": "设信道采用2dpsk调制，码元速率为300波特，则最大数据速率为____b/s。",
+    "options": {
+      "A": "300",
+      "B": "600",
+      "C": "900",
+      "D": "1200"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2010-11",
+      "number": "15",
+      "url": "https://www.ruankaoba.com/paper/paperId/41abaca978666df4a41e5034a4348d58/chiefId/73dbf20a9bf6cbe7d4af512383843626",
+      "choiceRef": "2010-11/15",
+      "answerVerification": {
+        "answer": "A",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 104,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n曼彻斯特与差分曼彻斯特编码效率均为 50%（波特率 = 2 × 比特率）；QAM 比特率 = 波特率 × log₂ M；标准 PCM 语音 = 8000 Hz × 8 bit = 64 kb/s。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-98c4dbdb5915",
+    "type": "single",
+    "stem": "假设模拟信号的最高频率为6MHz，采样频率必须大于____时，才能使得到的样本信号不失真。",
+    "options": {
+      "A": "6MHz",
+      "B": "12MHz",
+      "C": "18MHz",
+      "D": "20MHz"
+    },
+    "conceptId": "capacity",
+    "source": {
+      "date": "2010-11",
+      "number": "16",
+      "url": "https://www.ruankaoba.com/paper/paperId/41abaca978666df4a41e5034a4348d58/chiefId/98c4dbdb59157f5de0c469e9edcd5df5",
+      "choiceRef": "2010-11/16",
+      "answerVerification": {
+        "answer": "B",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "信道的极限容量",
+    "number": 105,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n理想无噪看奈奎斯特（2W log₂ M），有噪高斯信道看香农（W log₂(1 + S/N)）；分贝先换线性比 S/N = 10^(γ/10)，双条件同时给出时取两者较小值。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-919fb5195f78",
+    "type": "single",
+    "stem": "下面列出的4种快速以太网物理层标准中，使用两对5类无屏蔽双绞线作为传输介质的是____。",
+    "options": {
+      "A": "100base-fx",
+      "B": "100base-t4",
+      "C": "100base-tx",
+      "D": "100base-t2"
+    },
+    "conceptId": "media",
+    "source": {
+      "date": "2010-11",
+      "number": "64",
+      "url": "https://www.ruankaoba.com/paper/paperId/41abaca978666df4a41e5034a4348d58/chiefId/919fb5195f78f43e846914fe594da2df",
+      "choiceRef": "2010-11/64",
+      "answerVerification": {
+        "answer": "C",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "number": 106,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n记住命名格式“速率 + BASE + 介质/波长代号”：双绞线常规 100 m，多模光纤百米级，单模光纤公里级。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-eb822e9645d9",
+    "type": "single",
+    "stem": "用于工业、科学和医疗方面的免许可证的微波频段有多个，其中世界各国通用的ISM频段是____。",
+    "options": {
+      "A": "902~928MHz",
+      "B": "868~915MHz",
+      "C": "5725~5850MHz",
+      "D": "2400~2483.5MHz"
+    },
+    "conceptId": "media",
+    "source": {
+      "date": "2010-11",
+      "number": "65",
+      "url": "https://www.ruankaoba.com/paper/paperId/41abaca978666df4a41e5034a4348d58/chiefId/eb822e9645d9b869138f804e214baf33",
+      "choiceRef": "2010-11/65",
+      "answerVerification": {
+        "answer": "D",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "number": 107,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n记住命名格式“速率 + BASE + 介质/波长代号”：双绞线常规 100 m，多模光纤百米级，单模光纤公里级。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-da91bee5a33b-66",
+    "type": "single",
+    "stem": "建筑物综合布线系统的干线子系统〔本空〕，水平子系统〔其他空〕。",
+    "options": {
+      "A": "各个楼层接线间配线架到工作区信息插座之间所安装的线缆",
+      "B": "由终端到信息插座之间的连线系统",
+      "C": "各楼层设备之间的互联系统",
+      "D": "连接各个建筑物的通信系统"
+    },
+    "conceptId": "cabling-optics",
+    "source": {
+      "date": "2010-05",
+      "number": "66-67",
+      "url": "https://www.ruankaoba.com/paper/paperId/a154c177c286237030d10bc16dc0d6cf/chiefId/da91bee5a33b21a9ee97f52337960b4c",
+      "choiceRef": "2010-05/66",
+      "part": 66,
+      "answerVerification": {
+        "answer": "A",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "结构化布线、光模块与链路预算",
+    "number": 108,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n铜缆典型通道 100 m 包含 90 m 永久链路和跳线总量 10 m。光纤需核对两端速率、波长、纤型、连接器和功率范围。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-da91bee5a33b-67",
+    "type": "single",
+    "stem": "建筑物综合布线系统的干线子系统〔其他空〕，水平子系统〔本空〕。",
+    "options": {
+      "A": "各个楼层接线间配线架到工作区信息插座之间所安装的线缆",
+      "B": "由终端到信息插座之间的连线系统",
+      "C": "各楼层设备之间的互联系统",
+      "D": "连接各个建筑物的通信系统"
+    },
+    "conceptId": "cabling-optics",
+    "source": {
+      "date": "2010-05",
+      "number": "66-67",
+      "url": "https://www.ruankaoba.com/paper/paperId/a154c177c286237030d10bc16dc0d6cf/chiefId/da91bee5a33b21a9ee97f52337960b4c",
+      "choiceRef": "2010-05/67",
+      "part": 67,
+      "answerVerification": {
+        "answer": "A",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "结构化布线、光模块与链路预算",
+    "number": 109,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n铜缆典型通道 100 m 包含 90 m 永久链路和跳线总量 10 m。光纤需核对两端速率、波长、纤型、连接器和功率范围。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-efe725dd5a95-71",
+    "type": "single",
+    "stem": "although a given waveform may contain frequencies over a very broad range， as a practicalmatterany transmission system will be able to accommodate only a limited band of 〔本空〕. this，inturn，limits the data rate that can be carried on the transmission 〔其他空〕. a square wave hasaninfinitenumber of frequency components and hence an infinite 〔其他空〕 .however， the peak amplitudeofthekth frequency component， kf， is only 1/k， so most of the 〔其他空〕in this waveformisinthefirst few frequency components. in general， any digital waveform will have 〔其他空〕bandwidth.ifwe attempt to transmit this waveform as a signal over any medium， the transmission systemwilllimitthe bandwidth that can be transmitted.",
+    "options": {
+      "A": "frequencies",
+      "B": "connections",
+      "C": "diagrams",
+      "D": "resources"
+    },
+    "conceptId": "capacity",
+    "source": {
+      "date": "2010-05",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/a154c177c286237030d10bc16dc0d6cf/chiefId/efe725dd5a958e4514908ee3b5f30228",
+      "choiceRef": "2010-05/71",
+      "part": 71,
+      "answerVerification": {
+        "answer": "A",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "信道的极限容量",
+    "number": 110,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n理想无噪看奈奎斯特（2W log₂ M），有噪高斯信道看香农（W log₂(1 + S/N)）；分贝先换线性比 S/N = 10^(γ/10)，双条件同时给出时取两者较小值。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-efe725dd5a95-72",
+    "type": "single",
+    "stem": "although a given waveform may contain frequencies over a very broad range， as a practicalmatterany transmission system will be able to accommodate only a limited band of 〔其他空〕. this，inturn，limits the data rate that can be carried on the transmission 〔本空〕. a square wave hasaninfinitenumber of frequency components and hence an infinite 〔其他空〕 .however， the peak amplitudeofthekth frequency component， kf， is only 1/k， so most of the 〔其他空〕in this waveformisinthefirst few frequency components. in general， any digital waveform will have 〔其他空〕bandwidth.ifwe attempt to transmit this waveform as a signal over any medium， the transmission systemwilllimitthe bandwidth that can be transmitted.",
+    "options": {
+      "A": "procedures",
+      "B": "function",
+      "C": "route",
+      "D": "medium"
+    },
+    "conceptId": "capacity",
+    "source": {
+      "date": "2010-05",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/a154c177c286237030d10bc16dc0d6cf/chiefId/efe725dd5a958e4514908ee3b5f30228",
+      "choiceRef": "2010-05/72",
+      "part": 72,
+      "answerVerification": {
+        "answer": "D",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "信道的极限容量",
+    "number": 111,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n理想无噪看奈奎斯特（2W log₂ M），有噪高斯信道看香农（W log₂(1 + S/N)）；分贝先换线性比 S/N = 10^(γ/10)，双条件同时给出时取两者较小值。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-efe725dd5a95-73",
+    "type": "single",
+    "stem": "although a given waveform may contain frequencies over a very broad range， as a practicalmatterany transmission system will be able to accommodate only a limited band of 〔其他空〕. this，inturn，limits the data rate that can be carried on the transmission 〔其他空〕. a square wave hasaninfinitenumber of frequency components and hence an infinite 〔本空〕 .however， the peak amplitudeofthekth frequency component， kf， is only 1/k， so most of the 〔其他空〕in this waveformisinthefirst few frequency components. in general， any digital waveform will have 〔其他空〕bandwidth.ifwe attempt to transmit this waveform as a signal over any medium， the transmission systemwilllimitthe bandwidth that can be transmitted.",
+    "options": {
+      "A": "source",
+      "B": "bandwidth",
+      "C": "energy",
+      "D": "cost"
+    },
+    "conceptId": "capacity",
+    "source": {
+      "date": "2010-05",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/a154c177c286237030d10bc16dc0d6cf/chiefId/efe725dd5a958e4514908ee3b5f30228",
+      "choiceRef": "2010-05/73",
+      "part": 73,
+      "answerVerification": {
+        "answer": "B",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "信道的极限容量",
+    "number": 112,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n理想无噪看奈奎斯特（2W log₂ M），有噪高斯信道看香农（W log₂(1 + S/N)）；分贝先换线性比 S/N = 10^(γ/10)，双条件同时给出时取两者较小值。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-efe725dd5a95-74",
+    "type": "single",
+    "stem": "although a given waveform may contain frequencies over a very broad range， as a practicalmatterany transmission system will be able to accommodate only a limited band of 〔其他空〕. this，inturn，limits the data rate that can be carried on the transmission 〔其他空〕. a square wave hasaninfinitenumber of frequency components and hence an infinite 〔其他空〕 .however， the peak amplitudeofthekth frequency component， kf， is only 1/k， so most of the 〔本空〕in this waveformisinthefirst few frequency components. in general， any digital waveform will have 〔其他空〕bandwidth.ifwe attempt to transmit this waveform as a signal over any medium， the transmission systemwilllimitthe bandwidth that can be transmitted.",
+    "options": {
+      "A": "frequency",
+      "B": "energy",
+      "C": "amplitude",
+      "D": "phase"
+    },
+    "conceptId": "capacity",
+    "source": {
+      "date": "2010-05",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/a154c177c286237030d10bc16dc0d6cf/chiefId/efe725dd5a958e4514908ee3b5f30228",
+      "choiceRef": "2010-05/74",
+      "part": 74,
+      "answerVerification": {
+        "answer": "B",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "信道的极限容量",
+    "number": 113,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n理想无噪看奈奎斯特（2W log₂ M），有噪高斯信道看香农（W log₂(1 + S/N)）；分贝先换线性比 S/N = 10^(γ/10)，双条件同时给出时取两者较小值。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-efe725dd5a95-75",
+    "type": "single",
+    "stem": "although a given waveform may contain frequencies over a very broad range， as a practicalmatterany transmission system will be able to accommodate only a limited band of 〔其他空〕. this，inturn，limits the data rate that can be carried on the transmission 〔其他空〕. a square wave hasaninfinitenumber of frequency components and hence an infinite 〔其他空〕 .however， the peak amplitudeofthekth frequency component， kf， is only 1/k， so most of the 〔其他空〕in this waveformisinthefirst few frequency components. in general， any digital waveform will have 〔本空〕bandwidth.ifwe attempt to transmit this waveform as a signal over any medium， the transmission systemwilllimitthe bandwidth that can be transmitted.",
+    "options": {
+      "A": "small",
+      "B": "limited",
+      "C": "infinite",
+      "D": "finite"
+    },
+    "conceptId": "capacity",
+    "source": {
+      "date": "2010-05",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/a154c177c286237030d10bc16dc0d6cf/chiefId/efe725dd5a958e4514908ee3b5f30228",
+      "choiceRef": "2010-05/75",
+      "part": 75,
+      "answerVerification": {
+        "answer": "C",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "信道的极限容量",
+    "number": 114,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n理想无噪看奈奎斯特（2W log₂ M），有噪高斯信道看香农（W log₂(1 + S/N)）；分贝先换线性比 S/N = 10^(γ/10)，双条件同时给出时取两者较小值。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-8a916c22e12e-13",
+    "type": "single",
+    "stem": "4b/5b编码是一种两级编码方案，首先要把数据变成〔本空〕编码，再把4位分为一组的代码变换成5单位的代码，这种编码的效率是〔其他空〕。",
+    "options": {
+      "A": "nrz-i",
+      "B": "ami",
+      "C": "qam",
+      "D": "pcm"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2009-11",
+      "number": "13-14",
+      "url": "https://www.ruankaoba.com/paper/paperId/cf1a12b2f61f5308b8191fc4d7846668/chiefId/8a916c22e12e6cb0d7d49ceccf92238a",
+      "choiceRef": "2009-11/13",
+      "part": 13,
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2009-11-source.pdf",
+        "method": "出版方题号答案"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 115,
+    "explanationSupplement": "参考选项为「nrz-i」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-8a916c22e12e-14",
+    "type": "single",
+    "stem": "4b/5b编码是一种两级编码方案，首先要把数据变成〔其他空〕编码，再把4位分为一组的代码变换成5单位的代码，这种编码的效率是〔本空〕。",
+    "options": {
+      "A": "0.4",
+      "B": "0.5",
+      "C": "0.8",
+      "D": "1.0"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2009-11",
+      "number": "13-14",
+      "url": "https://www.ruankaoba.com/paper/paperId/cf1a12b2f61f5308b8191fc4d7846668/chiefId/8a916c22e12e6cb0d7d49ceccf92238a",
+      "choiceRef": "2009-11/14",
+      "part": 14,
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2009-11-source.pdf",
+        "method": "出版方题号答案"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 116,
+    "explanationSupplement": "参考选项为「0.8」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-e4d3941b961c-36",
+    "type": "single",
+    "stem": "要在 Windows 上新增静态路由，将发往 102.217.112.0/24 的数据交给 102.217.115.1，需要哪个命令？",
+    "options": {
+      "A": "route add 102.217.112.0 mask 255.255.255.0 102.217.115.1",
+      "B": "route add 102.217.112.0 255.255.255.0 102.217.115.1",
+      "C": "add route 102.217.112.0 255.255.255.0 102.217.115.1",
+      "D": "add route 102.217.112.0 mask 255.255.255.0 102.217.115.1"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2009-11",
+      "number": "35-36",
+      "url": "https://www.ruankaoba.com/paper/paperId/cf1a12b2f61f5308b8191fc4d7846668/chiefId/e4d3941b961ca75694f773989c7c3e6b",
+      "choiceRef": "2009-11/36",
+      "part": 36,
+      "answerVerification": {
+        "answer": "A",
+        "doc": "按题面重算",
+        "method": "按概念独立核验"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 117,
+    "explanationSupplement": "参考选项为「route add 102.217.112.0 mask 255.255.255.0 102.217.115.1」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-cbca6903b907",
+    "type": "single",
+    "stem": "EIA/TIA-568标准规定，在综合布线时，如果信息插座到网卡之间使用无屏蔽双绞线，布线距离最大为____米。",
+    "options": {
+      "A": "10",
+      "B": "30",
+      "C": "50",
+      "D": "100"
+    },
+    "conceptId": "cabling-optics",
+    "source": {
+      "date": "2009-11",
+      "number": "67",
+      "url": "https://www.ruankaoba.com/paper/paperId/cf1a12b2f61f5308b8191fc4d7846668/chiefId/cbca6903b907c2b2fec1b78f9d2bb35a",
+      "choiceRef": "2009-11/67",
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2009-11-source.pdf",
+        "method": "出版方题号答案"
+      }
+    },
+    "group": "结构化布线、光模块与链路预算",
+    "number": 118,
+    "explanationSupplement": "参考选项为「10」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-dbd48f09aebe-13",
+    "type": "single",
+    "stem": "RS-232-C的电气特性采用V.28标准电路，允许的数据速率是〔本空〕，传输距离不大于〔其他空〕。",
+    "options": {
+      "A": "1KB/S",
+      "B": "20KB/S",
+      "C": "100KB/S",
+      "D": "1Mb/s"
+    },
+    "conceptId": "physical-basics",
+    "source": {
+      "date": "2009-05",
+      "number": "13-14",
+      "url": "https://www.ruankaoba.com/paper/paperId/809696eb658f3f1bf74e4ede77e2840e/chiefId/dbd48f09aebe0cc8ed44a117f674b3e6",
+      "choiceRef": "2009-05/13",
+      "part": 13,
+      "answerVerification": {
+        "answer": "B",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "物理层的接口特性",
+    "number": 119,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n四大特性（机械/电气/功能/过程）核对接口互通；牢记综合布线六大子系统（水平线缆 ≤ 90 m）与 T568B 线序（白橙/橙/白绿/蓝/白蓝/绿/白棕/棕）。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-dbd48f09aebe-14",
+    "type": "single",
+    "stem": "RS-232-C的电气特性采用V.28标准电路，允许的数据速率是〔其他空〕，传输距离不大于〔本空〕。",
+    "options": {
+      "A": "1m",
+      "B": "15m",
+      "C": "100m",
+      "D": "1km"
+    },
+    "conceptId": "physical-basics",
+    "source": {
+      "date": "2009-05",
+      "number": "13-14",
+      "url": "https://www.ruankaoba.com/paper/paperId/809696eb658f3f1bf74e4ede77e2840e/chiefId/dbd48f09aebe0cc8ed44a117f674b3e6",
+      "choiceRef": "2009-05/14",
+      "part": 14,
+      "answerVerification": {
+        "answer": "B",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "物理层的接口特性",
+    "number": 120,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n四大特性（机械/电气/功能/过程）核对接口互通；牢记综合布线六大子系统（水平线缆 ≤ 90 m）与 T568B 线序（白橙/橙/白绿/蓝/白蓝/绿/白棕/棕）。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-9806c266b095-15",
+    "type": "single",
+    "stem": "曼彻斯特编码的特点是〔本空〕，它的编码效率是〔其他空〕。",
+    "options": {
+      "A": "在“0”比特的前沿有电平翻转，在“1”比特的前沿没有电平翻转",
+      "B": "在“1”比特的前沿有电平翻转，在“0”比特的前沿没有电平翻转",
+      "C": "在每个比特的前沿有电平翻转",
+      "D": "在每个比特的中间有电平翻转"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2009-05",
+      "number": "15-16",
+      "url": "https://www.ruankaoba.com/paper/paperId/809696eb658f3f1bf74e4ede77e2840e/chiefId/9806c266b095eae0d29c4f9504d7e936",
+      "choiceRef": "2009-05/15",
+      "part": 15,
+      "answerVerification": {
+        "answer": "D",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 121,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n曼彻斯特与差分曼彻斯特编码效率均为 50%（波特率 = 2 × 比特率）；QAM 比特率 = 波特率 × log₂ M；标准 PCM 语音 = 8000 Hz × 8 bit = 64 kb/s。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-9806c266b095-16",
+    "type": "single",
+    "stem": "曼彻斯特编码的特点是〔其他空〕，它的编码效率是〔本空〕。",
+    "options": {
+      "A": "50%",
+      "B": "60%",
+      "C": "80%",
+      "D": "100%"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2009-05",
+      "number": "15-16",
+      "url": "https://www.ruankaoba.com/paper/paperId/809696eb658f3f1bf74e4ede77e2840e/chiefId/9806c266b095eae0d29c4f9504d7e936",
+      "choiceRef": "2009-05/16",
+      "part": 16,
+      "answerVerification": {
+        "answer": "A",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 122,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n曼彻斯特与差分曼彻斯特编码效率均为 50%（波特率 = 2 × 比特率）；QAM 比特率 = 波特率 × log₂ M；标准 PCM 语音 = 8000 Hz × 8 bit = 64 kb/s。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-1c031d4bfee8",
+    "type": "single",
+    "stem": "设信道带宽为3400hz，采用pcm编码，采样周期为125μs，每个样本量化为128个等级，则信道的数据率为____。",
+    "options": {
+      "A": "10kb/s",
+      "B": "16kb/s",
+      "C": "56kb/s",
+      "D": "64kb/s"
+    },
+    "conceptId": "capacity",
+    "source": {
+      "date": "2009-05",
+      "number": "19",
+      "url": "https://www.ruankaoba.com/paper/paperId/809696eb658f3f1bf74e4ede77e2840e/chiefId/1c031d4bfee8f17896926fdf5c242818",
+      "choiceRef": "2009-05/19",
+      "answerVerification": {
+        "answer": "C",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "信道的极限容量",
+    "number": 123,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n理想无噪看奈奎斯特（2W log₂ M），有噪高斯信道看香农（W log₂(1 + S/N)）；分贝先换线性比 S/N = 10^(γ/10)，双条件同时给出时取两者较小值。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-9bd1f1da4320",
+    "type": "single",
+    "stem": "在 Windows 内要查看本机路由表以及接口列表，应使用哪条命令？",
+    "options": {
+      "A": "ipconfig /all",
+      "B": "route print",
+      "C": "tracert -d",
+      "D": "nslookup"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2009-05",
+      "number": "32",
+      "url": "https://www.ruankaoba.com/paper/paperId/809696eb658f3f1bf74e4ede77e2840e/chiefId/9bd1f1da4320fec5c4861144c19ec8e5",
+      "choiceRef": "2009-05/32",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "按题面重算",
+        "method": "按概念独立核验"
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 124,
+    "explanationSupplement": "参考选项为「route print」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-8386d47e7119",
+    "type": "single",
+    "stem": "光纤分为单模光纤与多模光纤，这两种光纤的区别是____。",
+    "options": {
+      "A": "单模光纤的纤芯大，多模光纤的纤芯小。",
+      "B": "单模光纤比多模光纤采用的波长长。",
+      "C": "单模光纤的传输频带窄，而多模光纤的传输频带宽。",
+      "D": "单模光纤的光源采用发光二极管（light emitting diode），而多模光纤的光源采用激光二极管（laserdiode）"
+    },
+    "conceptId": "media",
+    "source": {
+      "date": "2008-11",
+      "number": "11",
+      "url": "https://www.ruankaoba.com/paper/paperId/2e36905cfb114aad69eadc368c75719f/chiefId/8386d47e711986697dbc4012ed455493",
+      "choiceRef": "2008-11/11",
+      "answerVerification": {
+        "answer": "B",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "number": 125,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n记住命名格式“速率 + BASE + 介质/波长代号”：双绞线常规 100 m，多模光纤百米级，单模光纤公里级。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-7267b1b83d66",
+    "type": "single",
+    "stem": "关于曼彻斯特编码，下面叙述中错误的是____。",
+    "options": {
+      "A": "曼彻斯特编码是一种双相码",
+      "B": "采用曼彻斯特编码，波特率是数据速率的2倍",
+      "C": "曼彻斯特编码可以自同步",
+      "D": "曼彻斯特编码效率高"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2008-11",
+      "number": "14",
+      "url": "https://www.ruankaoba.com/paper/paperId/2e36905cfb114aad69eadc368c75719f/chiefId/7267b1b83d66564021b0b6c293bb059d",
+      "choiceRef": "2008-11/14",
+      "answerVerification": {
+        "answer": "D",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 126,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n曼彻斯特与差分曼彻斯特编码效率均为 50%（波特率 = 2 × 比特率）；QAM 比特率 = 波特率 × log₂ M；标准 PCM 语音 = 8000 Hz × 8 bit = 64 kb/s。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-07ae4d2a7979-14",
+    "type": "single",
+    "stem": "假设模拟信号的最高频率为5MHz，采样频率必须大于〔本空〕，才能使得到的样本信号不失真，如果每个样本量化为256个等级，则传输的数据速率是〔其他空〕。",
+    "options": {
+      "A": "5MHz",
+      "B": "10MHz",
+      "C": "15MHz",
+      "D": "20MHz"
+    },
+    "conceptId": "capacity",
+    "source": {
+      "date": "2008-05",
+      "number": "14-15",
+      "url": "https://www.ruankaoba.com/paper/paperId/967f599b9a46dd9a7358b430285c6fa4/chiefId/07ae4d2a7979ebf42c5e3c9669e76f29",
+      "choiceRef": "2008-05/14",
+      "part": 14,
+      "answerVerification": {
+        "answer": "B",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "信道的极限容量",
+    "number": 127,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n理想无噪看奈奎斯特（2W log₂ M），有噪高斯信道看香农（W log₂(1 + S/N)）；分贝先换线性比 S/N = 10^(γ/10)，双条件同时给出时取两者较小值。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-07ae4d2a7979-15",
+    "type": "single",
+    "stem": "假设模拟信号的最高频率为5MHz，采样频率必须大于〔其他空〕，才能使得到的样本信号不失真，如果每个样本量化为256个等级，则传输的数据速率是〔本空〕。",
+    "options": {
+      "A": "10Mb/s",
+      "B": "50Mb/s",
+      "C": "80Mb/s",
+      "D": "100Mb/s"
+    },
+    "conceptId": "capacity",
+    "source": {
+      "date": "2008-05",
+      "number": "14-15",
+      "url": "https://www.ruankaoba.com/paper/paperId/967f599b9a46dd9a7358b430285c6fa4/chiefId/07ae4d2a7979ebf42c5e3c9669e76f29",
+      "choiceRef": "2008-05/15",
+      "part": 15,
+      "answerVerification": {
+        "answer": "C",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "信道的极限容量",
+    "number": 128,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n理想无噪看奈奎斯特（2W log₂ M），有噪高斯信道看香农（W log₂(1 + S/N)）；分贝先换线性比 S/N = 10^(γ/10)，双条件同时给出时取两者较小值。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-02bf8bb7626b-16",
+    "type": "single",
+    "stem": "在异步通信中，每个字符包含1位起始位、7位数据位、1位奇偶位和2位终止位，若每秒钟传送100个字符，采用4相位调制，则码元速率为〔本空〕，有效数据速率为〔其他空〕。",
+    "options": {
+      "A": "50波特",
+      "B": "500波特",
+      "C": "550波特",
+      "D": "1100波特"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2008-05",
+      "number": "16-17",
+      "url": "https://www.ruankaoba.com/paper/paperId/967f599b9a46dd9a7358b430285c6fa4/chiefId/02bf8bb7626b63caa2637e787715ec1f",
+      "choiceRef": "2008-05/16",
+      "part": 16,
+      "answerVerification": {
+        "answer": "C",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 129,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n曼彻斯特与差分曼彻斯特编码效率均为 50%（波特率 = 2 × 比特率）；QAM 比特率 = 波特率 × log₂ M；标准 PCM 语音 = 8000 Hz × 8 bit = 64 kb/s。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-02bf8bb7626b-17",
+    "type": "single",
+    "stem": "在异步通信中，每个字符包含1位起始位、7位数据位、1位奇偶位和2位终止位，若每秒钟传送100个字符，采用4相位调制，则码元速率为〔其他空〕，有效数据速率为〔本空〕。",
+    "options": {
+      "A": "500b/s",
+      "B": "700b/s",
+      "C": "770b/s",
+      "D": "1100b/s"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2008-05",
+      "number": "16-17",
+      "url": "https://www.ruankaoba.com/paper/paperId/967f599b9a46dd9a7358b430285c6fa4/chiefId/02bf8bb7626b63caa2637e787715ec1f",
+      "choiceRef": "2008-05/17",
+      "part": 17,
+      "answerVerification": {
+        "answer": "B",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 130,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n曼彻斯特与差分曼彻斯特编码效率均为 50%（波特率 = 2 × 比特率）；QAM 比特率 = 波特率 × log₂ M；标准 PCM 语音 = 8000 Hz × 8 bit = 64 kb/s。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-9d0109ba6308",
+    "type": "single",
+    "stem": "设信道带宽为3400HZ，调制为4种不同的码元，根据nyquist定理，理想信道的数据速率为____。",
+    "options": {
+      "A": "3.4KB/S",
+      "B": "6.8KB/S",
+      "C": "13.6KB/S",
+      "D": "34KB/S"
+    },
+    "conceptId": "capacity",
+    "source": {
+      "date": "2008-05",
+      "number": "18",
+      "url": "https://www.ruankaoba.com/paper/paperId/967f599b9a46dd9a7358b430285c6fa4/chiefId/9d0109ba63084cbe4b40bc21ed5c24fa",
+      "choiceRef": "2008-05/18",
+      "answerVerification": {
+        "answer": "C",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "信道的极限容量",
+    "number": 131,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n理想无噪看奈奎斯特（2W log₂ M），有噪高斯信道看香农（W log₂(1 + S/N)）；分贝先换线性比 S/N = 10^(γ/10)，双条件同时给出时取两者较小值。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-4a49efcaea63",
+    "type": "single",
+    "stem": "快速以太网物理层规范100base-tx规定使用____。",
+    "options": {
+      "A": "1对5类UTP，支持10M/100M自动协商",
+      "B": "1对5类UTP，不支持10M/100M自动协商",
+      "C": "2对5类UTP，支持10M/100M自动协商",
+      "D": "2对5类UTP，不支持10M/100M自动协商"
+    },
+    "conceptId": "media",
+    "source": {
+      "date": "2008-05",
+      "number": "64",
+      "url": "https://www.ruankaoba.com/paper/paperId/967f599b9a46dd9a7358b430285c6fa4/chiefId/4a49efcaea6319283e4bbea517a4208c",
+      "choiceRef": "2008-05/64",
+      "answerVerification": {
+        "answer": "C",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "number": 132,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n记住命名格式“速率 + BASE + 介质/波长代号”：双绞线常规 100 m，多模光纤百米级，单模光纤公里级。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-3990b3c5383e",
+    "type": "single",
+    "stem": "下面关于DPSK调制技术的描述，正确的是____。",
+    "options": {
+      "A": "不同的码元幅度不同",
+      "B": "不同的码元前沿有不同的相位改变",
+      "C": "由四种相位不同的码元组成",
+      "D": "由不同的频率组成不同的码元"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2007-11",
+      "number": "14",
+      "url": "https://www.ruankaoba.com/paper/paperId/922ddc7cd3a677d541c98c803ae29e20/chiefId/3990b3c5383e5566d651c406fb7e7948",
+      "choiceRef": "2007-11/14",
+      "answerVerification": {
+        "answer": "B",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 133,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n曼彻斯特与差分曼彻斯特编码效率均为 50%（波特率 = 2 × 比特率）；QAM 比特率 = 波特率 × log₂ M；标准 PCM 语音 = 8000 Hz × 8 bit = 64 kb/s。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-ca3f1938ec47",
+    "type": "single",
+    "stem": "下面4种编码方式中属于差分曼彻斯特编码的是____。",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2007-11",
+      "number": "15",
+      "url": "https://www.ruankaoba.com/paper/paperId/922ddc7cd3a677d541c98c803ae29e20/chiefId/ca3f1938ec4752788427b71900a35aa7",
+      "choiceRef": "2007-11/15",
+      "answerVerification": {
+        "answer": "B",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 134,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n曼彻斯特与差分曼彻斯特编码效率均为 50%（波特率 = 2 × 比特率）；QAM 比特率 = 波特率 × log₂ M；标准 PCM 语音 = 8000 Hz × 8 bit = 64 kb/s。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-cdf5c6b4e903",
+    "type": "single",
+    "stem": "设信道带宽为4000Hz，调制为4种不同的码元，根据Nyquist定理，理想信道的数据速率为____。",
+    "options": {
+      "A": "10kb/s",
+      "B": "16kb/s",
+      "C": "24kb/s",
+      "D": "48kb/s"
+    },
+    "conceptId": "capacity",
+    "source": {
+      "date": "2007-11",
+      "number": "18",
+      "url": "https://www.ruankaoba.com/paper/paperId/922ddc7cd3a677d541c98c803ae29e20/chiefId/cdf5c6b4e9033c2a277aee5f54f89f28",
+      "choiceRef": "2007-11/18",
+      "answerVerification": {
+        "answer": "B",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "信道的极限容量",
+    "number": 135,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n理想无噪看奈奎斯特（2W log₂ M），有噪高斯信道看香农（W log₂(1 + S/N)）；分贝先换线性比 S/N = 10^(γ/10)，双条件同时给出时取两者较小值。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-5cddc0e38a2d",
+    "type": "single",
+    "stem": "关于多模光纤，下面的描述中描述错误的是____。",
+    "options": {
+      "A": "多模光纤的芯线由透明的玻璃或塑料制成",
+      "B": "多模光纤包层的折射率比芯线的折射率低",
+      "C": "光波在芯线中以多种反射路径传播",
+      "D": "多模光纤的数据速率比单模光纤的数据速率高"
+    },
+    "conceptId": "media",
+    "source": {
+      "date": "2007-05",
+      "number": "11",
+      "url": "https://www.ruankaoba.com/paper/paperId/df8ca7053199c98dc78d571bd20b98b7/chiefId/5cddc0e38a2d94adc5871a37ba8a6186",
+      "choiceRef": "2007-05/11",
+      "answerVerification": {
+        "answer": "D",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "number": 136,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n记住命名格式“速率 + BASE + 介质/波长代号”：双绞线常规 100 m，多模光纤百米级，单模光纤公里级。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-c64e1575428c",
+    "type": "single",
+    "stem": "100BASE-FX采用4B/5B和NRZ-I编码，这种编码方式的效率为____。",
+    "options": {
+      "A": "50%",
+      "B": "60%",
+      "C": "80%",
+      "D": "100%"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2007-05",
+      "number": "13",
+      "url": "https://www.ruankaoba.com/paper/paperId/df8ca7053199c98dc78d571bd20b98b7/chiefId/c64e1575428c1681105634b7bddbfc15",
+      "choiceRef": "2007-05/13",
+      "answerVerification": {
+        "answer": "C",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 137,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n曼彻斯特与差分曼彻斯特编码效率均为 50%（波特率 = 2 × 比特率）；QAM 比特率 = 波特率 × log₂ M；标准 PCM 语音 = 8000 Hz × 8 bit = 64 kb/s。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-f5dc7823e34f",
+    "type": "single",
+    "stem": "设信道带宽为4khz，信噪比为30db，按照香农定理，信道的最大数据速率约等于____。",
+    "options": {
+      "A": "10kb/s",
+      "B": "20kb/s",
+      "C": "30kb/s",
+      "D": "40kb/s"
+    },
+    "conceptId": "capacity",
+    "source": {
+      "date": "2007-05",
+      "number": "16",
+      "url": "https://www.ruankaoba.com/paper/paperId/df8ca7053199c98dc78d571bd20b98b7/chiefId/f5dc7823e34f572d37c2b5dea4788b5f",
+      "choiceRef": "2007-05/16",
+      "answerVerification": {
+        "answer": "D",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "信道的极限容量",
+    "number": 138,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n理想无噪看奈奎斯特（2W log₂ M），有噪高斯信道看香农（W log₂(1 + S/N)）；分贝先换线性比 S/N = 10^(γ/10)，双条件同时给出时取两者较小值。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-584ef6713170",
+    "type": "single",
+    "stem": "在千兆以太网物理层标准中，采用长波（1300nm）激光信号源的是____。",
+    "options": {
+      "A": "1000base-sx",
+      "B": "1000base-lx",
+      "C": "1000base-cx",
+      "D": "1000base-t"
+    },
+    "conceptId": "media",
+    "source": {
+      "date": "2007-05",
+      "number": "63",
+      "url": "https://www.ruankaoba.com/paper/paperId/df8ca7053199c98dc78d571bd20b98b7/chiefId/584ef6713170d1ce8378150b49b7c406",
+      "choiceRef": "2007-05/63",
+      "answerVerification": {
+        "answer": "B",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "number": 139,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n记住命名格式“速率 + BASE + 介质/波长代号”：双绞线常规 100 m，多模光纤百米级，单模光纤公里级。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-7d83921df807",
+    "type": "single",
+    "stem": "设信道带宽为4KHZ，采用4相调制技术，则信道支持的最大数据速率是____。",
+    "options": {
+      "A": "4KB/S",
+      "B": "8KB/S",
+      "C": "16KB/S",
+      "D": "32KB/S"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2006-11",
+      "number": "15",
+      "url": "https://www.ruankaoba.com/paper/paperId/76982b3a7b431d49f72cab12a00904c5/chiefId/7d83921df807ff7fb7da2fa7c3b7effe",
+      "choiceRef": "2006-11/15",
+      "answerVerification": {
+        "answer": "B",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 140,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n曼彻斯特与差分曼彻斯特编码效率均为 50%（波特率 = 2 × 比特率）；QAM 比特率 = 波特率 × log₂ M；标准 PCM 语音 = 8000 Hz × 8 bit = 64 kb/s。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-fb60f67d0695",
+    "type": "single",
+    "stem": "下列关于1000BASET的叙述中错误的是____。",
+    "options": {
+      "A": "可以使用超5类UTP作为网络传输介质",
+      "B": "最长的有效距离可以到达100米",
+      "C": "支持8B/10B编码方案",
+      "D": "不同厂商的超5类系统之间可以互用"
+    },
+    "conceptId": "media",
+    "source": {
+      "date": "2006-05",
+      "number": "28",
+      "url": "https://www.ruankaoba.com/paper/paperId/7d611dc7ff91b041b10dd207b66e2a07/chiefId/fb60f67d069524ffdfc7b82dadf62a94",
+      "choiceRef": "2006-05/28",
+      "answerVerification": {
+        "answer": "C",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "number": 141,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n记住命名格式“速率 + BASE + 介质/波长代号”：双绞线常规 100 m，多模光纤百米级，单模光纤公里级。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-17baa0390412",
+    "type": "single",
+    "stem": "与多模光纤相比较，单模光纤具有____等特点。",
+    "options": {
+      "A": "较高的传输速率，较长的传输距离、较高的成本",
+      "B": "较低的传输速率，较短的传输距离、较高的成本",
+      "C": "较高的传输速率，较短的传输距离、较低的成本",
+      "D": "较低的传输速率，较长的传输距离、较低的成本"
+    },
+    "conceptId": "media",
+    "source": {
+      "date": "2006-05",
+      "number": "29",
+      "url": "https://www.ruankaoba.com/paper/paperId/7d611dc7ff91b041b10dd207b66e2a07/chiefId/17baa0390412305e70a691704a32c784",
+      "choiceRef": "2006-05/29",
+      "answerVerification": {
+        "answer": "A",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "number": 142,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n记住命名格式“速率 + BASE + 介质/波长代号”：双绞线常规 100 m，多模光纤百米级，单模光纤公里级。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-aaff3466d3a6",
+    "type": "single",
+    "stem": "光纤布线系统的测试指标不包括____。",
+    "options": {
+      "A": "最大衰减限值",
+      "B": "波长窗口参数",
+      "C": "回波损耗限值",
+      "D": "近端串扰"
+    },
+    "conceptId": "cabling-optics",
+    "source": {
+      "date": "2006-05",
+      "number": "30",
+      "url": "https://www.ruankaoba.com/paper/paperId/7d611dc7ff91b041b10dd207b66e2a07/chiefId/aaff3466d3a68c66d5bb10305b85db3e",
+      "choiceRef": "2006-05/30",
+      "answerVerification": {
+        "answer": "D",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "结构化布线、光模块与链路预算",
+    "number": 143,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n铜缆典型通道 100 m 包含 90 m 永久链路和跳线总量 10 m。光纤需核对两端速率、波长、纤型、连接器和功率范围。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-d48ca8695146",
+    "type": "single",
+    "stem": "设信号的波特率为600baud，采用幅度—相位复合调制技术，由4种幅度和8种相位组成16种码元，则信道的数据率为____。",
+    "options": {
+      "A": "600b/s",
+      "B": "2400b/s",
+      "C": "4800b/s",
+      "D": "9600b/s"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2005-11",
+      "number": "14",
+      "url": "https://www.ruankaoba.com/paper/paperId/706d31c33d4c376c5b02fdb61262742a/chiefId/d48ca8695146890a6a2f7d0277176b77",
+      "choiceRef": "2005-11/14",
+      "answerVerification": {
+        "answer": "B",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 144,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n曼彻斯特与差分曼彻斯特编码效率均为 50%（波特率 = 2 × 比特率）；QAM 比特率 = 波特率 × log₂ M；标准 PCM 语音 = 8000 Hz × 8 bit = 64 kb/s。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-788b0875d905-22",
+    "type": "single",
+    "stem": "ADSL采用多路复用技术是〔其他空〕，最大传输距离可达〔本空〕米。",
+    "options": {
+      "A": "500",
+      "B": "1000",
+      "C": "5000",
+      "D": "10000"
+    },
+    "conceptId": "cabling-optics",
+    "source": {
+      "date": "2005-11",
+      "number": "21-22",
+      "url": "https://www.ruankaoba.com/paper/paperId/706d31c33d4c376c5b02fdb61262742a/chiefId/788b0875d90584e208af6527ef5795f8",
+      "choiceRef": "2005-11/22",
+      "part": 22,
+      "answerVerification": {
+        "answer": "C",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "结构化布线、光模块与链路预算",
+    "number": 145,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n铜缆典型通道 100 m 包含 90 m 永久链路和跳线总量 10 m。光纤需核对两端速率、波长、纤型、连接器和功率范围。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-f64daca393f0-23",
+    "type": "single",
+    "stem": "布线实施后需要进行测试，在测试线路的主要指标中，〔本空〕是指一对相邻的另一对线通过电磁感应所产生的耦合信号。〔其他空〕是由于集肤效应、绝缘损耗、阻抗不匹配、连接电阻等因素，造成信号沿链路传输时的损失。",
+    "options": {
+      "A": "近端串绕",
+      "B": "衰减值",
+      "C": "回波损耗",
+      "D": "传输延迟"
+    },
+    "conceptId": "cabling-optics",
+    "source": {
+      "date": "2005-11",
+      "number": "23-24",
+      "url": "https://www.ruankaoba.com/paper/paperId/706d31c33d4c376c5b02fdb61262742a/chiefId/f64daca393f0ffcaeb437e9167d3410e",
+      "choiceRef": "2005-11/23",
+      "part": 23,
+      "answerVerification": {
+        "answer": "A",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "结构化布线、光模块与链路预算",
+    "number": 146,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n铜缆典型通道 100 m 包含 90 m 永久链路和跳线总量 10 m。光纤需核对两端速率、波长、纤型、连接器和功率范围。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-f64daca393f0-24",
+    "type": "single",
+    "stem": "布线实施后需要进行测试，在测试线路的主要指标中，〔其他空〕是指一对相邻的另一对线通过电磁感应所产生的耦合信号。〔本空〕是由于集肤效应、绝缘损耗、阻抗不匹配、连接电阻等因素，造成信号沿链路传输时的损失。",
+    "options": {
+      "A": "近端串绕",
+      "B": "衰减值",
+      "C": "回波损耗",
+      "D": "传输延迟"
+    },
+    "conceptId": "cabling-optics",
+    "source": {
+      "date": "2005-11",
+      "number": "23-24",
+      "url": "https://www.ruankaoba.com/paper/paperId/706d31c33d4c376c5b02fdb61262742a/chiefId/f64daca393f0ffcaeb437e9167d3410e",
+      "choiceRef": "2005-11/24",
+      "part": 24,
+      "answerVerification": {
+        "answer": "B",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "结构化布线、光模块与链路预算",
+    "number": 147,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n铜缆典型通道 100 m 包含 90 m 永久链路和跳线总量 10 m。光纤需核对两端速率、波长、纤型、连接器和功率范围。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-ebb3bba26f60",
+    "type": "single",
+    "stem": "FTTX+LAN接入网采用的传输介质为____。",
+    "options": {
+      "A": "同轴电缆",
+      "B": "光纤",
+      "C": "5类双绞线",
+      "D": "光纤和5类双绞线"
+    },
+    "conceptId": "media",
+    "source": {
+      "date": "2005-11",
+      "number": "30",
+      "url": "https://www.ruankaoba.com/paper/paperId/706d31c33d4c376c5b02fdb61262742a/chiefId/ebb3bba26f60adacce6907de076ff881",
+      "choiceRef": "2005-11/30",
+      "answerVerification": {
+        "answer": "D",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "number": 148,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n记住命名格式“速率 + BASE + 介质/波长代号”：双绞线常规 100 m，多模光纤百米级，单模光纤公里级。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-f99586d3794d",
+    "type": "single",
+    "stem": "设信道的码元速率为300波特，采用4相DPSK调制，则信道的数据速率为____b/s。",
+    "options": {
+      "A": "300",
+      "B": "600",
+      "C": "800",
+      "D": "1000"
+    },
+    "conceptId": "encoding",
+    "source": {
+      "date": "2004-11",
+      "number": "26",
+      "url": "https://www.ruankaoba.com/paper/paperId/d90ac682450b9809ee49f42535b1488e/chiefId/f99586d3794dc32ebbf2999832703a7f",
+      "choiceRef": "2004-11/26",
+      "answerVerification": {
+        "answer": "B",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "基带编码与载波调制",
+    "number": 149,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n曼彻斯特与差分曼彻斯特编码效率均为 50%（波特率 = 2 × 比特率）；QAM 比特率 = 波特率 × log₂ M；标准 PCM 语音 = 8000 Hz × 8 bit = 64 kb/s。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-7072596ec285",
+    "type": "single",
+    "stem": "将双绞线制作成交叉线（一端按EIA/TIA 568A线序，另一端按EIA/TIA 568B线序），该双绞线连接的两个设备可为____。",
+    "options": {
+      "A": "网卡与网卡",
+      "B": "网卡与交换机",
+      "C": "网卡与集线器",
+      "D": "交换机的以太口与下一级交换机的UPLINK口"
+    },
+    "conceptId": "cabling-optics",
+    "source": {
+      "date": "2004-11",
+      "number": "64",
+      "url": "https://www.ruankaoba.com/paper/paperId/d90ac682450b9809ee49f42535b1488e/chiefId/7072596ec285ce9ef6ddf1a76a24f7c5",
+      "choiceRef": "2004-11/64",
+      "answerVerification": {
+        "answer": "A",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "结构化布线、光模块与链路预算",
+    "number": 150,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n铜缆典型通道 100 m 包含 90 m 永久链路和跳线总量 10 m。光纤需核对两端速率、波长、纤型、连接器和功率范围。",
+    "answer": [
+      "A"
+    ]
   }
 ]

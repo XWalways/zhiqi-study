@@ -46,6 +46,16 @@
       "example": "W = 3 kHz、M = 4，理想极限 12 kb/s。若 S/N = 15，香农极限也是 12 kb/s。",
       "pitfall": "无限增加调制状态无法突破固定带宽、固定信噪比下的香农容量。",
       "bodyHtml": "<h4>信道容量核心公式速查表</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">公式名称</th><th scope=\"col\">数学表达式</th><th scope=\"col\">符号单位与适用条件</th></tr></thead><tbody><tr><td>模拟信道带宽</td><td class=\"nowrap\"><code>W = f₂ − f₁</code></td><td>单位 <strong>Hz</strong>（最高频率减最低频率）</td></tr><tr><td>码元速率（波特率）</td><td class=\"nowrap\"><code>B = 1 / T</code></td><td>单位 <strong>Baud</strong>（码元/秒），T 为单个码元宽度（秒）</td></tr><tr><td><strong>奈奎斯特定理</strong>（无噪极限）</td><td>最大波特率：<code>B_max = 2W</code><br>最大比特率：<code>R_max = 2W log₂ M</code></td><td>约束<strong>码间干扰</strong>；M 为每个码元的离散状态数（与噪声无关）</td></tr><tr><td><strong>香农定理</strong>（有噪极限）</td><td class=\"nowrap\"><code>C = W log₂(1 + S/N)</code></td><td>高斯白噪声信道下的<strong>绝对信息论上限</strong>；<code>S/N</code> 必须为<strong>无量纲线性功率比</strong></td></tr><tr><td>分贝（dB）换算</td><td><code>γ (dB) = 10 lg(S/N)</code><br><code>S/N = 10^(γ / 10)</code></td><td>常考速记值：<code>3 dB ≈ 2</code>、<code>10 dB = 10</code>、<code>20 dB = 100</code>、<strong><code>30 dB = 1000</code></strong></td></tr></tbody></table><h4>双约束综合计算完整步骤</h4><p><strong>例题</strong>：某电话信道带宽 <code>W = 3 kHz</code>，信噪比 <code>γ = 30 dB</code>，采用 16 种相位/振幅组合（<code>M = 16</code>）的调制方式，求该信道可达到的最大数据传输速率。</p><ol><li><strong>先算奈奎斯特上限</strong>：每个码元携带 <code>log₂ 16 = 4 bit</code>，故 <code>R_nyq = 2 × 3000 × 4 = 24000 bit/s = 24 kb/s</code>。</li><li><strong>再换算分贝并算香农上限</strong>：<code>S/N = 10^(30/10) = 1000</code>，故 <code>C_shan = 3000 × log₂(1 + 1000) ≈ 3000 × 9.97 ≈ 29.9 kb/s</code>。</li><li><strong>两项约束取较小值</strong>：虽然噪声允许跑接近 29.9 kb/s，但当前 16 进制调制在 3 kHz 带宽内最多仅能送出 24 kb/s，因此答案为 <strong><code>min(24, 29.9) = 24 kb/s</code></strong>。反之，若把调制提高到 256-QAM（奈奎斯特 48 kb/s），仍受香农上限卡死在约 29.9 kb/s，无法靠无限加密星座点突破香农极限。</li></ol>"
+    },
+    {
+      "id": "cabling-optics",
+      "title": "结构化布线、光模块与链路预算",
+      "summary": "把工作区、楼层配线间、楼宇主干和设备间串起来，用预算核对光功率和模块配对。",
+      "keyTakeaway": "铜缆典型通道 100 m 包含 90 m 永久链路和跳线总量 10 m。光纤需核对两端速率、波长、纤型、连接器和功率范围。",
+      "example": "发端最低 −6 dBm，收端灵敏度 −17 dBm，可用预算 11 dB。光纤、接头、熔接和余量共 9 dB，还剩 2 dB。",
+      "pitfall": "光功率的单位是 dBm，功率差和损耗的单位是 dB。链路很短时还要校验最大接收功率，避免过载。",
+      "bodyHtml": "<table class=\"reference-table\"><thead><tr><th scope=\"col\">场景</th><th scope=\"col\">检查项</th><th scope=\"col\">常用验证</th></tr></thead><tbody><tr><td>楼层水平链路</td><td>信息插座至楼层配线架，核对永久链路类别和长度</td><td>线序、长度、插入损耗、近端串扰 NEXT</td></tr><tr><td>楼宇或园区主干</td><td>多模/单模介质、Tx 与 Rx 的极性及两个方向的链路预算</td><td>光功率计、OTDR 定位高损耗或反射点</td></tr><tr><td>光模块对接</td><td>速率、波长、介质和接口组合。双纤将 Tx 对接 Rx，单纤 BiDi 使用互补波长模块</td><td>光模块诊断 DOM 与物理口状态</td></tr></tbody></table><h4>先算损耗，再查物理口</h4><p>总损耗 = 光纤长度 × 每公里衰减 + 各连接点损耗 + 熔接损耗 + 设计余量。比如 10 km × 0.35 dB/km + 2 dB + 0.5 dB + 3 dB = 9 dB。先和发端最低值及收端灵敏度计算的预算比较，再按发端最高值与实际最小衰减核算是否过载。</p><h4>区分光传输技术</h4><p>光以太网标准说明接口和介质。WDM 在同一根光纤上承载多个波长。SDH 通过同步帧装载和复用业务，STM-1 为 155.520 Mb/s、STM-4 为 622.080 Mb/s。部署时对照当前模块数据表，不能按光纤颜色推定速率或距离。</p>",
+      "supplement": true
     }
   ],
   "mindmap": [
@@ -155,6 +165,22 @@
             {
               "label": "同时给定 M 与 SNR 时取两者较小值",
               "target": "capacity"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "工程布线与光链路",
+      "target": "cabling-optics",
+      "children": [
+        {
+          "label": "结构化布线、光模块与链路预算",
+          "target": "cabling-optics",
+          "children": [
+            {
+              "label": "铜缆典型通道 100 m 包含 90 m 永久链路和跳线总量 10 m。光纤需核对两端速率、波长、纤型、连接器和功率范围。",
+              "target": "cabling-optics"
             }
           ]
         }
@@ -632,6 +658,75 @@
           }
         ]
       }
+    },
+    {
+      "type": "net-cabling-optics",
+      "sectionId": "cabling-optics",
+      "title": "从发光到接收的功率预算",
+      "caption": "示例在最低发光功率下按设计损耗逐项扣减，再与最小接收要求比较。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "tx",
+            "x": 90,
+            "y": 72,
+            "title": "发端",
+            "note": "最低 −6 dBm"
+          },
+          {
+            "id": "loss",
+            "x": 362,
+            "y": 72,
+            "title": "光路",
+            "note": "设计损耗 9 dB"
+          },
+          {
+            "id": "rx",
+            "x": 630,
+            "y": 72,
+            "title": "收端",
+            "note": "灵敏度 −17 dBm"
+          }
+        ],
+        "links": [
+          {
+            "from": "tx",
+            "to": "loss",
+            "label": "",
+            "directed": true,
+            "dashed": false
+          },
+          {
+            "from": "loss",
+            "to": "rx",
+            "label": "",
+            "directed": true,
+            "dashed": false
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "计算总损耗",
+          "detail": "光纤 3.5 dB、接头 2 dB、熔接 0.5 dB、余量 3 dB，共 9 dB。",
+          "parts": [
+            "tx",
+            "loss",
+            "edge-1"
+          ]
+        },
+        {
+          "label": "计算接收余量",
+          "detail": "−6 dBm − 9 dB = −15 dBm，比 −17 dBm 灵敏度高 2 dB。",
+          "parts": [
+            "loss",
+            "rx",
+            "edge-2"
+          ]
+        }
+      ]
     }
   ]
 }

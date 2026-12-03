@@ -598,6 +598,68 @@
           "url": "https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/41860-howto-L3-intervlanrouting.html"
         }
       ]
+    },
+    {
+      "title": "三层子接口实现跨 VLAN 路由",
+      "context": "独立实验用一条物理链路连接交换机与路由器。交换机 Trunk 放行 VLAN 10 和 20，终端默认网关分别为 192.168.10.254 和 192.168.20.254。选择支持 802.1Q 终结的三层路由端口。",
+      "blocks": [
+        {
+          "platform": "vrp",
+          "label": "华为 VRP",
+          "lines": [
+            "system-view",
+            "interface GigabitEthernet0/0/0",
+            " undo shutdown",
+            " quit",
+            "interface GigabitEthernet0/0/0.10",
+            " dot1q termination vid 10",
+            " ip address 192.168.10.254 255.255.255.0",
+            " arp broadcast enable",
+            " quit",
+            "interface GigabitEthernet0/0/0.20",
+            " dot1q termination vid 20",
+            " ip address 192.168.20.254 255.255.255.0",
+            " arp broadcast enable",
+            " quit",
+            "return",
+            "display ip interface brief",
+            "display arp"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS XE",
+          "lines": [
+            "configure terminal",
+            "interface GigabitEthernet0/0/0",
+            " no shutdown",
+            " exit",
+            "interface GigabitEthernet0/0/0.10",
+            " encapsulation dot1Q 10",
+            " ip address 192.168.10.254 255.255.255.0",
+            " exit",
+            "interface GigabitEthernet0/0/0.20",
+            " encapsulation dot1Q 20",
+            " ip address 192.168.20.254 255.255.255.0",
+            " exit",
+            "end",
+            "show ip interface brief",
+            "show ip arp"
+          ]
+        }
+      ],
+      "checks": [
+        "用两个 VLAN 的终端分别 ping 自己的网关，再测试跨 VLAN 业务，核对路由器的 ARP 学习和交换机 Trunk 放行列表。"
+      ],
+      "notes": [
+        "同一实验中确保这些网关没有同时在另一台设备的 SVI 或 VLANIF 上启用。华为示例适用于支持 dot1q termination 的 AR 等系列，设备预配置有二层端口时先确认三层和子接口能力。"
+      ],
+      "references": [
+        {
+          "label": "思科跨 VLAN 路由配置",
+          "url": "https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/lan-wan/lan-wan/m_lsw-conf-rout-vlan.html"
+        }
+      ]
     }
   ],
   "stp": [
@@ -1954,7 +2016,7 @@
       ]
     }
   ],
-  "app-basics": [
+  "network-operations": [
     {
       "title": "SNMP 网管监控与 NTP 时钟同步",
       "context": "配置网管站（192.168.99.100）通过 SNMPv2c 只读轮询设备并接收 Trap 告警，同时指向企业内部 NTP 服务器（192.168.99.10）同步时钟，确保日志与告警时间一致。",
@@ -2010,6 +2072,194 @@
         {
           "label": "思科 IOS SNMP 基础配置指南",
           "url": "https://www.cisco.com/c/en/us/support/docs/ip/simple-network-management-protocol-snmp/7282-12.html"
+        }
+      ]
+    }
+  ],
+  "ipv6-dual-stack": [
+    {
+      "title": "双栈互联与 OSPFv3 邻接",
+      "context": "R1 与 R2 直连链路使用 192.0.2.0/30 和 2001:db8:0:12::/64。R1 的接口地址分别为 .1 与 ::1，R2 用 .2 与 ::2。R1 另外连接 2001:db8:10::/64 的实验 LAN。",
+      "blocks": [
+        {
+          "platform": "vrp",
+          "label": "华为 VRP",
+          "lines": [
+            "system-view",
+            "ipv6",
+            "ospfv3 1",
+            " router-id 10.255.0.1",
+            " quit",
+            "interface GigabitEthernet0/0/0",
+            " ip address 192.0.2.1 30",
+            " ipv6 enable",
+            " ipv6 address 2001:DB8:0:12::1 64",
+            " ospfv3 1 area 0",
+            " undo shutdown",
+            " quit",
+            "interface GigabitEthernet0/0/1",
+            " ipv6 enable",
+            " ipv6 address 2001:DB8:10::1 64",
+            " ospfv3 1 area 0",
+            " undo shutdown",
+            " quit",
+            "return",
+            "display ipv6 interface brief",
+            "display ospfv3 peer",
+            "display ipv6 routing-table"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS XE",
+          "lines": [
+            "configure terminal",
+            "ipv6 unicast-routing",
+            "ipv6 router ospf 1",
+            " router-id 10.255.0.1",
+            " exit",
+            "interface GigabitEthernet0/0/0",
+            " ip address 192.0.2.1 255.255.255.252",
+            " ipv6 address 2001:DB8:0:12::1/64",
+            " ipv6 ospf 1 area 0",
+            " no shutdown",
+            " exit",
+            "interface GigabitEthernet0/0/1",
+            " ipv6 address 2001:DB8:10::1/64",
+            " ipv6 ospf 1 area 0",
+            " no shutdown",
+            " exit",
+            "end",
+            "show ipv6 interface brief",
+            "show ipv6 ospf neighbor",
+            "show ipv6 route ospf"
+          ]
+        }
+      ],
+      "checks": [
+        "R2 用不同的 Router ID（例如 10.255.0.2），互连口放在相同区域并配置 .2 和 ::2。两端测试双栈链路，确认 OSPFv3 邻接达到 Full，再从 R2 查看是否学习了 2001:db8:10::/64。",
+        "另做静态 IPv6 对照实验时，R2 可用 VRP 的 ipv6 route-static 2001:DB8:10:: 64 2001:DB8:0:12::1 或 IOS XE 的 ipv6 route 2001:DB8:10::/64 2001:DB8:0:12::1。单独验证静态路径时，先解除对应接口的 OSPFv3 宣告。"
+      ],
+      "notes": [
+        "Cisco 示例使用经典 IPv6 OSPFv3 视图。部分版本使用 router ospfv3 与 address-family ipv6 unicast，整套配置需按同一平台方式执行。",
+        "主机若依赖 SLAAC 或 RA 网关，应另行核对本机型的 RA 发送配置。此例的路由器邻接检查使用已手工配置的接口地址。"
+      ],
+      "references": [
+        {
+          "label": "思科 OSPFv3 与接口配置",
+          "url": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/ip-routing/b-ip-routing/m_ip6-route-ospfv3-add-fam-xe.html"
+        }
+      ]
+    }
+  ],
+  "multicast-delivery": [
+    {
+      "title": "在交换 VLAN 上观察 IGMP Snooping",
+      "context": "实验 VLAN 10 已有 IGMP 查询器和三个接入口。媒体源向 239.1.2.3 发实验流，一个终端加入该组，另一个保持不加入。",
+      "blocks": [
+        {
+          "platform": "vrp",
+          "label": "华为 VRP",
+          "lines": [
+            "system-view",
+            "igmp-snooping enable",
+            "vlan 10",
+            " igmp-snooping enable",
+            " quit",
+            "return",
+            "display igmp-snooping port-info vlan 10"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS XE",
+          "lines": [
+            "configure terminal",
+            "ip igmp snooping",
+            "ip igmp snooping vlan 10",
+            "end",
+            "show ip igmp snooping",
+            "show ip igmp snooping groups vlan 10"
+          ]
+        }
+      ],
+      "checks": [
+        "确认查询器和加入报文存在，再核对组播成员表。测试加入终端能接收已知组流，观察另一个端口是否还转发。"
+      ],
+      "notes": [
+        "该演示依赖同 VLAN 中已有查询器。对未知组播或特定链路本地组地址的泛洪行为要查型号。跨子网的组播还需三层设备运行相应组播路由。"
+      ],
+      "references": [
+        {
+          "label": "思科 Catalyst IGMP Snooping",
+          "url": "https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/multicast/multicast-configuration-guide/igmp.html"
+        }
+      ]
+    }
+  ],
+  "qos": [
+    {
+      "title": "对指定实时流做 DSCP 分类与标记",
+      "context": "在专用实验入口，仅标记来自 192.168.10.10 并发往 198.51.100.20 UDP 16384 的测试流，核对其他流量的 DSCP。",
+      "blocks": [
+        {
+          "platform": "vrp",
+          "label": "华为 VRP",
+          "lines": [
+            "system-view",
+            "acl number 3100",
+            " rule 5 permit udp source 192.168.10.10 0 destination 198.51.100.20 0 destination-port eq 16384",
+            " quit",
+            "traffic classifier LAB-VOICE operator or",
+            " if-match acl 3100",
+            " quit",
+            "traffic behavior LAB-VOICE-MARK",
+            " remark dscp 46",
+            " quit",
+            "traffic policy LAB-QOS",
+            " classifier LAB-VOICE behavior LAB-VOICE-MARK",
+            " quit",
+            "interface GigabitEthernet0/0/1",
+            " traffic-policy LAB-QOS inbound",
+            " quit",
+            "return",
+            "display traffic-policy applied-record"
+          ]
+        },
+        {
+          "platform": "ios",
+          "label": "思科 IOS XE",
+          "lines": [
+            "configure terminal",
+            "ip access-list extended LAB-VOICE",
+            " permit udp host 192.168.10.10 host 198.51.100.20 eq 16384",
+            " exit",
+            "class-map match-all LAB-VOICE-CLASS",
+            " match access-group name LAB-VOICE",
+            " exit",
+            "policy-map LAB-QOS",
+            " class LAB-VOICE-CLASS",
+            "  set dscp ef",
+            "  exit",
+            " exit",
+            "interface GigabitEthernet0/0/1",
+            " service-policy input LAB-QOS",
+            " exit",
+            "end",
+            "show policy-map interface GigabitEthernet0/0/1"
+          ]
+        }
+      ],
+      "checks": [
+        "在实验出口对比匹配与未匹配流量。EF 的 DSCP 十进制值是 46，若报文分析工具显示整个 DS 字段，应把 ECN 两位区分开。"
+      ],
+      "notes": [
+        "应用前核对接口方向与平台可用的硬件分类能力。这个实例只演示标记。要量化排队效果，还需在出口配置支持的调度并在出现争用时测量。"
+      ],
+      "references": [
+        {
+          "label": "思科 IOS XE QoS 报文标记",
+          "url": "https://www.cisco.com/c/en/us/td/docs/routers/ios/config/17-x/qos/b-quality-of-service/m_qos-mrkg.html"
         }
       ]
     }

@@ -261,7 +261,16 @@
     "source": {
       "date": "2015-11",
       "number": "20-21",
-      "url": "https://www.ruankaoba.com/paper/paperId/54b615b0c72b53d6e05a56eab0fc34ce/chiefId/5d37599f9794b6a0ea09d208521d6440"
+      "url": "https://www.ruankaoba.com/paper/paperId/54b615b0c72b53d6e05a56eab0fc34ce/chiefId/5d37599f9794b6a0ea09d208521d6440",
+      "answerReview": {
+        "parts": [
+          1,
+          2
+        ],
+        "referenceAnswerAvailable": true,
+        "textExplanationAvailable": false,
+        "method": "指定题库核对；解题步骤结合课程题面整理"
+      }
     },
     "conceptId": "tcp-open",
     "stem": "主机 A 主动打开 TCP 连接，主机 B 在监听。图中两端的初始序号分别是 100 和 300，第二段报文的确认号待填。",
@@ -274,7 +283,7 @@
       "B 发出 SYN+ACK 并等待 A 的最后确认时，处于什么状态？",
       "B 的回复应填写哪个确认号？A 的最终确认号为何是 301？"
     ],
-    "explanationSupplement": "B 处于 SYN-RECEIVED。A 的 SYN 占用序号 100，B 在第二段报文中确认下一期待序号 101。B 的 SYN 同样占一个序号，A 最终确认 B 的下一期待序号 301。",
+    "explanationSupplement": "B 从 LISTEN 收到 A 的 SYN 后发出 SYN+ACK，在等待 A 的最终确认时处于 SYN-RECEIVED。\nA 的 SYN 序号是 100，SYN 占一个序号，B 因此确认 101；B 的 SYN 序号是 300，同理 A 最终确认 301。确认号表示下一期待序号。",
     "number": 12,
     "group": "TCP 三次握手"
   },
@@ -347,5 +356,2666 @@
     },
     "number": 15,
     "group": "TCP 报文段首部"
+  },
+  {
+    "id": "net-1c213f9d780d",
+    "type": "single",
+    "stem": "检查 QoS 标记时，IPv4 原 ToS 字节对应的 DS 字段中哪部分保存 DSCP？",
+    "options": {
+      "A": "源地址的最低 6 位",
+      "B": "目的地址的最低 6 位",
+      "C": "该字段的高 6 位",
+      "D": "该字段的低 2 位"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "DSCP 使用 DS 字段高 6 位，低 2 位用于 ECN。路由器据此识别转发类别。",
+    "conceptId": "qos",
+    "source": {
+      "date": "2014-05",
+      "number": "18",
+      "url": "https://www.ruankaoba.com/paper/paperId/00d4a85866681f197b67b939299ba51f/chiefId/1c213f9d780d942af1072e64c2ff6ecc"
+    },
+    "group": "QoS 分类标记、限速与排队",
+    "number": 16
+  },
+  {
+    "id": "net-714fd60b1d63-17",
+    "type": "single",
+    "stem": "部署 IntServ 时，希望沿路径为一条流请求资源。与这种操作对应的协议是什么？",
+    "options": {
+      "A": "RSVP",
+      "B": "VTP",
+      "C": "DNS",
+      "D": "ARP"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "RSVP 提供资源预约信令。与按 DSCP 分类的 DiffServ 相比，IntServ 可以针对单流维护状态。",
+    "conceptId": "qos",
+    "source": {
+      "date": "2013-11",
+      "number": "17-18",
+      "url": "https://www.ruankaoba.com/paper/paperId/1f6d9b851d4f8083bad82c004ea8e471/chiefId/714fd60b1d63e2174293c316ddf3cabb",
+      "part": 17
+    },
+    "group": "QoS 分类标记、限速与排队",
+    "number": 17
+  },
+  {
+    "id": "net-6e7ea1f76638",
+    "type": "single",
+    "stem": "以下网络控制参数中，不随报文传送到对端实体的是____。",
+    "options": {
+      "A": "接收进程",
+      "B": "上层协议",
+      "C": "接收缓存大小",
+      "D": "拥塞窗口大小"
+    },
+    "conceptId": "congestion",
+    "source": {
+      "date": "2022-11",
+      "number": "22",
+      "url": "https://www.ruankaoba.com/paper/paperId/a000deecc334f441cbb3e8c30d3c412e/chiefId/6e7ea1f766385a79f3e4d9bc2c7f4e0c",
+      "choiceRef": "2022-11/22",
+      "answerVerification": {
+        "answer": "D",
+        "doc": "sample-choice.txt",
+        "method": "题号与参考答案"
+      }
+    },
+    "group": "TCP 拥塞控制",
+    "number": 18,
+    "explanationSupplement": "参考选项为「拥塞窗口大小」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-5c064dfd5afa",
+    "type": "single",
+    "stem": "以下关于TCP 拥塞控制机制的说法中，错误的是____。",
+    "options": {
+      "A": "慢启动阶段，将拥塞窗口值设置为1",
+      "B": "慢启动算法执行时拥塞窗口指数增长，直到拥塞窗口值达到慢启动门限值",
+      "C": "在拥塞避免阶段，拥塞窗口线性增长",
+      "D": "当网络出现拥塞时，慢启动门限值恢复为初始值"
+    },
+    "conceptId": "congestion",
+    "source": {
+      "date": "2022-05",
+      "number": "21",
+      "url": "https://www.ruankaoba.com/paper/paperId/865df990b9eb271cf9949561c58d19b7/chiefId/5c064dfd5afa9043e8652afa751f723e",
+      "choiceRef": "2022-05/21",
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2022-05-key-0.txt",
+        "method": "题号与参考答案"
+      }
+    },
+    "group": "TCP 拥塞控制",
+    "number": 19,
+    "explanationSupplement": "参考选项为「当网络出现拥塞时，慢启动门限值恢复为初始值」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-9352689b8302",
+    "type": "single",
+    "stem": "服务器提供WEB服务，本地默认监听____端口。",
+    "options": {
+      "A": "8008",
+      "B": "8080",
+      "C": "8800",
+      "D": "80"
+    },
+    "conceptId": "ports",
+    "source": {
+      "date": "2022-05",
+      "number": "38",
+      "url": "https://www.ruankaoba.com/paper/paperId/865df990b9eb271cf9949561c58d19b7/chiefId/9352689b8302447f6632ef699394b0e0",
+      "choiceRef": "2022-05/38",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2022-05-key-0.txt",
+        "method": "题号与参考答案"
+      }
+    },
+    "group": "端口分类、复用分用与传输层协议",
+    "number": 20,
+    "explanationSupplement": "参考选项为「8080」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-9365749bbdbb",
+    "type": "single",
+    "stem": "对一个新的QoS通信流进行网络资源预约，以确保有足够的资源来保证所请求的QoS，该规则属于IntServ规定的4种用于提供QoS传输机制中的____规则。",
+    "options": {
+      "A": "准入控制",
+      "B": "路由选择算法",
+      "C": "排队规则",
+      "D": "丢弃策略"
+    },
+    "conceptId": "qos",
+    "source": {
+      "date": "2021-05",
+      "number": "33",
+      "url": "https://www.ruankaoba.com/paper/paperId/b47f9cf80bb236dddd457b09af75ef99/chiefId/9365749bbdbbe573bf8a6d0abd7ca56e",
+      "choiceRef": "2021-05/33",
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2021-05-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "QoS 分类标记、限速与排队",
+    "number": 21,
+    "explanationSupplement": "参考选项为「准入控制」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-19ea9ab91324",
+    "type": "single",
+    "stem": "若主机采用以太网接入Internet，TCP段格式中，数据字段最大长度为____字节。",
+    "options": {
+      "A": "20",
+      "B": "1460",
+      "C": "1500",
+      "D": "65535"
+    },
+    "conceptId": "tcp-header",
+    "source": {
+      "date": "2020-11",
+      "number": "24",
+      "url": "https://www.ruankaoba.com/paper/paperId/005d25b988db9e2fb739f129b04ed209/chiefId/19ea9ab91324653ab731b80c3c8ac88e",
+      "choiceRef": "2020-11/24",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2020-11-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "TCP 报文段首部",
+    "number": 22,
+    "explanationSupplement": "参考选项为「1460」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-c07097e90a49",
+    "type": "single",
+    "stem": "UDP头部的大小为____字节。",
+    "options": {
+      "A": "8",
+      "B": "16",
+      "C": "20",
+      "D": "32"
+    },
+    "conceptId": "udp-tcp",
+    "source": {
+      "date": "2020-11",
+      "number": "26",
+      "url": "https://www.ruankaoba.com/paper/paperId/005d25b988db9e2fb739f129b04ed209/chiefId/c07097e90a490a7b4623bb59f4978896",
+      "choiceRef": "2020-11/26",
+      "answerVerification": {
+        "answer": "A",
+        "doc": "按题面重算",
+        "method": "按概念独立核验"
+      }
+    },
+    "group": "UDP 和 TCP 的差异",
+    "number": 23,
+    "explanationSupplement": "UDP 首部包含四个 16 位字段，固定为 8 B。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-2947a3e93fe8",
+    "type": "single",
+    "stem": "TCP采用慢启动进行拥塞控制，若TCP在某轮拥塞窗口为8时出现拥塞，经过4个均成功收到应答，此时拥塞窗口为____。",
+    "options": {
+      "A": "5",
+      "B": "6",
+      "C": "7",
+      "D": "8"
+    },
+    "conceptId": "congestion",
+    "source": {
+      "date": "2019-11",
+      "number": "21",
+      "url": "https://www.ruankaoba.com/paper/paperId/bb1caddf5c330b7f749d5c1172c1e60f/chiefId/2947a3e93fe810b462766f18e0f67990",
+      "choiceRef": "2019-11/21",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2019-11-key-0.txt",
+        "method": "编号答案表"
+      }
+    },
+    "group": "TCP 拥塞控制",
+    "number": 24,
+    "explanationSupplement": "参考选项为「6」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-a92ca11f3b9c-20",
+    "type": "single",
+    "stem": "TCP使用3次握手协议建立连接，以防止〔本空〕；当请求方发出SYN连接请求后，等待对方回答〔其他空〕以建立正确的连接；当出现错误连接时，响应〔其他空〕。",
+    "options": {
+      "A": "出现半连接",
+      "B": "无法连接",
+      "C": "产生错误的连接",
+      "D": "连接失效"
+    },
+    "conceptId": "tcp-open",
+    "source": {
+      "date": "2018-11",
+      "number": "20-22",
+      "url": "https://www.ruankaoba.com/paper/paperId/06ec1c6e54cacf48884e0e08bf845779/chiefId/a92ca11f3b9cce617f536e656bce68bd",
+      "choiceRef": "2018-11/20",
+      "part": 20,
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2018-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "TCP 三次握手",
+    "number": 25,
+    "explanationSupplement": "参考选项为「产生错误的连接」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-a92ca11f3b9c-21",
+    "type": "single",
+    "stem": "TCP使用3次握手协议建立连接，以防止〔其他空〕；当请求方发出SYN连接请求后，等待对方回答〔本空〕以建立正确的连接；当出现错误连接时，响应〔其他空〕。",
+    "options": {
+      "A": "SYN,ACK",
+      "B": "FIN,ACK",
+      "C": "PSH,ACK",
+      "D": "RST,ACK"
+    },
+    "conceptId": "tcp-open",
+    "source": {
+      "date": "2018-11",
+      "number": "20-22",
+      "url": "https://www.ruankaoba.com/paper/paperId/06ec1c6e54cacf48884e0e08bf845779/chiefId/a92ca11f3b9cce617f536e656bce68bd",
+      "choiceRef": "2018-11/21",
+      "part": 21,
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2018-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "TCP 三次握手",
+    "number": 26,
+    "explanationSupplement": "参考选项为「SYN,ACK」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-a92ca11f3b9c-22",
+    "type": "single",
+    "stem": "TCP使用3次握手协议建立连接，以防止〔其他空〕；当请求方发出SYN连接请求后，等待对方回答〔其他空〕以建立正确的连接；当出现错误连接时，响应〔本空〕。",
+    "options": {
+      "A": "SYN,ACK",
+      "B": "FIN,ACK",
+      "C": "PSH,ACK",
+      "D": "RST,ACK"
+    },
+    "conceptId": "tcp-open",
+    "source": {
+      "date": "2018-11",
+      "number": "20-22",
+      "url": "https://www.ruankaoba.com/paper/paperId/06ec1c6e54cacf48884e0e08bf845779/chiefId/a92ca11f3b9cce617f536e656bce68bd",
+      "choiceRef": "2018-11/22",
+      "part": 22,
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2018-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "TCP 三次握手",
+    "number": 27,
+    "explanationSupplement": "参考选项为「RST,ACK」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-37929bbf950d",
+    "type": "single",
+    "stem": "TCP协议中，URG指针的作用是____。",
+    "options": {
+      "A": "表明TCP段中有带外数据",
+      "B": "表明数据需要紧急传送",
+      "C": "表明带外数据在TCP段中的位置",
+      "D": "表明TCP段的发送方式"
+    },
+    "conceptId": "tcp-header",
+    "source": {
+      "date": "2018-05",
+      "number": "20",
+      "url": "https://www.ruankaoba.com/paper/paperId/3ad2caf18050b5cbecf9bd95ad5e8099/chiefId/37929bbf950d77997fe9abd8d7d7d93d",
+      "choiceRef": "2018-05/20",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2018-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "TCP 报文段首部",
+    "number": 28,
+    "explanationSupplement": "参考选项为「表明数据需要紧急传送」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-82c9a819181d",
+    "type": "single",
+    "stem": "在TCP协议中，用于进行流量控制的字段为____。",
+    "options": {
+      "A": "端口号",
+      "B": "序列号",
+      "C": "应答编号",
+      "D": "窗口"
+    },
+    "conceptId": "flow-control",
+    "source": {
+      "date": "2018-05",
+      "number": "50",
+      "url": "https://www.ruankaoba.com/paper/paperId/3ad2caf18050b5cbecf9bd95ad5e8099/chiefId/82c9a819181d32f77a46de0d7426db5b",
+      "choiceRef": "2018-05/50",
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2018-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "TCP 接收窗口与流量控制",
+    "number": 29,
+    "explanationSupplement": "参考选项为「窗口」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-e57ce06db181",
+    "type": "single",
+    "stem": "以太网可以传送最大的TCP段为____字节。",
+    "options": {
+      "A": "1480",
+      "B": "1500",
+      "C": "1518",
+      "D": "2000"
+    },
+    "conceptId": "tcp-header",
+    "source": {
+      "date": "2017-11",
+      "number": "21",
+      "url": "https://www.ruankaoba.com/paper/paperId/aae1c0acc08b9273da6bba1b418cafe7/chiefId/e57ce06db181ae5e13de673dc573f9a7",
+      "choiceRef": "2017-11/21",
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2017-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "TCP 报文段首部",
+    "number": 30,
+    "explanationSupplement": "参考选项为「1480」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-cd6fc6ac7a97",
+    "type": "single",
+    "stem": "主机甲向主机乙发送了一个TCP连接建立请求，主机乙给主机甲的响应报文中，标志字段正确的是____。",
+    "options": {
+      "A": "SYN=1，ACK=1，FIN=0",
+      "B": "SYN=1，ACK=1，FIN=1",
+      "C": "SYN=0，ACK=1，FIN=0",
+      "D": "SYN=1，ACK=0，FIN=0"
+    },
+    "conceptId": "tcp-open",
+    "source": {
+      "date": "2017-11",
+      "number": "24",
+      "url": "https://www.ruankaoba.com/paper/paperId/aae1c0acc08b9273da6bba1b418cafe7/chiefId/cd6fc6ac7a9705a4cc8cf6cb5c6e41fc",
+      "choiceRef": "2017-11/24",
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2017-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "TCP 三次握手",
+    "number": 31,
+    "explanationSupplement": "参考选项为「SYN=1，ACK=1，FIN=0」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-9b5a23e8c59c",
+    "type": "single",
+    "stem": "RSVP协议通过____来预留资源。",
+    "options": {
+      "A": "发送方请求路由器",
+      "B": "接收方请求路由器",
+      "C": "发送方请求接收方",
+      "D": "接收方请求发送方"
+    },
+    "conceptId": "qos",
+    "source": {
+      "date": "2017-11",
+      "number": "27",
+      "url": "https://www.ruankaoba.com/paper/paperId/aae1c0acc08b9273da6bba1b418cafe7/chiefId/9b5a23e8c59c351875fea48864248ff1",
+      "choiceRef": "2017-11/27",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2017-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "QoS 分类标记、限速与排队",
+    "number": 32,
+    "explanationSupplement": "参考选项为「接收方请求路由器」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-9d7de0e81eaa",
+    "type": "single",
+    "stem": "下面的应用中，____基于UDP协议。",
+    "options": {
+      "A": "HTTP",
+      "B": "telnet",
+      "C": "RIP",
+      "D": "FTP"
+    },
+    "conceptId": "udp-tcp",
+    "source": {
+      "date": "2017-11",
+      "number": "38",
+      "url": "https://www.ruankaoba.com/paper/paperId/aae1c0acc08b9273da6bba1b418cafe7/chiefId/9d7de0e81eaa124e53076857bd667395",
+      "choiceRef": "2017-11/38",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2017-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "UDP 和 TCP 的差异",
+    "number": 33,
+    "explanationSupplement": "参考选项为「RIP」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-3d46f19757cd-22",
+    "type": "single",
+    "stem": "主机甲向主机乙发送一个TCP报文段，SYN字段为“1”，序列号字段的值为2000，若主机乙同意建立连接，则发送给主机甲的报文段可能为〔本空〕，若主机乙不同意建立连接，则〔其他空〕字段置“1”。",
+    "options": {
+      "A": "（SYN=1，ACK=1，seq=2001 ack=2001）",
+      "B": "（SYN=1，ACK=O，seq=2000 ack=2000）",
+      "C": "（SYN=l，ÁCK=O，seq=2001 ack=2001）",
+      "D": "（SYN=O，ACK=1，seq=2000 ack=2000）"
+    },
+    "conceptId": "tcp-open",
+    "source": {
+      "date": "2017-05",
+      "number": "22-23",
+      "url": "https://www.ruankaoba.com/paper/paperId/2b906e76391a7d7bd05df9af6a5b2337/chiefId/3d46f19757cd9458b2ab7f7f51ab8608",
+      "choiceRef": "2017-05/22",
+      "part": 22,
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2017-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "TCP 三次握手",
+    "number": 34,
+    "explanationSupplement": "参考选项为「（SYN=1，ACK=1，seq=2001 ack=2001）」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-3d46f19757cd-23",
+    "type": "single",
+    "stem": "主机甲向主机乙发送一个TCP报文段，SYN字段为“1”，序列号字段的值为2000，若主机乙同意建立连接，则发送给主机甲的报文段可能为〔其他空〕，若主机乙不同意建立连接，则〔本空〕字段置“1”。",
+    "options": {
+      "A": "URG",
+      "B": "RST",
+      "C": "PSH",
+      "D": "FIN"
+    },
+    "conceptId": "tcp-header",
+    "source": {
+      "date": "2017-05",
+      "number": "22-23",
+      "url": "https://www.ruankaoba.com/paper/paperId/2b906e76391a7d7bd05df9af6a5b2337/chiefId/3d46f19757cd9458b2ab7f7f51ab8608",
+      "choiceRef": "2017-05/23",
+      "part": 23,
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2017-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "TCP 报文段首部",
+    "number": 35,
+    "explanationSupplement": "参考选项为「FIN」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-05d72c0dd51a",
+    "type": "single",
+    "stem": "在Windows操作系统中，远程桌面使用的默认端口是____。",
+    "options": {
+      "A": "80",
+      "B": "3389",
+      "C": "8080",
+      "D": "1024"
+    },
+    "conceptId": "ports",
+    "source": {
+      "date": "2017-05",
+      "number": "35",
+      "url": "https://www.ruankaoba.com/paper/paperId/2b906e76391a7d7bd05df9af6a5b2337/chiefId/05d72c0dd51acd06cc778f37b84d3257",
+      "choiceRef": "2017-05/35",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2017-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "端口分类、复用分用与传输层协议",
+    "number": 36,
+    "explanationSupplement": "参考选项为「3389」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-e0739b8180ec-71",
+    "type": "single",
+    "stem": "If two communicating entities are in different hosts connected by a network，there is a risk that PDUs will not arrive in the order in which they were sent，because they may traverse〔本空〕paths through the network. If each PDUs is given a unique number，and numbers are assigned〔其他空〕，then it is a logically simple task for the receiving entity to reorder〔其他空〕PDUs on the basis of sequence number.A problem with this scheme is that，with a〔其他空〕sequence number field，sequence number will repeat.Evidently，the maximum sequence number must be〔其他空〕than the maximum number of PDUs that could be outstanding at any time.",
+    "options": {
+      "A": "same",
+      "B": "different",
+      "C": "single",
+      "D": "unique"
+    },
+    "conceptId": "tcp-reliability",
+    "source": {
+      "date": "2017-05",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/2b906e76391a7d7bd05df9af6a5b2337/chiefId/e0739b8180eccae080489bec6a55a526",
+      "choiceRef": "2017-05/71",
+      "part": 71,
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2017-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "TCP 序号、累计确认与重传",
+    "number": 37,
+    "explanationSupplement": "参考选项为「different」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-e0739b8180ec-72",
+    "type": "single",
+    "stem": "If two communicating entities are in different hosts connected by a network，there is a risk that PDUs will not arrive in the order in which they were sent，because they may traverse〔其他空〕paths through the network. If each PDUs is given a unique number，and numbers are assigned〔本空〕，then it is a logically simple task for the receiving entity to reorder〔其他空〕PDUs on the basis of sequence number.A problem with this scheme is that，with a〔其他空〕sequence number field，sequence number will repeat.Evidently，the maximum sequence number must be〔其他空〕than the maximum number of PDUs that could be outstanding at any time.",
+    "options": {
+      "A": "randomly",
+      "B": "equally",
+      "C": "uniformly",
+      "D": "sequentially"
+    },
+    "conceptId": "tcp-reliability",
+    "source": {
+      "date": "2017-05",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/2b906e76391a7d7bd05df9af6a5b2337/chiefId/e0739b8180eccae080489bec6a55a526",
+      "choiceRef": "2017-05/72",
+      "part": 72,
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2017-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "TCP 序号、累计确认与重传",
+    "number": 38,
+    "explanationSupplement": "参考选项为「sequentially」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-e0739b8180ec-73",
+    "type": "single",
+    "stem": "If two communicating entities are in different hosts connected by a network，there is a risk that PDUs will not arrive in the order in which they were sent，because they may traverse〔其他空〕paths through the network. If each PDUs is given a unique number，and numbers are assigned〔其他空〕，then it is a logically simple task for the receiving entity to reorder〔本空〕PDUs on the basis of sequence number.A problem with this scheme is that，with a〔其他空〕sequence number field，sequence number will repeat.Evidently，the maximum sequence number must be〔其他空〕than the maximum number of PDUs that could be outstanding at any time.",
+    "options": {
+      "A": "received",
+      "B": "sent",
+      "C": "transmitting",
+      "D": "forwarding"
+    },
+    "conceptId": "tcp-reliability",
+    "source": {
+      "date": "2017-05",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/2b906e76391a7d7bd05df9af6a5b2337/chiefId/e0739b8180eccae080489bec6a55a526",
+      "choiceRef": "2017-05/73",
+      "part": 73,
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2017-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "TCP 序号、累计确认与重传",
+    "number": 39,
+    "explanationSupplement": "参考选项为「received」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-e0739b8180ec-74",
+    "type": "single",
+    "stem": "If two communicating entities are in different hosts connected by a network，there is a risk that PDUs will not arrive in the order in which they were sent，because they may traverse〔其他空〕paths through the network. If each PDUs is given a unique number，and numbers are assigned〔其他空〕，then it is a logically simple task for the receiving entity to reorder〔其他空〕PDUs on the basis of sequence number.A problem with this scheme is that，with a〔本空〕sequence number field，sequence number will repeat.Evidently，the maximum sequence number must be〔其他空〕than the maximum number of PDUs that could be outstanding at any time.",
+    "options": {
+      "A": "various",
+      "B": "diverse",
+      "C": "finite",
+      "D": "infinite"
+    },
+    "conceptId": "tcp-reliability",
+    "source": {
+      "date": "2017-05",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/2b906e76391a7d7bd05df9af6a5b2337/chiefId/e0739b8180eccae080489bec6a55a526",
+      "choiceRef": "2017-05/74",
+      "part": 74,
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2017-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "TCP 序号、累计确认与重传",
+    "number": 40,
+    "explanationSupplement": "参考选项为「finite」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-e0739b8180ec-75",
+    "type": "single",
+    "stem": "If two communicating entities are in different hosts connected by a network，there is a risk that PDUs will not arrive in the order in which they were sent，because they may traverse〔其他空〕paths through the network. If each PDUs is given a unique number，and numbers are assigned〔其他空〕，then it is a logically simple task for the receiving entity to reorder〔其他空〕PDUs on the basis of sequence number.A problem with this scheme is that，with a〔其他空〕sequence number field，sequence number will repeat.Evidently，the maximum sequence number must be〔本空〕than the maximum number of PDUs that could be outstanding at any time.",
+    "options": {
+      "A": "smaller",
+      "B": "greater",
+      "C": "less",
+      "D": "more"
+    },
+    "conceptId": "tcp-reliability",
+    "source": {
+      "date": "2017-05",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/2b906e76391a7d7bd05df9af6a5b2337/chiefId/e0739b8180eccae080489bec6a55a526",
+      "choiceRef": "2017-05/75",
+      "part": 75,
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2017-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "TCP 序号、累计确认与重传",
+    "number": 41,
+    "explanationSupplement": "参考选项为「greater」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-87d2a62598d3",
+    "type": "single",
+    "stem": "下面的应用层协议中通过UDP传送的是____。",
+    "options": {
+      "A": "SMTP",
+      "B": "TFTP",
+      "C": "POP3",
+      "D": "HTTP"
+    },
+    "conceptId": "udp-tcp",
+    "source": {
+      "date": "2016-11",
+      "number": "21",
+      "url": "https://www.ruankaoba.com/paper/paperId/8d9aa1dc53dd876d271892d5cad59abb/chiefId/87d2a62598d3baae6d7e780287ffc9fc",
+      "choiceRef": "2016-11/21",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2016-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "UDP 和 TCP 的差异",
+    "number": 42,
+    "explanationSupplement": "参考选项为「TFTP」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-d18bb6676e6e",
+    "type": "single",
+    "stem": "在建立TCP连接过程中，出现错误连接时，____标志字段置“1”。",
+    "options": {
+      "A": "SYN",
+      "B": "RST",
+      "C": "FIN",
+      "D": "ACK"
+    },
+    "conceptId": "tcp-open",
+    "source": {
+      "date": "2016-11",
+      "number": "35",
+      "url": "https://www.ruankaoba.com/paper/paperId/8d9aa1dc53dd876d271892d5cad59abb/chiefId/d18bb6676e6e350eb43fa298dbebd5f1",
+      "choiceRef": "2016-11/35",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2016-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "TCP 三次握手",
+    "number": 43,
+    "explanationSupplement": "参考选项为「RST」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-4b731bc6408c",
+    "type": "single",
+    "stem": "要在一台主机上建立多个独立域名的站点，下面的方法中____是错误的。",
+    "options": {
+      "A": "为计算机安装多块网卡",
+      "B": "使用不同的主机头名",
+      "C": "使用虚拟目录",
+      "D": "使用不同的端口号"
+    },
+    "conceptId": "ports",
+    "source": {
+      "date": "2016-11",
+      "number": "42",
+      "url": "https://www.ruankaoba.com/paper/paperId/8d9aa1dc53dd876d271892d5cad59abb/chiefId/4b731bc6408c6f64cca0fa2720f3dae2",
+      "choiceRef": "2016-11/42",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2016-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "端口分类、复用分用与传输层协议",
+    "number": 44,
+    "explanationSupplement": "参考选项为「使用虚拟目录」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-05ff0da6f90f",
+    "type": "single",
+    "stem": "资源预约协议（RSVP）用在IETF定义的集成服务（IntServ）中建立端到端的QoS保障机制。下面关于RSVP进行资源预约过程的叙述中，正确的是____。",
+    "options": {
+      "A": "从目标到源单向预约",
+      "B": "从源到目标单向预约",
+      "C": "只适用于点到点的通信环境",
+      "D": "只适用于点到多点的通信环境"
+    },
+    "conceptId": "qos",
+    "source": {
+      "date": "2016-05",
+      "number": "21",
+      "url": "https://www.ruankaoba.com/paper/paperId/2163ec1639f979d14d51902ac328c7d3/chiefId/05ff0da6f90fd2e3d77bfde6a6c7ca59",
+      "choiceRef": "2016-05/21",
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2016-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "QoS 分类标记、限速与排队",
+    "number": 45,
+    "explanationSupplement": "参考选项为「从目标到源单向预约」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-5d37599f9794-20",
+    "type": "single",
+    "stem": "下图中主机A和主机B通过三次握手建立TCP连接，图中（1）处的状态是〔本空〕，图（2）处的数字是〔其他空〕。",
+    "options": {
+      "A": "SYN received",
+      "B": "Established",
+      "C": "Listen",
+      "D": "FIN wait"
+    },
+    "conceptId": "tcp-open",
+    "source": {
+      "date": "2015-11",
+      "number": "20-21",
+      "url": "https://www.ruankaoba.com/paper/paperId/54b615b0c72b53d6e05a56eab0fc34ce/chiefId/5d37599f9794b6a0ea09d208521d6440",
+      "choiceRef": "2015-11/20",
+      "part": 20,
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2015-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "TCP 三次握手",
+    "number": 46,
+    "explanationSupplement": "参考选项为「SYN received」。作答时结合本题条件核对该选项。",
+    "figure": {
+      "asset": "assets/network/practice-2d51fe6ad9252b9a.svg",
+      "alt": "题干所需的题目配图"
+    },
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-5d37599f9794-21",
+    "type": "single",
+    "stem": "下图中主机A和主机B通过三次握手建立TCP连接，图中（1）处的状态是〔其他空〕，图（2）处的数字是〔本空〕。",
+    "options": {
+      "A": "100",
+      "B": "101",
+      "C": "300",
+      "D": "301"
+    },
+    "conceptId": "tcp-open",
+    "source": {
+      "date": "2015-11",
+      "number": "20-21",
+      "url": "https://www.ruankaoba.com/paper/paperId/54b615b0c72b53d6e05a56eab0fc34ce/chiefId/5d37599f9794b6a0ea09d208521d6440",
+      "choiceRef": "2015-11/21",
+      "part": 21,
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2015-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "TCP 三次握手",
+    "number": 47,
+    "explanationSupplement": "参考选项为「101」。作答时结合本题条件核对该选项。",
+    "figure": {
+      "asset": "assets/network/practice-2d51fe6ad9252b9a.svg",
+      "alt": "题干所需的题目配图"
+    },
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-a4a70163d698",
+    "type": "single",
+    "stem": "TCP使用的流量控制协议是____。",
+    "options": {
+      "A": "固定大小的滑动窗口协议",
+      "B": "可变大小的滑动窗口协议",
+      "C": "后退N帧ARQ协议",
+      "D": "停等协议"
+    },
+    "conceptId": "flow-control",
+    "source": {
+      "date": "2015-11",
+      "number": "22",
+      "url": "https://www.ruankaoba.com/paper/paperId/54b615b0c72b53d6e05a56eab0fc34ce/chiefId/a4a70163d69866affc3e5c7fbc2c5fa3",
+      "choiceRef": "2015-11/22",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2015-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "TCP 接收窗口与流量控制",
+    "number": 48,
+    "explanationSupplement": "参考选项为「可变大小的滑动窗口协议」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-81839a2e4873",
+    "type": "single",
+    "stem": "如果发现网络的数据传输很慢，服务质量也达不到要求，应该首先检查哪一个协议层工作情况？____。",
+    "options": {
+      "A": "物理层",
+      "B": "会话层",
+      "C": "网络层",
+      "D": "传输层"
+    },
+    "conceptId": "qos",
+    "source": {
+      "date": "2015-05",
+      "number": "70",
+      "url": "https://www.ruankaoba.com/paper/paperId/3383668b566cb281d72aa3c74409fd3e/chiefId/81839a2e487315fee95873faba444453",
+      "choiceRef": "2015-05/70",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2015-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "QoS 分类标记、限速与排队",
+    "number": 49,
+    "explanationSupplement": "参考选项为「网络层」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-b65da8a10afd-28",
+    "type": "single",
+    "stem": "浏览器尝试建立 TCP 连接，但服务器端口未监听，抓包看到对 SYN 的响应设置了 RST。该报文的作用是什么？",
+    "options": {
+      "A": "TCP错误连接响应报文",
+      "B": "TCP连接建立请求报文",
+      "C": "TCP连接建立响应报文",
+      "D": "URGENT紧急报文"
+    },
+    "conceptId": "tcp-open",
+    "source": {
+      "date": "2014-11",
+      "number": "28-29",
+      "url": "https://www.ruankaoba.com/paper/paperId/33fc7651b1f2b1df08e638a30d17f38a/chiefId/b65da8a10afde5fd912244115455f208",
+      "choiceRef": "2014-11/28",
+      "part": 28,
+      "answerVerification": {
+        "answer": "A",
+        "doc": "按题面重算",
+        "method": "按概念独立核验"
+      }
+    },
+    "group": "TCP 三次握手",
+    "number": 50,
+    "explanationSupplement": "参考选项为「TCP错误连接响应报文」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-f7aa3c9076c6",
+    "type": "single",
+    "stem": "如果一个TCP连接处于established状态，这是表示____。",
+    "options": {
+      "A": "已经发出了连接请求",
+      "B": "连接已经建立",
+      "C": "处于连接监听状态",
+      "D": "等待对方的释放连接响应"
+    },
+    "conceptId": "tcp-open",
+    "source": {
+      "date": "2014-11",
+      "number": "61",
+      "url": "https://www.ruankaoba.com/paper/paperId/33fc7651b1f2b1df08e638a30d17f38a/chiefId/f7aa3c9076c6e16c0f1427b1b463a213",
+      "choiceRef": "2014-11/61",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2014-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "TCP 三次握手",
+    "number": 51,
+    "explanationSupplement": "参考选项为「连接已经建立」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-cf6346f60abd",
+    "type": "single",
+    "stem": "下面哪个字段包含在TCP头部和UDP头部？____。",
+    "options": {
+      "A": "发送顺序号",
+      "B": "窗口",
+      "C": "源端口",
+      "D": "紧急指针"
+    },
+    "conceptId": "udp-tcp",
+    "source": {
+      "date": "2013-11",
+      "number": "16",
+      "url": "https://www.ruankaoba.com/paper/paperId/1f6d9b851d4f8083bad82c004ea8e471/chiefId/cf6346f60abd8def4ebeeb1260894e6f",
+      "choiceRef": "2013-11/16",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2013-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "UDP 和 TCP 的差异",
+    "number": 52,
+    "explanationSupplement": "参考选项为「源端口」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-714fd60b1d63-18",
+    "type": "single",
+    "stem": "下面的选项中，与服务质量管理有关的协议是〔其他空〕，这种协议的主要特点是〔本空〕。",
+    "options": {
+      "A": "由接收方向路由器预约资源",
+      "B": "由发送方向接收方预约资源",
+      "C": "由发送方向路由器预约资源",
+      "D": "由接收方向发送方预约资源"
+    },
+    "conceptId": "qos",
+    "source": {
+      "date": "2013-11",
+      "number": "17-18",
+      "url": "https://www.ruankaoba.com/paper/paperId/1f6d9b851d4f8083bad82c004ea8e471/chiefId/714fd60b1d63e2174293c316ddf3cabb",
+      "choiceRef": "2013-11/18",
+      "part": 18,
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2013-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "QoS 分类标记、限速与排队",
+    "number": 53,
+    "explanationSupplement": "参考选项为「由接收方向路由器预约资源」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-2f3eb00e2ce4-29",
+    "type": "single",
+    "stem": "下图中第23条记录是某客户机收到的TCP报文，从结果中可以看出该客户机的ip地址为〔本空〕，该TCP报文是〔其他空〕。",
+    "options": {
+      "A": "218.30.66.266",
+      "B": "219.245.67.39",
+      "C": "219.245.67.185",
+      "D": "219.245.67.193"
+    },
+    "conceptId": "tcp-open",
+    "source": {
+      "date": "2013-11",
+      "number": "29-30",
+      "url": "https://www.ruankaoba.com/paper/paperId/1f6d9b851d4f8083bad82c004ea8e471/chiefId/2f3eb00e2ce44f5f4b44de299e9edf88",
+      "choiceRef": "2013-11/29",
+      "part": 29,
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2013-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "TCP 三次握手",
+    "number": 54,
+    "explanationSupplement": "参考选项为「219.245.67.39」。作答时结合本题条件核对该选项。",
+    "figure": {
+      "asset": "assets/network/practice-e48c675645bfe131.svg",
+      "alt": "题干所需的题目配图"
+    },
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-2f3eb00e2ce4-30",
+    "type": "single",
+    "stem": "下图中第23条记录是某客户机收到的TCP报文，从结果中可以看出该客户机的ip地址为〔其他空〕，该TCP报文是〔本空〕。",
+    "options": {
+      "A": "连接建立请求报文",
+      "B": "错误复位报文",
+      "C": "连接建立响应报文",
+      "D": "连接断开响应报文"
+    },
+    "conceptId": "tcp-open",
+    "source": {
+      "date": "2013-11",
+      "number": "29-30",
+      "url": "https://www.ruankaoba.com/paper/paperId/1f6d9b851d4f8083bad82c004ea8e471/chiefId/2f3eb00e2ce44f5f4b44de299e9edf88",
+      "choiceRef": "2013-11/30",
+      "part": 30,
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2013-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "TCP 三次握手",
+    "number": 55,
+    "explanationSupplement": "参考选项为「连接断开响应报文」。作答时结合本题条件核对该选项。",
+    "figure": {
+      "asset": "assets/network/practice-e48c675645bfe131.svg",
+      "alt": "题干所需的题目配图"
+    },
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-6163cbfb4693",
+    "type": "single",
+    "stem": "下列网络攻击行为中，属于Dos攻击的是____。",
+    "options": {
+      "A": "特洛伊木马攻击",
+      "B": "syn flooding攻击",
+      "C": "端口欺骗攻击",
+      "D": "ip欺骗攻击"
+    },
+    "conceptId": "tcp-open",
+    "source": {
+      "date": "2013-11",
+      "number": "42",
+      "url": "https://www.ruankaoba.com/paper/paperId/1f6d9b851d4f8083bad82c004ea8e471/chiefId/6163cbfb469300b3ea906546874e6b4c",
+      "choiceRef": "2013-11/42",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2013-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "TCP 三次握手",
+    "number": 56,
+    "explanationSupplement": "参考选项为「syn flooding攻击」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-f66f5f7afa54-63",
+    "type": "single",
+    "stem": "TCP协议使用〔本空〕次握手过程建立连接，这中方法可以防止〔其他空〕，TCP使用的流量控制协议是〔其他空〕。",
+    "options": {
+      "A": "一",
+      "B": "二",
+      "C": "三",
+      "D": "四"
+    },
+    "conceptId": "tcp-open",
+    "source": {
+      "date": "2013-11",
+      "number": "63-65",
+      "url": "https://www.ruankaoba.com/paper/paperId/1f6d9b851d4f8083bad82c004ea8e471/chiefId/f66f5f7afa543857b3dd98c049007c19",
+      "choiceRef": "2013-11/63",
+      "part": 63,
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2013-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "TCP 三次握手",
+    "number": 57,
+    "explanationSupplement": "参考选项为「三」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-f66f5f7afa54-64",
+    "type": "single",
+    "stem": "TCP协议使用〔其他空〕次握手过程建立连接，这中方法可以防止〔本空〕，TCP使用的流量控制协议是〔其他空〕。",
+    "options": {
+      "A": "出现半连接",
+      "B": "出现错误连接",
+      "C": "假冒的连接",
+      "D": "无法连接"
+    },
+    "conceptId": "tcp-open",
+    "source": {
+      "date": "2013-11",
+      "number": "63-65",
+      "url": "https://www.ruankaoba.com/paper/paperId/1f6d9b851d4f8083bad82c004ea8e471/chiefId/f66f5f7afa543857b3dd98c049007c19",
+      "choiceRef": "2013-11/64",
+      "part": 64,
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2013-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "TCP 三次握手",
+    "number": 58,
+    "explanationSupplement": "参考选项为「出现错误连接」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-f66f5f7afa54-65",
+    "type": "single",
+    "stem": "TCP协议使用〔其他空〕次握手过程建立连接，这中方法可以防止〔其他空〕，TCP使用的流量控制协议是〔本空〕。",
+    "options": {
+      "A": "固定大小的滑动窗口协议",
+      "B": "可变大小的滑动窗口协议",
+      "C": "后退n帧arq协议",
+      "D": "选择性重发arq协议"
+    },
+    "conceptId": "tcp-open",
+    "source": {
+      "date": "2013-11",
+      "number": "63-65",
+      "url": "https://www.ruankaoba.com/paper/paperId/1f6d9b851d4f8083bad82c004ea8e471/chiefId/f66f5f7afa543857b3dd98c049007c19",
+      "choiceRef": "2013-11/65",
+      "part": 65,
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2013-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "TCP 三次握手",
+    "number": 59,
+    "explanationSupplement": "参考选项为「可变大小的滑动窗口协议」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-d2d7430f6282-71",
+    "type": "single",
+    "stem": "thede facto standard application program interface （api） for TCP/ip applicationsis the“sockets”interface. although this api was developed for 〔本空〕 in the early 1960s it has also beenimplementedon a widevariety of no-unix systems. TCP/ip 〔其他空〕 writtenusing the sockets api have in the pastenjoyeda high degree of portability andwe would like the same〔其他空〕 with IPv6applications. but changesarerequiredto the sockets api to support IPv6 andthis memo describes these changes. these include a new socketaddress structureto carry IPv6 〔其他空〕 ，new address conversion functions，and some new socket options.theseextensions are designed to provide access tothe basic IPv6 features requited by TCP and UDP applications，includingmulticasting， while introducing a minimums of change into the system and providingcomplete〔其他空〕for existing IPv4 applications.",
+    "options": {
+      "A": "Windows",
+      "B": "Linux",
+      "C": "unix",
+      "D": "Dos"
+    },
+    "conceptId": "transport",
+    "source": {
+      "date": "2013-11",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/1f6d9b851d4f8083bad82c004ea8e471/chiefId/d2d7430f6282159d71a80af22c5173a0",
+      "choiceRef": "2013-11/71",
+      "part": 71,
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2013-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "传输层的进程间通信",
+    "number": 60,
+    "explanationSupplement": "参考选项为「unix」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-d2d7430f6282-72",
+    "type": "single",
+    "stem": "thede facto standard application program interface （api） for TCP/ip applicationsis the“sockets”interface. although this api was developed for 〔其他空〕 in the early 1960s it has also beenimplementedon a widevariety of no-unix systems. TCP/ip 〔本空〕 writtenusing the sockets api have in the pastenjoyeda high degree of portability andwe would like the same〔其他空〕 with IPv6applications. but changesarerequiredto the sockets api to support IPv6 andthis memo describes these changes. these include a new socketaddress structureto carry IPv6 〔其他空〕 ，new address conversion functions，and some new socket options.theseextensions are designed to provide access tothe basic IPv6 features requited by TCP and UDP applications，includingmulticasting， while introducing a minimums of change into the system and providingcomplete〔其他空〕for existing IPv4 applications.",
+    "options": {
+      "A": "applications",
+      "B": "networks",
+      "C": "protocols",
+      "D": "systems"
+    },
+    "conceptId": "transport",
+    "source": {
+      "date": "2013-11",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/1f6d9b851d4f8083bad82c004ea8e471/chiefId/d2d7430f6282159d71a80af22c5173a0",
+      "choiceRef": "2013-11/72",
+      "part": 72,
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2013-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "传输层的进程间通信",
+    "number": 61,
+    "explanationSupplement": "参考选项为「applications」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-d2d7430f6282-73",
+    "type": "single",
+    "stem": "thede facto standard application program interface （api） for TCP/ip applicationsis the“sockets”interface. although this api was developed for 〔其他空〕 in the early 1960s it has also beenimplementedon a widevariety of no-unix systems. TCP/ip 〔其他空〕 writtenusing the sockets api have in the pastenjoyeda high degree of portability andwe would like the same〔本空〕 with IPv6applications. but changesarerequiredto the sockets api to support IPv6 andthis memo describes these changes. these include a new socketaddress structureto carry IPv6 〔其他空〕 ，new address conversion functions，and some new socket options.theseextensions are designed to provide access tothe basic IPv6 features requited by TCP and UDP applications，includingmulticasting， while introducing a minimums of change into the system and providingcomplete〔其他空〕for existing IPv4 applications.",
+    "options": {
+      "A": "portability",
+      "B": "availability",
+      "C": "calability",
+      "D": "reliability"
+    },
+    "conceptId": "transport",
+    "source": {
+      "date": "2013-11",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/1f6d9b851d4f8083bad82c004ea8e471/chiefId/d2d7430f6282159d71a80af22c5173a0",
+      "choiceRef": "2013-11/73",
+      "part": 73,
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2013-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "传输层的进程间通信",
+    "number": 62,
+    "explanationSupplement": "参考选项为「portability」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-d2d7430f6282-74",
+    "type": "single",
+    "stem": "thede facto standard application program interface （api） for TCP/ip applicationsis the“sockets”interface. although this api was developed for 〔其他空〕 in the early 1960s it has also beenimplementedon a widevariety of no-unix systems. TCP/ip 〔其他空〕 writtenusing the sockets api have in the pastenjoyeda high degree of portability andwe would like the same〔其他空〕 with IPv6applications. but changesarerequiredto the sockets api to support IPv6 andthis memo describes these changes. these include a new socketaddress structureto carry IPv6 〔本空〕 ，new address conversion functions，and some new socket options.theseextensions are designed to provide access tothe basic IPv6 features requited by TCP and UDP applications，includingmulticasting， while introducing a minimums of change into the system and providingcomplete〔其他空〕for existing IPv4 applications.",
+    "options": {
+      "A": "connections",
+      "B": "protocols",
+      "C": "networks",
+      "D": "address"
+    },
+    "conceptId": "transport",
+    "source": {
+      "date": "2013-11",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/1f6d9b851d4f8083bad82c004ea8e471/chiefId/d2d7430f6282159d71a80af22c5173a0",
+      "choiceRef": "2013-11/74",
+      "part": 74,
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2013-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "传输层的进程间通信",
+    "number": 63,
+    "explanationSupplement": "参考选项为「address」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-d2d7430f6282-75",
+    "type": "single",
+    "stem": "thede facto standard application program interface （api） for TCP/ip applicationsis the“sockets”interface. although this api was developed for 〔其他空〕 in the early 1960s it has also beenimplementedon a widevariety of no-unix systems. TCP/ip 〔其他空〕 writtenusing the sockets api have in the pastenjoyeda high degree of portability andwe would like the same〔其他空〕 with IPv6applications. but changesarerequiredto the sockets api to support IPv6 andthis memo describes these changes. these include a new socketaddress structureto carry IPv6 〔其他空〕 ，new address conversion functions，and some new socket options.theseextensions are designed to provide access tothe basic IPv6 features requited by TCP and UDP applications，includingmulticasting， while introducing a minimums of change into the system and providingcomplete〔本空〕for existing IPv4 applications.",
+    "options": {
+      "A": "availability",
+      "B": "compatibility",
+      "C": "capability",
+      "D": "reliability"
+    },
+    "conceptId": "transport",
+    "source": {
+      "date": "2013-11",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/1f6d9b851d4f8083bad82c004ea8e471/chiefId/d2d7430f6282159d71a80af22c5173a0",
+      "choiceRef": "2013-11/75",
+      "part": 75,
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2013-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "传输层的进程间通信",
+    "number": 64,
+    "explanationSupplement": "参考选项为「compatibility」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-4c0f39a81a0b",
+    "type": "single",
+    "stem": "下面____字段的信息出现在TCP头部而不出现在UDP头部。",
+    "options": {
+      "A": "目标端口号",
+      "B": "顺序号",
+      "C": "源端口号",
+      "D": "校验和"
+    },
+    "conceptId": "udp-tcp",
+    "source": {
+      "date": "2012-11",
+      "number": "60",
+      "url": "https://www.ruankaoba.com/paper/paperId/d781c7c9083f7d2ae766780755d9ecf0/chiefId/4c0f39a81a0b00256154ce1875fc4433",
+      "choiceRef": "2012-11/60",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2012-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "UDP 和 TCP 的差异",
+    "number": 65,
+    "explanationSupplement": "参考选项为「顺序号」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-a0bca946bcc1",
+    "type": "single",
+    "stem": "当一个TCP连接处于____状态时等待应用程序关闭端口。",
+    "options": {
+      "A": "closed",
+      "B": "established",
+      "C": "close-wait",
+      "D": "last-ack"
+    },
+    "conceptId": "tcp-close",
+    "source": {
+      "date": "2012-11",
+      "number": "61",
+      "url": "https://www.ruankaoba.com/paper/paperId/d781c7c9083f7d2ae766780755d9ecf0/chiefId/a0bca946bcc11dc77eb37982119387a1",
+      "choiceRef": "2012-11/61",
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2012-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "TCP 半关闭与连接释放",
+    "number": 66,
+    "explanationSupplement": "参考选项为「close-wait」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-8dd6b850d64f-26",
+    "type": "single",
+    "stem": "TCP协议使用〔本空〕次握手机制建立连接，当请求方发出syn连接请求后，等待对方回答〔其他空〕，这样可以防止建立错误的连接。",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+    },
+    "conceptId": "tcp-open",
+    "source": {
+      "date": "2012-05",
+      "number": "26-27",
+      "url": "https://www.ruankaoba.com/paper/paperId/8bd0ad5e1dd5f76ce3a41700e3170140/chiefId/8dd6b850d64f790a0b95fe1a6e2d632c",
+      "choiceRef": "2012-05/26",
+      "part": 26,
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2012-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "TCP 三次握手",
+    "number": 67,
+    "explanationSupplement": "参考选项为「3」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-8dd6b850d64f-27",
+    "type": "single",
+    "stem": "TCP协议使用〔其他空〕次握手机制建立连接，当请求方发出syn连接请求后，等待对方回答〔本空〕，这样可以防止建立错误的连接。",
+    "options": {
+      "A": "syn,ack",
+      "B": "fin,ack",
+      "C": "psh,ack",
+      "D": "rst,ack"
+    },
+    "conceptId": "tcp-open",
+    "source": {
+      "date": "2012-05",
+      "number": "26-27",
+      "url": "https://www.ruankaoba.com/paper/paperId/8bd0ad5e1dd5f76ce3a41700e3170140/chiefId/8dd6b850d64f790a0b95fe1a6e2d632c",
+      "choiceRef": "2012-05/27",
+      "part": 27,
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2012-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "TCP 三次握手",
+    "number": 68,
+    "explanationSupplement": "参考选项为「syn,ack」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-0e9f9841e05c-71",
+    "type": "single",
+    "stem": "the TCP protocolis a 〔本空〕 layer protocol. each connection connects two TCPs thatmaybejustone physical network apart or located on opposite sides ofthe globe. in other words， eachconnectioncreates a 〔其他空〕 witha length that may be totally different from another path created byanotherconnection. this means that TCP cannot use the same retransmission time for all connections.selectingafixed retransnussion time for all connections can result in serious consequences. iftheretransmission time does not allow enough time for a 〔其他空〕 to reach the destination and an acknowledgmentto reach the source， it can result in retransmission of segments that are still on the way.conversely，if the retransnussion time is longer than necessary for a short path， it may result indelayforthe application programs.even for one single connection， the retransmission time should notbefixed.aconnection may be able to send segments and receive 〔其他空〕faster during nontraffic periodthanduringcongested periods. TCP uses the dynamic retransmission time，a transmission time is differentfor each connection and which may be changed during the same connection. retransmission timecanbemade〔其他空〕 by basing it on the round-trip time （rtt）. several formulas are used for thispurpose.",
+    "options": {
+      "A": "physical",
+      "B": "network",
+      "C": "transport",
+      "D": "application"
+    },
+    "conceptId": "transport",
+    "source": {
+      "date": "2012-05",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/8bd0ad5e1dd5f76ce3a41700e3170140/chiefId/0e9f9841e05c69182e29f33010c53680",
+      "choiceRef": "2012-05/71",
+      "part": 71,
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2012-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "传输层的进程间通信",
+    "number": 69,
+    "explanationSupplement": "参考选项为「transport」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-0e9f9841e05c-72",
+    "type": "single",
+    "stem": "the TCP protocolis a 〔其他空〕 layer protocol. each connection connects two TCPs thatmaybejustone physical network apart or located on opposite sides ofthe globe. in other words， eachconnectioncreates a 〔本空〕 witha length that may be totally different from another path created byanotherconnection. this means that TCP cannot use the same retransmission time for all connections.selectingafixed retransnussion time for all connections can result in serious consequences. iftheretransmission time does not allow enough time for a 〔其他空〕 to reach the destination and an acknowledgmentto reach the source， it can result in retransmission of segments that are still on the way.conversely，if the retransnussion time is longer than necessary for a short path， it may result indelayforthe application programs.even for one single connection， the retransmission time should notbefixed.aconnection may be able to send segments and receive 〔其他空〕faster during nontraffic periodthanduringcongested periods. TCP uses the dynamic retransmission time，a transmission time is differentfor each connection and which may be changed during the same connection. retransmission timecanbemade〔其他空〕 by basing it on the round-trip time （rtt）. several formulas are used for thispurpose.",
+    "options": {
+      "A": "path",
+      "B": "window",
+      "C": "response",
+      "D": "process"
+    },
+    "conceptId": "transport",
+    "source": {
+      "date": "2012-05",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/8bd0ad5e1dd5f76ce3a41700e3170140/chiefId/0e9f9841e05c69182e29f33010c53680",
+      "choiceRef": "2012-05/72",
+      "part": 72,
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2012-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "传输层的进程间通信",
+    "number": 70,
+    "explanationSupplement": "参考选项为「path」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-0e9f9841e05c-73",
+    "type": "single",
+    "stem": "the TCP protocolis a 〔其他空〕 layer protocol. each connection connects two TCPs thatmaybejustone physical network apart or located on opposite sides ofthe globe. in other words， eachconnectioncreates a 〔其他空〕 witha length that may be totally different from another path created byanotherconnection. this means that TCP cannot use the same retransmission time for all connections.selectingafixed retransnussion time for all connections can result in serious consequences. iftheretransmission time does not allow enough time for a 〔本空〕 to reach the destination and an acknowledgmentto reach the source， it can result in retransmission of segments that are still on the way.conversely，if the retransnussion time is longer than necessary for a short path， it may result indelayforthe application programs.even for one single connection， the retransmission time should notbefixed.aconnection may be able to send segments and receive 〔其他空〕faster during nontraffic periodthanduringcongested periods. TCP uses the dynamic retransmission time，a transmission time is differentfor each connection and which may be changed during the same connection. retransmission timecanbemade〔其他空〕 by basing it on the round-trip time （rtt）. several formulas are used for thispurpose.",
+    "options": {
+      "A": "process",
+      "B": "segment",
+      "C": "program",
+      "D": "user"
+    },
+    "conceptId": "transport",
+    "source": {
+      "date": "2012-05",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/8bd0ad5e1dd5f76ce3a41700e3170140/chiefId/0e9f9841e05c69182e29f33010c53680",
+      "choiceRef": "2012-05/73",
+      "part": 73,
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2012-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "传输层的进程间通信",
+    "number": 71,
+    "explanationSupplement": "参考选项为「segment」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-0e9f9841e05c-74",
+    "type": "single",
+    "stem": "the TCP protocolis a 〔其他空〕 layer protocol. each connection connects two TCPs thatmaybejustone physical network apart or located on opposite sides ofthe globe. in other words， eachconnectioncreates a 〔其他空〕 witha length that may be totally different from another path created byanotherconnection. this means that TCP cannot use the same retransmission time for all connections.selectingafixed retransnussion time for all connections can result in serious consequences. iftheretransmission time does not allow enough time for a 〔其他空〕 to reach the destination and an acknowledgmentto reach the source， it can result in retransmission of segments that are still on the way.conversely，if the retransnussion time is longer than necessary for a short path， it may result indelayforthe application programs.even for one single connection， the retransmission time should notbefixed.aconnection may be able to send segments and receive 〔本空〕faster during nontraffic periodthanduringcongested periods. TCP uses the dynamic retransmission time，a transmission time is differentfor each connection and which may be changed during the same connection. retransmission timecanbemade〔其他空〕 by basing it on the round-trip time （rtt）. several formulas are used for thispurpose.",
+    "options": {
+      "A": "connections",
+      "B": "requests",
+      "C": "acknowledgments",
+      "D": "datagrams"
+    },
+    "conceptId": "transport",
+    "source": {
+      "date": "2012-05",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/8bd0ad5e1dd5f76ce3a41700e3170140/chiefId/0e9f9841e05c69182e29f33010c53680",
+      "choiceRef": "2012-05/74",
+      "part": 74,
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2012-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "传输层的进程间通信",
+    "number": 72,
+    "explanationSupplement": "参考选项为「acknowledgments」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-0e9f9841e05c-75",
+    "type": "single",
+    "stem": "the TCP protocolis a 〔其他空〕 layer protocol. each connection connects two TCPs thatmaybejustone physical network apart or located on opposite sides ofthe globe. in other words， eachconnectioncreates a 〔其他空〕 witha length that may be totally different from another path created byanotherconnection. this means that TCP cannot use the same retransmission time for all connections.selectingafixed retransnussion time for all connections can result in serious consequences. iftheretransmission time does not allow enough time for a 〔其他空〕 to reach the destination and an acknowledgmentto reach the source， it can result in retransmission of segments that are still on the way.conversely，if the retransnussion time is longer than necessary for a short path， it may result indelayforthe application programs.even for one single connection， the retransmission time should notbefixed.aconnection may be able to send segments and receive 〔其他空〕faster during nontraffic periodthanduringcongested periods. TCP uses the dynamic retransmission time，a transmission time is differentfor each connection and which may be changed during the same connection. retransmission timecanbemade〔本空〕 by basing it on the round-trip time （rtt）. several formulas are used for thispurpose.",
+    "options": {
+      "A": "long",
+      "B": "short",
+      "C": "fixed",
+      "D": "dynamic"
+    },
+    "conceptId": "transport",
+    "source": {
+      "date": "2012-05",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/8bd0ad5e1dd5f76ce3a41700e3170140/chiefId/0e9f9841e05c69182e29f33010c53680",
+      "choiceRef": "2012-05/75",
+      "part": 75,
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2012-05-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "传输层的进程间通信",
+    "number": 73,
+    "explanationSupplement": "参考选项为「dynamic」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-c5f4f02ff1ca-59",
+    "type": "single",
+    "stem": "配置路由器时，p机的串行口与路由器的〔本空〕相连，路由器与p机串行口的通信的默认数据速率为〔其他空〕。",
+    "options": {
+      "A": "以太接口",
+      "B": "串行接口",
+      "C": "rj-45端口",
+      "D": "nsole接口"
+    },
+    "conceptId": "ports",
+    "source": {
+      "date": "2011-11",
+      "number": "59-60",
+      "url": "https://www.ruankaoba.com/paper/paperId/4188d0dde76ab5a6eb194943fa267154/chiefId/c5f4f02ff1cafdf9d7832380fbf9f123",
+      "choiceRef": "2011-11/59",
+      "part": 59,
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2011-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "端口分类、复用分用与传输层协议",
+    "number": 74,
+    "explanationSupplement": "参考选项为「nsole接口」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-ef4e10d51b73-71",
+    "type": "single",
+    "stem": "a transport layer protocol usually has several responsibilities .one is to createaprocess-to-process communication;UDP uses 〔本空〕numbers to accomplish this.another responsibilityisto provide control mechanisms at the transpt level.UDP does this task at a very minimallevel.thereis no flow control mechanism and there is no〔其他空〕 for received packet. UDP，however ，does provideerrorcontrol to some extent.if UDP detects an error in the received packet，it will silentlydropit.thetransport layer also provides a connection mechanism for the processes.the〔其他空〕must be abletosendstreams of data to the transport layer.it is the responsibility of the transport layer at〔其他空〕stationto make the connection with the receiver.chop the stream into transportable units，numberthem，andsend them one by one.it is the responsibility of th transorort layer at the receivingendtowaituntil all the different units belong to th same process have arrived，check and passthosethatare〔其他空〕 free ，and deliver them to the receiving process as a stream.",
+    "options": {
+      "A": "hop",
+      "B": "port",
+      "C": "route",
+      "D": "packet"
+    },
+    "conceptId": "transport",
+    "source": {
+      "date": "2011-11",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/4188d0dde76ab5a6eb194943fa267154/chiefId/ef4e10d51b7327785dbf43dc3b451cf7",
+      "choiceRef": "2011-11/71",
+      "part": 71,
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2011-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "传输层的进程间通信",
+    "number": 75,
+    "explanationSupplement": "参考选项为「port」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-ef4e10d51b73-72",
+    "type": "single",
+    "stem": "a transport layer protocol usually has several responsibilities .one is to createaprocess-to-process communication;UDP uses 〔其他空〕numbers to accomplish this.another responsibilityisto provide control mechanisms at the transpt level.UDP does this task at a very minimallevel.thereis no flow control mechanism and there is no〔本空〕 for received packet. UDP，however ，does provideerrorcontrol to some extent.if UDP detects an error in the received packet，it will silentlydropit.thetransport layer also provides a connection mechanism for the processes.the〔其他空〕must be abletosendstreams of data to the transport layer.it is the responsibility of the transport layer at〔其他空〕stationto make the connection with the receiver.chop the stream into transportable units，numberthem，andsend them one by one.it is the responsibility of th transorort layer at the receivingendtowaituntil all the different units belong to th same process have arrived，check and passthosethatare〔其他空〕 free ，and deliver them to the receiving process as a stream.",
+    "options": {
+      "A": "connection",
+      "B": "window",
+      "C": "acknowledgement",
+      "D": "destination"
+    },
+    "conceptId": "transport",
+    "source": {
+      "date": "2011-11",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/4188d0dde76ab5a6eb194943fa267154/chiefId/ef4e10d51b7327785dbf43dc3b451cf7",
+      "choiceRef": "2011-11/72",
+      "part": 72,
+      "answerVerification": {
+        "answer": "C",
+        "doc": "2011-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "传输层的进程间通信",
+    "number": 76,
+    "explanationSupplement": "参考选项为「acknowledgement」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-ef4e10d51b73-73",
+    "type": "single",
+    "stem": "a transport layer protocol usually has several responsibilities .one is to createaprocess-to-process communication;UDP uses 〔其他空〕numbers to accomplish this.another responsibilityisto provide control mechanisms at the transpt level.UDP does this task at a very minimallevel.thereis no flow control mechanism and there is no〔其他空〕 for received packet. UDP，however ，does provideerrorcontrol to some extent.if UDP detects an error in the received packet，it will silentlydropit.thetransport layer also provides a connection mechanism for the processes.the〔本空〕must be abletosendstreams of data to the transport layer.it is the responsibility of the transport layer at〔其他空〕stationto make the connection with the receiver.chop the stream into transportable units，numberthem，andsend them one by one.it is the responsibility of th transorort layer at the receivingendtowaituntil all the different units belong to th same process have arrived，check and passthosethatare〔其他空〕 free ，and deliver them to the receiving process as a stream.",
+    "options": {
+      "A": "jobs",
+      "B": "processes",
+      "C": "proarams",
+      "D": "users"
+    },
+    "conceptId": "transport",
+    "source": {
+      "date": "2011-11",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/4188d0dde76ab5a6eb194943fa267154/chiefId/ef4e10d51b7327785dbf43dc3b451cf7",
+      "choiceRef": "2011-11/73",
+      "part": 73,
+      "answerVerification": {
+        "answer": "B",
+        "doc": "2011-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "传输层的进程间通信",
+    "number": 77,
+    "explanationSupplement": "参考选项为「processes」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-ef4e10d51b73-74",
+    "type": "single",
+    "stem": "a transport layer protocol usually has several responsibilities .one is to createaprocess-to-process communication;UDP uses 〔其他空〕numbers to accomplish this.another responsibilityisto provide control mechanisms at the transpt level.UDP does this task at a very minimallevel.thereis no flow control mechanism and there is no〔其他空〕 for received packet. UDP，however ，does provideerrorcontrol to some extent.if UDP detects an error in the received packet，it will silentlydropit.thetransport layer also provides a connection mechanism for the processes.the〔其他空〕must be abletosendstreams of data to the transport layer.it is the responsibility of the transport layer at〔本空〕stationto make the connection with the receiver.chop the stream into transportable units，numberthem，andsend them one by one.it is the responsibility of th transorort layer at the receivingendtowaituntil all the different units belong to th same process have arrived，check and passthosethatare〔其他空〕 free ，and deliver them to the receiving process as a stream.",
+    "options": {
+      "A": "sending",
+      "B": "routing",
+      "C": "switching",
+      "D": "receiving"
+    },
+    "conceptId": "transport",
+    "source": {
+      "date": "2011-11",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/4188d0dde76ab5a6eb194943fa267154/chiefId/ef4e10d51b7327785dbf43dc3b451cf7",
+      "choiceRef": "2011-11/74",
+      "part": 74,
+      "answerVerification": {
+        "answer": "A",
+        "doc": "2011-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "传输层的进程间通信",
+    "number": 78,
+    "explanationSupplement": "参考选项为「sending」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-ef4e10d51b73-75",
+    "type": "single",
+    "stem": "a transport layer protocol usually has several responsibilities .one is to createaprocess-to-process communication;UDP uses 〔其他空〕numbers to accomplish this.another responsibilityisto provide control mechanisms at the transpt level.UDP does this task at a very minimallevel.thereis no flow control mechanism and there is no〔其他空〕 for received packet. UDP，however ，does provideerrorcontrol to some extent.if UDP detects an error in the received packet，it will silentlydropit.thetransport layer also provides a connection mechanism for the processes.the〔其他空〕must be abletosendstreams of data to the transport layer.it is the responsibility of the transport layer at〔其他空〕stationto make the connection with the receiver.chop the stream into transportable units，numberthem，andsend them one by one.it is the responsibility of th transorort layer at the receivingendtowaituntil all the different units belong to th same process have arrived，check and passthosethatare〔本空〕 free ，and deliver them to the receiving process as a stream.",
+    "options": {
+      "A": "call",
+      "B": "state",
+      "C": "cost",
+      "D": "error"
+    },
+    "conceptId": "transport",
+    "source": {
+      "date": "2011-11",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/4188d0dde76ab5a6eb194943fa267154/chiefId/ef4e10d51b7327785dbf43dc3b451cf7",
+      "choiceRef": "2011-11/75",
+      "part": 75,
+      "answerVerification": {
+        "answer": "D",
+        "doc": "2011-11-key-0.txt",
+        "method": "选项编号答案"
+      }
+    },
+    "group": "传输层的进程间通信",
+    "number": 79,
+    "explanationSupplement": "参考选项为「error」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-d4b3fd6f3a63",
+    "type": "single",
+    "stem": "当TCP实体要建立连接时，其段头中的____标志置1。",
+    "options": {
+      "A": "SYN",
+      "B": "FIN",
+      "C": "RST",
+      "D": "URG"
+    },
+    "conceptId": "tcp-open",
+    "source": {
+      "date": "2010-11",
+      "number": "21",
+      "url": "https://www.ruankaoba.com/paper/paperId/41abaca978666df4a41e5034a4348d58/chiefId/d4b3fd6f3a63bfa6626bd0b0cb888b92",
+      "choiceRef": "2010-11/21",
+      "answerVerification": {
+        "answer": "A",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "TCP 三次握手",
+    "number": 80,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n三次握手：SYN(seq=x) → SYN+ACK(seq=y, ack=x+1) → ACK(seq=x+1, ack=y+1)；SYN 消耗 1 个序号；第三次握手防止历史失效连接请求造成服务器资源空耗。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-f8280ce4e4a3",
+    "type": "single",
+    "stem": "UDP协议在IP层之上提供了____能力。",
+    "options": {
+      "A": "连接管理",
+      "B": "差错校验和重传",
+      "C": "流量控制",
+      "D": "端口寻址"
+    },
+    "conceptId": "udp-tcp",
+    "source": {
+      "date": "2010-11",
+      "number": "22",
+      "url": "https://www.ruankaoba.com/paper/paperId/41abaca978666df4a41e5034a4348d58/chiefId/f8280ce4e4a37cb4fc302868df2388a4",
+      "choiceRef": "2010-11/22",
+      "answerVerification": {
+        "answer": "D",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "UDP 和 TCP 的差异",
+    "number": 81,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\nUDP 无连接、固定 8 B 首部、面向报文、支持组播/广播、无流控拥塞控制；TCP 面向连接、首部 ≥ 20 B、面向字节流、仅支持一对一单播。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-4840934f962b",
+    "type": "single",
+    "stem": "第三层交换根据____对数据包进行转发。",
+    "options": {
+      "A": "MAC地址",
+      "B": "IP地址",
+      "C": "端口号",
+      "D": "应用协议"
+    },
+    "conceptId": "ports",
+    "source": {
+      "date": "2010-05",
+      "number": "11",
+      "url": "https://www.ruankaoba.com/paper/paperId/a154c177c286237030d10bc16dc0d6cf/chiefId/4840934f962b948cc79646272a31a031",
+      "choiceRef": "2010-05/11",
+      "answerVerification": {
+        "answer": "B",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "端口分类、复用分用与传输层协议",
+    "number": 82,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n牢记端口范围（0–1023 熟知、1024–49151 注册、49152–65535 临时），区分协议号、目的端口与完整会话四元组。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-80a3bc99ae9f",
+    "type": "single",
+    "stem": "TCP协议在建立连接的过程中可能处于不同的状态，用netstat命令显示出TCP连接的状态为SYN_SEND，则这个连接正处于B____。",
+    "options": {
+      "A": "监听对方的建立连接请求",
+      "B": "已主动发出连接建立请求",
+      "C": "等待对方的连接释放请求",
+      "D": "收到对方的连接建立请求"
+    },
+    "conceptId": "tcp-open",
+    "source": {
+      "date": "2009-05",
+      "number": "22",
+      "url": "https://www.ruankaoba.com/paper/paperId/809696eb658f3f1bf74e4ede77e2840e/chiefId/80a3bc99ae9f6ac74797c70698f96498",
+      "choiceRef": "2009-05/22",
+      "answerVerification": {
+        "answer": "B",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "TCP 三次握手",
+    "number": 83,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n三次握手：SYN(seq=x) → SYN+ACK(seq=y, ack=x+1) → ACK(seq=x+1, ack=y+1)；SYN 消耗 1 个序号；第三次握手防止历史失效连接请求造成服务器资源空耗。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-a82484d25246-22",
+    "type": "single",
+    "stem": "TCP是互联网中的传输层协议，TCP协议进行流量控制的方式是〔本空〕，当TCP实体发出连接请求（SYN）后，等待对方的〔其他空〕相应。",
+    "options": {
+      "A": "使用停等ARQ协议",
+      "B": "使用后退N帧ARQ协议",
+      "C": "使用固定大小的滑动窗口协议",
+      "D": "使用可变大小的滑动窗口协议"
+    },
+    "conceptId": "flow-control",
+    "source": {
+      "date": "2008-11",
+      "number": "22-23",
+      "url": "https://www.ruankaoba.com/paper/paperId/2e36905cfb114aad69eadc368c75719f/chiefId/a82484d2524678b305bbdfad86042132",
+      "choiceRef": "2008-11/22",
+      "part": 22,
+      "answerVerification": {
+        "answer": "D",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "TCP 接收窗口与流量控制",
+    "number": 84,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\nrwnd（接收窗口）保护接收端缓存，cwnd（拥塞窗口）反映网络拥塞约束，实际发送窗口取 min(rwnd, cwnd)。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-a82484d25246-23",
+    "type": "single",
+    "stem": "TCP是互联网中的传输层协议，TCP协议进行流量控制的方式是〔其他空〕，当TCP实体发出连接请求（SYN）后，等待对方的〔本空〕相应。",
+    "options": {
+      "A": "syn",
+      "B": "fin、ack",
+      "C": "syn、ack",
+      "D": "rst"
+    },
+    "conceptId": "tcp-open",
+    "source": {
+      "date": "2008-11",
+      "number": "22-23",
+      "url": "https://www.ruankaoba.com/paper/paperId/2e36905cfb114aad69eadc368c75719f/chiefId/a82484d2524678b305bbdfad86042132",
+      "choiceRef": "2008-11/23",
+      "part": 23,
+      "answerVerification": {
+        "answer": "C",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "TCP 三次握手",
+    "number": 85,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n三次握手：SYN(seq=x) → SYN+ACK(seq=y, ack=x+1) → ACK(seq=x+1, ack=y+1)；SYN 消耗 1 个序号；第三次握手防止历史失效连接请求造成服务器资源空耗。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-726bb019415a",
+    "type": "single",
+    "stem": "“TCP syn flooding”建立大量处于半连接状态的TCP连接，其攻击目标是网络的____。",
+    "options": {
+      "A": "保密性",
+      "B": "完整性",
+      "C": "真实性",
+      "D": "可用性"
+    },
+    "conceptId": "tcp-open",
+    "source": {
+      "date": "2008-11",
+      "number": "43",
+      "url": "https://www.ruankaoba.com/paper/paperId/2e36905cfb114aad69eadc368c75719f/chiefId/726bb019415a8519779b7dde368f47da",
+      "choiceRef": "2008-11/43",
+      "answerVerification": {
+        "answer": "D",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "TCP 三次握手",
+    "number": 86,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n三次握手：SYN(seq=x) → SYN+ACK(seq=y, ack=x+1) → ACK(seq=x+1, ack=y+1)；SYN 消耗 1 个序号；第三次握手防止历史失效连接请求造成服务器资源空耗。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-c38718473610",
+    "type": "single",
+    "stem": "在TCP/IP网络中，为各种公共服务保留的端口号范围是____。",
+    "options": {
+      "A": "1~255",
+      "B": "256~1023",
+      "C": "1~1023",
+      "D": "1024~65535"
+    },
+    "conceptId": "ports",
+    "source": {
+      "date": "2008-11",
+      "number": "59",
+      "url": "https://www.ruankaoba.com/paper/paperId/2e36905cfb114aad69eadc368c75719f/chiefId/c387184736108d4d5bd9beb010b5189f",
+      "choiceRef": "2008-11/59",
+      "answerVerification": {
+        "answer": "C",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "端口分类、复用分用与传输层协议",
+    "number": 87,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n牢记端口范围（0–1023 熟知、1024–49151 注册、49152–65535 临时），区分协议号、目的端口与完整会话四元组。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-00709ac2898b-71",
+    "type": "single",
+    "stem": "the usual way to ensure reliable delivery is to provide the 〔本空〕with some feedbackaboutwhat is happening at the other end of the line. typically， the protocol calls for thereceivertosend back special 〔其他空〕 frame bearing positive or negative 〔其他空〕about the incomingframes.if the sender receives a positive acknowledgement about a frame， it knows the the framehasarrivedsafely. on the other hand， a negative acknowledgement means that something has gone wrong，andtheframe must be transmitted again. an additional complication comes from the possibility that hardware troubles may causeaframeto 〔其他空〕 completely. in this case， the receiver will not react at all， since it has noanyreasonto react. it should be clear that a protocol in which the sender transmits a frame andthenwaitsfor an acknowledgement， positive or negative， will hang forever if a frame is ever lostdueto，forexample， 〔其他空〕 hardware.",
+    "options": {
+      "A": "receiver",
+      "B": "controller",
+      "C": "sender",
+      "D": "customer"
+    },
+    "conceptId": "tcp-reliability",
+    "source": {
+      "date": "2008-11",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/2e36905cfb114aad69eadc368c75719f/chiefId/00709ac2898be8851741678cadc6ad08",
+      "choiceRef": "2008-11/71",
+      "part": 71,
+      "answerVerification": {
+        "answer": "C",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "TCP 序号、累计确认与重传",
+    "number": 88,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\nTCP 确认号 ack 永远等于“期望收到的下一个连续字节序号”；收到失序段时缓存但累计 ack 停在缺口处，连续收到 3 个相同重复 ACK 即触发快速重传。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-00709ac2898b-72",
+    "type": "single",
+    "stem": "the usual way to ensure reliable delivery is to provide the 〔其他空〕with some feedbackaboutwhat is happening at the other end of the line. typically， the protocol calls for thereceivertosend back special 〔本空〕 frame bearing positive or negative 〔其他空〕about the incomingframes.if the sender receives a positive acknowledgement about a frame， it knows the the framehasarrivedsafely. on the other hand， a negative acknowledgement means that something has gone wrong，andtheframe must be transmitted again. an additional complication comes from the possibility that hardware troubles may causeaframeto 〔其他空〕 completely. in this case， the receiver will not react at all， since it has noanyreasonto react. it should be clear that a protocol in which the sender transmits a frame andthenwaitsfor an acknowledgement， positive or negative， will hang forever if a frame is ever lostdueto，forexample， 〔其他空〕 hardware.",
+    "options": {
+      "A": "data",
+      "B": "controll",
+      "C": "request",
+      "D": "session"
+    },
+    "conceptId": "tcp-reliability",
+    "source": {
+      "date": "2008-11",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/2e36905cfb114aad69eadc368c75719f/chiefId/00709ac2898be8851741678cadc6ad08",
+      "choiceRef": "2008-11/72",
+      "part": 72,
+      "answerVerification": {
+        "answer": "B",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "TCP 序号、累计确认与重传",
+    "number": 89,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\nTCP 确认号 ack 永远等于“期望收到的下一个连续字节序号”；收到失序段时缓存但累计 ack 停在缺口处，连续收到 3 个相同重复 ACK 即触发快速重传。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-00709ac2898b-73",
+    "type": "single",
+    "stem": "the usual way to ensure reliable delivery is to provide the 〔其他空〕with some feedbackaboutwhat is happening at the other end of the line. typically， the protocol calls for thereceivertosend back special 〔其他空〕 frame bearing positive or negative 〔本空〕about the incomingframes.if the sender receives a positive acknowledgement about a frame， it knows the the framehasarrivedsafely. on the other hand， a negative acknowledgement means that something has gone wrong，andtheframe must be transmitted again. an additional complication comes from the possibility that hardware troubles may causeaframeto 〔其他空〕 completely. in this case， the receiver will not react at all， since it has noanyreasonto react. it should be clear that a protocol in which the sender transmits a frame andthenwaitsfor an acknowledgement， positive or negative， will hang forever if a frame is ever lostdueto，forexample， 〔其他空〕 hardware.",
+    "options": {
+      "A": "application",
+      "B": "connection",
+      "C": "stream",
+      "D": "acknowledgement"
+    },
+    "conceptId": "tcp-reliability",
+    "source": {
+      "date": "2008-11",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/2e36905cfb114aad69eadc368c75719f/chiefId/00709ac2898be8851741678cadc6ad08",
+      "choiceRef": "2008-11/73",
+      "part": 73,
+      "answerVerification": {
+        "answer": "D",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "TCP 序号、累计确认与重传",
+    "number": 90,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\nTCP 确认号 ack 永远等于“期望收到的下一个连续字节序号”；收到失序段时缓存但累计 ack 停在缺口处，连续收到 3 个相同重复 ACK 即触发快速重传。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-00709ac2898b-74",
+    "type": "single",
+    "stem": "the usual way to ensure reliable delivery is to provide the 〔其他空〕with some feedbackaboutwhat is happening at the other end of the line. typically， the protocol calls for thereceivertosend back special 〔其他空〕 frame bearing positive or negative 〔其他空〕about the incomingframes.if the sender receives a positive acknowledgement about a frame， it knows the the framehasarrivedsafely. on the other hand， a negative acknowledgement means that something has gone wrong，andtheframe must be transmitted again. an additional complication comes from the possibility that hardware troubles may causeaframeto 〔本空〕 completely. in this case， the receiver will not react at all， since it has noanyreasonto react. it should be clear that a protocol in which the sender transmits a frame andthenwaitsfor an acknowledgement， positive or negative， will hang forever if a frame is ever lostdueto，forexample， 〔其他空〕 hardware.",
+    "options": {
+      "A": "vanish",
+      "B": "vary",
+      "C": "appear",
+      "D": "incline"
+    },
+    "conceptId": "tcp-reliability",
+    "source": {
+      "date": "2008-11",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/2e36905cfb114aad69eadc368c75719f/chiefId/00709ac2898be8851741678cadc6ad08",
+      "choiceRef": "2008-11/74",
+      "part": 74,
+      "answerVerification": {
+        "answer": "A",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "TCP 序号、累计确认与重传",
+    "number": 91,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\nTCP 确认号 ack 永远等于“期望收到的下一个连续字节序号”；收到失序段时缓存但累计 ack 停在缺口处，连续收到 3 个相同重复 ACK 即触发快速重传。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-00709ac2898b-75",
+    "type": "single",
+    "stem": "the usual way to ensure reliable delivery is to provide the 〔其他空〕with some feedbackaboutwhat is happening at the other end of the line. typically， the protocol calls for thereceivertosend back special 〔其他空〕 frame bearing positive or negative 〔其他空〕about the incomingframes.if the sender receives a positive acknowledgement about a frame， it knows the the framehasarrivedsafely. on the other hand， a negative acknowledgement means that something has gone wrong，andtheframe must be transmitted again. an additional complication comes from the possibility that hardware troubles may causeaframeto 〔其他空〕 completely. in this case， the receiver will not react at all， since it has noanyreasonto react. it should be clear that a protocol in which the sender transmits a frame andthenwaitsfor an acknowledgement， positive or negative， will hang forever if a frame is ever lostdueto，forexample， 〔本空〕 hardware.",
+    "options": {
+      "A": "acting",
+      "B": "working",
+      "C": "malfunctioning",
+      "D": "functioning"
+    },
+    "conceptId": "tcp-reliability",
+    "source": {
+      "date": "2008-11",
+      "number": "71-75",
+      "url": "https://www.ruankaoba.com/paper/paperId/2e36905cfb114aad69eadc368c75719f/chiefId/00709ac2898be8851741678cadc6ad08",
+      "choiceRef": "2008-11/75",
+      "part": 75,
+      "answerVerification": {
+        "answer": "C",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "TCP 序号、累计确认与重传",
+    "number": 92,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\nTCP 确认号 ack 永远等于“期望收到的下一个连续字节序号”；收到失序段时缓存但累计 ack 停在缺口处，连续收到 3 个相同重复 ACK 即触发快速重传。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-c8803aed1c77",
+    "type": "single",
+    "stem": "在TCP协议中，采用____来区分不同的应用进程。",
+    "options": {
+      "A": "端口号",
+      "B": "IP地址",
+      "C": "协议类型",
+      "D": "MAC地址"
+    },
+    "conceptId": "ports",
+    "source": {
+      "date": "2008-05",
+      "number": "22",
+      "url": "https://www.ruankaoba.com/paper/paperId/967f599b9a46dd9a7358b430285c6fa4/chiefId/c8803aed1c77396d825a6d56a4d5bebb",
+      "choiceRef": "2008-05/22",
+      "answerVerification": {
+        "answer": "A",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "端口分类、复用分用与传输层协议",
+    "number": 93,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n牢记端口范围（0–1023 熟知、1024–49151 注册、49152–65535 临时），区分协议号、目的端口与完整会话四元组。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-39105765b820-23",
+    "type": "single",
+    "stem": "TCP是互联网中的传输层协议，使用〔本空〕次握手协议建立连接。这种建立连接的方法可以防止〔其他空〕。",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+    },
+    "conceptId": "tcp-open",
+    "source": {
+      "date": "2008-05",
+      "number": "23-24",
+      "url": "https://www.ruankaoba.com/paper/paperId/967f599b9a46dd9a7358b430285c6fa4/chiefId/39105765b8202d42cb23f8846df1ef4e",
+      "choiceRef": "2008-05/23",
+      "part": 23,
+      "answerVerification": {
+        "answer": "C",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "TCP 三次握手",
+    "number": 94,
+    "explanationSupplement": "TCP 建立连接依次交换 SYN、SYN+ACK 与 ACK，双方由此确认对端的初始序号及可达性。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-39105765b820-24",
+    "type": "single",
+    "stem": "TCP是互联网中的传输层协议，使用〔其他空〕次握手协议建立连接。这种建立连接的方法可以防止〔本空〕。",
+    "options": {
+      "A": "出现半连接",
+      "B": "无法连接",
+      "C": "产生错误的连接",
+      "D": "连接失效"
+    },
+    "conceptId": "tcp-open",
+    "source": {
+      "date": "2008-05",
+      "number": "23-24",
+      "url": "https://www.ruankaoba.com/paper/paperId/967f599b9a46dd9a7358b430285c6fa4/chiefId/39105765b8202d42cb23f8846df1ef4e",
+      "choiceRef": "2008-05/24",
+      "part": 24,
+      "answerVerification": {
+        "answer": "C",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "TCP 三次握手",
+    "number": 95,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n三次握手：SYN(seq=x) → SYN+ACK(seq=y, ack=x+1) → ACK(seq=x+1, ack=y+1)；SYN 消耗 1 个序号；第三次握手防止历史失效连接请求造成服务器资源空耗。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-eac24648eae7",
+    "type": "single",
+    "stem": "TCP段头的最小长度是____字节。",
+    "options": {
+      "A": "16",
+      "B": "20",
+      "C": "24",
+      "D": "32"
+    },
+    "conceptId": "tcp-header",
+    "source": {
+      "date": "2007-11",
+      "number": "27",
+      "url": "https://www.ruankaoba.com/paper/paperId/922ddc7cd3a677d541c98c803ae29e20/chiefId/eac24648eae7b2017349d54647bf1a37",
+      "choiceRef": "2007-11/27",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "按题面重算",
+        "method": "按概念独立核验"
+      }
+    },
+    "group": "TCP 报文段首部",
+    "number": 96,
+    "explanationSupplement": "TCP 基本首部的 Data Offset 最小为 5 个 32 位字，共 20 B。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-bff52a65833e",
+    "type": "single",
+    "stem": "以下协议中属于传输层的是____。",
+    "options": {
+      "A": "UCP",
+      "B": "UDP",
+      "C": "TDP",
+      "D": "TDC"
+    },
+    "conceptId": "udp-tcp",
+    "source": {
+      "date": "2007-05",
+      "number": "68",
+      "url": "https://www.ruankaoba.com/paper/paperId/df8ca7053199c98dc78d571bd20b98b7/chiefId/bff52a65833e9e11a4d3fc9f83f817cf",
+      "choiceRef": "2007-05/68",
+      "answerVerification": {
+        "answer": "B",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "UDP 和 TCP 的差异",
+    "number": 97,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\nUDP 无连接、固定 8 B 首部、面向报文、支持组播/广播、无流控拥塞控制；TCP 面向连接、首部 ≥ 20 B、面向字节流、仅支持一对一单播。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-ead72f469496",
+    "type": "single",
+    "stem": "以太网交换机是按照____进行转发的。",
+    "options": {
+      "A": "MAC地址",
+      "B": "IP地址",
+      "C": "协议类型",
+      "D": "端口号"
+    },
+    "conceptId": "ports",
+    "source": {
+      "date": "2006-11",
+      "number": "11",
+      "url": "https://www.ruankaoba.com/paper/paperId/76982b3a7b431d49f72cab12a00904c5/chiefId/ead72f4694968f2dfa4a9eafa180a162",
+      "choiceRef": "2006-11/11",
+      "answerVerification": {
+        "answer": "A",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "端口分类、复用分用与传输层协议",
+    "number": 98,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n牢记端口范围（0–1023 熟知、1024–49151 注册、49152–65535 临时），区分协议号、目的端口与完整会话四元组。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-c2224c5ee7f0",
+    "type": "single",
+    "stem": "能显示TCP和UDP连接信息的命令是____。",
+    "options": {
+      "A": "netstat -s",
+      "B": "netstat -e",
+      "C": "netstat -r",
+      "D": "netstat -a"
+    },
+    "conceptId": "udp-tcp",
+    "source": {
+      "date": "2006-11",
+      "number": "45",
+      "url": "https://www.ruankaoba.com/paper/paperId/76982b3a7b431d49f72cab12a00904c5/chiefId/c2224c5ee7f0bb37c75e157586986a53",
+      "choiceRef": "2006-11/45",
+      "answerVerification": {
+        "answer": "D",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "UDP 和 TCP 的差异",
+    "number": 99,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\nUDP 无连接、固定 8 B 首部、面向报文、支持组播/广播、无流控拥塞控制；TCP 面向连接、首部 ≥ 20 B、面向字节流、仅支持一对一单播。",
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "net-5638cfad2f00",
+    "type": "single",
+    "stem": "园区网络设计中，如果网络需求对qos要求很高，应考虑采用____网络。",
+    "options": {
+      "A": "atm",
+      "B": "千兆以太",
+      "C": "fddi",
+      "D": "isdn"
+    },
+    "conceptId": "qos",
+    "source": {
+      "date": "2006-11",
+      "number": "61",
+      "url": "https://www.ruankaoba.com/paper/paperId/76982b3a7b431d49f72cab12a00904c5/chiefId/5638cfad2f00961230929ef7b323adcf",
+      "choiceRef": "2006-11/61",
+      "answerVerification": {
+        "answer": "A",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "QoS 分类标记、限速与排队",
+    "number": 100,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\nDSCP 表示预期的逐跳行为。监管对超额流量丢弃或重标记，整形通过缓存延后发送。",
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "net-94cdd6241803",
+    "type": "single",
+    "stem": "下面语句中，正确地描述网络通信控制机制的是____。",
+    "options": {
+      "A": "在数据报系统中，发送方和接受方之间建立了虚拟通道，所有的通信都省略了通道选择的开销",
+      "B": "在滑动窗口协议中，窗口的滑动由确认帧的编号控制，所以可以连续发送多个帧",
+      "C": "在前向纠错系统中，由接收方检测错误，并请求发送方重发出错帧",
+      "D": "由于TCP协议的窗口大小是固定的，无法防止拥塞出现，所以需要超时机制来处理网络拥塞的问题"
+    },
+    "conceptId": "flow-control",
+    "source": {
+      "date": "2006-05",
+      "number": "16",
+      "url": "https://www.ruankaoba.com/paper/paperId/7d611dc7ff91b041b10dd207b66e2a07/chiefId/94cdd6241803616a7ff6c200ee1167e9",
+      "choiceRef": "2006-05/16",
+      "answerVerification": {
+        "answer": "B",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "TCP 接收窗口与流量控制",
+    "number": 101,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\nrwnd（接收窗口）保护接收端缓存，cwnd（拥塞窗口）反映网络拥塞约束，实际发送窗口取 min(rwnd, cwnd)。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-65753e9d8e95",
+    "type": "single",
+    "stem": "关于无连接的通信，下面描述中正确的是____。",
+    "options": {
+      "A": "由于每一个分组独立地建立和释放逻辑连接，所以无连接的通信不适合传送大量的数据",
+      "B": "由于通信对方的通信线路都是预设的，所以在通信过程中无需任何有关连接的操作",
+      "C": "目标的地址信息被加到每个发送的分组上",
+      "D": "无连接的通信协议UDP不能运行在电路交换或租用专线网络上"
+    },
+    "conceptId": "udp-tcp",
+    "source": {
+      "date": "2006-05",
+      "number": "17",
+      "url": "https://www.ruankaoba.com/paper/paperId/7d611dc7ff91b041b10dd207b66e2a07/chiefId/65753e9d8e9536065c239698f3e2ff26",
+      "choiceRef": "2006-05/17",
+      "answerVerification": {
+        "answer": "C",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "UDP 和 TCP 的差异",
+    "number": 102,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\nUDP 无连接、固定 8 B 首部、面向报文、支持组播/广播、无流控拥塞控制；TCP 面向连接、首部 ≥ 20 B、面向字节流、仅支持一对一单播。",
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "net-f0a036c9f2ae",
+    "type": "single",
+    "stem": "以太网的 IP MTU 为 1500 字节，IPv4 和 TCP 均无首部选项。单个未分片的 TCP 段最多可携带多少数据？",
+    "options": {
+      "A": "1434",
+      "B": "1460",
+      "C": "1480",
+      "D": "1500"
+    },
+    "conceptId": "tcp-header",
+    "source": {
+      "date": "2006-05",
+      "number": "18",
+      "url": "https://www.ruankaoba.com/paper/paperId/7d611dc7ff91b041b10dd207b66e2a07/chiefId/f0a036c9f2ae6cfeaa855dec5d358581",
+      "choiceRef": "2006-05/18",
+      "answerVerification": {
+        "answer": "B",
+        "doc": "按题面重算",
+        "method": "按概念独立核验"
+      }
+    },
+    "group": "TCP 报文段首部",
+    "number": 103,
+    "explanationSupplement": "参考选项为「1460」。作答时结合本题条件核对该选项。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-290c24c8b989",
+    "type": "single",
+    "stem": "下面信息中____包含在TCP头中而不包含在UDP头中。",
+    "options": {
+      "A": "目标端口号",
+      "B": "顺序号",
+      "C": "发送端口号",
+      "D": "校验号"
+    },
+    "conceptId": "udp-tcp",
+    "source": {
+      "date": "2006-05",
+      "number": "20",
+      "url": "https://www.ruankaoba.com/paper/paperId/7d611dc7ff91b041b10dd207b66e2a07/chiefId/290c24c8b9899bc380ed74b99c8cf635",
+      "choiceRef": "2006-05/20",
+      "answerVerification": {
+        "answer": "B",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "UDP 和 TCP 的差异",
+    "number": 104,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\nUDP 无连接、固定 8 B 首部、面向报文、支持组播/广播、无流控拥塞控制；TCP 面向连接、首部 ≥ 20 B、面向字节流、仅支持一对一单播。",
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "net-76963e7643d9",
+    "type": "single",
+    "stem": "帧中继网络没有采用流量控制机制，只有拥塞控制功能。采用显式信令控制时，如果LAP-D帧中的FECN比特置1，则表示____。",
+    "options": {
+      "A": "在帧的传送方向上出现了拥塞",
+      "B": "在与帧传送相反的方向上出现了拥塞",
+      "C": "在两个传送方向上同时出现了拥塞",
+      "D": "没有出现拥塞"
+    },
+    "conceptId": "congestion",
+    "source": {
+      "date": "2004-11",
+      "number": "33",
+      "url": "https://www.ruankaoba.com/paper/paperId/d90ac682450b9809ee49f42535b1488e/chiefId/76963e7643d943cd5ac7dfe49ed8e906",
+      "choiceRef": "2004-11/33",
+      "answerVerification": {
+        "answer": "A",
+        "method": "指定题库参考答案",
+        "textExplanationAvailable": false
+      }
+    },
+    "group": "TCP 拥塞控制",
+    "number": 105,
+    "explanationSupplement": "题库未提供文字解析。可结合本节要点复习。\n先看懂各英文缩写含义，再按阶段画 cwnd 随 RTT 变化的曲线：超时降回 1 MSS 重启慢启动；Reno 遇 3 个重复 ACK 减半进入拥塞避免。",
+    "answer": [
+      "A"
+    ]
   }
 ]

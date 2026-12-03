@@ -74,6 +74,12 @@
     card.append(label);
   }
 
+  function renderReasoning(feedback, question, headingTag, fallback) {
+    feedback.append(el(headingTag, '', '解题思路'));
+    const paragraphs = (question.explanationSupplement || fallback).split(/\n+/);
+    paragraphs.forEach(paragraph => feedback.append(el('p', '', paragraph)));
+  }
+
   function updateCaseDraft(drafts, id, value) {
     if (value) drafts[id] = value.slice(0, 3000);
     else delete drafts[id];
@@ -379,7 +385,7 @@
         if (extra.length) details.push(`错选了 ${extra.join('、')}。`);
         feedback.append(el('p', '', details.join('')));
       }
-      feedback.append(el('h4', '', '解题思路'), el('p', '', q.explanationSupplement || '请结合对应知识点复习。'));
+      renderReasoning(feedback, q, 'h4', '请结合对应知识点复习。');
       if (q.optionExplanations && Object.keys(q.optionExplanations).length) {
         feedback.append(el('h4', '', '选项辨析'));
         const reasons = el('ul', 'quiz-rationale-list');
@@ -582,7 +588,7 @@
           if (extra.length) details.push(`错选了 ${extra.join('、')}。`);
           feedback.append(el('p', '', details.join('')));
         }
-        feedback.append(el('h5', '', '解题思路'), el('p', '', q.explanationSupplement || '请结合上方知识点复习。'));
+        renderReasoning(feedback, q, 'h5', '请结合上方知识点复习。');
         if (q.optionExplanations && Object.keys(q.optionExplanations).length) {
           feedback.append(el('h5', '', '选项辨析'));
           const reasons = el('ul', 'quiz-rationale-list');

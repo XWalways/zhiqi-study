@@ -64,6 +64,16 @@
       "example": "传输层端口可作为教学模型中的服务访问标识。TCP 实体根据收到的首部确认和重传，再向应用层供应可靠字节流。",
       "pitfall": "协议的“连接建立”是对等实体间约定，应用调用连接操作则发生在本机服务接口。",
       "bodyHtml": "<h4>协议三要素</h4><p>任何能够发送或接收信息的硬件或软件进程都称为<strong>实体（Entity）</strong>。不同主机上同一层的<strong>对等实体</strong>必须遵循相同的网络协议才能通信，协议由三要素组成：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">协议要素</th><th scope=\"col\">核心含义</th><th scope=\"col\">典型示例</th></tr></thead><tbody><tr><td><code>语法（Syntax）</code></td><td>数据与控制信息的结构、字段长度、格式与信号电平（“怎么写”）</td><td>IPv4 首部占 20 B，前 4 位为版本号，目的 IP 位于第 17–20 字节</td></tr><tr><td><code>语义（Semantics）</code></td><td>需要发出何种控制信息、完成何种动作及如何响应差错（“什么意思”）</td><td>TCP 首部 <code>SYN=1</code> 表示请求建立连接，<code>RST=1</code> 表示异常重置连接</td></tr><tr><td><code>同步 / 时序（Timing）</code></td><td>事件发生的先后顺序、计时约束与收发速度匹配（“何时发、发多快”）</td><td>TCP 三次握手顺序、停等协议超时重传、滑动窗口流量控制</td></tr></tbody></table><h4>协议（水平）vs 服务（垂直）与数据单元关系</h4><ul><li><strong>方向不同</strong>：协议是<strong>水平方向</strong>的，控制两台主机同层对等实体间的对话；服务是<strong>垂直方向</strong>的，由下层通过<strong>服务访问点（SAP）</strong>向上层提供，且下层协议的实现细节对上层透明。</li><li><strong>典型 SAP 示例</strong>：链路层给网络层的 SAP 可对应以太网类型/LSAP，网络层给传输层的 SAP 对应 IP 协议号，传输层给应用层的 SAP 对应<strong>端口号</strong>。</li><li><strong>PDU、SDU 与 PCI</strong>：上层交给下层的数据称为服务数据单元（<strong>SDU</strong>），本层为其添加的首部/尾部控制信息称为协议控制信息（<strong>PCI</strong>），合并形成本层协议数据单元：<code>本层 PDU = 本层 PCI + 本层 SDU</code>（也是下一层的 SDU）。</li></ul><h4>各层常见网络互联设备定位速查</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">工作层次</th><th scope=\"col\">代表设备</th><th scope=\"col\">核心处理依据与隔离能力</th></tr></thead><tbody><tr><td><code>L1 物理层</code></td><td>中继器（Repeater）、集线器（Hub）</td><td>仅对原始比特电/光信号放大整形再广播；<strong>既不隔离冲突域，也不隔离广播域</strong></td></tr><tr><td><code>L2 数据链路层</code></td><td>网桥（Bridge）、二层交换机（Switch）</td><td>按帧内 <strong>MAC 地址</strong>查表转发并校验 FCS；<strong>隔离冲突域</strong>，但默认不隔离广播域（需靠 VLAN）</td></tr><tr><td><code>L3 网络层</code></td><td>路由器（Router）、三层交换机</td><td>按分组 <strong>IP 地址</strong>查路由表跨网段转发；<strong>既隔离冲突域，又隔离广播域</strong></td></tr><tr><td><code>L4–L7 高层</code></td><td>网关（Gateway）、应用层代理/防火墙</td><td>完成传输层及以上不同协议体系的转换、深度报文检测（DPI）与访问控制</td></tr></tbody></table>"
+    },
+    {
+      "id": "campus-design",
+      "title": "园区网分层、容量估算与验收",
+      "summary": "从使用需求推导接入、汇聚、核心和出口的职责，再以峰值负荷、冗余和验收指标检验设计。",
+      "keyTakeaway": "接入连接终端，汇聚定义路由和策略边界，核心提供模块间的可靠高速转发。规模较小可合并汇聚与核心。",
+      "example": "同一楼层有 48 个 1 Gb/s 接入口，两条 10 Gb/s 上联做聚合。端口额定速率比约 2.4∶1，单条上联故障时约 4.8∶1。",
+      "pitfall": "额定速率比不等于实际忙时利用率。冗余链路还应避免共用单电源、单设备和单光缆路由。",
+      "bodyHtml": "<h4>先定业务约束</h4><p>清点用户和接入端口，按员工、访客、语音、服务器和管理区划分网络。记录业务访问关系、峰值吞吐、单向时延和中断容限。地址规划给各楼栋分配连续地址块，基础网段长度由终端数量和增长余量决定。</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">层次</th><th scope=\"col\">主要职责</th><th scope=\"col\">验收时观察</th></tr></thead><tbody><tr><td>接入</td><td>终端、AP 与 PoE，接入口 VLAN 和入网认证</td><td>端口与 PoE 容量，访客与员工隔离</td></tr><tr><td>汇聚</td><td>VLAN 网关、策略边界与路由汇总</td><td>跨网段路径、主备网关切换和 ACL 命中</td></tr><tr><td>核心</td><td>汇聚区之间低时延、高可用转发</td><td>主备路径容量、端到端丢包和收敛时间</td></tr><tr><td>互联网出口</td><td>上联运营商，对外业务经防火墙与明确路由</td><td>外联和跨区域权限、双出口切换</td></tr></tbody></table><h4>从逻辑图落实到验收用例</h4><p>在图中同时标出接口速率、链路所属设备、网关地址与管理路径。分别测试正常连通、授权访问、峰值负荷和单故障。先测业务基线，再断开一条实验上联，记录中断时长、剩余吞吐以及回切后的路由和会话状态。</p>",
+      "supplement": true
     }
   ],
   "mindmap": [
@@ -207,6 +217,22 @@
             {
               "label": "互联设备分层：L1 集线器 / L2 交换机 / L3 路由器 / L4+ 网关",
               "target": "protocol-service"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "网络规划与验收",
+      "target": "campus-design",
+      "children": [
+        {
+          "label": "园区网分层、容量估算与验收",
+          "target": "campus-design",
+          "children": [
+            {
+              "label": "接入连接终端，汇聚定义路由和策略边界，核心提供模块间的可靠高速转发。规模较小可合并汇聚与核心。",
+              "target": "campus-design"
             }
           ]
         }
@@ -743,6 +769,90 @@
           }
         ]
       }
+    },
+    {
+      "type": "net-campus-design",
+      "sectionId": "campus-design",
+      "title": "园区三层与出口分工",
+      "caption": "从终端接入到跨区域转发，沿途核对每一层的验收对象。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "client",
+            "x": 75,
+            "y": 75,
+            "title": "终端与 AP",
+            "note": "员工、访客、语音"
+          },
+          {
+            "id": "access",
+            "x": 250,
+            "y": 75,
+            "title": "接入",
+            "note": "VLAN / PoE"
+          },
+          {
+            "id": "distribution",
+            "x": 467,
+            "y": 75,
+            "title": "汇聚",
+            "note": "网关 / 策略"
+          },
+          {
+            "id": "core",
+            "x": 645,
+            "y": 75,
+            "title": "核心",
+            "note": "高速转发"
+          }
+        ],
+        "links": [
+          {
+            "from": "client",
+            "to": "access",
+            "label": "",
+            "directed": true,
+            "dashed": false
+          },
+          {
+            "from": "access",
+            "to": "distribution",
+            "label": "楼栋上联",
+            "directed": true,
+            "dashed": false
+          },
+          {
+            "from": "distribution",
+            "to": "core",
+            "label": "",
+            "directed": true,
+            "dashed": false
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "终端入网",
+          "detail": "接入交换机为员工终端和 AP 提供端口，按规划分配 VLAN。",
+          "parts": [
+            "client",
+            "access",
+            "edge-1"
+          ]
+        },
+        {
+          "label": "跨区转发",
+          "detail": "汇聚承担网关与策略，核心负责汇聚模块间转发。",
+          "parts": [
+            "distribution",
+            "core",
+            "edge-2",
+            "edge-3"
+          ]
+        }
+      ]
     }
   ]
 }
