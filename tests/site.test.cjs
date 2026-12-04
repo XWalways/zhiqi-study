@@ -212,12 +212,15 @@ test('computer/database publishes nine chapters with linked lessons and a source
   };
   assert.equal(course.title, '数据库系统');
   assert.equal(loadChapter('index').data.course.title, course.title);
+  assert.equal(course.chapterGroups.length, 3);
+  assert.deepEqual(course.chapterGroups.flatMap(group => group.chapters), course.chapters.map(chapter => chapter.id));
   assert.deepEqual(indexed.map(chapter => chapter.textbookChapter), [6, 7, 8, 9, 11, 12, 13, 14, 16]);
   assert.deepEqual(course.chapters.map(chapter => chapter.id), indexed.map(chapter => chapter.chapter));
   const sourceQuestions = new Map();
   const seenQuestions = new Set();
   const chapterLessons = new Map();
   const references = [];
+  const dbVisualTypes = new Set();
   for (const id of course.chapters.map(chapter => chapter.id)) {
     const { html, data } = loadChapter(id);
     const source = indexed.find(chapter => chapter.chapter === id);
@@ -226,16 +229,36 @@ test('computer/database publishes nine chapters with linked lessons and a source
     assert.ok(data.chapter.ready);
     assert.deepEqual(ids, new Set(Object.values(source.sections)));
     assert.equal(data.questions.length, source.publishedChoices);
+    assert.ok((data.chapter.visuals || []).length >= 1, `computer/database/${id} should have at least 1 visual`);
+    assert.ok(html.includes('assets/visuals/database-visuals.js'), `computer/database/${id} should load database-visuals.js`);
+    for (const visual of data.chapter.visuals) {
+      assert.ok(ids.has(visual.sectionId));
+      assert.ok(!dbVisualTypes.has(visual.type));
+      dbVisualTypes.add(visual.type);
+    }
     const mapTargets = [];
-    const checkMap = nodes => nodes.forEach(node => {
-      assert.ok(ids.has(node.target), node.label);
-      mapTargets.push(node.target);
-      if (node.children) checkMap(node.children);
-    });
-    checkMap(data.lessons.mindmap);
+    let focusCount = 0;
+    const checkMap = (nodes, depth) => {
+      assert.ok(nodes.length > 0, `database chapter ${id} has an empty map branch`);
+      for (const node of nodes) {
+        assert.ok(node.label?.trim(), `database chapter ${id} has an unlabeled map node`);
+        assert.ok(ids.has(node.target), node.label);
+        assert.doesNotMatch(node.label, /★\s*(?:重点|必考|高频)|【(?:重点|核心|易错|注意)】/, node.label);
+        mapTargets.push(node.target);
+        if (node.highlight) {
+          assert.ok(!node.children?.length, `database chapter ${id}: highlight should target leaf study points: ${node.label}`);
+          focusCount++;
+        }
+        if (node.children?.length) checkMap(node.children, depth + 1);
+        else assert.ok(depth >= 3, `database chapter ${id}: ${node.label} needs a 3-level specific study point`);
+      }
+    };
+    checkMap(data.lessons.mindmap, 1);
+    assert.ok(focusCount >= 3, `database chapter ${id} should highlight key leaf study points`);
     assert.deepEqual(new Set(mapTargets), ids);
     for (const section of data.lessons.sections) {
       assert.ok(section.summary && section.keyTakeaway && section.example && section.pitfall);
+      assert.doesNotMatch(section.bodyHtml.trimStart(), new RegExp(`^<h4>${section.title.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')}</h4>`), `Duplicate h4 heading in ${section.id}`);
       references.push(...section.bodyHtml.matchAll(/href="\.\/(\d{2})\.html#([\w-]+)"/g));
     }
     const originals = require(path.join(databasePath, 'chapters', `${id}-questions.json`));
@@ -578,6 +601,7 @@ test('all shared JS assets parse cleanly as valid JavaScript', () => {
     'assets/visuals/extra-visuals.js',
     'assets/visuals/security-visuals.js',
     'assets/visuals/network-visuals.js',
+    'assets/visuals/database-visuals.js',
     'sw.js',
   ];
   for (const rel of jsFiles) {
@@ -905,7 +929,11 @@ test('security notes enrichment is integrated across corresponding chapters clea
     ...fs.readdirSync(path.join(root, 'courses/computer/security/chapters'))
       .filter(f => f.endsWith('-lessons.json'))
       .map(f => path.join(root, 'courses/computer/security/chapters', f)),
+    ...fs.readdirSync(path.join(root, 'courses/computer/database/chapters'))
+      .filter(f => f.endsWith('-lessons.json'))
+      .map(f => path.join(root, 'courses/computer/database/chapters', f)),
     path.join(root, 'src/visuals/security-visuals.js'),
+    path.join(root, 'src/visuals/database-visuals.js'),
   ];
   for (const file of svgSources) {
     const content = fs.readFileSync(file, 'utf8');

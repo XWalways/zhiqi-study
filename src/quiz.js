@@ -229,11 +229,14 @@
       toolbar.append(tabs);
       const unscoredCount = testQuestions.length - graded.length;
       const testCount = `${graded.length} 道计分题` + (unscoredCount ? ` · ${unscoredCount} 道不计分题` : '');
-      const stats = el('span', 'muted', mode === 'wrong' ? `历史错题 ${list.length} 道 · 答对后保留记录` : mode === 'test' ? testCount : `${questions.length} 道练习题 · 答题记录保存在当前浏览器`);
+      const stats = el('span', 'muted', !questions.length ? '综合案例精讲章 · 无客观选择题' : mode === 'wrong' ? `历史错题 ${list.length} 道 · 答对后保留记录` : mode === 'test' ? testCount : `${questions.length} 道练习题 · 答题记录保存在当前浏览器`);
       toolbar.append(stats); root.append(toolbar);
-      if (mode === 'test') renderTestSummary(s);
+      if (mode === 'test' && testQuestions.length) renderTestSummary(s);
       if (!q) {
-        root.append(el('div', 'quiz-empty', mode === 'wrong' ? '还没有错题。完成练习后，答错的题目会出现在这里。' : '本章暂无题目。'));
+        const emptyText = !questions.length
+          ? '本章为综合案例与设计实践章，暂无客观选择题，请结合「考点精讲」中的 SQL 与模式设计案例演练。'
+          : mode === 'wrong' ? '还没有错题。完成练习后，答错的题目会出现在这里。' : '本章暂无题目。';
+        root.append(el('div', 'quiz-empty', emptyText));
         return;
       }
       const groups = [];

@@ -1,46 +1,94 @@
 {
   "title": "数据库设计与案例分析",
-  "subtitle": "通过两个完整案例把业务规则、关系设计和 SQL 验证连起来。",
+  "subtitle": "通过五类递进复杂 SQL 实战模板与三大行业数据库建模案例，贯通粒度对齐、反匹配查询、完整建表约束与高并发防双占事务。",
   "sections": [
     {
       "id": "sql-case",
       "title": "SQL 应用案例",
-      "summary": "用订单、客户和明细练习连接、汇总及反向匹配。",
-      "keyTakeaway": "先确认统计粒度与需要保留的行，再选择连接与分组方法。",
-      "example": "输出每个客户的订单行金额，保留没有订单的客户并把金额填为零。",
-      "pitfall": "跨越 1:N 关系后直接统计订单数会重复计数，先按订单汇总或按订单号去重。",
-      "bodyHtml": "<h4>SQL 应用案例</h4><p>建立客户、订单与明细三个关系。客户到订单为 1:N，订单到明细也为 1:N。成交金额由数量和成交价计算。报表要保留所有客户，因此从客户开始左连接。验证有订单、无订单和多行明细三类输入。若需查没有购买某产品的客户，用以客户为相关变量的 NOT EXISTS。</p><pre><code class=\"language-sql\">SELECT c.id, COALESCE(SUM(l.quantity * l.unit_price), 0) AS amount\nFROM customer AS c\nLEFT JOIN order_header AS o ON o.customer_id = c.id\nLEFT JOIN order_line AS l ON l.order_id = o.id\nGROUP BY c.id\nORDER BY c.id;</code></pre><p>涉及关联与分组时可练习<a href=\"./03.html#sql-queries\">查询、连接与聚合</a>。</p>"
+      "summary": "基于“客户—订单头—订单明细”标准电商表结构，逐行拆解左外连接保零行、防 1:N 粒度放大、窗口函数分组 Top-N 与双层 NOT EXISTS 实战模板。",
+      "keyTakeaway": "多表联查统计先核对当前结果集粒度：联查明细表后统计订单头指标必加 DISTINCT 或先子查询预聚合；保留零值主表实体必用 LEFT JOIN + COALESCE 且右表条件放 ON。",
+      "example": "客户张三有 1 笔订单（运费 15 元），内含 3 件商品明细：若直接联查 SUM(o.shipping_fee) 会算成 45 元，必须先按订单汇总明细再加运费！",
+      "pitfall": "在 LEFT JOIN 中若把 AND o.created_at >= '2026-01-01' 错写进 WHERE 子句，所有 2026 年无订单客户因 o.created_at 为 NULL 会被全部过滤丢失！",
+      "bodyHtml": "<h4>一、案例基准模式与五类高频综合 SQL 实战模板（全逐行注释）</h4><p>设电商核心三张基本表为：客户表 <code>customer(id, name, city)</code>、订单主表 <code>order_header(id, customer_id, shipping_fee, created_at)</code>、订单明细表 <code>order_line(order_id, product_id, quantity, unit_price)</code>。</p><pre><code class=\"language-sql\">-- ==================== 案例 1：保留 0 单客户 + 严防 1:N 连接粒度放大 ==================== \n-- 需求：统计每位客户 2026 年的订单笔数与商品总金额（无单客户也要保留并显示为 0，按总额降序取前 20 名）\nSELECT c.id,\n       c.name,\n       COUNT(DISTINCT o.id) AS order_count,               -- 必加 DISTINCT！防止一笔订单因含多条明细被重复计数\n       COALESCE(SUM(l.quantity * l.unit_price), 0) AS amt -- COALESCE 将未匹配客户的 NULL 转为数值 0\nFROM customer AS c\nLEFT JOIN order_header AS o\n  ON o.customer_id = c.id\n AND o.created_at &gt;= DATE '2026-01-01'                    -- 关键：时间限制必须放在 ON 内，否则无单客户会被 WHERE 抹掉！\nLEFT JOIN order_line AS l\n  ON l.order_id = o.id\nGROUP BY c.id, c.name                                     -- 按客户主键及名称分组\nORDER BY amt DESC, c.id ASC                               -- 按消费总额降序排列\nLIMIT 20 OFFSET 0;                                        -- 分页截取前 20 名客户\n\n-- ==================== 案例 2：先子查询预聚合对齐粒度（彻底避免主表运费翻倍） ====================\n-- 需求：精确计算每笔订单的“商品货款 + 整单运费”实付总额\nSELECT o.id AS order_id,\n       o.customer_id,\n       COALESCE(sub.goods_amt, 0) + o.shipping_fee AS pay_total -- 此时一行对应一笔订单，加运费绝不翻倍！\nFROM order_header AS o\nLEFT JOIN (\n  -- 先在派生子查询内将 order_line 聚合成“每个 order_id 唯一一行”：\n  SELECT order_id, SUM(quantity * unit_price) AS goods_amt\n  FROM order_line\n  GROUP BY order_id\n) AS sub ON sub.order_id = o.id;\n\n-- ==================== 案例 3：分组求 Top-1（找出每位客户金额最高的那一笔订单） ====================\nWITH OrderTotals AS (\n  SELECT o.id AS order_id,\n         o.customer_id,\n         SUM(l.quantity * l.unit_price) AS total_amt,\n         -- 窗口函数按客户分区、按金额降序编号（同人最贵订单 rn = 1）：\n         ROW_NUMBER() OVER (PARTITION BY o.customer_id ORDER BY SUM(l.quantity * l.unit_price) DESC, o.id ASC) AS rn\n  FROM order_header AS o\n  JOIN order_line AS l ON l.order_id = o.id\n  GROUP BY o.id, o.customer_id\n)\nSELECT customer_id, order_id, total_amt\nFROM OrderTotals\nWHERE rn = 1;                                             -- 精准取出每位客户的最高额订单\n\n-- ==================== 案例 4：安全反匹配（查询从未购买过商品 9001 的客户） ====================\nSELECT c.id, c.name\nFROM customer AS c\nWHERE NOT EXISTS (                                        -- 用相关 NOT EXISTS 替代易被 NULL 破坏的 NOT IN\n  SELECT 1\n  FROM order_header AS o\n  JOIN order_line AS l ON l.order_id = o.id\n  WHERE o.customer_id = c.id AND l.product_id = 9001\n);</code></pre><p>更多查询语法细节可联动复习第 3 章 <a href=\"./03.html#sql-queries\">查询、连接、聚合与数据更新全解</a>。</p>"
     },
     {
       "id": "design-case",
       "title": "数据库设计应用案例",
-      "summary": "用比赛、孵化基地与停车场三个场景理解规则和表结构。",
-      "keyTakeaway": "先识别实体身份与约束，再用不同业务场景检验模式与事务。",
-      "example": "同一车位允许多次历史停车，用单独记录标识每次入场，并限制同一时刻只有一笔开放停车。",
-      "pitfall": "只存当前占用状态无法重建历史入住和收费记录。",
-      "bodyHtml": "<h4>数据库设计应用案例</h4><p>联赛场景可建球队、赛季、参赛和比赛。比赛分别引用主队和客队，校验两队不同且均属于该赛季。孵化基地场景可建企业、场地、入驻合同，合同保留起止期并验证同一场地的有效租期不会重叠。</p><p>停车场场景可建车位、车辆和停车记录，停车记录保留入场、出场和收费信息。开单与更新车位状态需在同一事务里完成，以约束或并发控制避免重复占用。验证空车位、重复入场、正常离场、历史核算和并发申请。</p><p>可回到<a href=\"./05.html#design-logical\">逻辑设计与 E-R 转换</a>及<a href=\"./06.html#concurrency-control\">并发控制</a>查看相关练习。</p>"
+      "summary": "完整剖析体育联赛双外键约束、孵化基地时态租期排他与智慧停车场“状态表 + 流水表”高并发防双占 DDL 与事务代码。",
+      "keyTakeaway": "工程数据库设计必须把“当前资源实时状态”与“不可篡改历史事件流水”拆表分离，用表级 CHECK／复合外键锁死静态非法状态，用行锁＋条件唯一索引锁死并发竞态。",
+      "example": "智慧停车场入场事务：SELECT ... FOR UPDATE 锁住目标车位行 → 校验 FREE → INSERT 入场记录(out_time IS NULL) → UPDATE 车位 OCCUPIED → COMMIT。",
+      "pitfall": "若应用层只做“先普通 SELECT 看车位为空，再各自 INSERT”，高并发两辆车同时到达毫秒级窗口内都会读到 FREE，导致同一车位开出两张在场停放单！",
+      "bodyHtml": "<h4>一、三大经典工程建模案例架构对比</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">案例系统</th><th scope=\"col\">核心实体与关系模式拆分</th><th scope=\"col\">必设完整性约束与事务防线</th></tr></thead><tbody><tr><td><strong>1. 体育联赛赛程</strong></td><td>球队 <code>team</code>、赛季 <code>season</code>、参赛资格 <code>season_team(season_id, team_id)</code>、比赛 <code>match_game</code></td><td>主队与客队双外键同引自球队表；<code>CHECK (home_id &lt;&gt; away_id)</code> 防同队自赛；<strong>双复合外键</strong> <code>(season_id, home_id)</code> 与 <code>(season_id, away_id)</code> 参照 <code>season_team</code> 确保两队均已报名该赛季</td></tr><tr><td><strong>2. 孵化基地租赁</strong></td><td>入驻企业 <code>company</code>、物理场地 <code>space_unit</code>、租赁合同 <code>lease_contract</code></td><td><code>CHECK (end_date &gt; start_date)</code>；退租改状态留档不物理删行；防同场地有效租期交叉重叠（<code>s₁ &lt; e₂ AND s₂ &lt; e₁</code>）</td></tr><tr><td><strong>3. 智慧停车场</strong></td><td>车位状态表 <code>parking_spot</code>、车辆表 <code>vehicle</code>、进出场计费流水表 <code>parking_record</code></td><td><strong>状态与历史流水分离</strong>；入场开单与改车位状态包裹进同一事务加 <code>FOR UPDATE</code> 排他行锁，并建 <code>WHERE out_time IS NULL</code> <strong>部分唯一索引</strong>做数据库级最终兜底</td></tr></tbody></table><h4>二、智慧停车场逻辑模型图解与落地 DDL + 并发防双占事务代码</h4><div class=\"scan-diagram\"><svg viewBox=\"0 0 680 148\" role=\"img\" aria-label=\"智慧停车场车位表、车辆表与停车记录流水表逻辑主外键及并发排他锁保护图\"><rect x=\"16\" y=\"28\" width=\"176\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"104\" y=\"52\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12\" font-weight=\"700\">parking_spot（实时状态）</text><text x=\"104\" y=\"74\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.8\" font-weight=\"660\">[PK] spot_id</text><text x=\"104\" y=\"93\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.5\">zone_code, status(FREE/BUSY)</text><text x=\"104\" y=\"110\" text-anchor=\"middle\" fill=\"var(--mv-c2)\" font-size=\"10\" font-weight=\"700\">入场先加 X 行锁 FOR UPDATE</text><rect x=\"236\" y=\"18\" width=\"212\" height=\"112\" rx=\"8\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\" stroke-width=\"1.8\"/><text x=\"342\" y=\"42\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12\" font-weight=\"700\">parking_record（历史流水）</text><text x=\"342\" y=\"63\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.8\" font-weight=\"660\">[PK] record_id</text><text x=\"342\" y=\"82\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.6\">[FK] spot_id  |  [FK] plate_no</text><text x=\"342\" y=\"100\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.4\">in_time, out_time(在场为NULL), fee</text><text x=\"342\" y=\"118\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10\" font-weight=\"700\">唯一部分索引：out_time IS NULL</text><rect x=\"492\" y=\"28\" width=\"172\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><text x=\"578\" y=\"52\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12\" font-weight=\"700\">vehicle（车辆档案）</text><text x=\"578\" y=\"74\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.8\" font-weight=\"660\">[PK] plate_no</text><text x=\"578\" y=\"93\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.5\">owner_name, member_tier</text><line x1=\"192\" y1=\"74\" x2=\"236\" y2=\"74\" stroke=\"var(--accent)\" stroke-width=\"1.8\"/><line x1=\"448\" y1=\"74\" x2=\"492\" y2=\"74\" stroke=\"var(--accent)\" stroke-width=\"1.8\"/></svg></div><pre><code class=\"language-sql\">-- ==================== 1. 智慧停车场核心表结构与兜底唯一约束 DDL ====================\nCREATE TABLE parking_spot (\n  spot_id   VARCHAR(16) PRIMARY KEY,            -- 车位唯一编号（如 'B2-A088'）\n  status     VARCHAR(12) NOT NULL DEFAULT 'FREE' CHECK (status IN ('FREE', 'OCCUPIED', 'MAINT'))\n);\n\nCREATE TABLE parking_record (\n  record_id BIGINT PRIMARY KEY,                 -- 每次进出场生成独立流水主键，永久保留历史账单\n  spot_id   VARCHAR(16) NOT NULL REFERENCES parking_spot(spot_id),\n  plate_no  VARCHAR(12) NOT NULL,\n  in_time   TIMESTAMP NOT NULL,\n  out_time  TIMESTAMP,                          -- 车辆在场期间为 NULL，离场结算时写入出场时间\n  fee       DECIMAL(10, 2) CHECK (fee &gt;= 0),\n  CONSTRAINT ck_park_time CHECK (out_time IS NULL OR out_time &gt;= in_time)\n);\n\n-- 数据库级终极防重兜底：同一时刻（out_time IS NULL），同一车位最多 1 笔在场单，同一车牌也最多 1 笔在场单！\nCREATE UNIQUE INDEX uq_active_spot  ON parking_record (spot_id)  WHERE out_time IS NULL;\nCREATE UNIQUE INDEX uq_active_plate ON parking_record (plate_no) WHERE out_time IS NULL;\n\n-- ==================== 2. 车辆入场原子防并发抢位事务模板 ====================\nSTART TRANSACTION;\n-- 第一步：对目标车位加排他行锁（X 锁），阻塞同一毫秒抢占该车位的其他并发事务\nSELECT status FROM parking_spot WHERE spot_id = 'B2-A088' FOR UPDATE;\n\n-- 第二步：确认状态为 FREE 后，插入未离场流水并同步更新车位状态为 OCCUPIED\nINSERT INTO parking_record (record_id, spot_id, plate_no, in_time)\nVALUES (202612030001, 'B2-A088', '浙A88888', CURRENT_TIMESTAMP);\n\nUPDATE parking_spot SET status = 'OCCUPIED' WHERE spot_id = 'B2-A088';\nCOMMIT;                                         -- 提交事务并释放排他锁</code></pre><p>模式转换与并发封锁理论可回看第 5 章 <a href=\"./05.html#design-logical\">逻辑设计与 E-R 转换</a> 及第 6 章 <a href=\"./06.html#concurrency-control\">并发四大问题、隔离级别、封锁与两段锁协议</a>。</p>"
     }
   ],
   "mindmap": [
     {
-      "label": "SQL 应用案例",
+      "label": "SQL 复杂分析案例方法论",
       "target": "sql-case",
-      "highlight": true,
       "children": [
         {
-          "label": "先确认统计粒度与需要保留的行，再选择连接与分组方法。",
-          "target": "sql-case"
+          "label": "左外连接保零行与粒度对齐",
+          "target": "sql-case",
+          "children": [
+            {
+              "label": "全集保留与 ON 条件铁律：从主表发起 LEFT JOIN 并配 COALESCE(SUM(...), 0)｜右表时间／状态筛选必放 ON 子句，写进 WHERE 会丢失 0 值行",
+              "target": "sql-case",
+              "highlight": true
+            },
+            {
+              "label": "防 1:N 连接粒度放大（Fan-out）：联查明细后统计主表笔数必写 COUNT(DISTINCT o.id)，统计主表运费等金额须先将明细子查询预聚合",
+              "target": "sql-case",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "label": "分组 Top-N 与安全反匹配",
+          "target": "sql-case",
+          "children": [
+            {
+              "label": "分组极值与反匹配模板：用 ROW_NUMBER() OVER (PARTITION BY ...) 取每组 Top-1｜用相关 NOT EXISTS 替代易被 NULL 破坏的 NOT IN",
+              "target": "sql-case",
+              "highlight": true
+            }
+          ]
         }
       ]
     },
     {
-      "label": "数据库设计应用案例",
+      "label": "多场景数据库建模与并发控制",
       "target": "design-case",
-      "highlight": true,
       "children": [
         {
-          "label": "先识别实体身份与约束，再用不同业务场景检验模式与事务。",
-          "target": "design-case"
+          "label": "角色双外键与时态区间排他",
+          "target": "design-case",
+          "children": [
+            {
+              "label": "联赛主客队双外键约束：match 表主客队同引球队表｜设 CHECK(主<>客) 并用复合外键参照赛季参赛登记表核验资格",
+              "target": "design-case"
+            },
+            {
+              "label": "孵化基地时态合同防重叠：独立合同表存 [start_date, end_date] 留存历史轨迹｜以区间排他约束或行锁阻断同场地租期交叉",
+              "target": "design-case",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "label": "状态流水分离与并发防双占",
+          "target": "design-case",
+          "children": [
+            {
+              "label": "状态表 + 流水表双轨设计：车位表反映当前空闲态，停车流水表持久化 in_time / out_time / fee 支撑多次进出与历史审计",
+              "target": "design-case",
+              "highlight": true
+            },
+            {
+              "label": "入场防并发双占双重保险：同一事务内用 SELECT ... FOR UPDATE 锁车位行更新状态＋建立 out_time IS NULL 条件唯一索引兜底",
+              "target": "design-case",
+              "highlight": true
+            }
+          ]
         }
       ]
     }

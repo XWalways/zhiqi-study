@@ -1,146 +1,191 @@
 {
   "title": "数据库设计",
-  "subtitle": "从业务规则、E-R 图和关系模型，走到实施、验证和日常维护。",
+  "subtitle": "遵循新奥尔良六阶段工程方法，贯通 DFD 与数据字典、分 E-R 图三类冲突集成、E-R 向关系模式转换、物理索引聚簇、数据迁移与重组织／重构造。",
   "sections": [
     {
       "id": "design-lifecycle",
       "title": "设计流程与策略",
-      "summary": "把需求、概念、逻辑、物理、实施和运维串起来。",
-      "keyTakeaway": "概念设计表达业务，逻辑设计确定表和约束，物理设计决定存放和访问方式。",
-      "example": "先确认订单和商品是多对多，再决定用订单明细表和索引实现。",
-      "pitfall": "数据库设计允许迭代，性能问题可能要求回到前一阶段复核假设。",
-      "bodyHtml": "<h4>设计流程与策略</h4><p>可自顶向下先识别业务对象，也可从现有表、数据或表单自底向上归纳。跨部门系统常先建局部模型再整合。每个阶段要保留可核对的产物：需求规格、概念图、逻辑模式、物理方案、迁移验证和维护文档。</p>"
+      "summary": "掌握新奥尔良六阶段数据库生命周期，理解“结构（数据）设计 × 行为（处理）设计”双轨并行模型与常用设计策略。",
+      "keyTakeaway": "数据库设计分需求分析、概念结构设计、逻辑结构设计、物理结构设计、数据库实施、数据库运行和维护六阶段；前两阶段完全独立于具体 DBMS。",
+      "example": "跨院系教务系统采用“自底向上”概念设计：先分别为学籍、排课、选课、财务建立局部 E-R 图，再逐步消解冲突集成为全局 E-R 图。",
+      "pitfall": "概念设计产出的全局 E-R 图不绑定 Oracle 还是 MySQL；进入逻辑设计才依赖关系数据模型，进入物理设计才强依赖具体 DBMS 与存储硬件。",
+      "bodyHtml": "<div class=\"scan-diagram\"><svg viewBox=\"0 0 680 174\" role=\"img\" aria-label=\"数据库设计新奥尔良六阶段结构设计与行为设计双轨并行流程图\"><defs><marker id=\"arr-dl\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--accent)\"/></marker></defs><text x=\"340\" y=\"24\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12.3\" font-weight=\"700\">数据库工程六阶段（上轨：数据库结构设计  ×  下轨：应用程序行为处理设计）</text><rect x=\"12\" y=\"42\" width=\"96\" height=\"96\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/><text x=\"60\" y=\"72\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"11.5\" font-weight=\"700\">1. 需求分析</text><text x=\"60\" y=\"94\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.2\">DFD + 数据字典</text><text x=\"60\" y=\"114\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"9.8\">与 DBMS 无关</text><line x1=\"108\" y1=\"90\" x2=\"122\" y2=\"90\" stroke=\"var(--accent)\" stroke-width=\"1.6\" marker-end=\"url(#arr-dl)\"/><rect x=\"126\" y=\"42\" width=\"96\" height=\"96\" rx=\"8\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/><text x=\"174\" y=\"72\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"11.5\" font-weight=\"700\">2. 概念设计</text><text x=\"174\" y=\"94\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.2\">全局 E-R 模型</text><text x=\"174\" y=\"114\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"9.8\">与 DBMS 无关</text><line x1=\"222\" y1=\"90\" x2=\"236\" y2=\"90\" stroke=\"var(--accent)\" stroke-width=\"1.6\" marker-end=\"url(#arr-dl)\"/><rect x=\"240\" y=\"42\" width=\"96\" height=\"96\" rx=\"8\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"288\" y=\"72\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"11.5\" font-weight=\"700\">3. 逻辑设计</text><text x=\"288\" y=\"94\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.2\">关系模式+范式</text><text x=\"288\" y=\"114\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"9.8\" font-weight=\"650\">依赖关系模型</text><line x1=\"336\" y1=\"90\" x2=\"350\" y2=\"90\" stroke=\"var(--accent)\" stroke-width=\"1.6\" marker-end=\"url(#arr-dl)\"/><rect x=\"354\" y=\"42\" width=\"96\" height=\"96\" rx=\"8\" fill=\"var(--warning-soft)\" stroke=\"var(--mv-c2)\"/><text x=\"402\" y=\"72\" text-anchor=\"middle\" fill=\"var(--mv-c2)\" font-size=\"11.5\" font-weight=\"700\">4. 物理设计</text><text x=\"402\" y=\"94\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.2\">索引/聚簇/分区</text><text x=\"402\" y=\"114\" text-anchor=\"middle\" fill=\"var(--mv-c2)\" font-size=\"9.8\" font-weight=\"650\">强依赖具体DBMS</text><line x1=\"450\" y1=\"90\" x2=\"464\" y2=\"90\" stroke=\"var(--accent)\" stroke-width=\"1.6\" marker-end=\"url(#arr-dl)\"/><rect x=\"468\" y=\"42\" width=\"92\" height=\"96\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><text x=\"514\" y=\"72\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11.5\" font-weight=\"700\">5. 实施阶段</text><text x=\"514\" y=\"94\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.2\">DDL建库+装数</text><text x=\"514\" y=\"114\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"9.8\">程序联调试运行</text><line x1=\"560\" y1=\"90\" x2=\"574\" y2=\"90\" stroke=\"var(--accent)\" stroke-width=\"1.6\" marker-end=\"url(#arr-dl)\"/><rect x=\"578\" y=\"42\" width=\"90\" height=\"96\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><text x=\"623\" y=\"72\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11.5\" font-weight=\"700\">6. 运行维护</text><text x=\"623\" y=\"94\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.2\">备份/监控调优</text><text x=\"623\" y=\"114\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"9.8\">重组织/重构造</text><text x=\"340\" y=\"158\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.8\">四种常用概念设计策略：自顶向下、自底向上（最常用）、逐步扩张（由里向外）、混合策略</text></svg></div>"
     },
     {
       "id": "design-requirements",
       "title": "需求分析与数据字典",
-      "summary": "把前台操作、数据项、约束和性能指标写进需求产物。",
-      "keyTakeaway": "需求应表达必须支持的操作、规则、访问权限和可验收条件。",
-      "example": "用数据字典记录车位状态、值域、修改来源及与停车记录的关系。",
-      "pitfall": "表单字段只是需求证据，还要确认来源、生命周期和跨部门口径。",
-      "bodyHtml": "<h4>需求分析与数据字典</h4><p>通过访谈、流程走查与数据样本识别数据需求、处理需求、安全需求和性能需求。数据字典定义数据项、数据结构、数据流和数据存储。需求规格应记录正常流程、例外、业务峰值、历史保留和角色访问规则。用实际业务案例回放规则，再进入建模。</p>"
+      "summary": "掌握信息／处理／安全性与完整性需求采集，熟练读懂数据流图（DFD）四种图元与数据字典（DD）五类条目及定义算符。",
+      "keyTakeaway": "数据字典是关于数据库中数据的描述（元数据，在需求分析阶段建立），由数据项、数据结构、数据流、数据存储、处理过程五部分组成。",
+      "example": "数据字典定义“学生证 = 学号 + 姓名 + [本科生 | 研究生] + 1{选课编码}8”，其中 + 表连接、[|] 表任选其一、1{}8 表重复 1～8 次。",
+      "pitfall": "数据项是数据字典中不可再分的最小组成单位；切勿把需求阶段建立的设计文档“数据字典”与数据库运行后由 DBMS 自动维护的“系统目录”时间点弄反。",
+      "bodyHtml": "<div class=\"scan-diagram\"><svg viewBox=\"0 0 680 156\" role=\"img\" aria-label=\"数据流图DFD四图元与数据字典DD五类条目对应关系图\"><rect x=\"12\" y=\"12\" width=\"312\" height=\"132\" rx=\"9\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><text x=\"168\" y=\"33\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12.2\" font-weight=\"700\">数据流图（DFD）四大标准构件</text><rect x=\"26\" y=\"58\" width=\"68\" height=\"36\" rx=\"3\" fill=\"var(--surface-subtle)\" stroke=\"var(--heading)\" stroke-width=\"1.5\"/><text x=\"60\" y=\"80\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.8\" font-weight=\"660\">外部源/宿</text><line x1=\"94\" y1=\"76\" x2=\"126\" y2=\"76\" stroke=\"var(--accent)\" stroke-width=\"1.8\"/><text x=\"110\" y=\"68\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"9.8\">数据流</text><rect x=\"126\" y=\"54\" width=\"78\" height=\"44\" rx=\"16\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"165\" y=\"80\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.8\" font-weight=\"700\">加工处理</text><line x1=\"204\" y1=\"76\" x2=\"230\" y2=\"76\" stroke=\"var(--accent)\" stroke-width=\"1.8\"/><line x1=\"230\" y1=\"60\" x2=\"308\" y2=\"60\" stroke=\"var(--heading)\" stroke-width=\"1.8\"/><line x1=\"230\" y1=\"92\" x2=\"308\" y2=\"92\" stroke=\"var(--heading)\" stroke-width=\"1.8\"/><text x=\"269\" y=\"80\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.8\" font-weight=\"660\">数据存储</text><text x=\"168\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.4\">自顶向下逐层分解，刻画系统内数据流动与加工</text><rect x=\"338\" y=\"12\" width=\"330\" height=\"132\" rx=\"9\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"503\" y=\"33\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12.2\" font-weight=\"700\">数据字典（DD）五大条目与常用定义符号</text><text x=\"352\" y=\"56\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"650\">• 五大组成部分：① 数据项（最小不可分） ② 数据结构</text><text x=\"352\" y=\"76\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"650\">  ③ 数据流  ④ 数据存储  ⑤ 处理过程（加工逻辑简述）</text><rect x=\"352\" y=\"90\" width=\"302\" height=\"40\" rx=\"6\" fill=\"var(--accent-soft)\"/><text x=\"503\" y=\"107\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.8\" font-weight=\"700\">定义算符：= 定义为  |  + 和(连接)  |  [a|b] 或(择一)</text><text x=\"503\" y=\"123\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.6\">m{…}n 重复 m 至 n 次  |  (…) 可选出现 0 或 1 次</text></svg></div>"
     },
     {
       "id": "design-conceptual",
       "title": "概念结构设计",
-      "summary": "把局部视图转成可合并的 E-R 模型。",
-      "keyTakeaway": "合并局部模型时检查命名、类型、单位与抽象层次冲突。",
-      "example": "财务的客户编号代表付款方，物流的收件人代表送达对象，两者需要按语义建模。",
-      "pitfall": "要表达有独立身份和生命周期的对象时，应评估是否建成实体。",
-      "bodyHtml": "<h4>概念结构设计</h4><p>确定矩形所代表的实体和属性，补上联系的基数、参与约束与联系自身的属性。先画局部结构再合并时，检查同义异名、同名异义、值域与单位，以及一方视为属性、另一方视为实体的结构冲突。合并后重新走查一对一、一对多、多对多和弱实体标识。</p>"
+      "summary": "遵循实体／属性两条划分准则建立局部 E-R 图，通过消除属性冲突、命名冲突与结构冲突并剔除冗余导出全局 E-R 模型。",
+      "keyTakeaway": "属性不可再分且不能与其他实体直接发生联系；集成局部 E-R 图分“合并解决三类冲突”与“修改重构消除冗余属性／冗余联系”两步。",
+      "example": "采购部把“供应商”画成含地址电话的独立实体，仓库部把“供应商”仅画成零件实体的一个字符串属性，这属于典型的结构冲突。",
+      "pitfall": "区分三类冲突：类型/单位不同属“属性冲突”；同名异义、异名同义属“命名冲突”；一处作实体另一处作属性或联系基数不同（1:N vs M:N）属“结构冲突”！",
+      "bodyHtml": "<div class=\"scan-diagram\"><svg viewBox=\"0 0 680 164\" role=\"img\" aria-label=\"分E-R图集成合并阶段必须消除的属性冲突、命名冲突与结构冲突分类图\"><rect x=\"12\" y=\"12\" width=\"208\" height=\"140\" rx=\"9\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"116\" y=\"35\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12.3\" font-weight=\"700\">1. 属性冲突（两子类）</text><text x=\"26\" y=\"62\" fill=\"var(--heading)\" font-size=\"11.2\" font-weight=\"660\">• 属性域冲突：</text><text x=\"26\" y=\"80\" fill=\"var(--muted)\" font-size=\"10.6\">  类型/取值范围不同（整数vs串）</text><text x=\"26\" y=\"106\" fill=\"var(--heading)\" font-size=\"11.2\" font-weight=\"660\">• 属性取值单位冲突：</text><text x=\"26\" y=\"124\" fill=\"var(--muted)\" font-size=\"10.6\">  重量用千克 vs 吨 vs 克</text><rect x=\"236\" y=\"12\" width=\"208\" height=\"140\" rx=\"9\" fill=\"var(--surface)\" stroke=\"var(--mv-c2)\"/><text x=\"340\" y=\"35\" text-anchor=\"middle\" fill=\"var(--mv-c2)\" font-size=\"12.3\" font-weight=\"700\">2. 命名冲突（两子类）</text><text x=\"250\" y=\"62\" fill=\"var(--heading)\" font-size=\"11.2\" font-weight=\"660\">• 同名异义：</text><text x=\"250\" y=\"80\" fill=\"var(--muted)\" font-size=\"10.6\">  同一名字在不同部门指代不同物</text><text x=\"250\" y=\"106\" fill=\"var(--heading)\" font-size=\"11.2\" font-weight=\"660\">• 异名同义（一义多名）：</text><text x=\"250\" y=\"124\" fill=\"var(--muted)\" font-size=\"10.6\">  “学号”与“学生代码”指同一属性</text><rect x=\"460\" y=\"12\" width=\"208\" height=\"140\" rx=\"9\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"564\" y=\"35\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12.3\" font-weight=\"700\">3. 结构冲突（三子类）</text><text x=\"474\" y=\"60\" fill=\"var(--heading)\" font-size=\"10.8\" font-weight=\"660\">① 同对象一处为实体、一处为属性</text><text x=\"474\" y=\"88\" fill=\"var(--heading)\" font-size=\"10.8\" font-weight=\"660\">② 同实体在不同子图属性组成不同</text><text x=\"474\" y=\"116\" fill=\"var(--heading)\" font-size=\"10.8\" font-weight=\"660\">③ 实体间联系在不同子图基数不同</text><text x=\"474\" y=\"135\" fill=\"var(--muted)\" font-size=\"10.2\">   （如一处 1:N，另一处 M:N）</text></svg></div><p><strong>消除冗余的判定方法</strong>：合并生成初步 E-R 图后，既可用<strong>分析方法</strong>（以数据字典和函数依赖为依据形式化推导），也可用<strong>规范化理论</strong>消除可由基本数据算出的派生冗余属性和传递导出的冗余联系。</p>"
     },
     {
       "id": "design-logical",
       "title": "逻辑设计与 E-R 转换",
-      "summary": "从实体、关系和业务约束推导表结构与用户视图。",
-      "keyTakeaway": "1:N 通常在 N 侧存外键；M:N 建联系表；1:1 合理选边并约束唯一。",
-      "example": "订单与商品通过明细表关联，在联系表中记录数量与成交单价。",
-      "pitfall": "多对多联系能否以两端主键唯一标识，取决于业务是否允许重复发生。",
-      "bodyHtml": "<h4>逻辑设计与 E-R 转换</h4><p>实体映射为关系，属性映射为列。多值属性通常单独建表。1:N 联系可将一端的主键放入多端，并把联系属性附在多端。M:N 联系映射为独立关系，主键需结合联系是否能多次发生。弱实体的键包含拥有者键与部分键。</p><p>将关系规范化，验证键与引用约束。根据角色定义查询视图，确定应用采用的读取、更新和事务接口。</p>"
+      "summary": "熟练应用二元／多元／自反联系与弱实体、ISA 继承向关系模式的转换公式，精准计算最少关系表数量与各表主外键。",
+      "keyTakeaway": "1:1 并入任一端（加对端主码并设唯一）；1:N 并入 N 端（加 1 端主码与联系属性，不增新表）；M:N 及三元以上联系必独立新建关系表（两端或多端主码组复合主码）。",
+      "example": "含 3 个实体型、1 个 1:N 联系和 2 个 M:N 联系的 E-R 图，转换为关系模式至少生成 3 + 0 + 2 = 5 张关系表！",
+      "pitfall": "若把 1:N 联系单独建成一张关系表，该表的主码只能是“N 端实体的主码”（因为每个 N 端实体至多关联一个 1 端实体），千万不要画蛇添足把 1 端主码也拼进主码！",
+      "bodyHtml": "<table class=\"reference-table\"><thead><tr><th scope=\"col\">E-R 结构类型</th><th scope=\"col\">转换后表数变化</th><th scope=\"col\">主码（PK）与外码（FK）确定铁律</th></tr></thead><tbody><tr><td><strong>1 : 1 联系</strong></td><td>可合并（<strong>+0 表</strong>）或独立（+1 表）</td><td>合并：并入任意一端（优先完全参与端），加入对端主码（设 <code>UNIQUE</code> 外码）及联系属性；独立：任一端主码均可单独作 PK</td></tr><tr><td><strong>1 : N 联系</strong></td><td>可并入 N 端（<strong>+0 表</strong>）或独立（+1 表）</td><td>合并：在 <strong>N 端</strong>加入 <strong>1 端主码（作 FK）</strong>及联系属性，N 端原 PK 不变；独立：<strong>仅以 N 端主码作为 PK</strong></td></tr><tr><td><strong>M : N 联系</strong></td><td><strong>必须新建独立表（+1 表）</strong></td><td>包含两端主码（均作 FK）+ 联系属性；<strong>PK 为两端实体主码的组合</strong>（可重复发生时追加时间戳／流水号）</td></tr><tr><td><strong>多元联系（≥3）</strong></td><td><strong>必须新建独立表（+1 表）</strong></td><td><code>1:1:1</code> 任取两端码组合；<code>1:1:N</code> 取 N 端与任一 1 端码组合；<code>1:M:N</code> 取 M、N 两端码组合；<code>K:M:N</code> 取三端码全组合</td></tr><tr><td><strong>ISA 超类／子类继承</strong></td><td>三种可选映射策略</td><td>① 超类 1 表 + 每子类 1 表（共享超类 PK，最通用）；② 仅建各子类表（完全且不相交时适用）；③ 合并为单一大宽表加类型区分列 <code>type</code></td></tr></tbody></table><pre><code class=\"language-sql\">-- 【E-R 图落地为关系模式 DDL 实例：部门(1)—辖属—员工(N)，员工(M)—参与—项目(N)】\nCREATE TABLE Dept (\n  Dept_id CHAR(4) PRIMARY KEY,                  -- 1 端实体主码\n  Dept_name VARCHAR(30) NOT NULL\n);\n\nCREATE TABLE Emp (\n  Emp_id CHAR(6) PRIMARY KEY,                   -- N 端实体保持自身主码不变\n  Emp_name VARCHAR(20) NOT NULL,\n  Dept_id CHAR(4) REFERENCES Dept(Dept_id),     -- 1:N 联系直接并入 N 端：引入 1 端主码作外键\n  Join_date DATE                                -- 1:N 联系自身的属性一并随之外移到 N 端\n);\n\nCREATE TABLE Emp_Project (\n  Emp_id CHAR(6) REFERENCES Emp(Emp_id),        -- M:N 联系必须独立新建关系表！\n  Proj_id CHAR(8) REFERENCES Project(Proj_id),\n  Work_hours INT NOT NULL CHECK (Work_hours &gt;= 0), -- M:N 联系自身的属性（工时）\n  PRIMARY KEY (Emp_id, Proj_id)                 -- 两端实体主码联合构成联系表的复合主码\n);</code></pre>"
     },
     {
       "id": "design-physical",
       "title": "物理设计与性能验证",
-      "summary": "从数据规模和查询分布推导索引、分区与存放方式。",
-      "keyTakeaway": "用实际查询和写入压力验证索引、分区以及聚簇方案的收益。",
-      "example": "经常按订单状态和日期取待处理单，可比较复合访问路径与时间分区。",
-      "pitfall": "索引越多，更新维护成本越高。用代表性负载和执行计划验证方案。",
-      "bodyHtml": "<h4>物理设计与性能验证</h4><p>收集高频查询的筛选列、连接列、排序列和数据倾斜程度。比较文件组织、索引、分区、压缩和物化策略，并估计维护成本。设计复合索引要考虑列顺序及最常用的等值、范围条件。对设计方案测量延迟、吞吐量、I/O 和容量，检查写入和备份恢复是否受影响。</p>"
+      "summary": "围绕存取方法（B+ 树／Hash 索引、聚簇）与物理存储结构（分区表、日志分离、块参数）优化时间效率、空间效率与维护代价。",
+      "keyTakeaway": "经常用于查询连接排序且高区分度的列宜建 B+ 树索引；聚簇大幅加速同簇扫描但单表仅限 1 个且严禁建在频繁更新列上；大表可用 RANGE/LIST/HASH 分区裁剪扫描。",
+      "example": "亿级订单流水表按月做 RANGE 分区（PARTITION BY RANGE），查询当月报表时优化器自动执行分区裁剪，只扫描当月单个物理子分区。",
+      "pitfall": "索引绝非越多越好：每多建一个二级索引，每次 INSERT/DELETE 及索引列 UPDATE 都必须额外维护对应的 B+ 树节点分裂与合并，显著拉低写吞吐！",
+      "bodyHtml": "<pre><code class=\"language-sql\">-- 【物理设计实战：按订单日期范围分区（RANGE Partitioning）+ 复合索引设计】\nCREATE TABLE Order_History (\n  Order_id BIGINT NOT NULL,\n  Cust_id  BIGINT NOT NULL,\n  Status   VARCHAR(12) NOT NULL,\n  Order_dt DATE NOT NULL,\n  Amount   DECIMAL(12, 2) NOT NULL,\n  PRIMARY KEY (Order_id, Order_dt)              -- 分区表主键通常须包含分区键列 Order_dt\n) PARTITION BY RANGE (Order_dt) (               -- 按日期区间水平拆分为物理独立子段，加速分区裁剪与历史归档清理\n  PARTITION p2026_q1 VALUES LESS THAN ('2026-04-01'),\n  PARTITION p2026_q2 VALUES LESS THAN ('2026-07-01'),\n  PARTITION p_future VALUES LESS THAN (MAXVALUE)\n);\n\n-- 复合索引把高频“等值过滤列”放最左、“范围过滤或排序列”放右侧：\nCREATE INDEX idx_ord_cust_dt ON Order_History (Cust_id, Status, Order_dt DESC);</code></pre>"
     },
     {
       "id": "design-implementation",
       "title": "数据库实施与迁移",
-      "summary": "把模式落地，逐步装载并验证历史数据。",
-      "keyTakeaway": "先建对象与约束，再在受控过程里导入、对账、验证和切换。",
-      "example": "将旧库迁到新库后，按主键分段核对行数和金额汇总，复核坏记录。",
-      "pitfall": "只核对总行数可能漏掉重复、丢行相抵和字段内容错误。",
-      "bodyHtml": "<h4>数据库实施与迁移</h4><p>实施包括定义表与约束、建立访问角色、编制装载和校验程序、试运行及切换。大批量迁移可先演练，保留源数据快照、失败批次和恢复点。可按关键字段做对账，抽查日期时区、字符编码和金额精度，并验证回滚能回到一致状态。</p>"
+      "summary": "稳妥推进 DDL 建库、异构数据抽取转换装载、多维对账校验、宿主事务联调与生产切流前试运行。",
+      "keyTakeaway": "实施阶段包含建立实际数据库结构、装入数据、应用程序编码调试和数据库试运行四项核心工作；海量初始导入宜先关非核心索引与外键，导完再集中构建校验。",
+      "example": "旧库迁新库时，除比对总行数外，对核心账户余额列做分段 SUM/CRC 校验和核对，并在真实并发回放压测和故障回退演练通过后再正式切换。",
+      "pitfall": "数据库试运行阶段由于刚装入真实业务数据但程序尚不稳定，极易发生误修改损坏，因此试运行前和期间必须严格做好断点备份与恢复预案！",
+      "bodyHtml": "<ul><li><strong>实施四步闭环</strong>：① 用 DDL 脚本建立库、表空间、基本表、视图、角色权限与约束；② 组织历史数据清洗转换与批量装载（对不合约束的脏记录输出异常隔离表人工复核）；③ 完成宿主应用程序联调；④ 进行<strong>功能试运行与性能／故障恢复演练</strong>（切忌只测正常路径不测回滚恢复）。</li></ul>"
     },
     {
       "id": "design-operations",
       "title": "运行维护与数据库管理",
-      "summary": "管理备份、容量、权限、监控、性能调整和用户支持。",
-      "keyTakeaway": "从测量结果定位性能退化，并在调整后复测及记录。",
-      "example": "慢查询突然增加时先对比计划、锁等待与数据分布，再决定是否调整索引。",
-      "pitfall": "备份成功仅说明有了副本。恢复目标要通过演练验证。",
-      "bodyHtml": "<h4>运行维护与数据库管理</h4><p>运行计划规定可用性、维护窗口、备份频率、恢复时间和数据保留目标。日常监控覆盖负载、磁盘、锁等待、慢查询、复制延迟和备份结果。权限管理按角色记录授予和回收，建立变更审计。性能调整先记录基线，再验证影响并保留回退方案。</p>"
+      "summary": "掌握 DBA 运行维护四项日常职责，直观分清“数据库重组织”与“数据库重构造”的作用边界。",
+      "keyTakeaway": "重组织只重排物理存储回收碎片、重建索引，逻辑模式和内模式定义均不变；重构造则因业务变化局部修改概念模式和内模式定义。",
+      "example": "频繁增删后执行 ALTER TABLE ... ENGINE=InnoDB 或 REINDEX 整理页碎片属于重组织；新增字段或将单表拆成两张表并改写视图映像属于重构造。",
+      "pitfall": "重构造只是“部分修改”原有模式；若应用业务发生颠覆性大改，重构造已无法招架，则应结束当前库生命周期，启动新一轮数据库设计。",
+      "bodyHtml": "<div class=\"scan-diagram\"><svg viewBox=\"0 0 680 150\" role=\"img\" aria-label=\"数据库重组织与数据库重构造在模式与存储层面的对比图\"><rect x=\"14\" y=\"12\" width=\"318\" height=\"126\" rx=\"9\" fill=\"var(--surface)\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"173\" y=\"35\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12.5\" font-weight=\"700\">数据库重组织（Reorganization）</text><rect x=\"30\" y=\"48\" width=\"286\" height=\"34\" rx=\"6\" fill=\"var(--accent-soft)\"/><text x=\"173\" y=\"70\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11.2\" font-weight=\"680\">概念模式不变  +  内模式定义不变</text><text x=\"173\" y=\"104\" text-anchor=\"middle\" fill=\"var(--text)\" font-size=\"10.8\">回收已删记录碎片空间、重排物理页顺序、重建膨胀索引</text><text x=\"173\" y=\"124\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.5\" font-weight=\"660\">恢复读写性能，应用程序 100% 零修改</text><rect x=\"348\" y=\"12\" width=\"318\" height=\"126\" rx=\"9\" fill=\"var(--surface)\" stroke=\"var(--mv-c2)\" stroke-width=\"1.6\"/><text x=\"507\" y=\"35\" text-anchor=\"middle\" fill=\"var(--mv-c2)\" font-size=\"12.5\" font-weight=\"700\">数据库重构造（Reconstruction）</text><rect x=\"364\" y=\"48\" width=\"286\" height=\"34\" rx=\"6\" fill=\"var(--warning-soft)\"/><text x=\"507\" y=\"70\" text-anchor=\"middle\" fill=\"var(--mv-c2)\" font-size=\"11.2\" font-weight=\"700\">局部修改概念模式（增删列/拆表）或修改内模式</text><text x=\"507\" y=\"104\" text-anchor=\"middle\" fill=\"var(--text)\" font-size=\"10.8\">因业务需求局部演进触发，同步调整外模式／模式映像</text><text x=\"507\" y=\"124\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.5\">若结构大改无法局部修补，则重启新一轮六阶段设计</text></svg></div>"
     }
   ],
   "mindmap": [
     {
-      "label": "设计流程与策略",
+      "label": "六阶段生命周期与需求分析",
       "target": "design-lifecycle",
-      "highlight": true,
       "children": [
         {
-          "label": "概念设计表达业务，逻辑设计确定表和约束，物理设计决定存放和访问方式。",
-          "target": "design-lifecycle"
+          "label": "新奥尔良六阶段与双轨设计",
+          "target": "design-lifecycle",
+          "children": [
+            {
+              "label": "六阶段标准流程：需求分析 → 概念设计 → 逻辑设计 → 物理设计 → 数据库实施 → 运行维护｜结构设计与行为处理设计双线并行",
+              "target": "design-lifecycle",
+              "highlight": true
+            },
+            {
+              "label": "DBMS 依赖分界线：需求分析与概念设计完全独立于具体 DBMS｜逻辑设计依赖关系模型，物理设计强依赖具体 DBMS 与硬件",
+              "target": "design-lifecycle",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "label": "DFD 与数据字典（DD）五要素",
+          "target": "design-requirements",
+          "children": [
+            {
+              "label": "数据流图（DFD）：以数据源／宿、数据流、加工处理、数据存储四图元自顶向下刻画信息流动",
+              "target": "design-requirements"
+            },
+            {
+              "label": "数据字典五大条目：数据项（最小不可分单元）、数据结构、数据流、数据存储、处理过程｜在需求阶段建立的元数据文档",
+              "target": "design-requirements",
+              "highlight": true
+            }
+          ]
         }
       ]
     },
     {
-      "label": "需求分析与数据字典",
-      "target": "design-requirements",
-      "highlight": false,
-      "children": [
-        {
-          "label": "需求应表达必须支持的操作、规则、访问权限和可验收条件。",
-          "target": "design-requirements"
-        }
-      ]
-    },
-    {
-      "label": "概念结构设计",
+      "label": "概念结构设计与分 E-R 图集成",
       "target": "design-conceptual",
-      "highlight": false,
       "children": [
         {
-          "label": "合并局部模型时检查命名、类型、单位与抽象层次冲突。",
-          "target": "design-conceptual"
+          "label": "实体属性划分与三类冲突消除",
+          "target": "design-conceptual",
+          "children": [
+            {
+              "label": "实体 vs 属性划分铁律：属性不可再分且不能包含子属性｜凡需与其他实体建立联系的对象必须提升为实体",
+              "target": "design-conceptual",
+              "highlight": true
+            },
+            {
+              "label": "属性冲突 vs 命名冲突：类型／单位不同属属性冲突｜同名异义、异名同义（一义多名）属命名冲突",
+              "target": "design-conceptual",
+              "highlight": true
+            },
+            {
+              "label": "结构冲突与冗余消除：同对象一处作实体一处作属性、实体属性组成不同或联系基数不同属结构冲突｜合并后再消派生属性与冗余联系",
+              "target": "design-conceptual",
+              "highlight": true
+            }
+          ]
         }
       ]
     },
     {
-      "label": "逻辑设计与 E-R 转换",
+      "label": "逻辑设计：E-R 图转换关系模式",
       "target": "design-logical",
-      "highlight": true,
       "children": [
         {
-          "label": "1:N 通常在 N 侧存外键；M:N 建联系表；1:1 合理选边并约束唯一。",
-          "target": "design-logical"
+          "label": "二元、多元联系与弱实体转换",
+          "target": "design-logical",
+          "children": [
+            {
+              "label": "1:1 与 1:N 转换（不增新表）：1:1 并入任一端加唯一外码｜1:N 将 1 端主码与联系属性并入 N 端（若独立建表主码只能是 N 端主码）",
+              "target": "design-logical",
+              "highlight": true
+            },
+            {
+              "label": "M:N 与多元联系（必建新表）：必须新建独立关系模式（表数 +1）｜以两端或多端主码组合为复合主码，挂载联系属性",
+              "target": "design-logical",
+              "highlight": true
+            },
+            {
+              "label": "弱实体与 ISA 子类转换：弱实体主码 = 父强实体主码 + 自身部分键｜ISA 继承可按超类+子类分表、仅子类表或单宽表映射",
+              "target": "design-logical"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "物理设计与性能验证",
+      "label": "物理设计、实施迁移与运维演进",
       "target": "design-physical",
-      "highlight": false,
       "children": [
         {
-          "label": "用实际查询和写入压力验证索引、分区以及聚簇方案的收益。",
-          "target": "design-physical"
-        }
-      ]
-    },
-    {
-      "label": "数据库实施与迁移",
-      "target": "design-implementation",
-      "highlight": false,
-      "children": [
+          "label": "索引、聚簇、分区与迁移实施",
+          "target": "design-physical",
+          "children": [
+            {
+              "label": "索引、聚簇与分区：复合索引等值列置左｜单表至多 1 个聚簇且忌频繁更新列；大表用 RANGE/LIST/HASH 分区裁剪 I/O",
+              "target": "design-physical",
+              "highlight": true
+            },
+            {
+              "label": "实施装载与试运行：批量导入后做行数＋金额校验和＋编码对账，并在留足备份前提下开展功能与故障恢复试运行",
+              "target": "design-implementation"
+            }
+          ]
+        },
         {
-          "label": "先建对象与约束，再在受控过程里导入、对账、验证和切换。",
-          "target": "design-implementation"
-        }
-      ]
-    },
-    {
-      "label": "运行维护与数据库管理",
-      "target": "design-operations",
-      "highlight": false,
-      "children": [
-        {
-          "label": "从测量结果定位性能退化，并在调整后复测及记录。",
-          "target": "design-operations"
+          "label": "DBA 维护：重组织 vs 重构造",
+          "target": "design-operations",
+          "children": [
+            {
+              "label": "重组织 vs 重构造：重组织只回收碎片重建索引（概念模式与内模式均不变）｜重构造局部修改模式或内模式并调映像适配业务变更",
+              "target": "design-operations",
+              "highlight": true
+            }
+          ]
         }
       ]
     }

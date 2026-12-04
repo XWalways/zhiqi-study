@@ -1,186 +1,280 @@
 {
   "title": "SQL 语言",
-  "subtitle": "从表、索引与视图，到查询、约束、授权和过程化扩展。",
+  "subtitle": "系统拆解完整 SQL 查询语法骨架（SELECT / FROM / JOIN / WHERE / GROUP BY / HAVING / ORDER BY / LIMIT）、DDL、DML、约束、授权、触发器与过程化编程。",
   "sections": [
     {
       "id": "database-languages",
       "title": "数据库语言的分类",
-      "summary": "按语句改变的是模式、数据、权限还是事务状态来区分。",
-      "keyTakeaway": "DDL 定义结构，DML 访问或修改数据，DCL 管理权限，TCL 控制事务。",
-      "example": "CREATE TABLE 创建结构，UPDATE 修改行，GRANT 授予权限。",
-      "pitfall": "不同教材会把 SELECT 独立归入 DQL，或并入广义 DML。",
-      "bodyHtml": "<h4>数据库语言的分类</h4><p>数据库语言将用户意图翻译为 DBMS 可执行的操作。DDL 包括 CREATE、ALTER、DROP，改变数据字典。INSERT、UPDATE、DELETE 改变数据内容，SELECT 检索数据。GRANT、REVOKE 管理访问。COMMIT、ROLLBACK 与 SAVEPOINT 确定事务边界。</p>"
+      "summary": "掌握 DDL、DML、DQL、DCL 与 TCL 五大 SQL 功能子集的作用对象、代表动词与注释代码实例。",
+      "keyTakeaway": "DDL 定义与修改数据字典模式结构，DML 增删改表内元组，DQL（常并入广义 DML）检索数据，DCL 管控访问权限，TCL 控制事务提交与回滚边界。",
+      "example": "CREATE/ALTER/DROP 改动表结构属 DDL；INSERT/UPDATE/DELETE 改动行记录属 DML；GRANT/REVOKE 属 DCL；COMMIT/ROLLBACK 属 TCL。",
+      "pitfall": "TRUNCATE TABLE 虽然效果是清空全表数据，但在多数数据库标准分类中属于 DDL（直接释放数据页且通常不可按行回滚 DML 触发器），而 DELETE FROM 属于逐行记录日志的 DML！",
+      "bodyHtml": "<p>结构化查询语言（<strong>SQL</strong>）将数据库整个生命周期操作整合在一套统一语法中，按语义职责分为五大功能子集：</p><div class=\"scan-diagram\"><svg viewBox=\"0 0 680 156\" role=\"img\" aria-label=\"SQL五大功能子语言DDL、DML、DQL、DCL与TCL分工全景图\"><rect x=\"10\" y=\"12\" width=\"124\" height=\"132\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/><text x=\"72\" y=\"34\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12.5\" font-weight=\"700\">DDL 数据定义</text><text x=\"72\" y=\"58\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"660\">CREATE / ALTER</text><text x=\"72\" y=\"76\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"660\">DROP</text><text x=\"72\" y=\"104\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.4\">创建修改表/视图/索引</text><text x=\"72\" y=\"122\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.4\" font-weight=\"650\">改写数据字典元数据</text><rect x=\"144\" y=\"12\" width=\"124\" height=\"132\" rx=\"8\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"206\" y=\"34\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12.5\" font-weight=\"700\">DQL 数据查询</text><text x=\"206\" y=\"66\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12\" font-weight=\"700\">SELECT</text><text x=\"206\" y=\"104\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.4\">单表/连接/分组/子查询</text><text x=\"206\" y=\"122\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.4\" font-weight=\"650\">常并入广义 DML 范畴</text><rect x=\"278\" y=\"12\" width=\"124\" height=\"132\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"340\" y=\"34\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12.5\" font-weight=\"700\">DML 数据操纵</text><text x=\"340\" y=\"58\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"660\">INSERT / UPDATE</text><text x=\"340\" y=\"76\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"660\">DELETE</text><text x=\"340\" y=\"104\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.4\">增删改基本表行数据</text><text x=\"340\" y=\"122\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.4\">不改变表结构定义</text><rect x=\"412\" y=\"12\" width=\"124\" height=\"132\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><text x=\"474\" y=\"34\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12.5\" font-weight=\"700\">DCL 数据控制</text><text x=\"474\" y=\"58\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"660\">GRANT</text><text x=\"474\" y=\"76\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"660\">REVOKE</text><text x=\"474\" y=\"104\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.4\">授予与回收访问权限</text><text x=\"474\" y=\"122\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.4\">实施自主存取控制</text><rect x=\"546\" y=\"12\" width=\"124\" height=\"132\" rx=\"8\" fill=\"var(--warning-soft)\" stroke=\"var(--mv-c2)\"/><text x=\"608\" y=\"34\" text-anchor=\"middle\" fill=\"var(--mv-c2)\" font-size=\"12.5\" font-weight=\"700\">TCL 事务控制</text><text x=\"608\" y=\"58\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"660\">COMMIT / ROLLBACK</text><text x=\"608\" y=\"76\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"660\">SAVEPOINT</text><text x=\"608\" y=\"104\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.4\">提交确认与失败回滚</text><text x=\"608\" y=\"122\" text-anchor=\"middle\" fill=\"var(--mv-c2)\" font-size=\"10.4\" font-weight=\"650\">守护事务原子边界</text></svg></div><pre><code class=\"language-sql\">-- 1. DDL（数据定义）：创建学生表结构并登记到系统数据字典\nCREATE TABLE Student (\n  Sno CHAR(8) PRIMARY KEY,              -- 学号定长 8 位，设为主键（非空且唯一）\n  Sname VARCHAR(20) NOT NULL            -- 姓名变长最高 20 字符，强制非空\n);\n\n-- 2. DML（数据操纵）与 DQL（数据查询）：插入元组并按条件检索\nINSERT INTO Student (Sno, Sname) VALUES ('20260001', '林晓'); -- 插入一行新记录\nSELECT Sno, Sname FROM Student WHERE Sno = '20260001';        -- 检索目标学生\n\n-- 3. DCL（数据控制）与 TCL（事务控制）：授权查询并提交当前事务\nGRANT SELECT ON Student TO role_teacher; -- 授予教师角色查询 Student 表的权限\nCOMMIT;                                  -- 永久提交事务变更</code></pre>"
     },
     {
       "id": "sql-basics",
       "title": "SQL 的组成与特点",
-      "summary": "利用声明式语句表达所需结果，识别 NULL 和重复行。",
-      "keyTakeaway": "SQL 查询按条件产生结果，未指定 ORDER BY 时行序不稳定。",
-      "example": "SELECT DISTINCT department_id FROM employee 返回不同的部门号。",
-      "pitfall": "NULL 表示未知或缺失。比较空值用 IS NULL。等于 NULL 的表达式不会为真。",
-      "bodyHtml": "<h4>SQL 的组成与特点</h4><p>SQL 用一套语言描述结构、查询、修改、约束和权限。它采用声明式风格，由优化器挑选物理执行方案。SELECT 默认保留重复行，DISTINCT 可对整个输出行去重。SQL 采用真、假和未知三值逻辑，WHERE 只保留真。</p>"
+      "summary": "掌握 SQL 四大语言特点、SQL 对三级模式的具体实现结构，以及包（Multiset）重复语义和 NULL 三值逻辑真值表。",
+      "keyTakeaway": "SQL 体系中视图对应外模式、基本表对应概念模式、存储文件与索引对应内模式；NULL 比较一律返回 UNKNOWN，WHERE 只放行 TRUE，CHECK 放行 TRUE 与 UNKNOWN。",
+      "example": "当 Comm 为 NULL 时，WHERE Comm > 500 与 WHERE Comm <= 500 的结果都是 UNKNOWN，两句合起来也查不出 Comm 为空的行！",
+      "pitfall": "不能用 = NULL 或 <> NULL 判断空值（结果永远是 UNKNOWN），必须使用 IS NULL 或 IS NOT NULL；算术式 100 + NULL 的结果也是 NULL（需用 COALESCE(col, 0) 兜底）。",
+      "bodyHtml": "<h4>一、SQL 的四大特点与三级模式对应图解</h4><p>SQL 具备四大鲜明特征：① <strong>综合统一</strong>（集 DDL、DML、DCL 于一体，独立完成全部生命周期活动）；② <strong>高度非过程化</strong>（用户只需声明“做什么”，存取路径由 DBMS 优化器自动决定）；③ <strong>面向集合的操作方式</strong>（查找、插入、删除、修改的对象和结果均可为元组集合）；④ <strong>以同一种语法结构提供两种使用方式</strong>（既是自含式终端交互语言，又是可嵌入 C/Java 等高级语言的嵌入式语言）。</p><div class=\"scan-diagram\"><svg viewBox=\"0 0 680 154\" role=\"img\" aria-label=\"SQL支持数据库三级模式结构的对应关系图\"><rect x=\"24\" y=\"20\" width=\"172\" height=\"114\" rx=\"9\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"110\" y=\"44\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12.3\" font-weight=\"700\">SQL 外模式层</text><rect x=\"42\" y=\"58\" width=\"136\" height=\"28\" rx=\"5\" fill=\"var(--accent-soft)\"/><text x=\"110\" y=\"76\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11.2\" font-weight=\"660\">视图 1 / 视图 2 (View)</text><text x=\"110\" y=\"110\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.5\">虚表（仅存定义，可由多表导出）</text><rect x=\"244\" y=\"20\" width=\"192\" height=\"114\" rx=\"9\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"340\" y=\"44\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12.3\" font-weight=\"700\">SQL 模式层（概念模式）</text><rect x=\"264\" y=\"58\" width=\"152\" height=\"28\" rx=\"5\" fill=\"var(--surface)\" stroke=\"var(--accent)\"/><text x=\"340\" y=\"76\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11.2\" font-weight=\"700\">基本表 1 … 基本表 n</text><text x=\"340\" y=\"110\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.5\">独立存在的表，一个表对应一个存储文件</text><rect x=\"484\" y=\"20\" width=\"172\" height=\"114\" rx=\"9\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><text x=\"570\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12.3\" font-weight=\"700\">SQL 内模式层</text><rect x=\"502\" y=\"58\" width=\"136\" height=\"28\" rx=\"5\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><text x=\"570\" y=\"76\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11.2\" font-weight=\"660\">存储文件 + 若干索引</text><text x=\"570\" y=\"110\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.5\">物理页块、B+ 树与聚簇路径</text><line x1=\"196\" y1=\"72\" x2=\"244\" y2=\"72\" stroke=\"var(--accent)\" stroke-width=\"1.8\"/><line x1=\"436\" y1=\"72\" x2=\"484\" y2=\"72\" stroke=\"var(--accent)\" stroke-width=\"1.8\"/></svg></div><h4>二、NULL 三值逻辑（TRUE / FALSE / UNKNOWN）真值速查表</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">逻辑表达式</th><th scope=\"col\">求值结果</th><th scope=\"col\">实战记忆规律</th></tr></thead><tbody><tr><td><code>NULL = NULL</code> 、<code>NULL &lt;&gt; 5</code> 、<code>NULL &gt; 0</code></td><td><strong><code>UNKNOWN</code></strong></td><td>任何普通比较运算符一旦触碰 <code>NULL</code>，结果全为 <code>UNKNOWN</code></td></tr><tr><td><code>NOT UNKNOWN</code></td><td><strong><code>UNKNOWN</code></strong></td><td>对未知取反依然是未知（这就是 <code>NOT IN</code> 遇空值崩溃的根源！）</td></tr><tr><td><code>TRUE OR UNKNOWN</code> / <code>FALSE OR UNKNOWN</code></td><td><code>TRUE</code> / <code>UNKNOWN</code></td><td><code>OR</code> 只要有一侧已确定为 <code>TRUE</code>，整体必为 <code>TRUE</code></td></tr><tr><td><code>FALSE AND UNKNOWN</code> / <code>TRUE AND UNKNOWN</code></td><td><code>FALSE</code> / <code>UNKNOWN</code></td><td><code>AND</code> 只要有一侧已确定为 <code>FALSE</code>，整体必为 <code>FALSE</code></td></tr><tr><td><code>WHERE</code> 子句 vs <code>CHECK</code> 约束</td><td>过滤行为相反</td><td><strong><code>WHERE / HAVING / ON</code> 只保留 <code>TRUE</code></strong>；而 <strong><code>CHECK</code> 约束只要不是 <code>FALSE</code>（即 <code>TRUE</code> 或 <code>UNKNOWN</code>）均算合法放行</strong>！</td></tr></tbody></table>"
     },
     {
       "id": "sql-ddl",
       "title": "表、索引与视图",
-      "summary": "用 DDL 建立数据对象，区别逻辑视图和物理访问路径。",
-      "keyTakeaway": "基本表保存数据，普通视图保存查询定义，索引支持访问路径。",
-      "example": "为订单创建（客户号，订单日期）索引，支持按客户查找日期范围。",
-      "pitfall": "索引与约束承担不同职责。给字段建普通索引不会自动限制重复值。",
-      "bodyHtml": "<h4>表、索引与视图</h4><p>常用域类型包括整数、定点数、字符、日期和时间。定点金额适合 DECIMAL。CREATE TABLE 定义列与约束，ALTER TABLE 调整结构，DROP TABLE 删除表对象。视图用 CREATE VIEW 定义，可封装连接和限制暴露字段。普通视图与显式储存查询结果的物化视图区分。更新频繁的表需要权衡索引的写入开销。</p><pre><code class=\"language-sql\">CREATE TABLE account (\n  id INTEGER PRIMARY KEY,\n  owner_id INTEGER NOT NULL,\n  balance DECIMAL(12, 2) NOT NULL CHECK (balance &gt;= 0)\n);\nCREATE INDEX account_owner_idx ON account (owner_id);\nCREATE VIEW positive_accounts AS\nSELECT id, owner_id FROM account WHERE balance &gt; 0;</code></pre>"
+      "summary": "系统掌握 SQL 标准数据类型、模式的创建删除、基本表的定义／修改／删除、唯一与聚簇索引管理及视图定义与更新规则。",
+      "keyTakeaway": "CREATE/ALTER/DROP 管理模式与基本表（RESTRICT 有依赖拒删，CASCADE 级联全删）；普通视图仅存 SELECT 定义，查询时执行视图消解。",
+      "example": "建立复合索引 CREATE INDEX idx_sc ON SC(Sno ASC, Grade DESC) 可直接加速按学号升序且同人按成绩降序的检索。",
+      "pitfall": "在视图上执行 INSERT/UPDATE/DELETE 本质上会被转换为对底层基本表的更新；若视图包含聚集函数、GROUP BY、DISTINCT、算术表达式列或多表不可唯一回溯主码，则不可直接更新！",
+      "bodyHtml": "<h4>一、SQL 标准常用基本域（数据类型）速查表</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">数据类型</th><th scope=\"col\">含义与存储特征</th><th scope=\"col\">工程选型要点</th></tr></thead><tbody><tr><td><code>CHAR(n)</code> / <code>CHARACTER(n)</code></td><td><strong>定长</strong>字符串（长度为 n，不足补空格）</td><td>适合长度固定的学号、身份证号、状态码，原地更新不产生行迁移</td></tr><tr><td><code>VARCHAR(n)</code></td><td><strong>变长</strong>字符串（最大长度 n，按实际字符数存储）</td><td>适合姓名、地址、标题等长度变化大的文本，节省存储空间</td></tr><tr><td><code>SMALLINT</code> / <code>INT(INTEGER)</code> / <code>BIGINT</code></td><td>2 字节短整 / 4 字节标准整 / 8 字节长整数</td><td>主键 ID、计数器、状态枚举</td></tr><tr><td><code>NUMERIC(p, s)</code> / <code>DECIMAL(p, s)</code></td><td><strong>定点数</strong>：共 <code>p</code> 位有效数字，小数点后占 <code>s</code> 位</td><td><strong>金额、汇率、财务核算必选类型</strong>（绝对精确，无二进制浮点舍入误差）</td></tr><tr><td><code>REAL</code> / <code>DOUBLE PRECISION</code> / <code>FLOAT(n)</code></td><td>单精度 / 双精度 / 可选精度二进制浮点数</td><td>科学计算近似值；严禁直接拿 <code>=</code> 精确比对金融金额</td></tr><tr><td><code>DATE</code> / <code>TIME</code> / <code>TIMESTAMP</code></td><td>日期（年-月-日）/ 时间（时:分:秒）/ 日期时间戳</td><td>订单创建时间、审计时间、租期区间</td></tr></tbody></table><h4>二、模式、基本表、索引与视图完整 DDL 语法模板（含逐行注释）</h4><pre><code class=\"language-sql\">-- ==================== 1. 模式的创建与删除 ====================\nCREATE SCHEMA \"Teaching\" AUTHORIZATION wang;  -- 为用户 wang 创建名为 Teaching 的模式命名空间\nDROP SCHEMA \"Teaching\" CASCADE;               -- CASCADE 级联删除该模式及其下属所有表、视图；RESTRICT 则在非空时拒删\n\n-- ==================== 2. 创建基本表（CREATE TABLE） ====================\nCREATE TABLE Student (\n  Sno CHAR(8) PRIMARY KEY,                    -- 列级主键约束：学号定长 8 位，唯一且非空\n  Sname VARCHAR(20) NOT NULL,                 -- 列级非空约束：学生姓名必填\n  Ssex CHAR(2) DEFAULT '男' CHECK (Ssex IN ('男', '女')), -- 默认值 + 枚举值域检查\n  Sage SMALLINT CHECK (Sage BETWEEN 14 AND 65), -- 年龄区间约束\n  Sdept VARCHAR(20)                           -- 所在院系名称\n);\n\n-- ==================== 3. 修改与删除基本表（ALTER / DROP TABLE） ====================\nALTER TABLE Student ADD S_entrance DATE;      -- 向基本表新增“入学时间”列（已有行该列初值为 NULL）\nALTER TABLE Student ALTER COLUMN Sage TYPE INTEGER; -- 修改列的数据类型（部分方言写作 MODIFY COLUMN）\nALTER TABLE Student ADD CONSTRAINT uq_sname UNIQUE (Sname); -- 新增命名唯一约束\nALTER TABLE Student DROP COLUMN S_entrance;   -- 删除指定列\nDROP TABLE Student RESTRICT;                  -- 若有视图或外键依赖该表则拒绝删除（写 CASCADE 则连带删除依赖视图）\n\n-- ==================== 4. 建立与删除索引（CREATE / DROP INDEX） ====================\n-- UNIQUE 表示每个索引值只对应唯一记录；CLUSTER 表示聚簇索引（改变表中元组物理排列顺序，单表至多 1 个）\nCREATE UNIQUE INDEX Stusno ON Student (Sno ASC);              -- 按学号升序建唯一索引\nCREATE INDEX SC_sno_grade ON SC (Sno ASC, Grade DESC);        -- 多列复合索引（遵循最左前缀原则）\nDROP INDEX SC_sno_grade;                                      -- 从系统目录与存储中删除索引\n\n-- ==================== 5. 建立与删除视图（CREATE / DROP VIEW） ====================\nCREATE VIEW IS_Student (Sno, Sname, Sage)     -- 显式指定视图列名（当含表达式/聚集函数或多表同名列时必须指定！）\nAS\nSELECT Sno, Sname, Sage\nFROM Student\nWHERE Sdept = 'IS'\nWITH CHECK OPTION;                            -- 关键约束：此后经该视图 INSERT/UPDATE 时，DBMS 自动强制 Sdept='IS'\n\nDROP VIEW IS_Student CASCADE;                 -- 删除视图定义（加 CASCADE 一并删除由该视图导出的上层嵌套视图）</code></pre>"
     },
     {
       "id": "sql-queries",
-      "title": "查询、连接与聚合",
-      "summary": "按逻辑阶段理解查询、分组、子查询与集合操作。",
-      "keyTakeaway": "WHERE 过滤输入行，HAVING 过滤分组，ORDER BY 决定输出顺序。",
-      "example": "LEFT JOIN 保留无订单客户，COUNT(o.id) 给这些客户计为 0。",
-      "pitfall": "将右表匹配条件写在 WHERE 中，可能移除外连接补 NULL 的行。",
-      "bodyHtml": "<h4>查询、连接与聚合</h4><p>逻辑求值通常从 FROM、JOIN 与 ON 开始，再经过 WHERE、GROUP BY、HAVING、SELECT、DISTINCT 和 ORDER BY。COUNT(*) 统计行，COUNT(列) 跳过 NULL。连接可用别名区分同名列；LIKE 中 % 表示零个或多个字符，_ 表示一个字符。</p><p>EXISTS 测试子查询是否返回记录。NOT IN 的列表若包含 NULL 可能产生 UNKNOWN，反匹配可用相关 NOT EXISTS。UNION 去重，UNION ALL 保留重复，INTERSECT 和 EXCEPT 计算交集与差集。带聚合或分组的视图通常无法直接逐行更新。</p><pre><code class=\"language-sql\">SELECT c.id, COUNT(o.id) AS order_count\nFROM customer AS c\nLEFT JOIN order_header AS o ON o.customer_id = c.id\nGROUP BY c.id\nHAVING COUNT(o.id) &gt;= 1\nORDER BY order_count DESC, c.id;</code></pre>"
+      "title": "查询、连接、聚合与数据更新全解",
+      "summary": "彻底吃透完整 SELECT 八大子句（SELECT / FROM / JOIN / WHERE / GROUP BY / HAVING / ORDER BY / LIMIT）、五类过滤谓词、五种多表连接、嵌套子查询、集合查询与 DML 增删改。",
+      "keyTakeaway": "书写顺序为 SELECT → FROM → JOIN → WHERE → GROUP BY → HAVING → ORDER BY → LIMIT；引擎真实求值顺序为 FROM/ON/JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT/OFFSET。",
+      "example": "查询选修课超 3 门且平均分 ≥ 85 的学生前 10 名：WHERE 先筛有效选课行 → GROUP BY Sno 分组 → HAVING COUNT(*) > 3 AND AVG(Grade) >= 85 筛组 → ORDER BY AVG(Grade) DESC → LIMIT 10 截取。",
+      "pitfall": "① WHERE 中绝不能出现聚集函数（COUNT/SUM/AVG/MAX/MIN），聚集条件只能写在 HAVING！② GROUP BY 后 SELECT 中除聚集函数外只能写分组列！③ NOT IN 遇到子查询含 NULL 会全军覆没返回 0 行，反匹配一律优先写 NOT EXISTS！",
+      "bodyHtml": "<h4>一、完整 SQL 查询语句总语法骨架与八大子句全解</h4><p>很多初学者只熟悉最简单的 <code>SELECT ... FROM ... WHERE ...</code>，面对复杂统计分页便无从下手。标准完整 <code>SELECT</code> 查询语句由以下<strong>八大核心子句</strong>按严格语法次序拼装而成：</p><pre><code class=\"language-sql\">-- 【完整 SQL 查询语句标准语法总模板（注意注释标注的 ①～⑦ 真实执行先后顺序！）】\nSELECT [ALL | DISTINCT]                                -- ⑤ 投影列、算术表达式或聚集函数（默认 ALL 保留重复；DISTINCT 整行去重）\n       s.Sdept AS dept_name,                           -- AS 为输出列起别名（AS 关键字可省略）\n       COUNT(DISTINCT s.Sno) AS student_cnt,           -- 统计该系不重复学生人数\n       ROUND(AVG(sc.Grade), 2) AS avg_score            -- 计算该系选课平均分并保留 2 位小数\nFROM Student AS s                                      -- ① 指定主数据源表并赋表别名 s\nLEFT OUTER JOIN SC AS sc                               -- ① 表连接：INNER JOIN / LEFT JOIN / RIGHT JOIN / FULL OUTER JOIN\n  ON s.Sno = sc.Sno AND sc.Grade IS NOT NULL           -- ① ON 指定连接匹配条件（左连接中右表过滤放 ON 可保留左表未匹配行）\nWHERE s.Sage BETWEEN 18 AND 25                         -- ② 分组前逐行过滤（只留 TRUE；严禁用聚集函数，不可引用 SELECT 别名！）\n  AND s.Sdept IN ('CS', 'IS', 'MA')\nGROUP BY s.Sdept                                       -- ③ 按院系将存活行聚合成若干分组桶（SELECT 非聚集列必须出现在此！）\nHAVING COUNT(DISTINCT s.Sno) &gt;= 5                      -- ④ 分组后对“组”做聚合过滤（可使用聚集函数；筛选满足门槛的整组）\n   AND AVG(sc.Grade) &gt;= 75\nORDER BY avg_score DESC, dept_name ASC                 -- ⑥ 对最终输出行排序（默认 ASC 升序，DESC 降序；此处可合法使用 SELECT 别名！）\nLIMIT 10 OFFSET 0;                                     -- ⑦ 分页截取：跳过前 0 行，最多返回 10 行（SQL:2008 标准亦写 OFFSET 0 ROWS FETCH FIRST 10 ROWS ONLY）</code></pre><table class=\"reference-table\"><thead><tr><th scope=\"col\">子句名称</th><th scope=\"col\">是否必选</th><th scope=\"col\">核心职责、规则与高频雷区</th></tr></thead><tbody><tr><td><code>SELECT [DISTINCT]</code></td><td>必选</td><td>指定输出列、常量或算术式（如 <code>2026 - Sage</code>）；<code>DISTINCT</code> 作用于后面<strong>所有列的整体组合</strong>而非单列</td></tr><tr><td><code>FROM</code> &amp; <code>JOIN ... ON</code></td><td>表查询必选</td><td>读取基表、视图或派生子查询，完成笛卡尔积与连接条件匹配</td></tr><tr><td><code>WHERE</code></td><td>可选</td><td><strong>分组前对单行过滤</strong>；不能用 <code>COUNT/AVG</code> 等聚集函数，不能引用 <code>SELECT</code> 定义的列别名</td></tr><tr><td><code>GROUP BY</code></td><td>可选</td><td>按一列或多列值相等分组（多个 <code>NULL</code> 在分组时视为同一组）；一旦分组，每组只输出一行汇总结果</td></tr><tr><td><code>HAVING</code></td><td>可选（依附分组）</td><td><strong>分组后对分组桶过滤</strong>；专门承载 <code>HAVING AVG(Grade) &gt;= 80</code> 等聚合条件</td></tr><tr><td><code>ORDER BY</code></td><td>可选</td><td>唯一决定最终输出顺序的子句（<code>ASC</code> 升序可省，<code>DESC</code> 降序）；多列排序先按第 1 列排，并列时再按第 2 列排</td></tr><tr><td><code>LIMIT ... OFFSET ...</code></td><td>可选</td><td>控制返回结果集窗口大小实现分页：<code>LIMIT n OFFSET m</code> 表示跳过 <code>m</code> 行取 <code>n</code> 行（MySQL 简写 <code>LIMIT m, n</code> 注意参数顺序是<strong>先偏移量 m、后行数 n</strong>！）</td></tr></tbody></table><h4>二、WHERE 五大类常用查询条件与 LIKE 转义全覆盖</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">条件类别</th><th scope=\"col\">谓词运算符</th><th scope=\"col\">语法边界与易错细节</th></tr></thead><tbody><tr><td><strong>1. 比较大小</strong></td><td><code>=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>&lt;&gt;</code>（或 <code>!=</code>）</td><td>任何值与 <code>NULL</code> 比较结果均为 <code>UNKNOWN</code>，不会被 <code>WHERE</code> 选中</td></tr><tr><td><strong>2. 确定范围</strong></td><td><code>BETWEEN 下限 AND 上限</code> / <code>NOT BETWEEN</code></td><td><strong>闭区间（包含两端边界值）</strong>！<code>Sage BETWEEN 18 AND 20</code> 等价于 <code>Sage &gt;= 18 AND Sage &lt;= 20</code></td></tr><tr><td><strong>3. 确定集合</strong></td><td><code>IN (v1, v2, …)</code> / <code>NOT IN (v1, v2, …)</code></td><td>等价于多个 <code>=</code> 用 <code>OR</code> 相连；<code>NOT IN</code> 列表或子查询中严禁混入 <code>NULL</code></td></tr><tr><td><strong>4. 字符匹配</strong></td><td><code>[NOT] LIKE '&lt;匹配串&gt;' [ESCAPE '&lt;换码字符&gt;']</code></td><td><strong><code>%</code></strong> 匹配任意长度（<strong>可以为 0 个</strong>）字符；<strong><code>_</code></strong> 匹配<strong>任意单个</strong>字符；若要查本身含 <code>_</code> 或 <code>%</code> 的字符串（如课程名 <code>DB_Design</code>），必须用 <code>ESCAPE '\\'</code> 转义！不含通配符时 <code>LIKE</code> 退化为 <code>=</code></td></tr><tr><td><strong>5. 空值与逻辑组合</strong></td><td><code>IS NULL</code> / <code>IS NOT NULL</code> ；<code>NOT</code> &gt; <code>AND</code> &gt; <code>OR</code></td><td><strong><code>AND</code> 优先级高于 <code>OR</code></strong>！混用 <code>AND</code> 与 <code>OR</code> 时务必加圆括号明确意图</td></tr></tbody></table><pre><code class=\"language-sql\">-- 【单表条件与通配符转义实战代码】\n-- 1. 查询姓“刘”且全名为两个汉字的学生（1 个 '_' 严格匹配 1 个字符）\nSELECT Sno, Sname FROM Student WHERE Sname LIKE '刘_';\n\n-- 2. 查询课程名以 \"DB_\" 开头、且倒数第 3 个字符为 'i' 的课程（用 ESCAPE '\\' 将第一个 '_' 转义为普通下划线字面量！）\nSELECT Cno, Cname\nFROM Course\nWHERE Cname LIKE 'DB\\_i__' ESCAPE '\\';\n\n-- 3. 混合 AND 与 OR：查询计算机系（CS）或信息系（IS）中年龄小于 20 岁的学生（括号必不可少！）\nSELECT Sno, Sname, Sdept, Sage\nFROM Student\nWHERE (Sdept = 'CS' OR Sdept = 'IS')   -- 若漏写括号，会变成“CS 系所有年龄学生 OR 20 岁以下 IS 系学生”！\n  AND Sage &lt; 20;</code></pre><h4>三、五大聚集函数与 WHERE vs HAVING 核心对比</h4><ul><li><strong>五大内置聚集函数</strong>：<code>COUNT(*)</code> 统计元组总行数（<strong>不跳过空值</strong>）；<code>COUNT([DISTINCT | ALL] 列名)</code> 统计该列非空值个数；<code>SUM([DISTINCT] 列名)</code> 求总和；<code>AVG([DISTINCT] 列名)</code> 求均值；<code>MAX(列名)</code> 与 <code>MIN(列名)</code> 求极值。<strong>除 <code>COUNT(*)</code> 外，其余所有聚集函数均自动跳过忽略 <code>NULL</code> 值</strong>（若空集求 <code>COUNT</code> 返回 <code>0</code>，而空集求 <code>SUM/AVG/MAX/MIN</code> 返回 <code>NULL</code>）。</li><li><strong><code>WHERE</code> 与 <code>HAVING</code> 根本区别</strong>：<strong>作用对象不同</strong>（<code>WHERE</code> 作用于基表或视图的单行元组，<code>HAVING</code> 作用于分组后的组）；<strong>执行时机不同</strong>（先用 <code>WHERE</code> 筛掉无关行减少分组计算量，分组后再用 <code>HAVING</code> 筛聚合指标——凡能在分组前过滤的单行条件一律写进 <code>WHERE</code> 更高效！）。</li></ul><h4>四、五种 SQL 连接（JOIN）图解与自身连接实战</h4><div class=\"scan-diagram\"><svg viewBox=\"0 0 680 166\" role=\"img\" aria-label=\"SQL五种连接INNER JOIN、LEFT JOIN、RIGHT JOIN、FULL OUTER JOIN与SELF JOIN集合匹配图解\"><rect x=\"10\" y=\"12\" width=\"124\" height=\"142\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/><text x=\"72\" y=\"32\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"11.8\" font-weight=\"700\">INNER JOIN</text><circle cx=\"56\" cy=\"78\" r=\"24\" fill=\"none\" stroke=\"var(--control-line)\" stroke-width=\"1.5\"/><circle cx=\"88\" cy=\"78\" r=\"24\" fill=\"none\" stroke=\"var(--control-line)\" stroke-width=\"1.5\"/><path d=\"M72 58 A24 24 0 0 1 72 98 A24 24 0 0 1 72 58 Z\" fill=\"var(--accent)\"/><text x=\"72\" y=\"124\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.5\" font-weight=\"660\">内连接（默认 JOIN）</text><text x=\"72\" y=\"141\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\">仅保留两表均匹配行</text><rect x=\"144\" y=\"12\" width=\"124\" height=\"142\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><text x=\"206\" y=\"32\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11.8\" font-weight=\"700\">LEFT JOIN</text><circle cx=\"190\" cy=\"78\" r=\"24\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><circle cx=\"222\" cy=\"78\" r=\"24\" fill=\"none\" stroke=\"var(--control-line)\" stroke-width=\"1.4\"/><text x=\"206\" y=\"124\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.5\" font-weight=\"660\">左外连接</text><text x=\"206\" y=\"141\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\">保左表全集，右失配填NULL</text><rect x=\"278\" y=\"12\" width=\"124\" height=\"142\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><text x=\"340\" y=\"32\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11.8\" font-weight=\"700\">RIGHT JOIN</text><circle cx=\"324\" cy=\"78\" r=\"24\" fill=\"none\" stroke=\"var(--control-line)\" stroke-width=\"1.4\"/><circle cx=\"356\" cy=\"78\" r=\"24\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"340\" y=\"124\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.5\" font-weight=\"660\">右外连接</text><text x=\"340\" y=\"141\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\">保右表全集，左失配填NULL</text><rect x=\"412\" y=\"12\" width=\"124\" height=\"142\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><text x=\"474\" y=\"32\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11.8\" font-weight=\"700\">FULL OUTER</text><circle cx=\"458\" cy=\"78\" r=\"24\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/><circle cx=\"490\" cy=\"78\" r=\"24\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/><text x=\"474\" y=\"124\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.5\" font-weight=\"660\">全外连接</text><text x=\"474\" y=\"141\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\">双侧失配均保留补NULL</text><rect x=\"546\" y=\"12\" width=\"124\" height=\"142\" rx=\"8\" fill=\"var(--warning-soft)\" stroke=\"var(--mv-c2)\"/><text x=\"608\" y=\"32\" text-anchor=\"middle\" fill=\"var(--mv-c2)\" font-size=\"11.8\" font-weight=\"700\">SELF JOIN</text><rect x=\"564\" y=\"54\" width=\"88\" height=\"46\" rx=\"6\" fill=\"var(--surface)\" stroke=\"var(--mv-c2)\"/><text x=\"608\" y=\"74\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.5\" font-weight=\"660\">Course FIRST</text><text x=\"608\" y=\"91\" text-anchor=\"middle\" fill=\"var(--mv-c2)\" font-size=\"10.5\" font-weight=\"660\">⋈ Course SECOND</text><text x=\"608\" y=\"124\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.5\" font-weight=\"660\">同表自身连接</text><text x=\"608\" y=\"141\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\">必起两个不同表别名！</text></svg></div><pre><code class=\"language-sql\">-- 【自身连接（Self-Join）经典必考题】：Course(Cno, Cname, Cpno)，Cpno 为先修课号\n-- 需求：查询每一门课的间接先修课（即“先修课的先修课”），必须为同一张 Course 表起两个别名！\nSELECT first.Cno AS course_no,          -- 当前课程号\n       second.Cpno AS grand_prereq_no   -- 先修课的先修课号（间接先修课）\nFROM Course AS first                    -- 第一个副本代表“当前课程”\nINNER JOIN Course AS second             -- 第二个副本代表“直接先修课”\n  ON first.Cpno = second.Cno            -- 当前课的先修课号 = 第二副本的课程号\nWHERE second.Cpno IS NOT NULL;          -- 仅保留确实存在二级先修课的记录</code></pre><h4>五、嵌套子查询（不相关 vs 相关、ANY / ALL 转换表、EXISTS）</h4><ul><li><strong>不相关子查询 vs 相关子查询</strong>：子查询条件不依赖父查询称为<strong>不相关子查询</strong>（由里向外仅求解一次）；子查询条件引用了外层父查询表属性称为<strong>相关子查询</strong>（外层每扫一行，代入变量驱动内层子查询重算判定一次）。</li><li><strong><code>ANY(SOME)</code> 与 <code>ALL</code> 谓词速换聚集函数表</strong>（做题化简神器）：<code>&gt; ANY</code> ⇔ <code>&gt; MIN</code>（大于某一个即大于最小值）；<code>&gt; ALL</code> ⇔ <code>&gt; MAX</code>（大于所有即大于最大值）；<code>&lt; ANY</code> ⇔ <code>&lt; MAX</code>；<code>&lt; ALL</code> ⇔ <code>&lt; MIN</code>；<code>= ANY</code> ⇔ <code>IN</code>；<code>&lt;&gt; ALL</code> ⇔ <code>NOT IN</code>。</li></ul><pre><code class=\"language-sql\">-- 【相关子查询实例】：找出每个学生超过“他自己选修课程平均成绩”的课程号\nSELECT x.Sno, x.Cno, x.Grade\nFROM SC AS x                            -- 外层扫描学生选课记录 x\nWHERE x.Grade &gt; (                       -- 将当前行 x.Sno 传入内层子查询求该生个人均分\n  SELECT AVG(y.Grade)\n  FROM SC AS y\n  WHERE y.Sno = x.Sno                   -- 关联条件：锁定同一名学生\n);\n\n-- 【ANY / ALL 实例】：查询非计算机系中比计算机系“所有”学生年龄都小的学生姓名\nSELECT Sname, Sage, Sdept\nFROM Student\nWHERE Sdept &lt;&gt; 'CS'\n  AND Sage &lt; ALL (                      -- &lt; ALL 等价于 &lt; (SELECT MIN(Sage) ...)\n    SELECT Sage FROM Student WHERE Sdept = 'CS'\n  );</code></pre><h4>六、集合查询（UNION / INTERSECT / EXCEPT）与数据更新（INSERT / UPDATE / DELETE）</h4><pre><code class=\"language-sql\">-- ==================== 1. 集合并、交、差查询（两侧列数与对应类型必须一致） ====================\nSELECT Sno FROM SC WHERE Cno = '1'\nINTERSECT                               -- 求同时选修了 1 号课和 2 号课的学生学号（UNION 自动去重，UNION ALL 不去重；EXCEPT 求差集）\nSELECT Sno FROM SC WHERE Cno = '2';\n\n-- ==================== 2. 数据插入（单行插入与子查询批量汇总入表） ====================\nINSERT INTO Dept_Age (Sdept, Avg_age)   -- 将查询聚合结果一次性批量插入统计表（无需写 VALUES 关键字！）\nSELECT Sdept, AVG(Sage)\nFROM Student\nGROUP BY Sdept;\n\n-- ==================== 3. 数据修改与删除（带子查询条件的批量更新与删除） ====================\nUPDATE SC                               -- 将计算机系全体学生的选课成绩置为增加 5 分\nSET Grade = Grade + 5\nWHERE Sno IN (SELECT Sno FROM Student WHERE Sdept = 'CS');\n\nDELETE FROM SC                          -- 删除计算机系所有不及格的选课记录（注意：不写 WHERE 会清空整张表全部行！）\nWHERE Grade &lt; 60\n  AND Sno IN (SELECT Sno FROM Student WHERE Sdept = 'CS');</code></pre>"
     },
     {
       "id": "sql-constraints",
       "title": "SQL 完整性约束",
-      "summary": "使用列级与表级约束表达业务规则。",
-      "keyTakeaway": "PRIMARY KEY、FOREIGN KEY、UNIQUE、NOT NULL 和 CHECK 分工不同。",
-      "example": "选课表用 PRIMARY KEY(student_id, course_id) 阻止重复选课。",
-      "pitfall": "CHECK (score >= 0) 不会替代 NOT NULL。唯一性对 NULL 的规则也因数据库而异。",
-      "bodyHtml": "<h4>SQL 完整性约束</h4><p>主键提供行标识，外键约束引用关系，UNIQUE 防止受约束值重复。涉及多列的键和值条件可定义为表级约束。删除父行时可限制、级联、设为空或按产品规则延迟检查。全局断言是 SQL 标准中的跨表规则表达方式，具体产品可用约束、触发器或受控事务实现。</p><pre><code class=\"language-sql\">CREATE TABLE enrollment (\n  student_id INTEGER REFERENCES student(id),\n  course_id INTEGER REFERENCES course(id),\n  score INTEGER CHECK (score BETWEEN 0 AND 100),\n  PRIMARY KEY (student_id, course_id)\n);</code></pre>"
+      "summary": "掌握列级／表级完整性定义、命名约束 CONSTRAINT、外键违约级联动作（RESTRICT / CASCADE / SET NULL）与全局断言 ASSERTION。",
+      "keyTakeaway": "实体完整性用 PRIMARY KEY，参照完整性用 FOREIGN KEY ... REFERENCES 配 ON DELETE/UPDATE 违约策略，用户定义完整性用 NOT NULL、UNIQUE、CHECK 与 CREATE ASSERTION。",
+      "example": "选课表外键设 ON DELETE CASCADE、ON UPDATE CASCADE：当学生退学从 Student 删除时自动清除其选课行，学号变更时同步级联更新。",
+      "pitfall": "一张表只能有 1 个 PRIMARY KEY（严禁 NULL），但可以有多个 UNIQUE 约束；且 CHECK 约束在字段为 NULL 时求值为 UNKNOWN 仍会通过，故非空列必须显式写 NOT NULL。",
+      "bodyHtml": "<p>完整性约束子句推荐使用 <code>CONSTRAINT &lt;约束名&gt;</code> 显式命名，以便后续精准修改或删除。当涉及<strong>多列联合主键</strong>或<strong>同一行内两列大小比较</strong>（如 <code>CHECK (end_date &gt;= start_date)</code>）时，必须写在列定义末尾作为<strong>表级完整性约束</strong>。</p><pre><code class=\"language-sql\">-- 【完整性约束与外键级联策略综合示例】\nCREATE TABLE Emp (\n  Empno CHAR(6) CONSTRAINT pk_emp PRIMARY KEY,        -- 命名主键约束（唯一且非空）\n  Ename VARCHAR(20) CONSTRAINT nn_ename NOT NULL,     -- 命名非空约束\n  Id_card CHAR(18) CONSTRAINT uq_idcard UNIQUE,       -- 唯一约束（防止身份证号重复）\n  Base_pay DECIMAL(10, 2) NOT NULL DEFAULT 5000.00,   -- 默认值约束\n  Bonus DECIMAL(10, 2) DEFAULT 0.00,\n  Deptno CHAR(4),\n  -- 表级多列条件约束：奖金不得超过基本工资的 2 倍\n  CONSTRAINT ck_income CHECK (Bonus &gt;= 0 AND Bonus &lt;= Base_pay * 2),\n  -- 表级外键与参照违约处理策略：\n  CONSTRAINT fk_emp_dept FOREIGN KEY (Deptno) REFERENCES Dept(Deptno)\n    ON DELETE SET NULL                                -- 父表部门被删时，员工的部门号自动置为 NULL（亦可选 RESTRICT 拒删或 CASCADE 级联删）\n    ON UPDATE CASCADE                                 -- 父表部门编号修改时，同步级联更新员工表中的部门号\n);\n\n-- 【SQL 标准跨表全局断言（ASSERTION）】：限制数据库课程最多允许 60 人选修\nCREATE ASSERTION ASSE_SC_DB_NUM\nCHECK (60 &gt;= (\n  SELECT COUNT(*) FROM Course c JOIN SC ON c.Cno = SC.Cno WHERE c.Cname = '数据库'\n));</code></pre>"
     },
     {
       "id": "sql-privileges",
       "title": "授权、撤销与角色",
-      "summary": "把操作权限限定到角色、对象和实际任务。",
-      "keyTakeaway": "通过角色集中授予权限，WITH GRANT OPTION 允许继续转授权。",
-      "example": "给报表角色授予特定汇总视图的 SELECT 权限。",
-      "pitfall": "撤销某一路径上的权限后，用户仍可能通过其他角色拥有同一权限。",
-      "bodyHtml": "<h4>授权、撤销与角色</h4><p>GRANT 指定对象、操作和接收者，REVOKE 撤销授权。不同系统在级联撤销、对象所有者和角色继承方面有差异。视图可以减少暴露列或行。管理权限和日常查询权限应分别授予。</p><pre><code class=\"language-sql\">GRANT SELECT ON order_summary TO reporting;\nREVOKE SELECT ON order_summary FROM reporting;</code></pre>"
+      "summary": "掌握 GRANT / REVOKE 自主存取控制语法、WITH GRANT OPTION 转授传播图、CASCADE 级联回收与 CREATE ROLE 角色机制。",
+      "keyTakeaway": "附带 WITH GRANT OPTION 允许获得权限的用户把该权限继续授予他人；REVOKE ... CASCADE 会沿授权有向图级联收回无其他独立授权路径支撑的下游权限。",
+      "example": "GRANT UPDATE(Sno), SELECT ON TABLE Student TO U4; 仅允许 U4 查询全表但只许修改 Sno 一列（列级细粒度授权）。",
+      "pitfall": "若 U1 将权限带转授给 U2、U2 给 U3，同时 U1 又直接赋给了 U3；当 U1 收回 U2 的权限 CASCADE 时，U3 因仍有 U1→U3 直接边而不会失去权限！",
+      "bodyHtml": "<div class=\"scan-diagram\"><svg viewBox=\"0 0 680 144\" role=\"img\" aria-label=\"SQL权限转授传播图WITH GRANT OPTION与REVOKE CASCADE级联收回判定图\"><defs><marker id=\"arr-gr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--accent)\"/></marker><marker id=\"arr-rv\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--error)\"/></marker></defs><rect x=\"24\" y=\"48\" width=\"92\" height=\"44\" rx=\"8\" fill=\"var(--accent)\"/><text x=\"70\" y=\"75\" text-anchor=\"middle\" fill=\"var(--accent-on)\" font-size=\"12.5\" font-weight=\"700\">DBA / U1</text><line x1=\"116\" y1=\"70\" x2=\"196\" y2=\"70\" stroke=\"var(--error)\" stroke-width=\"2\" stroke-dasharray=\"5 3\" marker-end=\"url(#arr-rv)\"/><text x=\"156\" y=\"60\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"10.5\" font-weight=\"700\">REVOKE CASCADE</text><rect x=\"202\" y=\"48\" width=\"108\" height=\"44\" rx=\"8\" fill=\"var(--error-soft)\" stroke=\"var(--error)\" stroke-width=\"1.6\"/><text x=\"256\" y=\"69\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"12\" font-weight=\"700\">U2（被收回）</text><text x=\"256\" y=\"85\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"9.8\">WITH GRANT OPTION</text><line x1=\"310\" y1=\"58\" x2=\"404\" y2=\"34\" stroke=\"var(--error)\" stroke-width=\"1.8\" stroke-dasharray=\"4 3\" marker-end=\"url(#arr-rv)\"/><rect x=\"410\" y=\"14\" width=\"244\" height=\"42\" rx=\"8\" fill=\"var(--error-soft)\" stroke=\"var(--error)\"/><text x=\"532\" y=\"33\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"11.3\" font-weight=\"700\">U4：仅靠 U2 转授 → 连带级联失去权限</text><text x=\"532\" y=\"49\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\">无其他可达根路径</text><line x1=\"310\" y1=\"82\" x2=\"404\" y2=\"104\" stroke=\"var(--error)\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\"/><path d=\"M70 92 Q 230 142 406 114\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#arr-gr)\"/><rect x=\"410\" y=\"84\" width=\"244\" height=\"44\" rx=\"8\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\"/><text x=\"532\" y=\"104\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"11.3\" font-weight=\"700\">U3：另有 U1→U3 直授边 → 权限仍保留！</text><text x=\"532\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10\">基于授权图根节点可达性判定</text></svg></div><pre><code class=\"language-sql\">-- ==================== 1. 对象级与列级授权（GRANT） ====================\nGRANT SELECT, INSERT ON TABLE SC TO u1 WITH GRANT OPTION; -- 授予 u1 查/插权限，并允许 u1 继续转授他人\nGRANT UPDATE(Sage) ON TABLE Student TO u2;                -- 细粒度列级授权：仅允许 u2 修改 Student 表的 Sage 列\nGRANT SELECT ON TABLE Course TO PUBLIC;                   -- PUBLIC 表示将该权限授予系统中全体用户（敏感表严禁用！）\n\n-- ==================== 2. 角色权限管理（RBAC）与级联回收（REVOKE） ====================\nCREATE ROLE r_auditor;                                    -- 创建“审计员”角色（命名的权限集合）\nGRANT SELECT ON TABLE Student TO r_auditor;               -- 将查询权限赋予角色\nGRANT r_auditor TO user_zhang;                            -- 将角色授予具体用户（可配 WITH ADMIN OPTION 允许转授角色）\nREVOKE SELECT ON TABLE SC FROM u1 CASCADE;                -- CASCADE 级联收回 u1 及仅由 u1 转授链获得的下游权限</code></pre>"
     },
     {
       "id": "sql-triggers",
       "title": "触发器的事件与执行时机",
-      "summary": "按事件、时间、粒度和动作阅读触发器。",
-      "keyTakeaway": "区分 BEFORE 与 AFTER、行级与语句级，再判断旧值和新值可用性。",
-      "example": "更新库存后，行级 AFTER UPDATE 触发器可记录变化前后的数量。",
-      "pitfall": "批量 UPDATE 可能只触发一次语句级触发器，却触发多次行级触发器。",
-      "bodyHtml": "<h4>触发器的事件与执行时机</h4><p>常见触发事件是 INSERT、UPDATE、DELETE。行级触发器按受影响行执行，语句级触发器针对整个语句。BEFORE 可用于校验或按产品语法调整新记录，AFTER 适合审计，部分产品在视图上支持 INSTEAD OF。更新有旧值和新值，插入仅有新值，删除仅有旧值。创建、替换和删除触发器的语法随数据库产品而变化。</p>"
+      "summary": "掌握 ECA（事件—条件—动作）触发器完整 SQL 语法，精准区分 BEFORE / AFTER / INSTEAD OF、行级 / 语句级与 OLD / NEW 过渡变量。",
+      "keyTakeaway": "FOR EACH ROW 对每条受影响行触发 1 次（0 行受影响则执行 0 次），FOR EACH STATEMENT 每条语句固定触发 1 次；INSERT 只有 NEW，DELETE 只有 OLD，UPDATE 兼具 OLD 与 NEW。",
+      "example": "UPDATE 一次性给 100 名计算机系教师调薪：行级触发器触发 100 次并逐行记录涨薪前后差额，语句级触发器仅触发 1 次。",
+      "pitfall": "BEFORE 触发器常用于在数据落盘前校验复杂业务规则或改写 NEW 列值；AFTER 触发器在主表写入和约束检查通过后执行，常用于写审计流水或维护跨表汇总。",
+      "bodyHtml": "<table class=\"reference-table\"><thead><tr><th scope=\"col\">触发事件</th><th scope=\"col\"><code>NEW</code>（新值）是否可用</th><th scope=\"col\"><code>OLD</code>（旧值）是否可用</th><th scope=\"col\">典型应用场景</th></tr></thead><tbody><tr><td><code>INSERT</code></td><td><strong>可用</strong>（即将插入或刚插入的新元组）</td><td>不可用</td><td>插入前自动填充默认值／校验跨表配额，插入后同步增加统计计数</td></tr><tr><td><code>UPDATE</code></td><td><strong>可用</strong>（更新后的新分量值）</td><td><strong>可用</strong>（更新前的旧分量值）</td><td>拦截非法降薪（如强制涨幅规则）、将改前改后值写入历史审计表</td></tr><tr><td><code>DELETE</code></td><td>不可用</td><td><strong>可用</strong>（被删除前的原元组值）</td><td>删除前归档备份被删记录到历史归档表</td></tr></tbody></table><pre><code class=\"language-sql\">-- 【完整 SQL 标准触发器模板 1：BEFORE 行级校验与自动修正】\n-- 业务规则：当教授（Prof）调薪后工资低于 4000 元时，自动将其修正保底为 4000 元\nCREATE TRIGGER Trig_Ensure_Prof_Sal\nBEFORE INSERT OR UPDATE OF Sal, Pos ON Teacher  -- 激活事件与时机：在 Teacher 表插入或修改工资/职称“之前”\nREFERENCING NEW ROW AS newTuple                 -- 声明将修改后的新行引用命名为 newTuple\nFOR EACH ROW                                    -- 行级触发器：每受影响一行就执行一次\nWHEN (newTuple.Pos = '教授' AND newTuple.Sal &lt; 4000) -- 触发条件（仅当满足 WHEN 布尔式时才执行动作体）\nBEGIN\n  SET newTuple.Sal = 4000;                      -- BEFORE 行级触发器可直接改写即将落盘的新值\nEND;\n\n-- 【完整 SQL 标准触发器模板 2：AFTER 行级工资变动审计日志】\nCREATE TRIGGER Trig_Insert_Sal_Log\nAFTER UPDATE OF Sal ON Teacher                  -- 在工资更新成功“之后”激活\nREFERENCING OLD ROW AS oldRow, NEW ROW AS newRow -- UPDATE 同时拥有旧行 oldRow 与新行 newRow\nFOR EACH ROW\nWHEN (newRow.Sal &lt;&gt; oldRow.Sal)                 -- 仅在薪资数值确实发生变化时记录审计\nBEGIN\n  INSERT INTO Sal_Audit_Log (Eno, Old_Sal, New_Sal, Changed_At)\n  VALUES (newRow.Eno, oldRow.Sal, newRow.Sal, CURRENT_TIMESTAMP);\nEND;\n\nDROP TRIGGER Trig_Insert_Sal_Log ON Teacher;    -- 删除触发器</code></pre>"
     },
     {
       "id": "embedded-sql",
       "title": "嵌入式 SQL 与动态 SQL",
-      "summary": "理解宿主程序的参数、结果集和动态查询。",
-      "keyTakeaway": "固定结构的查询通过参数绑定传值，多行结果可通过游标或结果集迭代。",
-      "example": "按用户选择的时间区间筛选订单时，起止时间作为绑定参数传入。",
-      "pitfall": "绑定参数用于值，通常不能代替表名、列名或排序方向。",
-      "bodyHtml": "<h4>嵌入式 SQL 与动态 SQL</h4><p>嵌入式 SQL 由预编译器或数据库接口处理宿主变量和 SQL 之间的类型转换。单行查询可写入宿主变量，多行查询通过打开、提取、关闭游标处理。动态 SQL 在运行时构造或准备语句，再绑定、执行和读取结果。结构确需变化时，应用应从明确允许的列名和排序项中选择。</p>"
+      "summary": "理解集合式 SQL 与单记录宿主语言的阻抗失配，掌握主变量、指示变量、游标四步完整代码与动态 SQL 预编译绑定。",
+      "keyTakeaway": "主变量前加冒号（:var），紧跟的指示变量 < 0 表示该列为 NULL；返回多行的查询必须使用游标（DECLARE → OPEN → FETCH → CLOSE），当前行用 WHERE CURRENT OF 修改。",
+      "example": "DECLARE cur CURSOR 只是一条声明性语句，此时并不执行 SQL 查询；直到执行 OPEN cur 时才真正启动查询并把指针停在第一行之前！",
+      "pitfall": "动态 SQL 参数占位符（?）只能绑定字面数据值以防 SQL 注入，绝不能用来动态替换表名、列名或 ORDER BY 的 ASC/DESC 关键字（标识符须用服务端白名单映射）。",
+      "bodyHtml": "<div class=\"scan-diagram\"><svg viewBox=\"0 0 680 124\" role=\"img\" aria-label=\"嵌入式SQL游标DECLARE、OPEN、FETCH循环与CLOSE四阶段生命周期流程图\"><defs><marker id=\"arr-cur\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--accent)\"/></marker></defs><rect x=\"14\" y=\"24\" width=\"144\" height=\"76\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><text x=\"86\" y=\"48\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12\" font-weight=\"700\">1. DECLARE 声明</text><text x=\"86\" y=\"68\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.5\">仅说明性定义</text><text x=\"86\" y=\"85\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.2\">此时尚未执行查询</text><line x1=\"158\" y1=\"62\" x2=\"182\" y2=\"62\" stroke=\"var(--accent)\" stroke-width=\"1.8\" marker-end=\"url(#arr-cur)\"/><rect x=\"186\" y=\"24\" width=\"144\" height=\"76\" rx=\"8\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"258\" y=\"48\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12\" font-weight=\"700\">2. OPEN 打开游标</text><text x=\"258\" y=\"68\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.5\">真正执行 SELECT</text><text x=\"258\" y=\"85\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.2\">指针置于首行之前</text><line x1=\"330\" y1=\"62\" x2=\"354\" y2=\"62\" stroke=\"var(--accent)\" stroke-width=\"1.8\" marker-end=\"url(#arr-cur)\"/><rect x=\"358\" y=\"20\" width=\"154\" height=\"84\" rx=\"8\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"435\" y=\"44\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12\" font-weight=\"700\">3. FETCH 循环推进</text><text x=\"435\" y=\"64\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.5\">推进指针读入 :主变量</text><text x=\"435\" y=\"81\" text-anchor=\"middle\" fill=\"var(--mv-c2)\" font-size=\"10.2\" font-weight=\"660\">支持 WHERE CURRENT OF</text><text x=\"435\" y=\"96\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"9.8\">SQLSTATE='02000' 读完退出</text><line x1=\"512\" y1=\"62\" x2=\"536\" y2=\"62\" stroke=\"var(--accent)\" stroke-width=\"1.8\" marker-end=\"url(#arr-cur)\"/><rect x=\"540\" y=\"24\" width=\"126\" height=\"76\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><text x=\"603\" y=\"48\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12\" font-weight=\"700\">4. CLOSE 关闭</text><text x=\"603\" y=\"68\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.5\">释放缓冲区结果集</text><text x=\"603\" y=\"85\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.2\">可重新 OPEN 新参数</text></svg></div><pre><code class=\"language-c\">/* 【C 语言嵌入式 SQL 游标完整代码模板（含主变量、指示变量与定位更新）】 */\nEXEC SQL BEGIN DECLARE SECTION;                 /* 主变量声明开始标记 */\n  char  hsno[9];                                /* 接收学号的主变量（留 1 字节存 '\\0'） */\n  int   hgrade;                                 /* 接收成绩的主变量 */\n  short grade_ind;                              /* 指示变量（必须为 short 短整型）：&lt; 0 代表成绩为 NULL */\n  char  SQLSTATE[6];                            /* SQL 执行状态码：\"00000\" 成功，\"02000\" 数据取尽 */\nEXEC SQL END DECLARE SECTION;                   /* 主变量声明结束标记 */\n\n/* 1. 声明游标（仅定义，不执行查询） */\nEXEC SQL DECLARE sc_cur CURSOR FOR\n  SELECT Sno, Grade FROM SC WHERE Cno = 'C01';\n\n/* 2. 打开游标：执行查询并定位到结果集第一行之前 */\nEXEC SQL OPEN sc_cur;\n\n/* 3. 循环提取每一行并按需原位更新 */\nfor (;;) {\n  EXEC SQL FETCH sc_cur INTO :hsno, :hgrade :grade_ind; /* 主变量前加 ':'，指示变量紧跟主变量后 */\n  if (strcmp(SQLSTATE, \"02000\") == 0) break;    /* 游标已到达末尾无更多元组，跳出循环 */\n  if (grade_ind &lt; 0) {                          /* 指示变量为负数，说明数据库中该行 Grade 为 NULL（缺考） */\n    EXEC SQL UPDATE SC SET Grade = 0 WHERE CURRENT OF sc_cur; /* 修改游标当前指向的那一行 */\n  }\n}\n\n/* 4. 关闭游标并提交事务 */\nEXEC SQL CLOSE sc_cur;\nEXEC SQL COMMIT WORK;</code></pre>"
     },
     {
       "id": "object-sql",
-      "title": "SQL 对象关系扩展",
-      "summary": "理解复杂类型、引用、继承、函数和过程。",
-      "keyTakeaway": "对象关系扩展在关系模型上加入结构类型、集合及方法等表达能力。",
-      "example": "地址可表达为包含城市和邮编的结构值，也可按查询需求拆为独立列。",
-      "pitfall": "结构值、引用标识和传统主外键是不同机制，SQL 实现支持程度不同。",
-      "bodyHtml": "<h4>SQL 对象关系扩展</h4><p>SQL-99 及后续标准扩展了集合、结构化用户定义类型与引用表达。继承表示类型之间的层次关系，复杂类型查询可访问字段或展开集合。函数用于计算返回值，存储过程封装一系列数据库操作；参数风格、事务控制和过程语言要按产品语义判断。</p>"
+      "title": "过程化 SQL（存储过程／函数）与对象关系扩展",
+      "summary": "熟练编写带 IN / OUT / INOUT 参数的存储过程与自定义函数，掌握 SQL-99 用户定义类型（UDT）、集合类型与继承扩展。",
+      "keyTakeaway": "存储过程与函数均经预编译驻留数据库服务器以减少网络往返；函数必须 RETURN 单一结果且可内联进表达式，存储过程通过 CALL 调用并支持 OUT 多返回值与事务控制。",
+      "example": "将“校验转出方余额 → 扣减转出账户 → 增加转入账户 → 写流水”封装进存储过程，客户端仅需发一次 CALL 指令。",
+      "pitfall": "区分触发器与存储过程：存储过程必须由用户或程序显式 CALL 调用且支持传参；触发器无参数、禁止显式调用，只能由 INSERT/UPDATE/DELETE 事件自动隐式触发！",
+      "bodyHtml": "<table class=\"reference-table\"><thead><tr><th scope=\"col\">服务端编程对象</th><th scope=\"col\">激活方式</th><th scope=\"col\">参数与返回值</th><th scope=\"col\">典型职责</th></tr></thead><tbody><tr><td><strong>存储过程（Procedure）</strong></td><td><code>CALL 过程名(参数...)</code> 显式调用</td><td>支持 <code>IN</code>（输入）、<code>OUT</code>（输出）、<code>INOUT</code>（输入输出）参数，无直接表达式返回值</td><td>封装多步批处理业务逻辑、降低客户端与 DB 间网络交互开销</td></tr><tr><td><strong>自定义函数（Function）</strong></td><td>在 <code>SELECT / WHERE</code> 表达式中直接调用</td><td>通常只用输入参数，<strong>必须含 <code>RETURNS 类型</code> 与 <code>RETURN 值</code></strong></td><td>封装复杂纯计算公式、自定义格式转换或表值返回</td></tr><tr><td><strong>触发器（Trigger）</strong></td><td>由表上 <code>DML</code> 事件<strong>自动隐式激活</strong></td><td><strong>不可带参数</strong>，不可手动 <code>CALL</code></td><td>跨表强制业务审计与数据自动同步校验</td></tr></tbody></table><pre><code class=\"language-sql\">-- ==================== 1. 带输入/输出参数的存储过程完整模板 ====================\nCREATE PROCEDURE Proc_Transfer (\n  IN  p_from_id INT,                            -- IN 输入参数：转出账户 ID\n  IN  p_to_id   INT,                            -- IN 输入参数：转入账户 ID\n  IN  p_amount  DECIMAL(12, 2),                 -- IN 输入参数：转账金额\n  OUT p_ok      BOOLEAN                         -- OUT 输出参数：返回执行是否成功\n)\nBEGIN\n  DECLARE v_bal DECIMAL(12, 2);                 -- 定义局部变量接收当前余额\n  SELECT balance INTO v_bal FROM account WHERE id = p_from_id FOR UPDATE; -- 加排他行锁读取余额\n\n  IF v_bal &gt;= p_amount AND p_amount &gt; 0 THEN    -- 校验余额充足且金额为正\n    UPDATE account SET balance = balance - p_amount WHERE id = p_from_id;\n    UPDATE account SET balance = balance + p_amount WHERE id = p_to_id;\n    SET p_ok = TRUE;\n  ELSE\n    SET p_ok = FALSE;\n  END IF;\nEND;\n\n-- 调用存储过程：\nCALL Proc_Transfer(1001, 1002, 500.00, @transfer_result);\n\n-- ==================== 2. 自定义标量函数与 SQL-99 对象关系类型示例 ====================\nCREATE FUNCTION Func_Calc_Tax(p_salary DECIMAL(10, 2))\nRETURNS DECIMAL(10, 2)                          -- 函数头部必须声明返回值类型\nDETERMINISTIC                                   -- 相同输入必得相同输出\nBEGIN\n  RETURN CASE WHEN p_salary &lt;= 5000 THEN 0 ELSE (p_salary - 5000) * 0.10 END;\nEND;\n\n-- SQL-99 结构化用户定义类型（UDT）与类型继承（UNDER）：\nCREATE TYPE Addr_Type AS (city VARCHAR(30), zip CHAR(6)); -- 定义复合结构类型\nCREATE TYPE Person_Type AS (pid CHAR(18), pname VARCHAR(20), home_addr Addr_Type) NOT FINAL;\nCREATE TYPE Student_Type UNDER Person_Type AS (sno CHAR(8), major VARCHAR(30)); -- 子类型继承</code></pre>"
     }
   ],
   "mindmap": [
     {
-      "label": "数据库语言的分类",
+      "label": "SQL 语言体系与三值逻辑",
       "target": "database-languages",
-      "highlight": true,
       "children": [
         {
-          "label": "DDL 定义结构，DML 访问或修改数据，DCL 管理权限，TCL 控制事务。",
-          "target": "database-languages"
+          "label": "五大子语言分工与模式映射",
+          "target": "database-languages",
+          "children": [
+            {
+              "label": "五大功能子集：DDL（CREATE/ALTER/DROP 改字典）、DML（INSERT/UPDATE/DELETE）、DQL（SELECT）、DCL（GRANT/REVOKE）、TCL（COMMIT/ROLLBACK）",
+              "target": "database-languages",
+              "highlight": true
+            },
+            {
+              "label": "SQL 对应三级模式：视图（View）对应外模式，基本表（Base Table）对应概念模式，存储文件与索引对应内模式",
+              "target": "sql-basics",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "label": "包语义与 NULL 三值逻辑",
+          "target": "sql-basics",
+          "children": [
+            {
+              "label": "NULL 三值逻辑：普通比较遇 NULL 恒得 UNKNOWN，NOT UNKNOWN 仍为 UNKNOWN｜判空必用 IS NULL / IS NOT NULL",
+              "target": "sql-basics",
+              "highlight": true
+            },
+            {
+              "label": "WHERE vs CHECK 空值裁决：WHERE / HAVING / ON 仅放行 TRUE｜CHECK 约束只要不为 FALSE（TRUE 或 UNKNOWN）均通过",
+              "target": "sql-basics",
+              "highlight": true
+            }
+          ]
         }
       ]
     },
     {
-      "label": "SQL 的组成与特点",
-      "target": "sql-basics",
-      "highlight": false,
-      "children": [
-        {
-          "label": "SQL 查询按条件产生结果，未指定 ORDER BY 时行序不稳定。",
-          "target": "sql-basics"
-        }
-      ]
-    },
-    {
-      "label": "表、索引与视图",
+      "label": "数据定义 DDL：表、索引与视图",
       "target": "sql-ddl",
-      "highlight": false,
       "children": [
         {
-          "label": "基本表保存数据，普通视图保存查询定义，索引支持访问路径。",
-          "target": "sql-ddl"
+          "label": "数据类型、基本表与索引",
+          "target": "sql-ddl",
+          "children": [
+            {
+              "label": "精确类型与表维护：金额必选定点数 DECIMAL(p,s)｜DROP 中 RESTRICT 有依赖拒删，CASCADE 级联删除全部下属视图与约束",
+              "target": "sql-ddl"
+            },
+            {
+              "label": "索引种类与原则：UNIQUE 保唯一，CLUSTER 定物理行序（每表至多 1 个）｜多列复合索引遵循最左前缀匹配",
+              "target": "sql-ddl",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "label": "视图消解与更新限制",
+          "target": "sql-ddl",
+          "children": [
+            {
+              "label": "虚表机制与可更新边界：普通视图只存定义，查询时做视图消解｜含聚集函数、GROUP BY、DISTINCT 或表达式列的视图不可直接更新",
+              "target": "sql-ddl",
+              "highlight": true
+            },
+            {
+              "label": "WITH CHECK OPTION：通过视图增改数据时，DBMS 自动强制新旧记录仍满足该视图自身的 WHERE 条件",
+              "target": "sql-ddl"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "查询、连接与聚合",
+      "label": "完整 SELECT 查询与 DML 更新",
       "target": "sql-queries",
-      "highlight": false,
       "children": [
         {
-          "label": "WHERE 过滤输入行，HAVING 过滤分组，ORDER BY 决定输出顺序。",
-          "target": "sql-queries"
+          "label": "八大子句骨架与求值顺序",
+          "target": "sql-queries",
+          "children": [
+            {
+              "label": "真实求值次序：FROM/ON/JOIN → WHERE（筛行）→ GROUP BY → HAVING（筛组）→ SELECT → DISTINCT → ORDER BY → LIMIT/OFFSET",
+              "target": "sql-queries",
+              "highlight": true
+            },
+            {
+              "label": "五类 WHERE 条件细节：BETWEEN 含两端闭区间；LIKE 中 % 配任意长、_ 配单字符（ESCAPE 转义）；逻辑优先级 NOT > AND > OR",
+              "target": "sql-queries",
+              "highlight": true
+            },
+            {
+              "label": "聚集函数与分组铁律：除 COUNT(*) 外均自动忽略 NULL｜WHERE 严禁写聚集函数，GROUP BY 后 SELECT 只能出现分组列或聚集函数",
+              "target": "sql-queries",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "label": "多表连接、子查询与集合操作",
+          "target": "sql-queries",
+          "children": [
+            {
+              "label": "五种 JOIN 与条件归属：INNER / LEFT / RIGHT / FULL OUTER / 自身连接（必起双别名）｜LEFT JOIN 右表过滤写 WHERE 会退化为内连接",
+              "target": "sql-queries",
+              "highlight": true
+            },
+            {
+              "label": "子查询量词与空值陷阱：> ANY 等价 > MIN，> ALL 等价 > MAX｜子查询可能含 NULL 时禁用 NOT IN，改用相关 NOT EXISTS",
+              "target": "sql-queries",
+              "highlight": true
+            },
+            {
+              "label": "集合查询与 DML 更新：UNION / INTERSECT / EXCEPT 自动去重，UNION ALL 不去重｜INSERT ... SELECT 支持子查询批量装入",
+              "target": "sql-queries"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "SQL 完整性约束",
+      "label": "完整性约束与 DCL 权限控制",
       "target": "sql-constraints",
-      "highlight": true,
       "children": [
         {
-          "label": "PRIMARY KEY、FOREIGN KEY、UNIQUE、NOT NULL 和 CHECK 分工不同。",
-          "target": "sql-constraints"
+          "label": "五大约束、参照动作与断言",
+          "target": "sql-constraints",
+          "children": [
+            {
+              "label": "主外键与参照策略：PRIMARY KEY 唯一非空（单表 1 个），UNIQUE 可多个｜外键 ON DELETE/UPDATE 支持 RESTRICT / CASCADE / SET NULL",
+              "target": "sql-constraints",
+              "highlight": true
+            },
+            {
+              "label": "表级约束与全局断言：多列组合键或列间比较必写为表级约束｜CREATE ASSERTION 定义跨多表的全局语义不变量",
+              "target": "sql-constraints"
+            }
+          ]
+        },
+        {
+          "label": "GRANT / REVOKE 与角色管理",
+          "target": "sql-privileges",
+          "children": [
+            {
+              "label": "转授链与级联回收：WITH GRANT OPTION 允许继续下放权限｜REVOKE ... CASCADE 仅收回失去全部根节点可达路径的下游权限",
+              "target": "sql-privileges",
+              "highlight": true
+            },
+            {
+              "label": "列级授权与角色 RBAC：GRANT UPDATE(列) 精确控列｜CREATE ROLE 聚合岗位权限集，大幅简化批量赋权与回收",
+              "target": "sql-privileges"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "授权、撤销与角色",
-      "target": "sql-privileges",
-      "highlight": false,
-      "children": [
-        {
-          "label": "通过角色集中授予权限，WITH GRANT OPTION 允许继续转授权。",
-          "target": "sql-privileges"
-        }
-      ]
-    },
-    {
-      "label": "触发器的事件与执行时机",
+      "label": "触发器、游标与存储过程",
       "target": "sql-triggers",
-      "highlight": false,
       "children": [
         {
-          "label": "区分 BEFORE 与 AFTER、行级与语句级，再判断旧值和新值可用性。",
-          "target": "sql-triggers"
-        }
-      ]
-    },
-    {
-      "label": "嵌入式 SQL 与动态 SQL",
-      "target": "embedded-sql",
-      "highlight": false,
-      "children": [
+          "label": "触发器 ECA 规则与过渡变量",
+          "target": "sql-triggers",
+          "children": [
+            {
+              "label": "时机与粒度：BEFORE（写前改值校验）/ AFTER（写后审计）/ INSTEAD OF（视图替换）｜FOR EACH ROW 逐受影响行触发，语句级固定 1 次",
+              "target": "sql-triggers",
+              "highlight": true
+            },
+            {
+              "label": "NEW / OLD 可用规则：INSERT 仅有 NEW，DELETE 仅有 OLD，UPDATE 同时具备 OLD 与 NEW",
+              "target": "sql-triggers"
+            }
+          ]
+        },
         {
-          "label": "固定结构的查询通过参数绑定传值，多行结果可通过游标或结果集迭代。",
-          "target": "embedded-sql"
-        }
-      ]
-    },
-    {
-      "label": "SQL 对象关系扩展",
-      "target": "object-sql",
-      "highlight": false,
-      "children": [
-        {
-          "label": "对象关系扩展在关系模型上加入结构类型、集合及方法等表达能力。",
-          "target": "object-sql"
+          "label": "嵌入式游标、动态 SQL 与过程扩展",
+          "target": "embedded-sql",
+          "children": [
+            {
+              "label": "主变量与游标四步：主变量加 : 前缀，指示变量 < 0 表 NULL｜DECLARE（仅定义）→ OPEN（执行）→ FETCH（推进）→ CLOSE",
+              "target": "embedded-sql",
+              "highlight": true
+            },
+            {
+              "label": "存储过程 vs 函数 vs 对象扩展：PROCEDURE 用 CALL 调用支持 IN/OUT/INOUT；FUNCTION 必 RETURN 单值｜SQL-99 扩充 UDT 与 UNDER 继承",
+              "target": "object-sql"
+            }
+          ]
         }
       ]
     }

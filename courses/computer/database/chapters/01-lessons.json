@@ -1,86 +1,208 @@
 {
   "title": "数据库技术基础",
-  "subtitle": "先理解数据库管理系统，再把现实对象建模为可存储、可查询的数据。",
+  "subtitle": "从数据管理三阶段演进、DBMS 核心功能与三级模式架构出发，贯通 E-R 概念建模、B+ 树存储查询引擎与数据仓库／数据挖掘。",
   "sections": [
     {
       "id": "dbms-architecture",
       "title": "数据库、DBMS 与三级模式",
-      "summary": "分清数据、管理软件和整个数据库系统，以及三级模式之间的映像。",
-      "keyTakeaway": "外模式服务用户；模式描述全局逻辑；内模式描述物理存储。",
-      "example": "创建聚簇索引修改存储方式，已有查询通常无需改写。",
-      "pitfall": "三级模式和客户端、应用服务器、数据库的三层部署是两种划分。",
-      "bodyHtml": "<h4>数据库、DBMS 与三级模式</h4><p>数据库是由 DBMS 管理的持久数据集合。DBMS 提供定义、操作、事务、权限、备份和恢复。数据库系统还包括应用程序、硬件与使用人员。管理方式从人工处理、独立文件发展到统一管理，关键变化是共享、受控冗余和数据独立性。</p><p>概念模式是全库的逻辑描述。外模式是用户视图，可有多个。内模式规定页、文件、记录布局和访问路径。外模式／模式映像提供逻辑独立性，模式／内模式映像提供物理独立性。部署结构可为集中式、客户机／服务器、多层或分布式。</p>"
+      "summary": "掌握 DB／DBMS／DBS 基本概念、数据管理三阶段演进、DBMS 六大功能、四种部署体系结构与三级模式两层映像。",
+      "keyTakeaway": "三级模式（多个外模式、1 个概念模式、1 个内模式）与两层映像是数据库系统的内部数据抽象结构：外模式／模式映像保证逻辑独立性，模式／内模式映像保证物理独立性。",
+      "example": "DBA 为提升慢查询在订单表新增复合索引或调整物理页压缩格式（内模式改变），仅需修改模式／内模式映像，概念模式与上层业务 SQL 完全不用改动。",
+      "pitfall": "切勿把描述数据抽象层次的「三级模式结构（外模式—模式—内模式）」与描述软硬件网络部署拓扑的「三层 B/S 体系结构（浏览器—Web 应用服务器—数据库服务器）」混为一谈！",
+      "bodyHtml": "<h4>一、基本概念与数据管理技术三阶段演进</h4><p><strong>数据（Data）</strong>是描述事物的符号记录；<strong>数据库（DB）</strong>是长期储存在计算机内、有组织的、可共享的大量数据集合；<strong>数据库管理系统（DBMS）</strong>是位于用户与操作系统之间的数据管理软件；<strong>数据库系统（DBS）</strong>则由 DB、DBMS（及其开发工具）、应用程序、硬件平台和数据库管理员（DBA）共同构成。</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">对比维度</th><th scope=\"col\">人工管理阶段</th><th scope=\"col\">文件系统阶段</th><th scope=\"col\">数据库系统阶段</th></tr></thead><tbody><tr><td><strong>数据是否长期保存</strong></td><td>不长期保存（随程序计算完即释放）</td><td>以独立文件形式长期保存在外存</td><td>持久统一组织保存在数据库中</td></tr><tr><td><strong>管理软件</strong></td><td>无专门管理软件，程序员自管物理地址</td><td>操作系统中的文件系统（按文件名按记录存取）</td><td><strong>专门的 DBMS</strong>（统一定义、并发、恢复、安全）</td></tr><tr><td><strong>数据面向的对象</strong></td><td>面向某一个具体应用程序</td><td>面向某一应用，文件与程序强绑定</td><td><strong>面向整个企业／组织全局应用</strong></td></tr><tr><td><strong>共享性与冗余度</strong></td><td>无共享，冗余极大</td><td>共享性差，各部门重复建文件、数据易不一致</td><td><strong>共享性高、冗余度低且受控</strong>、一致性好</td></tr><tr><td><strong>数据独立性</strong></td><td>完全不独立（改存储结构必改程序）</td><td>物理独立性好，但<strong>逻辑独立性差</strong></td><td>具有高度的<strong>物理独立性与逻辑独立性</strong></td></tr></tbody></table><h4>二、DBMS 的六大核心功能与四种部署体系结构</h4><ul><li><strong>DBMS 六大功能</strong>：① <strong>数据定义功能</strong>（通过 DDL 定义各级模式并写入数据字典）；② <strong>数据组织、存储和管理</strong>（管理数据字典、用户数据、存取路径如 B+ 树／Hash 索引及缓冲区）；③ <strong>数据操纵功能</strong>（通过 DML 实现增删改查）；④ <strong>数据库的事务管理和运行管理</strong>（并发控制、安全性检查、完整性约束、日志登记与故障恢复）；⑤ <strong>数据库的建立和维护功能</strong>（批量数据装入、转储备份、介质恢复、重组织与性能监控）；⑥ <strong>通信与互操作接口</strong>（ODBC / JDBC 网络访问与异构互连）。</li><li><strong>数据库系统四种运行体系结构</strong>（网络硬件与进程部署维度）：</li></ul><div class=\"scan-diagram\"><svg viewBox=\"0 0 680 186\" role=\"img\" aria-label=\"数据库系统四种网络部署体系结构对比图\"><rect x=\"10\" y=\"10\" width=\"156\" height=\"166\" rx=\"9\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><text x=\"88\" y=\"32\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12.5\" font-weight=\"700\">1. 集中式结构</text><rect x=\"24\" y=\"46\" width=\"128\" height=\"78\" rx=\"7\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><text x=\"88\" y=\"72\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11.2\" font-weight=\"660\">主机统一运行：</text><text x=\"88\" y=\"92\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.8\">终端界面 + 应用 + DBMS</text><text x=\"88\" y=\"110\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.5\">哑终端仅负责输入显示</text><text x=\"88\" y=\"152\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.5\">单机易管，扩展受限</text><rect x=\"178\" y=\"10\" width=\"156\" height=\"166\" rx=\"9\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"256\" y=\"32\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12.5\" font-weight=\"700\">2. 客户／服务器(C/S)</text><rect x=\"192\" y=\"46\" width=\"128\" height=\"34\" rx=\"6\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"256\" y=\"68\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"650\">胖客户端（界面+逻辑）</text><line x1=\"256\" y1=\"80\" x2=\"256\" y2=\"96\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><rect x=\"192\" y=\"96\" width=\"128\" height=\"34\" rx=\"6\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\"/><text x=\"256\" y=\"118\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"11\" font-weight=\"680\">DB Server（专职 DBMS）</text><text x=\"256\" y=\"152\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.5\">发 SQL 返结果，升级繁琐</text><rect x=\"346\" y=\"10\" width=\"156\" height=\"166\" rx=\"9\" fill=\"var(--surface)\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"424\" y=\"32\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12.5\" font-weight=\"700\">3. 三层 B/S 结构</text><rect x=\"360\" y=\"44\" width=\"128\" height=\"26\" rx=\"5\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"424\" y=\"61\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.8\">表示层（瘦浏览器）</text><rect x=\"360\" y=\"78\" width=\"128\" height=\"26\" rx=\"5\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"424\" y=\"95\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.8\" font-weight=\"660\">功能层（Web/应用服务）</text><rect x=\"360\" y=\"112\" width=\"128\" height=\"26\" rx=\"5\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\"/><text x=\"424\" y=\"129\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.8\" font-weight=\"680\">数据层（DB 服务器）</text><text x=\"424\" y=\"158\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.5\">零客户端维护，连接池复用</text><rect x=\"514\" y=\"10\" width=\"156\" height=\"166\" rx=\"9\" fill=\"var(--surface)\" stroke=\"var(--mv-c2)\"/><text x=\"592\" y=\"32\" text-anchor=\"middle\" fill=\"var(--mv-c2)\" font-size=\"12.5\" font-weight=\"700\">4. 分布式结构</text><rect x=\"528\" y=\"48\" width=\"58\" height=\"34\" rx=\"6\" fill=\"var(--warning-soft)\" stroke=\"var(--mv-c2)\"/><text x=\"557\" y=\"69\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.8\">站点 A</text><rect x=\"598\" y=\"48\" width=\"58\" height=\"34\" rx=\"6\" fill=\"var(--warning-soft)\" stroke=\"var(--mv-c2)\"/><text x=\"627\" y=\"69\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.8\">站点 B</text><line x1=\"586\" y1=\"65\" x2=\"598\" y2=\"65\" stroke=\"var(--mv-c2)\" stroke-width=\"1.8\"/><rect x=\"528\" y=\"94\" width=\"128\" height=\"34\" rx=\"6\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"592\" y=\"115\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.8\">物理分布 · 逻辑整体</text><text x=\"592\" y=\"152\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.5\">本地自治 + 跨节点协同</text></svg></div><h4>三、ANSI/SPARC 三级模式与两级映像（数据独立性核心）</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">模式 / 映像</th><th scope=\"col\">别名与全库数量</th><th scope=\"col\">SQL 对应物与核心机制</th></tr></thead><tbody><tr><td><strong>外模式</strong></td><td>子模式 / 用户模式（<strong>可有多个</strong>）</td><td>对应<strong>视图（View）</strong>，是某一用户能够看见和使用的局部数据的逻辑结构和特征描述，保障局部简化与安全隔离</td></tr><tr><td><strong>模式（概念模式）</strong></td><td>逻辑模式（<strong>全库仅 1 个</strong>）</td><td>对应全体<strong>基本表（Base Table）</strong>，是数据库中全体数据的全局逻辑结构和特征的描述，处于三级结构的中间核心层</td></tr><tr><td><strong>内模式</strong></td><td>存储模式（<strong>全库仅 1 个</strong>）</td><td>对应<strong>存储文件与索引</strong>，描述数据物理存储结构和内部组织方式（记录堆存放／聚簇存放、B+ 树／Hash 索引、压缩与加密）</td></tr><tr><td><strong>外模式／模式映像</strong></td><td>每个外模式各有 1 个（多个）</td><td>当全局概念模式改变（如增加新属性、拆表）时，DBA 修改外模式／模式映像使外模式不变，应用程序不必修改，保证<strong>数据的逻辑独立性</strong></td></tr><tr><td><strong>模式／内模式映像</strong></td><td>全库<strong>唯一</strong></td><td>当数据库存储结构改变（如更换存储设备、新建索引）时，DBA 修改模式／内模式映像使概念模式不变，保证<strong>数据的物理独立性</strong></td></tr></tbody></table>"
     },
     {
       "id": "data-models",
       "title": "数据模型与 E-R 图",
-      "summary": "用数据结构、数据操作、完整性约束描述一个数据模型。",
-      "keyTakeaway": "通过实体、属性、联系、基数和参与约束表达业务规则。",
-      "example": "一个部门有多个员工，员工必属于一个部门，部门和员工之间为 1:N。",
-      "pitfall": "联系的基数与参与约束是不同条件。1:N 并不说明一端是否可以没有对端记录。",
-      "bodyHtml": "<h4>数据模型与 E-R 图</h4><p>概念模型用于表达业务语义，逻辑模型描述数据库所采用的数据组织，物理模型描述存储细节。层次模型以树组织，网状模型支持多个父节点，关系模型使用关系和集合操作，对象模型可表达标识、封装和继承。</p><p>E-R 图中，实体集描述同类对象，属性刻画对象特征，联系用于关联多个实体。基数有 1:1、1:N、M:N，参与约束说明是否必须参与。弱实体依赖拥有者识别，例如订单明细可由订单号与行号共同标识。</p>"
+      "summary": "掌握三层模型抽象、数据模型三要素、四类基本逻辑模型对比，以及 E-R 图标准图元、基数、参与约束、弱实体与子类继承。",
+      "keyTakeaway": "数据模型由数据结构、数据操作、完整性约束三要素组成；E-R 图用矩形表实体、椭圆表属性、菱形表联系，并严格区分映射基数（1:1 / 1:N / M:N）与参与约束（完全／部分）。",
+      "example": "学校中“1 个系有多名教师，每名教师必属于 1 个系，但新建系可能暂无教师”：系与教师基数为 1:N，教师端为完全参与（双线），系端为部分参与（单线）。",
+      "pitfall": "网状模型把记录间的一对多联系表示为“系（Set）”，支持一个子节点有多个双亲；层次模型严格限制除根外每个节点至多一个双亲，无法直接自然表达 M:N 联系。",
+      "bodyHtml": "<h4>一、数据模型三层抽象、三要素与四类基本逻辑模型</h4><p>按从现实世界到计算机物理世界的映射过程，数据模型分为：<strong>概念数据模型</strong>（信息模型，面向用户按语义建模，如 E-R 模型，独立于 DBMS）、<strong>逻辑数据模型</strong>（基本数据模型，面向 DBMS 实现，包括层次、网状、关系、面向对象与对象关系模型）和<strong>物理数据模型</strong>（面向底层字节页块）。任何数据模型都由 <strong>数据结构（静态特性）</strong>、<strong>数据操作（动态查询与更新行为）</strong>、<strong>数据的完整性约束（语义制约规则）</strong> 三要素构成。</p><div class=\"scan-diagram\"><svg viewBox=\"0 0 680 184\" role=\"img\" aria-label=\"层次模型、网状模型、关系模型与面向对象模型结构对比图\"><rect x=\"10\" y=\"10\" width=\"156\" height=\"164\" rx=\"9\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><text x=\"88\" y=\"31\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12.2\" font-weight=\"700\">层次模型（有向树）</text><circle cx=\"88\" cy=\"54\" r=\"11\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\"/><text x=\"88\" y=\"58\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.5\" font-weight=\"700\">R</text><circle cx=\"52\" cy=\"98\" r=\"11\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><circle cx=\"124\" cy=\"98\" r=\"11\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><line x1=\"81\" y1=\"63\" x2=\"58\" y2=\"88\" stroke=\"var(--control-line)\" stroke-width=\"1.6\"/><line x1=\"95\" y1=\"63\" x2=\"118\" y2=\"88\" stroke=\"var(--control-line)\" stroke-width=\"1.6\"/><text x=\"88\" y=\"134\" text-anchor=\"middle\" fill=\"var(--text)\" font-size=\"10.6\">有且仅有一个根节点</text><text x=\"88\" y=\"152\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.3\">非根仅 1 个双亲（宜 1:N）</text><rect x=\"178\" y=\"10\" width=\"156\" height=\"164\" rx=\"9\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><text x=\"256\" y=\"31\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12.2\" font-weight=\"700\">网状模型（有向图）</text><circle cx=\"224\" cy=\"56\" r=\"11\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\"/><circle cx=\"288\" cy=\"56\" r=\"11\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\"/><circle cx=\"256\" cy=\"100\" r=\"11\" fill=\"var(--warning-soft)\" stroke=\"var(--mv-c2)\"/><line x1=\"231\" y1=\"65\" x2=\"250\" y2=\"90\" stroke=\"var(--mv-c2)\" stroke-width=\"1.6\"/><line x1=\"281\" y1=\"65\" x2=\"262\" y2=\"90\" stroke=\"var(--mv-c2)\" stroke-width=\"1.6\"/><text x=\"256\" y=\"134\" text-anchor=\"middle\" fill=\"var(--text)\" font-size=\"10.6\">允许无双亲或多个双亲</text><text x=\"256\" y=\"152\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.3\">直接表达 M:N，导航式存取</text><rect x=\"346\" y=\"10\" width=\"156\" height=\"164\" rx=\"9\" fill=\"var(--surface)\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"424\" y=\"31\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12.2\" font-weight=\"700\">关系模型（二维表）</text><rect x=\"368\" y=\"48\" width=\"112\" height=\"58\" rx=\"4\" fill=\"var(--surface-subtle)\" stroke=\"var(--accent-line)\"/><line x1=\"368\" y1=\"67\" x2=\"480\" y2=\"67\" stroke=\"var(--accent-line)\"/><line x1=\"368\" y1=\"86\" x2=\"480\" y2=\"86\" stroke=\"var(--line)\"/><line x1=\"406\" y1=\"48\" x2=\"406\" y2=\"106\" stroke=\"var(--line)\"/><line x1=\"444\" y1=\"48\" x2=\"444\" y2=\"106\" stroke=\"var(--line)\"/><text x=\"424\" y=\"134\" text-anchor=\"middle\" fill=\"var(--text)\" font-size=\"10.6\">实体与联系均用关系表达</text><text x=\"424\" y=\"152\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.3\" font-weight=\"660\">严格数学集合论 + 非过程化</text><rect x=\"514\" y=\"10\" width=\"156\" height=\"164\" rx=\"9\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><text x=\"592\" y=\"31\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12.2\" font-weight=\"700\">面向对象模型</text><rect x=\"538\" y=\"48\" width=\"108\" height=\"56\" rx=\"7\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><text x=\"592\" y=\"68\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.8\" font-weight=\"660\">对象 OID</text><line x1=\"538\" y1=\"76\" x2=\"646\" y2=\"76\" stroke=\"var(--line)\"/><text x=\"592\" y=\"94\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.2\">属性封装 + 方法继承</text><text x=\"592\" y=\"134\" text-anchor=\"middle\" fill=\"var(--text)\" font-size=\"10.6\">支持复杂嵌套与类继承</text><text x=\"592\" y=\"152\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.3\">衍生对象关系模型 ORDB</text></svg></div><h4>二、E-R（实体—联系）模型完整图元与扩展 E-R（EER）语义</h4><div class=\"scan-diagram\"><svg viewBox=\"0 0 680 198\" role=\"img\" aria-label=\"标准E-R图全图元示例：实体、主码属性、多值与派生属性、联系、完全参与和弱实体\"><rect x=\"84\" y=\"78\" width=\"104\" height=\"42\" rx=\"4\" fill=\"var(--surface)\" stroke=\"var(--heading)\" stroke-width=\"1.8\"/><text x=\"136\" y=\"104\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\" font-weight=\"700\">员工（实体）</text><ellipse cx=\"68\" cy=\"32\" rx=\"50\" ry=\"18\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/><text x=\"68\" y=\"36\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"11.5\" font-weight=\"700\" text-decoration=\"underline\">工号(主码)</text><line x1=\"90\" y1=\"48\" x2=\"116\" y2=\"78\" stroke=\"var(--heading)\" stroke-width=\"1.3\"/><ellipse cx=\"186\" cy=\"32\" rx=\"54\" ry=\"18\" fill=\"var(--surface)\" stroke=\"var(--heading)\" stroke-width=\"1.4\" stroke-dasharray=\"4 3\"/><text x=\"186\" y=\"36\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"11.2\">工龄(派生)</text><line x1=\"170\" y1=\"49\" x2=\"150\" y2=\"78\" stroke=\"var(--heading)\" stroke-width=\"1.3\"/><ellipse cx=\"116\" cy=\"164\" rx=\"58\" ry=\"20\" fill=\"var(--surface)\" stroke=\"var(--heading)\" stroke-width=\"1.4\"/><ellipse cx=\"116\" cy=\"164\" rx=\"53\" ry=\"15\" fill=\"none\" stroke=\"var(--heading)\" stroke-width=\"1.2\"/><text x=\"116\" y=\"168\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\">技能(多值)</text><line x1=\"124\" y1=\"120\" x2=\"119\" y2=\"144\" stroke=\"var(--heading)\" stroke-width=\"1.3\"/><polygon points=\"316,68 378,99 316,130 254,99\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\" stroke-width=\"1.8\"/><polygon points=\"316,74 370,99 316,124 262,99\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.2\"/><text x=\"316\" y=\"103\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12\" font-weight=\"700\">抚养(标识)</text><line x1=\"188\" y1=\"99\" x2=\"254\" y2=\"99\" stroke=\"var(--heading)\" stroke-width=\"1.5\"/><text x=\"218\" y=\"90\" fill=\"var(--accent)\" font-size=\"12\" font-weight=\"700\">1</text><text x=\"218\" y=\"116\" fill=\"var(--muted)\" font-size=\"10.2\">部分参与</text><line x1=\"378\" y1=\"96\" x2=\"456\" y2=\"96\" stroke=\"var(--mv-c2)\" stroke-width=\"1.8\"/><line x1=\"378\" y1=\"102\" x2=\"456\" y2=\"102\" stroke=\"var(--mv-c2)\" stroke-width=\"1.8\"/><text x=\"414\" y=\"88\" fill=\"var(--mv-c2)\" font-size=\"12\" font-weight=\"700\">N</text><text x=\"416\" y=\"118\" text-anchor=\"middle\" fill=\"var(--mv-c2)\" font-size=\"10.2\" font-weight=\"660\">双线＝完全参与</text><rect x=\"456\" y=\"75\" width=\"124\" height=\"48\" rx=\"4\" fill=\"var(--warning-soft)\" stroke=\"var(--mv-c2)\" stroke-width=\"1.8\"/><rect x=\"461\" y=\"80\" width=\"114\" height=\"38\" rx=\"2\" fill=\"none\" stroke=\"var(--mv-c2)\" stroke-width=\"1.4\"/><text x=\"518\" y=\"104\" text-anchor=\"middle\" fill=\"var(--mv-c2)\" font-size=\"12.5\" font-weight=\"700\">家属（弱实体）</text><ellipse cx=\"566\" cy=\"32\" rx=\"64\" ry=\"18\" fill=\"var(--surface)\" stroke=\"var(--mv-c2)\" stroke-width=\"1.4\"/><text x=\"566\" y=\"36\" text-anchor=\"middle\" fill=\"var(--mv-c2)\" font-size=\"11.2\" font-weight=\"680\">姓名(虚下划线部分键)</text><line x1=\"548\" y1=\"49\" x2=\"528\" y2=\"75\" stroke=\"var(--mv-c2)\" stroke-width=\"1.3\"/></svg></div><ul><li><strong>属性细分</strong>：<strong>简单属性 vs 复合属性</strong>（如家庭住址可再拆为省、市、街道）；<strong>单值属性 vs 多值属性</strong>（双线椭圆，如一人有多个联系电话）；<strong>存储属性 vs 派生属性</strong>（虚线椭圆，如由“出生日期”实时算出的“年龄”，库中通常只存出生日期以防冗余过期）。</li><li><strong>扩展 E-R（ISA 超类／子类继承）</strong>：用三角形 <code>ISA</code> 连接超类（如“教职工”）与特化子类（如“专任教师”“行政人员”），子类自动继承超类全部属性与联系；按成员能否同时属于多个子类分为<strong>不相交（Disjoint）与重叠（Overlapping）</strong>，按超类实体是否必属于至少一个子类分为<strong>完全特化与部分特化</strong>。</li></ul>"
     },
     {
       "id": "storage-query",
       "title": "存储管理与查询处理",
-      "summary": "从 SQL 经过解析、优化和执行，一路追踪到页、缓冲区和索引。",
-      "keyTakeaway": "优化器依据代价选择访问路径。数据库以页为典型 I/O 单位。",
-      "example": "使用 B+ 树定位起始键后沿叶节点扫描，可完成价格范围查询。",
-      "pitfall": "选择性低且大量回表时，顺序扫描可能更便宜。",
-      "bodyHtml": "<h4>存储管理与查询处理</h4><p>存储管理器负责页和记录、文件、索引、缓冲池，并与并发和恢复组件配合。读取页时先查缓冲池，缺页时才发生存储设备 I/O。B+ 树内部节点负责导航，叶节点按键排序，适合范围查询。哈希索引主要服务等值匹配。</p><p>查询处理器依次进行解析和语义检查，构建逻辑计划，再根据统计信息选择物理算子和执行顺序。可比较顺序扫描、索引扫描、嵌套循环连接、哈希连接、归并连接。</p>"
+      "summary": "剖析数据页、缓冲池与数据字典协作，图解 B+ 树范围扫描、二级索引回表机制以及查询编译优化与三大物理连接算子。",
+      "keyTakeaway": "B+ 树将全部关键字与记录指针集中在有序双向链表相连的叶节点，兼顾 O(log_B N) 点查与顺序范围扫描；查询优化器基于统计信息做代价估算（CBO）择优生成执行计划。",
+      "example": "执行 WHERE price BETWEEN 100 AND 300 时，B+ 树从根节点下探 2～3 层定位首条 price≥100 的叶节点槽位，随后沿叶节点指针向右顺序读取直至 >300。",
+      "pitfall": "非聚簇（二级）索引若未包含 SELECT 所需的全部列（非覆盖索引），每命中一条索引项就必须凭主键值或 RID 回到主表数据页做一次随机 I/O（回表）；当命中行数占比过高时，优化器会主动放弃索引改走全表顺序扫描！",
+      "bodyHtml": "<h4>一、页式存储、缓冲池与 B+ 树／二级索引回表图解</h4><p>DBMS 将表与索引划分为定长<strong>数据页（Page/Block，常见 4 KB、8 KB 或 16 KB）</strong>作为磁盘 I/O 与内存<strong>缓冲池（Buffer Pool）</strong>调度的基本单位；表定义、列类型、索引、视图、用户权限及行数分布直方图统一保存在<strong>数据字典（系统目录，System Catalog）</strong>中，本质上是一组由系统自身维护的元数据表。</p><div class=\"scan-diagram\"><svg viewBox=\"0 0 680 212\" role=\"img\" aria-label=\"B+树索引内部路由、叶节点双向有序链表与二级索引回表机制图\"><defs><marker id=\"arr-bt\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--accent)\"/></marker><marker id=\"arr-hb\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--mv-c2)\"/></marker></defs><rect x=\"12\" y=\"10\" width=\"422\" height=\"192\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"223\" y=\"30\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12.5\" font-weight=\"700\">B+ 树索引结构（内部节点只存路由键，叶节点存全量键＋指针）</text><rect x=\"152\" y=\"42\" width=\"142\" height=\"30\" rx=\"6\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/><text x=\"223\" y=\"61\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11.5\" font-weight=\"700\">根节点：[ 30 | 70 ]</text><line x1=\"176\" y1=\"72\" x2=\"86\" y2=\"108\" stroke=\"var(--accent)\" stroke-width=\"1.5\" marker-end=\"url(#arr-bt)\"/><line x1=\"223\" y1=\"72\" x2=\"223\" y2=\"108\" stroke=\"var(--accent)\" stroke-width=\"1.8\" marker-end=\"url(#arr-bt)\"/><line x1=\"270\" y1=\"72\" x2=\"360\" y2=\"108\" stroke=\"var(--accent)\" stroke-width=\"1.5\" marker-end=\"url(#arr-bt)\"/><rect x=\"28\" y=\"112\" width=\"116\" height=\"38\" rx=\"6\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"86\" y=\"135\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"650\">叶 1: 10, 18, 25</text><rect x=\"165\" y=\"112\" width=\"116\" height=\"38\" rx=\"6\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"223\" y=\"135\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"11\" font-weight=\"700\">叶 2: 30, 42, 58</text><rect x=\"302\" y=\"112\" width=\"116\" height=\"38\" rx=\"6\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"360\" y=\"135\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"11\" font-weight=\"700\">叶 3: 70, 85, 96</text><line x1=\"144\" y1=\"131\" x2=\"163\" y2=\"131\" stroke=\"var(--accent)\" stroke-width=\"1.6\" marker-end=\"url(#arr-bt)\"/><line x1=\"281\" y1=\"131\" x2=\"300\" y2=\"131\" stroke=\"var(--accent)\" stroke-width=\"1.8\" marker-end=\"url(#arr-bt)\"/><text x=\"223\" y=\"174\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"11\">叶节点双向有序链表 → 范围查询 WHERE k BETWEEN 30 AND 85 直接横扫无需回根</text><rect x=\"448\" y=\"10\" width=\"220\" height=\"192\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--mv-c2)\"/><text x=\"558\" y=\"30\" text-anchor=\"middle\" fill=\"var(--mv-c2)\" font-size=\"12.5\" font-weight=\"700\">二级索引回表 vs 覆盖索引</text><rect x=\"464\" y=\"46\" width=\"188\" height=\"44\" rx=\"6\" fill=\"var(--warning-soft)\" stroke=\"var(--mv-c2)\"/><text x=\"558\" y=\"65\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11.2\" font-weight=\"660\">二级索引叶：(dept='CS', pk=108)</text><text x=\"558\" y=\"81\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.5\">若只查 dept, pk → 覆盖索引免回表</text><line x1=\"558\" y1=\"90\" x2=\"558\" y2=\"118\" stroke=\"var(--mv-c2)\" stroke-width=\"1.8\" marker-end=\"url(#arr-hb)\"/><text x=\"596\" y=\"109\" fill=\"var(--mv-c2)\" font-size=\"10.5\" font-weight=\"700\">按 pk 回表</text><rect x=\"464\" y=\"122\" width=\"188\" height=\"62\" rx=\"6\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"558\" y=\"144\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11.2\" font-weight=\"660\">主表数据页 / 聚簇索引叶</text><text x=\"558\" y=\"164\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.6\">(pk=108, name='张伟', phone=...)</text><text x=\"558\" y=\"178\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.2\">读取非索引列需额外随机页 I/O</text></svg></div><h4>二、查询处理四步流程与三大物理连接算子对比</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">物理连接算子</th><th scope=\"col\">执行原理</th><th scope=\"col\">最佳适用条件与限制</th></tr></thead><tbody><tr><td><strong>嵌套循环连接（Nested-Loop Join）</strong></td><td>外层驱动表每取一行，探测内层被驱动表；若内表连接列有索引则为<strong>索引嵌套循环（INLJ）</strong></td><td>适合<strong>外表结果集很小且内表连接键建有高选择性索引</strong>；唯一原生支持任意非等值 <code>θ</code> 连接（如 <code>&lt;</code>、<code>BETWEEN</code>）的算子</td></tr><tr><td><strong>哈希连接（Hash Join）</strong></td><td>先对较小输入表在内存构建连接键哈希表（Build），再流式扫描大表探测匹配（Probe）</td><td>仅支持<strong>等值连接</strong>；无须输入预排序或建索引，是<strong>大表无索引等值关联</strong>与 OLAP 的主力算子</td></tr><tr><td><strong>排序—归并连接（Sort-Merge Join）</strong></td><td>将两侧输入按连接键升序排序（若已有序 B+ 树扫描则省去排序），再用双指针同步线性归并</td><td>适合<strong>两侧输入本身已按连接键有序</strong>，或查询后续恰好需要按该连接键 <code>ORDER BY</code> 输出</td></tr></tbody></table>"
     },
     {
       "id": "warehouse-mining",
       "title": "数据仓库与数据挖掘",
-      "summary": "区分历史数据分析、联机事务和模式发现。",
-      "keyTakeaway": "数据仓库强调面向主题、集成、随时间变化与相对稳定。",
-      "example": "将各门店的订单清洗并装载到统一仓库，按季度和地区对比销售额。",
-      "pitfall": "报表汇总回答已知问题。数据挖掘关注分类、聚类、关联等模式。",
-      "bodyHtml": "<h4>数据仓库与数据挖掘</h4><p>ETL 依次抽取、转换、装载。仓库常以事实表表示指标，以维度表表示时间、产品、地区等分析角度。事实表的粒度要先确定，混用每日和逐笔指标会重复计数。</p><p>OLAP 的切片固定一个维度值，切块选择多个维度范围，上卷提高汇总层次，下钻展开到细粒度。数据挖掘可通过已标注样本训练分类器，或在没有标签时聚类，也可用支持度和置信度描述关联规则。</p>"
+      "summary": "掌握 Inmon 数据仓库四大特征、ETL 与星型／雪花多维模型，熟练区分 OLAP 四大操作及关联规则支持度／置信度计算。",
+      "keyTakeaway": "数据仓库是面向主题的、集成的、随时间变化的（时变）、相对稳定的（非易失）数据集合；关联规则 A⇒B 的支持度为 P(A∪B)，置信度为 P(B|A)=P(A∪B)/P(A)。",
+      "example": "1000 笔购物小票中有 200 笔含牛奶，其中 120 笔同时含牛奶和面包：规则“牛奶⇒面包”的支持度 = 120/1000 = 12%，置信度 = 120/200 = 60%。",
+      "pitfall": "支持度分母是“全体事务总数 N”，而置信度 A⇒B 的分母只是“包含前件 A 的事务数 count(A)”——A⇒B 与 B⇒A 的支持度相同，但置信度通常不同！",
+      "bodyHtml": "<h4>一、数据仓库四大特征、ETL 体系与多维星型模型</h4><div class=\"scan-diagram\"><svg viewBox=\"0 0 680 182\" role=\"img\" aria-label=\"数据仓库ETL全链路与星型多维模型结构图\"><defs><marker id=\"arr-dw\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--accent)\"/></marker></defs><rect x=\"12\" y=\"20\" width=\"118\" height=\"142\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><text x=\"71\" y=\"42\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12\" font-weight=\"700\">异构业务源</text><rect x=\"24\" y=\"54\" width=\"94\" height=\"26\" rx=\"5\" fill=\"var(--surface-subtle)\"/><text x=\"71\" y=\"71\" text-anchor=\"middle\" fill=\"var(--text)\" font-size=\"10.8\">ERP / 订单库</text><rect x=\"24\" y=\"88\" width=\"94\" height=\"26\" rx=\"5\" fill=\"var(--surface-subtle)\"/><text x=\"71\" y=\"105\" text-anchor=\"middle\" fill=\"var(--text)\" font-size=\"10.8\">CRM / 会员库</text><rect x=\"24\" y=\"122\" width=\"94\" height=\"26\" rx=\"5\" fill=\"var(--surface-subtle)\"/><text x=\"71\" y=\"139\" text-anchor=\"middle\" fill=\"var(--text)\" font-size=\"10.8\">外部日志/CSV</text><line x1=\"130\" y1=\"91\" x2=\"154\" y2=\"91\" stroke=\"var(--accent)\" stroke-width=\"1.8\" marker-end=\"url(#arr-dw)\"/><rect x=\"158\" y=\"44\" width=\"126\" height=\"94\" rx=\"8\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\"/><text x=\"221\" y=\"68\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12.5\" font-weight=\"700\">ETL 流水线</text><text x=\"221\" y=\"89\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.8\">抽取 Extract</text><text x=\"221\" y=\"107\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.8\">清洗转换 Transform</text><text x=\"221\" y=\"125\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.8\">批量装载 Load</text><line x1=\"284\" y1=\"91\" x2=\"308\" y2=\"91\" stroke=\"var(--accent)\" stroke-width=\"1.8\" marker-end=\"url(#arr-dw)\"/><rect x=\"312\" y=\"14\" width=\"356\" height=\"154\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"490\" y=\"34\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12.3\" font-weight=\"700\">企业数据仓库（星型多维模型：事实表居中直连各维度表）</text><rect x=\"424\" y=\"68\" width=\"132\" height=\"54\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"490\" y=\"91\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"11.8\" font-weight=\"700\">销售事实表 Fact</text><text x=\"490\" y=\"110\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.5\">外键组 + 销量/金额度量</text><rect x=\"324\" y=\"46\" width=\"82\" height=\"38\" rx=\"6\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"365\" y=\"69\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.8\">时间维度</text><rect x=\"324\" y=\"108\" width=\"82\" height=\"38\" rx=\"6\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"365\" y=\"131\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.8\">地区维度</text><rect x=\"574\" y=\"46\" width=\"82\" height=\"38\" rx=\"6\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"615\" y=\"69\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.8\">商品维度</text><rect x=\"574\" y=\"108\" width=\"82\" height=\"38\" rx=\"6\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"615\" y=\"131\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.8\">客户维度</text><line x1=\"406\" y1=\"65\" x2=\"424\" y2=\"82\" stroke=\"var(--control-line)\" stroke-width=\"1.4\"/><line x1=\"406\" y1=\"127\" x2=\"424\" y2=\"108\" stroke=\"var(--control-line)\" stroke-width=\"1.4\"/><line x1=\"556\" y1=\"82\" x2=\"574\" y2=\"65\" stroke=\"var(--control-line)\" stroke-width=\"1.4\"/><line x1=\"556\" y1=\"108\" x2=\"574\" y2=\"127\" stroke=\"var(--control-line)\" stroke-width=\"1.4\"/></svg></div><h4>二、OLAP 四大操作与数据挖掘关联规则公式</h4><ul><li><strong>OLAP 实现与四大典型动作</strong>：存储层分为基于关系表的 <strong>ROLAP</strong>、基于多维数组立方体预聚合的 <strong>MOLAP</strong> 和混合型 <strong>HOLAP</strong>。多维交互包含：<strong>切片（Slice）</strong>在某维定单值降维（如只看 2026 年）；<strong>切块（Dice）</strong>在多维限定子区间截取子立方体；<strong>上卷（Roll-up）</strong>沿维层次向上汇总（城市→省→全国）；<strong>下钻（Drill-down）</strong>沿维层次向下拆解细粒度（年→季→月→日）及<strong>旋转（Pivot）</strong>交换行列观察轴。</li></ul><div class=\"formula-card\"><h5>数据挖掘核心任务与关联规则（Apriori）计算公式</h5><ol class=\"formula-steps\"><li><strong>支持度（Support）</strong>：衡量项集 A 与 B 在全部 N 笔事务中同时出现的频繁程度：<code>Support(A ⇒ B) = P(A ∪ B) = count(同时含 A 和 B 的事务数) / 总事务数 N</code>（不低于最小支持度阈值的项集称为<strong>频繁项集</strong>，其任一非空子集也必为频繁项集）。</li><li><strong>置信度（Confidence）</strong>：衡量在出现 A 的条件下同时出现 B 的可信程度：<code>Confidence(A ⇒ B) = P(B | A) = Support(A ∪ B) / Support(A) = count(A ∪ B) / count(A)</code>（同时满足最小支持度与最小置信度的规则称为<strong>强关联规则</strong>）。</li><li><strong>分类 vs 聚类</strong>：<strong>分类</strong>是有监督学习（事先给定类别标签训练模型，如决策树 ID3/C4.5、SVM、KNN）；<strong>聚类</strong>是无监督学习（无预设标签，按“簇内相似度最大化、簇间相似度最小化”自动归组，如 K-Means、DBSCAN）。</li></ol></div>"
     }
   ],
   "mindmap": [
     {
-      "label": "数据库、DBMS 与三级模式",
+      "label": "数据库系统与三级模式",
       "target": "dbms-architecture",
-      "highlight": true,
       "children": [
         {
-          "label": "外模式服务用户；模式描述全局逻辑；内模式描述物理存储。",
-          "target": "dbms-architecture"
+          "label": "数据管理演进与系统架构",
+          "target": "dbms-architecture",
+          "children": [
+            {
+              "label": "三阶段演进：人工管理（不保存·无共享）→ 文件系统（冗余大·逻辑独立性差）→ 数据库系统（结构化·高共享·低冗余·高独立性）",
+              "target": "dbms-architecture"
+            },
+            {
+              "label": "DB / DBMS / DBS 组成：DBMS 承担定义、操纵、运行管理、存储组织、建库维护六大职责｜DBS 包含 DB + DBMS + 应用 + 硬件 + DBA",
+              "target": "dbms-architecture"
+            },
+            {
+              "label": "四种网络部署体系：集中式、C/S 两层、B/S 三层（表示层—功能层—数据层）与分布式架构｜切勿与内部三级模式混淆",
+              "target": "dbms-architecture"
+            }
+          ]
+        },
+        {
+          "label": "三级模式与两层映像",
+          "target": "dbms-architecture",
+          "children": [
+            {
+              "label": "外模式（子模式／用户视图）：全库可定义多个｜对应 SQL 视图（View），面向局部应用定制可见行列并隔离敏感数据",
+              "target": "dbms-architecture"
+            },
+            {
+              "label": "概念模式与内模式：全库各仅 1 个｜概念模式对应全体基本表全局逻辑结构，内模式对应存储文件与索引物理布局",
+              "target": "dbms-architecture",
+              "highlight": true
+            },
+            {
+              "label": "外模式／模式映像 → 逻辑独立性：全局基本表拆分或扩列时调整该映像，外模式与应用程序无需改写",
+              "target": "dbms-architecture",
+              "highlight": true
+            },
+            {
+              "label": "模式／内模式映像 → 物理独立性：增删索引或改变页存储方式时调整该映像，概念模式与上层应用保持不变",
+              "target": "dbms-architecture",
+              "highlight": true
+            }
+          ]
         }
       ]
     },
     {
-      "label": "数据模型与 E-R 图",
+      "label": "数据模型与 E-R 概念建模",
       "target": "data-models",
-      "highlight": false,
       "children": [
         {
-          "label": "通过实体、属性、联系、基数和参与约束表达业务规则。",
-          "target": "data-models"
+          "label": "模型三要素与四类逻辑模型",
+          "target": "data-models",
+          "children": [
+            {
+              "label": "数据模型三要素：数据结构（静态组织）、数据操作（查询更新）、完整性约束（实体·参照·业务规则）",
+              "target": "data-models",
+              "highlight": true
+            },
+            {
+              "label": "四类基本逻辑模型：层次模型（有向树，非根单双亲）、网状模型（有向图，支持多双亲）、关系模型（二维表）、面向对象模型（OID）",
+              "target": "data-models"
+            }
+          ]
+        },
+        {
+          "label": "E-R 图标准图元与扩展语义",
+          "target": "data-models",
+          "children": [
+            {
+              "label": "图元规范：矩形表实体、椭圆表属性（双线多值·虚线派生）、菱形表联系、ISA 三角表超类／子类继承",
+              "target": "data-models"
+            },
+            {
+              "label": "映射基数 vs 参与约束：基数区分 1:1、1:N、M:N｜完全参与（双线，必关联）与部分参与（单线，可空缺）相互独立",
+              "target": "data-models",
+              "highlight": true
+            },
+            {
+              "label": "弱实体（双线矩形）：无法仅凭自身属性唯一识别，须依赖强实体主码 + 自身部分键共同构成唯一标识",
+              "target": "data-models"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "存储管理与查询处理",
+      "label": "存储引擎与查询处理",
       "target": "storage-query",
-      "highlight": true,
       "children": [
         {
-          "label": "优化器依据代价选择访问路径。数据库以页为典型 I/O 单位。",
-          "target": "storage-query"
+          "label": "页缓冲、数据字典与索引",
+          "target": "storage-query",
+          "children": [
+            {
+              "label": "页式 I/O 与数据字典：以固定大小数据页为磁盘与缓冲池交换单位｜数据字典（系统目录）统一保存表、视图、索引与统计元数据",
+              "target": "storage-query"
+            },
+            {
+              "label": "B+ 树 vs Hash 索引：B+ 树叶节点双向有序链表相连，兼顾等值与范围扫描｜Hash 索引仅支持等值查找，不支持范围与排序",
+              "target": "storage-query",
+              "highlight": true
+            },
+            {
+              "label": "聚簇 vs 二级索引回表：聚簇索引决定物理行序（单表至多 1 个）｜非覆盖二级索引需按主码回表，选择性过低时慢于全表顺序扫描",
+              "target": "storage-query"
+            }
+          ]
+        },
+        {
+          "label": "查询优化与物理连接算子",
+          "target": "storage-query",
+          "children": [
+            {
+              "label": "查询处理四阶段：词法语法语义检查 → 代数逻辑等价优化 → 基于统计代价（CBO）挑选物理计划 → 执行引擎求值",
+              "target": "storage-query",
+              "highlight": true
+            },
+            {
+              "label": "三大连接算子选型：嵌套循环（小驱动表＋内表索引／非等值连接）、哈希连接（大表等值主力）、排序归并连接（输入已有序）",
+              "target": "storage-query"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "数据仓库与数据挖掘",
+      "label": "数据仓库、OLAP 与数据挖掘",
       "target": "warehouse-mining",
-      "highlight": false,
       "children": [
         {
-          "label": "数据仓库强调面向主题、集成、随时间变化与相对稳定。",
-          "target": "warehouse-mining"
+          "label": "数据仓库特征与星型／雪花模型",
+          "target": "warehouse-mining",
+          "children": [
+            {
+              "label": "数据仓库四大特征：面向主题、集成的（统一异构编码单位）、随时间变化的（保留历史快照）、相对稳定的（非易失读多写少）",
+              "target": "warehouse-mining",
+              "highlight": true
+            },
+            {
+              "label": "ETL 与多维模型：抽取-清洗转换-装载｜事实表定粒度存度量，直连非规范化维度表为星型，维度进一步规范化拆分为雪花模型",
+              "target": "warehouse-mining"
+            }
+          ]
+        },
+        {
+          "label": "OLAP 四大操作与关联挖掘",
+          "target": "warehouse-mining",
+          "children": [
+            {
+              "label": "OLAP 四操作与三类实现：切片（定单维值）、切块（多维子区间）、上卷（向上汇总）、下钻（向下拆细）｜分 ROLAP / MOLAP / HOLAP",
+              "target": "warehouse-mining",
+              "highlight": true
+            },
+            {
+              "label": "数据挖掘与关联规则：有监督分类 vs 无监督聚类｜支持度 P(A∪B)=count(A∪B)/N，置信度 P(B|A)=count(A∪B)/count(A)",
+              "target": "warehouse-mining",
+              "highlight": true
+            }
+          ]
         }
       ]
     }

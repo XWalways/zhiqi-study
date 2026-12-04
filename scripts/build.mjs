@@ -115,6 +115,18 @@ const visualsMap = {
   'computer/security/24': [{ type: 'sec-industrial-zones', sectionId: 'industrial-segmentation' }],
   'computer/security/25': [{ type: 'sec-mobile-trust', sectionId: 'mobile-security' }],
   'computer/security/26': [{ type: 'sec-data-lifecycle', sectionId: 'data-security' }],
+  'computer/database/01': [{ type: 'db-three-schema', sectionId: 'dbms-architecture' }],
+  'computer/database/02': [
+    { type: 'db-rel-algebra', sectionId: 'relational-algebra' },
+    { type: 'db-normal-forms', sectionId: 'normalization' },
+  ],
+  'computer/database/03': [{ type: 'db-sql-pipeline', sectionId: 'sql-queries' }],
+  'computer/database/04': [{ type: 'db-nosql-quadrant', sectionId: 'nosql-models' }],
+  'computer/database/05': [{ type: 'db-er-mapping', sectionId: 'design-logical' }],
+  'computer/database/06': [{ type: 'db-isolation-mvcc', sectionId: 'concurrency-control' }],
+  'computer/database/07': [{ type: 'db-cloud-bigdata', sectionId: 'cloud-computing' }],
+  'computer/database/08': [{ type: 'db-2pc-tidb', sectionId: 'distributed-database' }],
+  'computer/database/09': [{ type: 'db-case-grain', sectionId: 'sql-case' }],
 };
 
 const templateHtml = read('src/template.html');
@@ -153,6 +165,7 @@ const scriptBundles = {
   static: 'assets/visuals/static-visuals.js',
   extra: 'assets/visuals/extra-visuals.js',
   security: 'assets/visuals/security-visuals.js',
+  database: 'assets/visuals/database-visuals.js',
 };
 const bundleMembership = {
   market: new Set(['market']),
@@ -162,6 +175,9 @@ const bundleMembership = {
   extra: new Set(['tu-mu', 'lac-envelope', 'prisoners-matrix', 'lorenz-gini', 'labour-supply', 'externality', 'keynes-cross', 'lm-regions', 'solow', 'bop-structure', 'repression-gap', 'risk-matrix']),
   security: new Set(Object.entries(visualsMap)
     .filter(([key]) => key.startsWith('computer/security/'))
+    .flatMap(([, visuals]) => visuals.map(visual => visual.type))),
+  database: new Set(Object.entries(visualsMap)
+    .filter(([key]) => key.startsWith('computer/database/'))
     .flatMap(([, visuals]) => visuals.map(visual => visual.type))),
 };
 
@@ -205,7 +221,7 @@ function publishQuestions(questions) {
 
 function renderPage(relHtmlPath, pageType, payload, visuals = []) {
   const rootPrefix = rootPrefixFor(relHtmlPath);
-  const chapterVersions = { 'computer/security': '?v=security-26-14', 'computer/network': '?v=network-7', 'computer/database': '?v=database-1' };
+  const chapterVersions = { 'computer/security': '?v=security-26-14', 'computer/network': '?v=network-7', 'computer/database': '?v=database-3' };
   const chapterVersion = pageType === 'chapter' ? chapterVersions[payload.course.route] : '';
   const inlineTemplates = visuals
     .filter(v => diagramTemplates[v.type])
@@ -214,7 +230,8 @@ function renderPage(relHtmlPath, pageType, payload, visuals = []) {
   const visualScriptTags = [];
   for (const [bundleKey, set] of Object.entries(bundleMembership)) {
     if (visuals.some(v => set.has(v.type))) {
-      visualScriptTags.push(`<script src="${rootPrefix}${scriptBundles[bundleKey]}${bundleKey === 'security' ? chapterVersion : ''}"></script>`);
+      const bundleVersion = bundleKey === 'security' || bundleKey === 'database' ? chapterVersion : '';
+      visualScriptTags.push(`<script src="${rootPrefix}${scriptBundles[bundleKey]}${bundleVersion}"></script>`);
     }
   }
   if (visuals.some(visual => visual.type.startsWith('net-'))) {
@@ -230,8 +247,8 @@ function renderPage(relHtmlPath, pageType, payload, visuals = []) {
     ? templateHtml.replace(/assets\/(styles\.css|quiz\.js|app\.js)"/g, `assets/$1${chapterVersion}"`)
     : templateHtml;
   return template
-    .replace('assets/styles.css"', 'assets/styles.css?v=mindmap-focus-1"')
-    .replace('assets/app.js"', 'assets/app.js?v=mindmap-focus-1"')
+    .replace('assets/styles.css"', 'assets/styles.css?v=database-3"')
+    .replace('assets/app.js"', 'assets/app.js?v=database-3"')
     .replaceAll('<!--ROOT-->', rootPrefix)
     .replaceAll('<!--REPO_URL-->', siteConfig.repoUrl)
     .replace('</head>', () => `${questionImages.map(asset => `<link rel="preload" as="image" href="${rootPrefix}${asset}">`).join('')}</head>`)
@@ -253,7 +270,7 @@ fs.mkdirSync(dist, { recursive: true });
 writeOut('assets/styles.css', read('src/styles.css'));
 writeOut('assets/quiz.js', read('src/quiz.js'));
 writeOut('assets/app.js', read('src/app.js'));
-for (const fname of ['market.js', 'micro-visuals.js', 'macro-fin-visuals.js', 'static-visuals.js', 'extra-visuals.js', 'security-visuals.js', 'network-visuals.js']) {
+for (const fname of ['market.js', 'micro-visuals.js', 'macro-fin-visuals.js', 'static-visuals.js', 'extra-visuals.js', 'security-visuals.js', 'network-visuals.js', 'database-visuals.js']) {
   writeOut(`assets/visuals/${fname}`, read(`src/visuals/${fname}`));
 }
 writeOut('manifest.webmanifest', read('src/manifest.webmanifest'));

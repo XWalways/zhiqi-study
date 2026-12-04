@@ -1,126 +1,204 @@
 {
   "title": "关系数据库",
-  "subtitle": "从集合语义推导查询，再用函数依赖判断键、范式和分解质量。",
+  "subtitle": "系统掌握关系模式与三类完整性、全套关系代数运算及其与 SQL 语句的一一映射转换、关系演算、语法树优化及函数依赖与范式分解。",
   "sections": [
     {
       "id": "relations-keys",
       "title": "关系模式、键与完整性",
-      "summary": "分清关系模式、关系实例、候选键、主键和外键。",
-      "keyTakeaway": "候选键是最小超键。外键引用父表中能够唯一标识元组的键。",
-      "example": "选课关系以（学号，课程号）组成候选键，两个字段可分别引用学生与课程。",
-      "pitfall": "关系理论中元组无序且无重复。SQL 的查询结果默认允许重复行。",
-      "bodyHtml": "<h4>关系模式、键与完整性</h4><p>关系模式给出关系名、属性和域，关系实例是某时刻满足模式与约束的元组集合。超键可唯一识别元组，移除任何属性都会失去唯一性的超键是候选键，从候选键选出的标识为主键。</p><p>实体完整性要求主键唯一且各分量非空。参照完整性要求给定的外键值有对应目标，空值规则由约束定义。年龄范围、唯一性与业务谓词属于域约束或用户定义约束。</p>"
+      "summary": "掌握域、笛卡尔积、关系六大基本性质，厘清超码、候选码、主码、主属性、全码、外码及三大完整性约束。",
+      "keyTakeaway": "候选码是不含多余属性的最小超码；包含在任一候选码中的属性均为主属性；实体完整性要求主属性非空，参照完整性要求外码或空或等于被参照表主码。",
+      "example": "关系 SC(Sno, Cno, Grade) 中候选码为 (Sno, Cno)，Sno 与 Cno 都是主属性（均不可为 NULL），Grade 是非主属性；Sno 与 Cno 又分别是参照 Student 与 Course 的外码。",
+      "pitfall": "关系理论中关系是严格数学集合：行无序、列无序、任意两元组不能完全相同、每个分量必须是不可再分的原子值（天然满足 1NF）；而 SQL 基本表默认允许重复行。",
+      "bodyHtml": "<h4>一、关系数据结构与关系六条基本性质</h4><p>设 <code>D₁, D₂, …, Dₙ</code> 为一组域（具有相同数据类型的值的集合），笛卡尔积 <code>D₁ × D₂ × … × Dₙ</code> 的有限子集称为在域上定义的 <strong>n 目（或 n 度，Degree）关系</strong>，当前元组个数称为<strong>基数（Cardinality）</strong>。<strong>关系模式</strong>简记为 <code>R(U)</code> 或 <code>R(U, D, DOM, F)</code>（静态结构描述），<strong>关系实例</strong>是某时刻对应的二维表状态（动态值集合）。规范关系必须满足六条性质：① 列是同质的；② 不同的列可出自同一个域（需赋予不同属性名）；③ 列的顺序无所谓；④ <strong>任意两个元组的候选码不能相同（无重复行）</strong>；⑤ 行的顺序无所谓；⑥ <strong>分量必须取原子值（自动满足 1NF）</strong>。</p><h4>二、码的包含体系与三类完整性规则图解</h4><div class=\"scan-diagram\"><svg viewBox=\"0 0 680 186\" role=\"img\" aria-label=\"超码、候选码、主码、主属性与外码参照完整性关系图\"><defs><marker id=\"arr-fk\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--accent)\"/></marker></defs><rect x=\"12\" y=\"12\" width=\"312\" height=\"162\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><text x=\"168\" y=\"33\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12.5\" font-weight=\"700\">码的包含层级（超码 ⊇ 候选码 ⊇ 主码）</text><ellipse cx=\"168\" cy=\"106\" rx=\"138\" ry=\"56\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><text x=\"168\" y=\"66\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"11\" font-weight=\"650\">超码 Superkey（能唯一标识元组，可含冗余列）</text><ellipse cx=\"168\" cy=\"115\" rx=\"104\" ry=\"39\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"168\" y=\"93\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"11\" font-weight=\"680\">候选码 Candidate Key（最小超码，可多个）</text><ellipse cx=\"168\" cy=\"127\" rx=\"64\" ry=\"20\" fill=\"var(--accent)\"/><text x=\"168\" y=\"131\" text-anchor=\"middle\" fill=\"var(--accent-on)\" font-size=\"11\" font-weight=\"700\">选定 1 个作主码 PK</text><rect x=\"338\" y=\"12\" width=\"330\" height=\"162\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"503\" y=\"33\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12.5\" font-weight=\"700\">实体完整性 vs 参照完整性（外码 FK 引用主码 PK）</text><rect x=\"352\" y=\"50\" width=\"136\" height=\"52\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\"/><text x=\"420\" y=\"71\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11.5\" font-weight=\"700\">Dept（被参照父表）</text><text x=\"420\" y=\"90\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"11\" font-weight=\"700\">[PK] dept_no（非空）</text><rect x=\"518\" y=\"50\" width=\"136\" height=\"52\" rx=\"7\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><text x=\"586\" y=\"71\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11.5\" font-weight=\"700\">Emp（参照子表）</text><text x=\"586\" y=\"90\" text-anchor=\"middle\" fill=\"var(--mv-c2)\" font-size=\"11\" font-weight=\"700\">[FK] dept_no</text><path d=\"M518 76 H 492\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#arr-fk)\"/><rect x=\"352\" y=\"114\" width=\"302\" height=\"46\" rx=\"7\" fill=\"var(--warning-soft)\" stroke=\"var(--mv-c2)\"/><text x=\"503\" y=\"133\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"660\">参照完整性外码合法取值仅两种：</text><text x=\"503\" y=\"150\" text-anchor=\"middle\" fill=\"var(--mv-c2)\" font-size=\"10.8\" font-weight=\"680\">① 取 NULL（若业务允许未分配）  ② 等于父表某行 PK 值</text></svg></div><ul><li><strong>主属性 vs 非主属性 vs 全码</strong>：包含在<strong>任何一个候选码</strong>中的属性都叫<strong>主属性（Prime Attribute）</strong>，不包含在任何候选码中的属性叫<strong>非主属性（或非码属性）</strong>；极端情况下若关系模式的所有属性合起来才是唯一候选码（如 <code>R(教师, 课程, 参考书)</code> 三者互不决定），则称为<strong>全码（All-key）</strong>。</li><li><strong>三大完整性铁律</strong>：<strong>实体完整性</strong>与<strong>参照完整性</strong>是关系模型必须满足的<strong>两个不变性</strong>（由 DBMS 自动强制核查）；<strong>用户定义的完整性</strong>则针对具体应用语义规定列值范围、格式与非空要求。注意外码可以<strong>自参照本表主码</strong>（如 <code>Emp(emp_id, name, mgr_id)</code> 中 <code>mgr_id</code> 参照本表 <code>emp_id</code>）。</li></ul>"
     },
     {
       "id": "relational-algebra",
-      "title": "关系代数",
-      "summary": "用关系运算表示筛行、取列、连接以及“全部满足”。",
-      "keyTakeaway": "选择 σ 过滤行，投影 π 保留列，自然连接按全部同名属性匹配。",
-      "example": "找选修全部必修课的学生，可将选课关系中学号和课程号的投影除以必修课程号关系。",
-      "pitfall": "并、交、差要求并相容。自然连接前先确认同名列的语义。",
-      "bodyHtml": "<h4>关系代数</h4><p>五种基本操作为选择、投影、并、差、笛卡尔积。交可用差表达，θ 连接是笛卡尔积后的条件选择，自然连接隐式使用同名列等值条件并合并共同列。外连接保留未匹配元组并补空值。</p><p>对 R(X,Y) ÷ S(Y)，某个 X 值必须与 S 的每个 Y 值配对才进入结果。例：选课有 (甲,数学)、(甲,英语)、(乙,数学)，要求同时修数学和英语，商仅包含甲。</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">运算</th><th scope=\"col\">判断方法</th></tr></thead><tbody><tr><td>选择</td><td>列保持，行按条件减少</td></tr><tr><td>投影</td><td>列减少，按集合语义消除重复</td></tr><tr><td>连接</td><td>先确定连接条件与保留规则</td></tr><tr><td>除</td><td>对除数中的每个元组验证配对</td></tr></tbody></table>"
+      "title": "关系代数与 SQL 映射转换",
+      "summary": "完整掌握传统的集合运算（并、差、交、笛卡尔积）、专门的关系运算（选择、投影、各类连接、除运算），并打通关系代数与 SQL 语句的双向转换。",
+      "keyTakeaway": "五种基本运算为选择 σ、投影 π、并 ∪、差 −、笛卡尔积 ×；等值连接不去重列而自然连接去重同名列；关系代数表达式 π_A(σ_F(R ⋈ S)) 直接对应 SQL 的 SELECT DISTINCT A FROM R JOIN S WHERE F。",
+      "example": "关系 R(4列, 5行) 与 S(3列, 6行) 做笛卡尔积 R×S 得 7 列 30 行；若二者有 1 个同名列做自然连接，结果列数为 4 + 3 − 1 = 6 列。",
+      "pitfall": "① 关系代数的投影 π_A(R) 会自动消除重复元组，翻译为严格等价的 SQL 时必须加 DISTINCT（SELECT DISTINCT A FROM R）！② 除运算 R(X,Y) ÷ S(Y) 算的是 X 对 S 中全部 Y 的覆盖，SQL 中没有直接的 DIVIDE 关键字，需转化为双层 NOT EXISTS 或 GROUP BY + HAVING COUNT。",
+      "bodyHtml": "<h4>一、传统的集合运算（二目运算：并 ∪、差 −、交 ∩、笛卡尔积 ×）</h4><p>其中<strong>并、差、交</strong>要求参与运算的两个关系 R 和 S 必须是<strong>并相容（同类关系）</strong>：具有相同的目 <code>n</code>（列数相同），且相应的第 <code>i</code> 个属性取自同一个域。</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">集合运算</th><th scope=\"col\">符号与定义</th><th scope=\"col\">结果列数与行数规律</th></tr></thead><tbody><tr><td><strong>并（Union）</strong></td><td><code>R ∪ S = { t | t ∈ R ∨ t ∈ S }</code></td><td>列数 <code>n</code> 不变；自动消重，行数 <code>≤ |R| + |S|</code></td></tr><tr><td><strong>差（Difference）</strong></td><td><code>R − S = { t | t ∈ R ∧ t ∉ S }</code></td><td>属于 R 但不属于 S 的元组；列数 <code>n</code> 不变，行数 <code>≤ |R|</code></td></tr><tr><td><strong>交（Intersection）</strong></td><td><code>R ∩ S = { t | t ∈ R ∧ t ∈ S } ≡ R − (R − S)</code></td><td>同时属于 R 和 S 的元组（<strong>导出运算</strong>，可由两次差运算表示）</td></tr><tr><td><strong>广义笛卡尔积</strong></td><td><code>R × S = { t_r ⌢ t_s | t_r ∈ R ∧ t_s ∈ S }</code></td><td>无并相容要求！若 R 为 <code>m</code> 列 <code>p</code> 行、S 为 <code>n</code> 列 <code>q</code> 行，结果为 <strong><code>(m + n)</code> 列、<code>(p × q)</code> 行</strong></td></tr></tbody></table><h4>二、专门的关系运算（选择 σ、投影 π、连接 ⋈、外连接、除 ÷）</h4><p>先掌握<strong>象集（Image Set）</strong>概念：给定关系 <code>R(X, Z)</code>，当属性组 <code>X</code> 取定值 <code>x</code> 时，象集 <strong><code>Z_x = { t[Z] | t ∈ R ∧ t[X] = x }</code></strong>，即 R 中 <code>X</code> 分量为 <code>x</code> 的那些元组在 <code>Z</code> 上的分量集合。</p><div class=\"scan-diagram\"><svg viewBox=\"0 0 680 218\" role=\"img\" aria-label=\"等值连接、自然连接与左外右外全外连接结果列数与悬浮元组保留对比图\"><rect x=\"10\" y=\"10\" width=\"324\" height=\"198\" rx=\"9\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"172\" y=\"31\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12.3\" font-weight=\"700\">等值连接 vs 自然连接（以 R(A,B) 与 S(B,C) 为例）</text><rect x=\"24\" y=\"44\" width=\"296\" height=\"66\" rx=\"7\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"36\" y=\"64\" fill=\"var(--heading)\" font-size=\"11.5\" font-weight=\"700\">1. 等值连接 R ⋈_{R.B=S.B} S（保留重复列，4 列）</text><text x=\"36\" y=\"84\" fill=\"var(--text)\" font-size=\"11\">输出表头：( A,  R.B,  S.B,  C ) — 只做行筛选，不去重列</text><text x=\"36\" y=\"101\" fill=\"var(--muted)\" font-size=\"10.5\">支持不同名属性按相等条件连接（θ 连接中 θ 为 = 的特例）</text><rect x=\"24\" y=\"120\" width=\"296\" height=\"74\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\"/><text x=\"36\" y=\"140\" fill=\"var(--accent)\" font-size=\"11.5\" font-weight=\"700\">2. 自然连接 R ⋈ S（同名列自动匹配 + 消重列，3 列）</text><text x=\"36\" y=\"160\" fill=\"var(--heading)\" font-size=\"11\">输出表头：( A,  B,  C ) — 要求全部同名列相等并合并为 1 列</text><text x=\"36\" y=\"180\" fill=\"var(--muted)\" font-size=\"10.5\">失配元组（悬浮元组 Dangling Tuples）在自然连接中被直接舍弃</text><rect x=\"346\" y=\"10\" width=\"324\" height=\"198\" rx=\"9\" fill=\"var(--surface)\" stroke=\"var(--mv-c2)\"/><text x=\"508\" y=\"31\" text-anchor=\"middle\" fill=\"var(--mv-c2)\" font-size=\"12.3\" font-weight=\"700\">三类外连接：专门拯救失配的“悬浮元组”补 NULL</text><rect x=\"360\" y=\"44\" width=\"296\" height=\"46\" rx=\"6\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"372\" y=\"63\" fill=\"var(--heading)\" font-size=\"11.3\" font-weight=\"700\">左外连接 R ⟕ S（对应 SQL: LEFT OUTER JOIN）</text><text x=\"372\" y=\"81\" fill=\"var(--muted)\" font-size=\"10.6\">保留左表 R 全部元组；右表 S 无匹配处填 NULL</text><rect x=\"360\" y=\"98\" width=\"296\" height=\"46\" rx=\"6\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"372\" y=\"117\" fill=\"var(--heading)\" font-size=\"11.3\" font-weight=\"700\">右外连接 R ⟖ S（对应 SQL: RIGHT OUTER JOIN）</text><text x=\"372\" y=\"135\" fill=\"var(--muted)\" font-size=\"10.6\">保留右表 S 全部元组；左表 R 无匹配处填 NULL</text><rect x=\"360\" y=\"152\" width=\"296\" height=\"46\" rx=\"6\" fill=\"var(--warning-soft)\" stroke=\"var(--mv-c2)\"/><text x=\"372\" y=\"171\" fill=\"var(--mv-c2)\" font-size=\"11.3\" font-weight=\"700\">全外连接 R ⟗ S（对应 SQL: FULL OUTER JOIN）</text><text x=\"372\" y=\"189\" fill=\"var(--heading)\" font-size=\"10.6\">同时保留 R 和 S 双侧未匹配的悬浮元组，对侧填 NULL</text></svg></div><div class=\"formula-card\"><h5>除运算 R(X, Y) ÷ S(Y, Z) 象集三步手算模板（必考计算题）</h5><ol class=\"formula-steps\"><li><strong>定义与语义</strong>：设 R(X, Y) 与 S(Y, Z) 拥有共同属性组 Y（可以同域不同名），<code>R ÷ S</code> 的结果属性为 <strong><code>X</code></strong>（与 Z 无关，先取 <code>π_Y(S)</code>！）。元组 <code>x</code> 属于 <code>R ÷ S</code> 当且仅当 <code>x</code> 在 R 中的象集 <strong><code>Y_x ⊇ π_Y(S)</code></strong>。基本运算等价式：<code>R ÷ S = π_X(R) − π_X((π_X(R) × π_Y(S)) − π_{X,Y}(R))</code>。</li><li><strong>手算例题</strong>：设选课表 <code>SC(Sno, Cno) = {(S1,C1), (S1,C2), (S1,C3), (S2,C1), (S2,C2), (S3,C1)}</code>，必修课 <code>Req(Cno) = {(C1), (C2)}</code>，求 <code>SC ÷ Req</code>：<br>① 确定目标集：<code>π_Cno(Req) = {C1, C2}</code>；<br>② 逐一列出各 <code>Sno</code> 在 SC 中的象集：<code>Cno_{S1} = {C1, C2, C3}</code>，<code>Cno_{S2} = {C1, C2}</code>，<code>Cno_{S3} = {C1}</code>；<br>③ 判断包含关系 <code>⊇ {C1, C2}</code>：<code>S1</code> 包含（✓）、<code>S2</code> 包含（✓）、<code>S3</code> 缺少 C2（×） ⇒ 结果 <strong><code>SC ÷ Req = { S1, S2 }</code></strong>。</li></ol></div><h4>三、核心桥梁：关系代数运算 ⇄ SQL 语句完整映射对照表</h4><p>关系代数是 SQL 查询引擎的内部理论骨架——任何 <code>SELECT-FROM-WHERE</code> 语句在 DBMS 解析后都会先翻译为一棵<strong>关系代数语法树</strong>：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">关系代数运算</th><th scope=\"col\">代数表达式</th><th scope=\"col\">等价标准 SQL 语句写法与关键细节</th></tr></thead><tbody><tr><td><strong>选择（行过滤）</strong></td><td><code>σ_{Sage &lt; 20}(Student)</code></td><td><code>SELECT * FROM Student WHERE Sage &lt; 20;</code>（<code>σ</code> 的下标谓词直接对应 <strong><code>WHERE</code></strong> 子句）</td></tr><tr><td><strong>投影（列提取+去重）</strong></td><td><code>π_{Sname, Sdept}(Student)</code></td><td><code>SELECT DISTINCT Sname, Sdept FROM Student;</code>（注意：关系代数投影自动消重，必须加 <strong><code>DISTINCT</code></strong> 才严格等价！）</td></tr><tr><td><strong>选择 + 投影组合</strong></td><td><code>π_{Sno, Sname}(σ_{Sdept='CS'}(Student))</code></td><td><code>SELECT DISTINCT Sno, Sname FROM Student WHERE Sdept = 'CS';</code></td></tr><tr><td><strong>广义笛卡尔积</strong></td><td><code>R × S</code></td><td><code>SELECT * FROM R CROSS JOIN S;</code>（或写 <code>SELECT * FROM R, S;</code> 不带 <code>WHERE</code>）</td></tr><tr><td><strong>θ 连接 / 等值连接</strong></td><td><code>R ⋈_{R.B = S.B ∧ R.A &gt; 5} S</code></td><td><code>SELECT * FROM R INNER JOIN S ON R.B = S.B WHERE R.A &gt; 5;</code>（或写 <code>FROM R, S WHERE R.B = S.B AND R.A &gt; 5</code>）</td></tr><tr><td><strong>自然连接</strong></td><td><code>R(A,B,C) ⋈ S(B,C,D)</code></td><td><code>SELECT DISTINCT R.A, R.B, R.C, S.D FROM R JOIN S ON R.B = S.B AND R.C = S.C;</code>（部分数据库亦支持 <code>NATURAL JOIN</code>）</td></tr><tr><td><strong>左/右/全外连接</strong></td><td><code>R ⟕ S</code> / <code>R ⟖ S</code> / <code>R ⟗ S</code></td><td><code>FROM R LEFT [OUTER] JOIN S ON ...</code> / <code>RIGHT JOIN</code> / <code>FULL OUTER JOIN</code></td></tr><tr><td><strong>并 / 交 / 差</strong></td><td><code>R ∪ S</code> / <code>R ∩ S</code> / <code>R − S</code></td><td><code>SELECT * FROM R UNION SELECT * FROM S</code> / <code>INTERSECT</code> / <code>EXCEPT</code>（自动消重，契合集合语义）</td></tr><tr><td><strong>除运算（全部满足）</strong></td><td><code>π_{Sno,Cno}(SC) ÷ π_{Cno}(Course)</code></td><td>转化为<strong>双层 <code>NOT EXISTS</code></strong>（不存在一门课该生没选）或 <code>GROUP BY Sno HAVING COUNT(DISTINCT Cno) = (SELECT COUNT(*) FROM Course)</code></td></tr></tbody></table><pre><code class=\"language-sql\">-- 【互译实例 1】关系代数：π_{Sname}(σ_{Cname='数据库'}(Student ⋈ SC ⋈ Course))\n-- 含义：查询选修了“数据库”课程的学生姓名\nSELECT DISTINCT s.Sname                  -- 对应最外层投影 π_{Sname}（加 DISTINCT 保持集合无重复语义）\nFROM Student AS s\nINNER JOIN SC ON s.Sno = SC.Sno          -- 对应第一个自然连接 Student ⋈ SC（按同名列 Sno 等值匹配）\nINNER JOIN Course AS c ON SC.Cno = c.Cno -- 对应第二个自然连接 ⋈ Course（按同名列 Cno 等值匹配）\nWHERE c.Cname = '数据库';                -- 对应选择运算 σ_{Cname='数据库'}\n\n-- 【互译实例 2】关系代数除运算：π_{Sno,Cno}(SC) ÷ π_{Cno}(σ_{Ctype='必修'}(Course))\n-- 含义：查询选修了全部“必修”课程的学生学号（等价逻辑：不存在一门必修课，该生没有选课记录）\nSELECT s.Sno\nFROM Student AS s\nWHERE NOT EXISTS (                       -- 外层否定：不存在这样一门必修课 c\n  SELECT 1\n  FROM Course AS c\n  WHERE c.Ctype = '必修'\n    AND NOT EXISTS (                     -- 内层否定：学生 s 对课程 c 没有选修记录\n      SELECT 1\n      FROM SC\n      WHERE SC.Sno = s.Sno               -- 关联外层学生 s\n        AND SC.Cno = c.Cno               -- 关联中层课程 c\n    )\n);</code></pre>"
     },
     {
       "id": "tuple-calculus",
       "title": "元组关系演算",
-      "summary": "用取值为元组的变量和谓词描述结果。",
-      "keyTakeaway": "元组演算表达满足何种条件，并通过范围约束保证结果有限。",
-      "example": "查询数据库课程的所有字段，可写 {t | Course(t) ∧ t.name = 数据库}。",
-      "pitfall": "取否定时要限制候选变量的域，单独使用 ¬Course(t) 会引出无限候选。",
-      "bodyHtml": "<h4>元组关系演算</h4><p>原子公式包括 R(t)、两个属性值比较和属性与常量比较。公式可用 ∧、∨、¬、∃ 和 ∀ 组合。自由变量构成结果，约束变量只参与谓词判断。选择可直接补谓词，投影可用存在量词描述原元组。</p><p>“所有”可改写为“不存在一个违反条件的对象”。把选课全覆盖表达为不存在一门必修课却找不到相应选课元组。</p>"
+      "summary": "掌握元组关系演算 {t | φ(t)} 的原子公式、自由与约束变量，以及关系代数五种基本运算向元组演算的等价转换。",
+      "keyTakeaway": "元组演算以元组为变量，只声明结果需满足的谓词条件（非过程化）；全称量词通过 ∀u P(u) ⇔ ¬∃u ¬P(u) 与存在量词互换。",
+      "example": "差运算 R − S 转换为元组演算：{ t | R(t) ∧ ¬S(t) }；投影 π_{i1,i2}(R) 转换为 { t⁽²⁾ | ∃u (R(u) ∧ t[1]=u[i1] ∧ t[2]=u[i2]) }。",
+      "pitfall": "在含否定词 ¬ 的公式中必须附加正关系谓词限定变量有限域（安全表达式），否则单独写 {t | ¬Student(t)} 会引出依赖无限全域的不安全结果。",
+      "bodyHtml": "<p><strong>元组关系演算</strong>（以 ALPHA 语言为代表）的一般形式为 <code>{ t | φ(t) }</code>，其中 <code>t</code> 是<strong>元组变量</strong>（若限定为 k 目元组可记 <code>t⁽ᵏ⁾</code>），<code>φ(t)</code> 是由原子公式和运算符组成的公式。未被 <code>∃</code> 或 <code>∀</code> 约束的变量称<strong>自由变量</strong>（只能是集合竖线左侧的输出变量 <code>t</code>）。运算优先级规定为：比较运算符 <code>θ</code> 最高，其次为 <code>∃</code> 和 <code>∀</code>，再次为 <code>¬</code>，随后为 <code>∧</code>，最低为 <code>∨</code>。</p><h4>关系代数五种基本运算 ⇄ 元组演算等价转换表（教材核心）</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">关系代数基本运算</th><th scope=\"col\">等价的元组关系演算表达式</th></tr></thead><tbody><tr><td><strong>1. 并 <code>R ∪ S</code></strong></td><td><code>{ t | R(t) ∨ S(t) }</code></td></tr><tr><td><strong>2. 差 <code>R − S</code></strong></td><td><code>{ t | R(t) ∧ ¬S(t) }</code></td></tr><tr><td><strong>3. 广义笛卡尔积 <code>R⁽ⁿ⁾ × S⁽ᵐ⁾</code></strong></td><td><code>{ t⁽ⁿ⁺ᵐ⁾ | ∃u ∃v (R(u) ∧ S(v) ∧ t[1]=u[1] ∧ … ∧ t[n]=u[n] ∧ t[n+1]=v[1] ∧ … ∧ t[n+m]=v[m]) }</code></td></tr><tr><td><strong>4. 投影 <code>π_{i₁, i₂, …, iₖ}(R)</code></strong></td><td><code>{ t⁽ᵏ⁾ | ∃u (R(u) ∧ t[1]=u[i₁] ∧ t[2]=u[i₂] ∧ … ∧ t[k]=u[iₖ]) }</code></td></tr><tr><td><strong>5. 选择 <code>σ_F(R)</code></strong></td><td><code>{ t | R(t) ∧ F' }</code>（其中 <code>F'</code> 是把选择条件 <code>F</code> 中的属性名 <code>i</code> 替换为元组分量 <code>t[i]</code> 后的公式）</td></tr></tbody></table>"
     },
     {
       "id": "domain-calculus",
       "title": "域关系演算",
-      "summary": "把变量绑定到字段值，理解域演算与 SQL 谓词的关系。",
-      "keyTakeaway": "域变量对应属性值，关系原子以多个域变量对应关系的属性序列。",
-      "example": "返回课程名可写 {n | ∃id ∃credit Course(id,n,credit)}。",
-      "pitfall": "域约束需要让自由变量的值来自已知关系或常量范围。",
-      "bodyHtml": "<h4>域关系演算</h4><p>关系原子 R(x₁,…,xₙ) 表示该取值组合在关系中。比较原子可表达 x = y 或 x ≥ 常量。通过共享变量表达等值连接，通过存在量词隐藏无需输出的变量。</p><p>例如 {n | ∃s ∃c (Student(s,n) ∧ Enroll(s,c) ∧ c = 101)} 表示选课程 101 的学生姓名。安全关系演算与关系代数具备等价的表达能力。</p>"
+      "summary": "以单个属性域取值为变量构造谓词，理解 QBE 可视化查询思想及关系查询语言的完备性等价定理。",
+      "keyTakeaway": "域演算记为 {<x₁, x₂, …, xₙ> | φ(x₁, …, xₙ)}；在两个关系原子中复用同一个域变量即可表达等值连接，安全关系演算与关系代数完全等价。",
+      "example": "查询选修了 2 号课程的学生学号和姓名：{ <x, y> | ∃z ∃w (Student(x, y, z) ∧ SC(x, '2', w)) }（共享域变量 x 实现连接）。",
+      "pitfall": "域关系演算中 R(x₁, x₂, …, xₖ) 按位置绑定列，切勿漏写不需要输出的列位——无需输出的列仍须分配存在量词约束变量占位。",
+      "bodyHtml": "<p><strong>域关系演算</strong>把元组变量进一步拆细为<strong>域变量（取值来自单个属性的域）</strong>，表达式形如 <code>{ &lt;x₁, x₂, …, xₙ&gt; | φ(x₁, x₂, …, xₙ) }</code>。其经典商用实现是 IBM 提出的屏幕表格语言 <strong>QBE（Query By Example）</strong>——用户在表骨架对应列填入示例元素（如 <code>_x</code>）和操作符（<code>P.</code> 表示打印输出）即可完成连接与检索。</p><div class=\"scan-diagram\"><svg viewBox=\"0 0 680 126\" role=\"img\" aria-label=\"关系代数、安全元组关系演算、安全域关系演算与SQL表达能力等价图\"><rect x=\"16\" y=\"24\" width=\"148\" height=\"78\" rx=\"9\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"90\" y=\"56\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12.5\" font-weight=\"700\">关系代数</text><text x=\"90\" y=\"78\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.8\">偏过程化（给操作序列）</text><text x=\"184\" y=\"68\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"16\" font-weight=\"700\">⇔</text><rect x=\"204\" y=\"24\" width=\"148\" height=\"78\" rx=\"9\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\" stroke-width=\"1.5\"/><text x=\"278\" y=\"56\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12.3\" font-weight=\"700\">安全元组演算</text><text x=\"278\" y=\"78\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.8\">非过程化（以元组为变量）</text><text x=\"372\" y=\"68\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"16\" font-weight=\"700\">⇔</text><rect x=\"392\" y=\"24\" width=\"148\" height=\"78\" rx=\"9\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\" stroke-width=\"1.5\"/><text x=\"466\" y=\"56\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12.3\" font-weight=\"700\">安全域演算</text><text x=\"466\" y=\"78\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.8\">非过程化（以列值为变量）</text><text x=\"558\" y=\"68\" text-anchor=\"middle\" fill=\"var(--mv-c2)\" font-size=\"15\" font-weight=\"700\">⇒</text><rect x=\"576\" y=\"24\" width=\"88\" height=\"78\" rx=\"9\" fill=\"var(--warning-soft)\" stroke=\"var(--mv-c2)\" stroke-width=\"1.6\"/><text x=\"620\" y=\"56\" text-anchor=\"middle\" fill=\"var(--mv-c2)\" font-size=\"13\" font-weight=\"700\">SQL 语言</text><text x=\"620\" y=\"78\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.2\">融三者之长</text></svg></div>"
     },
     {
       "id": "query-optimization",
       "title": "查询等价与优化",
-      "summary": "辨认可以提前执行的过滤、投影，以及影响物理代价的因素。",
-      "keyTakeaway": "先缩小中间结果，同时保留后续连接、过滤和输出所需属性。",
-      "example": "先筛选未结算订单，再按 customer_id 连接客户，可显著减少参与连接的行。",
-      "pitfall": "外连接右表的条件放在 ON 与 WHERE 中可能得到不同结果。",
-      "bodyHtml": "<h4>查询等价与优化</h4><p>逻辑优化依赖等价规则：可分解合取谓词；只引用单表属性的条件可下推到适用的内连接输入；相连的内连接可在满足约束时交换顺序；投影下推要保留连接键。</p><p>物理优化估计行数和页成本。例如小外表加内表索引可能适合索引嵌套循环，等值连接较大输入可能适合哈希连接，已排序输入可利用归并连接。结合执行计划比较估计行数和实际行数。</p>"
+      "summary": "掌握关系代数等价变换规则与启发式语法树重写步骤，看懂“选择与投影尽早下推”如何将中间元组压缩数个数量级。",
+      "keyTakeaway": "代数优化头号法则是“选择运算尽可能先做”，其次是“投影运算保留连接键同步下推”，并把笛卡尔积加选择 σ_F(E₁×E₂) 合并为连接 E₁ ⋈_F E₂。",
+      "example": "查询选修 2 号课的学生姓名：若先算 Student(1万行) × SC(10万行) 产生 10 亿中间元组；下推 σ_{Cno='2'}(SC) 后若仅剩 50 行再连接，中间量骤降两千万倍！",
+      "pitfall": "投影下推到连接算子下方时，除了保留最终 SELECT 输出列外，绝不能漏掉上层 JOIN 连接条件中还要用到的外键/主键列！",
+      "bodyHtml": "<h4>关系代数语法树优化前后对比图解（以 <code>SELECT Sname FROM Student, SC WHERE Student.Sno=SC.Sno AND SC.Cno='2'</code> 为例）</h4><div class=\"scan-diagram\"><svg viewBox=\"0 0 680 226\" role=\"img\" aria-label=\"查询语法树代数优化前与下推选择投影优化后的对比图\"><defs><marker id=\"arr-opt\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--accent)\"/></marker></defs><rect x=\"12\" y=\"10\" width=\"296\" height=\"206\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--error-line)\"/><text x=\"160\" y=\"30\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"12.2\" font-weight=\"700\">优化前初始语法树（先笛卡尔积，中间集爆炸）</text><rect x=\"108\" y=\"42\" width=\"104\" height=\"26\" rx=\"5\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"160\" y=\"59\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"660\">π_{Sname}</text><line x1=\"160\" y1=\"68\" x2=\"160\" y2=\"84\" stroke=\"var(--control-line)\" stroke-width=\"1.5\"/><rect x=\"48\" y=\"84\" width=\"224\" height=\"28\" rx=\"5\" fill=\"var(--error-soft)\" stroke=\"var(--error)\"/><text x=\"160\" y=\"102\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"10.8\" font-weight=\"660\">σ_{Student.Sno=SC.Sno ∧ SC.Cno='2'}</text><line x1=\"160\" y1=\"112\" x2=\"160\" y2=\"128\" stroke=\"var(--control-line)\" stroke-width=\"1.5\"/><rect x=\"94\" y=\"128\" width=\"132\" height=\"28\" rx=\"5\" fill=\"var(--error-soft)\" stroke=\"var(--error)\"/><text x=\"160\" y=\"146\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"11\" font-weight=\"700\">× 笛卡尔积（10⁸ 行!）</text><line x1=\"130\" y1=\"156\" x2=\"84\" y2=\"178\" stroke=\"var(--control-line)\" stroke-width=\"1.4\"/><line x1=\"190\" y1=\"156\" x2=\"236\" y2=\"178\" stroke=\"var(--control-line)\" stroke-width=\"1.4\"/><rect x=\"36\" y=\"178\" width=\"96\" height=\"26\" rx=\"5\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"84\" y=\"195\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.8\">Student(10⁴)</text><rect x=\"188\" y=\"178\" width=\"96\" height=\"26\" rx=\"5\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"236\" y=\"195\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.8\">SC(10⁴)</text><line x1=\"314\" y1=\"113\" x2=\"344\" y2=\"113\" stroke=\"var(--accent)\" stroke-width=\"2.2\" marker-end=\"url(#arr-opt)\"/><text x=\"329\" y=\"103\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.5\" font-weight=\"700\">重写</text><rect x=\"352\" y=\"10\" width=\"316\" height=\"206\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"510\" y=\"30\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12.2\" font-weight=\"700\">代数优化后语法树（下推 σ 与 π，中间仅 50 行）</text><rect x=\"458\" y=\"40\" width=\"104\" height=\"24\" rx=\"5\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"510\" y=\"56\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"660\">π_{Sname}</text><line x1=\"510\" y1=\"64\" x2=\"510\" y2=\"76\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/><rect x=\"448\" y=\"76\" width=\"124\" height=\"26\" rx=\"5\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\"/><text x=\"510\" y=\"93\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"11\" font-weight=\"700\">⋈ 自然连接 (Sno)</text><line x1=\"480\" y1=\"102\" x2=\"428\" y2=\"120\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/><line x1=\"540\" y1=\"102\" x2=\"586\" y2=\"120\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/><rect x=\"368\" y=\"120\" width=\"120\" height=\"26\" rx=\"5\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"428\" y=\"137\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.6\">π_{Sno, Sname}</text><line x1=\"428\" y1=\"146\" x2=\"428\" y2=\"178\" stroke=\"var(--control-line)\" stroke-width=\"1.4\"/><rect x=\"380\" y=\"178\" width=\"96\" height=\"26\" rx=\"5\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"428\" y=\"195\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.8\">Student</text><rect x=\"534\" y=\"114\" width=\"104\" height=\"24\" rx=\"5\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"586\" y=\"130\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.6\">π_{Sno}</text><line x1=\"586\" y1=\"138\" x2=\"586\" y2=\"148\" stroke=\"var(--accent)\" stroke-width=\"1.4\"/><rect x=\"528\" y=\"148\" width=\"116\" height=\"24\" rx=\"5\" fill=\"var(--warning-soft)\" stroke=\"var(--mv-c2)\"/><text x=\"586\" y=\"164\" text-anchor=\"middle\" fill=\"var(--mv-c2)\" font-size=\"10.6\" font-weight=\"700\">σ_{Cno='2'}(仅50行)</text><line x1=\"586\" y1=\"172\" x2=\"586\" y2=\"182\" stroke=\"var(--control-line)\" stroke-width=\"1.4\"/><rect x=\"538\" y=\"182\" width=\"96\" height=\"24\" rx=\"5\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"586\" y=\"198\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.8\">SC</text></svg></div><h4>典型等价变换定律速查</h4><ul><li><strong>连接、笛卡尔积交换律与结合律</strong>：<code>E₁ ⋈ E₂ ≡ E₂ ⋈ E₁</code>，<code>(E₁ ⋈ E₂) ⋈ E₃ ≡ E₁ ⋈ (E₂ ⋈ E₃)</code>（优化器借此把结果集最小的两个表安排最先连接）。</li><li><strong>选择串接律与分配律</strong>：<code>σ_{F₁ ∧ F₂}(E) ≡ σ_{F₁}(σ_{F₂}(E))</code>；若 <code>F</code> 只涉及 <code>E₁</code> 的属性，则 <code>σ_F(E₁ ⋈ E₂) ≡ σ_F(E₁) ⋈ E₂</code>（选择直接下推至叶表）。</li><li><strong>投影串接律与分配律</strong>：<code>π_{A₁,…,Aₘ}(π_{B₁,…,Bₖ}(E)) ≡ π_{A₁,…,Aₘ}(E)</code>（当 A 集是 B 集子集时，外层投影吸收内层冗余列）。</li></ul>"
     },
     {
       "id": "normalization",
       "title": "函数依赖、范式与模式分解",
-      "summary": "计算属性闭包，判断候选键、规范化和分解特性。",
-      "keyTakeaway": "判断范式时检查全部候选键。无损连接与依赖保持分别验证。",
-      "example": "若 学号→系号 且 系号→系名，可分学生（学号，系号）与院系（系号，系名）。",
-      "pitfall": "非主属性对复合候选键一部分的依赖违反 2NF，传递依赖则在 3NF 条件中处理。",
-      "bodyHtml": "<h4>函数依赖、范式与模式分解</h4><p>用 X⁺ 从 X 起步，反复加入已满足左部的依赖所推出的右部。闭包覆盖全部属性且 X 最小，即候选键。Armstrong 公理包括自反、增广和传递，可推出合并、分解和伪传递。</p><p>1NF 要求属性值原子化。2NF 要求每个非主属性完全依赖每个候选键。3NF 对每条非平凡 X→A 要求 X 是超键或 A 是主属性；BCNF 要求 X 是超键。4NF 对非平凡多值依赖要求决定因素是超键。</p><p>二元分解 R→R₁、R₂ 在交集能决定其中一侧时无损。依赖保持要求分解后各分量的投影依赖的并可推出原依赖；BCNF 分解可能损失依赖保持。</p>"
+      "summary": "掌握函数依赖、Armstrong 公理、属性闭包速求候选码、最小依赖集化简、1NF～BCNF～4NF 判定及无损连接与依赖保持分解。",
+      "keyTakeaway": "用 L/R/N/LR 四分法算属性闭包 X⁺ 速求全部候选码；分解至 3NF 总能兼顾无损连接和保持依赖，分解至 BCNF 必可无损但未必保依赖。",
+      "example": "R(A,B,C,D,E) 含 F={A→BC, CD→E, B→D, E→A}：属性均在左右两侧出现（全 LR），测试闭包的单属性 A⁺=ABCDE、E⁺=EABCD，BCD⁺=BCDEA、BC⁺=BCDEA，候选码为 A, E, BC, CD！",
+      "pitfall": "判断 3NF 与 BCNF 时必须先找出“全部候选码”并标清所有主属性——漏掉某组候选码会把主属性误判为非主属性，直接导致 2NF/3NF 误判！",
+      "bodyHtml": "<h4>一、函数依赖分类与 Armstrong 公理体系</h4><p>不良关系模式会引发<strong>数据冗余大、更新异常、插入异常、删除异常</strong>四大弊病。设 <code>R(U)</code>：若 <code>X → Y</code> 且 <code>Y ⊆ X</code> 称<strong>平凡函数依赖</strong>，<code>Y ⊈ X</code> 称<strong>非平凡函数依赖</strong>；若 <code>X → Y</code> 且对 <code>X</code> 的任何真子集 <code>X'</code> 都有 <code>X' ↛ Y</code> 称<strong>完全函数依赖（<code>X →_f Y</code>）</strong>，否则称<strong>部分函数依赖（<code>X →_p Y</code>）</strong>；若 <code>X → Y</code>（<code>Y ⊈ X</code>）、<strong><code>Y ↛ X</code></strong> 且 <code>Y → Z</code>（<code>Z ⊈ Y</code>），称 <code>Z</code> 对 <code>X</code> <strong>传递函数依赖</strong>（注意：若 <code>Y → X</code> 也成立，则是直接依赖而非传递依赖！）。</p><div class=\"formula-card\"><h5>三大必考手算题型标准解法模板（候选码 · 最小依赖集 · 无损连接）</h5><ol class=\"formula-steps\"><li><strong>题型 1 · L / R / N / LR 属性分类法速求全部候选码</strong>（设全集 <code>U</code>，依赖集 <code>F</code>）：<br>① 分类：<strong>L 类</strong>（仅出现在 F 左部）<strong>必属于任一候选码</strong>；<strong>R 类</strong>（仅出现在 F 右部）<strong>必不属于任何候选码</strong>；<strong>N 类</strong>（F 左右均未出现）<strong>必属于任一候选码</strong>；<strong>LR 类</strong>（左右均出现）待定。<br>② 令基集 <code>K₀ = L ∪ N</code>，计算属性闭包 <code>K₀⁺</code>：若 <code>K₀⁺ = U</code>，则 <strong><code>K₀</code> 就是唯一候选码</strong>，结束！<br>③ 若 <code>K₀⁺ ≠ U</code>，依次向 <code>K₀</code> 添加 1 个、2 个…… <code>LR</code> 类属性求闭包（已构成候选码的超集直接剪枝跳过），所有满足 <code>X⁺ = U</code> 的极小集即为全部候选码。</li><li><strong>题型 2 · 求最小（极小／正则）函数依赖集 F_m 三步法</strong>：<br>① <strong>右部单属性化</strong>：用分解律将所有 <code>X → A₁A₂</code> 拆成单属性右部 <code>X → A₁, X → A₂</code>；<br>② <strong>消去冗余函数依赖</strong>：逐条考察 <code>X → A</code>，在暂时删掉该条后的剩余集 <code>G</code> 中求 <code>X_G⁺</code>，若 <code>A ∈ X_G⁺</code> 说明该依赖冗余，真删掉它；<br>③ <strong>消去左部冗余属性</strong>：对每个左部含多属性的 <code>XB → A</code>，若在当前依赖集中 <code>X⁺</code> 已包含 <code>A</code>，则左部中的 <code>B</code> 多余，将其化简为 <code>X → A</code>（注意步骤②与步骤③次序不可颠倒！）。</li><li><strong>题型 3 · 模式分解 ρ = {R₁, R₂, …, Rₖ} 的无损连接与保持依赖判定</strong>：<br>• <strong>二元分解 ρ = {R₁, R₂} 无损充要捷径</strong>：算公共交集 <code>R₁ ∩ R₂</code> 在 <code>F</code> 下的闭包，只要 <strong><code>(R₁ ∩ R₂) → (R₁ − R₂) ∈ F⁺</code> 或 <code>(R₁ ∩ R₂) → (R₂ − R₁) ∈ F⁺</code></strong>（即交集是 R₁ 或 R₂ 的超码）即无损！<br>• <strong>三元及以上分解 Chase 表格法</strong>：列对应全属性 <code>A₁…Aₙ</code>，行对应各子模式 <code>Rᵢ</code>；若 <code>Aⱼ ∈ Rᵢ</code> 填 <code>aⱼ</code>，否则填 <code>b_{ij}</code>；按 <code>F</code> 中每条 <code>X → Y</code> 反复追逐——凡在 <code>X</code> 列完全相同的诸行，将其 <code>Y</code> 列统一同化（若有 <code>a</code> 则全改为 <code>a</code>），一旦出现<strong>某一行全部变为 <code>a₁, a₂, …, aₙ</code></strong> 即证<strong>无损连接</strong>！</li></ol></div><h4>二、规范化范式逐级判定对照表（1NF ⊃ 2NF ⊃ 3NF ⊃ BCNF ⊃ 4NF）</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">范式</th><th scope=\"col\">消除的有害依赖</th><th scope=\"col\">严格形式化判定准则</th></tr></thead><tbody><tr><td><code>1NF</code></td><td>非原子嵌套／多值字段</td><td>关系中每个属性分量都是不可再分的基本数据项</td></tr><tr><td><code>2NF</code></td><td><strong>非主属性</strong>对码的<strong>部分函数依赖</strong></td><td>满足 1NF，且每个非主属性<strong>完全函数依赖</strong>于每一个候选码（若候选码皆为单属性则 1NF 必达 2NF）</td></tr><tr><td><code>3NF</code></td><td><strong>非主属性</strong>对码的<strong>传递函数依赖</strong></td><td>对 F⁺ 中任一非平凡 <code>X → A</code>，要么 <strong><code>X</code> 含有码（是超码）</strong>，要么 <strong><code>A</code> 是主属性</strong></td></tr><tr><td><code>BCNF</code></td><td><strong>主属性</strong>对非超码的部分与传递依赖</td><td>对 F⁺ 中任一非平凡 <code>X → A</code>，决定因素 <strong><code>X</code> 必含有码（必是超码）</strong></td></tr><tr><td><code>4NF</code></td><td>非平凡且非函数依赖的<strong>多值依赖</strong></td><td>对任一非平凡多值依赖 <code>X →→ Y</code>（<code>Y ⊈ X</code>），决定因素 <strong><code>X</code> 必含有码</strong></td></tr></tbody></table>"
     }
   ],
   "mindmap": [
     {
-      "label": "关系模式、键与完整性",
+      "label": "关系数据结构、码与完整性",
       "target": "relations-keys",
-      "highlight": true,
       "children": [
         {
-          "label": "候选键是最小超键。外键引用父表中能够唯一标识元组的键。",
-          "target": "relations-keys"
+          "label": "关系六性质与码的体系",
+          "target": "relations-keys",
+          "children": [
+            {
+              "label": "模式 vs 实例与六性质：R(U,D,DOM,F) 为静态模式｜实例满足列同质、行列无序、无重复元组、分量原子化（天然满足 1NF）",
+              "target": "relations-keys"
+            },
+            {
+              "label": "超码 ⊇ 候选码 ⊇ 主码：候选码是最小超码｜包含在任一候选码中的属性均称主属性，全属性构成唯一候选码称全码",
+              "target": "relations-keys",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "label": "关系三大完整性规则",
+          "target": "relations-keys",
+          "children": [
+            {
+              "label": "实体完整性（必守不变性）：基本关系的主码及所有主属性分量绝对不能取空值（NULL）",
+              "target": "relations-keys",
+              "highlight": true
+            },
+            {
+              "label": "参照完整性（必守不变性）：外码 FK 要么全取 NULL，要么等于被参照关系（允许本表自参照）某元组的主码值",
+              "target": "relations-keys",
+              "highlight": true
+            },
+            {
+              "label": "用户定义完整性：针对具体业务领域设定的数值范围、枚举集合与非空唯一约束",
+              "target": "relations-keys"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "关系代数",
+      "label": "关系代数、演算与 SQL 转换",
       "target": "relational-algebra",
-      "highlight": false,
       "children": [
         {
-          "label": "选择 σ 过滤行，投影 π 保留列，自然连接按全部同名属性匹配。",
-          "target": "relational-algebra"
-        }
-      ]
-    },
-    {
-      "label": "元组关系演算",
-      "target": "tuple-calculus",
-      "highlight": false,
-      "children": [
+          "label": "传统集合运算与专门关系运算",
+          "target": "relational-algebra",
+          "children": [
+            {
+              "label": "五种基本运算（完备集）：选择 σ（水平筛行）、投影 π（垂直取列并集合消重）、并 ∪、差 −、广义笛卡尔积 ×（m+n 列，p×q 行）",
+              "target": "relational-algebra",
+              "highlight": true
+            },
+            {
+              "label": "等值连接 vs 自然连接 vs 外连接：等值连接保留重复列｜自然连接按全部同名列等值匹配并去重列；左/右/全外连接保留悬浮元组补 NULL",
+              "target": "relational-algebra",
+              "highlight": true
+            },
+            {
+              "label": "除运算 R(X,Y) ÷ S(Y)：利用象集判定 Y_x ⊇ π_Y(S)｜专门求解“至少包含／选修全部……”全称覆盖查询",
+              "target": "relational-algebra",
+              "highlight": true
+            }
+          ]
+        },
         {
-          "label": "元组演算表达满足何种条件，并通过范围约束保证结果有限。",
-          "target": "tuple-calculus"
-        }
-      ]
-    },
-    {
-      "label": "域关系演算",
-      "target": "domain-calculus",
-      "highlight": true,
-      "children": [
+          "label": "关系代数 ⇄ SQL 映射与关系演算",
+          "target": "relational-algebra",
+          "children": [
+            {
+              "label": "代数与 SQL 对应法则：σ_F 对应 WHERE F，π_A 对应 SELECT DISTINCT A，⋈ 对应 INNER JOIN，÷ 对应双层 NOT EXISTS",
+              "target": "relational-algebra",
+              "highlight": true
+            },
+            {
+              "label": "元组演算与域演算：{t | φ(t)} 与 {<x₁,…,xₙ> | φ}（代表语言 QBE）｜∀u P(u) ⇔ ¬∃u ¬P(u)，安全演算与关系代数表达力等价",
+              "target": "tuple-calculus"
+            },
+            {
+              "label": "完备性与有限域安全：否定谓词变量须绑定已知关系域｜关系代数、安全元组演算、安全域演算三者完全等价",
+              "target": "domain-calculus"
+            }
+          ]
+        },
         {
-          "label": "域变量对应属性值，关系原子以多个域变量对应关系的属性序列。",
-          "target": "domain-calculus"
-        }
-      ]
-    },
-    {
-      "label": "查询等价与优化",
-      "target": "query-optimization",
-      "highlight": false,
-      "children": [
-        {
-          "label": "先缩小中间结果，同时保留后续连接、过滤和输出所需属性。",
-          "target": "query-optimization"
+          "label": "语法树等价重写与查询优化",
+          "target": "query-optimization",
+          "children": [
+            {
+              "label": "启发式代数优化四步：拆解合取选择 → 选择尽早下推至叶表 → 投影保留连接键同步下推 → 笛卡尔积配选择合并为连接",
+              "target": "query-optimization",
+              "highlight": true
+            }
+          ]
         }
       ]
     },
     {
       "label": "函数依赖、范式与模式分解",
       "target": "normalization",
-      "highlight": false,
       "children": [
         {
-          "label": "判断范式时检查全部候选键。无损连接与依赖保持分别验证。",
-          "target": "normalization"
+          "label": "Armstrong 公理、闭包求码与最小集",
+          "target": "normalization",
+          "children": [
+            {
+              "label": "公理与推论：自反律、增广律、传递律 ⇒ 合并律、分解律、伪传递律",
+              "target": "normalization"
+            },
+            {
+              "label": "L / R / N / LR 分类求候选码：仅左部 L 与未出现 N 必入码，仅右部 R 必不入码｜算 (L∪N)⁺ 后对 LR 极小组合试探",
+              "target": "normalization",
+              "highlight": true
+            },
+            {
+              "label": "最小函数依赖集 F_m 三步法：① 右部单属性化 → ② 去冗余依赖 → ③ 去复合左部冗余属性（顺序不可颠倒）",
+              "target": "normalization"
+            }
+          ]
+        },
+        {
+          "label": "范式阶梯与模式分解双准则",
+          "target": "normalization",
+          "children": [
+            {
+              "label": "1NF → 2NF → 3NF：1NF 原子列；2NF 消非主部分依赖（单属性码必满足 2NF）；3NF 消非主传递依赖（X 超码或 A 主属性）",
+              "target": "normalization",
+              "highlight": true
+            },
+            {
+              "label": "BCNF → 4NF：BCNF 要求所有非平凡函数依赖左部必为超码；4NF 进一步消除非平凡多值依赖 X →→ Y",
+              "target": "normalization",
+              "highlight": true
+            },
+            {
+              "label": "无损连接与依赖保持：二元无损看 (R₁∩R₂) 能否决定一侧差集，多元用 Chase 追逐全 a 行｜3NF 可兼顾无损+保依赖，BCNF 未必保依赖",
+              "target": "normalization",
+              "highlight": true
+            }
+          ]
         }
       ]
     }

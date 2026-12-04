@@ -1,46 +1,98 @@
 {
   "title": "云计算与大数据处理",
-  "subtitle": "从云服务交付与安全责任，理解数据采集、存储、计算和应用。",
+  "subtitle": "掌握云计算 NIST 五大特征、IaaS／PaaS／SaaS 与云数据库（DBaaS）架构，贯通大数据 5V 特征、HDFS／MapReduce 与流处理机制。",
   "sections": [
     {
       "id": "cloud-computing",
-      "title": "云计算特征、分类与实施",
-      "summary": "覆盖弹性、资源池、服务模式、部署模式、关键技术与安全。",
-      "keyTakeaway": "IaaS、PaaS 和 SaaS 的控制边界不同。使用托管服务仍要管理自身数据和访问权限。",
-      "example": "迁移分析库时评估托管数据库、对象存储、网络连通和恢复演练。",
-      "pitfall": "虚拟化能提供资源隔离，云计算还依赖自助、调度、弹性和计量等能力。",
-      "bodyHtml": "<h4>云计算特征、分类与实施</h4><p>云计算典型特征包括按需自助、广泛网络访问、资源池化、快速弹性和可计量服务。IaaS 提供基础计算存储网络，PaaS 提供应用运行或数据平台，SaaS 提供应用服务。部署可分公有云、私有云、社区云和混合云。</p><p>虚拟化、容器、资源编排、分布式存储和自动化监控支撑实施。迁移时先摸清依赖、数据级别、工作负载及网络，再分批演练迁移和回退。安全管理覆盖身份权限、网络隔离、加密、日志和备份，并按服务责任划分核对。</p>"
+      "title": "云计算特征、分类与云数据库实施",
+      "summary": "掌握云计算五大本质特征、三层服务责任共担模型、四类部署形态及云原生数据库（DBaaS）存算分离与读写分离架构。",
+      "keyTakeaway": "IaaS 交付虚拟化算力存储网络，PaaS 交付运行环境与托管数据库（DBaaS），SaaS 交付在线软件；任何模式下业务数据安全与访问授权始终由客户自身负责。",
+      "example": "云数据库 RDS 采用一主多只读副本 + 共享分布式存储池：写请求打向主实例，读报表流量经代理自动分流至只读实例，分钟级横向弹性扩容。",
+      "pitfall": "虚拟化只是支撑资源池化的关键底层技术，不等同于云计算——云计算还必须同时具备按需自助服务、快速弹性伸缩与按使用量精确计量计费等核心特征。",
+      "bodyHtml": "<p><strong>云计算</strong>通过网络按需提供可动态伸缩的共享计算资源池，具备 <strong>按需自助服务、广泛的网络访问、资源池化（多租户共享隔离）、快速弹性伸缩、可计量服务</strong> 五大本质特征。</p><h4>三层服务模式、四类部署形态与云数据库（DBaaS）特征</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">架构分类</th><th scope=\"col\">云厂商托管职责</th><th scope=\"col\">客户管理职责与核心应用场景</th></tr></thead><tbody><tr><td><code>IaaS</code>（基础设施即服务）</td><td>机房电源冷却、物理宿主机、虚拟化层、虚拟网络与块存储</td><td>自主安装维护 <strong>OS、中间件、自建数据库软件、应用与业务数据</strong>（如 ECS 云主机）</td></tr><tr><td><code>PaaS / DBaaS</code>（平台／云数据库）</td><td>接管 OS 补丁、数据库内核高可用主备切换、自动备份与监控告警</td><td>聚焦 <strong>库表模式设计、SQL 优化、账号最小权限分配与业务数据合规</strong>（如云 RDS、PolarDB、GaussDB）</td></tr><tr><td><code>SaaS</code>（软件即服务）</td><td>全栈托管底层硬件、数据库与标准上层业务软件</td><td>仅管理 <strong>企业组织架构配置、用户角色授权与自身业务数据内容</strong>（如在线 ERP、协同文档）</td></tr><tr><td><strong>四类云部署形态</strong></td><td colspan=\"2\"><strong>公有云</strong>（面向社会公众按量弹性租用）、<strong>私有云</strong>（单一机构内部专享强安全可控）、<strong>社区／行业云</strong>（金融／政务等同业共享合规基建）、<strong>混合云</strong>（核心敏感账务留私有云 + 大促波峰弹性算力放公有云）</td></tr></tbody></table>"
     },
     {
       "id": "big-data-processing",
       "title": "大数据特征、处理技术与应用",
-      "summary": "串起批处理、流处理、分布式存储、数据治理和分析应用。",
-      "keyTakeaway": "批处理面向有界数据，流处理持续处理事件。两种路径都要定义去重和异常处理。",
-      "example": "行为事件进入流任务生成分钟指标，离线批任务重算历史口径。",
-      "pitfall": "数据吞吐量、端到端延迟和事件时间窗口是不同指标。",
-      "bodyHtml": "<h4>大数据特征、处理技术与应用</h4><p>大数据常以规模、多样性、速度和价值密度描述。处理链包括采集、清洗、去重、存储、计算、分析及结果交付。分布式文件或对象存储用于保存原始数据，列式格式便于分析读取部分列。</p><p>MapReduce 先映射出中间键值，再按键分组并归约。批处理适合历史重算，流处理关心事件时间、迟到消息、窗口、检查点和幂等写入。关联分析、分类、聚类、预测和聚合可以服务推荐、业务监测、画像及运营分析。</p>"
+      "summary": "理解大数据 5V 特征、HDFS 分布式块存储与 Parquet 列存优势，图解 MapReduce 分片映射—Shuffle—归约流程与流计算机制。",
+      "keyTakeaway": "大数据 5V 含 Volume、Velocity、Variety、Value（价值密度低）、Veracity；MapReduce 秉承“计算向数据移动”经 Map → Shuffle → Reduce 离线批处理，流计算面向无界实时流。",
+      "example": "词频统计 WordCount 中：Map 逐行切词输出 (word, 1)，Combiner 本地预求和降网络量，Shuffle 按 word 分组排序，Reduce 累加输出总频次。",
+      "pitfall": "大数据 5V 中的 Value 指的是“价值密度低”（海量原始监控与点击日志中有效信息稀疏，需要挖掘提炼），切勿误选为“数据总体商业价值低”！",
+      "bodyHtml": "<h4>一、大数据 5V 特征与 HDFS／列式存储基座</h4><ul><li><strong>5V 核心特征</strong>：<strong>Volume（数据体量巨大，TB/PB/EB 级）</strong>、<strong>Velocity（产生与要求处理的速度极快）</strong>、<strong>Variety（结构化表、半结构化 JSON/XML、非结构化音视频并存）</strong>、<strong>Value（价值密度低，大海捞针）</strong>、<strong>Veracity（数据真实性与质量参差不齐）</strong>。</li><li><strong>分布式存储（HDFS）与列存</strong>：HDFS 采用主从架构——<strong>NameNode</strong> 管理命名空间目录树与块位置元数据，<strong>DataNode</strong> 将大文件切分为固定大块（如 128 MB）默认保存 <strong>3 副本</strong>容错；分析层配合 <strong>Parquet / ORC 列式存储</strong>实现列裁剪省 I/O 与高倍同构编码压缩。</li></ul><h4>二、MapReduce 分布式批处理全流程解析图</h4><div class=\"scan-diagram\"><svg viewBox=\"0 0 680 176\" role=\"img\" aria-label=\"MapReduce分布式计算Input Split、Map、Shuffle与Combiner、Reduce四阶段数据流图\"><defs><marker id=\"arr-mr\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--accent)\"/></marker></defs><rect x=\"12\" y=\"26\" width=\"118\" height=\"124\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><text x=\"71\" y=\"48\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11.8\" font-weight=\"700\">1. HDFS 输入分片</text><rect x=\"24\" y=\"60\" width=\"94\" height=\"24\" rx=\"4\" fill=\"var(--surface-subtle)\"/><text x=\"71\" y=\"76\" text-anchor=\"middle\" fill=\"var(--text)\" font-size=\"10.5\">Split 0 (本地块)</text><rect x=\"24\" y=\"92\" width=\"94\" height=\"24\" rx=\"4\" fill=\"var(--surface-subtle)\"/><text x=\"71\" y=\"108\" text-anchor=\"middle\" fill=\"var(--text)\" font-size=\"10.5\">Split 1 (本地块)</text><text x=\"71\" y=\"136\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10\" font-weight=\"660\">计算向数据移动</text><line x1=\"130\" y1=\"88\" x2=\"154\" y2=\"88\" stroke=\"var(--accent)\" stroke-width=\"1.8\" marker-end=\"url(#arr-mr)\"/><rect x=\"158\" y=\"26\" width=\"136\" height=\"124\" rx=\"8\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\"/><text x=\"226\" y=\"48\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"11.8\" font-weight=\"700\">2. Map 并行映射</text><text x=\"226\" y=\"74\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.8\" font-weight=\"650\">k1, v1 → list(k2, v2)</text><rect x=\"172\" y=\"90\" width=\"108\" height=\"44\" rx=\"6\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"226\" y=\"109\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.4\" font-weight=\"660\">可选 Combiner</text><text x=\"226\" y=\"125\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"9.8\">Map端本地预聚合省带宽</text><line x1=\"294\" y1=\"88\" x2=\"318\" y2=\"88\" stroke=\"var(--accent)\" stroke-width=\"1.8\" marker-end=\"url(#arr-mr)\"/><rect x=\"322\" y=\"26\" width=\"156\" height=\"124\" rx=\"8\" fill=\"var(--warning-soft)\" stroke=\"var(--mv-c2)\"/><text x=\"400\" y=\"48\" text-anchor=\"middle\" fill=\"var(--mv-c2)\" font-size=\"11.8\" font-weight=\"700\">3. Shuffle 洗牌阶段</text><text x=\"400\" y=\"74\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.6\" font-weight=\"650\">Partition 分区路由</text><text x=\"400\" y=\"96\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.6\" font-weight=\"650\">Sort 按键排序归并</text><text x=\"400\" y=\"122\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\">相同 k2 聚为 (k2, list(v2))</text><line x1=\"478\" y1=\"88\" x2=\"502\" y2=\"88\" stroke=\"var(--accent)\" stroke-width=\"1.8\" marker-end=\"url(#arr-mr)\"/><rect x=\"506\" y=\"26\" width=\"162\" height=\"124\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"587\" y=\"48\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"11.8\" font-weight=\"700\">4. Reduce 归约输出</text><text x=\"587\" y=\"76\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.8\" font-weight=\"660\">(k2, list(v2)) → (k3, v3)</text><text x=\"587\" y=\"104\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.2\">按键汇总写回分布式存储</text><text x=\"587\" y=\"128\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10\" font-weight=\"660\">Spark 改用内存 DAG 提速</text></svg></div><p>在实时计算路径中，流处理引擎（如 Flink）持续消费无界事件流，依靠<strong>事件时间（Event Time）＋水位线（Watermark）</strong>处理网络乱序迟到事件，依靠<strong>分布式异步快照（Checkpoint）＋端到端幂等／两阶段写出</strong>保障状态故障恢复后的精确一次（Exactly-once）计算口径。</p>"
     }
   ],
   "mindmap": [
     {
-      "label": "云计算特征、分类与实施",
+      "label": "云计算架构、服务模式与云数据库",
       "target": "cloud-computing",
-      "highlight": true,
       "children": [
         {
-          "label": "IaaS、PaaS 和 SaaS 的控制边界不同。使用托管服务仍要管理自身数据和访问权限。",
-          "target": "cloud-computing"
+          "label": "NIST 五大特征与四类部署",
+          "target": "cloud-computing",
+          "children": [
+            {
+              "label": "五大本质特征：按需自助服务、广泛网络访问、资源池化（多租户）、快速弹性伸缩、可计量服务｜虚拟化只是底层支撑技术之一",
+              "target": "cloud-computing",
+              "highlight": true
+            },
+            {
+              "label": "四种部署模式：公有云（弹性低成本）、私有云（专享高可控）、社区／行业云（同业合规共享）、混合云（核心留私＋波峰上公）",
+              "target": "cloud-computing",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "label": "三层责任共担与 DBaaS 云数据库",
+          "target": "cloud-computing",
+          "children": [
+            {
+              "label": "IaaS / PaaS / SaaS 边界：IaaS 管至虚拟化硬件、PaaS（含托管 RDS）管至数据库运行引擎、SaaS 管至应用软件｜客户始终负责自身数据与权限",
+              "target": "cloud-computing",
+              "highlight": true
+            },
+            {
+              "label": "云数据库（DBaaS）演进：支持一主多只读代理分流、存算分离秒级扩缩容、自动日志备份与时间点恢复（PITR）",
+              "target": "cloud-computing"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "大数据特征、处理技术与应用",
+      "label": "大数据 5V、分布式存储与批流引擎",
       "target": "big-data-processing",
-      "highlight": true,
       "children": [
         {
-          "label": "批处理面向有界数据，流处理持续处理事件。两种路径都要定义去重和异常处理。",
-          "target": "big-data-processing"
+          "label": "5V 特征与 HDFS／列式存储",
+          "target": "big-data-processing",
+          "children": [
+            {
+              "label": "大数据 5V 特征：Volume（海量）、Velocity（高速）、Variety（多模态）、Value（价值密度低而非总价值低）、Veracity（真实性）",
+              "target": "big-data-processing",
+              "highlight": true
+            },
+            {
+              "label": "HDFS 与 Parquet 列存：NameNode 管元数据、DataNode 存多副本大块｜列式存储实现查询列裁剪省 I/O 与高倍压缩",
+              "target": "big-data-processing"
+            }
+          ]
+        },
+        {
+          "label": "MapReduce 批处理与实时流计算",
+          "target": "big-data-processing",
+          "children": [
+            {
+              "label": "MapReduce 核心链路：计算向数据移动｜分片输入 → Map 映射（可选 Combiner 预聚合）→ Shuffle 分区排序 → Reduce 按键归约",
+              "target": "big-data-processing",
+              "highlight": true
+            },
+            {
+              "label": "批处理 vs 流处理：批处理面向有界历史集高吞吐重算（Spark 内存 DAG 提速）｜流处理面向无界实时流，靠事件时间、水位线与检查点保准确",
+              "target": "big-data-processing",
+              "highlight": true
+            }
+          ]
         }
       ]
     }

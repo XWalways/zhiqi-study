@@ -408,6 +408,17 @@
    const code=$('code', pre);
    const langMatch=(code?.className||'').match(/language-([\w-]+)/);
    const lang=langMatch?langMatch[1].toUpperCase():'CODE';
+   if(code&&!code.children.length&&/^(SQL|C)$/.test(lang)){
+    const raw=code.textContent||'',frag=document.createDocumentFragment();
+    const commentRe=lang==='SQL'?/(--[^\n]*|\/\*[\s\S]*?\*\/)/g:/(\/\/[^\n]*|\/\*[\s\S]*?\*\/|--[^\n]*)/g;
+    let last=0,m;
+    while((m=commentRe.exec(raw))!==null){
+     if(m.index>last)frag.append(document.createTextNode(raw.slice(last,m.index)));
+     frag.append(el('span','code-comment',m[0]));
+     last=commentRe.lastIndex;
+    }
+    if(last>0){if(last<raw.length)frag.append(document.createTextNode(raw.slice(last)));code.replaceChildren(frag);}
+   }
    const wrap=el('div','code-block-wrap');
    const head=el('div','code-block-head');
    const copyBtn=button('复制代码','code-copy-btn',()=>{
@@ -759,7 +770,8 @@
    wrap.append(el('p','','本章学习记录保存在当前浏览器，也可导出/导入「全站学习记录」跨设备迁移。'));
    const stats=el('div','record-stats'), answered=Object.values(state.answers), correct=answered.filter(x=>x.correct).length;
    const scoredCount=C.questions.filter(window.StudyQuiz.isScored).length;
-   for(const [value,label] of [[state.reading.seen.length+'/'+C.lessons.sections.length,'本章已读'],[answered.length+'/'+scoredCount,'本章已答'],[correct,'最近答对']]) {
+   const answeredLabel=scoredCount?`${answered.length}/${scoredCount}`:'—';
+   for(const [value,label] of [[state.reading.seen.length+'/'+C.lessons.sections.length,'本章已读'],[answeredLabel,'本章已答'],[scoredCount?correct:'—','最近答对']]) {
     const item=el('div');
     item.append(el('strong','',value),el('small','',label));
     stats.append(item);
@@ -863,7 +875,8 @@
    : `<a href="${rootPrefix}index.html">总览</a><span>/</span><a href="${rootPrefix}${course.route}/index.html">${course.title}</a><span>/</span><span>第 ${chapter.number} 章</span>`;
   $('#chapter-title').textContent=chapter.title;
   $('#chapter-description').textContent=C.lessons.subtitle;
-  $('.chapter-exercise-count').textContent=`${C.questions.length} 道练习`;
+  $('.chapter-exercise-count').textContent=C.questions.length?`${C.questions.length} 道练习`:'综合案例精讲';
+  if(!C.questions.length){const nextStep=$('.next-step');if(nextStep)nextStep.hidden=true;}
   $('#continue-reading').addEventListener('click',()=>jumpConcept(state.reading.lastConcept));
   window.addEventListener('scroll',()=>{if(!readingTracking||view!=='learn')return;readingChanged=true;clearTimeout(readingTimer);readingTimer=setTimeout(saveReadingPosition,160);},{passive:true});
   window.addEventListener('pagehide',saveReadingPosition);

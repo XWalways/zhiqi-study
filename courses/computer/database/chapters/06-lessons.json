@@ -1,86 +1,174 @@
 {
   "title": "事务管理",
-  "subtitle": "判断事务隔离、并发可串行性、故障恢复以及数据访问约束。",
+  "subtitle": "吃透事务五状态与 ACID 特性、四大并发异常时序图、S/X 封锁与三级封锁协议、两段锁协议（2PL）、SQL 四大隔离级别、死锁处理及检查点日志恢复。",
   "sections": [
     {
       "id": "transaction-acid",
       "title": "事务、ACID 与状态",
-      "summary": "理解提交边界和原子性、一致性、隔离性、持久性的分工。",
-      "keyTakeaway": "提交前的操作以事务为单位撤回，已确认的提交按系统持久化保证恢复。",
-      "example": "转账将转出和转入放在同一个事务，余额校验失败时统一回滚。",
-      "pitfall": "一致性依赖业务规则及约束正确。仅有数据库事务无法自动补足应用规则。",
-      "bodyHtml": "<h4>事务、ACID 与状态</h4><p>事务可经历活动、部分提交、提交、失败和中止。原子性保证要么全部发生要么全部撤销，一致性要求状态遵循约束，隔离性规定并发结果允许如何观察，持久性保证提交结果在约定故障范围内保有。应用在需要的业务边界显式开始、提交或回滚。</p>"
+      "summary": "掌握事务作为原子逻辑工作单元的定义、TCL 事务控制带注释代码、五状态生命周期图解与 ACID 四大特性底层保障。",
+      "keyTakeaway": "事务要么全做要么全不做：原子性靠 Undo 日志，持久性靠 WAL Redo 日志，隔离性靠封锁／MVCC，一致性靠完整性约束与 AID 三性共同支撑。",
+      "example": "A 向 B 转账 500 元包含“查余额 → A 减 500 → B 加 500”多步操作，必须包裹在同一事务中，中途任一步失败立即 ROLLBACK。",
+      "pitfall": "在默认自动提交（AUTOCOMMIT = 1）模式下，每一条单独执行的 DML 语句都会被自动当作一个独立事务立即提交；多步原子业务必须显式开启事务！",
+      "bodyHtml": "<h4>一、事务五状态转换图解与显式 TCL 事务语法</h4><p><strong>事务（Transaction）</strong>是用户定义的一个数据库操作序列，这些操作<strong>要么全做，要么全不做</strong>，是恢复和并发控制的基本单位（注意：一个应用程序可包含多个事务）。</p><div class=\"scan-diagram\"><svg viewBox=\"0 0 680 156\" role=\"img\" aria-label=\"数据库事务活动、部分提交、提交、失败与中止五状态转换图\"><defs><marker id=\"arr-ts\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--accent)\"/></marker><marker id=\"arr-te\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--error)\"/></marker></defs><rect x=\"24\" y=\"56\" width=\"120\" height=\"44\" rx=\"8\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"84\" y=\"83\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12\" font-weight=\"700\">活动 Active</text><line x1=\"144\" y1=\"68\" x2=\"234\" y2=\"40\" stroke=\"var(--accent)\" stroke-width=\"1.8\" marker-end=\"url(#arr-ts)\"/><text x=\"184\" y=\"44\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.2\" font-weight=\"660\">最后语句执行完</text><rect x=\"240\" y=\"16\" width=\"164\" height=\"42\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\" stroke-width=\"1.5\"/><text x=\"322\" y=\"42\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11.8\" font-weight=\"700\">部分提交 Partially</text><line x1=\"404\" y1=\"37\" x2=\"498\" y2=\"37\" stroke=\"var(--accent)\" stroke-width=\"2\" marker-end=\"url(#arr-ts)\"/><text x=\"451\" y=\"28\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.2\" font-weight=\"700\">日志刷盘完成</text><rect x=\"504\" y=\"16\" width=\"150\" height=\"42\" rx=\"8\" fill=\"var(--accent)\"/><text x=\"579\" y=\"42\" text-anchor=\"middle\" fill=\"var(--accent-on)\" font-size=\"12\" font-weight=\"700\">提交 Committed</text><line x1=\"144\" y1=\"90\" x2=\"234\" y2=\"116\" stroke=\"var(--error)\" stroke-width=\"1.8\" marker-end=\"url(#arr-te)\"/><line x1=\"322\" y1=\"58\" x2=\"322\" y2=\"94\" stroke=\"var(--error)\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\" marker-end=\"url(#arr-te)\"/><text x=\"368\" y=\"80\" fill=\"var(--error)\" font-size=\"10\">刷盘异常/校验失败</text><rect x=\"240\" y=\"98\" width=\"164\" height=\"42\" rx=\"8\" fill=\"var(--error-soft)\" stroke=\"var(--error)\" stroke-width=\"1.5\"/><text x=\"322\" y=\"124\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"12\" font-weight=\"700\">失败 Failed</text><line x1=\"404\" y1=\"119\" x2=\"498\" y2=\"119\" stroke=\"var(--error)\" stroke-width=\"2\" marker-end=\"url(#arr-te)\"/><text x=\"451\" y=\"110\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"10.2\" font-weight=\"700\">Undo 回滚释放锁</text><rect x=\"504\" y=\"98\" width=\"150\" height=\"42\" rx=\"8\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><text x=\"579\" y=\"124\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12\" font-weight=\"700\">中止 Aborted</text></svg></div><h4>二、ACID 四大特性与破坏因素对照表</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">ACID 特性</th><th scope=\"col\">严格含义</th><th scope=\"col\">DBMS 底层保障机制与潜在破坏因素</th></tr></thead><tbody><tr><td><strong>原子性（Atomicity）</strong></td><td>事务包含的操作要么全部完成，要么全部不做（不可分割）</td><td>由<strong>恢复管理子系统（Undo 日志回滚）</strong>保障；可被事务内部异常或系统崩溃打断</td></tr><tr><td><strong>一致性（Consistency）</strong></td><td>事务执行使数据库从一个一致性状态变到另一个一致性状态（如转账前后总金额守恒）</td><td>由<strong>应用正确性 + 完整性约束 + 原子性／隔离性</strong>共同达成；并发干扰或故障未回滚均会破坏一致性</td></tr><tr><td><strong>隔离性（Isolation）</strong></td><td>一个事务的执行不能被并发的其他事务干扰，未提交中间结果对外部透明</td><td>由<strong>并发控制子系统（S/X 封锁协议、两段锁、时间戳或 MVCC）</strong>保障</td></tr><tr><td><strong>持久性（Durability）</strong></td><td>事务一旦成功 <code>COMMIT</code>，它对数据库的改变就是永久性的，后续软硬件故障也不丢失</td><td>由<strong>恢复管理子系统（WAL 预写 Redo 重做日志 + 后备转储恢复）</strong>保障</td></tr></tbody></table><pre><code class=\"language-sql\">-- 【带保存点（SAVEPOINT）的标准 SQL 事务控制示例】\nSTART TRANSACTION;                              -- 显式开启事务（SQL 标准亦写 BEGIN TRANSACTION）\nUPDATE account SET balance = balance - 1000 WHERE id = 101; -- 主操作：扣减账户 101 余额\nUPDATE account SET balance = balance + 1000 WHERE id = 202; -- 主操作：增加账户 202 余额\nSAVEPOINT sp_after_transfer;                    -- 设置事务内部保存点，记录当前中间进度\n\nINSERT INTO coupon_grant (user_id, amount) VALUES (101, 10); -- 附加赠券操作\n-- 若赠券配额不足失败，可仅回滚到保存点而不影响前面已完成的转账主逻辑：\nROLLBACK TO SAVEPOINT sp_after_transfer;        -- 局部回滚至保存点（事务本身仍处于活动状态！）\n\nCOMMIT;                                         -- 全部确认无误，刷写提交日志并释放事务锁（若整体失败则执行 ROLLBACK;）</code></pre>"
     },
     {
       "id": "concurrency-control",
-      "title": "并发异常、可串行性与封锁",
-      "summary": "通过执行历史判断冲突、隔离级别、死锁和锁协议。",
-      "keyTakeaway": "同数据项且至少一方写入才有冲突。先后图有环说明调度不是冲突可串行的。",
-      "example": "T1 先写 A、T2 后读 A 形成 T1→T2；反向边同时出现时形成环。",
-      "pitfall": "两段锁保证冲突可串行性，仍可能死锁。快照隔离与可串行也有区别。",
-      "bodyHtml": "<h4>并发异常、可串行性与封锁</h4><p>丢失更新是后写覆盖先写，脏读读到了尚未提交的数据，不可重复读是同一行重复读取结果变了，幻读是同一谓词对应的行集变了。先后图连接冲突操作中先出现的事务到后出现的事务，无环时可拓扑排序。</p><p>共享锁间可兼容，排他锁与其他锁冲突。两段锁先增长后收缩，严格两段锁把排他锁保持到事务结束。多粒度封锁利用 IS、IX、SIX 说明后代节点的加锁意图。死锁可用等待图检测，并回滚选定事务。</p><p>MVCC 通过版本和快照安排可见性，减少部分读写冲突。快照隔离下两个事务可以依据同一旧快照修改不同记录，引发写偏斜。应用需要检查不变量和所选隔离级别。</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">现象</th><th scope=\"col\">判断线索</th></tr></thead><tbody><tr><td>脏读</td><td>读到另一个事务未提交的写入</td></tr><tr><td>不可重复读</td><td>同一行重复读到不同已提交值</td></tr><tr><td>幻读</td><td>同一查询条件返回的记录集合变化</td></tr><tr><td>写偏斜</td><td>分别修改不同行，合起来破坏约束</td></tr></tbody></table>"
+      "title": "并发四大问题、隔离级别、封锁与两段锁协议",
+      "summary": "逐一图解脏读、不可重复读、幻读、丢失更新四大并发异常，完整掌握 SQL 四级隔离矩阵、S/X 锁与三级封锁协议、冲突可串行化前驱图、两段锁协议（2PL）、多粒度意向锁及死锁处理。",
+      "keyTakeaway": "四大并发异常是脏读（未提交读）、不可重复读（同行改值）、幻读（范围增删行）与丢失更新（后写覆先写）；三级封锁协议递进解决上述异常，遵守两段锁协议（2PL：扩展只加不放、收缩只放不加）是可串行化的充分条件！",
+      "example": "T1 对数据 A 加 X 锁写完立即解锁，随后又去申请数据 B 的 X 锁——由于在释放锁之后又申请新锁，违反了两段锁协议，可能产生不可串行化调度。",
+      "pitfall": "① 两段锁协议（2PL）保证冲突可串行化，但“不能避免死锁”！② 一次封锁法要求事务开始前一次性锁住全部所需数据，虽遵守 2PL 且防死锁，但并发度低。③ 区分不可重复读（UPDATE 修改已有行的值）与幻读（INSERT/DELETE 改变了范围查询的行数）。",
+      "bodyHtml": "<h4>一、事务并发操作带来的四大核心问题（定义 + 逐个时序图解）</h4><p>当多个事务并发交叉存取相同数据时，若不加并发控制，会产生以下<strong>四类典型数据不一致异常</strong>：</p><div class=\"scan-list\"><article class=\"scan-card is-featured\"><div class=\"scan-card-head\"><h5>1. 脏读（Dirty Read）—— 读到别的事务“未提交”的数据</h5><span class=\"scan-flag\">W₁(A) → R₂(A) → Rollback₁</span></div><p>事务 T1 修改了某行数据但<strong>尚未提交</strong>，事务 T2 此时读取了这笔修改后的新值；随后 T1 因故执行 <code>ROLLBACK</code> 撤销修改，导致 T2 读到的是数据库中根本不曾正式存在过的<strong>“脏”数据</strong>。</p><div class=\"scan-diagram\"><svg viewBox=\"0 0 660 112\" role=\"img\" aria-label=\"脏读Dirty Read并发时序图\"><rect x=\"12\" y=\"12\" width=\"196\" height=\"38\" rx=\"7\" fill=\"var(--warning-soft)\" stroke=\"var(--mv-c2)\"/><text x=\"110\" y=\"30\" text-anchor=\"middle\" fill=\"var(--mv-c2)\" font-size=\"11.2\" font-weight=\"700\">① T1: UPDATE A=200 (原100)</text><text x=\"110\" y=\"44\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"9.8\">尚未 COMMIT</text><rect x=\"232\" y=\"54\" width=\"196\" height=\"44\" rx=\"7\" fill=\"var(--error-soft)\" stroke=\"var(--error)\" stroke-width=\"1.6\"/><text x=\"330\" y=\"74\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"11.3\" font-weight=\"700\">② T2: SELECT A → 读到 200!</text><text x=\"330\" y=\"90\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"10\">读入未提交脏值</text><rect x=\"452\" y=\"12\" width=\"196\" height=\"38\" rx=\"7\" fill=\"var(--surface-subtle)\" stroke=\"var(--error)\"/><text x=\"550\" y=\"30\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"11.2\" font-weight=\"700\">③ T1: ROLLBACK 回滚</text><text x=\"550\" y=\"44\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"9.8\">A 恢复为 100，T2 决策出错</text></svg></div></article><article class=\"scan-card\"><div class=\"scan-card-head\"><h5>2. 不可重复读（Non-Repeatable Read）—— 同一事务两次读同一行，值不一样</h5><span class=\"scan-flag\">R₁(A) → W₂(A) Commit₂ → R₁(A)</span></div><p>事务 T1 按主键读取某一行记录后，事务 T2 <strong>修改（<code>UPDATE</code>）了该行并成功提交</strong>；当 T1 在同一事务内再次读取<strong>同一行</strong>时，读到了与第一次不一样的值。</p><div class=\"scan-diagram\"><svg viewBox=\"0 0 660 112\" role=\"img\" aria-label=\"不可重复读Non-Repeatable Read并发时序图\"><rect x=\"12\" y=\"12\" width=\"196\" height=\"38\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\"/><text x=\"110\" y=\"35\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11.2\" font-weight=\"680\">① T1: 第1次读 id=1 得 100</text><rect x=\"232\" y=\"54\" width=\"196\" height=\"44\" rx=\"7\" fill=\"var(--warning-soft)\" stroke=\"var(--mv-c2)\"/><text x=\"330\" y=\"73\" text-anchor=\"middle\" fill=\"var(--mv-c2)\" font-size=\"11.2\" font-weight=\"700\">② T2: UPDATE id=1 改 200</text><text x=\"330\" y=\"89\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10\">执行 COMMIT 提交生效</text><rect x=\"452\" y=\"12\" width=\"196\" height=\"38\" rx=\"7\" fill=\"var(--error-soft)\" stroke=\"var(--error)\" stroke-width=\"1.6\"/><text x=\"550\" y=\"35\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"11.2\" font-weight=\"700\">③ T1: 重读 id=1 变成 200!</text></svg></div></article><article class=\"scan-card\"><div class=\"scan-card-head\"><h5>3. 幻读（Phantom Read）—— 同一事务范围查询，行数变了</h5><span class=\"scan-flag\">Range₁ → Insert/Delete₂ Commit₂ → Range₁</span></div><p>事务 T1 按某个 <code>WHERE</code> 范围条件读取一批记录后，事务 T2 <strong>插入（<code>INSERT</code>）了满足该条件的新行或删除（<code>DELETE</code>）了原有行并提交</strong>；T1 再次按相同条件范围查询时，发现凭空多出或少了几条“幻影行”。</p><div class=\"scan-diagram\"><svg viewBox=\"0 0 660 112\" role=\"img\" aria-label=\"幻读Phantom Read并发时序图\"><rect x=\"12\" y=\"12\" width=\"196\" height=\"38\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\"/><text x=\"110\" y=\"35\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"680\">① T1: 查 dept='CS' 共 5 行</text><rect x=\"232\" y=\"54\" width=\"196\" height=\"44\" rx=\"7\" fill=\"var(--warning-soft)\" stroke=\"var(--mv-c2)\"/><text x=\"330\" y=\"73\" text-anchor=\"middle\" fill=\"var(--mv-c2)\" font-size=\"11\" font-weight=\"700\">② T2: INSERT 新生(dept='CS')</text><text x=\"330\" y=\"89\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10\">或 DELETE 旧行并 COMMIT</text><rect x=\"452\" y=\"12\" width=\"196\" height=\"38\" rx=\"7\" fill=\"var(--error-soft)\" stroke=\"var(--error)\" stroke-width=\"1.6\"/><text x=\"550\" y=\"35\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"11\" font-weight=\"700\">③ T1: 重查变成 6 行（幻影）!</text></svg></div></article><article class=\"scan-card\"><div class=\"scan-card-head\"><h5>4. 丢失更新（Lost Update / 丢失修改）—— 后提交覆盖先提交，更新丢了</h5><span class=\"scan-flag\">R₁(A) → R₂(A) → W₁(A) → W₂(A)</span></div><p>两个事务 T1 和 T2 同时读入同一行数据（如余票 10 张）各自扣减计算，T1 先写回 9 张，紧接着 T2 也基于旧值 10 写回 9 张——<strong>后提交的写入直接覆盖了先提交的修改</strong>，导致 T1 的扣减更新彻底丢失！</p><div class=\"scan-diagram\"><svg viewBox=\"0 0 660 112\" role=\"img\" aria-label=\"丢失更新Lost Update并发时序图\"><rect x=\"12\" y=\"12\" width=\"146\" height=\"38\" rx=\"7\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"85\" y=\"35\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.8\" font-weight=\"660\">① T1 读余票 A=10</text><rect x=\"170\" y=\"54\" width=\"146\" height=\"38\" rx=\"7\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"243\" y=\"77\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.8\" font-weight=\"660\">② T2 也读旧值 A=10</text><rect x=\"328\" y=\"12\" width=\"146\" height=\"38\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\"/><text x=\"401\" y=\"35\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.8\" font-weight=\"680\">③ T1 写回 A=10-1=9</text><rect x=\"486\" y=\"54\" width=\"162\" height=\"42\" rx=\"7\" fill=\"var(--error-soft)\" stroke=\"var(--error)\" stroke-width=\"1.6\"/><text x=\"567\" y=\"73\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"10.8\" font-weight=\"700\">④ T2 写回 A=10-1=9!</text><text x=\"567\" y=\"89\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"9.8\">覆盖了 T1 更新，少扣 1 张</text></svg></div></article></div><h4>二、基本封锁（X 锁与 S 锁）相容矩阵与三级封锁协议</h4><p><strong>封锁（Locking）</strong>是实现并发控制最核心的技术：<strong>排他锁（Exclusive Lock，简称 <code>X</code> 锁／写锁）</strong>只允许加锁事务自身读写数据，禁止任何其他事务再加任何锁；<strong>共享锁（Shared Lock，简称 <code>S</code> 锁／读锁）</strong>允许加锁事务读数据但不能修改，其他事务仍可继续加 <code>S</code> 锁而不能加 <code>X</code> 锁（<strong>相容矩阵：仅 <code>S-S</code> 相容，<code>S-X</code>、<code>X-S</code>、<code>X-X</code> 全冲突互斥！</strong>）。</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">封锁协议级别</th><th scope=\"col\">加锁与解锁规则（何时加、保持到何时）</th><th scope=\"col\">解决的并发问题</th><th scope=\"col\">仍残留的问题</th></tr></thead><tbody><tr><td><strong>一级封锁协议</strong></td><td>事务在<strong>修改数据 R 之前必须先加 <code>X</code> 锁，直到事务结束（Commit/Rollback）才释放</strong>；纯读不加锁</td><td>消除<strong>丢失更新</strong>（保证可恢复）</td><td>仍会发生脏读、不可重复读、幻读</td></tr><tr><td><strong>二级封锁协议</strong></td><td>在一级基础上，事务在<strong>读取数据 R 之前必须先加 <code>S</code> 锁，读完后即可立即释放 <code>S</code> 锁</strong></td><td>消除丢失更新 + <strong>脏读</strong></td><td>因读完即放 S 锁，仍会发生不可重复读与幻读</td></tr><tr><td><strong>三级封锁协议</strong></td><td>在一级基础上，事务在<strong>读取数据 R 之前必须先加 <code>S</code> 锁，且一直保持到事务结束才释放</strong></td><td>消除丢失更新 + 脏读 + <strong>不可重复读</strong></td><td>对新插入行无表／范围锁时仍可能幻读</td></tr></tbody></table><h4>三、SQL 标准四大事务隔离级别完整矩阵（高频必背表）</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">SQL 标准隔离级别</th><th scope=\"col\">脏读（Dirty Read）</th><th scope=\"col\">不可重复读（Non-Repeatable）</th><th scope=\"col\">幻读（Phantom Read）</th><th scope=\"col\">并发度与典型实现机制</th></tr></thead><tbody><tr><td><code>READ UNCOMMITTED</code>（读未提交）</td><td><strong>可能发生（×）</strong></td><td><strong>可能发生（×）</strong></td><td><strong>可能发生（×）</strong></td><td>并发最高、隔离最低；读完全不加锁也不看快照</td></tr><tr><td><code>READ COMMITTED</code>（读已提交）</td><td><strong>已消除（✓）</strong></td><td><strong>可能发生（×）</strong></td><td><strong>可能发生（×）</strong></td><td>Oracle / PostgreSQL 默认级别；二级封锁或<strong>语句级 MVCC 快照</strong></td></tr><tr><td><code>REPEATABLE READ</code>（可重复读）</td><td><strong>已消除（✓）</strong></td><td><strong>已消除（✓）</strong></td><td>标准允许发生（×）</td><td>MySQL InnoDB 默认级别；三级封锁或<strong>事务级 MVCC 快照</strong>（InnoDB 当前读配 Next-Key 间隙锁一并防幻读）</td></tr><tr><td><code>SERIALIZABLE</code>（可串行化）</td><td><strong>已消除（✓）</strong></td><td><strong>已消除（✓）</strong></td><td><strong>已消除（✓）</strong></td><td>最高隔离级别；严格两段锁＋谓词／范围锁或可串行化快照隔离（SSI）</td></tr></tbody></table><pre><code class=\"language-sql\">-- 【设置事务隔离级别并加锁防丢失更新的标准 SQL 示例】\nSET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ; -- 将当前会话隔离级别设为“可重复读”\n\nSTART TRANSACTION;\n-- 使用 SELECT ... FOR UPDATE 显式对目标行加排他锁（X 锁），彻底杜绝高并发扣库存时的“丢失更新”！\nSELECT stock INTO @cur_stock FROM product WHERE id = 801 FOR UPDATE;\nUPDATE product SET stock = stock - 1 WHERE id = 801 AND stock &gt;= 1;\nCOMMIT;</code></pre><h4>四、冲突可串行化判据、两段锁协议（2PL）、多粒度意向锁与死锁</h4><p>多个事务并发执行的正确性准则是<strong>可串行化（Serializability）</strong>——当且仅当某并发调度的结果与按某一次序串行执行这些事务的结果完全相同时才是正确的。不同事务对<strong>同一数据项</strong>的两个操作只要<strong>至少有一个是写（<code>W</code>）</strong>（即 <code>Rᵢ-Wⱼ</code>、<code>Wᵢ-Rⱼ</code>、<code>Wᵢ-Wⱼ</code>）便构成<strong>冲突操作</strong>，不可交换次序。据此画出以事务为顶点的<strong>前驱图（优先图，Precedence Graph）</strong>：<strong>前驱图无环 ⇔ 该调度是冲突可串行化调度</strong>！</p><div class=\"scan-diagram\"><svg viewBox=\"0 0 680 202\" role=\"img\" aria-label=\"两段锁协议2PL扩展阶段与收缩阶段折线图及多粒度封锁树意向锁结构图\"><rect x=\"12\" y=\"10\" width=\"336\" height=\"182\" rx=\"9\" fill=\"var(--surface)\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"180\" y=\"31\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12.3\" font-weight=\"700\">两段锁协议（2PL）：锁持有数量随时间变化</text><line x1=\"38\" y1=\"152\" x2=\"328\" y2=\"152\" stroke=\"var(--control-line)\" stroke-width=\"1.5\"/><line x1=\"38\" y1=\"46\" x2=\"38\" y2=\"152\" stroke=\"var(--control-line)\" stroke-width=\"1.5\"/><line x1=\"184\" y1=\"46\" x2=\"184\" y2=\"152\" stroke=\"var(--mv-c2)\" stroke-width=\"1.5\" stroke-dasharray=\"4 3\"/><polyline points=\"38,152 84,116 132,82 184,58 232,96 278,132 312,152\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"2.6\"/><polyline points=\"184,58 296,58 296,152\" fill=\"none\" stroke=\"var(--mv-c2)\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><text x=\"110\" y=\"70\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"11\" font-weight=\"700\">① 扩展阶段 Growing</text><text x=\"110\" y=\"142\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\">只加锁 LOCK，绝不解锁</text><text x=\"254\" y=\"118\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11\" font-weight=\"700\">② 收缩阶段 Shrinking</text><text x=\"254\" y=\"142\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\">只解锁，禁再加新锁!</text><text x=\"258\" y=\"52\" text-anchor=\"middle\" fill=\"var(--mv-c2)\" font-size=\"10\" font-weight=\"700\">虚线：严格2PL持锁至Commit</text><text x=\"180\" y=\"176\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.5\" font-weight=\"660\">若全体事务遵守 2PL ⇒ 调度必可串行化（充分条件，但仍可能死锁！）</text><rect x=\"360\" y=\"10\" width=\"308\" height=\"182\" rx=\"9\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><text x=\"514\" y=\"31\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"12.3\" font-weight=\"700\">多粒度封锁树与三种意向锁（IS / IX / SIX）</text><rect x=\"454\" y=\"44\" width=\"120\" height=\"24\" rx=\"5\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\"/><text x=\"514\" y=\"60\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.8\" font-weight=\"700\">数据库级（加 IX）</text><line x1=\"514\" y1=\"68\" x2=\"514\" y2=\"80\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/><rect x=\"454\" y=\"80\" width=\"120\" height=\"24\" rx=\"5\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\"/><text x=\"514\" y=\"96\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.8\" font-weight=\"700\">关系表级（加 IX）</text><line x1=\"514\" y1=\"104\" x2=\"514\" y2=\"116\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/><rect x=\"454\" y=\"116\" width=\"120\" height=\"24\" rx=\"5\" fill=\"var(--warning-soft)\" stroke=\"var(--mv-c2)\"/><text x=\"514\" y=\"132\" text-anchor=\"middle\" fill=\"var(--mv-c2)\" font-size=\"10.8\" font-weight=\"700\">元组行级（加 X 锁）</text><text x=\"514\" y=\"158\" text-anchor=\"middle\" fill=\"var(--text)\" font-size=\"10.4\">加锁自上而下，解锁自下而上；SIX = S + IX（扫全表改少行）</text><text x=\"514\" y=\"176\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.2\">相容速记：IS 与 IS/IX/S/SIX 相容；IX 仅与 IS/IX 相容</text></svg></div><ul><li><strong>两段锁协议（2PL）核心结论</strong>：① <strong>扩展阶段</strong>可申请获得任何类型锁，但<strong>不能释放任何锁</strong>；② <strong>收缩阶段</strong>可释放已持有的锁，但<strong>一旦释放第一把锁，便不能再申请任何新锁</strong>！注意区分：<strong>一次封锁法</strong>（开始前一次锁齐全部数据）必遵守 2PL 且无死锁；而遵守 2PL 的事务不一定采用一次封锁法，因此<strong>遵守 2PL 仍可能发生死锁</strong>。</li><li><strong>死锁的预防与诊断解除</strong>：<strong>预防死锁</strong>采用一次封锁法或顺序封锁法；<strong>诊断与解除</strong>常用超时法或<strong>事务等待图法（Wait-for Graph）</strong>——若 <code>T₁</code> 等待 <code>T₂</code> 则画有向边 <code>T₁ → T₂</code>，图中出现<strong>回路（有向环）即发生死锁</strong>，系统挑选处理代价最小的事务将其撤销回滚，释放其全部锁以打破环路。</li></ul>"
     },
     {
       "id": "database-recovery",
       "title": "日志、备份与恢复",
-      "summary": "按故障类型选择回滚、崩溃恢复、介质恢复和时间点恢复。",
-      "keyTakeaway": "WAL 要求对应日志先于数据页持久化。恢复时辨认哪些数据需重做或撤销。",
-      "example": "恢复到误操作之前，先还原基准备份，再应用日志到指定时间点。",
-      "pitfall": "检查点可缩短恢复扫描范围，不能替代备份或完整日志链。",
-      "bodyHtml": "<h4>日志、备份与恢复</h4><p>事务故障通常回滚单事务，系统崩溃需要用持久化日志恢复，介质损坏要用备份和归档日志。日志记录更新所需的前后信息或重做信息，具体的撤销与重做取决于系统实现。</p><p>全量备份覆盖整个对象，差异备份记录自上次全量后变化，增量备份记录自指定前序备份后的变化。恢复时沿正确的备份与日志链处理，RPO 表示可接受的数据丢失范围，RTO 表示可接受的恢复耗时。</p>"
+      "summary": "掌握三类数据库故障恢复策略、静态／动态与海量／增量四象限数据转储、先写日志（WAL）原则及带检查点（Checkpoint）的五类事务 Redo/Undo 判定。",
+      "keyTakeaway": "登记日志必守两条铁律：按事务执行时间次序登记，且“先写日志文件、后写数据库数据页（WAL）”；带检查点恢复时，故障前已 Commit 者进 Redo 队列，未 Commit 者进 Undo 队列。",
+      "example": "如图 T1 在检查点前已提交（无需处理）；T2、T4 在检查点前或后启动且在崩溃前已提交（执行 REDO）；T3、T5 至崩溃时仍未提交（执行 UNDO）。",
+      "pitfall": "静态转储期间禁止任何更新事务，数据绝对一致但降低可用性；动态转储允许转储与用户事务并发执行，因此动态转储副本必须配合转储期间的日志文件才能把数据库恢复到一致状态！",
+      "bodyHtml": "<h4>一、四类故障与恢复方法 + 数据转储四象限对比</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">故障 / 转储概念</th><th scope=\"col\">核心特征</th><th scope=\"col\">标准恢复路径与注意点</th></tr></thead><tbody><tr><td><strong>事务内部故障</strong></td><td>非预期逻辑错误（溢出、死锁被撤销），仅波及当前事务</td><td>DBMS 自动反向扫描日志对该事务执行强行回滚（<strong><code>UNDO</code></strong>）</td></tr><tr><td><strong>系统故障（软故障）</strong></td><td>断电、OS 崩溃、DBMS 突停；<strong>内存缓冲区全丢，外存数据未坏</strong></td><td>重启时扫描日志：对故障前已提交事务正向重做（<strong><code>REDO</code></strong>），对未完成事务反向撤销（<strong><code>UNDO</code></strong>）</td></tr><tr><td><strong>介质故障（硬故障）</strong></td><td>磁盘物理损坏、磁头碰撞；<strong>外存数据库文件遭破坏</strong></td><td>① 装入离故障时刻最近的<strong>数据库转储后备副本</strong>（动态转储还须先加转储期日志）；② 重放此后的归档日志对已提交事务 <strong><code>REDO</code></strong></td></tr><tr><td><strong>静态转储 vs 动态转储</strong></td><td>静态：无运行事务时转储；动态：转储与并发更新同时进行</td><td>动态转储不中断在线业务，但<strong>必须额外把转储期间各事务的修改登记到日志文件</strong>才能合成一致快照</td></tr><tr><td><strong>海量转储 vs 增量转储</strong></td><td>海量（全量）：每次转储全部库；增量：只转储上次转储后更新过的数据</td><td>从恢复效率看海量转储更方便快捷；但库极大且事务繁忙时，增量转储更省时间与介质空间</td></tr></tbody></table><h4>二、必考经典大图：具有检查点（Checkpoint）的崩溃恢复五类事务判定</h4><p>为避免每次崩溃都从日志文件第一条记录重头扫描，DBMS 周期性建立<strong>检查点（Checkpoint，把此刻缓冲池脏页刷盘并在日志记录活跃事务清单）</strong>。系统在 <code>T_f</code> 时刻崩溃时，五类典型事务 <code>T1～T5</code> 的处置规则一目了然：</p><div class=\"scan-diagram\"><svg viewBox=\"0 0 680 214\" role=\"img\" aria-label=\"带检查点Checkpoint的数据库系统故障恢复T1至T5五类事务Redo与Undo判定时间轴图\"><rect x=\"12\" y=\"8\" width=\"656\" height=\"198\" rx=\"10\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><line x1=\"248\" y1=\"22\" x2=\"248\" y2=\"188\" stroke=\"var(--accent)\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><text x=\"248\" y=\"19\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"11\" font-weight=\"700\">T_c 检查点时刻 (脏页已落盘)</text><line x1=\"516\" y1=\"22\" x2=\"516\" y2=\"188\" stroke=\"var(--error)\" stroke-width=\"2.2\" stroke-dasharray=\"5 3\"/><text x=\"516\" y=\"19\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"11\" font-weight=\"700\">T_f 系统崩溃时刻!</text><line x1=\"46\" y1=\"48\" x2=\"196\" y2=\"48\" stroke=\"var(--control-line)\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"30\" y=\"52\" fill=\"var(--heading)\" font-size=\"11.5\" font-weight=\"700\">T1</text><text x=\"120\" y=\"40\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\">检查点前已 Commit</text><rect x=\"534\" y=\"34\" width=\"120\" height=\"24\" rx=\"5\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"594\" y=\"50\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10.5\" font-weight=\"660\">无需处理（已落盘）</text><line x1=\"86\" y1=\"80\" x2=\"396\" y2=\"80\" stroke=\"var(--accent)\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"30\" y=\"84\" fill=\"var(--heading)\" font-size=\"11.5\" font-weight=\"700\">T2</text><text x=\"334\" y=\"72\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10\" font-weight=\"660\">T_c 后、T_f 前 Commit</text><rect x=\"534\" y=\"66\" width=\"120\" height=\"24\" rx=\"5\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\"/><text x=\"594\" y=\"82\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.8\" font-weight=\"700\">执行 REDO（重做）</text><line x1=\"116\" y1=\"112\" x2=\"516\" y2=\"112\" stroke=\"var(--error)\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"30\" y=\"116\" fill=\"var(--heading)\" font-size=\"11.5\" font-weight=\"700\">T3</text><text x=\"380\" y=\"104\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"10\" font-weight=\"660\">跨检查点至崩溃仍未完成</text><rect x=\"534\" y=\"98\" width=\"120\" height=\"24\" rx=\"5\" fill=\"var(--error-soft)\" stroke=\"var(--error)\"/><text x=\"594\" y=\"114\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"10.8\" font-weight=\"700\">执行 UNDO（撤销）</text><line x1=\"292\" y1=\"144\" x2=\"462\" y2=\"144\" stroke=\"var(--accent)\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"30\" y=\"148\" fill=\"var(--heading)\" font-size=\"11.5\" font-weight=\"700\">T4</text><text x=\"377\" y=\"136\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10\" font-weight=\"660\">T_c 后启动、T_f 前已 Commit</text><rect x=\"534\" y=\"130\" width=\"120\" height=\"24\" rx=\"5\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\"/><text x=\"594\" y=\"146\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"10.8\" font-weight=\"700\">执行 REDO（重做）</text><line x1=\"330\" y1=\"176\" x2=\"516\" y2=\"176\" stroke=\"var(--error)\" stroke-width=\"4\" stroke-linecap=\"round\"/><text x=\"30\" y=\"180\" fill=\"var(--heading)\" font-size=\"11.5\" font-weight=\"700\">T5</text><text x=\"422\" y=\"168\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"10\" font-weight=\"660\">T_c 后启动、至崩溃未完成</text><rect x=\"534\" y=\"162\" width=\"120\" height=\"24\" rx=\"5\" fill=\"var(--error-soft)\" stroke=\"var(--error)\"/><text x=\"594\" y=\"178\" text-anchor=\"middle\" fill=\"var(--error)\" font-size=\"10.8\" font-weight=\"700\">执行 UNDO（撤销）</text></svg></div>"
     },
     {
       "id": "database-protection",
       "title": "数据库安全性与完整性",
-      "summary": "区分访问权限、审计和数据规则。",
-      "keyTakeaway": "身份认证验证操作者，授权规定其可做的事，完整性约束规定可写入的状态。",
-      "example": "报表账号只读视图，写入账号由主键、外键及范围约束限制写入状态。",
-      "pitfall": "权限充足不代表数据合法，数据完整也不代表对未授权用户保密。",
-      "bodyHtml": "<h4>数据库安全性与完整性</h4><p>数据库访问控制可使用角色、视图、对象权限和行策略。按任务授予最小权限，记录关键读写与管理操作。传输加密、存储加密和备份权限分别应对不同暴露面。数据库完整性通过主键、外键、值域约束和跨对象业务规则维护。</p>"
+      "summary": "系统掌握五层数据库安全性控制链、DAC 自主存取控制 vs MAC 强制存取控制密级规则，以及与数据库完整性机制的本质区分。",
+      "keyTakeaway": "安全性防范非法用户和越权操作，完整性防范不符合语义的错误数据；强制存取控制（MAC）遵循“仅当主体许可证级别 ≥ 客体密级可读，主体级别 ≤ 客体密级可写”。",
+      "example": "高密级主体（机密级）允许读公开级表（下读），但严禁把数据写入公开级表（禁止下写，防止把机密情报倒灌泄露给低密级用户）。",
+      "pitfall": "在 TCSEC / CC 安全标准中，只支持自主存取控制（DAC）最高只能达到 C1/C2 级；要达到 B1 安全标记保护级（对应我国等保三级及以上安全标记精神），必须引入强制存取控制（MAC）！",
+      "bodyHtml": "<div class=\"scan-diagram\"><svg viewBox=\"0 0 680 132\" role=\"img\" aria-label=\"数据库安全性控制五道防线：用户身份鉴别、存取控制DAC与MAC、视图、审计与数据加密流程图\"><defs><marker id=\"arr-sp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M1 1l8 4-8 4z\" fill=\"var(--accent)\"/></marker></defs><rect x=\"10\" y=\"28\" width=\"114\" height=\"76\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"67\" y=\"56\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11.5\" font-weight=\"700\">1. 身份鉴别</text><text x=\"67\" y=\"76\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\">口令/动态码/生物</text><text x=\"67\" y=\"92\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"9.8\">确认你是谁</text><line x1=\"124\" y1=\"66\" x2=\"142\" y2=\"66\" stroke=\"var(--accent)\" stroke-width=\"1.6\" marker-end=\"url(#arr-sp)\"/><rect x=\"146\" y=\"24\" width=\"132\" height=\"84\" rx=\"8\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\" stroke-width=\"1.6\"/><text x=\"212\" y=\"50\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"11.5\" font-weight=\"700\">2. 多层存取控制</text><text x=\"212\" y=\"70\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10.2\" font-weight=\"650\">DAC (GRANT/REVOKE)</text><text x=\"212\" y=\"88\" text-anchor=\"middle\" fill=\"var(--mv-c2)\" font-size=\"10.2\" font-weight=\"680\">MAC (主≥客读·主≤客写)</text><line x1=\"278\" y1=\"66\" x2=\"296\" y2=\"66\" stroke=\"var(--accent)\" stroke-width=\"1.6\" marker-end=\"url(#arr-sp)\"/><rect x=\"300\" y=\"28\" width=\"110\" height=\"76\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><text x=\"355\" y=\"56\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11.5\" font-weight=\"700\">3. 安全视图</text><text x=\"355\" y=\"76\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\">屏蔽无权访问的</text><text x=\"355\" y=\"92\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\">敏感行与列</text><line x1=\"410\" y1=\"66\" x2=\"428\" y2=\"66\" stroke=\"var(--accent)\" stroke-width=\"1.6\" marker-end=\"url(#arr-sp)\"/><rect x=\"432\" y=\"28\" width=\"110\" height=\"76\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><text x=\"487\" y=\"56\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"11.5\" font-weight=\"700\">4. 安全审计</text><text x=\"487\" y=\"76\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\">事后追踪留证</text><text x=\"487\" y=\"92\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\">Audit Trail 日志</text><line x1=\"542\" y1=\"66\" x2=\"560\" y2=\"66\" stroke=\"var(--accent)\" stroke-width=\"1.6\" marker-end=\"url(#arr-sp)\"/><rect x=\"564\" y=\"28\" width=\"106\" height=\"76\" rx=\"8\" fill=\"var(--warning-soft)\" stroke=\"var(--mv-c2)\"/><text x=\"617\" y=\"56\" text-anchor=\"middle\" fill=\"var(--mv-c2)\" font-size=\"11.5\" font-weight=\"700\">5. 数据加密</text><text x=\"617\" y=\"76\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"10\">存储加密 + 传输</text><text x=\"617\" y=\"92\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"9.8\">防物理介质失窃</text></svg></div><p>而<strong>数据库完整性控制机制</strong>则围绕三大职责运行：<strong>① 提供定义完整性约束条件的机制（DDL）</strong>；<strong>② 提供完整性检查的方法（一般在 INSERT/UPDATE/DELETE 语句执行后或事务提交时检查）</strong>；<strong>③ 进行违约处理（拒绝 NO ACTION 或级联 CASCADE 等）</strong>。</p>"
     }
   ],
   "mindmap": [
     {
-      "label": "事务、ACID 与状态",
+      "label": "事务五状态与 ACID 四大特性",
       "target": "transaction-acid",
-      "highlight": true,
       "children": [
         {
-          "label": "提交前的操作以事务为单位撤回，已确认的提交按系统持久化保证恢复。",
-          "target": "transaction-acid"
+          "label": "事务边界与生命周期状态机",
+          "target": "transaction-acid",
+          "children": [
+            {
+              "label": "五状态演进：活动（Active）→ 部分提交 → 提交（Committed）｜异常转入失败（Failed）→ Undo 回滚完毕达中止（Aborted）",
+              "target": "transaction-acid"
+            },
+            {
+              "label": "TCL 显式事务控制：START TRANSACTION / COMMIT / ROLLBACK｜SAVEPOINT 支持回滚局部步骤而不终止整个外层事务",
+              "target": "transaction-acid"
+            }
+          ]
+        },
+        {
+          "label": "ACID 语义与支撑子系统",
+          "target": "transaction-acid",
+          "children": [
+            {
+              "label": "原子性（A）与持久性（D）：恢复子系统借 Undo 日志保“全做或全不做”，借 WAL Redo 日志保已提交修改永久不丢",
+              "target": "transaction-acid",
+              "highlight": true
+            },
+            {
+              "label": "隔离性（I）与一致性（C）：并发控制子系统（锁／MVCC）屏蔽并发干扰｜业务规则、完整性约束与 AID 共同确保状态一致",
+              "target": "transaction-acid",
+              "highlight": true
+            }
+          ]
         }
       ]
     },
     {
-      "label": "并发异常、可串行性与封锁",
+      "label": "并发异常、隔离级别、封锁与 2PL",
       "target": "concurrency-control",
-      "highlight": false,
       "children": [
         {
-          "label": "同数据项且至少一方写入才有冲突。先后图有环说明调度不是冲突可串行的。",
-          "target": "concurrency-control"
+          "label": "四大并发问题与四级隔离／三级封锁",
+          "target": "concurrency-control",
+          "children": [
+            {
+              "label": "脏读与丢失更新：读到他事务未提交随后回滚的数据为脏读（读已提交／二级封锁防）｜两事务同改一行后提交覆盖先提交为丢失更新（一级封锁防）",
+              "target": "concurrency-control",
+              "highlight": true
+            },
+            {
+              "label": "不可重复读 vs 幻读：同一事务两次读同一行值不同（他事务 UPDATE 提交）为不可重复读｜范围查询行数改变（他事务 INSERT/DELETE 提交）为幻读",
+              "target": "concurrency-control",
+              "highlight": true
+            },
+            {
+              "label": "SQL 四级隔离递进：读未提交（全不防）→ 读已提交（防脏读）→ 可重复读（再防不可重复读）→ 可串行化（全防含幻读）",
+              "target": "concurrency-control",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "label": "可串行化、两段锁（2PL）与死锁",
+          "target": "concurrency-control",
+          "children": [
+            {
+              "label": "冲突可串行化判据：同数据项且至少一写（RW/WR/WW）为冲突｜前驱图（优先图）无环 ⇔ 冲突可串行化调度",
+              "target": "concurrency-control",
+              "highlight": true
+            },
+            {
+              "label": "两段锁协议（2PL）：扩展阶段只加锁不解锁，收缩阶段只解锁不再加新锁｜遵守 2PL 必可串行化（充分条件），但不能避免死锁！",
+              "target": "concurrency-control",
+              "highlight": true
+            },
+            {
+              "label": "多粒度意向锁与死锁：自顶向下加 IS/IX/SIX，自底向上释放｜一次封锁／顺序封锁预防死锁，等待图检出回路回滚最小代价事务解除",
+              "target": "concurrency-control"
+            }
+          ]
         }
       ]
     },
     {
-      "label": "日志、备份与恢复",
+      "label": "故障分类、WAL 与检查点恢复",
       "target": "database-recovery",
-      "highlight": true,
       "children": [
         {
-          "label": "WAL 要求对应日志先于数据页持久化。恢复时辨认哪些数据需重做或撤销。",
-          "target": "database-recovery"
+          "label": "三类故障、转储与先写日志原则",
+          "target": "database-recovery",
+          "children": [
+            {
+              "label": "三类故障恢复：事务故障自动 UNDO｜系统软故障重启对已提交 REDO、未完成 UNDO｜介质硬故障装入转储副本＋归档日志 REDO",
+              "target": "database-recovery",
+              "highlight": true
+            },
+            {
+              "label": "WAL 与四类转储：日志记录必先于脏数据页写盘（WAL）｜动态转储不阻塞业务，但恢复时必须结合转储期间日志才能一致",
+              "target": "database-recovery",
+              "highlight": true
+            },
+            {
+              "label": "检查点五类事务判定：检查点前已提交无需处理；崩溃前已 Commit（无论跨不跨检查点）入 Redo 队列；至崩溃未完成入 Undo 队列",
+              "target": "database-recovery",
+              "highlight": true
+            }
+          ]
         }
       ]
     },
     {
-      "label": "数据库安全性与完整性",
+      "label": "数据库安全性与完整性保护",
       "target": "database-protection",
-      "highlight": false,
       "children": [
         {
-          "label": "身份认证验证操作者，授权规定其可做的事，完整性约束规定可写入的状态。",
-          "target": "database-protection"
+          "label": "五层安全防线与 DAC / MAC 密级",
+          "target": "database-protection",
+          "children": [
+            {
+              "label": "安全 vs 完整性边界：安全性防非法用户越权访问（鉴别·授权·视图·审计·加密）｜完整性防合法用户写入不合语义的错误数据",
+              "target": "database-protection",
+              "highlight": true
+            },
+            {
+              "label": "DAC vs MAC 存取控制：DAC（C2级）支持灵活转授｜MAC（B1级）强制比较密级，仅当主≥客可读（下读）、主≤客可写（上写禁泄密）",
+              "target": "database-protection",
+              "highlight": true
+            }
+          ]
         }
       ]
     }
