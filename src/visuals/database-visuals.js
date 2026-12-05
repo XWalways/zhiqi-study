@@ -104,43 +104,65 @@
     const ops = [
       {
         btn: '① 选择 σ (WHERE)',
-        alg: 'σ_{Grade >= 85}(SC)',
-        sql: 'SELECT * FROM SC WHERE Grade >= 85;',
-        head: 'Sno    | Cno | Grade',
-        rows: ['S1     | C1  | 90', 'S1     | C2  | 88', 'S2     | C1  | 85'],
-        note: '选择（σ）按水平方向过滤满足谓词条件的整行元组，列结构保持不变，直接对应 SQL 的 WHERE 子句。',
+        alg: 'σ_{grade ≥ 85}(db_enrollment)',
+        sql: `SELECT sid, cid, grade
+FROM db_enrollment
+WHERE grade >= 85
+ORDER BY sid, cid;`,
+        head: 'sid | cid | grade',
+        rows: ['1   | 10  | 92', '1   | 20  | 85', '3   | 30  | 90'],
+        note: '选择按谓词筛行。样例中未录入的成绩与 85 比较得到 UNKNOWN，因此该行不在结果中。',
       },
       {
         btn: '② 投影 π (SELECT DISTINCT)',
-        alg: 'π_{Sno}(SC)',
-        sql: 'SELECT DISTINCT Sno FROM SC;',
-        head: 'Sno（集合自动消重）',
-        rows: ['S1', 'S2', 'S3'],
-        note: '投影（π）按垂直方向抽取指定列，且因关系是集合会自动消除重复行——转为严格等价 SQL 时务必加 DISTINCT！',
+        alg: 'π_{sid}(db_enrollment)',
+        sql: `SELECT DISTINCT sid
+FROM db_enrollment
+ORDER BY sid;`,
+        head: 'sid（去重）',
+        rows: ['1', '2', '3'],
+        note: '投影取出所需列。用 DISTINCT 将同一学生的多次选课合并为一个结果。',
       },
       {
         btn: '③ 自然连接 ⋈ (JOIN)',
-        alg: 'SC ⋈ ReqCourse',
-        sql: 'SELECT DISTINCT SC.Sno, SC.Cno, SC.Grade, R.Cname FROM SC JOIN ReqCourse R ON SC.Cno = R.Cno;',
-        head: 'Sno | Cno | Grade | Cname',
-        rows: ['S1  | C1  | 90    | 数据库', 'S1  | C2  | 88    | 网络', 'S2  | C1  | 85    | 数据库'],
-        note: '自然连接按全部同名属性（Cno）等值匹配并合并重复列；SC 中未匹配到 ReqCourse 的 (S3, C9) 悬浮元组被舍弃。',
+        alg: 'db_enrollment ⋈ db_required',
+        sql: `SELECT e.sid, cid, e.grade
+FROM db_enrollment AS e
+JOIN db_required AS r USING (cid)
+ORDER BY e.sid, cid;`,
+        head: 'sid | cid | grade',
+        rows: ['1   | 10  | 92', '1   | 20  | 85', '2   | 10  | NULL', '3   | 20  | 78'],
+        note: '两个关系只有 cid 同名。连接保留了匹配的必修课程，两个 cid 合并成一列。',
       },
       {
         btn: '④ 左外连接 ⟕ (LEFT JOIN)',
-        alg: 'SC ⟕ ReqCourse',
-        sql: 'SELECT SC.Sno, SC.Cno, SC.Grade, R.Cname FROM SC LEFT JOIN ReqCourse R ON SC.Cno = R.Cno;',
-        head: 'Sno | Cno | Grade | Cname',
-        rows: ['S1  | C1  | 90    | 数据库', 'S1  | C2  | 88    | 网络', 'S2  | C1  | 85    | 数据库', 'S3  | C9  | 76    | NULL (保留悬浮行)'],
-        note: '左外连接（⟕）完整保留左表 SC 的失配悬浮元组 (S3, C9, 76)，右表缺失属性自动填补 NULL。',
+        alg: 'db_enrollment ⟕ db_required',
+        sql: `SELECT e.sid, e.cid, e.grade, r.cid AS required_cid
+FROM db_enrollment AS e
+LEFT JOIN db_required AS r ON r.cid = e.cid
+ORDER BY e.sid, e.cid;`,
+        head: 'sid | cid | grade | required_cid',
+        rows: ['1   | 10  | 92    | 10', '1   | 20  | 85    | 20', '2   | 10  | NULL  | 10', '3   | 20  | 78    | 20', '3   | 30  | 90    | NULL'],
+        note: '左外连接保留课程 30 的选课记录，右表未匹配的 required_cid 为空。此处分别显示左右两列。',
       },
       {
         btn: '⑤ 除运算 ÷ (双层 NOT EXISTS)',
-        alg: 'π_{Sno,Cno}(SC) ÷ π_{Cno}(ReqCourse)',
-        sql: 'SELECT DISTINCT x.Sno FROM SC x WHERE NOT EXISTS (SELECT 1 FROM ReqCourse r WHERE NOT EXISTS (SELECT 1 FROM SC y WHERE y.Sno=x.Sno AND y.Cno=r.Cno));',
-        head: 'Sno（选齐 C1 和 C2 者）',
-        rows: ['S1  （象集 {C1,C2} ⊇ {C1,C2} ✓）'],
-        note: '除运算（÷）求解“选修了全部必修课 {C1,C2} 的学生”：S1 象集为 {C1,C2} 入选，S2 象集仅 {C1} 落选，S3 象集 {C9} 落选。',
+        alg: 'π_{sid,cid}(db_enrollment) ÷ db_required',
+        sql: `SELECT DISTINCT x.sid
+FROM db_enrollment AS x
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM db_required AS r
+    WHERE NOT EXISTS (
+        SELECT 1
+        FROM db_enrollment AS e
+        WHERE e.sid = x.sid AND e.cid = r.cid
+    )
+)
+ORDER BY x.sid;`,
+        head: 'sid（选齐必修课）',
+        rows: ['1   | {10,20} ⊇ {10,20}'],
+        note: '除法检查候选学生是否缺少任意一门必修课。学号 2 缺课程 20，学号 3 缺课程 10。',
       },
     ];
     let idx = 0;
@@ -150,31 +172,32 @@
       root.innerHTML = `
         <div class="inline-visual-header">
           <span class="inline-visual-badge">交互图解</span>
-          <h4>关系代数运算 ⇄ SQL 查询语句实时对照演练</h4>
-          <p>切换五种代表性关系运算，左看输入二维表 SC 与 ReqCourse，右看代数求值结果表，下看等价 SQL 语句。</p>
+          <h4>关系运算、结果与可复制的 SQL</h4>
+          <p>切换运算查看输入、结果和完整语句。代码使用上面的临时表数据。</p>
         </div>
         <div class="ppf-panel is-stacked micro-panel">
           <div class="ppf-chart">
-            <svg viewBox="0 0 680 236" role="img" aria-label="关系代数运算输入表、输出表与等价SQL对照图">
+            <svg viewBox="0 0 680 214" role="img" aria-label="关系运算的输入关系和结果关系">
               <!-- Input Tables -->
-              <rect x="14" y="12" width="286" height="172" rx="9" fill="var(--surface)" stroke="var(--line)"/>
-              <text x="157" y="32" text-anchor="middle" fill="var(--heading)" font-size="12" font-weight="700">输入关系：SC(选课) 与 ReqCourse(必修)</text>
-              <rect x="26" y="42" width="144" height="130" rx="6" fill="var(--surface-subtle)" stroke="var(--control-line)"/>
-              <text x="98" y="60" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="700">SC(Sno, Cno, Grade)</text>
-              <text x="40" y="80" fill="var(--heading)" font-size="10.8" font-family="var(--font-number)">S1,  C1,  90</text>
-              <text x="40" y="100" fill="var(--heading)" font-size="10.8" font-family="var(--font-number)">S1,  C2,  88</text>
-              <text x="40" y="120" fill="var(--heading)" font-size="10.8" font-family="var(--font-number)">S2,  C1,  85</text>
-              <text x="40" y="140" fill="var(--muted)" font-size="10.8" font-family="var(--font-number)">S3,  C9,  76</text>
+              <rect x="14" y="12" width="286" height="190" rx="9" fill="var(--surface)" stroke="var(--line)"/>
+              <text x="157" y="32" text-anchor="middle" fill="var(--heading)" font-size="12" font-weight="700">输入关系</text>
+              <rect x="26" y="42" width="144" height="144" rx="6" fill="var(--surface-subtle)" stroke="var(--control-line)"/>
+              <text x="98" y="60" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="700">db_enrollment</text>
+              <text x="40" y="80" fill="var(--heading)" font-size="10.8" font-family="var(--font-number)">1, 10, 92</text>
+              <text x="40" y="100" fill="var(--heading)" font-size="10.8" font-family="var(--font-number)">1, 20, 85</text>
+              <text x="40" y="120" fill="var(--heading)" font-size="10.8" font-family="var(--font-number)">2, 10, NULL</text>
+              <text x="40" y="140" fill="var(--heading)" font-size="10.8" font-family="var(--font-number)">3, 20, 78</text>
+              <text x="40" y="160" fill="var(--heading)" font-size="10.8" font-family="var(--font-number)">3, 30, 90</text>
 
               <rect x="180" y="42" width="108" height="130" rx="6" fill="var(--surface-subtle)" stroke="var(--accent-line)"/>
-              <text x="234" y="60" text-anchor="middle" fill="var(--accent)" font-size="10.6" font-weight="700">ReqCourse</text>
-              <text x="192" y="86" fill="var(--heading)" font-size="10.8" font-family="var(--font-number)">C1, 数据库</text>
-              <text x="192" y="110" fill="var(--heading)" font-size="10.8" font-family="var(--font-number)">C2, 网络</text>
-              <text x="234" y="152" text-anchor="middle" fill="var(--muted)" font-size="9.8">目标集 {C1, C2}</text>
+              <text x="234" y="60" text-anchor="middle" fill="var(--accent)" font-size="10.6" font-weight="700">db_required</text>
+              <text x="192" y="86" fill="var(--heading)" font-size="10.8" font-family="var(--font-number)">10</text>
+              <text x="192" y="110" fill="var(--heading)" font-size="10.8" font-family="var(--font-number)">20</text>
+              <text x="234" y="152" text-anchor="middle" fill="var(--muted)" font-size="9.8">必修课 {10, 20}</text>
 
               <!-- Output Table -->
-              <rect x="314" y="12" width="352" height="172" rx="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
-              <text x="490" y="33" text-anchor="middle" fill="var(--accent)" font-size="12.2" font-weight="700">代数表达式：${cur.alg}</text>
+              <rect x="314" y="12" width="352" height="190" rx="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
+              <text x="490" y="33" text-anchor="middle" fill="var(--accent)" font-size="12.2" font-weight="700">运算结果</text>
               <rect x="328" y="44" width="324" height="26" rx="5" fill="var(--accent)"/>
               <text x="340" y="61" fill="var(--accent-on)" font-size="11" font-weight="700" font-family="var(--font-number)">${cur.head}</text>
               ${cur.rows.map((r, i) => `
@@ -182,9 +205,6 @@
                 <text x="340" y="${91 + i * 25}" fill="var(--heading)" font-size="10.8" font-weight="650" font-family="var(--font-number)">${r}</text>
               `).join('')}
 
-              <!-- SQL Banner -->
-              <rect x="14" y="194" width="652" height="32" rx="7" fill="var(--surface-subtle)" stroke="var(--accent-line)"/>
-              <text x="26" y="214" fill="var(--heading)" font-size="10.6" font-weight="660" font-family="var(--font-number)">等价 SQL: ${cur.sql.length > 88 ? cur.sql.slice(0, 86) + '...' : cur.sql}</text>
             </svg>
           </div>
           <div class="ppf-controls">
@@ -193,12 +213,19 @@
             </div>
             <div class="ppf-explanation" aria-live="polite">${cur.note}</div>
           </div>
-        </div>`;
+        </div>
+        <pre><code class="language-algebra"></code></pre>
+        <pre><code class="language-sql"></code></pre>`;
+
+      root.querySelector('.language-algebra').textContent = cur.alg;
+      root.querySelector('.language-sql').textContent = cur.sql;
+      root.dispatchEvent(new Event('study:code-blocks', { bubbles: true }));
 
       root.querySelectorAll('[data-ra]').forEach(btn => {
         btn.addEventListener('click', () => {
           idx = Number(btn.dataset.ra);
           render();
+          root.querySelector('[data-ra][aria-pressed="true"]').focus({ preventScroll: true });
         });
       });
     }
@@ -371,13 +398,16 @@
 
               <text x="16" y="100" fill="var(--heading)" font-size="12" font-weight="680">DBMS 逻辑求值流水线（自左向右 7 步真实生效次序）：</text>
               ${stages.map((s, i) => {
-                const x = 16 + i * 94;
+                const x = 14 + i * 94;
                 const active = i === curIdx;
+                const rawShort = s.order.slice(2);
+                const stageShort = rawShort === 'DISTINCT/ORDER' ? '去重 · ORDER' : rawShort;
+                const subFs = stageShort.length > 10 ? '9.0' : '9.4';
                 return `
-                  <rect x="${x}" y="112" width="84" height="52" rx="8" fill="${active ? 'var(--accent)' : 'var(--surface)'}" stroke="${active ? 'var(--accent)' : 'var(--accent-line)'}" stroke-width="${active ? '2' : '1.3'}"/>
-                  <text x="${x + 42}" y="133" text-anchor="middle" fill="${active ? 'var(--accent-on)' : 'var(--accent)'}" font-size="11.5" font-weight="700">第 ${i + 1} 步</text>
-                  <text x="${x + 42}" y="152" text-anchor="middle" fill="${active ? 'var(--accent-on)' : 'var(--heading)'}" font-size="9.8" font-weight="650">${s.order.slice(2)}</text>
-                  ${i < 6 ? `<line x1="${x + 84}" y1="138" x2="${x + 92}" y2="138" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arr-sql)"/>` : ''}
+                  <rect x="${x}" y="112" width="88" height="52" rx="8" fill="${active ? 'var(--accent)' : 'var(--surface)'}" stroke="${active ? 'var(--accent)' : 'var(--accent-line)'}" stroke-width="${active ? '2' : '1.3'}"/>
+                  <text x="${x + 44}" y="133" text-anchor="middle" fill="${active ? 'var(--accent-on)' : 'var(--accent)'}" font-size="11.2" font-weight="700">第 ${i + 1} 步</text>
+                  <text x="${x + 44}" y="152" text-anchor="middle" fill="${active ? 'var(--accent-on)' : 'var(--heading)'}" font-size="${subFs}" font-weight="650">${stageShort}</text>
+                  ${i < 6 ? `<line x1="${x + 88}" y1="138" x2="${x + 93}" y2="138" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#arr-sql)"/>` : ''}
                 `;
               }).join('')}
 
@@ -488,13 +518,17 @@
           <text x="556" y="124" text-anchor="middle" fill="var(--error)" font-size="11">2 跳命中关联</text>
 
           <line x1="173" y1="95" x2="308" y2="65" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr-g)"/>
-          <text x="236" y="70" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-weight="650">[:LOGIN_ON]</text>
+          <rect x="192" y="68" width="94" height="20" rx="5" fill="var(--surface)" stroke="var(--accent-line)"/>
+          <text x="239" y="82" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="650">[:LOGIN_ON]</text>
           <line x1="512" y1="95" x2="392" y2="65" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr-g)"/>
-          <text x="458" y="70" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-weight="650">[:LOGIN_ON]</text>
+          <rect x="406" y="68" width="94" height="20" rx="5" fill="var(--surface)" stroke="var(--accent-line)"/>
+          <text x="453" y="82" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="650">[:LOGIN_ON]</text>
           <line x1="173" y1="125" x2="308" y2="156" stroke="var(--control-line)" stroke-width="1.8" marker-end="url(#arr-g)"/>
-          <text x="236" y="156" text-anchor="middle" fill="var(--muted)" font-size="11.5">[:TRANSFER]</text>
+          <rect x="192" y="131" width="94" height="20" rx="5" fill="var(--surface)" stroke="var(--line)"/>
+          <text x="239" y="145" text-anchor="middle" fill="var(--muted)" font-size="10.5">[:TRANSFER]</text>
           <line x1="392" y1="156" x2="512" y2="125" stroke="var(--control-line)" stroke-width="1.8" marker-end="url(#arr-g)"/>
-          <text x="458" y="156" text-anchor="middle" fill="var(--muted)" font-size="11.5">[:SETTLE]</text>`,
+          <rect x="410" y="131" width="86" height="20" rx="5" fill="var(--surface)" stroke="var(--line)"/>
+          <text x="453" y="145" text-anchor="middle" fill="var(--muted)" font-size="10.5">[:SETTLE]</text>`,
       },
     ];
     let idx = 0;
@@ -711,8 +745,8 @@
       {
         label: 'WAL 崩溃恢复（Redo vs Undo）',
         events: [
-          { lane: 0, text: 'T1: <START> → W(A) → <COMMIT> 已落日志盘', tone: 'ok' },
-          { lane: 1, text: 'T2: <START> → W(B)（尚未 COMMIT 即断电崩溃）', tone: 'err' },
+          { lane: 0, text: 'T1: &lt;START&gt; → W(A) → &lt;COMMIT&gt; 已刷盘', tone: 'ok' },
+          { lane: 1, text: 'T2: &lt;START&gt; → W(B)（未 COMMIT 即崩溃）', tone: 'err' },
           { lane: 0, text: '重启恢复：T1 正向 REDO 重做；T2 反向 UNDO 撤销', tone: 'ok' },
         ],
         guard: 'WAL 先写日志铁律：日志记录必先于脏页刷盘；自最近 Checkpoint 扫描，有 COMMIT 者进 Redo 队列，无 COMMIT 者进 Undo 队列。',
@@ -744,8 +778,9 @@
                 const stroke = ev.tone === 'err' ? 'var(--error)' : ev.tone === 'warn' ? 'var(--mv-c2)' : 'var(--accent)';
                 const textFill = ev.tone === 'err' ? 'var(--error)' : 'var(--heading)';
                 return `
+                  <rect x="${x}" y="${y}" width="312" height="38" rx="8" fill="var(--surface)"/>
                   <rect x="${x}" y="${y}" width="312" height="38" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>
-                  <text x="${x + 156}" y="${y + 24}" text-anchor="middle" fill="${textFill}" font-size="11.5" font-weight="650">${ev.text}</text>
+                  <text x="${x + 156}" y="${y + 24}" text-anchor="middle" fill="${textFill}" font-size="11.2" font-weight="650">${ev.text}</text>
                 `;
               }).join('')}
             </svg>
@@ -774,11 +809,11 @@
     '左图深色块为客户自管责任（数据与账号权限始终归客户），右图对比离线批处理重算与实时事件流处理双链路。',
     `<svg viewBox="0 0 680 264" role="img" aria-label="云服务责任共担与大数据批流处理架构图">
       <!-- Left: Cloud Responsibility -->
-      <rect x="14" y="12" width="332" height="240" rx="10" fill="var(--surface)" stroke="var(--line)"/>
-      <text x="180" y="34" text-anchor="middle" fill="var(--heading)" font-size="13.2" font-weight="700">IaaS / PaaS / SaaS 责任边界（青色＝客户管）</text>
-      <text x="118" y="56" text-anchor="middle" fill="var(--muted)" font-size="11.5" font-weight="660">IaaS</text>
-      <text x="198" y="56" text-anchor="middle" fill="var(--muted)" font-size="11.5" font-weight="660">PaaS</text>
-      <text x="278" y="56" text-anchor="middle" fill="var(--muted)" font-size="11.5" font-weight="660">SaaS</text>
+      <rect x="12" y="12" width="340" height="240" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+      <text x="182" y="34" text-anchor="middle" fill="var(--heading)" font-size="12.6" font-weight="700">IaaS / PaaS / SaaS 责任边界（青色＝客户管）</text>
+      <text x="142" y="56" text-anchor="middle" fill="var(--muted)" font-size="11.5" font-weight="660">IaaS</text>
+      <text x="222" y="56" text-anchor="middle" fill="var(--muted)" font-size="11.5" font-weight="660">PaaS</text>
+      <text x="302" y="56" text-anchor="middle" fill="var(--muted)" font-size="11.5" font-weight="660">SaaS</text>
       ${[
         ['数据与权限', [1, 1, 1]],
         ['应用程序', [1, 1, 0]],
@@ -788,31 +823,31 @@
       ].map(([name, flags], r) => {
         const y = 66 + r * 35;
         return `
-          <text x="24" y="${y + 20}" fill="var(--heading)" font-size="11" font-weight="620">${name}</text>
+          <text x="22" y="${y + 19}" fill="var(--heading)" font-size="10.5" font-weight="620">${name}</text>
           ${flags.map((cust, c) => {
-            const x = 86 + c * 80;
+            const x = 108 + c * 80;
             return `
-              <rect x="${x}" y="${y}" width="64" height="28" rx="5" fill="${cust ? 'var(--accent-soft)' : 'var(--surface-subtle)'}" stroke="${cust ? 'var(--accent)' : 'var(--line)'}"/>
-              <text x="${x + 32}" y="${y + 18}" text-anchor="middle" fill="${cust ? 'var(--accent)' : 'var(--muted)'}" font-size="10.8" font-weight="660">${cust ? '客户负责' : '云商托管'}</text>
+              <rect x="${x}" y="${y}" width="68" height="28" rx="5" fill="${cust ? 'var(--accent-soft)' : 'var(--surface-subtle)'}" stroke="${cust ? 'var(--accent)' : 'var(--line)'}"/>
+              <text x="${x + 34}" y="${y + 18}" text-anchor="middle" fill="${cust ? 'var(--accent)' : 'var(--muted)'}" font-size="10.5" font-weight="660">${cust ? '客户负责' : '云商托管'}</text>
             `;
           }).join('')}
         `;
       }).join('')}
 
       <!-- Right: Batch & Stream -->
-      <rect x="360" y="12" width="306" height="240" rx="10" fill="var(--surface)" stroke="var(--line)"/>
-      <text x="513" y="34" text-anchor="middle" fill="var(--heading)" font-size="13.2" font-weight="700">大数据批处理与流处理双路径</text>
+      <rect x="364" y="12" width="304" height="240" rx="10" fill="var(--surface)" stroke="var(--line)"/>
+      <text x="516" y="34" text-anchor="middle" fill="var(--heading)" font-size="12.8" font-weight="700">大数据批处理与流处理双路径</text>
 
-      <rect x="376" y="50" width="274" height="36" rx="7" fill="var(--surface-subtle)" stroke="var(--line)"/>
-      <text x="513" y="73" text-anchor="middle" fill="var(--heading)" font-size="12" font-weight="650">日志采集 / CDC 变更 / 消息队列接入</text>
+      <rect x="380" y="50" width="272" height="36" rx="7" fill="var(--surface-subtle)" stroke="var(--line)"/>
+      <text x="516" y="73" text-anchor="middle" fill="var(--heading)" font-size="11.8" font-weight="650">日志采集 / CDC 变更 / 消息队列接入</text>
 
-      <rect x="376" y="100" width="274" height="62" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
-      <text x="513" y="122" text-anchor="middle" fill="var(--accent)" font-size="12.5" font-weight="700">实时流处理（无界事件流 · 秒级延迟）</text>
-      <text x="513" y="144" text-anchor="middle" fill="var(--heading)" font-size="11.2">事件时间 + 水位线窗口 + 检查点幂等输出</text>
+      <rect x="380" y="100" width="272" height="62" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/>
+      <text x="516" y="122" text-anchor="middle" fill="var(--accent)" font-size="12.2" font-weight="700">实时流处理（无界事件流 · 秒级延迟）</text>
+      <text x="516" y="144" text-anchor="middle" fill="var(--heading)" font-size="11">事件时间 + 水位线窗口 + 检查点幂等输出</text>
 
-      <rect x="376" y="174" width="274" height="64" rx="8" fill="var(--warning-soft)" stroke="var(--mv-c2)"/>
-      <text x="513" y="196" text-anchor="middle" fill="var(--mv-c2)" font-size="12.3" font-weight="700">离线批处理（有界历史集 · 高吞吐重算）</text>
-      <text x="513" y="218" text-anchor="middle" fill="var(--heading)" font-size="11">HDFS / Parquet 列存 → MapReduce / Spark</text>
+      <rect x="380" y="174" width="272" height="64" rx="8" fill="var(--warning-soft)" stroke="var(--mv-c2)"/>
+      <text x="516" y="196" text-anchor="middle" fill="var(--mv-c2)" font-size="12.2" font-weight="700">离线批处理（有界历史集 · 高吞吐重算）</text>
+      <text x="516" y="218" text-anchor="middle" fill="var(--heading)" font-size="11">HDFS / Parquet 列存 → MapReduce / Spark</text>
     </svg>`
   );
 
@@ -824,36 +859,42 @@
         note: '阶段 1（准备投票）：协调者向所有参与者发送 Prepare，各节点写妥本地 Undo/Redo 日志后返回 Vote Yes；阶段 2（提交执行）：仅当全部参与者均返回 Yes，协调者才写全局提交日志并广播 Global Commit。',
         svg: `
           <defs><marker id="arr-2pc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1l8 4-8 4z" fill="var(--accent)"/></marker></defs>
-          <rect x="44" y="16" width="160" height="36" rx="8" fill="var(--accent)"/><text x="124" y="39" text-anchor="middle" fill="var(--accent-on)" font-size="13" font-weight="700">事务协调者 Coordinator</text>
-          <rect x="272" y="16" width="160" height="36" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="352" y="39" text-anchor="middle" fill="var(--accent)" font-size="13" font-weight="680">参与者节点 A（分片 1）</text>
-          <rect x="484" y="16" width="160" height="36" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="564" y="39" text-anchor="middle" fill="var(--accent)" font-size="13" font-weight="680">参与者节点 B（分片 2）</text>
-          <line x1="124" y1="52" x2="124" y2="204" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 4"/>
-          <line x1="352" y1="52" x2="352" y2="204" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 4"/>
-          <line x1="564" y1="52" x2="564" y2="204" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 4"/>
-          <line x1="128" y1="78" x2="558" y2="78" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr-2pc)"/>
-          <text x="340" y="71" text-anchor="middle" fill="var(--heading)" font-size="12" font-weight="650">阶段 1a：广播 Prepare 询问能否就绪</text>
-          <line x1="558" y1="118" x2="130" y2="118" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr-2pc)"/>
-          <text x="340" y="111" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="680">阶段 1b：A 投 Yes + B 投 Yes（本地 Undo/Redo 已刷盘）</text>
-          <line x1="128" y1="164" x2="558" y2="164" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#arr-2pc)"/>
-          <text x="340" y="156" text-anchor="middle" fill="var(--heading)" font-size="12" font-weight="700">阶段 2：全票通过 → 广播 Global Commit 正式提交并释锁</text>`,
+          <rect x="28" y="14" width="184" height="36" rx="8" fill="var(--accent)"/><text x="120" y="37" text-anchor="middle" fill="var(--accent-on)" font-size="12.2" font-weight="700">事务协调者 Coordinator</text>
+          <rect x="248" y="14" width="184" height="36" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="340" y="37" text-anchor="middle" fill="var(--accent)" font-size="12.2" font-weight="680">参与者节点 A（分片 1）</text>
+          <rect x="468" y="14" width="184" height="36" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="560" y="37" text-anchor="middle" fill="var(--accent)" font-size="12.2" font-weight="680">参与者节点 B（分片 2）</text>
+          <line x1="120" y1="50" x2="120" y2="204" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 4"/>
+          <line x1="340" y1="50" x2="340" y2="204" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 4"/>
+          <line x1="560" y1="50" x2="560" y2="204" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 4"/>
+          <rect x="218" y="56" width="244" height="22" rx="6" fill="var(--surface)" stroke="var(--line)"/>
+          <text x="340" y="71" text-anchor="middle" fill="var(--heading)" font-size="11.5" font-weight="650">阶段 1a：广播 Prepare 询问能否就绪</text>
+          <line x1="124" y1="84" x2="554" y2="84" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr-2pc)"/>
+          <rect x="166" y="100" width="348" height="22" rx="6" fill="var(--surface)" stroke="var(--accent-line)"/>
+          <text x="340" y="115" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-weight="680">阶段 1b：A 投 Yes + B 投 Yes（本地日志已刷盘）</text>
+          <line x1="554" y1="128" x2="126" y2="128" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr-2pc)"/>
+          <rect x="160" y="146" width="360" height="22" rx="6" fill="var(--surface)" stroke="var(--accent)"/>
+          <text x="340" y="161" text-anchor="middle" fill="var(--heading)" font-size="11.5" font-weight="700">阶段 2：全票通过 → 广播 Global Commit 提交释锁</text>
+          <line x1="124" y1="175" x2="554" y2="175" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#arr-2pc)"/>`,
       },
       {
         label: '② 2PC 一票否决回滚',
         note: '原子性一票否决原则：只要有任意一个参与者返回 Vote No 或等待响应超时，协调者立即裁决全局中止，向全体参与者广播 Global Abort 执行本地回滚。',
         svg: `
           <defs><marker id="arr-abort" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1l8 4-8 4z" fill="var(--error)"/></marker></defs>
-          <rect x="44" y="16" width="160" height="36" rx="8" fill="var(--heading)"/><text x="124" y="39" text-anchor="middle" fill="var(--surface)" font-size="13" font-weight="700">事务协调者 Coordinator</text>
-          <rect x="272" y="16" width="160" height="36" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="352" y="39" text-anchor="middle" fill="var(--accent)" font-size="13" font-weight="680">参与者 A（投 Yes）</text>
-          <rect x="484" y="16" width="160" height="36" rx="8" fill="var(--error-soft)" stroke="var(--error)"/><text x="564" y="39" text-anchor="middle" fill="var(--error)" font-size="13" font-weight="700">参与者 B（约束失败投 No）</text>
-          <line x1="124" y1="52" x2="124" y2="204" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 4"/>
-          <line x1="352" y1="52" x2="352" y2="204" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 4"/>
-          <line x1="564" y1="52" x2="564" y2="204" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 4"/>
-          <line x1="128" y1="78" x2="558" y2="78" stroke="var(--control-line)" stroke-width="2"/>
-          <text x="340" y="71" text-anchor="middle" fill="var(--heading)" font-size="12" font-weight="650">阶段 1a：广播 Prepare</text>
-          <line x1="558" y1="118" x2="130" y2="118" stroke="var(--error)" stroke-width="2" marker-end="url(#arr-abort)"/>
-          <text x="340" y="111" text-anchor="middle" fill="var(--error)" font-size="12" font-weight="700">阶段 1b：A 返回 Yes，但 B 校验冲突返回 Vote No（或超时）</text>
-          <line x1="128" y1="164" x2="558" y2="164" stroke="var(--error)" stroke-width="2.2" marker-end="url(#arr-abort)"/>
-          <text x="340" y="156" text-anchor="middle" fill="var(--error)" font-size="12" font-weight="700">阶段 2：一票否决 → 广播 Global Abort，节点 A 用 Undo 日志回滚</text>`,
+          <rect x="28" y="14" width="184" height="36" rx="8" fill="var(--heading)"/><text x="120" y="37" text-anchor="middle" fill="var(--surface)" font-size="12.2" font-weight="700">事务协调者 Coordinator</text>
+          <rect x="248" y="14" width="184" height="36" rx="8" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="340" y="37" text-anchor="middle" fill="var(--accent)" font-size="12.2" font-weight="680">参与者 A（投 Yes）</text>
+          <rect x="468" y="14" width="184" height="36" rx="8" fill="var(--error-soft)" stroke="var(--error)"/><text x="560" y="37" text-anchor="middle" fill="var(--error)" font-size="11.8" font-weight="700">参与者 B（约束失败投 No）</text>
+          <line x1="120" y1="50" x2="120" y2="204" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 4"/>
+          <line x1="340" y1="50" x2="340" y2="204" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 4"/>
+          <line x1="560" y1="50" x2="560" y2="204" stroke="var(--line)" stroke-width="2" stroke-dasharray="4 4"/>
+          <rect x="256" y="56" width="168" height="22" rx="6" fill="var(--surface)" stroke="var(--line)"/>
+          <text x="340" y="71" text-anchor="middle" fill="var(--heading)" font-size="11.5" font-weight="650">阶段 1a：广播 Prepare</text>
+          <line x1="124" y1="84" x2="554" y2="84" stroke="var(--control-line)" stroke-width="2"/>
+          <rect x="150" y="100" width="380" height="22" rx="6" fill="var(--surface)" stroke="var(--error-line)"/>
+          <text x="340" y="115" text-anchor="middle" fill="var(--error)" font-size="11.4" font-weight="700">阶段 1b：A 返回 Yes，但 B 冲突返回 Vote No（或超时）</text>
+          <line x1="554" y1="128" x2="126" y2="128" stroke="var(--error)" stroke-width="2" marker-end="url(#arr-abort)"/>
+          <rect x="142" y="146" width="396" height="22" rx="6" fill="var(--surface)" stroke="var(--error)"/>
+          <text x="340" y="161" text-anchor="middle" fill="var(--error)" font-size="11.4" font-weight="700">阶段 2：一票否决 → 广播 Global Abort，A 用 Undo 回滚</text>
+          <line x1="124" y1="175" x2="554" y2="175" stroke="var(--error)" stroke-width="2.2" marker-end="url(#arr-abort)"/>`,
       },
       {
         label: '③ NewSQL (TiDB) 存算分离',
@@ -919,9 +960,9 @@
       <rect x="14" y="12" width="322" height="226" rx="10" fill="var(--surface)" stroke="var(--line)"/>
       <text x="175" y="35" text-anchor="middle" fill="var(--heading)" font-size="12.6" font-weight="700">1:N 连接粒度放大陷阱（1 单含 3 明细）</text>
 
-      <rect x="26" y="48" width="298" height="54" rx="7" fill="var(--surface-subtle)" stroke="var(--line)"/>
-      <text x="175" y="69" text-anchor="middle" fill="var(--heading)" font-size="11.3" font-weight="650">JOIN 后展开 3 行：(ORD_1,A) (ORD_1,B) (ORD_1,C)</text>
-      <text x="175" y="90" text-anchor="middle" fill="var(--muted)" font-size="11">结果集粒度已下沉至「明细行」而非「订单头」</text>
+      <rect x="22" y="48" width="306" height="54" rx="7" fill="var(--surface-subtle)" stroke="var(--line)"/>
+      <text x="175" y="69" text-anchor="middle" fill="var(--heading)" font-size="10.5" font-weight="650">JOIN 后展开 3 行：(ORD_1,A) (ORD_1,B) (ORD_1,C)</text>
+      <text x="175" y="90" text-anchor="middle" fill="var(--muted)" font-size="10.6">结果集粒度已下沉至「明细行」而非「订单头」</text>
 
       <rect x="26" y="114" width="298" height="50" rx="7" fill="var(--error-soft)" stroke="var(--error)"/>
       <text x="175" y="135" text-anchor="middle" fill="var(--error)" font-size="11.8" font-weight="700">错误写法：COUNT(o.id) = 3（虚增翻倍！）</text>

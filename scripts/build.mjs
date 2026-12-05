@@ -221,7 +221,7 @@ function publishQuestions(questions) {
 
 function renderPage(relHtmlPath, pageType, payload, visuals = []) {
   const rootPrefix = rootPrefixFor(relHtmlPath);
-  const chapterVersions = { 'computer/security': '?v=security-26-14', 'computer/network': '?v=network-7', 'computer/database': '?v=database-3' };
+  const chapterVersions = { 'computer/security': '?v=security-26-14', 'computer/network': '?v=network-7', 'computer/database': '?v=database-5' };
   const chapterVersion = pageType === 'chapter' ? chapterVersions[payload.course.route] : '';
   const inlineTemplates = visuals
     .filter(v => diagramTemplates[v.type])
@@ -247,8 +247,8 @@ function renderPage(relHtmlPath, pageType, payload, visuals = []) {
     ? templateHtml.replace(/assets\/(styles\.css|quiz\.js|app\.js)"/g, `assets/$1${chapterVersion}"`)
     : templateHtml;
   return template
-    .replace('assets/styles.css"', 'assets/styles.css?v=database-3"')
-    .replace('assets/app.js"', 'assets/app.js?v=database-3"')
+    .replace('assets/styles.css"', 'assets/styles.css?v=database-5"')
+    .replace('assets/app.js"', 'assets/app.js?v=database-5"')
     .replaceAll('<!--ROOT-->', rootPrefix)
     .replaceAll('<!--REPO_URL-->', siteConfig.repoUrl)
     .replace('</head>', () => `${questionImages.map(asset => `<link rel="preload" as="image" href="${rootPrefix}${asset}">`).join('')}</head>`)
