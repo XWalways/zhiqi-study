@@ -1,0 +1,1589 @@
+[
+  {
+    "id": "co-06-01",
+    "number": 1,
+    "conceptId": "cpu-org",
+    "group": "6.1 中央处理器概述",
+    "stem": "下列寄存器中，通常由 ISA 允许汇编指令读取或使用的是？",
+    "explanationSupplement": "基址寄存器可参与指令寻址，IR 和微指令寄存器是内部实现，教学机 Y 不属于 ISA 资源。",
+    "type": "single",
+    "options": {
+      "A": "微指令寄存器",
+      "B": "通用基址寄存器",
+      "C": "用于保存译码机器字的内部 IR",
+      "D": "单总线临时 Y 寄存器"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "year": 2021,
+      "number": 17,
+      "url": "https://csgraduates.com/study_methods/408quiz/2021/#17"
+    }
+  },
+  {
+    "id": "co-06-02",
+    "number": 2,
+    "conceptId": "instruction-cycle",
+    "group": "6.2 指令的执行过程",
+    "stem": "直接寻址的纯寄存器运算，在完成取指后通常不需要哪一类步骤？",
+    "explanationSupplement": "操作数在寄存器，数据通路可以直接取数。执行并非一定要再访问主存。",
+    "type": "single",
+    "options": {
+      "A": "取数源寄存器",
+      "B": "选择 ALU 运算",
+      "C": "写结果寄存器",
+      "D": "读操作数所在的主存单元"
+    },
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "co-06-03",
+    "number": 3,
+    "conceptId": "datapath",
+    "group": "6.3 数据通路",
+    "stem": "单总线机器要完成 R3←R1+R2，若 ALU 一端来自 Y，哪组三拍操作可行？",
+    "explanationSupplement": "单总线每拍只能一个源驱动。Y 先保存第一操作数，然后组合求和并经 Z 暂存、写回。",
+    "type": "single",
+    "options": {
+      "A": "R1→Y；R2+Y→Z；Z→R3",
+      "B": "R1 与 R2 同时驱动总线；Z→R3",
+      "C": "R3→Z；Z→Y；Y→R1",
+      "D": "R1→R3；只更新 PC；R2→R3"
+    },
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "co-06-04",
+    "number": 4,
+    "conceptId": "control-unit",
+    "group": "6.4 控制器",
+    "stem": "有 3 个互斥命令组，分别含 8、3、5 个命令，每组可不发命令。操作字段至少几位？",
+    "explanationSupplement": "三个组分别需要覆盖 9、4、6 种状态，占 4+2+3=9 位。8 位漏算第一组的无操作。",
+    "type": "single",
+    "options": {
+      "A": "8",
+      "B": "16",
+      "C": "9",
+      "D": "6"
+    },
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "year": 2012,
+      "number": 18,
+      "url": "https://csgraduates.com/study_methods/408quiz/2012/#18"
+    }
+  },
+  {
+    "id": "co-06-05",
+    "number": 5,
+    "conceptId": "exceptions",
+    "group": "6.5 异常与中断",
+    "stem": "LOAD 因目标页当前不在主存而发生异常。成功调页后典型恢复点是？",
+    "explanationSupplement": "缺页是可恢复故障，旧 LOAD 未完成，处理后一般重新执行故障指令。",
+    "type": "single",
+    "options": {
+      "A": "一律是 LOAD 后一条地址",
+      "B": "故障 LOAD 的地址",
+      "C": "固定为复位地址",
+      "D": "一律是中断向量基址"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "year": 2021,
+      "number": 21,
+      "url": "https://csgraduates.com/study_methods/408quiz/2021/#21"
+    }
+  },
+  {
+    "id": "co-06-06",
+    "number": 6,
+    "conceptId": "pipeline",
+    "group": "6.6 指令流水线",
+    "stem": "理想五段流水连续流过 10 条指令，没有停顿，需要几拍？",
+    "explanationSupplement": "第一条在第 5 拍完成，其后每拍一条，共 5+(10−1)=14。50 拍对应完全串行。",
+    "type": "single",
+    "options": {
+      "A": "14 拍",
+      "B": "10 拍",
+      "C": "15 拍",
+      "D": "50 拍"
+    },
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "co-06-07",
+    "number": 7,
+    "conceptId": "multiprocessor",
+    "group": "6.7 多处理器",
+    "stem": "四路向量单元每拍最多处理四个元素。忽略启动开销，处理 18 个元素至少需几拍？",
+    "explanationSupplement": "批次数为 ⌈18/4⌉=5，最后一拍只有两个有效 lane，不能向下取整。",
+    "type": "single",
+    "options": {
+      "A": "4",
+      "B": "18",
+      "C": "72",
+      "D": "5"
+    },
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "co-06-08",
+    "number": 8,
+    "conceptId": "pipeline",
+    "group": "6.6 指令流水线",
+    "stem": "典型五级、有 EX 与 MEM 结果旁路的流水线，LW 后紧跟使用其结果的指令。通常至少插入几拍？",
+    "explanationSupplement": "数据到 LW 的 MEM 末才产生，消费者原来同拍进入 EX，旁路无法提前取到值。停一拍后即可旁路。",
+    "type": "single",
+    "options": {
+      "A": "0 拍",
+      "B": "2 拍",
+      "C": "1 拍",
+      "D": "4 拍"
+    },
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "co-06-09",
+    "number": 9,
+    "conceptId": "datapath",
+    "group": "6.3 数据通路",
+    "stem": "ALU、PC、通用寄存器、MUX 四个部件中，哪些属于组合逻辑？",
+    "explanationSupplement": "组合逻辑只由当前输入决定。PC 与寄存器含状态，ALU 和 MUX 属运算或选择逻辑。",
+    "type": "single",
+    "options": {
+      "A": "ALU 和 MUX",
+      "B": "PC 和 MUX",
+      "C": "PC 和寄存器组",
+      "D": "ALU、PC 和 MUX"
+    },
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "year": 2023,
+      "number": 18,
+      "url": "https://csgraduates.com/study_methods/408quiz/2023/#18"
+    }
+  },
+  {
+    "id": "co-06-10",
+    "number": 10,
+    "conceptId": "control-unit",
+    "group": "6.4 控制器",
+    "stem": "哪一项最直接描述硬布线控制器产生微命令的方式？",
+    "explanationSupplement": "硬布线把操作码、节拍、状态转成控制位；使用控存按微地址读微指令属于微程序控制。",
+    "type": "single",
+    "options": {
+      "A": "按地址从主存取一条应用指令作为微命令",
+      "B": "由 Cache 替换算法选择",
+      "C": "译码与节拍状态通过门电路生成信号",
+      "D": "完全由用户程序指定每拍使能"
+    },
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "year": 2009,
+      "number": 19,
+      "url": "https://csgraduates.com/study_methods/408quiz/2009/#19"
+    }
+  },
+  {
+    "id": "co-06-11",
+    "number": 11,
+    "conceptId": "multiprocessor",
+    "group": "6.7 多处理器",
+    "stem": "同一物理核引入 SMT，能够确定的是？",
+    "explanationSupplement": "SMT 的上下文独立，但线程共享物理资源。相同操作作用多数据描述 SIMD。",
+    "type": "single",
+    "options": {
+      "A": "等价于复制全部执行单元形成多个物理核",
+      "B": "可保有多个硬件线程上下文，并可同拍使用部分执行资源",
+      "C": "现有程序耗时必减半",
+      "D": "所有线程只能同时执行完全相同的指令"
+    },
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "co-06-12",
+    "number": 12,
+    "conceptId": "pipeline",
+    "group": "6.6 指令流水线",
+    "stem": "哪项是超标量的典型能力？",
+    "explanationSupplement": "超标量拓宽发射宽度。细分阶段缩短组合路径是超流水的常用思路。",
+    "type": "single",
+    "options": {
+      "A": "每级处理时间必然缩短",
+      "B": "每条指令都不再有执行延迟",
+      "C": "只允许一条指令在任一周期在途",
+      "D": "同一拍发射多条彼此可并行的指令"
+    },
+    "answer": [
+      "D"
+    ],
+    "source": {
+      "year": 2017,
+      "number": 17,
+      "url": "https://csgraduates.com/study_methods/408quiz/2017/#17"
+    }
+  },
+  {
+    "id": "co-06-13",
+    "number": 13,
+    "conceptId": "pipeline",
+    "group": "6.6 指令流水线",
+    "stem": "典型五段流水，存在常见旁路；假定只有未完成的 load-use 需要停顿，且没有其它冲突。指令序列见图。",
+    "explanationSupplement": "I₁ 在拍 3 EX，拍 4 MEM 结束有加载数据，拍 5 WB。I₂ 原定拍 4 EX，因依赖 I₁ 停一拍，拍 5 EX、拍 7 WB。I₃ 在拍 6 EX 可收到 I₂ 的旁路结果，拍 8 WB。总耗时 8 拍。",
+    "type": "case",
+    "prompts": [
+      "标哪一对造成气泡并给出具体拍数。",
+      "写出三条指令的 EX 和 WB 拍号及总执行时间（拍）。"
+    ],
+    "figure": {
+      "asset": "assets/organization/pipeline-question.svg",
+      "alt": "依次为 LW R1,0(R2)、ADD R4,R1,R5、SUB R6,R4,R7。",
+      "caption": "待执行的三条指令。"
+    }
+  },
+  {
+    "id": "co-bank-2009-18",
+    "type": "single",
+    "conceptId": "pipeline",
+    "group": "6.6 指令流水线",
+    "source": {
+      "year": 2009,
+      "number": 18,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 4
+    },
+    "stem": "流水线四段延迟为 90、80、70、60 ns。段间寄存器开销忽略，每段一拍。允许的最短时钟周期是多少？",
+    "options": {
+      "A": "90 ns",
+      "B": "80 ns",
+      "C": "70 ns",
+      "D": "60 ns"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "所有段共用时钟，必须等待最长一段完成。最短周期等于最大段延迟。",
+    "number": 14
+  },
+  {
+    "id": "co-bank-2009-19",
+    "type": "single",
+    "conceptId": "control-unit",
+    "group": "6.4 控制器",
+    "source": {
+      "year": 2009,
+      "number": 19,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 4
+    },
+    "stem": "把经典硬布线控制与从控制存储器读取微指令的实现相比，前者通常有什么特点？",
+    "options": {
+      "A": "执行较慢，逻辑易改",
+      "B": "执行较慢，逻辑难改",
+      "C": "执行较快，逻辑易改",
+      "D": "执行较快，逻辑难改"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "硬布线直接由门逻辑和节拍形成控制位，避免读控存；扩充功能常需要改电路设计。",
+    "number": 15
+  },
+  {
+    "id": "co-bank-2009-22",
+    "type": "single",
+    "conceptId": "exceptions",
+    "group": "6.5 异常与中断",
+    "source": {
+      "year": 2009,
+      "number": 22,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 4
+    },
+    "stem": "哪一事件由 CPU 外部设备发起，因而可触发外部中断？",
+    "options": {
+      "A": "接收到按键",
+      "B": "整数除数为零",
+      "C": "某条浮点指令下溢",
+      "D": "加载访问缺页"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "键盘请求独立于当前指令。其余事件均由执行或访存触发，若被报告也属于同步异常。",
+    "number": 16
+  },
+  {
+    "id": "co-bank-2009-44",
+    "type": "case",
+    "conceptId": "datapath",
+    "group": "6.3 数据通路",
+    "source": {
+      "year": 2009,
+      "number": 44,
+      "paperPage": 10,
+      "answerPage": 10
+    },
+    "stem": "16 位定长指令机使用图中的单总线通路；使能信号高有效，MAR 始终可驱动外部地址线。ADD (R1),R0 的语义是 M[R1]←R0+M[R1]。取指、装入 IR 和译码已在 C1～C4 完成。",
+    "prompts": [
+      "从 C5 起依次列出执行阶段各拍的寄存器传送或访存动作。",
+      "给出每拍的有效控制信号，并指出哪两项可因走不同通路而合拍。"
+    ],
+    "explanationSupplement": "六拍方案：C5 MAR←R1（R1out、MARin）；C6 MDR←M[MAR]（MemR、MDRinE）；C7 A←MDR（MDRout、Ain）；C8 AC←A+R0（R0out、Add、ACin）；C9 MDR←AC（ACout、MDRin）；C10 M[MAR]←MDR（MDRoutE、MemW）。\n五拍方案：C5 同上；C6 同时 MDR←M[MAR] 与 A←R0（MemR、MDRinE、R0out、Ain）。C7 AC←A+MDR（MDRout、Add、ACin），最后两拍依次传 AC→MDR、MDR→地址线所指主存单元。C6 的两项分别用外部数据线和内部总线。",
+    "figure": {
+      "asset": "assets/organization/case-2009-44.png",
+      "alt": "单总线数据通路，包含 R0、R1、A、AC、MAR、MDR 以及内外总线间的使能信号。",
+      "caption": "题目配图"
+    },
+    "number": 17
+  },
+  {
+    "id": "co-bank-2010-18",
+    "type": "single",
+    "conceptId": "cpu-org",
+    "group": "6.1 中央处理器概述",
+    "source": {
+      "year": 2010,
+      "number": 18,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 4
+    },
+    "stem": "在给出的四种寄存器中，哪项通常是汇编程序的架构可见状态？",
+    "options": {
+      "A": "MAR",
+      "B": "PC",
+      "C": "MDR",
+      "D": "译码用 IR"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "分支和调用可按 ISA 改变 PC。其余寄存器用于接口或译码，通常由内部控制使用。",
+    "number": 18
+  },
+  {
+    "id": "co-bank-2010-19",
+    "type": "single",
+    "conceptId": "pipeline",
+    "group": "6.6 指令流水线",
+    "source": {
+      "year": 2010,
+      "number": 19,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 4
+    },
+    "stem": "下面哪一项用于解开相关，因而不构成流水线阻塞的起因？",
+    "options": {
+      "A": "转发已经生成的结果",
+      "B": "等待前条指令的结果",
+      "C": "条件跳转目标未定",
+      "D": "同拍争用一个端口"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "转发是数据冒险的缓解手段。数据依赖、控制流变化和资源冲突是三类冒险。",
+    "number": 19
+  },
+  {
+    "id": "co-bank-2011-18",
+    "type": "single",
+    "conceptId": "pipeline",
+    "group": "6.6 指令流水线",
+    "source": {
+      "year": 2011,
+      "number": 18,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 4
+    },
+    "stem": "哪些规则便于构造流水线？①规则定长指令；②指令及数据对齐；③仅 LOAD/STORE 访问数据内存。",
+    "options": {
+      "A": "①②",
+      "B": "②③",
+      "C": "①③",
+      "D": "①②③"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "①简化取指译码，②降低跨边界访问机会，③将是否访问存储器显式区分，三项都有效。",
+    "number": 20
+  },
+  {
+    "id": "co-bank-2011-19",
+    "type": "single",
+    "conceptId": "instruction-cycle",
+    "group": "6.2 指令的执行过程",
+    "source": {
+      "year": 2011,
+      "number": 19,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "未使用 Cache 或预取，且中断已开启。哪项关于执行周期的判断是错误的？",
+    "options": {
+      "A": "取每条指令至少访问一次主存",
+      "B": "每个指令周期不短于一拍",
+      "C": "NOP 周期内没有任何寄存器变化",
+      "D": "指令结束后可检查外部请求"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "即使 NOP 没有显式结果，PC 仍随取指更新。",
+    "number": 21
+  },
+  {
+    "id": "co-bank-2012-18",
+    "type": "single",
+    "conceptId": "control-unit",
+    "group": "6.4 控制器",
+    "source": {
+      "year": 2012,
+      "number": 18,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "五个互斥微命令组各含 7、3、12、5、6 个信号。每组允许不发命令，采用按组编码。操作控制字段至少需要多宽？",
+    "options": {
+      "A": "5 位",
+      "B": "6 位",
+      "C": "15 位",
+      "D": "33 位"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "每组增加空操作状态后分别需要 3、2、4、3、3 位，组间能够并发，故相加得 15 位。",
+    "number": 22
+  },
+  {
+    "id": "co-bank-2012-22",
+    "type": "single",
+    "conceptId": "exceptions",
+    "group": "6.5 异常与中断",
+    "source": {
+      "year": 2012,
+      "number": 22,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 4
+    },
+    "stem": "硬件响应外部中断并保存断点后，按照经典隐指令模型还做什么？①关中断；②保存通用寄存器；③把服务入口送入 PC。",
+    "options": {
+      "A": "①②",
+      "B": "①③",
+      "C": "②③",
+      "D": "①②③"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "硬件负责断点、关中断与转入口。通用寄存器通常由服务程序按使用情况保存。",
+    "number": 23
+  },
+  {
+    "id": "co-bank-2012-44",
+    "type": "case",
+    "conceptId": "pipeline",
+    "group": "6.6 指令流水线",
+    "source": {
+      "year": 2012,
+      "number": 44,
+      "paperPage": 11,
+      "answerPage": 10
+    },
+    "stem": "16 位补码五段顺序流水，阶段 IF、ID、EX、M、WB；无转发且同拍不得读写同一寄存器。ADD Rs,Rd 把和写 Rd；SHL、SHR 更新操作数，后者为算术右移；LOAD Rd,[a]、STORE Rs,[x] 用于内存。指令和数据 Cache 分离。",
+    "prompts": [
+      "若 R1 中是 −513，做 SHR R1 后给出十六进制位串。",
+      "连续四条指令没有冒险时，需要几拍？",
+      "对于 LOAD R1,[a]；LOAD R2,[b]；ADD R1,R2；STORE R2,[x]，指出第三条 ID 与第四条 IF 各为何阻塞。",
+      "给 x=2x+a（两个变量均为 unsigned int）排出最短指令序列与流水时序。"
+    ],
+    "explanationSupplement": "−513 的算术右移向负无穷取整得 −257，16 位为 FEFFH。无阻塞四条共 5+4−1=8 拍。\n第三条须等两次 LOAD 写回才读 R1、R2；按序发射使第四条也不能越过留在 ID 的第三条。\n先后 LOAD R1,[x]、LOAD R2,[a]、SHL R1、ADD R1,R2、STORE R2,[x]。IF/ID/EX/M/WB 拍号依次为 (1,2,3,4,5)、(2,3,4,5,6)、(3,6,7,8,9)、(6,10,11,12,13)、(10,14,15,16,17)。最短 17 拍，关键链为载入 x→左移→加→存。",
+    "number": 24
+  },
+  {
+    "id": "co-bank-2013-18",
+    "type": "single",
+    "conceptId": "pipeline",
+    "group": "6.6 指令流水线",
+    "source": {
+      "year": 2013,
+      "number": 18,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "1.03 GHz CPU 有四级一拍流水线，无冒险地执行 100 条指令。连同充排时间统计吞吐率。",
+    "options": {
+      "A": "0.25×10⁹ 条/s",
+      "B": "0.97×10⁹ 条/s",
+      "C": "1.00×10⁹ 条/s",
+      "D": "1.03×10⁹ 条/s"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "实际耗时 (4+100−1)÷1.03×10⁹ s，100 条除以该时间为 10⁹ 条/s。",
+    "number": 25
+  },
+  {
+    "id": "co-bank-2014-16",
+    "type": "single",
+    "conceptId": "pipeline",
+    "group": "6.6 指令流水线",
+    "source": {
+      "year": 2014,
+      "number": 16,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 3
+    },
+    "stem": "在流水线的首级 Cache 分开存指令和数据，直接消除或缓解的是哪类问题？",
+    "options": {
+      "A": "一次缺失的服务延迟",
+      "B": "访问序列自身的缺失率",
+      "C": "任何程序都偏高的平均访存时间",
+      "D": "同拍取指与访数据争用端口"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "IF 和 MEM 有各自的 Cache 通路，原本争同一端口的结构冲突可解除。命中率、缺失延迟没有因此必定变好。",
+    "number": 26
+  },
+  {
+    "id": "co-bank-2014-18",
+    "type": "single",
+    "conceptId": "control-unit",
+    "group": "6.4 控制器",
+    "source": {
+      "year": 2014,
+      "number": 18,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "32 条机器指令平均用 4 条微指令，公共取指另有 2 条。直接给出后继微指令地址时，地址字段至少几位？",
+    "options": {
+      "A": "5",
+      "B": "6",
+      "C": "8",
+      "D": "9"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "控存最少要寻址 32×4+2=130 项。7 位只能寻址 128 项，取 8 位。",
+    "number": 27
+  },
+  {
+    "id": "co-bank-2014-44",
+    "type": "case",
+    "conceptId": "pipeline",
+    "group": "6.6 指令流水线",
+    "source": {
+      "year": 2014,
+      "number": 44,
+      "paperPage": 11,
+      "answerPage": 12
+    },
+    "stem": "循环计算 sum+=A[i]，R1=sum、R2=i、R3=A 首址、R6=N。从 08048100H 开始放六条 32 位指令，相邻地址加 4。第 6 条 bne 机器码为 1446FFFAH，低 16 位为补码 OFFSET。采用无旁路顺序五段流水，每条分支造成 3 拍阻塞。",
+    "prompts": [
+      "从地址间隔推出编址单位与数组元素宽度。",
+      "解码 OFFSET，从当前 bne 地址推导分支目标公式。",
+      "找出因数据相关阻塞和造成控制冒险的指令。为什么下一轮的第 1 条不用等上一轮第 5 条？"
+    ],
+    "explanationSupplement": "指令 4 B、间隔 4，故按字节编址。下标乘 4 参与形成地址，所以数组元素占 4 B。\nFFFAH 是 −6。目标 08048100H 距顺序后继 08048118H 为 −24 B；每单位位移是 4 B，故目标=当前 PC+4+4×OFFSET。\n第 2、3、4、6 条分别依赖第 1、2、3、5 条，可能因不能旁路而停。第 6 条 bne 是控制冒险来源；它的 3 拍阻塞跨过了上一轮 R2 的写回等待时间。",
+    "material": {
+      "headers": [
+        "序号",
+        "地址",
+        "操作"
+      ],
+      "rows": [
+        [
+          "1",
+          "08048100H",
+          "sll R4,R2,2"
+        ],
+        [
+          "2",
+          "08048104H",
+          "add R4,R4,R3"
+        ],
+        [
+          "3",
+          "08048108H",
+          "load R5,0(R4)"
+        ],
+        [
+          "4",
+          "0804810CH",
+          "add R1,R1,R5"
+        ],
+        [
+          "5",
+          "08048110H",
+          "add R2,R2,1"
+        ],
+        [
+          "6",
+          "08048114H",
+          "bne R2,R6,loop"
+        ]
+      ]
+    },
+    "number": 28
+  },
+  {
+    "id": "co-bank-2015-22",
+    "type": "single",
+    "conceptId": "exceptions",
+    "group": "6.5 异常与中断",
+    "source": {
+      "year": 2015,
+      "number": 22,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 4
+    },
+    "stem": "关于同步异常（故障、陷阱、终止），哪项说法是不正确的？",
+    "options": {
+      "A": "异常由当前指令相关事件触发",
+      "B": "检测依赖 CPU 内部机制",
+      "C": "异常响应可由指令执行过程引发",
+      "D": "所有异常处理后都回到原指令再执行"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "缺页等故障可重启原指令，陷阱通常从下一条继续，无法恢复的终止甚至没有正常恢复点。",
+    "number": 29
+  },
+  {
+    "id": "co-bank-2015-43",
+    "type": "case",
+    "conceptId": "datapath",
+    "group": "6.3 数据通路",
+    "source": {
+      "year": 2015,
+      "number": 43,
+      "paperPage": 10,
+      "answerPage": 9
+    },
+    "stem": "图中的机器字长和指令字长都是 16 位，主存按字节编址。T 是暂存器；SR 对结果可直送、左移或右移。ALU 支持 A 直送、加、减、与、或、取反和加一。用图中的信号与端点作答。",
+    "prompts": [
+      "哪些寄存器对程序可见？单总线上设置 T 的用处是什么？",
+      "ALUop、SRop 最少各几位？SRout 控制哪类元件？",
+      "哪些编号要接控制器输出？哪些成对端点需要接数据线，并标方向。",
+      "为何 MUX 有一个常数输入 2？"
+    ],
+    "explanationSupplement": "程序可用 R0～R3 和 PC。总线仅能有一个独立源，T 先锁存 A 输入，让 B 从另一条实际通路得到不同操作数。\n7 个 ALU 操作至少 3 位，3 个移位选项至少 2 位。SRout 控制三态输出，决定 SR 是否驱动内部总线。\n控制器连到①、②、③、⑤、⑧。⑥→⑨把移位器经门控后的输出连到总线；⑦→④把总线连接到输入路径。\nPC 顺序前进一条 16 位指令即前进两个字节，常数 2 让 ALU 可以直接形成 PC+2。",
+    "figure": {
+      "asset": "assets/organization/case-2015-43.png",
+      "alt": "带暂存器 T、二选一 MUX、ALU 与移位寄存器 SR 的 CPU 单总线通路，端点编号①到⑨。",
+      "caption": "题目配图"
+    },
+    "number": 30
+  },
+  {
+    "id": "co-bank-2015-44",
+    "type": "case",
+    "conceptId": "control-unit",
+    "group": "6.4 控制器",
+    "source": {
+      "year": 2015,
+      "number": 44,
+      "paperPage": 11,
+      "answerPage": 10
+    },
+    "stem": "16 位指令格式为 7 位 OP，随后依次是目的、源 1、源 2 各 3 位。每个操作数描述符的高位是方式（0=寄存器直接，1=寄存器间接），低两位选 R0～R3。二地址末 3 位为零，单地址末 6 位为零。该机的分拍控制如图。",
+    "prompts": [
+      "指令操作码最多可定义多少种？",
+      "inc、shl、sub 的 OP 为 01H、02H、03H。分别编码 INC R1、SHL R2,R1、SUB R3,(R1),R2。",
+      "依次填出图中①至⑧的信号名或取值。",
+      "SUB R1,R3,(R2) 和 INC R1 的执行阶段各至少几拍？"
+    ],
+    "explanationSupplement": "OP 可表达 2⁷=128 个操作。根据目的和源描述符从高位依次拼接，编码是 0240H、0488H、06EAH。\n① 0；② mov；③ mova；④ left；⑤ read；⑥ sub；⑦ mov；⑧ SRout。取指的 PC 路径只加固定字节宽度，不应误作移位。间接寄存器要先提供地址，再由 MDR 返回数据。\nSUB 执行至少四拍，可在等待内存读取的一拍锁存 R3，随后相减和写回。INC 先用 ALU 加一并锁存在移位输出路径、再写回，至少两拍。",
+    "figure": {
+      "asset": "assets/organization/case-2015-44.png",
+      "alt": "取指、译码以及 shl、sub 的控制阶段，标出空缺①～⑧。",
+      "caption": "题目配图"
+    },
+    "number": 31
+  },
+  {
+    "id": "co-bank-2016-18",
+    "type": "single",
+    "conceptId": "cpu-org",
+    "group": "6.1 中央处理器概述",
+    "source": {
+      "year": 2016,
+      "number": 18,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 4
+    },
+    "stem": "主存 4 GiB 且按字节编址，32 位指令按 4 B 对齐。不存储恒为 0 的地址位时，PC 和 IR 最少分别几位？",
+    "options": {
+      "A": "30、30",
+      "B": "30、32",
+      "C": "32、30",
+      "D": "32、32"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "对齐地址低两位恒为 0，PC 只需高 30 位。IR 要保留 32 位完整指令。",
+    "number": 32
+  },
+  {
+    "id": "co-bank-2016-19",
+    "type": "single",
+    "conceptId": "pipeline",
+    "group": "6.6 指令流水线",
+    "source": {
+      "year": 2016,
+      "number": 19,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 4
+    },
+    "stem": "无旁路的顺序五段流水中，四条 ADD 的“目的，两个源”依次为 I₁(R1,R2,R3)、I₂(R5,R2,R4)、I₃(R4,R5,R3)、I₄(R5,R2,R6)。哪对会产生 RAW 停顿？",
+    "options": {
+      "A": "I₁、I₂",
+      "B": "I₂、I₃",
+      "C": "I₂、I₄",
+      "D": "I₃、I₄"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "I₃ 在 I₂ 的写回之前尝试读取 R5，必须等待。I₂、I₄ 同写 R5 属名字相关，在给定顺序流水下不是 RAW。",
+    "number": 33
+  },
+  {
+    "id": "co-bank-2016-20",
+    "type": "single",
+    "conceptId": "datapath",
+    "group": "6.3 数据通路",
+    "source": {
+      "year": 2016,
+      "number": 20,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 4
+    },
+    "stem": "在经典单周期 CPU 教学模型中，哪项说法错误？",
+    "options": {
+      "A": "传统分时的 CPU 内部单总线可同拍依次完成所需全部微传送",
+      "B": "时钟周期受最慢指令通路约束",
+      "C": "一拍内控制信号保持所选指令对应的值",
+      "D": "指令 CPI 为 1"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "分时单总线常要数拍依次送两源、锁存和写回。单周期实现通常使用不同通路满足并行传送。",
+    "number": 34
+  },
+  {
+    "id": "co-bank-2016-22",
+    "type": "single",
+    "conceptId": "exceptions",
+    "group": "6.5 异常与中断",
+    "source": {
+      "year": 2016,
+      "number": 22,
+      "paperPage": 5,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 4
+    },
+    "stem": "在同步异常与外部中断的分类中，哪项归类有误？",
+    "options": {
+      "A": "访存缺页是外部中断",
+      "B": "整数除零是异常",
+      "C": "DMA 完成可以引发外部中断",
+      "D": "越权访存是异常"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "缺页和保护错误由刚执行的访存触发，属于同步异常。DMA 操作则由外部控制器完成并通知。",
+    "number": 35
+  },
+  {
+    "id": "co-bank-2017-17",
+    "type": "single",
+    "conceptId": "pipeline",
+    "group": "6.6 指令流水线",
+    "source": {
+      "year": 2017,
+      "number": 17,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "以下哪组属于超标量的能力？①必然缩短单段延迟；②同拍发射多条指令；③可用动态调度提高并行度。",
+    "options": {
+      "A": "②",
+      "B": "①③",
+      "C": "②③",
+      "D": "①②③"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "超标量拓宽发射宽度，动态调度可用于发现独立指令。它不必细分流水段或缩短已有段延迟。",
+    "number": 36
+  },
+  {
+    "id": "co-bank-2017-18",
+    "type": "single",
+    "conceptId": "control-unit",
+    "group": "6.4 控制器",
+    "source": {
+      "year": 2017,
+      "number": 18,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 4
+    },
+    "stem": "在采用 ROM 控存的教学机中，下列关于主存与控制存储器的对照哪项有误？",
+    "options": {
+      "A": "主存位于 CPU 通路之外，控存属于控制器内部",
+      "B": "主存按地址寻址，控存按内容匹配",
+      "C": "主存存程序数据，控存存微指令",
+      "D": "普通主存可含 RAM/ROM，题设控存用 ROM"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "控制存储器通过微地址寄存器给出的数值地址读取条目，不按内容匹配。",
+    "number": 37
+  },
+  {
+    "id": "co-bank-2017-19",
+    "type": "single",
+    "conceptId": "datapath",
+    "group": "6.3 数据通路",
+    "source": {
+      "year": 2017,
+      "number": 19,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 4
+    },
+    "stem": "一条流水线数据通路传送并加工数据。哪一部件从职责上归为控制器，而非数据路径本身？",
+    "options": {
+      "A": "用于生成控制位的逻辑",
+      "B": "算术逻辑单元",
+      "C": "寄存器组和取指路径",
+      "D": "组合与时序电路构成的数据组件"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "寄存器和数据计算电路承担存取与运算。生成数据路径选择与写使能的逻辑属于控制部件。",
+    "number": 38
+  },
+  {
+    "id": "co-bank-2018-20",
+    "type": "single",
+    "conceptId": "pipeline",
+    "group": "6.6 指令流水线",
+    "source": {
+      "year": 2018,
+      "number": 20,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 4
+    },
+    "stem": "五级流水各级逻辑延迟为 80、50、50、70、50 ps，段寄存器额外 20 ps。最小周期为？",
+    "options": {
+      "A": "60 ps",
+      "B": "70 ps",
+      "C": "80 ps",
+      "D": "100 ps"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "选择最大组合延迟 80 ps，再加段寄存器开销 20 ps。",
+    "number": 39
+  },
+  {
+    "id": "co-bank-2018-22",
+    "type": "single",
+    "conceptId": "exceptions",
+    "group": "6.5 异常与中断",
+    "source": {
+      "year": 2018,
+      "number": 22,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "对通常的外部可屏蔽 I/O 请求，选出正确说法。",
+    "options": {
+      "A": "优先级全由到达先后确定",
+      "B": "隐指令负责保护全部通用寄存器",
+      "C": "CPU 只有允许相应中断时才受理",
+      "D": "请求一到就打断任意执行中的指令"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "可屏蔽请求受全局允许与屏蔽状态限制。仲裁和响应边界依体系规定，软件通常还要保存通用寄存器。",
+    "number": 40
+  },
+  {
+    "id": "co-bank-2019-16",
+    "type": "single",
+    "conceptId": "control-unit",
+    "group": "6.4 控制器",
+    "source": {
+      "year": 2019,
+      "number": 16,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 3
+    },
+    "stem": "下列关于处理器时钟和指令执行的说法，哪项错误？",
+    "options": {
+      "A": "时钟源可经整形、分频形成时序信号",
+      "B": "时钟周期的倒数为时钟频率",
+      "C": "时钟周期受状态单元之间的最慢组合路径限制",
+      "D": "每来一个时钟脉冲一定发起一条新指令"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "指令可能需要多拍，流水线可能停顿，某一拍也可能不发射或发射多条指令。不能由时钟计数直接推出指令发射次数。",
+    "number": 41
+  },
+  {
+    "id": "co-bank-2019-17",
+    "type": "single",
+    "conceptId": "datapath",
+    "group": "6.3 数据通路",
+    "source": {
+      "year": 2019,
+      "number": 17,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 4
+    },
+    "stem": "某已译码指令执行 R[r2]←R[r1]+M[R[r0]]。只看取数和执行，哪些单元参与？①通用寄存器组；②ALU；③存储器；④指令译码器。",
+    "options": {
+      "A": "①②",
+      "B": "①②③",
+      "C": "②③④",
+      "D": "①③④"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "寄存器给出第一个数和另一个数的地址，存储器给出第二个数，ALU 求和。译码早已完成。",
+    "number": 42
+  },
+  {
+    "id": "co-bank-2019-18",
+    "type": "single",
+    "conceptId": "pipeline",
+    "group": "6.6 指令流水线",
+    "source": {
+      "year": 2019,
+      "number": 18,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "五段流水执行 I₁: s2←s1+s0；I₂: s3←M[t2]；I₃: s2←s2+s3；I₄: M[t2]←s2。哪对不存在需要停等的寄存器数据冒险？",
+    "options": {
+      "A": "I₁ 与 I₃",
+      "B": "I₂ 与 I₃",
+      "C": "I₂ 与 I₄",
+      "D": "I₃ 与 I₄"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "I₂ 写 s3，I₄ 读 t2 与 s2，二者没有寄存器 RAW。I₁、I₂ 分别为 I₃ 供数，I₃ 又为 I₄ 供数。",
+    "number": 43
+  },
+  {
+    "id": "co-bank-2020-12",
+    "type": "single",
+    "conceptId": "cpu-org",
+    "group": "6.1 中央处理器概述",
+    "source": {
+      "year": 2020,
+      "number": 12,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 3
+    },
+    "stem": "在典型整数数据通路中，哪些部件的宽度直接对应机器字长？①ALU 整数通路；②IR；③通用整数寄存器；④浮点寄存器。",
+    "options": {
+      "A": "①②",
+      "B": "①③",
+      "C": "②③",
+      "D": "②③④"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "字长用于描述常规整数处理宽度。指令长度和 IEEE 浮点格式由另外的规则规定。",
+    "number": 44
+  },
+  {
+    "id": "co-bank-2020-17",
+    "type": "single",
+    "conceptId": "pipeline",
+    "group": "6.6 指令流水线",
+    "source": {
+      "year": 2020,
+      "number": 17,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 4
+    },
+    "stem": "理想情况下哪些处理器的 CPI 恰为 1？①单周期；②多周期；③单发射基本流水线稳态；④满宽发射的超标量。",
+    "options": {
+      "A": "①②",
+      "B": "①③",
+      "C": "②④",
+      "D": "③④"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "①每指令固定一拍，③理想稳态每拍一条。②一般一条跨多拍，④可以每拍完成多条。",
+    "number": 45
+  },
+  {
+    "id": "co-bank-2020-18",
+    "type": "single",
+    "conceptId": "exceptions",
+    "group": "6.5 异常与中断",
+    "source": {
+      "year": 2020,
+      "number": 18,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 4
+    },
+    "stem": "关于断点等主动 Trap 机制，哪项不正确？",
+    "options": {
+      "A": "由陷阱指令引出的一定是外部中断",
+      "B": "可用于断点和单步",
+      "C": "可转入内核处理程序",
+      "D": "典型陷阱返回点是后续指令"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "Trap 与正在执行的指令同步，属于主动触发的异常。外设请求则独立于指令执行。",
+    "number": 46
+  },
+  {
+    "id": "co-bank-2020-20",
+    "type": "single",
+    "conceptId": "exceptions",
+    "group": "6.5 异常与中断",
+    "source": {
+      "year": 2020,
+      "number": 20,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "①加载缺页；②定时器期满；③收到网包。哪些可产生外部中断？",
+    "options": {
+      "A": "①②",
+      "B": "①③",
+      "C": "②③",
+      "D": "①②③"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "定时器与网卡独立于这条指令发起请求；缺页由地址翻译发现，是同步故障。",
+    "number": 47
+  },
+  {
+    "id": "co-bank-2020-21",
+    "type": "single",
+    "conceptId": "exceptions",
+    "group": "6.5 异常与中断",
+    "source": {
+      "year": 2020,
+      "number": 21,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 4
+    },
+    "stem": "关于典型不可屏蔽中断 NMI 和可屏蔽请求，选出错误项。",
+    "options": {
+      "A": "全局可屏蔽中断关闭仍可响应 NMI",
+      "B": "可屏蔽请求电平有效时 CPU 必定立即响应",
+      "C": "NMI 通常有更高的服务优先级",
+      "D": "可通过屏蔽设置控制可屏蔽请求的嵌套"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "请求有效只是前提。可屏蔽中断还需允许、未被屏蔽，并到达规定的受理边界。",
+    "number": 48
+  },
+  {
+    "id": "co-bank-2021-17",
+    "type": "single",
+    "conceptId": "cpu-org",
+    "group": "6.1 中央处理器概述",
+    "source": {
+      "year": 2021,
+      "number": 17,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 4
+    },
+    "stem": "①内部 IR；②微指令寄存器；③基址寄存器；④标志或状态寄存器。哪几项通常由 ISA 暴露给汇编程序？",
+    "options": {
+      "A": "①②",
+      "B": "①④",
+      "C": "②④",
+      "D": "③④"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "IR 和微指令寄存器服务于内部取指与微控，程序可按编码选基址并用标志进行条件操作。",
+    "number": 49
+  },
+  {
+    "id": "co-bank-2021-18",
+    "type": "single",
+    "conceptId": "datapath",
+    "group": "6.3 数据通路",
+    "source": {
+      "year": 2021,
+      "number": 18,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "以下哪项错误地排除了某种可出现在数据通路中的电路？",
+    "options": {
+      "A": "通路包含 ALU 这样的组合逻辑",
+      "B": "通路包含寄存器这样的状态元件",
+      "C": "通路不能含任何异常检测或响应所需电路",
+      "D": "数据走向由控制信号决定"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "比如 ALU 的 OF 逻辑、MMU 的权限检查、保存异常上下文的路径都可处于数据通路中。",
+    "number": 50
+  },
+  {
+    "id": "co-bank-2021-21",
+    "type": "single",
+    "conceptId": "exceptions",
+    "group": "6.5 异常与中断",
+    "source": {
+      "year": 2021,
+      "number": 21,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 4
+    },
+    "stem": "对应处理程序执行完后，哪种情况通常必须重试当前指令？",
+    "options": {
+      "A": "有意发起系统调用",
+      "B": "访存页缺失",
+      "C": "DMA 块已传完",
+      "D": "打印机缺纸通知"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "页修复前访存未完成，需重启该指令。外设或系统调用通常有不同的恢复点。",
+    "number": 51
+  },
+  {
+    "id": "co-bank-2022-22",
+    "type": "single",
+    "conceptId": "multiprocessor",
+    "group": "6.7 多处理器",
+    "source": {
+      "year": 2022,
+      "number": 22,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "关于并行处理，哪项错误？",
+    "options": {
+      "A": "多核通常属于 MIMD",
+      "B": "向量处理器利用 SIMD 数据并行",
+      "C": "硬件多线程仅能用于多个物理核",
+      "D": "SMP 中处理器共享物理地址空间"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "一个物理核可保有多个硬件线程上下文，按时分或同拍共享执行资源。",
+    "number": 52
+  },
+  {
+    "id": "co-bank-2022-43",
+    "type": "case",
+    "conceptId": "datapath",
+    "group": "6.3 数据通路",
+    "source": {
+      "year": 2022,
+      "number": 43,
+      "paperPage": 10,
+      "answerPage": 9
+    },
+    "stem": "图中 16 位单总线 CPU 的 FR 记录标志，GPRs 的 rs 选读口、rd 选写口。Read 和 Write 操作外存储接口，CPU 内总线读写 MDR 由 MDRout 和 MDRin 控制。忽略取指时 PC 自增。",
+    "prompts": [
+      "令 a、b、f 为 ALU 输入 A、B 与结果 F 的第 15 位，给出 SF、加法 OF、减法 OF 的逻辑式。",
+      "为何需要 Y 和 Z？",
+      "GPRs 至多几个通用寄存器？rs、rd 来自哪个寄存器？rd 接到译码器还是 MUX？",
+      "给出不计 PC 更新的取指信号序列。读命令至数据进入 MDR 需要 5 拍时，至少几拍？",
+      "何种部件产生控制信号？图中哪些寄存器向它提供条件？"
+    ],
+    "explanationSupplement": "SF=f。加法 OF=(a=b)∧(f≠a)；减法 OF=(a≠b)∧(f≠a)。判断的是补码有符号范围，与外侧进位不能混用。\nY先锁存一个源，允许总线提供另一源；Z 保存 ALU 结果，等总线可用再写回。rs 和 rd 均由 IR 字段给出，4 位支持 16 个，rd 接写选择译码器。\n先 PCout、MARin，再发 Read 等 MDR 得数，最后 MDRout、IRin。用时 1+5+1=7 拍。控制器 CU 根据 IR 译码和来自 FR 的条件位等生成信号。",
+    "figure": {
+      "asset": "assets/organization/case-2022-43.png",
+      "alt": "CPU 单总线图，含 GPRs 的四位 rs/rd、暂存 Y/Z、ALU、FR 及 IR/MAR/MDR/PC。",
+      "caption": "题目配图"
+    },
+    "number": 53
+  },
+  {
+    "id": "co-bank-2023-18",
+    "type": "single",
+    "conceptId": "datapath",
+    "group": "6.3 数据通路",
+    "source": {
+      "year": 2023,
+      "number": 18,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 4
+    },
+    "stem": "①ALU；②PC；③通用寄存器组；④MUX。哪些是无内部状态的组合操作元件？",
+    "options": {
+      "A": "①②",
+      "B": "①④",
+      "C": "②③",
+      "D": "①②④"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "ALU 和选择器对当前输入求结果，不记录过去状态。PC 与 GPR 存储位串。",
+    "number": 54
+  },
+  {
+    "id": "co-bank-2023-19",
+    "type": "single",
+    "conceptId": "pipeline",
+    "group": "6.6 指令流水线",
+    "source": {
+      "year": 2023,
+      "number": 19,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "五段流水有旁路，分支未决时硬件阻塞。I₁: s2←s1+s0；I₂: s3←M[s2]；I₃: 若 t2=s3 跳 L；I₄: t2←t2+20。哪些指令会因此停顿？",
+    "options": {
+      "A": "仅 I₃",
+      "B": "I₂、I₄",
+      "C": "I₃、I₄",
+      "D": "I₂、I₃、I₄"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "I₁ 的 ALU 结果可转发给 I₂。I₃ 需等 I₂ 的 MEM 得到 s3，且 I₄ 需等 I₃ 判定下一 PC。",
+    "number": 55
+  },
+  {
+    "id": "co-bank-2023-21",
+    "type": "single",
+    "conceptId": "exceptions",
+    "group": "6.5 异常与中断",
+    "source": {
+      "year": 2023,
+      "number": 21,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 4
+    },
+    "stem": "在经典 CPU 的硬件异常与外部中断模型中，哪项错误？",
+    "options": {
+      "A": "执行阶段可检测同步异常",
+      "B": "通常在指令边界检查外部请求",
+      "C": "允许且无其它屏蔽时可以受理有效请求",
+      "D": "外设必须发“中断结束”信号让 CPU 返回"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "外设控制器提出或撤去请求。CPU 由服务程序的中断返回动作恢复执行流，返回指令不由设备替代。",
+    "number": 56
+  },
+  {
+    "id": "co-bank-2024-13",
+    "type": "single",
+    "conceptId": "control-unit",
+    "group": "6.4 控制器",
+    "source": {
+      "year": 2024,
+      "number": 13,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 3
+    },
+    "stem": "对具有微程序控制器的机器，①伪指令源文本；②微指令；③机器指令；④汇编助记符。哪些是硬件直接执行的编码？",
+    "options": {
+      "A": "①④",
+      "B": "②③",
+      "C": "③④",
+      "D": "①③④"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "控制器解释微指令，处理器译码机器指令。汇编文本和伪操作须先通过工具链翻译。",
+    "number": 57
+  },
+  {
+    "id": "co-bank-2024-19",
+    "type": "single",
+    "conceptId": "pipeline",
+    "group": "6.6 指令流水线",
+    "source": {
+      "year": 2024,
+      "number": 19,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "经典五段 RISC 流水线中，下面关于消除数据冒险哪项错误？",
+    "options": {
+      "A": "相邻指令的 RAW 可造成冒险",
+      "B": "可插入气泡等待结果",
+      "C": "仅加旁路就能消除所有数据冒险",
+      "D": "可调整独立指令或插入 NOP 来等待"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "紧邻 load 的使用者在 EX 就需要数据，而 load 的数据到 MEM 结束才产生。旁路只能传已有结果。",
+    "number": 58
+  },
+  {
+    "id": "co-bank-2025-19",
+    "type": "single",
+    "conceptId": "datapath",
+    "group": "6.3 数据通路",
+    "source": {
+      "year": 2025,
+      "number": 19,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "A"
+    },
+    "stem": "关于经典教学 CPU 的通路与控制，选出错误的部件归属或职责。",
+    "options": {
+      "A": "PC 必须是通用寄存器组的一项",
+      "B": "操作码要经控制逻辑译码",
+      "C": "经典单周期控制通常比多周期状态控制简单",
+      "D": "流水实现要处理数据和控制冒险"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "PC 是控制流的专用架构状态，通常有专门更新通路。放入普通 GPR 文件不是必要条件。",
+    "number": 59
+  },
+  {
+    "id": "co-bank-2025-22",
+    "type": "single",
+    "conceptId": "exceptions",
+    "group": "6.5 异常与中断",
+    "source": {
+      "year": 2025,
+      "number": 22,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "A"
+    },
+    "stem": "哪个事件可以由外部设备控制器发出完成中断？",
+    "options": {
+      "A": "DMA 块搬运完成",
+      "B": "任意总线事务结束",
+      "C": "缺页处理程序返回",
+      "D": "执行断点指令"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "DMA 设备完成块传输后可通知 CPU。通用总线应答不是外部中断，断点则是同步异常。",
+    "number": 60
+  },
+  {
+    "id": "co-bank-2026-20",
+    "type": "single",
+    "conceptId": "datapath",
+    "group": "6.3 数据通路",
+    "source": {
+      "year": 2026,
+      "number": 20,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "A"
+    },
+    "stem": "忽略异常和访存额外开销。哪些叙述成立？①单周期组织每指令一拍；②经典多周期机平均 CPI 大于 1；③只要使用流水线，实际 CPI 就恰等于 1。",
+    "options": {
+      "A": "①②",
+      "B": "①③",
+      "C": "②③",
+      "D": "①②③"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "流水中即便不计异常与访存，充排或数据、结构、控制冒险仍可增加总周期。①和②是题设两种组织的约束。",
+    "number": 61
+  },
+  {
+    "id": "co-bank-2026-22",
+    "type": "single",
+    "conceptId": "exceptions",
+    "group": "6.5 异常与中断",
+    "source": {
+      "year": 2026,
+      "number": 22,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "C"
+    },
+    "stem": "进入经典中断响应时，以下哪一步必须在任何服务代码覆盖 PC 前由硬件完成？",
+    "options": {
+      "A": "开中断",
+      "B": "中断优先级策略配置",
+      "C": "保存断点",
+      "D": "保存全部通用寄存器"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "转入入口会替换控制流，需先由硬件保存恢复点。通用寄存器和使能状态的后续处理可由服务程序承担。",
+    "number": 62
+  },
+  {
+    "id": "co-bank-2026-44",
+    "type": "case",
+    "conceptId": "datapath",
+    "group": "6.3 数据通路",
+    "source": {
+      "year": 2026,
+      "number": 44,
+      "paperPage": 13,
+      "answerPage": 5
+    },
+    "stem": "16 位字节编址教学机的部分通路如图。IR.rt/IR.rs 为字段，IR[11:0] 连接立即数扩展器；取指的同周期还需计算 PC+2。I 型的 imm8 可能有符号或无符号，M 型采用带符号 12 位位移。左移位数 num 是 IR[7:4]。",
+    "prompts": [
+      "图中①和②是什么元件？",
+      "ExtOp 最少几位？要区分哪些动作？",
+      "取指阶段 MARsrc、ALUAsrc、ALUBsrc、RegWr 的值分别是什么？",
+      "左移执行阶段 ALUBsrc、RegWsrc、RegDst、RegWr 如何设置？ExtOp 能否与 M 型指令一致？"
+    ],
+    "explanationSupplement": "①② 均为多路选择器。ExtOp 至少两位，分别能区分 8 位有符号扩展、8 位零扩展及 12 位有符号扩展。\n取指使 MAR 取 PC，ALU 的 A 端选 PC、B 端选常数 2，且不写 GPR，所以 MARsrc=0、ALUAsrc=0、ALUBsrc=01、RegWr=0。\n执行左移时选扩展器通往 B 的输入、ALU 作为写回源、IR.rt 作为目的并使能写。分别为 ALUBsrc=10、RegWsrc=1、RegDst=1、RegWr=1。num 位于低八位内，8/12 位扩展均不改 IR[7:4]，因此可用 M 型同一 ExtOp。",
+    "figure": {
+      "asset": "assets/organization/case-2026-44.png",
+      "alt": "含 PC、IR、GPRs、扩展器、ALU 与 MAR/MDR 的数据通路。信号 ExtOp、ALUAsrc/ALUBsrc、MARsrc、RegDst 和 RegWsrc 标示各选择端。",
+      "caption": "题目配图"
+    },
+    "number": 63
+  }
+]

@@ -1,0 +1,642 @@
+[
+  {
+    "id": "co-03-01",
+    "number": 1,
+    "conceptId": "shifts",
+    "group": "3.1 移位运算",
+    "stem": "8 位位串 10110010 算术右移一位，结果是？",
+    "explanationSupplement": "右移空出的高位填原符号位 1；01011001 是逻辑右移，01100101 对应另一方向的移动。",
+    "type": "single",
+    "options": {
+      "A": "01011001",
+      "B": "11011001",
+      "C": "10110010",
+      "D": "01100101"
+    },
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "co-03-02",
+    "number": 2,
+    "conceptId": "integer-add-sub",
+    "group": "3.2 定点数的加法和减法运算",
+    "stem": "8 位补码 A=0xA0，B=0x60。运算 A−B 的低 8 位与 OF 为？",
+    "explanationSupplement": "A=−96，B=96，差 −192 越界，模 256 得 64。异号相减后位串变为正，OF=1。",
+    "type": "single",
+    "options": {
+      "A": "0x40，0",
+      "B": "0xC0，1",
+      "C": "0x00，0",
+      "D": "0x40，1"
+    },
+    "answer": [
+      "D"
+    ],
+    "source": {
+      "year": 2025,
+      "number": 14,
+      "url": "https://csgraduates.com/study_methods/408quiz/2025/#14"
+    }
+  },
+  {
+    "id": "co-03-03",
+    "number": 3,
+    "conceptId": "integer-multiply",
+    "group": "3.3 定点数的乘法运算",
+    "stem": "用 Booth 乘法，当前 Q₀Q₋₁=01。右移前累加器应执行什么？",
+    "explanationSupplement": "按当前位和前一位的顺序，01 为加、10 为减、00 和 11 不变。不能调换两位读。",
+    "type": "single",
+    "options": {
+      "A": "A←A+M",
+      "B": "A←A−M",
+      "C": "A 保持不变",
+      "D": "A←A+2M"
+    },
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "co-03-04",
+    "number": 4,
+    "conceptId": "integer-divide",
+    "group": "3.4 定点数的除法运算",
+    "stem": "补码机对 −19 除以 4，商向零截断，商和余数分别是？",
+    "explanationSupplement": "−19=4×(−4)−3。−5、1 虽满足重构等式，但使用了向负无穷取整。",
+    "type": "single",
+    "options": {
+      "A": "−5、1",
+      "B": "−4、3",
+      "C": "−4、−3",
+      "D": "4、−3"
+    },
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "co-03-05",
+    "number": 5,
+    "conceptId": "floating-arithmetic",
+    "group": "3.5 浮点运算",
+    "stem": "相加 1.01₂×2³ 和 1.00₂×2¹，对阶后的第二个尾数是什么？",
+    "explanationSupplement": "小阶从 1 增至 3，所以尾数右移两位，得到 0.01；左移会放大原值。",
+    "type": "single",
+    "options": {
+      "A": "0.10₂",
+      "B": "0.01₂",
+      "C": "1.00₂",
+      "D": "100.0₂"
+    },
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "co-03-06",
+    "number": 6,
+    "conceptId": "alu",
+    "group": "3.6 运算器",
+    "stem": "8 位无符号 ADD 将 0xFF 和 1 相加，ZF、CF、OF 分别为？",
+    "explanationSupplement": "低 8 位为 0，最高进位为 1；把输入当补码是 −1+1，无符号进位和有符号溢出应分开。",
+    "type": "single",
+    "options": {
+      "A": "1、1、0",
+      "B": "1、0、1",
+      "C": "0、1、1",
+      "D": "0、0、0"
+    },
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "co-03-07",
+    "number": 7,
+    "conceptId": "integer-add-sub",
+    "group": "3.2 定点数的加法和减法运算",
+    "stem": "把 CF 明确定义为借位标志。计算 8 位位串 0x10−0xF0，有符号 OF 和无符号 CF 分别为？",
+    "explanationSupplement": "有符号得 16−(−16)=32，可表示。无符号是 16−240，需借位。结果同为 0x20。",
+    "type": "single",
+    "options": {
+      "A": "1、0",
+      "B": "1、1",
+      "C": "0、0",
+      "D": "0、1"
+    },
+    "answer": [
+      "D"
+    ],
+    "source": {
+      "year": 2023,
+      "number": 16,
+      "url": "https://csgraduates.com/study_methods/408quiz/2023/#16"
+    }
+  },
+  {
+    "id": "co-03-08",
+    "number": 8,
+    "conceptId": "integer-add-sub",
+    "group": "3.2 定点数的加法和减法运算",
+    "stem": "C₀=0，低两位的 G₀=P₁=1、G₁=P₀=0。先行进位 C₂ 为多少？",
+    "explanationSupplement": "展开 C₂=G₁+P₁G₀+P₁P₀C₀，其中 P₁G₀=1。或门结果只能为单个位。",
+    "type": "single",
+    "options": {
+      "A": "0",
+      "B": "2",
+      "C": "1",
+      "D": "由更高位决定"
+    },
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "co-03-09",
+    "number": 9,
+    "conceptId": "integer-multiply",
+    "group": "3.3 定点数的乘法运算",
+    "stem": "4 位无符号 0110×1010 的完整 8 位乘积是？",
+    "explanationSupplement": "乘数 1010 的第 1、3 位为 1。6×2+6×8=60，即 0x3C。只保留低 4 位会丢掉高位。",
+    "type": "single",
+    "options": {
+      "A": "00111100",
+      "B": "00011110",
+      "C": "00001100",
+      "D": "01100000"
+    },
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "co-03-10",
+    "number": 10,
+    "conceptId": "integer-divide",
+    "group": "3.4 定点数的除法运算",
+    "stem": "原码幅值除法中，一轮试减 D 后部分余数为负，恢复余数法当轮怎样处理？",
+    "explanationSupplement": "试减失败表明该位不能取 1，加回 D 恢复原部分余数。不恢复法才可保留负值进入下一轮。",
+    "type": "single",
+    "options": {
+      "A": "商位置 1，保留负值",
+      "B": "商位置 1，再减 D",
+      "C": "商位置 0，再加回 D",
+      "D": "直接终止整次除法"
+    },
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "co-03-11",
+    "number": 11,
+    "conceptId": "floating-arithmetic",
+    "group": "3.5 浮点运算",
+    "stem": "最近偶数舍入，保留到小数点后两位时，1.101000₂ 的结果为？",
+    "explanationSupplement": "去掉部分正好一半，当前保留最低位 0 为偶，留 1.10。不分情况见五进一会选错。",
+    "type": "single",
+    "options": {
+      "A": "1.11₂",
+      "B": "1.10₂",
+      "C": "1.01₂",
+      "D": "10.00₂"
+    },
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "co-03-12",
+    "number": 12,
+    "conceptId": "shifts",
+    "group": "3.1 移位运算",
+    "stem": "8 位 10000001 循环左移一位（不带进位），结果为？",
+    "explanationSupplement": "最低位先左移到第 1 位，最高位 1 回填第 0 位，因此结果低两位都是 1。",
+    "type": "single",
+    "options": {
+      "A": "00000010",
+      "B": "11000000",
+      "C": "10000010",
+      "D": "00000011"
+    },
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "co-03-13",
+    "number": 13,
+    "conceptId": "integer-add-sub",
+    "group": "3.2 定点数的加法和减法运算",
+    "stem": "某 8 位 ALU 有 ADD 与 SUB 模式。A=0x7F、B=0xFF，SUB 模式将 B 取反并将最低输入进位设为 1。",
+    "explanationSupplement": "ADD：0x7F+0xFF=0x17E，低位 0x7E，进位 1，有符号 127+(−1)=126，OF=0。SUB：0x7F+0x00+1=0x80，按无符号 127<255，有借位，有符号 127−(−1)=128 超界，OF=1。",
+    "type": "case",
+    "prompts": [
+      "分别给出 ADD 和 SUB 的低 8 位结果。",
+      "分别按有符号判断 OF，按无符号判断 ADD 的进位与 SUB 的借位。"
+    ]
+  },
+  {
+    "id": "co-bank-2009-13",
+    "type": "single",
+    "conceptId": "floating-arithmetic",
+    "group": "3.5 浮点运算",
+    "source": {
+      "year": 2009,
+      "number": 13,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 3
+    },
+    "stem": "浮点阶码 5 位、尾数 7 位，均用补码且各含双符号位。相加 X=2⁷×29/32 和 Y=2⁵×5/8 后，结果是哪一项？",
+    "options": {
+      "A": "00111 1100010",
+      "B": "00111 0100010",
+      "C": "01000 0010001",
+      "D": "上溢"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "将 Y 对齐为 2⁷×5/32，尾数相加得 34/32，右规为 2⁸×17/32。阶码只有三位数值位，最大正阶码为 7。",
+    "number": 14
+  },
+  {
+    "id": "co-bank-2010-13",
+    "type": "single",
+    "conceptId": "integer-multiply",
+    "group": "3.3 定点数的乘法运算",
+    "source": {
+      "year": 2010,
+      "number": 13,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 3
+    },
+    "stem": "A、B、C、D 的 8 位补码依次为 FEH、F2H、90H、F8H，乘积也只能放入 8 位补码寄存器。哪个乘法超界？",
+    "options": {
+      "A": "A×B",
+      "B": "B×C",
+      "C": "A×D",
+      "D": "B×D"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "四数是 −2、−14、−112、−8。对应乘积 28、1568、16、112，只有 1568 超出 [−128,127]。",
+    "number": 15
+  },
+  {
+    "id": "co-bank-2011-17",
+    "type": "single",
+    "conceptId": "alu",
+    "group": "3.6 运算器",
+    "source": {
+      "year": 2011,
+      "number": 17,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "先计算 A−B，CF=1 表示无符号借位，ZF=1 表示零结果。无符号条件跳转 A>B 应测试什么？",
+    "options": {
+      "A": "CF 或 OF 为 1",
+      "B": "SF 或 ZF 为 1",
+      "C": "CF=0 且 ZF=0",
+      "D": "CF 或 SF 为 1"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "A>B 要求无借位且不相等。OF 与 SF 用于有符号解释，不能替代无符号条件。",
+    "number": 16
+  },
+  {
+    "id": "co-bank-2011-43",
+    "type": "case",
+    "conceptId": "integer-add-sub",
+    "group": "3.2 定点数的加法和减法运算",
+    "source": {
+      "year": 2011,
+      "number": 43,
+      "paperPage": 10,
+      "answerPage": 9
+    },
+    "stem": "8 位补码教学机中，x、y 为无符号且取 134、246，m、n 为保持同一位串的有符号版本。依次计算无符号 z1=x−y、z2=x+y 和有符号 k1=m−n、k2=m+n。所有结果只保留低 8 位。",
+    "prompts": [
+      "给出 x、z1、z2 的 8 位十六进制编码。",
+      "按有符号数读出 m 和 k1。",
+      "四种加减运算能否复用一个加法器？怎样判断其中的有符号溢出？"
+    ],
+    "explanationSupplement": "134=86H；134−246 对 256 取模得 144=90H；134+246 取模得 124=7CH。\n86H 的补码真值为 −122，F6H 为 −10，故 m−n=−112，在范围内。\n保留低 8 位的加法与输入的有符号解释无关。减法用取反加一，所以四种可复用。OF 可取符号位的入进位与出进位异或。m+n=−132 超界；m−n 没有溢出。",
+    "number": 17
+  },
+  {
+    "id": "co-bank-2013-14",
+    "type": "single",
+    "conceptId": "shifts",
+    "group": "3.1 移位运算",
+    "source": {
+      "year": 2013,
+      "number": 14,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 3
+    },
+    "stem": "8 位有符号补码 x=11110100、y=10110000。求可表示的 z=2x+y/2 的 8 位编码。",
+    "options": {
+      "A": "11000000",
+      "B": "00100100",
+      "C": "10101010",
+      "D": "发生溢出"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "x=−12、y=−80。倍增和除以 2 得 −24、−40，相加为 −64，在范围内编码 C0H。",
+    "number": 18
+  },
+  {
+    "id": "co-bank-2014-13",
+    "type": "single",
+    "conceptId": "integer-add-sub",
+    "group": "3.2 定点数的加法和减法运算",
+    "source": {
+      "year": 2014,
+      "number": 13,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 3
+    },
+    "stem": "在 8 位补码算术中令 x=103、y=−25。哪一项的数学结果超出了可表示范围？",
+    "options": {
+      "A": "x+y",
+      "B": "−x+y",
+      "C": "x−y",
+      "D": "−x−y"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "四项依次为 78、−128、128、−78。−128 是最小可表示值，正值上限仅为 127。",
+    "number": 19
+  },
+  {
+    "id": "co-bank-2015-14",
+    "type": "single",
+    "conceptId": "floating-arithmetic",
+    "group": "3.5 浮点运算",
+    "source": {
+      "year": 2015,
+      "number": 14,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 3
+    },
+    "stem": "选出浮点加减中成立的规律。①对阶不产生指数越界；②右规或舍入进位可能导致指数上溢；③左规可能让指数下溢；④尾数暂时溢出未必是结果上溢。",
+    "options": {
+      "A": "②③",
+      "B": "①②④",
+      "C": "①③④",
+      "D": "①②③④"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "对阶将小阶抬到已存在的大阶而非超出它。右规加阶、左规减阶；尾数溢出可先通过一次右规修正，再判断指数。",
+    "number": 20
+  },
+  {
+    "id": "co-bank-2018-13",
+    "type": "single",
+    "conceptId": "integer-add-sub",
+    "group": "3.2 定点数的加法和减法运算",
+    "source": {
+      "year": 2018,
+      "number": 13,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 3
+    },
+    "stem": "32 位补码 x=FFFFFFDFH，y=00000041H。依次给出 x、y 和 x−y 的编码或边界结果。",
+    "options": {
+      "A": "−65，41，溢出",
+      "B": "−33，65，FFFFFF9DH",
+      "C": "−33，65，FFFFFF9EH",
+      "D": "−65，41，FFFFFF96H"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "x=0xFFFFFFDF−2³²=−33，0x41=65，差为 −98；取 2³²−98 得 FFFFFF9EH。",
+    "number": 21
+  },
+  {
+    "id": "co-bank-2018-16",
+    "type": "single",
+    "conceptId": "shifts",
+    "group": "3.1 移位运算",
+    "source": {
+      "year": 2018,
+      "number": 16,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 3
+    },
+    "stem": "位串 11011000 分别做一次逻辑右移和一次补码算术右移。按该顺序选两个结果。",
+    "options": {
+      "A": "11101100、11101100",
+      "B": "01101100、11101100",
+      "C": "11101100、01101100",
+      "D": "01101100、01101100"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "两种操作都移去最低位。逻辑右移补 0，算术右移复制旧符号位 1。",
+    "number": 22
+  },
+  {
+    "id": "co-bank-2018-19",
+    "type": "single",
+    "conceptId": "alu",
+    "group": "3.6 运算器",
+    "source": {
+      "year": 2018,
+      "number": 19,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 4
+    },
+    "stem": "32 位语义下做 FFFFFFFFH−FFFFFFF0H。定义 CF 为 1 表示借位，求 CF、OF。",
+    "options": {
+      "A": "0、0",
+      "B": "1、0",
+      "C": "0、1",
+      "D": "1、1"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "按无符号比较左操作数更大，无借位。按有符号解释是 −1−(−16)=15，不溢出。",
+    "number": 23
+  },
+  {
+    "id": "co-bank-2020-43",
+    "type": "case",
+    "conceptId": "integer-multiply",
+    "group": "3.3 定点数的乘法运算",
+    "source": {
+      "year": 2020,
+      "number": 43,
+      "paperPage": 12,
+      "answerPage": 9
+    },
+    "stem": "函数 umul 和 imul 分别计算 n 位无符号乘法和补码乘法，均返回低 n 位。某机器 ALU 本身只做加减和逻辑；可选软件移加循环、带硬件控制的 ALU/移位器乘法指令，或阵列乘法器指令。",
+    "prompts": [
+      "无乘法指令时为什么仍能计算两个函数？",
+      "复用 ALU、移位器和寄存器时，乘法控制逻辑负责什么？",
+      "在题设三种组织下比较最快和最慢，并说明依据。",
+      "n=32、x=2³¹−1、y=2 时给出两种 64 位完整乘积及截低位后是否溢出，说明无符号判断规则。"
+    ],
+    "explanationSupplement": "可把乘数按位展开为 2 的幂的和，用加减、移位和循环形成部分积。有符号乘法须处理符号位权或重编码。\n控制逻辑读乘数相关位，决定当前拍加、减或跳过，发移位和锁存使能，并统计轮数至停止。\n软件循环须取指和执行多条指令，题设下最慢；组合阵列并行归约部分积，题设下最快。复用 ALU 的硬件指令可免去软件每次循环取指。\n两个输入均非负，两种完整乘积同为 00000000FFFFFFFEH。高半为零，故 umul 不溢出；低半作为 int 的最高位为 1，高半不是其符号扩展，所以 imul 的结果超出范围。",
+    "number": 24
+  },
+  {
+    "id": "co-bank-2023-16",
+    "type": "single",
+    "conceptId": "alu",
+    "group": "3.6 运算器",
+    "source": {
+      "year": 2023,
+      "number": 16,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 3
+    },
+    "stem": "32 位减法器以 CF=1 报告无符号借位。若 x=10、y=−20，计算 x−y 后的 OF、CF 是多少？",
+    "options": {
+      "A": "0、0",
+      "B": "0、1",
+      "C": "1、0",
+      "D": "1、1"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "补码差为 30，可表示，OF=0。按无符号解释，y 的位串代表 2³²−20，大于 10，需要借位。",
+    "number": 25
+  },
+  {
+    "id": "co-bank-2024-15",
+    "type": "single",
+    "conceptId": "integer-multiply",
+    "group": "3.3 定点数的乘法运算",
+    "source": {
+      "year": 2024,
+      "number": 15,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 3
+    },
+    "stem": "关于硬件或编译器实现整数乘法，哪项错误？",
+    "options": {
+      "A": "组合阵列的整次乘法可在足够长的一拍内完成",
+      "B": "复用一个 ALU 分步移加通常需要多拍",
+      "C": "常数乘法可拆成固定移位和加减",
+      "D": "两个变量的乘法不能用循环移位与加法实现"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "循环按乘数各位累加相应移位的被乘数即可。常量已知时还能删掉恒定为零的部分积。",
+    "number": 26
+  },
+  {
+    "id": "co-bank-2025-14",
+    "type": "single",
+    "conceptId": "integer-add-sub",
+    "group": "3.2 定点数的加法和减法运算",
+    "source": {
+      "year": 2025,
+      "number": 14,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "D"
+    },
+    "stem": "8 位补码寄存器 x=A3H、y=75H，运算 x−y 保留低 8 位。按补码读回结果，给出结果与 OF。",
+    "options": {
+      "A": "24、0",
+      "B": "24、1",
+      "C": "46、0",
+      "D": "46、1"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "x=−93、y=117，数学差 −210 超界。低 8 位按模 256 为 46，OF=1。",
+    "number": 27
+  },
+  {
+    "id": "co-bank-2025-44",
+    "type": "case",
+    "conceptId": "integer-divide",
+    "group": "3.4 定点数的除法运算",
+    "source": {
+      "year": 2025,
+      "number": 44,
+      "paperPage": 11,
+      "answerPage": 6
+    },
+    "stem": "32 位补码除法指令以 64 位寄存器对 {R0,R1} 作被除数，R2 作除数，返回 32 位商。程序把 d[i] 放入 R1 后先执行符号扩展，把它变成 {R0,R1}，再运行 IDIV。图中 R、Q、Y 是除法器内部寄存器。",
+    "prompts": [
+      "若 d[i]=87654321H、x=000000FFH，给出 R、Q、Y 初值。计数器在哪部分？ALUop 切换哪种运算？",
+      "列出该程序中除零和商溢出时 d[i]、x 的十六进制情形。出现异常后，CPU 在响应阶段需做什么？"
+    ],
+    "explanationSupplement": "R=FFFFFFFFH（复制 d[i] 符号位）、Q=87654321H、Y=000000FFH。控制逻辑包含轮次计数器，ALU 在部分余数迭代中执行加或减。\n当 x=00000000H 时，任意被除数均可触发除零。d[i]=80000000H 且 x=FFFFFFFFH 时，数学商为 +2³¹，超出有符号 32 位范围。\nCPU 按题给异常模型保存断点和状态，设置中断控制状态，并将 PC 改为异常处理入口。处理程序自行保存额外软件现场。",
+    "figure": {
+      "asset": "assets/organization/case-2025-44.png",
+      "alt": "补码除法器含 32 位 ALU、余数寄存器 R、被除数低位或商寄存器 Q、除数寄存器 Y 和控制逻辑。",
+      "caption": "题目配图"
+    },
+    "number": 28
+  },
+  {
+    "id": "co-bank-2026-13",
+    "type": "single",
+    "conceptId": "shifts",
+    "group": "3.1 移位运算",
+    "source": {
+      "year": 2026,
+      "number": 13,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "A"
+    },
+    "stem": "8 位补码位串 10100110 先算术右移 3 位，再低位补零左移 2 位，只保留 8 位。结果是？",
+    "options": {
+      "A": "11010000",
+      "B": "11010011",
+      "C": "01010000",
+      "D": "01010011"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "复制符号位，右移后是 11110100。左移 2 位并截低 8 位得到 11010000。",
+    "number": 29
+  }
+]

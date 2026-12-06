@@ -221,7 +221,12 @@ function publishQuestions(questions) {
 
 function renderPage(relHtmlPath, pageType, payload, visuals = []) {
   const rootPrefix = rootPrefixFor(relHtmlPath);
-  const chapterVersions = { 'computer/security': '?v=security-26-14', 'computer/network': '?v=network-7', 'computer/database': '?v=database-5' };
+  const chapterVersions = {
+    'computer/security': '?v=security-26-14',
+    'computer/network': '?v=network-7',
+    'computer/database': '?v=database-5',
+    'computer/organization': '?v=organization-2',
+  };
   const chapterVersion = pageType === 'chapter' ? chapterVersions[payload.course.route] : '';
   const inlineTemplates = visuals
     .filter(v => diagramTemplates[v.type])
@@ -236,6 +241,9 @@ function renderPage(relHtmlPath, pageType, payload, visuals = []) {
   }
   if (visuals.some(visual => visual.type.startsWith('net-'))) {
     visualScriptTags.push(`<script src="${rootPrefix}assets/visuals/network-visuals.js${chapterVersion}"></script>`);
+  }
+  if (visuals.some(visual => visual.type.startsWith('co-'))) {
+    visualScriptTags.push(`<script src="${rootPrefix}assets/visuals/organization-visuals.js${chapterVersion}"></script>`);
   }
   const questionImages = [...new Set(payload.questions?.flatMap(question => question.figure ? [question.figure.asset] : []))];
   const inlineData = JSON.stringify(payload)
@@ -270,7 +278,7 @@ fs.mkdirSync(dist, { recursive: true });
 writeOut('assets/styles.css', read('src/styles.css'));
 writeOut('assets/quiz.js', read('src/quiz.js'));
 writeOut('assets/app.js', read('src/app.js'));
-for (const fname of ['market.js', 'micro-visuals.js', 'macro-fin-visuals.js', 'static-visuals.js', 'extra-visuals.js', 'security-visuals.js', 'network-visuals.js', 'database-visuals.js']) {
+for (const fname of ['market.js', 'micro-visuals.js', 'macro-fin-visuals.js', 'static-visuals.js', 'extra-visuals.js', 'security-visuals.js', 'network-visuals.js', 'database-visuals.js', 'organization-visuals.js']) {
   writeOut(`assets/visuals/${fname}`, read(`src/visuals/${fname}`));
 }
 writeOut('manifest.webmanifest', read('src/manifest.webmanifest'));
@@ -305,11 +313,11 @@ for (const course of courses) {
     const questions = publishQuestions(readJson(`courses/${course.route}/chapters/${ch.id}-questions.json`));
     for (const { figure } of questions) {
       if (!figure) continue;
-      const asset = /^assets\/(network|database)\/([a-z\d-]+\.svg)$/.exec(figure.asset);
+      const asset = /^assets\/(network|database|organization)\/([a-z\d-]+\.(?:svg|png))$/.exec(figure.asset);
       if (!asset || course.route !== `computer/${asset[1]}`) {
         throw new Error(`Invalid question figure asset: ${figure.asset}`);
       }
-      writeOut(figure.asset, read(`courses/${course.route}/figures/${asset[2]}`));
+      writeOut(figure.asset, fs.readFileSync(path.join(root, 'courses', course.route, 'figures', asset[2])));
     }
     const key = `${course.route}/${ch.id}`;
     const visuals = lessonVisuals || visualsMap[key] || [];

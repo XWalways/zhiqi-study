@@ -1,0 +1,326 @@
+{
+  "title": "计算机系统概述",
+  "subtitle": "从硬件和软件层次进入存储程序计算机，完成取指分析和性能计算。",
+  "sections": [
+    {
+      "summary": "从编译、装载到指令执行，追踪一条加法语句依赖的硬件与软件。",
+      "keyTakeaway": "硬件提供运算、存储与通信能力，系统软件管理资源并建立程序可执行的环境。",
+      "pitfall": "源代码中的一条语句可能编译成若干条机器指令，操作系统也不会替 CPU 完成加法。",
+      "id": "system-components",
+      "title": "1.1 计算机系统的组成",
+      "example": "执行 s=a+b 时，编译器可生成两次 LOAD、一次 ADD 和一次 STORE；操作系统把代码和数据装入可运行进程，CPU 最后将结果写到 s。若 a、b 已在寄存器中，编译器可以省去相应的 LOAD。",
+      "bodyHtml": "<h4>硬件和软件如何协作</h4>\n<p><strong>硬件｜运算器、控制器、存储器、输入设备和输出设备</strong>　计算机用有形电路传送、保存和变换二进制信息。CPU 从主存获取指令，控制器产生时序和控制信号，运算器执行运算，输入与输出设备通过接口交换数据。</p>\n<p><strong>软件｜系统软件与应用软件</strong>　操作系统、语言处理程序和常用服务程序属于系统软件。应用软件面向任务，通过系统调用、标准库等接口请求文件、终端与进程资源。</p>\n<h4>固件和程序</h4>\n<p><strong>固件｜写在非易失存储中的程序</strong>　电源接通后，处理器按平台约定从复位入口取指，固件配置硬件并移交控制。固件属于程序，即使驻留在 ROM 或闪存中。</p>\n<figure class=\"organization-figure\"><div class=\"scan-diagram\" role=\"region\" aria-label=\"从源语句到主存结果\" tabindex=\"0\"><svg viewBox=\"0 0 720 112\" role=\"img\" aria-label=\"从源语句到主存结果\"><title>从源语句到主存结果</title><rect x=\"10\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"89\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"89\" dy=\"0\">源文件</tspan></text><text x=\"89\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"89\" dy=\"0\">s=a+b</tspan></text><path d=\"M172 55h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"190\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"269\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"269\" dy=\"0\">编译器</tspan></text><text x=\"269\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"269\" dy=\"0\">LOAD / ADD /</tspan><tspan x=\"269\" dy=\"19\">STORE</tspan></text><path d=\"M352 55h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"370\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"449\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"449\" dy=\"0\">操作系统</tspan></text><text x=\"449\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"449\" dy=\"0\">装载并建立进程</tspan></text><path d=\"M532 55h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"550\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"629\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"629\" dy=\"0\">CPU 与主存</tspan></text><text x=\"629\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"629\" dy=\"0\">读 a、b，写 s</tspan></text></svg></div><figcaption>从源语句到主存结果</figcaption><p class=\"diagram-scroll-hint\">左右滑动查看完整配图。</p></figure>\n<p><a href=\"https://github.com/Destinnnnn/Note/blob/672b98ae21c5cefc3d6aa463be18c4acdae36801/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86-%E5%9B%BE%E8%B0%B1%E7%89%88/1.1%20%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E7%9A%84%E7%BB%84%E6%88%90.md\">原笔记 · 1.1 计算机系统的组成</a></p>"
+    },
+    {
+      "summary": "按器件、存储程序和微处理器三条线理解计算机发展。",
+      "keyTakeaway": "电子器件决定集成度和可靠性边界，程序的组织方式决定机器能否方便地执行不同任务。",
+      "pitfall": "电子器件代际和体系结构是不同维度，同代机器可以采用不同组织方式。",
+      "id": "computer-history",
+      "title": "1.2 计算机的发展",
+      "example": "把固定布线的算术系统改成能存放 32 条程序指令的机器后，可在更换指令序列时复用同一套 ALU。后来把 CPU 集成到一片芯片又跨过了物理规模的门槛，两次变化解决的是不同问题。",
+      "bodyHtml": "<h4>电子计算机的演进</h4>\n<p><strong>电子管 → 晶体管 → 集成电路 → 大规模集成电路</strong>　器件由电子管演进至半导体晶体管和集成电路，单板可容纳的逻辑规模增大，体积与单位功能功耗下降。大规模与超大规模集成支撑微处理器和复杂片上系统。</p>\n<p><strong>早期电子计算机与存储程序</strong>　ENIAC 体现高速电子运算，早期改换任务依赖重新连线。存储程序结构把指令编码存入可读存储器，通过改变内容切换程序。</p>\n<p><strong>机器语言、汇编与高级语言｜器件演进为更复杂的软件创造条件</strong>　机器语言直接使用编码，汇编以符号指令便于编程。进入晶体管时代，高级语言如 FORTRAN 和 COBOL 开始用于科学计算和商业处理。后来编译器和操作系统使复杂应用可在不同层次复用。</p>\n<p><strong>摩尔定律与系统性能｜器件密度增长并不保证单程序等比例提速</strong>　摩尔定律是对集成电路可容纳晶体管数量长期增长的经验观察。性能还取决于存储层次、互连、软件和可并行部分。</p>\n<h4>规模、应用与未来方向</h4>\n<p><strong>大型机、微型机、嵌入式机与高性能系统</strong>　大型机偏向大规模事务，微型机服务个人计算，嵌入式系统面向设备专用任务，高性能系统集合大量算力。分类依据是组织与用途，同一系统可能组合多类处理器。</p>\n<figure class=\"organization-figure\"><div class=\"scan-diagram\" role=\"region\" aria-label=\"器件演进与集成尺度\" tabindex=\"0\"><svg viewBox=\"0 0 720 112\" role=\"img\" aria-label=\"器件演进与集成尺度\"><title>器件演进与集成尺度</title><rect x=\"10\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"89\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"89\" dy=\"0\">电子管</tspan></text><text x=\"89\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"89\" dy=\"0\">分立电子开关</tspan></text><path d=\"M172 55h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"190\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"269\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"269\" dy=\"0\">晶体管</tspan></text><text x=\"269\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"269\" dy=\"0\">半导体器件</tspan></text><path d=\"M352 55h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"370\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"449\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"449\" dy=\"0\">集成电路</tspan></text><text x=\"449\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"449\" dy=\"0\">多器件同片</tspan></text><path d=\"M532 55h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"550\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"629\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"629\" dy=\"0\">大规模集成</tspan></text><text x=\"629\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"629\" dy=\"0\">微处理器与 SoC</tspan></text></svg></div><figcaption>器件演进与集成尺度</figcaption><p class=\"diagram-scroll-hint\">左右滑动查看完整配图。</p></figure>\n<p><a href=\"https://github.com/Destinnnnn/Note/blob/672b98ae21c5cefc3d6aa463be18c4acdae36801/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86-%E5%9B%BE%E8%B0%B1%E7%89%88/1.2%20%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%9A%84%E5%8F%91%E5%B1%95.md\">原笔记 · 1.2 计算机的发展</a></p>"
+    },
+    {
+      "summary": "定位五大部件与寄存器，并比较早期运算器中心结构和现代存储中心结构。",
+      "keyTakeaway": "CPU 由控制器、运算器和寄存器等构成，主存与 I/O 设备经互连交换数据。",
+      "pitfall": "CPU 和主机范围不同。经典教材常用「CPU＋主存」描述主机，外存经 I/O 路径连接。",
+      "id": "computer-hardware",
+      "title": "1.3 计算机硬件",
+      "example": "处理器执行 LOAD R1,[0x30] 时，0x30 送入 MAR，控制器发读命令，主存返回的内容经 MDR 流入 R1。随后磁盘 DMA 也可争用主存通路。",
+      "bodyHtml": "<h4>计算机硬件的组成</h4>\n<p><strong>运算器和控制器｜ALU、ACC、PC、IR</strong>　ALU 完成算术和逻辑运算，ACC 可保存运算结果。控制器用 PC 指向要取的指令，用 IR 保存取出的指令，并根据译码和时序生成控制信号。</p>\n<p><strong>主存与外围设备｜MAR、MDR 和 I/O</strong>　在教学模型中 MAR 持有访存地址，MDR 暂存读写数据。输入设备把外部信号变为机器可用数据，输出设备将计算结果送往外部。</p>\n<h4>CPU 内部部件与现代互连</h4>\n<p><strong>存储中心与共享带宽｜I/O 可以经 DMA 访问主存</strong>　早期结构的数据传送常经过运算器，现代结构允许 CPU 与主存、I/O 与主存沿各自通路交互。共享互连上的同时请求需要仲裁。</p>\n<figure class=\"organization-figure\"><div class=\"scan-diagram\" role=\"region\" aria-label=\"一次 LOAD 的地址与数据通路\" tabindex=\"0\"><svg viewBox=\"0 0 720 112\" role=\"img\" aria-label=\"一次 LOAD 的地址与数据通路\"><title>一次 LOAD 的地址与数据通路</title><rect x=\"10\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"89\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"89\" dy=\"0\">MAR</tspan></text><text x=\"89\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"89\" dy=\"0\">0x30 → 主存</tspan></text><path d=\"M172 55h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"190\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"269\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"269\" dy=\"0\">主存单元</tspan></text><text x=\"269\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"269\" dy=\"0\">M[0x30]=0x2A</tspan></text><path d=\"M352 55h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"370\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"449\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"449\" dy=\"0\">MDR</tspan></text><text x=\"449\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"449\" dy=\"0\">接收 0x2A</tspan></text><path d=\"M532 55h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"550\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"629\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"629\" dy=\"0\">寄存器 R1</tspan></text><text x=\"629\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"629\" dy=\"0\">写入 0x2A</tspan></text></svg></div><figcaption>一次 LOAD 的地址与数据通路</figcaption><p class=\"diagram-scroll-hint\">左右滑动查看完整配图。</p></figure>\n<p>相关考点　<a href=\"./08.html#io-control\">8.4 I/O控制方式</a></p>\n<p><a href=\"https://github.com/Destinnnnn/Note/blob/672b98ae21c5cefc3d6aa463be18c4acdae36801/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86-%E5%9B%BE%E8%B0%B1%E7%89%88/1.3%20%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%A1%AC%E4%BB%B6.md\">原笔记 · 1.3 计算机硬件</a></p>"
+    },
+    {
+      "summary": "沿高级语言、汇编、机器指令和操作系统接口区分各类软件。",
+      "keyTakeaway": "机器语言直接由处理器执行，汇编器处理汇编源程序，编译器或解释器处理高级语言。",
+      "pitfall": "链接解析跨文件符号，装载建立程序运行时的内存映像，两者的时机和职责不同。",
+      "id": "computer-software",
+      "title": "1.4 计算机软件",
+      "example": "main.c 调用另一个模块中的 sum，编译阶段产生带未解析引用的目标文件。链接器找到 sum 的定义并修正引用，装载后 CPU 在 CALL 中把控制流转移至实际入口。",
+      "bodyHtml": "<h4>系统软件和应用软件</h4>\n<p><strong>系统软件｜管理资源和提供公共服务</strong>　操作系统负责进程、存储、文件与设备管理；编译器、汇编器、链接器属于开发与语言处理工具；浏览器、制表软件等面向应用任务。</p>\n<h4>语言、翻译与执行</h4>\n<p><strong>从汇编和高级语言到机器指令</strong>　机器语言以操作码和操作数字段编码。汇编用助记符表达对应操作；高级语言中的表达式、循环和类型经编译可展开成多条机器指令。解释执行可以逐条或经中间表示处理。</p>\n<p><strong>编译 → 汇编 → 链接 → 装载</strong>　编译将源程序转化为目标代码或汇编，汇编完成机器编码。链接拼接目标模块并解析符号与重定位，装载将可执行内容映射进进程地址空间。</p>\n<figure class=\"organization-figure\"><div class=\"scan-diagram\" role=\"region\" aria-label=\"多模块 C 程序的执行链\" tabindex=\"0\"><svg viewBox=\"0 0 720 112\" role=\"img\" aria-label=\"多模块 C 程序的执行链\"><title>多模块 C 程序的执行链</title><rect x=\"10\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"89\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"89\" dy=\"0\">main.c 与 sum.c</tspan></text><text x=\"89\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"89\" dy=\"0\">源代码</tspan></text><path d=\"M172 55h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"190\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"269\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"269\" dy=\"0\">main.o 与 sum.o</tspan></text><text x=\"269\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"269\" dy=\"0\">目标模块</tspan></text><path d=\"M352 55h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"370\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"449\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"449\" dy=\"0\">链接器</tspan></text><text x=\"449\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"449\" dy=\"0\">解析 sum 符号</tspan></text><path d=\"M532 55h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"550\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"629\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"629\" dy=\"0\">装载器</tspan></text><text x=\"629\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"629\" dy=\"0\">映射入口后取指</tspan></text></svg></div><figcaption>多模块 C 程序的执行链</figcaption><p class=\"diagram-scroll-hint\">左右滑动查看完整配图。</p></figure>\n<p><a href=\"https://github.com/Destinnnnn/Note/blob/672b98ae21c5cefc3d6aa463be18c4acdae36801/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86-%E5%9B%BE%E8%B0%B1%E7%89%88/1.4%20%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%BD%AF%E4%BB%B6.md\">原笔记 · 1.4 计算机软件</a></p>"
+    },
+    {
+      "summary": "从可见接口与内部实现区分 ISA、微体系结构、操作系统与高级语言层。",
+      "keyTakeaway": "ISA 规定机器指令、程序可见寄存器及寻址等。微体系结构决定怎样执行这些指令。",
+      "pitfall": "相同 ISA 的机器可以使用不同流水线和 Cache。脏位、控制信号数量等通常属于具体实现。",
+      "id": "system-layers",
+      "title": "1.5 计算机系统的层次结构",
+      "example": "两颗执行同一 ADD 指令的处理器可以分别用单周期数据通路和多级流水线。对于同样的输入，架构可见的结果一致；完成延迟、时钟频率和吞吐量可以不同。",
+      "bodyHtml": "<h4>从逻辑电路到高级语言</h4>\n<p><strong>逻辑电路层｜逻辑门、寄存器和选择器承载基本硬件状态与信号</strong>　同样的逻辑功能有时可由硬件单元实现，也可拆成软件指令序列。两种实现的开销、时间与暴露接口可能不同。</p>\n<p><strong>微程序与机器指令层｜控制信号实现 ISA 指令</strong>　微指令可定义一次或一组微操作；机器指令层以机器指令为程序接口。同一 ISA 也可以用硬布线产生控制信号。</p>\n<p><strong>操作系统、汇编、高级语言与应用层</strong>　系统调用向程序提供受控的资源操作。汇编把机器指令的编码换成助记符，高级语言提供数据和控制抽象，应用根据这些接口完成任务。</p>\n<h4>体系结构和组成</h4>\n<p><strong>ISA 与微体系结构｜语义稳定，性能可变</strong>　访存指令的可见效果、操作数字长和异常语义属于架构约定。寄存器堆端口、Cache 容量以及流水级划分由具体实现决定。</p>\n<figure class=\"organization-figure\"><div class=\"scan-diagram\" role=\"region\" aria-label=\"软件可见接口和硬件实现\" tabindex=\"0\"><svg viewBox=\"0 0 720 272\" role=\"img\" aria-label=\"软件可见接口和硬件实现\"><title>软件可见接口和硬件实现</title><rect x=\"10\" y=\"8\" width=\"700\" height=\"56\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><path d=\"M244 8v56\" stroke=\"var(--accent-line)\"/><text x=\"25\" y=\"32\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"25\" dy=\"0\">应用与高级语言</tspan></text><text x=\"259\" y=\"32\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--muted)\"><tspan x=\"259\" dy=\"0\">C 表达式及库调用</tspan></text><rect x=\"10\" y=\"73\" width=\"700\" height=\"56\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><path d=\"M244 73v56\" stroke=\"var(--accent-line)\"/><text x=\"25\" y=\"97\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"25\" dy=\"0\">操作系统与汇编</tspan></text><text x=\"259\" y=\"97\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--muted)\"><tspan x=\"259\" dy=\"0\">系统调用与助记符</tspan></text><rect x=\"10\" y=\"138\" width=\"700\" height=\"56\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><path d=\"M244 138v56\" stroke=\"var(--accent-line)\"/><text x=\"25\" y=\"162\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"25\" dy=\"0\">ISA</tspan></text><text x=\"259\" y=\"162\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--muted)\"><tspan x=\"259\" dy=\"0\">ADD 的编码与结果</tspan></text><rect x=\"10\" y=\"203\" width=\"700\" height=\"56\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><path d=\"M244 203v56\" stroke=\"var(--accent-line)\"/><text x=\"25\" y=\"227\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"25\" dy=\"0\">微体系结构</tspan></text><text x=\"259\" y=\"227\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--accent)\"><tspan x=\"259\" dy=\"0\">ALU、旁路与控制信号</tspan></text></svg></div><figcaption>软件可见接口和硬件实现</figcaption><p class=\"diagram-scroll-hint\">左右滑动查看完整配图。</p></figure>\n<p><a href=\"https://github.com/Destinnnnn/Note/blob/672b98ae21c5cefc3d6aa463be18c4acdae36801/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86-%E5%9B%BE%E8%B0%B1%E7%89%88/1.5%20%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E7%9A%84%E5%B1%82%E6%AC%A1%E7%BB%93%E6%9E%84.md\">原笔记 · 1.5 计算机系统的层次结构</a></p>"
+    },
+    {
+      "summary": "用一次取指、译码、执行和写回来追踪存储程序计算机。",
+      "keyTakeaway": "取指使用 PC 和 MAR，读出的指令经 MDR 送入 IR。正常顺序执行时 PC 更新到下一条指令。",
+      "pitfall": "PC 增量以编址单位和指令长度为准。跳转成立时执行阶段还可能重写 PC。",
+      "id": "stored-program",
+      "title": "1.6 计算机的基本工作原理",
+      "example": "按字节编址，假设每条指令 4 B，PC=0x100。取出并译码 ADD 后，顺序 PC=0x104；若另一条位于 0x100 的跳转指令命中目标 0x180，其下一次取指地址为 0x180。",
+      "bodyHtml": "<h4>指令和数据的存储</h4>\n<p><strong>存储程序｜二进制指令按地址保存在主存</strong>　指令和数据都可由二进制位串表示。CPU 在取指阶段将读到的位串交给译码器，在操作数读取阶段把它交给数据通路。</p>\n<h4>运算器中的寄存器分工</h4>\n<p><strong>ACC、MQ、X 与 ALU｜累加结果、乘商和第二操作数</strong>　经典教学运算器中，加减用 ACC、X 分别存第一和第二操作数。乘法可用 ACC 存乘积高位、MQ 存低位。除法结束后 ACC 可保存余数，MQ 保存商。</p>\n<h4>取指、分析与执行</h4>\n<p><strong>取指｜MAR ← PC，MDR ← M[MAR]，IR ← MDR</strong>　这些寄存器传送描述教学模型中的顺序约束。指令地址可与下一 PC 的计算并行，具体时钟拍受总线和存储器控制影响。</p>\n<p><strong>译码和执行｜选 ALU 操作，形成地址或结果</strong>　控制器识别操作码和寻址方式。ALU 可以执行计算，也可以用基址和偏移形成地址。执行完成后写寄存器、写内存或更新 PC。</p>\n<figure class=\"organization-figure\"><div class=\"scan-diagram\" role=\"region\" aria-label=\"定长指令的取指和执行\" tabindex=\"0\"><svg viewBox=\"0 0 720 112\" role=\"img\" aria-label=\"定长指令的取指和执行\"><title>定长指令的取指和执行</title><rect x=\"10\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"89\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"89\" dy=\"0\">PC=0x100</tspan></text><text x=\"89\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"89\" dy=\"0\">MAR ← PC</tspan></text><path d=\"M172 55h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"190\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"269\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"269\" dy=\"0\">主存读指令</tspan></text><text x=\"269\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"269\" dy=\"0\">MDR ← M[0x100]</tspan></text><path d=\"M352 55h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"370\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"449\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"449\" dy=\"0\">IR 与译码</tspan></text><text x=\"449\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"449\" dy=\"0\">IR ← MDR</tspan></text><path d=\"M532 55h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"550\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"629\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"629\" dy=\"0\">顺序下一条</tspan></text><text x=\"629\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"629\" dy=\"0\">PC ← 0x104</tspan></text></svg></div><figcaption>定长指令的取指和执行</figcaption><p class=\"diagram-scroll-hint\">左右滑动查看完整配图。</p></figure>\n<p><a href=\"https://github.com/Destinnnnn/Note/blob/672b98ae21c5cefc3d6aa463be18c4acdae36801/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86-%E5%9B%BE%E8%B0%B1%E7%89%88/1.6%20%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%9A%84%E5%9F%BA%E6%9C%AC%E5%B7%A5%E4%BD%9C%E5%8E%9F%E7%90%86.md\">原笔记 · 1.6 计算机的基本工作原理</a></p>"
+    },
+    {
+      "summary": "从指令条数、CPI 和主频求 CPU 时间，并根据题目口径计算吞吐量。",
+      "keyTakeaway": "CPU 时间=指令条数×平均 CPI÷主频，MIPS=以 MHz 表示的主频÷平均 CPI。",
+      "pitfall": "主频高、MIPS 大并不单独决定某程序的完成时间；混合指令要按动态指令条数加权。",
+      "id": "performance-metrics",
+      "title": "1.7 计算机系统的性能指标",
+      "example": "程序执行 6×10⁸ 条指令，其中 75% 各需 1 周期，25% 各需 5 周期。平均 CPI=2，总周期 1.2×10⁹。在 2.4 GHz 下 CPU 时间 0.5 s，速率 1200 MIPS。",
+      "bodyHtml": "<h4>基本性能指标</h4>\n<p><strong>响应时间与吞吐量｜秒/任务和任务/秒</strong>　响应时间衡量一次任务从发起到完成的耗时，吞吐量衡量单位时间完成的工作量。改善并行能力可能提高吞吐量而不缩短单个任务。</p>\n<p><strong>机器字长与存储容量｜位宽与可编址单位</strong>　机器字长通常指处理器一次常规处理的整数位数。地址位数与编址单位决定理论地址空间，32 位字长与 32 位地址总线是不同条件。二进制容量使用 KiB、MiB、GiB，每级相差 2¹⁰；传输规格用 kB、MB、GB 时按题设确定十进制或二进制口径。</p>\n<h4>与运算速度相关的性能指标</h4>\n<p><strong>平均 CPI＝Σ(各类动态指令比例×该类 CPI)</strong>　指令周期数是在实际动态执行路径上累计得到。主频的倒数是时钟周期，CPU 时间可拆成指令条数、平均 CPI 与时钟周期的乘积。</p>\n<p><strong>MIPS 与 FLOPS｜先确定计数对象</strong>　MIPS 按机器指令计数，FLOPS 按浮点操作计数。不同指令序列的指令有不同工作量，跨 ISA 比较应使用相同程序工作负载。</p>\n<p><strong>局部加速｜T新＝T不变＋T可加速÷加速倍数</strong>　若只提升 CPU 速度，I/O 等待保持原值。整体加速比是 T旧/T新。</p>\n<figure class=\"organization-figure\"><div class=\"scan-diagram\" role=\"region\" aria-label=\"从指令分布推到 CPU 时间\" tabindex=\"0\"><svg viewBox=\"0 0 720 112\" role=\"img\" aria-label=\"从指令分布推到 CPU 时间\"><title>从指令分布推到 CPU 时间</title><rect x=\"10\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"89\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"89\" dy=\"0\">6×10⁸ 条</tspan></text><text x=\"89\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"89\" dy=\"0\">75%×1 + 25%×5</tspan></text><path d=\"M172 55h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"190\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"269\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"269\" dy=\"0\">CPI=2</tspan></text><text x=\"269\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"269\" dy=\"0\">1.2×10⁹ 周期</tspan></text><path d=\"M352 55h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"370\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"449\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"449\" dy=\"0\">2.4 GHz</tspan></text><text x=\"449\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"449\" dy=\"0\">2.4×10⁹ 周期/秒</tspan></text><path d=\"M532 55h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"550\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"629\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"629\" dy=\"0\">CPU 时间</tspan></text><text x=\"629\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"629\" dy=\"0\">0.5 秒</tspan></text></svg></div><figcaption>从指令分布推到 CPU 时间</figcaption><p class=\"diagram-scroll-hint\">左右滑动查看完整配图。</p></figure>\n<p><a href=\"https://github.com/Destinnnnn/Note/blob/672b98ae21c5cefc3d6aa463be18c4acdae36801/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86-%E5%9B%BE%E8%B0%B1%E7%89%88/1.7%20%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%B3%BB%E7%BB%9F%E7%9A%84%E6%80%A7%E8%83%BD%E6%8C%87%E6%A0%87.md\">原笔记 · 1.7 计算机系统的性能指标</a></p>"
+    }
+  ],
+  "mindmap": [
+    {
+      "label": "1.1 计算机系统的组成",
+      "target": "system-components",
+      "children": [
+        {
+          "label": "硬件和软件如何协作",
+          "target": "system-components",
+          "children": [
+            {
+              "label": "硬件｜运算器、控制器、存储器、输入设备和输出设备",
+              "target": "system-components",
+              "highlight": true
+            },
+            {
+              "label": "软件｜系统软件与应用软件",
+              "target": "system-components"
+            }
+          ]
+        },
+        {
+          "label": "固件和程序",
+          "target": "system-components",
+          "children": [
+            {
+              "label": "固件｜写在非易失存储中的程序",
+              "target": "system-components",
+              "highlight": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "1.2 计算机的发展",
+      "target": "computer-history",
+      "children": [
+        {
+          "label": "电子计算机的演进",
+          "target": "computer-history",
+          "children": [
+            {
+              "label": "电子管 → 晶体管 → 集成电路 → 大规模集成电路",
+              "target": "computer-history",
+              "highlight": true
+            },
+            {
+              "label": "早期电子计算机与存储程序",
+              "target": "computer-history"
+            },
+            {
+              "label": "机器语言、汇编与高级语言｜器件演进为更复杂的软件创造条件",
+              "target": "computer-history"
+            },
+            {
+              "label": "摩尔定律与系统性能｜器件密度增长并不保证单程序等比例提速",
+              "target": "computer-history"
+            }
+          ]
+        },
+        {
+          "label": "规模、应用与未来方向",
+          "target": "computer-history",
+          "children": [
+            {
+              "label": "大型机、微型机、嵌入式机与高性能系统",
+              "target": "computer-history",
+              "highlight": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "1.3 计算机硬件",
+      "target": "computer-hardware",
+      "children": [
+        {
+          "label": "计算机硬件的组成",
+          "target": "computer-hardware",
+          "children": [
+            {
+              "label": "运算器和控制器｜ALU、ACC、PC、IR",
+              "target": "computer-hardware",
+              "highlight": true
+            },
+            {
+              "label": "主存与外围设备｜MAR、MDR 和 I/O",
+              "target": "computer-hardware"
+            }
+          ]
+        },
+        {
+          "label": "CPU 内部部件与现代互连",
+          "target": "computer-hardware",
+          "children": [
+            {
+              "label": "存储中心与共享带宽｜I/O 可以经 DMA 访问主存",
+              "target": "computer-hardware",
+              "highlight": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "1.4 计算机软件",
+      "target": "computer-software",
+      "children": [
+        {
+          "label": "系统软件和应用软件",
+          "target": "computer-software",
+          "children": [
+            {
+              "label": "系统软件｜管理资源和提供公共服务",
+              "target": "computer-software",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "label": "语言、翻译与执行",
+          "target": "computer-software",
+          "children": [
+            {
+              "label": "从汇编和高级语言到机器指令",
+              "target": "computer-software",
+              "highlight": true
+            },
+            {
+              "label": "编译 → 汇编 → 链接 → 装载",
+              "target": "computer-software"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "1.5 计算机系统的层次结构",
+      "target": "system-layers",
+      "children": [
+        {
+          "label": "从逻辑电路到高级语言",
+          "target": "system-layers",
+          "children": [
+            {
+              "label": "逻辑电路层｜逻辑门、寄存器和选择器承载基本硬件状态与信号",
+              "target": "system-layers",
+              "highlight": true
+            },
+            {
+              "label": "微程序与机器指令层｜控制信号实现 ISA 指令",
+              "target": "system-layers"
+            },
+            {
+              "label": "操作系统、汇编、高级语言与应用层",
+              "target": "system-layers"
+            }
+          ]
+        },
+        {
+          "label": "体系结构和组成",
+          "target": "system-layers",
+          "children": [
+            {
+              "label": "ISA 与微体系结构｜语义稳定，性能可变",
+              "target": "system-layers",
+              "highlight": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "1.6 计算机的基本工作原理",
+      "target": "stored-program",
+      "children": [
+        {
+          "label": "指令和数据的存储",
+          "target": "stored-program",
+          "children": [
+            {
+              "label": "存储程序｜二进制指令按地址保存在主存",
+              "target": "stored-program",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "label": "运算器中的寄存器分工",
+          "target": "stored-program",
+          "children": [
+            {
+              "label": "ACC、MQ、X 与 ALU｜累加结果、乘商和第二操作数",
+              "target": "stored-program",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "label": "取指、分析与执行",
+          "target": "stored-program",
+          "children": [
+            {
+              "label": "取指｜MAR ← PC，MDR ← M[MAR]，IR ← MDR",
+              "target": "stored-program",
+              "highlight": true
+            },
+            {
+              "label": "译码和执行｜选 ALU 操作，形成地址或结果",
+              "target": "stored-program"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "1.7 计算机系统的性能指标",
+      "target": "performance-metrics",
+      "children": [
+        {
+          "label": "基本性能指标",
+          "target": "performance-metrics",
+          "children": [
+            {
+              "label": "响应时间与吞吐量｜秒/任务和任务/秒",
+              "target": "performance-metrics",
+              "highlight": true
+            },
+            {
+              "label": "机器字长与存储容量｜位宽与可编址单位",
+              "target": "performance-metrics"
+            }
+          ]
+        },
+        {
+          "label": "与运算速度相关的性能指标",
+          "target": "performance-metrics",
+          "children": [
+            {
+              "label": "平均 CPI＝Σ(各类动态指令比例×该类 CPI)",
+              "target": "performance-metrics",
+              "highlight": true
+            },
+            {
+              "label": "MIPS 与 FLOPS｜先确定计数对象",
+              "target": "performance-metrics"
+            },
+            {
+              "label": "局部加速｜T新＝T不变＋T可加速÷加速倍数",
+              "target": "performance-metrics"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

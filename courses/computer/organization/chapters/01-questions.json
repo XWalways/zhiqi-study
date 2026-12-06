@@ -1,0 +1,741 @@
+[
+  {
+    "id": "co-01-01",
+    "number": 1,
+    "conceptId": "system-components",
+    "group": "1.1 计算机系统的组成",
+    "stem": "应用将输出交给显示设备前，负责管理设备并向应用提供统一服务的是？",
+    "explanationSupplement": "系统软件提供设备访问接口并组织通信。ALU 承担运算，主存保存内容，面板负责输出。",
+    "type": "single",
+    "options": {
+      "A": "ALU",
+      "B": "操作系统及其驱动",
+      "C": "主存阵列",
+      "D": "显示面板"
+    },
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "co-01-02",
+    "number": 2,
+    "conceptId": "computer-history",
+    "group": "1.2 计算机的发展",
+    "stem": "同一套硬件通过修改存储器内的指令来执行不同任务，体现了什么机制？",
+    "explanationSupplement": "可替换的是存储的程序，硬件运算通路可以复用。器件升级改变实现，不能单独提供可编程的取指机制。",
+    "type": "single",
+    "options": {
+      "A": "器件从电子管换为晶体管",
+      "B": "位扩展",
+      "C": "流水线加深",
+      "D": "存储程序"
+    },
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "co-01-03",
+    "number": 3,
+    "conceptId": "computer-hardware",
+    "group": "1.3 计算机硬件",
+    "stem": "执行 LOAD R0,[M] 时，哪个教学机寄存器用来向主存提供 M 这个地址？",
+    "explanationSupplement": "MAR 持有地址，MDR 持有读写数据，IR 保存指令，累加器通常保存计算结果。",
+    "type": "single",
+    "options": {
+      "A": "MAR",
+      "B": "MDR",
+      "C": "IR",
+      "D": "累加器"
+    },
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "co-01-04",
+    "number": 4,
+    "conceptId": "computer-software",
+    "group": "1.4 计算机软件",
+    "stem": "目标模块已存在，但 A 模块调用的函数在 B 模块定义。把调用符号解析到定义通常是哪个阶段的职责？",
+    "explanationSupplement": "跨目标模块的符号解析由链接器完成，装载安排内存映像，硬件取指发生在程序运行时。",
+    "type": "single",
+    "options": {
+      "A": "取指",
+      "B": "设备初始化",
+      "C": "链接",
+      "D": "汇编词法分析"
+    },
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "co-01-05",
+    "number": 5,
+    "conceptId": "system-layers",
+    "group": "1.5 计算机系统的层次结构",
+    "stem": "实现同一 ISA 的两款处理器哪项必须一致？",
+    "explanationSupplement": "ISA 是软件与硬件的接口，指令语义属于接口；缓存、进位和流水属于实现。",
+    "type": "single",
+    "options": {
+      "A": "数据 Cache 的组数",
+      "B": "一条已定义指令对程序可见状态的语义",
+      "C": "加法器内部进位方式",
+      "D": "流水段数"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "year": 2025,
+      "number": 16,
+      "url": "https://csgraduates.com/study_methods/408quiz/2025/#16"
+    }
+  },
+  {
+    "id": "co-01-06",
+    "number": 6,
+    "conceptId": "stored-program",
+    "group": "1.6 计算机的基本工作原理",
+    "stem": "字节编址，PC=0x208，当前 4 B 指令顺序执行，下一次取指地址为？",
+    "explanationSupplement": "PC 按字节加指令长度 4。把字节编址看成按指令编号会错加 1。",
+    "type": "single",
+    "options": {
+      "A": "0x20C",
+      "B": "0x209",
+      "C": "0x210",
+      "D": "0x208"
+    },
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "co-01-07",
+    "number": 7,
+    "conceptId": "performance-metrics",
+    "group": "1.7 计算机系统的性能指标",
+    "stem": "某任务耗时 120 s，CPU 时间为 96 s。CPU 提速至 1.5 倍，I/O 不变。新耗时是？",
+    "explanationSupplement": "I/O 时间 24 s 保持不变，CPU 用 96÷1.5=64 s，总计 88 s。80 s 把 I/O 一同加速。",
+    "type": "single",
+    "options": {
+      "A": "64 s",
+      "B": "80 s",
+      "C": "104 s",
+      "D": "88 s"
+    },
+    "answer": [
+      "D"
+    ],
+    "source": {
+      "year": 2012,
+      "number": 12,
+      "url": "https://csgraduates.com/study_methods/408quiz/2012/#12"
+    }
+  },
+  {
+    "id": "co-01-08",
+    "number": 8,
+    "conceptId": "performance-metrics",
+    "group": "1.7 计算机系统的性能指标",
+    "stem": "同一指令数下，机器 A 为 2 GHz、CPI=3，机器 B 为 1.5 GHz、CPI=1.5。T_A/T_B 等于？",
+    "explanationSupplement": "以相同动态指令数消去 I 后，比值=(3/2)÷(1.5/1.5)=1.5。直接按主频比值忽略 CPI。",
+    "type": "single",
+    "options": {
+      "A": "0.75",
+      "B": "2",
+      "C": "1.5",
+      "D": "2/3"
+    },
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "year": 2017,
+      "number": 12,
+      "url": "https://csgraduates.com/study_methods/408quiz/2017/#12"
+    }
+  },
+  {
+    "id": "co-01-09",
+    "number": 9,
+    "conceptId": "performance-metrics",
+    "group": "1.7 计算机系统的性能指标",
+    "stem": "2 GHz 处理器执行 8×10⁵ 条指令，平均 CPI=1.6。指令速率与 CPU 时间分别是？",
+    "explanationSupplement": "速率=2G÷1.6=1.25 GIPS，时间=1.28×10⁶÷2×10⁹=0.00064 s。微秒结果错了三个数量级。",
+    "type": "single",
+    "options": {
+      "A": "1.25 GIPS、0.64 ms",
+      "B": "3.2 GIPS、0.64 ms",
+      "C": "1.25 GIPS、0.64 μs",
+      "D": "0.8 GIPS、1.6 ms"
+    },
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "year": 2023,
+      "number": 12,
+      "url": "https://csgraduates.com/study_methods/408quiz/2023/#12"
+    }
+  },
+  {
+    "id": "co-01-10",
+    "number": 10,
+    "conceptId": "performance-metrics",
+    "group": "1.7 计算机系统的性能指标",
+    "stem": "60% 指令各需 1 周期，40% 各需 4 周期，平均 CPI 是？",
+    "explanationSupplement": "动态指令加权得 0.6×1+0.4×4=2.2。2.5 是两类等权平均。",
+    "type": "single",
+    "options": {
+      "A": "2.5",
+      "B": "1.6",
+      "C": "2.2",
+      "D": "4"
+    },
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "co-01-11",
+    "number": 11,
+    "conceptId": "computer-hardware",
+    "group": "1.3 计算机硬件",
+    "stem": "早期运算器中心的教学模型改成存储中心后，哪条传送不必经 ALU 运算？",
+    "explanationSupplement": "I/O 与主存可经互连直接交换，ALU 加法、比较和进位仍属运算。",
+    "type": "single",
+    "options": {
+      "A": "算术指令产生整数和",
+      "B": "I/O 控制器经互连将数据写入主存",
+      "C": "比较指令产生条件标志",
+      "D": "加法指令生成进位"
+    },
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "co-01-12",
+    "number": 12,
+    "conceptId": "stored-program",
+    "group": "1.6 计算机的基本工作原理",
+    "stem": "取指时，读出的机器指令最终应进入哪个寄存器用于译码？",
+    "explanationSupplement": "MAR 持地址，PC 指示取指位置，指令数据由 MDR 转入 IR 供译码。",
+    "type": "single",
+    "options": {
+      "A": "MAR",
+      "B": "PC",
+      "C": "通用目的寄存器",
+      "D": "IR"
+    },
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "co-01-13",
+    "number": 13,
+    "conceptId": "performance-metrics",
+    "group": "1.7 计算机系统的性能指标",
+    "stem": "基准程序在 2 GHz 处理器运行，1.2×10⁹ 条指令，其中 75% CPI 为 1、25% CPI 为 5。另有 0.3 s I/O 且不重叠。",
+    "explanationSupplement": "平均 CPI=0.75×1+0.25×5=2；总周期 2.4×10⁹；CPU 时间 1.2 s，总时间 1.5 s。新 CPU 时间 0.8 s，总时间 1.1 s，加速比 1.5/1.1≈1.36。I/O 的 0.3 s 不缩放。",
+    "type": "case",
+    "prompts": [
+      "求平均 CPI 和 CPU 时间。",
+      "求总时间。若只把 CPU 主频提升至 3 GHz，求新总时间和整体加速比。"
+    ]
+  },
+  {
+    "id": "co-bank-2009-11",
+    "type": "single",
+    "conceptId": "stored-program",
+    "group": "1.6 计算机的基本工作原理",
+    "source": {
+      "year": 2009,
+      "number": 11,
+      "paperPage": 2,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 3
+    },
+    "stem": "同一个主存以二进制位串保存指令和数据。处理器靠什么判断一次读取的位串是哪一类？",
+    "options": {
+      "A": "查看操作码的译码结果",
+      "B": "查看使用了哪种寻址",
+      "C": "看当时处于哪个指令周期阶段",
+      "D": "看访问的内存单元"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "取指阶段将读出值送入指令译码路径，取操作数阶段送入数据通路。相同地址或位串本身无法表示这两种用途。",
+    "number": 14
+  },
+  {
+    "id": "co-bank-2010-12",
+    "type": "single",
+    "conceptId": "performance-metrics",
+    "group": "1.7 计算机系统的性能指标",
+    "source": {
+      "year": 2010,
+      "number": 12,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 3
+    },
+    "stem": "以下三项中，哪些都可能缩短同一程序的 CPU 执行时间？①提高主频；②改进数据通路；③编译优化。",
+    "options": {
+      "A": "①②",
+      "B": "①③",
+      "C": "②③",
+      "D": "①②③"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "CPU 时间为动态指令数×平均 CPI÷主频。三种措施分别可能作用于主频、每条指令的周期和动态指令组合。",
+    "number": 15
+  },
+  {
+    "id": "co-bank-2011-12",
+    "type": "single",
+    "conceptId": "performance-metrics",
+    "group": "1.7 计算机系统的性能指标",
+    "source": {
+      "year": 2011,
+      "number": 12,
+      "paperPage": 2,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 3
+    },
+    "stem": "用哪个指标衡量每秒完成的浮点运算数？",
+    "options": {
+      "A": "MIPS",
+      "B": "CPI",
+      "C": "IPC",
+      "D": "MFLOPS"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "MFLOPS 每单位等于 10⁶ 次浮点运算/s；其余按机器指令或周期计数。",
+    "number": 16
+  },
+  {
+    "id": "co-bank-2012-12",
+    "type": "single",
+    "conceptId": "performance-metrics",
+    "group": "1.7 计算机系统的性能指标",
+    "source": {
+      "year": 2012,
+      "number": 12,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 3
+    },
+    "stem": "一次运行用 100 s，其中 CPU 计算 90 s，其余为 I/O。CPU 提升至原速度的 1.5 倍，I/O 不变，新的总耗时是多少？",
+    "options": {
+      "A": "55 s",
+      "B": "60 s",
+      "C": "65 s",
+      "D": "70 s"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "CPU 部分从 90 s 降到 60 s，再加仍需的 10 s I/O 时间。",
+    "number": 17
+  },
+  {
+    "id": "co-bank-2013-12",
+    "type": "single",
+    "conceptId": "performance-metrics",
+    "group": "1.7 计算机系统的性能指标",
+    "source": {
+      "year": 2013,
+      "number": 12,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 3
+    },
+    "stem": "主频 1.2 GHz。四类指令的动态占比为 50%、20%、10%、20%，CPI 为 2、3、4、5。求执行速率（MIPS）。",
+    "options": {
+      "A": "100",
+      "B": "200",
+      "C": "400",
+      "D": "600"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "加权 CPI=1+0.6+0.4+1=3，每秒 1200 百万拍，所以是 400 MIPS。",
+    "number": 18
+  },
+  {
+    "id": "co-bank-2014-12",
+    "type": "single",
+    "conceptId": "performance-metrics",
+    "group": "1.7 计算机系统的性能指标",
+    "source": {
+      "year": 2014,
+      "number": 12,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 3
+    },
+    "stem": "原程序运行 20 s。优化后动态指令数保留 70%，平均 CPI 是原来的 1.2 倍，主频相同。现在需多久？",
+    "options": {
+      "A": "8.4 s",
+      "B": "11.7 s",
+      "C": "14 s",
+      "D": "16.8 s"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "时间按动态指令数和平均 CPI 的乘积缩放。20×0.7×1.2=16.8 s。",
+    "number": 19
+  },
+  {
+    "id": "co-bank-2015-12",
+    "type": "single",
+    "conceptId": "computer-software",
+    "group": "1.4 计算机软件",
+    "source": {
+      "year": 2015,
+      "number": 12,
+      "paperPage": 2,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 3
+    },
+    "stem": "①机器语言程序，②汇编源程序，③硬件描述语言源文件。哪些可以直接进入 CPU 的正常取指执行过程？",
+    "options": {
+      "A": "仅①",
+      "B": "①②",
+      "C": "①③",
+      "D": "①②③"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "CPU 译码器接收 ISA 机器码。汇编仍要汇编翻译，硬件描述语言用于描述逻辑而非当前 CPU 的机器指令。",
+    "number": 20
+  },
+  {
+    "id": "co-bank-2016-12",
+    "type": "single",
+    "conceptId": "computer-software",
+    "group": "1.4 计算机软件",
+    "source": {
+      "year": 2016,
+      "number": 12,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 3
+    },
+    "stem": "把高级语言源程序转换成机器级目标代码文件，通常由哪种程序承担这一翻译步骤？",
+    "options": {
+      "A": "汇编器",
+      "B": "链接器",
+      "C": "编译器",
+      "D": "解释器"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "编译流程接收高级语言并生成目标代码。汇编器处理汇编输入，链接器合并目标模块，解释执行没有这一目标代码输出要求。",
+    "number": 21
+  },
+  {
+    "id": "co-bank-2017-12",
+    "type": "single",
+    "conceptId": "performance-metrics",
+    "group": "1.7 计算机系统的性能指标",
+    "source": {
+      "year": 2017,
+      "number": 12,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 3
+    },
+    "stem": "同一程序在同一 ISA 的两台机器上执行相同动态指令数。M1 为 1.5 GHz、CPI 2，M2 为 1.2 GHz、CPI 1。时间比 T1/T2 是？",
+    "options": {
+      "A": "0.4",
+      "B": "0.625",
+      "C": "1.6",
+      "D": "2.5"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "指令数相同可约掉，周期时间分别为主频倒数，故 (2/1.5)/(1/1.2)=1.6。",
+    "number": 22
+  },
+  {
+    "id": "co-bank-2019-12",
+    "type": "single",
+    "conceptId": "stored-program",
+    "group": "1.6 计算机的基本工作原理",
+    "source": {
+      "year": 2019,
+      "number": 12,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 3
+    },
+    "stem": "对存储程序式计算机的四种描述，哪项错误？",
+    "options": {
+      "A": "处理器通过执行指令完成程序功能",
+      "B": "指令和数据从编码形式看都是二进制",
+      "C": "操作数据都只能由指令立即给出",
+      "D": "程序开始执行前先有指令和数据的存储内容"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "数据也可从寄存器或内存读取。处理器靠当前路径和指令语义判断读出的字是指令、数据还是指针。",
+    "number": 23
+  },
+  {
+    "id": "co-bank-2021-12",
+    "type": "single",
+    "conceptId": "performance-metrics",
+    "group": "1.7 计算机系统的性能指标",
+    "source": {
+      "year": 2021,
+      "number": 12,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 3
+    },
+    "stem": "某系统实测 93.0146 PFLOPS。它每秒约完成多少次浮点计算？",
+    "options": {
+      "A": "9.3×10¹³",
+      "B": "9.3×10¹⁵",
+      "C": "9.3×10¹²",
+      "D": "9.3×10¹⁶"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "P 为 10¹⁵。93.0146×10¹⁵=9.30146×10¹⁶。FLOPS 已经以每秒为单位。",
+    "number": 24
+  },
+  {
+    "id": "co-bank-2022-12",
+    "type": "single",
+    "conceptId": "performance-metrics",
+    "group": "1.7 计算机系统的性能指标",
+    "source": {
+      "year": 2022,
+      "number": 12,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 3
+    },
+    "stem": "CPU 主频 1 GHz。某程序执行 10000 条指令，80% 每条 1 拍，20% 每条 10 拍。求平均 CPI、CPU 时间。",
+    "options": {
+      "A": "2.8、28 μs",
+      "B": "28、28 μs",
+      "C": "2.8、28 ms",
+      "D": "28、28 ms"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "CPI 加权得 2.8，总共 28000 拍。每拍 1 ns，耗时 28000 ns。",
+    "number": 25
+  },
+  {
+    "id": "co-bank-2022-18",
+    "type": "single",
+    "conceptId": "system-layers",
+    "group": "1.5 计算机系统的层次结构",
+    "source": {
+      "year": 2022,
+      "number": 18,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 4
+    },
+    "stem": "下列哪些是 ISA 接口公开的规定？①指令格式与类型；②周期长短；③通用寄存器数量、位宽；④加法器进位电路。",
+    "options": {
+      "A": "①②",
+      "B": "①③",
+      "C": "②④",
+      "D": "①③④"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "能编写机器代码所需的指令格式和架构寄存器要公开。时钟和加法器实现可在同 ISA 的不同处理器间变化。",
+    "number": 26
+  },
+  {
+    "id": "co-bank-2022-20",
+    "type": "single",
+    "conceptId": "computer-software",
+    "group": "1.4 计算机软件",
+    "source": {
+      "year": 2022,
+      "number": 20,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 4
+    },
+    "stem": "典型工具链把高级语言源文件变成可执行文件，四阶段的顺序是哪一个？",
+    "options": {
+      "A": "预处理→编译→汇编→链接",
+      "B": "预处理→汇编→编译→链接",
+      "C": "预处理→编译→链接→汇编",
+      "D": "预处理→汇编→链接→编译"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "先展开宏及包含，再编译生成汇编，汇编生成目标模块，最后链接库与模块。",
+    "number": 27
+  },
+  {
+    "id": "co-bank-2023-12",
+    "type": "single",
+    "conceptId": "performance-metrics",
+    "group": "1.7 计算机系统的性能指标",
+    "source": {
+      "year": 2023,
+      "number": 12,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 3
+    },
+    "stem": "程序执行 5×10⁵ 条指令，平均 CPI 1.2，处理器 1.5 GHz。求平均执行速率和 CPU 时间。",
+    "options": {
+      "A": "0.8 GIPS、0.4 ms",
+      "B": "0.8 GIPS、0.4 μs",
+      "C": "1.25 GIPS、0.4 ms",
+      "D": "1.25 GIPS、0.4 μs"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "速率=主频/CPI=1.25×10⁹ 条/s。CPU 用时=600000÷1.5×10⁹ s=0.4 ms。",
+    "number": 28
+  },
+  {
+    "id": "co-bank-2025-16",
+    "type": "single",
+    "conceptId": "system-layers",
+    "group": "1.5 计算机系统的层次结构",
+    "source": {
+      "year": 2025,
+      "number": 16,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "B"
+    },
+    "stem": "以下哪一属性应由 ISA 明确说明，供程序获得正确的机器编码？",
+    "options": {
+      "A": "乘法器阵列结构",
+      "B": "定长还是变长指令格式",
+      "C": "硬布线还是微程序控制",
+      "D": "内部单总线还是多通路"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "编码规则是编译器和译码器的共同接口。其余硬件选择可以随微架构变化。",
+    "number": 29
+  },
+  {
+    "id": "co-bank-2025-18",
+    "type": "single",
+    "conceptId": "performance-metrics",
+    "group": "1.7 计算机系统的性能指标",
+    "source": {
+      "year": 2025,
+      "number": 18,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "B"
+    },
+    "stem": "围绕 CPI 和时钟周期，哪项错误？",
+    "options": {
+      "A": "不同类型可有不同 CPI",
+      "B": "程序有效 CPI 不受 Cache 数据缺失影响",
+      "C": "单周期机周期受最长指令路径限制",
+      "D": "流水时钟周期由最慢阶段和寄存器开销决定"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "缺失引起等待，增加统计到的实际周期总数。主频和有效 CPI 衡量不同因素。",
+    "number": 30
+  },
+  {
+    "id": "co-bank-2026-12",
+    "type": "single",
+    "conceptId": "system-layers",
+    "group": "1.5 计算机系统的层次结构",
+    "source": {
+      "year": 2026,
+      "number": 12,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "C"
+    },
+    "stem": "按软件、架构接口、逻辑组织和电路器件分层，选出概念归类错误的一项。",
+    "options": {
+      "A": "应用软件在上层，器件和物理封装在底层",
+      "B": "ISA 界定机器软件和硬件接口",
+      "C": "微架构与物理封装同属 ISA 的物理实现层",
+      "D": "操作系统可基于 ISA 抽象资源并提供上层服务"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "数据通路、控制组织和流水阶段属于微架构这一逻辑实现。具体门电路、器件与封装才是更低的物理实现。",
+    "number": 31
+  },
+  {
+    "id": "co-bank-2026-16",
+    "type": "single",
+    "conceptId": "system-layers",
+    "group": "1.5 计算机系统的层次结构",
+    "source": {
+      "year": 2026,
+      "number": 16,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "D"
+    },
+    "stem": "下列哪项能够在保持程序可见 ISA 相同的前提下，由微架构自行改变？",
+    "options": {
+      "A": "是否有显式 I/O 指令",
+      "B": "软件可观察的中断向量模型",
+      "C": "软件使用的虚拟地址管理机制",
+      "D": "是否细分流水段采用超流水线"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "超流水线改变内部节拍和实现。其余选项直接关系到系统软件可见的控制接口。",
+    "number": 32
+  }
+]

@@ -1,0 +1,161 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const quiz = require('../src/quiz.js');
+const coverage = require('../courses/computer/organization/source-coverage.json');
+const questionCoverage = require('../courses/computer/organization/question-coverage.json');
+
+const dist = path.resolve(__dirname, '..', 'dist');
+const route = 'computer/organization';
+const courseDir = path.resolve(__dirname, '..', 'courses', route);
+const titles = ['计算机系统概述', '数据表示', '运算方法和运算器', '存储器', '指令系统', '中央处理器', '总线', '输入输出系统'];
+const sectionCounts = [7, 5, 6, 8, 5, 7, 5, 4];
+const normalized = text => text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+
+function readPage(file) {
+  const html = fs.readFileSync(path.join(dist, file), 'utf8');
+  const data = JSON.parse(html.match(/<script>window\.STUDY_CONTENT=(.*);<\/script>/)[1]);
+  return { html, data };
+}
+
+test('computer organization preserves the pinned chapter order and links all lessons, diagrams, and questions', () => {
+  const { data: domain } = readPage('computer/index.html');
+  const { data: catalog } = readPage(`${route}/index.html`);
+  assert.ok(domain.domain.courses.includes(route));
+  assert.deepEqual(catalog.course.chapters.map(chapter => chapter.title), titles);
+  assert.equal(coverage.revision, '672b98ae21c5cefc3d6aa463be18c4acdae36801');
+  const allQuestions = new Set();
+  const addedQuestions = new Map();
+  const interactive = new Set();
+  const links = [];
+  const sectionTargets = new Map();
+  for (const [index, entry] of coverage.chapters.entries()) {
+    const { chapter: id, sections } = entry;
+    const { html, data } = readPage(`${route}/${id}.html`);
+    const originalQuestions = JSON.parse(fs.readFileSync(path.join(courseDir, 'chapters', `${id}-questions.json`), 'utf8'));
+    const sectionIds = new Set(data.lessons.sections.map(section => section.id));
+    sectionTargets.set(id, sectionIds);
+    assert.equal(data.chapter.title, titles[index]);
+    assert.equal(data.chapter.number, index + 1);
+    assert.equal(sectionIds.size, sectionCounts[index]);
+    assert.deepEqual(data.lessons.sections.map(section => section.id), sections.map(section => section.anchor));
+    assert.deepEqual(data.lessons.sections.map(section => section.title), sections.map(section => section.title));
+    assert.deepEqual(sections.map(section => section.number),
+      Array.from({ length: sectionCounts[index] }, (_, sectionIndex) => `${index + 1}.${sectionIndex + 1}`));
+
+    for (const [i, section] of data.lessons.sections.entries()) {
+      assert.match(section.bodyHtml, /<figure class="organization-figure">.*<svg /);
+      assert.ok(section.example && section.keyTakeaway && section.pitfall);
+      assert.ok(section.bodyHtml.includes(sections[i].sourceUrl));
+      assert.ok(sections[i].sourceUrl.includes(coverage.revision));
+      const lessonText = normalized(section.bodyHtml.replace(/<[^>]*>/g, ' '));
+      for (const heading of sections[i].sourceHeadings) {
+        const subject = heading.replace(/^\d+(?:\.\d+)+\s*/, '').replace(/（不在考纲）$/, '');
+        assert.ok(lessonText.includes(normalized(subject)), `${section.title}: ${heading}`);
+      }
+      links.push(...section.bodyHtml.matchAll(/href="\.\/(\d{2})\.html#([a-z-]+)"/g));
+    }
+    assert.deepEqual(data.lessons.mindmap.map(node => node.target), [...sectionIds]);
+    for (const branch of data.lessons.mindmap) {
+      assert.ok(branch.children.length);
+      const leaves = branch.children.flatMap(topic => topic.children);
+      assert.ok(leaves.length >= 2);
+      assert.ok(leaves.some(leaf => leaf.highlight));
+      assert.ok(leaves.every(leaf => leaf.target === branch.target && leaf.label.trim() && !leaf.children));
+    }
+
+    for (const visual of data.chapter.visuals) {
+      assert.ok(sectionIds.has(visual.sectionId));
+      assert.ok(!interactive.has(visual.type));
+      assert.match(html, /assets\/visuals\/organization-visuals\.js/);
+      interactive.add(visual.type);
+    }
+    const scored = data.questions.filter(quiz.isScored);
+    assert.ok(scored.length >= 12);
+    assert.deepEqual(new Set(scored.map(question => question.conceptId)), sectionIds);
+    assert.ok(data.questions.some(question => question.type === 'case'));
+    assert.deepEqual(data.questions.slice(0, 13).map(question => question.id),
+      Array.from({ length: 13 }, (_, i) => `co-${id}-${String(i + 1).padStart(2, '0')}`));
+    assert.ok(originalQuestions.some(question => question.source), id);
+    for (const [i, question] of data.questions.entries()) {
+      assert.equal(question.number, i + 1);
+      assert.ok(!allQuestions.has(question.id), question.id);
+      allQuestions.add(question.id);
+      assert.ok(sectionIds.has(question.conceptId));
+      assert.ok(question.explanationSupplement);
+      if (quiz.isScored(question)) {
+        assert.equal(new Set(Object.values(question.options)).size, 4);
+        for (const key of Object.keys(question.options)) {
+          assert.equal(quiz.grade(question, [key]), question.answer.includes(key));
+        }
+      } else {
+        assert.ok(question.prompts.length >= 2);
+      }
+      assert.equal(question.id, originalQuestions[i].id);
+      assert.equal(question.source, undefined);
+      const source = originalQuestions[i].source;
+      if (source) {
+        const { year, number, url } = source;
+        assert.ok(Number.isInteger(year) && year >= 2009);
+        assert.ok(Number.isInteger(number) && number >= 1);
+        if (question.id.startsWith('co-bank-')) {
+          assert.equal(question.id, `co-bank-${year}-${number}`);
+          assert.ok(Number.isInteger(source.paperPage) && source.paperPage >= 1);
+          assert.ok(Number.isInteger(source.answerPage) && source.answerPage >= 1);
+          addedQuestions.set(question.id, { question, source });
+        } else {
+          assert.ok(url.endsWith(`/${year}/#${number}`));
+        }
+      }
+      if (question.figure) {
+        assert.ok(question.figure.alt);
+        assert.ok(fs.existsSync(path.join(dist, question.figure.asset)));
+        assert.ok(html.includes(`as="image" href="../../${question.figure.asset}"`));
+      }
+    }
+  }
+  assert.equal(allQuestions.size, 339);
+  assert.equal(addedQuestions.size, 235);
+  assert.deepEqual(questionCoverage.years.map(item => item.year),
+    Array.from({ length: 18 }, (_, i) => 2009 + i));
+  for (const { year, paper, answers, choices, cases } of questionCoverage.years) {
+    for (const document of [paper, answers]) {
+      assert.equal(new URL(document.url).hostname, 'eze-root.github.io');
+      assert.match(document.sha256, /^[a-f0-9]{64}$/);
+    }
+    assert.deepEqual(Object.keys(choices).map(Number),
+      Array.from({ length: year === 2009 ? 12 : 11 }, (_, i) => (year === 2009 ? 11 : 12) + i));
+    assert.equal(cases.length, 2);
+    for (const [number, answer] of Object.entries(choices)) {
+      const found = addedQuestions.get(`co-bank-${year}-${number}`);
+      assert.equal(found?.question.type, 'single', `${year}/${number}`);
+      assert.deepEqual(found.question.answer, [answer]);
+      assert.equal(found.source.referenceAnswer, answer);
+    }
+    for (const number of cases) {
+      const found = addedQuestions.get(`co-bank-${year}-${number}`);
+      assert.equal(found?.question.type, 'case', `${year}/${number}`);
+      assert.ok(found.question.prompts.length >= 2);
+    }
+  }
+  assert.deepEqual([...interactive].sort(), ['co-add-sub', 'co-cache', 'co-dma', 'co-float', 'co-pipeline', 'co-tlb']);
+  for (const [, id, target] of links) assert.ok(sectionTargets.get(id)?.has(target), `${id}#${target}`);
+  const { data: storage } = readPage(`${route}/04.html`);
+  const cache = storage.lessons.mindmap.find(branch => branch.target === 'cache');
+  assert.ok(cache.children.find(topic => topic.label === '地址映射').children
+    .some(leaf => leaf.label.includes('Tag 20 / Index 6 / Offset 6 位')));
+});
+
+test('public organization pages and shared entries use neutral course wording', () => {
+  const publicPages = [
+    'index.html',
+    'computer/index.html',
+    `${route}/index.html`,
+    ...coverage.chapters.map(({ chapter }) => `${route}/${chapter}.html`),
+  ];
+  for (const file of publicPages) {
+    assert.doesNotMatch(readPage(file).html, /408|考研|考纲|真题|统考|考试/, file);
+  }
+});

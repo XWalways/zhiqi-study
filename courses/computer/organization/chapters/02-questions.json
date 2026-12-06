@@ -1,0 +1,1018 @@
+[
+  {
+    "id": "co-02-01",
+    "number": 1,
+    "conceptId": "data-basics",
+    "group": "2.1 数据表示的相关基本概念",
+    "stem": "0xA1B2C3D4 以小端存入起始地址 0x40，地址 0x41 中的字节是？",
+    "explanationSupplement": "小端低地址放最低一字节，0x40 放 D4H，0x41 放 C3H。B2H 是大端布局在 0x41 的值。",
+    "type": "single",
+    "options": {
+      "A": "B2H",
+      "B": "C3H",
+      "C": "D4H",
+      "D": "A1H"
+    },
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "co-02-02",
+    "number": 2,
+    "conceptId": "radix-conversion",
+    "group": "2.2 进位计数制及其数据之间的相互转换",
+    "stem": "10110.011₂ 对应的十六进制数是？",
+    "explanationSupplement": "整数从小数点左分组 0001 0110，小数向右补零得 0110。直接把 .011 的整数值 3 写成十六进制小数会改变权重。",
+    "type": "single",
+    "options": {
+      "A": "B.3H",
+      "B": "16.3H",
+      "C": "16.CH",
+      "D": "16.6H"
+    },
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "co-02-03",
+    "number": 3,
+    "conceptId": "fixed-encoding",
+    "group": "2.3 定点数的编码",
+    "stem": "8 位补码中 0xA6 对应的真值是？",
+    "explanationSupplement": "最高位为 1，按补码 166−256=−90。−38 是套原码解读，166 是无符号解释。",
+    "type": "single",
+    "options": {
+      "A": "−90",
+      "B": "−38",
+      "C": "166",
+      "D": "−89"
+    },
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "co-02-04",
+    "number": 4,
+    "conceptId": "floating-format",
+    "group": "2.4 浮点数的表示",
+    "stem": "1.125、1.4、2.25、3.5 中，哪个不能用有限位二进制精确表示？",
+    "explanationSupplement": "1.4=7/5，约分分母含 5，使二进制小数循环；其余分母为 2 的幂且数值适合单精度。",
+    "type": "single",
+    "options": {
+      "A": "1.125",
+      "B": "2.25",
+      "C": "1.4",
+      "D": "3.5"
+    },
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "year": 2021,
+      "number": 14,
+      "url": "https://csgraduates.com/study_methods/408quiz/2021/#14"
+    }
+  },
+  {
+    "id": "co-02-05",
+    "number": 5,
+    "conceptId": "c-conversions",
+    "group": "2.5 C语言中的数据类型及转换",
+    "stem": "假设 short 16 位、unsigned int 32 位，将 short s=−24575 转成 unsigned int，真值为？",
+    "explanationSupplement": "转换到 32 位无符号按 2³² 取模。2¹⁶−24575 只保留原短整数的 16 位模值。",
+    "type": "single",
+    "options": {
+      "A": "2¹⁶−24575",
+      "B": "2³²−24575",
+      "C": "24575",
+      "D": "2³²−24576"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "year": 2025,
+      "number": 12,
+      "url": "https://csgraduates.com/study_methods/408quiz/2025/#12"
+    }
+  },
+  {
+    "id": "co-02-06",
+    "number": 6,
+    "conceptId": "fixed-encoding",
+    "group": "2.3 定点数的编码",
+    "stem": "若整数移码偏置为 128，−12 的 8 位移码是？",
+    "explanationSupplement": "偏置后 128−12=116=0x74。0xF4 表示同值的补码；取绝对值会丢掉符号。",
+    "type": "single",
+    "options": {
+      "A": "0x74",
+      "B": "0xF4",
+      "C": "0x8C",
+      "D": "0x0C"
+    },
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "co-02-07",
+    "number": 7,
+    "conceptId": "floating-format",
+    "group": "2.4 浮点数的表示",
+    "stem": "IEEE 754 单精度机器数 0x46C00000 对应的规格化值是？",
+    "explanationSupplement": "S=0，E=141，实际阶 14，显式小数位表示 0.5，隐含首位 1 所以尾数为 1.5。",
+    "type": "single",
+    "options": {
+      "A": "0.5×2¹⁴",
+      "B": "1.5×2¹³",
+      "C": "−1.5×2¹⁴",
+      "D": "1.5×2¹⁴"
+    },
+    "answer": [
+      "D"
+    ],
+    "source": {
+      "year": 2025,
+      "number": 13,
+      "url": "https://csgraduates.com/study_methods/408quiz/2025/#13"
+    }
+  },
+  {
+    "id": "co-02-08",
+    "number": 8,
+    "conceptId": "floating-format",
+    "group": "2.4 浮点数的表示",
+    "stem": "IEEE 754 单精度 S=0、E=0、F 的最低位为 1 且其他位全 0，值是？",
+    "explanationSupplement": "非规格化数使用 0.F×2⁻¹²⁶，F=2⁻²³，乘积 2⁻¹⁴⁹。E=0 且 F=0 才是零。",
+    "type": "single",
+    "options": {
+      "A": "2⁻¹²⁶",
+      "B": "0",
+      "C": "2⁻¹⁴⁹",
+      "D": "2⁻¹²⁷"
+    },
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "co-02-09",
+    "number": 9,
+    "conceptId": "c-conversions",
+    "group": "2.5 C语言中的数据类型及转换",
+    "stem": "假设 int 可表示 unsigned short 的所有值。两个 unsigned short 参与加法前通常提升为什么？",
+    "explanationSupplement": "整数提升优先使用能表示原类型全部值的 int。原类型无符号并不自动要求提升结果保持无符号。",
+    "type": "single",
+    "options": {
+      "A": "int",
+      "B": "unsigned int",
+      "C": "仍为 unsigned short",
+      "D": "必须转为 double"
+    },
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "co-02-10",
+    "number": 10,
+    "conceptId": "radix-conversion",
+    "group": "2.2 进位计数制及其数据之间的相互转换",
+    "stem": "0.3125₁₀ 的二进制小数是哪一个？",
+    "explanationSupplement": "0.3125=5/16=1/4+1/16，对应第 2、4 个小数位为 1。0.1010 的权重更大。",
+    "type": "single",
+    "options": {
+      "A": "0.0011₂",
+      "B": "0.1010₂",
+      "C": "0.0101₂",
+      "D": "0.1100₂"
+    },
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "co-02-11",
+    "number": 11,
+    "conceptId": "fixed-encoding",
+    "group": "2.3 定点数的编码",
+    "stem": "同样是 8 位表示，哪个格式有唯一零且范围 −128～127？",
+    "explanationSupplement": "补码固定 −128 权重的符号位并只有全零码代表 0。原反码都有正负零，无符号没有负数。",
+    "type": "single",
+    "options": {
+      "A": "原码",
+      "B": "补码",
+      "C": "反码",
+      "D": "按 8 位无符号解读"
+    },
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "co-02-12",
+    "number": 12,
+    "conceptId": "c-conversions",
+    "group": "2.5 C语言中的数据类型及转换",
+    "stem": "给定补码机与 32 位 int，整数 −500 超范围转为 8 位 unsigned char，其值为？",
+    "explanationSupplement": "−500+2×256=12。结果按目标无符号范围取模，不是饱和到 255，也不取绝对值。",
+    "type": "single",
+    "options": {
+      "A": "−500",
+      "B": "244",
+      "C": "255",
+      "D": "12"
+    },
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "co-02-13",
+    "number": 13,
+    "conceptId": "floating-format",
+    "group": "2.4 浮点数的表示",
+    "stem": "对 −5.75 使用 IEEE 754 单精度并按小端写入 0x20～0x23。",
+    "explanationSupplement": "−5.75=−101.11₂=−1.0111₂×2²。S=1，E=129 即 10000001，F 为 0111 后补 19 个零。编码 C0B80000H，小端地址递增时为 00、00、B8、C0。",
+    "type": "case",
+    "prompts": [
+      "将它写为二进制规格化形式，给出三个字段。",
+      "给出完整十六进制编码和四个地址的字节。"
+    ]
+  },
+  {
+    "id": "co-bank-2009-12",
+    "type": "single",
+    "conceptId": "c-conversions",
+    "group": "2.5 C语言中的数据类型及转换",
+    "source": {
+      "year": 2009,
+      "number": 12,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 3
+    },
+    "stem": "32 位补码机中 int x=127、short y=−9、int z=x+y。short 为 16 位。依次选出 x、y、z 的十六进制编码。",
+    "options": {
+      "A": "0000007F，FFF9，00000076",
+      "B": "0000007F，FFF9，FFFF0076",
+      "C": "0000007F，FFF7，FFFF0076",
+      "D": "0000007F，FFF7，00000076"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "127 为 7FH，16 位 −9 为 2¹⁶−9=FFF7H。计算前对 y 做符号扩展，127−9=118，32 位为 00000076H。",
+    "number": 14
+  },
+  {
+    "id": "co-bank-2010-14",
+    "type": "single",
+    "conceptId": "c-conversions",
+    "group": "2.5 C语言中的数据类型及转换",
+    "source": {
+      "year": 2010,
+      "number": 14,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 3
+    },
+    "stem": "32 位 int i=785，单精度 f=1567.8，双精度 d=1.5×10¹⁰⁰。按 IEEE 754 执行，哪些比较为真？① i==(int)(float)i；② f==(float)(int)f；③ f==(float)(double)f；④ (d+f)−d==f。",
+    "options": {
+      "A": "①②",
+      "B": "①③",
+      "C": "②③",
+      "D": "③④"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "785 可由单精度精确表示，f 转 double 再转回也无损。②把小数截去，④在 d+f 舍入时丢失小量 f。",
+    "number": 15
+  },
+  {
+    "id": "co-bank-2011-13",
+    "type": "single",
+    "conceptId": "floating-format",
+    "group": "2.4 浮点数的表示",
+    "source": {
+      "year": 2011,
+      "number": 13,
+      "paperPage": 2,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 3
+    },
+    "stem": "单精度寄存器存入 −8.25，选择写入的 32 位十六进制表示。",
+    "options": {
+      "A": "C1040000H",
+      "B": "C2420000H",
+      "C": "C1840000H",
+      "D": "C1C20000H"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "−8.25=−1.00001₂×2³。S=1、E=130，F 为 00001 后补零。",
+    "number": 16
+  },
+  {
+    "id": "co-bank-2012-13",
+    "type": "single",
+    "conceptId": "c-conversions",
+    "group": "2.5 C语言中的数据类型及转换",
+    "source": {
+      "year": 2012,
+      "number": 13,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 3
+    },
+    "stem": "unsigned short 为 16 位，unsigned int 为 32 位。把值 65530 的前者赋给后者，输出的位串是？",
+    "options": {
+      "A": "00007FFAH",
+      "B": "0000FFFAH",
+      "C": "FFFF7FFAH",
+      "D": "FFFFFFFAH"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "65530=FFFAH。源值是无符号且可由目标完整表示，高位补 0。",
+    "number": 17
+  },
+  {
+    "id": "co-bank-2012-14",
+    "type": "single",
+    "conceptId": "floating-format",
+    "group": "2.4 浮点数的表示",
+    "source": {
+      "year": 2012,
+      "number": 14,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 3
+    },
+    "stem": "IEEE 754 单精度编码中，最大的有限正数恰是一个整数。表达式是哪一项？",
+    "options": {
+      "A": "2¹²⁶−2¹⁰³",
+      "B": "2¹²⁷−2¹⁰⁴",
+      "C": "2¹²⁷−2¹⁰³",
+      "D": "2¹²⁸−2¹⁰⁴"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "取最大正常指数 127，F 的 23 位全为 1。最大有限数为 (2−2⁻²³)×2¹²⁷。",
+    "number": 18
+  },
+  {
+    "id": "co-bank-2012-15",
+    "type": "single",
+    "conceptId": "data-basics",
+    "group": "2.1 数据表示的相关基本概念",
+    "source": {
+      "year": 2012,
+      "number": 15,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 3
+    },
+    "stem": "小端、自然对齐，结构记录依次含 4 B int a、1 B char b、2 B short c，首址 C008H。a=273，问 C008H 中的字节与 c 的首址。",
+    "options": {
+      "A": "00H、C00DH",
+      "B": "00H、C00EH",
+      "C": "11H、C00DH",
+      "D": "11H、C00EH"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "273=0111H，小端先放 11H。b 占 C00CH，C00DH 为填充，c 对齐到 C00EH。",
+    "number": 19
+  },
+  {
+    "id": "co-bank-2013-13",
+    "type": "single",
+    "conceptId": "floating-format",
+    "group": "2.4 浮点数的表示",
+    "source": {
+      "year": 2013,
+      "number": 13,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 3
+    },
+    "stem": "解码 IEEE 754 单精度 C6400000H，得哪个值？",
+    "options": {
+      "A": "−1.5×2¹³",
+      "B": "−1.5×2¹²",
+      "C": "−0.5×2¹³",
+      "D": "−0.5×2¹²"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "S=1，E=140，真阶为 13。小数部分 0.5，加隐含首位得 1.5。",
+    "number": 20
+  },
+  {
+    "id": "co-bank-2014-14",
+    "type": "single",
+    "conceptId": "floating-format",
+    "group": "2.4 浮点数的表示",
+    "source": {
+      "year": 2014,
+      "number": 14,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 3
+    },
+    "stem": "单精度寄存器中的两数编码依次为 CC900000H、B0C00000H。比较 x 与 y，并判断符号是否一致。",
+    "options": {
+      "A": "x<y，同号",
+      "B": "x<y，异号",
+      "C": "x>y，同号",
+      "D": "x>y，异号"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "两编码最高位皆 1。x 的阶码更大、绝对值更大；两数同为负时绝对值大者更小。",
+    "number": 21
+  },
+  {
+    "id": "co-bank-2015-13",
+    "type": "single",
+    "conceptId": "fixed-encoding",
+    "group": "2.3 定点数的编码",
+    "source": {
+      "year": 2015,
+      "number": 13,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 3
+    },
+    "stem": "8 位补码恰有 3 个 1。它能表示的最小数是多少？",
+    "options": {
+      "A": "−126",
+      "B": "−125",
+      "C": "−32",
+      "D": "−3"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "用符号位的 −128 权重，另外两位取最小正权 2 和 1，位串为 10000011。",
+    "number": 22
+  },
+  {
+    "id": "co-bank-2016-13",
+    "type": "single",
+    "conceptId": "c-conversions",
+    "group": "2.5 C语言中的数据类型及转换",
+    "source": {
+      "year": 2016,
+      "number": 13,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 3
+    },
+    "stem": "short 两种符号类型均为 16 位。将 signed short 的 −32767 转成 unsigned short，得到哪个十进制值？",
+    "options": {
+      "A": "−32767",
+      "B": "32767",
+      "C": "32768",
+      "D": "32769"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "到无符号 16 位类型取模 65536，结果 32769，也就是 8001H 按无符号解释。",
+    "number": 23
+  },
+  {
+    "id": "co-bank-2016-14",
+    "type": "single",
+    "conceptId": "data-basics",
+    "group": "2.1 数据表示的相关基本概念",
+    "source": {
+      "year": 2016,
+      "number": 14,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 3
+    },
+    "stem": "小端字节编址下，1122334455667788H 的 8 字节对象从 8040H 开始。8046H 读出的字节是什么？",
+    "options": {
+      "A": "22H",
+      "B": "33H",
+      "C": "77H",
+      "D": "66H"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "低地址到高地址为 88、77、66、55、44、33、22、11。8046H 是偏移 6。",
+    "number": 24
+  },
+  {
+    "id": "co-bank-2017-43",
+    "type": "case",
+    "conceptId": "c-conversions",
+    "group": "2.5 C语言中的数据类型及转换",
+    "source": {
+      "year": 2017,
+      "number": 43,
+      "paperPage": 10,
+      "answerPage": 9
+    },
+    "stem": "函数先令 sum=power=1，令 unsigned i 从 0 起循环，条件 i<=n−1，n 也是 unsigned；每轮 power 加倍，并把 power 加到 sum。f1 的 sum 和 power 用 32 位 int；f2 用 binary32 浮点。数学目标为 2ⁿ⁺¹−1；超出有符号范围时，按题给机器保留低 32 位分析。",
+    "prompts": [
+      "n=0 时为什么无符号循环不能结束？同时将 i、n 改为 int 是否同样？",
+      "比较 f1(23) 与 f2(23)，列出各自编码。",
+      "比较 f1(24)、f2(24)，说明精度差异。",
+      "解释 f1(31) 的机器结果及 int 精确的最大 n。",
+      "解读 f2(127) 的 7F800000H，分别求不溢出与无舍入的最大 n。"
+    ],
+    "explanationSupplement": "n−1 在 32 位无符号中变成 FFFFFFFFH，i 回绕仍≤上限，条件始终成立。改成有符号后初值 0≤−1 不成立。\nn=23 时值 2²⁴−1，在 24 个有效位内，整数编码 00FFFFFFH、单精度 4B7FFFFFH。\nn=24 时需 25 个有效位；f1 是 33554431，f2 在最近偶数舍入到 33554432。\n按题设保留低位，2³²−1 是全 1，按 int 解为 −1；n≤30 时 2ⁿ⁺¹−1 不超出 int 正上界。真实 C 有符号溢出不能假定一律回绕。\n7F800000H 是 +∞。f2 在 n=126 时仍有限，n=127 时到达无穷；完整表示所有低位的精确上限是 n=23。",
+    "number": 25
+  },
+  {
+    "id": "co-bank-2018-12",
+    "type": "single",
+    "conceptId": "data-basics",
+    "group": "2.1 数据表示的相关基本概念",
+    "source": {
+      "year": 2018,
+      "number": 12,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 3
+    },
+    "stem": "数字计算机用二进制编码有哪些原因？①运算规则简洁；②器件容易提供两个可区分的稳定状态；③可用布尔逻辑实现运算。",
+    "options": {
+      "A": "①②",
+      "B": "①③",
+      "C": "②③",
+      "D": "①②③"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "比特可映射到两种物理电平，进位和算术都可用二值逻辑组合，三项相互支持。",
+    "number": 26
+  },
+  {
+    "id": "co-bank-2018-14",
+    "type": "single",
+    "conceptId": "floating-format",
+    "group": "2.4 浮点数的表示",
+    "source": {
+      "year": 2018,
+      "number": 14,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 3
+    },
+    "stem": "IEEE 754 单精度最小严格大于零的规格化数是哪一个？",
+    "options": {
+      "A": "2⁻¹²⁶",
+      "B": "2⁻¹²⁷",
+      "C": "2⁻¹²⁸",
+      "D": "2⁻¹⁴⁹"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "最小正常阶码域为 1，真阶是 −126。F=0 的有效数是 1，2⁻¹⁴⁹ 属非规格化。",
+    "number": 27
+  },
+  {
+    "id": "co-bank-2018-15",
+    "type": "single",
+    "conceptId": "data-basics",
+    "group": "2.1 数据表示的相关基本概念",
+    "source": {
+      "year": 2018,
+      "number": 15,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 3
+    },
+    "stem": "32 位小端机器中，将 i 设为 0 的编码是 C7 45 FC 00 00 00 00。要把 4 B 立即数替换为 −64，应选哪一串？",
+    "options": {
+      "A": "C7 45 FC C0 FF FF FF",
+      "B": "C7 45 FC 0C FF FF FF",
+      "C": "C7 45 FC FF FF FF C0",
+      "D": "C7 45 FC FF FF FF 0C"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "−64 的 32 位补码为 FFFFFFC0H，小端按 C0、FF、FF、FF 写入立即数字段。",
+    "number": 28
+  },
+  {
+    "id": "co-bank-2019-13",
+    "type": "single",
+    "conceptId": "c-conversions",
+    "group": "2.5 C语言中的数据类型及转换",
+    "source": {
+      "year": 2019,
+      "number": 13,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 3
+    },
+    "stem": "在题设的 16 位补码实现中，将值 65535 的 unsigned short 转到 short，采用等宽位串解释。结果是多少？",
+    "options": {
+      "A": "−1",
+      "B": "−32767",
+      "C": "−32768",
+      "D": "−65535"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "65535 的位串为 FFFFH。题设按同一位串解为补码，该值等于 65535−65536。若语言版本和实现另行规定，应按其转换语义。",
+    "number": 29
+  },
+  {
+    "id": "co-bank-2020-13",
+    "type": "single",
+    "conceptId": "data-basics",
+    "group": "2.1 数据表示的相关基本概念",
+    "source": {
+      "year": 2020,
+      "number": 13,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 3
+    },
+    "stem": "同一 32 位编码 C8000000H，可能是补码 int，也可能是 IEEE 754 单精度。下列哪个值是合法解释？",
+    "options": {
+      "A": "−7×2²⁷",
+      "B": "−2¹⁶",
+      "C": "2¹⁷",
+      "D": "25×2²⁷"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "按补码，C8 开头的负数减去 2³² 得 −7×2²⁷。按单精度则 S=1、E=144、F=0，得到 −2¹⁷。",
+    "number": 30
+  },
+  {
+    "id": "co-bank-2020-14",
+    "type": "single",
+    "conceptId": "data-basics",
+    "group": "2.1 数据表示的相关基本概念",
+    "source": {
+      "year": 2020,
+      "number": 14,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 3
+    },
+    "stem": "小端自然对齐结构从 2020FE00H 起放一个 2 B short，再放一个 4 B int。后者编码 12340000H。字节 34H 的地址是？",
+    "options": {
+      "A": "2020FE03H",
+      "B": "2020FE04H",
+      "C": "2020FE05H",
+      "D": "2020FE06H"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "short 后补两个字节，int 从 FE04H 开始。按 00、00、34、12 的顺序存，34H 位于偏移 6。",
+    "number": 31
+  },
+  {
+    "id": "co-bank-2021-13",
+    "type": "single",
+    "conceptId": "fixed-encoding",
+    "group": "2.3 定点数的编码",
+    "source": {
+      "year": 2021,
+      "number": 13,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 3
+    },
+    "stem": "x、y、z 的 16 位位串分别是 FFFDH、FFDFH、7FFCH。选出一种正确的比较。",
+    "options": {
+      "A": "无符号时 z<x<y",
+      "B": "无符号时 x<y<z",
+      "C": "补码有符号时 x<y<z",
+      "D": "补码有符号时 y<x<z"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "按补码 x=−3、y=−33、z=32764，正确排序是 y<x<z。按无符号则 z<y<x。",
+    "number": 32
+  },
+  {
+    "id": "co-bank-2021-14",
+    "type": "single",
+    "conceptId": "floating-format",
+    "group": "2.4 浮点数的表示",
+    "source": {
+      "year": 2021,
+      "number": 14,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 3
+    },
+    "stem": "以下哪一十进制值无法作为有限的二进制浮点位串精确存储？",
+    "options": {
+      "A": "1.2",
+      "B": "1.25",
+      "C": "2.0",
+      "D": "2.5"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "1.2=6/5，约分后的分母 5 不是 2 的幂。其它数都能写成较短的二进制有限小数。",
+    "number": 33
+  },
+  {
+    "id": "co-bank-2022-13",
+    "type": "single",
+    "conceptId": "fixed-encoding",
+    "group": "2.3 定点数的编码",
+    "source": {
+      "year": 2022,
+      "number": 13,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 3
+    },
+    "stem": "32 位有符号补码完整可表示区间是？",
+    "options": {
+      "A": "−2³²～2³¹−1",
+      "B": "−2³¹～2³¹−1",
+      "C": "−2³²～2³²−1",
+      "D": "−2³¹～2³²−1"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "最高位权重为 −2³¹，其余位合计最高 2³¹−1。符号位单独为 1 给出最小值。",
+    "number": 34
+  },
+  {
+    "id": "co-bank-2022-14",
+    "type": "single",
+    "conceptId": "floating-format",
+    "group": "2.4 浮点数的表示",
+    "source": {
+      "year": 2022,
+      "number": 14,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 3
+    },
+    "stem": "把 −0.4375 编码为 IEEE 754 单精度，选出编码。",
+    "options": {
+      "A": "BEE00000H",
+      "B": "BF600000H",
+      "C": "BF700000H",
+      "D": "C0E00000H"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "绝对值 0.0111₂=1.11₂×2⁻²。S=1、E=125，显式 F 以 11 开头。",
+    "number": 35
+  },
+  {
+    "id": "co-bank-2023-13",
+    "type": "single",
+    "conceptId": "fixed-encoding",
+    "group": "2.3 定点数的编码",
+    "source": {
+      "year": 2023,
+      "number": 13,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 3
+    },
+    "stem": "求 16 位有符号补码 −8190 的位串。",
+    "options": {
+      "A": "E002H",
+      "B": "E001H",
+      "C": "9FFFH",
+      "D": "9FFEH"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "正数 8190=1FFEH，取反得 E001H，再加 1 得 E002H。",
+    "number": 36
+  },
+  {
+    "id": "co-bank-2023-14",
+    "type": "single",
+    "conceptId": "floating-format",
+    "group": "2.4 浮点数的表示",
+    "source": {
+      "year": 2023,
+      "number": 14,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 3
+    },
+    "stem": "单精度编码 80200000H 对应的真值是多少？",
+    "options": {
+      "A": "−2⁻¹²⁸",
+      "B": "−1.01₂×2⁻¹²⁷",
+      "C": "−1.01₂×2⁻¹²⁶",
+      "D": "NaN"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "符号 1、阶码域 0、F=0.01₂，故按非规格化计算 −0.01₂×2⁻¹²⁶。",
+    "number": 37
+  },
+  {
+    "id": "co-bank-2024-12",
+    "type": "single",
+    "conceptId": "c-conversions",
+    "group": "2.5 C语言中的数据类型及转换",
+    "source": {
+      "year": 2024,
+      "number": 12,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 3
+    },
+    "stem": "32 位 int i=32777，转入 16 位 short，再提升为 int j。假定实现截低位并按补码解读。j 为多少？",
+    "options": {
+      "A": "−32777",
+      "B": "−32759",
+      "C": "32759",
+      "D": "32777"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "32777=8009H，转换后是 16 位负数 32777−65536。再扩展复制符号位，值仍为 −32759。",
+    "number": 38
+  },
+  {
+    "id": "co-bank-2024-14",
+    "type": "single",
+    "conceptId": "floating-format",
+    "group": "2.4 浮点数的表示",
+    "source": {
+      "year": 2024,
+      "number": 14,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 3
+    },
+    "stem": "整型参数 a∈[−2²⁰,2²⁰]，b∈[−2⁴⁰,2⁴⁰]。从给定选项选用能覆盖各范围内所有整数且为 a 优先用整数运算的组合。",
+    "options": {
+      "A": "32 位整数、32 位整数",
+      "B": "单精度、单精度",
+      "C": "32 位整数、双精度",
+      "D": "单精度、双精度"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "a 用 32 位补码足够；b 突破其范围且单精度只有 24 个有效位。双精度有 53 位有效精度，能逐个编码该范围内的整数。",
+    "number": 39
+  },
+  {
+    "id": "co-bank-2025-12",
+    "type": "single",
+    "conceptId": "c-conversions",
+    "group": "2.5 C语言中的数据类型及转换",
+    "source": {
+      "year": 2025,
+      "number": 12,
+      "paperPage": 2,
+      "answerPage": 1,
+      "referenceAnswer": "D"
+    },
+    "stem": "16 位 signed short 的数值为 −32767，赋给 32 位 unsigned int。其数学值是多少？",
+    "options": {
+      "A": "2¹⁵+1",
+      "B": "2¹⁵",
+      "C": "2³²−2¹⁵−1",
+      "D": "2³²−2¹⁵+1"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "转换目标为 32 位无符号，按 2³² 取模。−32767=−2¹⁵+1，应加 2³²。",
+    "number": 40
+  },
+  {
+    "id": "co-bank-2025-13",
+    "type": "single",
+    "conceptId": "floating-format",
+    "group": "2.4 浮点数的表示",
+    "source": {
+      "year": 2025,
+      "number": 13,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "D"
+    },
+    "stem": "单精度编码 47300000H。按 IEEE 754 解释的值是？",
+    "options": {
+      "A": "0.375×2¹⁴",
+      "B": "1.375×2¹⁴",
+      "C": "0.375×2¹⁵",
+      "D": "1.375×2¹⁵"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "S=0，E=142，真阶为 15。F=.011₂=0.375，规格化要加隐含的整数位 1。",
+    "number": 41
+  },
+  {
+    "id": "co-bank-2025-15",
+    "type": "single",
+    "conceptId": "data-basics",
+    "group": "2.1 数据表示的相关基本概念",
+    "source": {
+      "year": 2025,
+      "number": 15,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "C"
+    },
+    "stem": "小端结构数组首址 A0B0H，结构字段为 4 B int id、10 B name、4 B int salary，int 按 4 B 对齐。第 2 项 id=12345678H，字节 56H 在哪？",
+    "options": {
+      "A": "A0C3H",
+      "B": "A0C4H",
+      "C": "A0C5H",
+      "D": "A0C6H"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "salary 前填 2 B，每项 20 B，第 2 项起于 A0C4H。id 按 78、56、34、12 存，所以字节 56H 的地址加 1。",
+    "number": 42
+  },
+  {
+    "id": "co-bank-2026-14",
+    "type": "single",
+    "conceptId": "floating-format",
+    "group": "2.4 浮点数的表示",
+    "source": {
+      "year": 2026,
+      "number": 14,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "B"
+    },
+    "stem": "将 12.1 转为单精度，采用最近值、正好居中取偶数。已知十进制 0.1 写成二进制是 0.0001100110011…。求编码。",
+    "options": {
+      "A": "41419999H",
+      "B": "4141999AH",
+      "C": "41E0CCCCH",
+      "D": "41E0CCCDH"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "12.1=1.100000110011…₂×2³。S=0、E=130，截断对应 41419999H。被丢位超过半个 ULP，向上选 4141999AH。",
+    "number": 43
+  }
+]

@@ -1,0 +1,1425 @@
+[
+  {
+    "id": "co-04-01",
+    "number": 1,
+    "conceptId": "memory-overview",
+    "group": "4.1 存储器概述",
+    "stem": "按 16 位字编址且有 18 位地址时，完整地址空间容量是多少？",
+    "explanationSupplement": "2¹⁸ 个可寻址字，每字 2 B，总 2¹⁹ B。256 KiB 是把字地址误当成字节地址。",
+    "type": "single",
+    "options": {
+      "A": "256 KiB",
+      "B": "512 KiB",
+      "C": "128 KiB",
+      "D": "1 MiB"
+    },
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "co-04-02",
+    "number": 2,
+    "conceptId": "sram",
+    "group": "4.2 静态随机存取存储器SRAM",
+    "stem": "4K×8 SRAM 的片内地址线和数据线数分别是？",
+    "explanationSupplement": "4K=2¹² 个独立地址，每个地址 8 位。位宽不参与地址线的对数计算。",
+    "type": "single",
+    "options": {
+      "A": "8、12",
+      "B": "13、4",
+      "C": "12、4",
+      "D": "12、8"
+    },
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "co-04-03",
+    "number": 3,
+    "conceptId": "dram",
+    "group": "4.3 动态随机存取存储器DRAM",
+    "stem": "某 DRAM 有 4096 行，要求 32 ms 内刷新每行一次。均匀启动的最大平均间隔为？",
+    "explanationSupplement": "32 ms÷4096=7.8125 μs。32 ms 是全行时限，不能作行间启动间隔。",
+    "type": "single",
+    "options": {
+      "A": "7.8125 μs",
+      "B": "32 μs",
+      "C": "8 ms",
+      "D": "128 μs"
+    },
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "co-04-04",
+    "number": 4,
+    "conceptId": "rom",
+    "group": "4.4 只读存储器ROM简介",
+    "stem": "下列哪项描述符合通常的 NAND Flash？",
+    "explanationSupplement": "Flash 非易失，页一般是编程单位，块是擦除单位。读和更新通常具有不同延迟。",
+    "type": "single",
+    "options": {
+      "A": "断电丢失数据，但无需刷新",
+      "B": "可以按任意单个位直接恢复擦除态",
+      "C": "断电保持数据，页编程、块擦除",
+      "D": "读、页编程和块擦除延迟必须相同"
+    },
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "year": 2012,
+      "number": 16,
+      "url": "https://csgraduates.com/study_methods/408quiz/2012/#16"
+    }
+  },
+  {
+    "id": "co-04-05",
+    "number": 5,
+    "conceptId": "memory-expansion",
+    "group": "4.5 主存的扩展及其与CPU的连接",
+    "stem": "用 4K×8 芯片构成 16K×32 存储体需要多少片？",
+    "explanationSupplement": "每组 4 片并行得到 32 位，再串扩 4 组达到 16K 字，共 16 片。只做一种扩展会得到 4 片。",
+    "type": "single",
+    "options": {
+      "A": "4 片",
+      "B": "16 片",
+      "C": "8 片",
+      "D": "32 片"
+    },
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "co-04-06",
+    "number": 6,
+    "conceptId": "memory-optimization",
+    "group": "4.6 主存系统的优化",
+    "stem": "八体低位交叉，按字编址。字地址 29 落在哪一体和体内地址（从 0 开始）？",
+    "explanationSupplement": "29=3×8+5，因此体号为余数 5，体内地址为商 3。两者互换是高位/低位概念混淆。",
+    "type": "single",
+    "options": {
+      "A": "体 5，体内 3",
+      "B": "体 3，体内 5",
+      "C": "体 5，体内 4",
+      "D": "体 7，体内 3"
+    },
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "co-04-07",
+    "number": 7,
+    "conceptId": "cache",
+    "group": "4.7 高速缓冲存储器cache",
+    "stem": "字节编址，24 行 Cache 为 3 路组相联（每组 3 行），块 16 B。地址 0xB3 对应哪组？",
+    "explanationSupplement": "地址 179 除以 16 向下取整为块号 11；24÷3=8 组，11 mod 8=3。不能直接对字节地址取模。",
+    "type": "single",
+    "options": {
+      "A": "第 0 组",
+      "B": "第 5 组",
+      "C": "第 11 组",
+      "D": "第 3 组"
+    },
+    "answer": [
+      "D"
+    ],
+    "source": {
+      "year": 2009,
+      "number": 14,
+      "url": "https://csgraduates.com/study_methods/408quiz/2009/#14"
+    }
+  },
+  {
+    "id": "co-04-08",
+    "number": 8,
+    "conceptId": "virtual-memory",
+    "group": "4.8 虚拟存储器",
+    "stem": "TLB 未命中后，页表项有效且权限允许。下一步通常是？",
+    "explanationSupplement": "TLB 只缓存页表项，未命中不代表页不在主存，PTE 有效可继续地址转换。",
+    "type": "single",
+    "options": {
+      "A": "必然从磁盘调页",
+      "B": "认为数据 Cache 已命中",
+      "C": "取物理页号并可回填 TLB，继续访存",
+      "D": "直接采用虚页号当物理页号"
+    },
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "co-04-09",
+    "number": 9,
+    "conceptId": "cache",
+    "group": "4.7 高速缓冲存储器cache",
+    "stem": "24 位地址，字节编址，16 KiB 直接映射数据区，块 32 B，回写。每行至少计数据、Tag、有效、脏位，是多少位？",
+    "explanationSupplement": "512 行需 9 位索引，偏移 5 位，Tag=10。32×8+10+1+1=268，忽略元数据只得 256。",
+    "type": "single",
+    "options": {
+      "A": "268 位",
+      "B": "266 位",
+      "C": "267 位",
+      "D": "256 位"
+    },
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "year": 2021,
+      "number": 16,
+      "url": "https://csgraduates.com/study_methods/408quiz/2021/#16"
+    }
+  },
+  {
+    "id": "co-04-10",
+    "number": 10,
+    "conceptId": "virtual-memory",
+    "group": "4.8 虚拟存储器",
+    "stem": "VA=0xABC35，页 4 KiB，VPN 对应 PFN=0x2D。物理地址为？",
+    "explanationSupplement": "4 KiB 使低 12 位 0xC35 不变。将 PFN 左移 12 位再拼偏移，不能覆盖页内高位 C。",
+    "type": "single",
+    "options": {
+      "A": "0xABC2D",
+      "B": "0x2D035",
+      "C": "0x2DC35",
+      "D": "0xABC35"
+    },
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "co-04-11",
+    "number": 11,
+    "conceptId": "cache",
+    "group": "4.7 高速缓冲存储器cache",
+    "stem": "2 路同一组初始为空，按 LRU 访问块 A、B、A、C。C 驱逐谁？",
+    "explanationSupplement": "A 的再访问使 A 最近使用，B 成为牺牲者。FIFO 才会在这类序列按装入先后驱逐 A。",
+    "type": "single",
+    "options": {
+      "A": "A",
+      "B": "B",
+      "C": "C",
+      "D": "不驱逐"
+    },
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "co-04-12",
+    "number": 12,
+    "conceptId": "cache",
+    "group": "4.7 高速缓冲存储器cache",
+    "stem": "命中 2 ns，缺失额外代价 60 ns，缺失率 5%。平均访问时间为？",
+    "explanationSupplement": "额外代价不包含命中检查，2+0.05×60=5 ns。4.9 ns 将命中检查只按命中加权。",
+    "type": "single",
+    "options": {
+      "A": "4.9 ns",
+      "B": "62 ns",
+      "C": "3 ns",
+      "D": "5 ns"
+    },
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "co-04-13",
+    "number": 13,
+    "conceptId": "virtual-memory",
+    "group": "4.8 虚拟存储器",
+    "stem": "系统字节编址，VA 宽 28 位、PA 宽 24 位、页 4 KiB；TLB 两路 4 组，初始为空，按 LRU。虚页流依次 3、7、3、11。VPN 11 映射到 PFN 0xA4。",
+    "explanationSupplement": "页内偏移 12 位，VPN 16 位，组索引 2 位，标记 14 位。3、7、11 均映射同一组，3 再次访问后最近，因此 11 替换 7。PA 为 0xA4027。",
+    "type": "case",
+    "prompts": [
+      "求 VA 的 TLB 标记、组索引和页内偏移位数。",
+      "哪个 VPN 被替换？设 VPN 11 的页内偏移 0x027，给出物理地址。"
+    ],
+    "source": {
+      "year": 2021,
+      "number": 44,
+      "url": "https://csgraduates.com/study_methods/408quiz/2021/#44"
+    }
+  },
+  {
+    "id": "co-bank-2009-14",
+    "type": "single",
+    "conceptId": "cache",
+    "group": "4.7 高速缓冲存储器cache",
+    "source": {
+      "year": 2009,
+      "number": 14,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 3
+    },
+    "stem": "字节编址，Cache 共 16 行，每组 2 行，块 32 B。地址 129 所在块可放进哪一组？",
+    "options": {
+      "A": "0",
+      "B": "1",
+      "C": "4",
+      "D": "6"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先算主存块号 ⌊129/32⌋=4，再对 16÷2=8 个组取模，组号为 4。",
+    "number": 14
+  },
+  {
+    "id": "co-bank-2009-15",
+    "type": "single",
+    "conceptId": "memory-expansion",
+    "group": "4.5 主存的扩展及其与CPU的连接",
+    "source": {
+      "year": 2009,
+      "number": 15,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 3
+    },
+    "stem": "字节编址的 64 KiB 主存内有 4 KiB ROM，其余为 RAM。ROM 芯片规格 2K×8 位，RAM 为 4K×4 位。各用多少片？",
+    "options": {
+      "A": "1、15",
+      "B": "2、15",
+      "C": "1、30",
+      "D": "2、30"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "ROM 按深度 4÷2=2。RAM 的 60 KiB 需 15 个 4 KiB 组，每组用两枚 4 位芯片拼成 8 位。",
+    "number": 15
+  },
+  {
+    "id": "co-bank-2009-21",
+    "type": "single",
+    "conceptId": "cache",
+    "group": "4.7 高速缓冲存储器cache",
+    "source": {
+      "year": 2009,
+      "number": 21,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 4
+    },
+    "stem": "记录到 1000 次访存，其中 50 次没有命中 Cache。命中比例是多少？",
+    "options": {
+      "A": "5%",
+      "B": "9.5%",
+      "C": "50%",
+      "D": "95%"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "命中有 950 次。50/1000 算的是缺失率，命中率为 1−5%。",
+    "number": 16
+  },
+  {
+    "id": "co-bank-2010-15",
+    "type": "single",
+    "conceptId": "memory-expansion",
+    "group": "4.5 主存的扩展及其与CPU的连接",
+    "source": {
+      "year": 2010,
+      "number": 15,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 3
+    },
+    "stem": "8K×8 位存储器从 0000H 编址，依地址升序以 2K×4 位芯片扩展。0B1FH 属于哪一组选片区间？给出该区间起点。",
+    "options": {
+      "A": "0000H",
+      "B": "0600H",
+      "C": "0700H",
+      "D": "0800H"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "同组选两片并行，地址深度仍为 2K；0B1FH 落入第二段 0800H～0FFFH。",
+    "number": 17
+  },
+  {
+    "id": "co-bank-2010-16",
+    "type": "single",
+    "conceptId": "memory-overview",
+    "group": "4.1 存储器概述",
+    "source": {
+      "year": 2010,
+      "number": 16,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 3
+    },
+    "stem": "比较典型半导体 RAM 与 ROM。①典型 RAM 易失、ROM 非易失；②二者都可按地址随机读取；③二者都适合作读写 Cache；④二者均须周期刷新。选出全部成立项。",
+    "options": {
+      "A": "①②",
+      "B": "②③",
+      "C": "①②④",
+      "D": "②③④"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "两者都可按地址读，常规 RAM 易失。Cache 需要频繁更新，普通 ROM 做不到；刷新是 DRAM 的要求，SRAM 和 ROM 无须刷新。",
+    "number": 18
+  },
+  {
+    "id": "co-bank-2010-17",
+    "type": "single",
+    "conceptId": "virtual-memory",
+    "group": "4.8 虚拟存储器",
+    "source": {
+      "year": 2010,
+      "number": 17,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 4
+    },
+    "stem": "假设 TLB 和页表始终一致。以下状态组合中哪一个不可能？",
+    "options": {
+      "A": "TLB 未命中、Cache 未命中、页不驻留",
+      "B": "TLB 未命中、Cache 命中、页驻留",
+      "C": "TLB 命中、Cache 未命中、页驻留",
+      "D": "TLB 命中、Cache 命中、页不驻留"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "有效 TLB 映射说明页在主存中。反过来，即使 TLB 未命中，页表仍可提供驻留映射，随后的数据访问也可能命中 Cache。",
+    "number": 19
+  },
+  {
+    "id": "co-bank-2010-44",
+    "type": "case",
+    "conceptId": "cache",
+    "group": "4.7 高速缓冲存储器cache",
+    "source": {
+      "year": 2010,
+      "number": 44,
+      "paperPage": 11,
+      "answerPage": 10
+    },
+    "stem": "主存 256 MiB，字节编址。指令 Cache 和数据 Cache 分离；数据 Cache 初始为空、直接映射、8 行，每行 64 B。行优先的 256×256 整型数组首地址 320（十进制），元素 4 B，循环索引和累加值驻寄存器。遍历 A 让列索引在内层，遍历 B 让行索引在内层。",
+    "prompts": [
+      "不计一致性与替换控制位，算数据 Cache 总容量。",
+      "a[0][31] 和 a[1][1] 分别映射到哪行？",
+      "比较两个遍历的命中率和运行时间。"
+    ],
+    "explanationSupplement": "物理地址 28 位，Offset 6 位、Index 3 位、Tag 19 位。每行计 512+19+1=532 bit，8 行共 4256 bit=532 B。\n两址为 320+31×4=444 和 320+(256+1)×4=1348。主存块号 6、21，对 8 取模得到 6、5。\nA 顺序扫每块 16 个元素，首次缺失、余下 15 次命中，命中率 93.75%。B 相邻行首地址相差 1024 B、即 16 块，落到同一 Cache 行逐次替换，命中率 0%。其余成本相同时 A 更快。",
+    "number": 20
+  },
+  {
+    "id": "co-bank-2011-14",
+    "type": "single",
+    "conceptId": "memory-overview",
+    "group": "4.1 存储器概述",
+    "source": {
+      "year": 2011,
+      "number": 14,
+      "paperPage": 2,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 3
+    },
+    "stem": "以下存储器中，哪一种因机械寻址而按直接存取分类，未采用半导体式随机存取？",
+    "options": {
+      "A": "EPROM",
+      "B": "CD-ROM",
+      "C": "DRAM",
+      "D": "SRAM"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "光盘需寻轨并等扇区旋转到读头，存取延迟受位置和运动状态影响。半导体存储器可直接译码读出。",
+    "number": 21
+  },
+  {
+    "id": "co-bank-2011-15",
+    "type": "single",
+    "conceptId": "memory-overview",
+    "group": "4.1 存储器概述",
+    "source": {
+      "year": 2011,
+      "number": 15,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 3
+    },
+    "stem": "字节地址空间为 64 MiB，目前由 4M×8 位芯片装了 32 MiB。MAR 至少应有多少位才能覆盖所定义的地址空间？",
+    "options": {
+      "A": "22",
+      "B": "23",
+      "C": "25",
+      "D": "26"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "地址能力按 64 MiB=2²⁶ B 算。装上的芯片只覆盖其中一部分，不改变完整地址的宽度。",
+    "number": 22
+  },
+  {
+    "id": "co-bank-2011-44",
+    "type": "case",
+    "conceptId": "virtual-memory",
+    "group": "4.8 虚拟存储器",
+    "source": {
+      "year": 2011,
+      "number": 44,
+      "paperPage": 11,
+      "answerPage": 10
+    },
+    "stem": "虚址空间 16 MiB、主存 1 MiB，字节编址，页 4 KiB。物理地址查直接映射 Cache，共 8 行、每行 32 B。页表见图。Cache 第 3 行有效，Tag 为 105H。另有四路 TLB，总共 8 项；第 0 组包含有效 (Tag=001H, PFN=15H)、(Tag=012H, PFN=1FH)，其余两路无效。",
+    "prompts": [
+      "虚拟和物理地址各有多少位？虚页号和页框号分别在哪些位？",
+      "把物理地址划分为 Cache 标记、行号、块内偏移。",
+      "转换 001C60H，判断 Cache 命中情况。",
+      "用题设 TLB 判断 024BACH 所在页是否在主存。"
+    ],
+    "explanationSupplement": "VA 为 24 位，VPN 是 [23:12]。PA 为 20 位，PFN 是 [19:12]。Cache 标记 [19:8]、行号 [7:5]、块内偏移 [4:0]，分别 12、3、5 位。\n001C60H 的 VPN=001H，页表有效、PFN=04H，物理地址为 04C60H。映射行 3，地址标记 04CH 与 105H 不同，所以缺失。\n024BACH 的 VPN=024H。TLB 有两组，VPN 最低位选择组 0，Tag=012H。有效条目命中，因此页已驻留。",
+    "figure": {
+      "asset": "assets/organization/case-2011-44.png",
+      "alt": "页表局部，虚页 001H 存在且对应页框 04H。",
+      "caption": "题目配图"
+    },
+    "number": 23
+  },
+  {
+    "id": "co-bank-2012-16",
+    "type": "single",
+    "conceptId": "rom",
+    "group": "4.4 只读存储器ROM简介",
+    "source": {
+      "year": 2012,
+      "number": 16,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 3
+    },
+    "stem": "哪项关于常见 Flash 的说法不正确？",
+    "options": {
+      "A": "编程和读出的速度一样",
+      "B": "用半导体器件存储",
+      "C": "断电后数据仍在",
+      "D": "可以用于外部存储"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "非易失单元的编程和擦除代价通常大于读取，不能按普通 RAM 的写入时延处理。",
+    "number": 24
+  },
+  {
+    "id": "co-bank-2012-17",
+    "type": "single",
+    "conceptId": "cache",
+    "group": "4.7 高速缓冲存储器cache",
+    "source": {
+      "year": 2012,
+      "number": 17,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "Cache 初始为空，有 4 行、2 路，块长 1 字，按 LRU。采用连续两主存块成组的映射，组号为 ⌊块号/2⌋ mod 2。按字地址 0、4、8、2、0、6、8、6、4、8 访问，会命中几次？",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "0、4、8 进入第 0 组，2、6 进入第 1 组。逐组更新 LRU，第 7、8、10 次访问命中。映射约定依所给解析明确。",
+    "number": 25
+  },
+  {
+    "id": "co-bank-2012-43",
+    "type": "case",
+    "conceptId": "memory-optimization",
+    "group": "4.6 主存系统的优化",
+    "source": {
+      "year": 2012,
+      "number": 43,
+      "paperPage": 10,
+      "answerPage": 9
+    },
+    "stem": "80 MHz 处理器平均 CPI 4，每指令 1.5 次访存。Cache 行 16 B，命中率 99%，存储总线宽 32 bit。缺失中有 0.0005% 触发缺页；每次读盘补 4 KiB 页面，DMA 周期挪用每次搬 32 bit。",
+    "prompts": [
+      "求 MIPS、每秒 Cache 缺失数和不计 DMA 时的最低主存带宽。",
+      "求平均每秒缺页和每秒 DMA 请求数。",
+      "教学总线同时收到 CPU 与 DMA 请求时，哪一方通常优先，为什么？",
+      "四体低位交叉存储每体周期 50 ns，每隔四分之一周期启动一体，求最大读带宽。"
+    ],
+    "explanationSupplement": "每秒 80×10⁶/4=20×10⁶ 条即 20 MIPS；访存 30×10⁶ 次/s，缺失 300000 次/s；每缺失填 16 B，带宽至少 4.8 MB/s。\n0.0005%=5×10⁻⁶，因此缺页 1.5 次/s。每页 4096÷4=1024 次 DMA 请求，平均至少 1536 次/s。\n此教学模型通常优先服务 DMA，以免实时设备的数据缓冲覆写；现代实现的仲裁策略可另行设置。\n流水化连续访问每 12.5 ns 产出一个 4 B 字，带宽 320 MB/s。",
+    "number": 26
+  },
+  {
+    "id": "co-bank-2013-15",
+    "type": "single",
+    "conceptId": "memory-overview",
+    "group": "4.1 存储器概述",
+    "source": {
+      "year": 2013,
+      "number": 15,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 3
+    },
+    "stem": "给 8 个数据位加单错可纠正的海明码。最少需多少个检查位？",
+    "options": {
+      "A": "2",
+      "B": "3",
+      "C": "4",
+      "D": "5"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "r 位校验要区分无错与 8+r 个错误位置，需 2ʳ≥8+r+1。r=3 不够，r=4 可用。",
+    "number": 27
+  },
+  {
+    "id": "co-bank-2013-16",
+    "type": "single",
+    "conceptId": "virtual-memory",
+    "group": "4.8 虚拟存储器",
+    "source": {
+      "year": 2013,
+      "number": 16,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 3
+    },
+    "stem": "VA 为 32 位，页为 4 KiB。全相联 TLB 四条记录依次为（有效位，Tag，PFN）：(0,FF180H,0002H)、(1,3FFF1H,0035H)、(0,02FF3H,0351H)、(1,03FFFH,0153H)。求 VA=03FFF180H 的转换结果。",
+    "options": {
+      "A": "0153180H",
+      "B": "0035180H",
+      "C": "TLB 未命中",
+      "D": "缺页"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "低 12 位 180H 不变，VPN=03FFFH 命中有效条目，PFN 为 0153H。拼接得到 0153180H。",
+    "number": 28
+  },
+  {
+    "id": "co-bank-2014-15",
+    "type": "single",
+    "conceptId": "dram",
+    "group": "4.3 动态随机存取存储器DRAM",
+    "source": {
+      "year": 2014,
+      "number": 15,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 3
+    },
+    "stem": "一枚 4M×8 位 DRAM 用等宽行列地址复用。仅计地址脚和数据脚，两类共多少个？",
+    "options": {
+      "A": "19",
+      "B": "22",
+      "C": "30",
+      "D": "36"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "4M=2²²，地址 22 位拆成两次各 11 位，用 11 根复用脚。另有 8 根数据脚。",
+    "number": 29
+  },
+  {
+    "id": "co-bank-2014-45",
+    "type": "case",
+    "conceptId": "cache",
+    "group": "4.7 高速缓冲存储器cache",
+    "source": {
+      "year": 2014,
+      "number": 45,
+      "paperPage": 12,
+      "answerPage": 13
+    },
+    "stem": "程序从 08048100H 起按字节连续存放六条 4 B 指令，每轮依次执行 sll、形成有效地址的 add、load、把数组元素加入 R1 的 add、R2 自增、比较 R2/R6 的 bne。所有机器码已在主存。R1=R2=0，R6=1000，全部 A 元素在未调入的一页且位于同一磁盘扇区。指令 Cache 起初空，16 行，块长 32 B，I/D 分离。",
+    "prompts": [
+      "循环结束的 R2 是多少？",
+      "给出指令 Cache 数据容量及该循环的取指命中率。",
+      "指出可能触发溢出和缺页的是哪两条指令。访问数组至少读盘和查 TLB 几次？"
+    ],
+    "explanationSupplement": "R2 从 0 每轮加 1，末轮增到 1000 后 bne 不再跳。\n容量 16×32=512 B。连续 24 B 代码位于同一个对齐块，6000 次取指只有首次缺失，命中率 5999/6000≈99.98%。\n累加 R1 的第 4 条可能有符号溢出，从 A 取数的第 3 条可能缺页。首次载入整页需读盘一次，1000 次数组加载加上第一次缺页后的重试，最少查 TLB 1001 次。",
+    "number": 30
+  },
+  {
+    "id": "co-bank-2015-15",
+    "type": "single",
+    "conceptId": "cache",
+    "group": "4.7 高速缓冲存储器cache",
+    "source": {
+      "year": 2015,
+      "number": 15,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 3
+    },
+    "stem": "物理地址 32 位、字节编址，每字 32 位，4 字一块。Cache 直接映射、回写且装 4K 字数据。加上必要元数据后，最少总容量为多少 Kibit？",
+    "options": {
+      "A": "146",
+      "B": "147",
+      "C": "148",
+      "D": "158"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "数据行 1024 个，每行 128 数据位，偏移和索引分别 4、10 位，Tag=18。有效与脏各一位，每行 148 位。",
+    "number": 31
+  },
+  {
+    "id": "co-bank-2015-16",
+    "type": "single",
+    "conceptId": "cache",
+    "group": "4.7 高速缓冲存储器cache",
+    "source": {
+      "year": 2015,
+      "number": 16,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 3
+    },
+    "stem": "执行一条读改写内存中 x 的加法。系统采用页式虚拟存储、TLB 和直写 Cache。所有可能命中均命中时，至少几次访问主存？",
+    "options": {
+      "A": "0",
+      "B": "1",
+      "C": "2",
+      "D": "3"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "取指和读 x 可命中 Cache，翻译可命中 TLB。直写更新 x 必须最终写下层主存，因此一笔。",
+    "number": 32
+  },
+  {
+    "id": "co-bank-2015-17",
+    "type": "single",
+    "conceptId": "dram",
+    "group": "4.3 动态随机存取存储器DRAM",
+    "source": {
+      "year": 2015,
+      "number": 17,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 4
+    },
+    "stem": "以下哪种存储器在工作期间必须周期性刷新？",
+    "options": {
+      "A": "SRAM",
+      "B": "SDRAM",
+      "C": "ROM",
+      "D": "Flash"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "SDRAM 的接口与时钟同步，但存储元仍为动态电容，其电荷泄漏须刷新。",
+    "number": 33
+  },
+  {
+    "id": "co-bank-2015-18",
+    "type": "single",
+    "conceptId": "memory-optimization",
+    "group": "4.6 主存系统的优化",
+    "source": {
+      "year": 2015,
+      "number": 18,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 4
+    },
+    "stem": "四体低位交叉系统连续发出 8005、8006、8007、8008、8001、8002、8003、8004、8000。下列哪对相邻请求可能争同一存储体？",
+    "options": {
+      "A": "8004 和 8008",
+      "B": "8002 和 8007",
+      "C": "8001 和 8008",
+      "D": "8000 和 8004"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "体号为地址 mod 4。最后两项进入同一个体且紧邻发出；8008 和 8004 虽同体，发出间隔四拍。",
+    "number": 34
+  },
+  {
+    "id": "co-bank-2016-15",
+    "type": "single",
+    "conceptId": "cache",
+    "group": "4.7 高速缓冲存储器cache",
+    "source": {
+      "year": 2016,
+      "number": 15,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 3
+    },
+    "stem": "初始空的 1 KiB 直接映射数据 Cache 每块 16 B。只统计对 int 数组 a 的访问，连续对 a[0]～a[999] 各执行一次读后写。每个元素 4 B，缺失率约多少？",
+    "options": {
+      "A": "1.25%",
+      "B": "2.5%",
+      "C": "12.5%",
+      "D": "25%"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "通常每块容纳四个元素，读写合计八次。只有首次读该块缺失，之后立即写和余下元素都命中。",
+    "number": 35
+  },
+  {
+    "id": "co-bank-2016-16",
+    "type": "single",
+    "conceptId": "memory-expansion",
+    "group": "4.5 主存的扩展及其与CPU的连接",
+    "source": {
+      "year": 2016,
+      "number": 16,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 3
+    },
+    "stem": "64 KiB 字节编址空间将 4000H～5FFFH 划给 ROM，其余是 RAM。若用 8K×4 位 SRAM 实现 RAM，共要多少枚？",
+    "options": {
+      "A": "7",
+      "B": "8",
+      "C": "14",
+      "D": "16"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "ROM 长 8 KiB，RAM 56 KiB。每组两枚凑 8 位，一个组 8 KiB，7 组需要 14 枚。",
+    "number": 36
+  },
+  {
+    "id": "co-bank-2016-45",
+    "type": "case",
+    "conceptId": "virtual-memory",
+    "group": "4.8 虚拟存储器",
+    "source": {
+      "year": 2016,
+      "number": 45,
+      "paperPage": 13,
+      "answerPage": 11
+    },
+    "stem": "字节编址 VA 32 位、PA 24 位、页 8 KiB。全相联 TLB；2 路 Cache，数据区 64 KiB、行 64 B。图中的 A、B 为虚页与 TLB 标记，C、D 为物理页号及偏移，E、F、G 是 Cache 的 Tag、组号和块内偏移，H 是缓存中的标签。",
+    "prompts": [
+      "给出 A～G 宽度，说明 B 的语义。",
+      "主存块 4099 进入哪一组？H 写什么？",
+      "比较 Cache 缺失与缺页的处理代价。",
+      "说明 Cache 可采用直写而普通调页实现以回写脏页为主的原因。"
+    ],
+    "explanationSupplement": "8 KiB 需 13 位偏移，故 A、B 各 19 位，C=11、D=13。Cache 1024 行、512 组，Offset 6、Index 9、Tag 9。因此 E/F/G 为 9/9/6，B 缓存匹配用 VPN。\n4099=8×512+3，组 3，Tag=8，9 位编码为 000001000。\n题给模型中 Cache 缺失去较快的主存填块，缺页还需 OS 服务和访问外存，代价通常更大。直写对较快的内存层可行；外存若每次内存写都同步更新成本高，所以脏页延迟到换出等时机写回。",
+    "figure": {
+      "asset": "assets/organization/case-2016-45.png",
+      "alt": "全相联 TLB、页表与两路 Cache 的联合访问图，标明字段 A～H。",
+      "caption": "题目配图"
+    },
+    "number": 37
+  },
+  {
+    "id": "co-bank-2017-13",
+    "type": "single",
+    "conceptId": "memory-optimization",
+    "group": "4.6 主存系统的优化",
+    "source": {
+      "year": 2017,
+      "number": 13,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 3
+    },
+    "stem": "四体字节交叉内存每一周期只能读一个 32 位对齐字。double 长 8 B，首地址 0804001AH。覆盖它要读几次？",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "首地址低两位为 10₂。对象先占一字末尾 2 B，再跨中间 4 B，再占后一字 2 B。",
+    "number": 38
+  },
+  {
+    "id": "co-bank-2017-14",
+    "type": "single",
+    "conceptId": "cache",
+    "group": "4.7 高速缓冲存储器cache",
+    "source": {
+      "year": 2017,
+      "number": 14,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 3
+    },
+    "stem": "内层连续读取 a[0]～a[i]，外层将 i 从 0 增至 9。数组 a 的访问表现出哪类局部性？",
+    "options": {
+      "A": "时间和空间都有",
+      "B": "仅空间",
+      "C": "仅时间",
+      "D": "都没有"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "邻接数组元素连续读是空间局部性。外层每轮重读前缀，相同元素在近期再次被用到。",
+    "number": 39
+  },
+  {
+    "id": "co-bank-2018-17",
+    "type": "single",
+    "conceptId": "dram",
+    "group": "4.3 动态随机存取存储器DRAM",
+    "source": {
+      "year": 2018,
+      "number": 17,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "2K×1 位 DRAM 采用行列复用寻址。先最小化地址引脚，再最小化只按行进行的刷新次数。选择行数、列数。",
+    "options": {
+      "A": "2048、1",
+      "B": "64、32",
+      "C": "32、64",
+      "D": "1、2048"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "2048 个单元共 11 位地址，分成 5/6 位使所需引脚为 6。两方向可互换，选行数较少的一种。",
+    "number": 40
+  },
+  {
+    "id": "co-bank-2018-44",
+    "type": "case",
+    "conceptId": "virtual-memory",
+    "group": "4.8 虚拟存储器",
+    "source": {
+      "year": 2018,
+      "number": 44,
+      "paperPage": 11,
+      "answerPage": 10
+    },
+    "stem": "页式虚拟存储，按字节编址。根据图所示的虚拟地址、TLB、二级页表和数据 Cache 作答。容量计算按参考模型为每路预留一个替换状态位。",
+    "prompts": [
+      "由图确定物理地址的宽度，判断 TLB 的映射与存储实现。",
+      "判断 Cache 相联度。回写和 LRU 需要哪些信息？求总位数并说明有效位。",
+      "转换 0008C040H 并判断 Cache 命中。再求 0007C260H 所处的 Cache 组。"
+    ],
+    "explanationSupplement": "物理地址由 Cache Tag 20、组号 3、块内偏移 5 位拼成，共 28 位。TLB 同时比较所有有效表项，为全相联，通常用高速 SRAM/相联逻辑。\n每组两路、共 8 组。每路 256 数据位+20 Tag+1 有效+1 脏+1 替换状态，共 4464 位即 558 B。若用二路真正的最小 LRU 状态，可只给每组一位，本题按题设容量口径。有效位置 0 时即使 Tag 相同也不可命中。\n0008C040H 由 VPN 0008CH 映射到 0040H，PA=0040040H。组 2 的标记匹配路无效，故未命中。0007C260H 的低 12 位留存，组索引 [7:5] 来自 260H，其值是 3。",
+    "figure": {
+      "asset": "assets/organization/case-2018-44.png",
+      "alt": "虚实地址联合访问架构。虚页 20 位，偏移 12 位。图中列有 TLB 命中项和数据 Cache 两路的标记与有效状态。",
+      "caption": "题目配图"
+    },
+    "number": 41
+  },
+  {
+    "id": "co-bank-2019-14",
+    "type": "single",
+    "conceptId": "virtual-memory",
+    "group": "4.8 虚拟存储器",
+    "source": {
+      "year": 2019,
+      "number": 14,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 3
+    },
+    "stem": "缺页受理和处理的四个步骤，哪项需要纠正？",
+    "options": {
+      "A": "CPU 转换地址时可检测到未驻留",
+      "B": "操作系统缺页处理程序决定如何调入",
+      "C": "在需从外存调页时按故障地址定位页面",
+      "D": "调页后直接越过产生缺页的访存指令"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "访问的那条指令尚未完成。调页并更新映射后，应重新执行原指令以完成读写。",
+    "number": 42
+  },
+  {
+    "id": "co-bank-2019-46",
+    "type": "case",
+    "conceptId": "cache",
+    "group": "4.7 高速缓冲存储器cache",
+    "source": {
+      "year": 2019,
+      "number": 46,
+      "paperPage": 13,
+      "answerPage": 12
+    },
+    "stem": "分页系统页 4 KiB、PA 宽 32 位。程序的 push、call、ret 地址分别为 00401000H、00401025H、0040104AH。指令 Cache 有 64 行、4 路、每行 64 B。按物理地址查找，页内偏移在转换前后保持。",
+    "prompts": [
+      "push 和 ret 是否位于同一虚拟页？为什么？",
+      "给出查 Cache 所用物理地址的字段边界。",
+      "该 call 只能到哪个组中命中？为什么不必知道页框号也能判断该组？"
+    ],
+    "explanationSupplement": "两个虚址去掉低 12 位后同为 00401H，故同页。\n块内偏移 [5:0]，16 个组用 [9:6]，Tag 是剩余 [31:10]。\n组索引位都位于页内 12 位之内，可直接从偏移 025H 提取，得到第 0 组。",
+    "number": 43
+  },
+  {
+    "id": "co-bank-2020-15",
+    "type": "single",
+    "conceptId": "virtual-memory",
+    "group": "4.8 虚拟存储器",
+    "source": {
+      "year": 2020,
+      "number": 15,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 3
+    },
+    "stem": "针对以主存为后备的经典单级 Cache 和硬件 TLB 模型，以下哪项为错误的硬件实现描述？",
+    "options": {
+      "A": "命中效果可受局部性影响",
+      "B": "缺失时可访问主存以取数据块或查页表",
+      "C": "缺失处理可由硬件完成",
+      "D": "两者都必须用 DRAM 构成"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "Cache 通常用 SRAM，TLB 需要快速匹配标签，可用相联阵列。访问后备层也取决于系统的具体层次。",
+    "number": 44
+  },
+  {
+    "id": "co-bank-2020-44",
+    "type": "case",
+    "conceptId": "cache",
+    "group": "4.7 高速缓冲存储器cache",
+    "source": {
+      "year": 2020,
+      "number": 44,
+      "paperPage": 13,
+      "answerPage": 10
+    },
+    "stem": "32 位物理字节地址。分离 I/D Cache，均为 8 路、32 KiB 数据区、64 B 块，直写，起初为空。题设用每路线性 LRU 次序编号。4 B int 数组 s 长 1024，首址 008000C0H，在循环中逐项读取并写回两倍值，k 放寄存器。",
+    "prompts": [
+      "每行 Tag 和 LRU 编号分别几位，是否需要脏位？",
+      "数组访问中共有多少次数据 Cache 缺失？",
+      "第一次取指 00010003H 时，描述地址拆分、缺失处理和取出数据。"
+    ],
+    "explanationSupplement": "每个 Cache 有 512 行、64 组；Offset 和 Index 各 6 位，Tag 20 位。8 路的次序编号为 3 位。直写数据不需脏位，指令 Cache 只读也不需。\ns 对齐 64 B 块，16 个元素一块，共 64 块。每块首读缺失，其后的读和各次紧随的写在本块驻留期间命中，共 64 次缺失。\nTag=10H、Index=0、Offset=3。组 0 初始全无效，将 00010000H 起的 64 B 载入空路，写入 Tag 并置有效、更新次序，再取偏移 3 的指令字节。",
+    "number": 45
+  },
+  {
+    "id": "co-bank-2021-15",
+    "type": "single",
+    "conceptId": "memory-expansion",
+    "group": "4.5 主存的扩展及其与CPU的连接",
+    "source": {
+      "year": 2021,
+      "number": 15,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 3
+    },
+    "stem": "24 位字地址，字长 32 位。RAM 占 000000H～3FFFFFH，选用 512K×8 位芯片。需多少片？",
+    "options": {
+      "A": "8",
+      "B": "16",
+      "C": "32",
+      "D": "64"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "字编址意味着 RAM 有 2²² 个 32 位字。每组 4 片扩位，8 组扩字，共 32 片。",
+    "number": 46
+  },
+  {
+    "id": "co-bank-2021-16",
+    "type": "single",
+    "conceptId": "cache",
+    "group": "4.7 高速缓冲存储器cache",
+    "source": {
+      "year": 2021,
+      "number": 16,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 3
+    },
+    "stem": "字节物理地址宽 32 位，直接映射回写 Cache 数据区 32 KiB、每块 32 B。在每行计数据、Tag、有效、脏位，最少多少位？",
+    "options": {
+      "A": "275",
+      "B": "274",
+      "C": "258",
+      "D": "257"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "共有 1024 行，偏移 5 位、索引 10 位、Tag 17 位。256+17+1+1=275。",
+    "number": 47
+  },
+  {
+    "id": "co-bank-2021-44",
+    "type": "case",
+    "conceptId": "virtual-memory",
+    "group": "4.8 虚拟存储器",
+    "source": {
+      "year": 2021,
+      "number": 44,
+      "paperPage": 11,
+      "answerPage": 10
+    },
+    "stem": "VA 30 位、PA 24 位、页 4 KiB，TLB 初始为空且为 8 组两路 LRU。VPN 的低位选择组，高位做 Tag。依次访问虚页 10、12、16、7、26、4、12、20。",
+    "prompts": [
+      "标出 VA 的 VPN 与页内偏移范围。",
+      "标出 TLB 组号与 Tag 使用的 VA 位。",
+      "哪一条 VPN 对应的记录被替换？列出发生替换的组的访问历史。",
+      "只将 VA 扩到 32 位，每条 TLB 记录至少增加几位？"
+    ],
+    "explanationSupplement": "偏移是 [11:0]，VPN 为 [29:12]。8 组用 [14:12]，Tag 为 [29:15]。\nVPN 12、4、12、20 都映射组 4。两路先填 12 和 4，再访问 12 使它变为最近使用，20 到来时驱逐 VPN 4。VPN 10、26 都在组 2，但尚无第三条冲突。\n组数及页大小不变，Tag 从 15 变成 17 位，其余字段不变，至少增加两位。",
+    "number": 48
+  },
+  {
+    "id": "co-bank-2022-15",
+    "type": "single",
+    "conceptId": "virtual-memory",
+    "group": "4.8 虚拟存储器",
+    "source": {
+      "year": 2022,
+      "number": 15,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 3
+    },
+    "stem": "虚拟地址 32 位，物理地址 24 位，页 4 KiB。页表（十进制 VPN，十六进制 PFN，存在位）含 (82,024H,0)、(129,180H,1)、(130,018H,1)。00082840H 如何转换？",
+    "options": {
+      "A": "024840H",
+      "B": "180840H",
+      "C": "018840H",
+      "D": "缺页"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "切出 12 位偏移 840H，剩余 VPN=82H=130，存在且映射到 018H，拼成 018840H。",
+    "number": 49
+  },
+  {
+    "id": "co-bank-2022-16",
+    "type": "single",
+    "conceptId": "cache",
+    "group": "4.7 高速缓冲存储器cache",
+    "source": {
+      "year": 2022,
+      "number": 16,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 3
+    },
+    "stem": "物理地址 32 位，32 KiB 数据 Cache、64 B 行、8 路组相联。对所选组的各路并行比较时，需要几只几位比较器？",
+    "options": {
+      "A": "8 只、20 位",
+      "B": "8 只、23 位",
+      "C": "64 只、20 位",
+      "D": "64 只、23 位"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "512 行分为 64 组，组号和块内偏移各 6 位，Tag 20 位。每组 8 路各一只。",
+    "number": 50
+  },
+  {
+    "id": "co-bank-2022-17",
+    "type": "single",
+    "conceptId": "dram",
+    "group": "4.3 动态随机存取存储器DRAM",
+    "source": {
+      "year": 2022,
+      "number": 17,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "一根 64 位内存条有 8 枚 8192×8192×8 位 DRAM，行列地址分时共用。哪项有误？",
+    "options": {
+      "A": "数据容量 512 MiB",
+      "B": "多芯片可配合组织交叉访问",
+      "C": "每枚芯片需要 26 根行列地址引脚",
+      "D": "单枚行缓冲宽 8192×8 位"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "行列各用 13 位，分两次走同一组 13 根引脚。单芯片 64 MiB，8 枚合计 512 MiB。",
+    "number": 51
+  },
+  {
+    "id": "co-bank-2023-15",
+    "type": "single",
+    "conceptId": "memory-expansion",
+    "group": "4.5 主存的扩展及其与CPU的连接",
+    "source": {
+      "year": 2023,
+      "number": 15,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 3
+    },
+    "stem": "30 根地址线全部用于字节编址。低地址连续 RAM 和高地址连续 ROM 容量为 3∶1。ROM 地址从哪里到哪里？",
+    "options": {
+      "A": "00000000H～0FFFFFFFH",
+      "B": "10000000H～2FFFFFFFH",
+      "C": "30000000H～3FFFFFFFH",
+      "D": "40000000H～4FFFFFFFH"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "总范围 00000000H～3FFFFFFFH，ROM 是最高 1/4，最高两根地址线均为 1。",
+    "number": 52
+  },
+  {
+    "id": "co-bank-2023-43",
+    "type": "case",
+    "conceptId": "cache",
+    "group": "4.7 高速缓冲存储器cache",
+    "source": {
+      "year": 2023,
+      "number": 43,
+      "paperPage": 10,
+      "answerPage": 9
+    },
+    "stem": "字节编址 VA 32 位，按需分页、页 4 KiB，无换出。行优先 int a[24][64] 首址 00422000H，元素 4 B，起初不驻留。Cache 初始不含数组，写缺失取块，数据区 8 KiB、4 路、32 B 块。只计逐项写常数 10，数组访问无其它数据的 Cache 干扰。",
+    "prompts": [
+      "按行写会占几页、缺几次页，列出故障地址。",
+      "从数组元素视角解释是否有时间局部性。",
+      "给出 Cache 偏移、组索引位，以及 a[1][0] 的虚址和组号。",
+      "分别求按行、按列写的 Cache 命中率，并解释是否会因同组冲突而不同。"
+    ],
+    "explanationSupplement": "数组总计 6144 B，从页边界起跨两页。第一次进入各页故障，地址 00422000H、00423000H，分别是 a[0][0] 与 a[16][0]。\n每个元素只写一次，没有同一元素的时间复用。按行让相邻元素紧邻访问，体现空间局部性。\n偏移 [4:0]；共有 64 组、索引 [10:5]。下一行首址增加 64×4=256 B 到 00422100H，组 8。\n总 192 块，按行 1536 次访问中每块一次缺失，命中 87.5%。按列一列涉及 24 行，以 256 B 跨距分布到 8 组，每组 3 个活跃块，小于 4 路，随后七列继续命中同一批行，同为 87.5%。",
+    "number": 53
+  },
+  {
+    "id": "co-bank-2024-16",
+    "type": "single",
+    "conceptId": "virtual-memory",
+    "group": "4.8 虚拟存储器",
+    "source": {
+      "year": 2024,
+      "number": 16,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 3
+    },
+    "stem": "比较 Cache–主存和主存–外存两层，哪项不成立？",
+    "options": {
+      "A": "前一层按块交换，后一层按页交换",
+      "B": "前一层替换常由硬件，后一层由系统软件实现",
+      "C": "两层均可延迟写回脏数据",
+      "D": "虚页通常只能放入一个固定物理页框"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "主存页框可由 OS 分配和替换，是通过页表记录的灵活映射。Cache 则可能采用直接映射。",
+    "number": 54
+  },
+  {
+    "id": "co-bank-2024-17",
+    "type": "single",
+    "conceptId": "virtual-memory",
+    "group": "4.8 虚拟存储器",
+    "source": {
+      "year": 2024,
+      "number": 17,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "字节 VA 32 位、PA 30 位，页大小 1 KiB。TLB 共 32 项、4 路。虚页标记至少多宽？",
+    "options": {
+      "A": "17 位",
+      "B": "18 位",
+      "C": "19 位",
+      "D": "20 位"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "虚页号 22 位，8 个组用 3 位索引。Tag 由虚地址而非物理地址高位产生。",
+    "number": 55
+  },
+  {
+    "id": "co-bank-2024-18",
+    "type": "single",
+    "conceptId": "virtual-memory",
+    "group": "4.8 虚拟存储器",
+    "source": {
+      "year": 2024,
+      "number": 18,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 4
+    },
+    "stem": "在区分地址转换与数据查找的存储系统中，哪个事件是在 Cache 查找阶段发现的？",
+    "options": {
+      "A": "访问保护异常",
+      "B": "Cache 缺失",
+      "C": "页不驻留",
+      "D": "TLB 缺失"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "Cache 按条目 Tag 和有效位判断命中。页、虚实翻译缓存和访问权限才是 MMU 处理的事项。",
+    "number": 56
+  },
+  {
+    "id": "co-bank-2025-43",
+    "type": "case",
+    "conceptId": "cache",
+    "group": "4.7 高速缓冲存储器cache",
+    "source": {
+      "year": 2025,
+      "number": 43,
+      "paperPage": 10,
+      "answerPage": 5
+    },
+    "stem": "32 位字节编址，4 KiB 页。数据 Cache 数据区 32 KiB、8 路、64 B 块，命中时间 2 拍，缺失附加代价 200 拍。int d[2048] 每项 4 B，从 VA 01800020H 起，循环依次执行 d[i]=d[i]/x。代码和 i、x 不与数组争用 Cache，第一次访问每块会填入。",
+    "prompts": [
+      "组索引和块内偏移各多少位？可用虚拟地址哪些位直接选组？",
+      "算 d[100] 的 VA 以及它映射的组号。",
+      "如果 d 在内存但 Cache 无数据，算 d[0] 块内偏移、整个循环的缺失率与平均访存周期。",
+      "如果 d 起初不驻留且不换出，访问共涉及几页、引发几次缺页？"
+    ],
+    "explanationSupplement": "Cache 共有 512 行，8 路得到 64 组。偏移与索引各 6 位，VA[11:6] 位于页内偏移，可直接选组。\nd[100] 增加 400 B，即 190H，所以 VA=018001B0H。去掉低 6 位再取低 6 位得组 6。\nd[0] 偏移 20H，数组从半块中间起覆盖 129 块。4096 次读写中 129 次缺失，约 3.15%。平均时间 2+(129/4096)×200≈8.30 拍。\n数据长 8192 B，页内起点偏 32 B，故跨 3 个页，首次触达各触发一次，共 3 次。",
+    "number": 57
+  },
+  {
+    "id": "co-bank-2026-15",
+    "type": "single",
+    "conceptId": "memory-optimization",
+    "group": "4.6 主存系统的优化",
+    "source": {
+      "year": 2026,
+      "number": 15,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "A"
+    },
+    "stem": "8 枚 64M×8 DRAM 按字节低位交叉，内存总线 64 位。地址 0018001DH 的同一芯片还会响应哪个地址？",
+    "options": {
+      "A": "000001D5H",
+      "B": "000FA020H",
+      "C": "0018001EH",
+      "D": "0F020014H"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "芯片编号是字节地址的低 3 位。1DH 与 D5H 均余 5；另外三个地址余 0、6、4。",
+    "number": 58
+  },
+  {
+    "id": "co-bank-2026-18",
+    "type": "single",
+    "conceptId": "cache",
+    "group": "4.7 高速缓冲存储器cache",
+    "source": {
+      "year": 2026,
+      "number": 18,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "C"
+    },
+    "stem": "按字节编址，数据 Cache 共 1024 行，4 路组相联，块长 32 B。字节地址 1028 所在的块映射哪组？",
+    "options": {
+      "A": "4",
+      "B": "16",
+      "C": "32",
+      "D": "64"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "块号 ⌊1028/32⌋=32，共 256 组，32 mod 256=32。低 5 位只决定块内位置。",
+    "number": 59
+  },
+  {
+    "id": "co-bank-2026-19",
+    "type": "single",
+    "conceptId": "virtual-memory",
+    "group": "4.8 虚拟存储器",
+    "source": {
+      "year": 2026,
+      "number": 19,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "A"
+    },
+    "stem": "16 位 VA，页 256 B；16 项 TLB 为 4 路，按 VPN 低位选择组。VPN 22（十进制）页表状态为 P=0、PPN=2AH。快表与页表同步后，第 2 组哪条不能存在？",
+    "options": {
+      "A": "Tag 05H，V=1，PPN 1CH",
+      "B": "Tag 06H，V=1，PPN 2AH",
+      "C": "Tag 16H，V=0，PPN 2AH",
+      "D": "Tag 1AH，V=0，PPN 1CH"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "4 组用 VPN 的低两位。22=5×4+2，其组 2、Tag=05H。P=0 时该 VPN 在 TLB 不能有任何有效映射。",
+    "number": 60
+  }
+]

@@ -1,0 +1,992 @@
+[
+  {
+    "id": "co-05-01",
+    "number": 1,
+    "conceptId": "isa-overview",
+    "group": "5.1 指令系统概述",
+    "stem": "一条指令的操作数位置与结果语义由哪个接口定义？",
+    "explanationSupplement": "ISA 规定架构可见的机器指令。编译器选指令组合，物理端口和仲裁属于实现。",
+    "type": "single",
+    "options": {
+      "A": "总线仲裁器",
+      "B": "ISA",
+      "C": "物理寄存器写端口数量",
+      "D": "编译器优化等级"
+    },
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "co-05-02",
+    "number": 2,
+    "conceptId": "instruction-format",
+    "group": "5.2 指令格式",
+    "stem": "32 个通用寄存器若均可由一个字段独立指定，至少需要多少位？",
+    "explanationSupplement": "2⁵=32，4 位只能区分 16 个。寄存器个数并非字段位数。",
+    "type": "single",
+    "options": {
+      "A": "4 位",
+      "B": "6 位",
+      "C": "32 位",
+      "D": "5 位"
+    },
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "co-05-03",
+    "number": 3,
+    "conceptId": "addressing",
+    "group": "5.3 寻址方式",
+    "stem": "一个 2 B 相对跳转在字节地址 0x3000，取完后 PC 加 2。若有符号字节位移为 +10，目标地址是？",
+    "explanationSupplement": "PC 基准=0x3002，加十进制 10（0xA）得 0x300C。0x300A 忘记取指后 PC 更新。",
+    "type": "single",
+    "options": {
+      "A": "0x300C",
+      "B": "0x300A",
+      "C": "0x300B",
+      "D": "0x3016"
+    },
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "year": 2009,
+      "number": 16,
+      "url": "https://csgraduates.com/study_methods/408quiz/2009/#16"
+    }
+  },
+  {
+    "id": "co-05-04",
+    "number": 4,
+    "conceptId": "instruction-types",
+    "group": "5.4 指令的操作类型",
+    "stem": "无内存目的型算术的机器中，若要把 R1 写入 M[A]，通常用什么指令？",
+    "explanationSupplement": "STORE 从寄存器向内存传送。LOAD 方向相反，CMP 设置比较条件，RET 改变控制流。",
+    "type": "single",
+    "options": {
+      "A": "LOAD",
+      "B": "CMP",
+      "C": "STORE",
+      "D": "RET"
+    },
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "co-05-05",
+    "number": 5,
+    "conceptId": "cisc-risc",
+    "group": "5.5 复杂指令集计算机和精简指令集计算机",
+    "stem": "哪一种描述符合典型 RISC 的 LOAD/STORE 设计？",
+    "explanationSupplement": "规则化访存能将访存与运算职责分开，也便于流水化，但不保证 CPI=1 或每条一拍。",
+    "type": "single",
+    "options": {
+      "A": "所有算术指令必须直接写主存",
+      "B": "算术使用寄存器操作数，显式 LOAD/STORE 访问数据内存",
+      "C": "使用流水线通常不可行",
+      "D": "每条指令保证一拍完成"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "year": 2025,
+      "number": 17,
+      "url": "https://csgraduates.com/study_methods/408quiz/2025/#17"
+    }
+  },
+  {
+    "id": "co-05-06",
+    "number": 6,
+    "conceptId": "addressing",
+    "group": "5.3 寻址方式",
+    "stem": "数组元素宽 4 B，首地址 0x2400，访问下标 i=7 的一种自然方法是？",
+    "explanationSupplement": "变址将首址与 7×4=28=0x1C 相加。相对通常以 PC 为基准，且还应根据元素宽度缩放。",
+    "type": "single",
+    "options": {
+      "A": "变址，EA=0x241C",
+      "B": "相对寻址，EA=0x2407",
+      "C": "寄存器直接寻址，EA=0x241C",
+      "D": "存储器间接，EA=0x2407"
+    },
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "year": 2017,
+      "number": 15,
+      "url": "https://csgraduates.com/study_methods/408quiz/2017/#15"
+    }
+  },
+  {
+    "id": "co-05-07",
+    "number": 7,
+    "conceptId": "instruction-format",
+    "group": "5.2 指令格式",
+    "stem": "短操作码 3 位，已有 6 个前缀给三地址指令。二地址格式多出 4 位供扩展，最多几条二地址指令？",
+    "explanationSupplement": "剩余 2 个短前缀，每前缀有 16 个扩展码，得到 32。保留的 6 个三地址前缀不能重新割给二地址。",
+    "type": "single",
+    "options": {
+      "A": "16",
+      "B": "24",
+      "C": "128",
+      "D": "32"
+    },
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "co-05-08",
+    "number": 8,
+    "conceptId": "addressing",
+    "group": "5.3 寻址方式",
+    "stem": "执行 LD R0,@A，采用一次存储器间接。忽略取指和 Cache，至少读数据存储器几次？",
+    "explanationSupplement": "先读 M[A] 得有效地址，再读 M[EA] 得操作数。题目排除了取指，故不计第 3 次。",
+    "type": "single",
+    "options": {
+      "A": "0 次",
+      "B": "1 次",
+      "C": "2 次",
+      "D": "3 次"
+    },
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "co-05-09",
+    "number": 9,
+    "conceptId": "instruction-types",
+    "group": "5.4 指令的操作类型",
+    "stem": "普通 CALL 比普通无条件跳转通常多出什么操作？",
+    "explanationSupplement": "CALL 为 RET 提供恢复点，返回地址可入栈或链接寄存器。清 Cache 和寄存器不属于一般定义。",
+    "type": "single",
+    "options": {
+      "A": "保存返回地址",
+      "B": "把所有数据 Cache 写回",
+      "C": "清空所有通用寄存器",
+      "D": "将 PC 设为当前指令地址"
+    },
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "co-05-10",
+    "number": 10,
+    "conceptId": "instruction-format",
+    "group": "5.2 指令格式",
+    "stem": "二地址 ADD R1,R2 规定 R1 同时为源和目的。初值 R1=3、R2=8，执行后？",
+    "explanationSupplement": "两个显式字段仍允许表达三项角色，因为 R1 兼作源与目的，R2 只作为源。",
+    "type": "single",
+    "options": {
+      "A": "R1=3，R2=11",
+      "B": "R1=11，R2=11",
+      "C": "R1=11，R2=8",
+      "D": "R1=3，R2=8"
+    },
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "co-05-11",
+    "number": 11,
+    "conceptId": "addressing",
+    "group": "5.3 寻址方式",
+    "stem": "给定地址字段 R5，R5=24，使用寄存器间接。CPU 去哪里取操作数？",
+    "explanationSupplement": "寄存器间接把寄存器内容解释成地址。寄存器直接才把 24 当数据，双重取地址不符合题设。",
+    "type": "single",
+    "options": {
+      "A": "直接取 24",
+      "B": "M[24]",
+      "C": "M[M[24]]",
+      "D": "将 PC 更新为 24"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "year": 2023,
+      "number": 17,
+      "url": "https://csgraduates.com/study_methods/408quiz/2023/#17"
+    }
+  },
+  {
+    "id": "co-05-12",
+    "number": 12,
+    "conceptId": "cisc-risc",
+    "group": "5.5 复杂指令集计算机和精简指令集计算机",
+    "stem": "某处理器加入较短的压缩编码，仍保留 LOAD/STORE 和寄存器运算。能推出什么？",
+    "explanationSupplement": "编码长度、操作数组织和内部实现是不同维度，规则 LOAD/STORE 可与短编码共存。",
+    "type": "single",
+    "options": {
+      "A": "每个操作都改用微程序",
+      "B": "指令放入同一 Cache，编码长度就必相同",
+      "C": "一定采用 CISC 的内存操作数",
+      "D": "压缩编码可改善密度，无法仅据此否定 RISC 设计"
+    },
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "co-05-13",
+    "number": 13,
+    "conceptId": "instruction-format",
+    "group": "5.2 指令格式",
+    "stem": "某 ISA 用 16 位定长指令。三地址每个地址字段 4 位，13 条指令使用各自短前缀。剩余前缀用于二地址扩展。另给一条 2 B 相对跳转位于 0x0500，位移字节为 FC。",
+    "explanationSupplement": "短操作码 16−3×4=4 位，共 16 个前缀。剩余 3 个前缀，各可接一个 4 位扩展字段，故最多 48 条。跳转前进到 0x0502，FC 为 −4，目标为 0x04FE。",
+    "type": "case",
+    "prompts": [
+      "求三地址短操作码宽度及二地址最多指令种数。",
+      "字节编址，基准为取完后的 PC，求跳转地址。"
+    ]
+  },
+  {
+    "id": "co-bank-2009-16",
+    "type": "single",
+    "conceptId": "addressing",
+    "group": "5.3 寻址方式",
+    "source": {
+      "year": 2009,
+      "number": 16,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 3
+    },
+    "stem": "一条 2 B 相对跳转存于 2000H。机器按字节编址，每取一个字节 PC 加 1，第二字节为位移 06H。跳转成立时去哪一地址？",
+    "options": {
+      "A": "2006H",
+      "B": "2007H",
+      "C": "2008H",
+      "D": "2009H"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先算取完指令后的 PC=2002H，然后加按字节表达的相对位移 06H。",
+    "number": 14
+  },
+  {
+    "id": "co-bank-2009-17",
+    "type": "single",
+    "conceptId": "cisc-risc",
+    "group": "5.5 复杂指令集计算机和精简指令集计算机",
+    "source": {
+      "year": 2009,
+      "number": 17,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 4
+    },
+    "stem": "就经典 RISC 的设计取向而言，哪一描述不成立？",
+    "options": {
+      "A": "通常通过微程序控制实现",
+      "B": "多数简单指令以单周期操作为设计目标",
+      "C": "通常提供较多通用寄存器",
+      "D": "倾向减少格式、寻址方式和复杂指令"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "传统 RISC 偏好规则指令和较简单的硬布线控制。关于单周期的是设计取向，不能视作任意实现或任意指令的承诺。",
+    "number": 15
+  },
+  {
+    "id": "co-bank-2010-43",
+    "type": "case",
+    "conceptId": "instruction-format",
+    "group": "5.2 指令格式",
+    "source": {
+      "year": 2010,
+      "number": 43,
+      "paperPage": 10,
+      "answerPage": 9
+    },
+    "stem": "字长 16 位，128 KiB 主存按 16 位字编址。16 位指令从高到低为 OP[15:12]、Ms[11:9]、Rs[8:6]、Md[5:3]、Rd[2:0]。源/目标方式 000 为寄存器直接，001 为寄存器间接，010 为寄存器间接后自增 1，011 的转移地址为 PC 加寄存器中的有符号位移。",
+    "prompts": [
+      "最多有多少操作码和通用寄存器？MAR、MDR 的最小宽度各是多少？",
+      "相对转移形成的目标在什么地址空间内？",
+      "操作码 0010 为 ADD。R4=1234H、R5=5678H，M[1234H]=5678H，M[5678H]=1234H。编码 ADD (R4),(R5)+，并给出执行阶段的数据状态变化。"
+    ],
+    "explanationSupplement": "OP 4 位可区分 16 种，寄存器编号 3 位有 8 个。主存共有 2¹⁶ 个 16 位字，MAR、MDR 均至少 16 位。\n由 PC 加有符号偏移形成一个 16 位字地址，可覆盖整个 0000H～FFFFH。这里问全局可达范围，不是固定 PC 的单次位移范围。\n二进制拼接为 0010·001·100·010·101，即 2315H。读 M[1234H] 和 M[5678H] 相加为 68ACH，写回 M[5678H]，随后 R5 为 5679H；R4 不因这次寻址而改变。",
+    "number": 16
+  },
+  {
+    "id": "co-bank-2011-16",
+    "type": "single",
+    "conceptId": "addressing",
+    "group": "5.3 寻址方式",
+    "source": {
+      "year": 2011,
+      "number": 16,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 3
+    },
+    "stem": "若把“偏移寻址”定义为将寄存器内容与位移相加，以下哪种不属于这一类？",
+    "options": {
+      "A": "存储器间接寻址",
+      "B": "基址寻址",
+      "C": "PC 相对寻址",
+      "D": "变址寻址"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "存储器间接形式从内存单元读指针。其余分别用基址、PC 或变址寄存器参加加法。",
+    "number": 17
+  },
+  {
+    "id": "co-bank-2013-17",
+    "type": "single",
+    "conceptId": "addressing",
+    "group": "5.3 寻址方式",
+    "source": {
+      "year": 2013,
+      "number": 17,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 4
+    },
+    "stem": "变址寄存器 R=1000H，指令的形式地址 2000H，M[1000H]=2000H，M[2000H]=3000H，M[3000H]=4000H。变址寻址取到哪个数据？",
+    "options": {
+      "A": "1000H",
+      "B": "2000H",
+      "C": "3000H",
+      "D": "4000H"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "先形成 EA=1000H+2000H=3000H，再取 M[EA]=4000H。3000H 是有效地址。",
+    "number": 18
+  },
+  {
+    "id": "co-bank-2013-44",
+    "type": "case",
+    "conceptId": "addressing",
+    "group": "5.3 寻址方式",
+    "source": {
+      "year": 2013,
+      "number": 44,
+      "paperPage": 11,
+      "answerPage": 10
+    },
+    "stem": "16 位定长条件转移的字段从高到低是 5 位固定 OP=00000、C/Z/N 三个使能位、8 位补码 OFFSET。任一被使能的 CF、ZF 或 NF 为 1 即跳转，CF=1 表示借位。顺序 PC 值为旧 PC+2，跳转时再加 2×OFFSET。",
+    "prompts": [
+      "判断编址单位，给出以本指令地址为基准最远能向低地址跳过多少条指令。",
+      "位于 200CH，C/Z/N=0/1/1，OFFSET=E3H。比较 (CF,ZF,NF)=(0,0,1) 和 (1,0,0) 时的下一 PC。",
+      "为无符号“小于或等于”配置 C、Z、N。",
+      "识别图中①～③。"
+    ],
+    "explanationSupplement": "指令长 2 B，顺序加 2，故按字节编址。最小 OFFSET=−128，从 PC+2 回退 128 个字，距旧 PC 向后 127 条。\nE3H 是 −29，取分支时加 −58 B，200EH−3AH=1FD4H。第一组 NF 为 1，跳；第二组仅 CF 为 1、未被使能，不跳，地址为 200EH。\n无符号小于看借位，等于看零，故 C=1、Z=1、N=0。①IR，②将位移左移一位的移位部件，③加法器。",
+    "figure": {
+      "asset": "assets/organization/case-2013-44.png",
+      "alt": "条件转移通路。标志门电路产生选择信号，编号①承载指令字段，②处理扩展后的位移，③汇合位移与顺序 PC。",
+      "caption": "题目配图"
+    },
+    "number": 19
+  },
+  {
+    "id": "co-bank-2014-17",
+    "type": "single",
+    "conceptId": "instruction-format",
+    "group": "5.2 指令格式",
+    "source": {
+      "year": 2014,
+      "number": 17,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 4
+    },
+    "stem": "定长 32 位 STORE 使用 8 位操作码、一个源寄存器和一个基址寄存器。两个寄存器都从 16 个中选。剩余位用于补码位移，其范围是？",
+    "options": {
+      "A": "−32768 至 32767",
+      "B": "−32767 至 32768",
+      "C": "−65536 至 65535",
+      "D": "−65535 至 65536"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "两个编号各 4 位，补码位移长 32−8−4−4=16。范围为 −2¹⁵ 至 2¹⁵−1。",
+    "number": 20
+  },
+  {
+    "id": "co-bank-2016-17",
+    "type": "single",
+    "conceptId": "addressing",
+    "group": "5.3 寻址方式",
+    "source": {
+      "year": 2016,
+      "number": 17,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "操作数字段 I 是变址寄存器号、D 是形式地址。先变址再做一次存储器间接时，有效地址 EA 应如何写？",
+    "options": {
+      "A": "I+D",
+      "B": "R[I]+D",
+      "C": "M[R[I]+D]",
+      "D": "M[R[I]]+D"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先用寄存器内容与 D 相加，再把该地址中存放的指针作为 EA。",
+    "number": 21
+  },
+  {
+    "id": "co-bank-2017-15",
+    "type": "single",
+    "conceptId": "addressing",
+    "group": "5.3 寻址方式",
+    "source": {
+      "year": 2017,
+      "number": 15,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 3
+    },
+    "stem": "给定首地址固定的一维数组，要循环改变下标访问哪个元素。哪种寻址机制与之最直接对应？",
+    "options": {
+      "A": "PC 相对",
+      "B": "寄存器直接",
+      "C": "存储器直接",
+      "D": "变址"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "以首址为固定项、以变址寄存器为动态偏移项。根据元素宽度缩放下标就能得到有效地址。",
+    "number": 22
+  },
+  {
+    "id": "co-bank-2017-16",
+    "type": "single",
+    "conceptId": "instruction-format",
+    "group": "5.2 指令格式",
+    "source": {
+      "year": 2017,
+      "number": 16,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 3
+    },
+    "stem": "按整字节存放定长指令，须编码 29 条三地址和 107 条二地址指令，每个地址字段 6 位。最小指令字长是多少？",
+    "options": {
+      "A": "24 位",
+      "B": "26 位",
+      "C": "28 位",
+      "D": "32 位"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "三地址需要 18+5=23 位。5 位前缀还剩 3 个，二地址可用这 3 个前缀加额外 6 位，容纳 192 种。整个字向字节取整为 24 位。",
+    "number": 23
+  },
+  {
+    "id": "co-bank-2017-44",
+    "type": "case",
+    "conceptId": "instruction-types",
+    "group": "5.4 指令的操作类型",
+    "source": {
+      "year": 2017,
+      "number": 44,
+      "paperPage": 11,
+      "answerPage": 10
+    },
+    "stem": "下面是上题无符号循环函数 f1 的 x86 字节编址代码片段。循环条件计算 i<=n−1，cmp 用 i−(n−1) 设置标志。末条 RET 为一个字节；f2 的 power 存为 IEEE 754 单精度。",
+    "prompts": [
+      "依据给出该机器常见的 ISA 分类，并算 f1 机器码字节数。",
+      "n=i=0 时，CMP 产生的无符号借位 CF 是多少？",
+      "能否对 float 的位串直接做同样左移来实现乘 2？"
+    ],
+    "explanationSupplement": "这些不等长 x86 指令还允许 CMP 直接用内存操作数，体现 CISC。字节数 0x0040107F−0x00401020+1=0x60=96。\n无符号 n−1 为 0xFFFFFFFF，0−0xFFFFFFFF 产生借位，CF=1。等效加法为 0+0+1，最高位无进位。\n不能。float 的符号、指数与尾数字段分工，整体移位会破坏这些字段；有效正常数乘 2 通常改变指数，还需处理范围和特殊数。",
+    "material": {
+      "headers": [
+        "行",
+        "虚拟地址",
+        "机器字节",
+        "汇编"
+      ],
+      "rows": [
+        [
+          "1",
+          "00401020H",
+          "55",
+          "push ebp"
+        ],
+        [
+          "20",
+          "0040105EH",
+          "39 4D F4",
+          "cmp [ebp−0Ch],ecx"
+        ],
+        [
+          "23",
+          "00401066H",
+          "D1 E2",
+          "shl edx,1"
+        ],
+        [
+          "35",
+          "0040107FH",
+          "C3",
+          "ret"
+        ]
+      ]
+    },
+    "number": 24
+  },
+  {
+    "id": "co-bank-2018-18",
+    "type": "single",
+    "conceptId": "addressing",
+    "group": "5.3 寻址方式",
+    "source": {
+      "year": 2018,
+      "number": 18,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 4
+    },
+    "stem": "按字节编址，8 B 一个元素的数组从 2000H 开始，使用“首址+下标×8”。某次访问地址为 2100H，当时下标是多少？",
+    "options": {
+      "A": "25",
+      "B": "32",
+      "C": "64",
+      "D": "100"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "地址差 100H 等于 256 B，除以元素宽度 8 得 32。",
+    "number": 25
+  },
+  {
+    "id": "co-bank-2019-15",
+    "type": "single",
+    "conceptId": "addressing",
+    "group": "5.3 寻址方式",
+    "source": {
+      "year": 2019,
+      "number": 15,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 3
+    },
+    "stem": "大端字节编址。4 B 操作数为 1234FF00H，基址 F0000000H，16 位补码位移 FF12H。最低有效字节存在哪个地址？",
+    "options": {
+      "A": "F000FF12H",
+      "B": "F000FF15H",
+      "C": "EFFFFF12H",
+      "D": "EFFFFF15H"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "FF12H 作 16 位补码是 −238，扩展后加基址，起始地址 EFFFFF12H。大端最低有效字节在起址+3。",
+    "number": 26
+  },
+  {
+    "id": "co-bank-2019-45",
+    "type": "case",
+    "conceptId": "instruction-types",
+    "group": "5.4 指令的操作类型",
+    "source": {
+      "year": 2019,
+      "number": 45,
+      "paperPage": 12,
+      "answerPage": 11
+    },
+    "stem": "32 位字节编址机器上，阶乘递归函数 f1(n) 在 n>1 时返回 n×f1(n−1)，其它情况返回 1。入口 00401000H。表中是与控制流相关的部分指令，CALL 的末四字节是有符号位移，且返回到紧随本条的地址。",
+    "prompts": [
+      "计算 f1(10) 时共调用多少次 f1？哪行指令递归调用？",
+      "辨认条件转移，以及无条件改变控制流的指令。",
+      "求第 17 行虚拟地址、CALL 位移及存储字节序。",
+      "为何 13! 为 6227020800，原函数却返回 1932053504？如何修正类型？",
+      "如何按完整乘积产生 OF？如何把溢出转交异常处理？"
+    ],
+    "explanationSupplement": "参数从 10 逐减至 1，共 10 次，递归入口由第 16 行 CALL 触发。第 12 行 jle 有条件；第 16、20、30 行分别调用、无条件跳转、返回。\nCALL 长 5 B，后继 0040102AH。00401000H−0040102AH=−2AH=FFFFFFD6H，字节顺序 D6 FF FF FF 是小端。\n13! 超出 32 位 int 上限，原机器低 32 位为 1932053504，真实 C 源中有符号溢出也不能依赖回绕。把返回值和承担乘积的表达式拓宽为 64 位整数可得到精确值。\n完整高 32 位若不是低 32 位最高符号位的复制，则 OF=1。可用 32 位 x86 的 INTO，或用 JO 有条件跳到软件的溢出处理入口。",
+    "material": {
+      "headers": [
+        "行号",
+        "地址",
+        "编码或助记符"
+      ],
+      "rows": [
+        [
+          "12",
+          "0040101CH",
+          "jle 00401035H"
+        ],
+        [
+          "16",
+          "00401025H",
+          "E8 D6 FF FF FF；call f1"
+        ],
+        [
+          "17",
+          "待定",
+          "第 16 条的顺序后继"
+        ],
+        [
+          "19",
+          "00401030H",
+          "imul eax,ecx"
+        ],
+        [
+          "20",
+          "00401033H",
+          "jmp 0040103AH"
+        ],
+        [
+          "30",
+          "0040104AH",
+          "ret"
+        ]
+      ]
+    },
+    "number": 27
+  },
+  {
+    "id": "co-bank-2020-16",
+    "type": "single",
+    "conceptId": "instruction-format",
+    "group": "5.2 指令格式",
+    "source": {
+      "year": 2020,
+      "number": 16,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 3
+    },
+    "stem": "16 位定长单地址指令，固定操作码需区分 48 条指令，另有 4 种寻址方式。直接地址字段按无符号解释，范围是多少？",
+    "options": {
+      "A": "0～255",
+      "B": "0～1023",
+      "C": "−128～127",
+      "D": "−512～511"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "48 条占 6 位，寻址方式占 2 位，剩余 8 位用于直接地址，范围 0～255。",
+    "number": 28
+  },
+  {
+    "id": "co-bank-2021-43",
+    "type": "case",
+    "conceptId": "instruction-format",
+    "group": "5.2 指令格式",
+    "source": {
+      "year": 2021,
+      "number": 43,
+      "paperPage": 10,
+      "answerPage": 9
+    },
+    "stem": "16 位机按字节编址，总线地址线 20 根、数据线 8 根，指令长 16 位。R 型开头 6 位 000000，接 rs/rt/rd 各 2 位和 op1 4 位，结果写 rd。I 型高 6 位 op2，接 rs/rt 各 2 位和 6 位 imm。J 型高 6 位 op3，接 10 位 target，覆盖 PC 低 10 位。",
+    "prompts": [
+      "求 ALU、IR、MAR、MDR 的宽度和可寻址主存容量。",
+      "分别求 R 型操作数目上限和 I/J 共用的操作数目上限；最多可编码多少个通用寄存器？",
+      "op1=0010 为有符号减、0011 为有符号乘。R1=B052H、R2=0008H、R3=0020H，解释 01B2H 并分别执行 01B2H、01B3H，写出 R3 结果和溢出判断。",
+      "I 型有符号访存偏移怎样扩展？J 型能否直接实现无条件转移？"
+    ],
+    "explanationSupplement": "ALU、IR 都 16 位。MAR 20 位，可访问 2²⁰ B；每笔总线数据 8 位，给定机 MDR 8 位。\nR 的 op1 有 16 个值。I/J 的前缀共用剩余 63 个，寄存器号 2 位最多编码 4 个。\n两个编码均为 rs=1、rt=2、rd=3。B052H 对应 −20398，减 8 得 B04AH，不溢出；乘 8 得 −163184，截低 16 位为 8290H，有符号溢出。\n偏移需要符号扩展；给定 J 型无需比较条件，可用其目标字段更新 PC 实现无条件转移。",
+    "number": 29
+  },
+  {
+    "id": "co-bank-2022-19",
+    "type": "single",
+    "conceptId": "instruction-format",
+    "group": "5.2 指令格式",
+    "source": {
+      "year": 2022,
+      "number": 19,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 4
+    },
+    "stem": "16 位扩展操作码、每地址字段 6 位，共 12 条二地址、254 条一地址指令。按无歧义编码，还可容纳几条零地址指令？",
+    "options": {
+      "A": "0",
+      "B": "2",
+      "C": "64",
+      "D": "128"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "二地址每条消耗 2¹² 个位串，一地址每条消耗 2⁶ 个。65536−12×4096−254×64=128。",
+    "number": 30
+  },
+  {
+    "id": "co-bank-2023-17",
+    "type": "single",
+    "conceptId": "addressing",
+    "group": "5.3 寻址方式",
+    "source": {
+      "year": 2023,
+      "number": 17,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 4
+    },
+    "stem": "指令中给出通用寄存器号。同一个寄存器内容有时作为数据，有时作为指针。处理器依据什么决定此处如何解释？",
+    "options": {
+      "A": "寻址方式",
+      "B": "数据编码",
+      "C": "寄存器号本身",
+      "D": "寄存器中存的数值"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "寄存器直接读取 R[r]，寄存器间接读取 M[R[r]]。区别由指令规定的寻址方式决定。",
+    "number": 31
+  },
+  {
+    "id": "co-bank-2023-44",
+    "type": "case",
+    "conceptId": "addressing",
+    "group": "5.3 寻址方式",
+    "source": {
+      "year": 2023,
+      "number": 44,
+      "paperPage": 11,
+      "answerPage": 10
+    },
+    "stem": "同一程序对行优先 int a[24][64] 执行 a[i][j]=10，首址 00422000H，edx 保存 j。下表列出这段代码的部分机器指令。字节编址，页 4 KiB，且没有页换出。",
+    "prompts": [
+      "算出第 20 条指令首址。",
+      "判断 jmp、jge 的寻址方式，计算 jmp 目标。",
+      "第 19 条的源操作数如何提供？求 ecx 的内容并判断端序。",
+      "第一次执行第 19 条，取指会否发生缺页？区分访问数组和读取代码。"
+    ],
+    "explanationSupplement": "第 19 条共 11 B，后继 004010AEH+0BH=004010B9H。两个跳转均为短 PC 相对，jmp 先前进到 0040107BH，再加 09H 得 00401084H。\n源值 10 来自指令中的立即数；目的地址把 j 乘 4，另需把 i 乘 64×4，因此 ecx=i×256。00422000H 和立即数在编码中低字节在前，为小端。\n第 19 条的 11 字节同处虚页 00401H，前面必已取该页的指令且不换出，不因取指缺页。目标数据页是否驻留是另一项检查。",
+    "material": {
+      "headers": [
+        "序号",
+        "虚拟地址",
+        "机器字节",
+        "操作"
+      ],
+      "rows": [
+        [
+          "1",
+          "00401072H",
+          "C7 45 F8 00 00 00 00",
+          "初始化 i"
+        ],
+        [
+          "2",
+          "00401079H",
+          "EB 09",
+          "jmp 00401084H"
+        ],
+        [
+          "7",
+          "00401088H",
+          "7D 32",
+          "jge 004010BCH"
+        ],
+        [
+          "19",
+          "004010AEH",
+          "C7 84 91 00 20 42 00 0A 00 00 00",
+          "mov [ecx+edx×4+00422000H],0AH"
+        ]
+      ]
+    },
+    "number": 32
+  },
+  {
+    "id": "co-bank-2024-43",
+    "type": "case",
+    "conceptId": "instruction-format",
+    "group": "5.2 指令格式",
+    "source": {
+      "year": 2024,
+      "number": 43,
+      "paperPage": 10,
+      "answerPage": 9
+    },
+    "stem": "32 位字长、32 位定长指令、字节编址。ADD 与 SLLI 格式从高至低为 7/5/5/3/5/7 位；ADD 的第二个 5 位字段为 rs2，SLLI 中是 shamt。LW 的高 12 位为补码 imm，其后依次 rs1[5]、010[3]、rd[5]、0000011[7]。Ext 指示零扩展(0)或符号扩展(1)，ALUctr 的加、减、左移分别为 000、001、010。",
+    "prompts": [
+      "寄存器数上限是多少？为什么 shamt 采用 5 位？",
+      "做 ADD 时 ALUBsrc 取什么值？输入 87654321H 与 98765432H 时求 F、OF、CF，说明无符号判溢依据。",
+      "为什么 SLLI 不关心 Ext？",
+      "执行 LW 时 Ext 与 ALUctr 如何设定？",
+      "判断 A040A103H 是否为 LW，并给出 R1=FFFFA2D0H 时的读地址。"
+    ],
+    "explanationSupplement": "5 位编号可选 32 个寄存器。32 位数的移位量 0～31 正好用 5 位。\nALUBsrc=0 选寄存器 B。完整和 11FDB9753H，F=1FDB9753H，CF=1；两个负数得到表面正值，OF=1。无符号加法看进位 CF。\nSLLI 只使用移位输入低五位，Ext 改变更高位而不影响 shamt。LW 用 Ext=1 形成有符号位移，ALUctr=000 计算地址。\nA040A103H 的 opcode 是 0000011，funct3=010，rs1=1，imm=A04H，故 FFFFA2D0H+FFFFFA04H=FFFF9CD4H。",
+    "figure": {
+      "asset": "assets/organization/case-2024-43.png",
+      "alt": "32 位 ALU 的 B 端可选寄存器 B 或由指令高 12 位扩展的值，输出包括 F、OF、CF。",
+      "caption": "题目配图"
+    },
+    "number": 33
+  },
+  {
+    "id": "co-bank-2024-44",
+    "type": "case",
+    "conceptId": "instruction-format",
+    "group": "5.2 指令格式",
+    "source": {
+      "year": 2024,
+      "number": 44,
+      "paperPage": 11,
+      "answerPage": 10
+    },
+    "stem": "32 位小端、4 KiB 页，以下四条指令实现 sum+=a[i]：SLLI r4,r2,2；ADD r4,r3,r4；LW r5,0(r4)；ADD r1,r1,r5。i=5，r1=00001332H，r3=0013DFF0H。SLLI 编码字段为 0000000、shamt(5)、rs1(5)、010、rd(5)、0010011。",
+    "prompts": [
+      "a 首址、i、sum 分别在哪三个寄存器，编号是什么？",
+      "求 a[5] 地址、位串、所属页号，以及新 sum 位串。数组至少跨几页？",
+      "编码 SLLI r4,r2,2。如果 a 改为 16 位 short，该条移位指令应如何修改？"
+    ],
+    "explanationSupplement": "数组基址在 r3=03H，i 在 r2=02H，sum 在 r1=01H。\na[5] 地址为 0013DFF0H+20=0013E004H，页号 0013EH；小端 DC EC FF FF 合并成 FFFFECDCH。与 00001332H 加得到低 32 位 0000000EH。首址所在 VPN 是 0013DH，至少占两页。\n拼字段得 00212213H。short 元素间距 2 B，shamt 改 1，形成 SLLI r4,r2,1。",
+    "material": {
+      "headers": [
+        "起始地址",
+        "连续 8 字节，按地址递增"
+      ],
+      "rows": [
+        [
+          "0013DFF0H",
+          "FF FF FF 7C 70 FE FF FF"
+        ],
+        [
+          "0013DFF8H",
+          "00 00 00 0C 3C 02 01 FF"
+        ],
+        [
+          "0013E000H",
+          "F0 F1 00 00 DC EC FF FF"
+        ],
+        [
+          "0013E008H",
+          "FF FF 01 02 00 00 01 02"
+        ]
+      ]
+    },
+    "number": 34
+  },
+  {
+    "id": "co-bank-2025-17",
+    "type": "single",
+    "conceptId": "cisc-risc",
+    "group": "5.5 复杂指令集计算机和精简指令集计算机",
+    "source": {
+      "year": 2025,
+      "number": 17,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "C"
+    },
+    "stem": "关于典型 RISC 的设计，以下哪项不正确？",
+    "options": {
+      "A": "可用硬布线控制",
+      "B": "常按 LOAD/STORE 组织访存",
+      "C": "其规则编码使流水线极难实现",
+      "D": "常用寄存器传过程参数"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "相对规则的字段和访存动作便于流水分阶段。各实现能否或如何传参还依 ABI 规定。",
+    "number": 35
+  },
+  {
+    "id": "co-bank-2026-17",
+    "type": "single",
+    "conceptId": "instruction-types",
+    "group": "5.4 指令的操作类型",
+    "source": {
+      "year": 2026,
+      "number": 17,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "A"
+    },
+    "stem": "按常见指令语义，哪两类在某些条件下可让执行流立即落到本指令后面的顺序地址？陷阱入口和返回地址不取巧等于当前顺序地址。①条件跳转；②目标可指向顺序下一地址的 CALL；③Trap；④RET。",
+    "options": {
+      "A": "①②",
+      "B": "①④",
+      "C": "②③",
+      "D": "③④"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "条件不成立时顺序执行。CALL 通常转子程序，但目标编码可恰好选择顺序下一地址。Trap 或 RET 按题给规则从向量或保存的返回点取下一地址。",
+    "number": 36
+  },
+  {
+    "id": "co-bank-2026-43",
+    "type": "case",
+    "conceptId": "instruction-format",
+    "group": "5.2 指令格式",
+    "source": {
+      "year": 2026,
+      "number": 43,
+      "paperPage": 12,
+      "answerPage": 4
+    },
+    "stem": "16 位定长指令机、16 位地址、按字节编址，通用寄存器 R0～R15。R 型的四组各 4 位依次为 0000、rt、rs/num、op1，其中加为 0001、左移为 0010。I 型为 op2(4)、rt(4)、imm8(8)，加立即数为 0100。M 型为 op3(4)、offset(12)，1110 将 M[R15+offset] 读入 R0，1111 将 R0 写到 M[R15+offset]。",
+    "prompts": [
+      "给出一个主存编址单元与一个 GPR 的位宽。",
+      "op1 是否可与 op2 同值？op2 能否与 op3 同值？",
+      "R2=ABCDH、R9=F001H 时执行 0000 0010 1001 0001，给出执行后 R2/R9。",
+      "两个 16 位变量 x、y 连续放置，R15 保存 x 的地址。用给定四行做 y=16x−5，填出①～④。"
+    ],
+    "explanationSupplement": "每地址对应 1 B=8 位，通用寄存器为 16 位。\nop1 位于最后一个四位组，R 型由首组 0000 辨别，故其值可与 op2 重复。op2 和 op3 同占首组，不可给不同指令类型指定同一编码。\n这是 R2←R2+R9，完整和 19BCEH，保留低位得 R2=9BCEH，R9=F001H 不变。\n① 1110，读 x；② 0000 0100，rt=R0、num=4；③ 1111 1011，即 −5；④ 0000 0000 0010，y 距 x 两字节。",
+    "material": {
+      "headers": [
+        "步骤",
+        "给定的编码"
+      ],
+      "rows": [
+        [
+          "I1",
+          "① 0000 0000 0000"
+        ],
+        [
+          "I2",
+          "0000 ② 0010"
+        ],
+        [
+          "I3",
+          "0100 0000 ③"
+        ],
+        [
+          "I4",
+          "1111 ④"
+        ]
+      ]
+    },
+    "number": 37
+  }
+]

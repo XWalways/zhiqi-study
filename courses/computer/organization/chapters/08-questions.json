@@ -1,0 +1,983 @@
+[
+  {
+    "id": "co-08-01",
+    "number": 1,
+    "conceptId": "io-overview",
+    "group": "8.1 输入输出系统概述",
+    "stem": "使用 DMA 的磁盘读取中，CPU 驱动通常仍负责什么？",
+    "explanationSupplement": "驱动启动和收尾，DMA 搬运块数据。DMA 地址映射由设备和平台规则提供。",
+    "type": "single",
+    "options": {
+      "A": "用算术指令逐字节复制大块数据",
+      "B": "建立请求、配置目的缓冲并处理完成通知",
+      "C": "硬件直接监视每个磁介质位",
+      "D": "让虚拟地址自动成为总线地址"
+    },
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "co-08-02",
+    "number": 2,
+    "conceptId": "io-devices",
+    "group": "8.2 I/O设备及其特性",
+    "stem": "设备持续产出 3 KiB/ms，CPU 最长 4 ms 没能读，空缓冲至少需要？",
+    "explanationSupplement": "产出速率乘服务空窗即最大积压 12 KiB。将速率和时间相加量纲不符。",
+    "type": "single",
+    "options": {
+      "A": "3 KiB",
+      "B": "4 KiB",
+      "C": "7 KiB",
+      "D": "12 KiB"
+    },
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "co-08-03",
+    "number": 3,
+    "conceptId": "io-interface",
+    "group": "8.3 I/O接口",
+    "stem": "以下哪类属于外设本身而非 CPU 与外设之间的接口适配逻辑？",
+    "explanationSupplement": "打印机构实施物理输出，其他部件承担系统和设备之间的接口或控制角色。",
+    "type": "single",
+    "options": {
+      "A": "机械打印机构",
+      "B": "打印机接口适配器",
+      "C": "主机侧串口控制器",
+      "D": "总线上的 I/O 控制器"
+    },
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "year": 2021,
+      "number": 20,
+      "url": "https://csgraduates.com/study_methods/408quiz/2021/#20"
+    }
+  },
+  {
+    "id": "co-08-04",
+    "number": 4,
+    "conceptId": "io-control",
+    "group": "8.4 I/O控制方式",
+    "stem": "哪些设备产生持续大块数据流时通常更适合 DMA？",
+    "explanationSupplement": "大块或高速数据应减少 CPU 逐单位搬运和中断次数。低速偶发事件常用中断或查询即可。",
+    "type": "single",
+    "options": {
+      "A": "单键键盘和低频机械按钮",
+      "B": "低频键盘和指示灯",
+      "C": "网卡和固态硬盘",
+      "D": "单个机械按钮和状态指示灯"
+    },
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "year": 2025,
+      "number": 21,
+      "url": "https://csgraduates.com/study_methods/408quiz/2025/#21"
+    }
+  },
+  {
+    "id": "co-08-05",
+    "number": 5,
+    "conceptId": "io-interface",
+    "group": "8.3 I/O接口",
+    "stem": "端口在主存地址空间中占一个地址且通过 LOAD 读取状态。这属于什么？",
+    "explanationSupplement": "MMIO 中普通传送指令通过地址译码到达接口。独立编址则有独立端口空间。",
+    "type": "single",
+    "options": {
+      "A": "独立 I/O 编址",
+      "B": "统一编址（MMIO）",
+      "C": "操作码扩展",
+      "D": "DMA 地址递增"
+    },
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "co-08-06",
+    "number": 6,
+    "conceptId": "io-control",
+    "group": "8.4 I/O控制方式",
+    "stem": "一个输入事件导致键盘控制器向 CPU 发请求，通常属于？",
+    "explanationSupplement": "键盘事件由外设产生，不取决于当前指令执行。除法异常、缺页和系统调用与指令执行同步。",
+    "type": "single",
+    "options": {
+      "A": "外部中断",
+      "B": "除法异常",
+      "C": "缺页故障",
+      "D": "同步系统调用"
+    },
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "year": 2009,
+      "number": 22,
+      "url": "https://csgraduates.com/study_methods/408quiz/2009/#22"
+    }
+  },
+  {
+    "id": "co-08-07",
+    "number": 7,
+    "conceptId": "io-control",
+    "group": "8.4 I/O控制方式",
+    "stem": "DMA 控制器已配置块地址和计数。每搬一个单位后，常见硬件动作是？",
+    "explanationSupplement": "DMA 自动维护地址和剩余计数，通常在块完成一并通知。每单位都中断会抵消这种设计的开销优势。",
+    "type": "single",
+    "options": {
+      "A": "重新执行完整的设备驱动配置",
+      "B": "触发一次外部中断让 CPU 搬下一个单位",
+      "C": "每次清空整块缓存",
+      "D": "更新传送地址和计数"
+    },
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "co-08-08",
+    "number": 8,
+    "conceptId": "io-control",
+    "group": "8.4 I/O控制方式",
+    "stem": "设高优先级 H 可以抢占低优先级 L。L 的 ISR 应在什么条件后允许 H 嵌套？",
+    "explanationSupplement": "先保存现场和配置屏蔽，再允许更高优先级请求。否则抢占可能破坏正在使用的上下文。",
+    "type": "single",
+    "options": {
+      "A": "刚进入 L 且还未保存任何现场时",
+      "B": "只在 L 清空整个主存之后",
+      "C": "保护当前 ISR 的现场并设置允许的屏蔽字之后",
+      "D": "必须确认 H 已经提交完毕后"
+    },
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "co-08-09",
+    "number": 9,
+    "conceptId": "io-control",
+    "group": "8.4 I/O控制方式",
+    "stem": "持续 800000 B/s，每次中断搬 8 B，服务耗时 2 μs。CPU 占用百分比约多少？",
+    "explanationSupplement": "每秒服务 100000 次，乘 2 μs 得每秒 0.2 s，即 20%。仅计算次数不能直接得到占用率。",
+    "type": "single",
+    "options": {
+      "A": "20%",
+      "B": "2%",
+      "C": "10%",
+      "D": "80%"
+    },
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "year": 2009,
+      "number": 43,
+      "url": "https://csgraduates.com/study_methods/408quiz/2009/#43"
+    }
+  },
+  {
+    "id": "co-08-10",
+    "number": 10,
+    "conceptId": "io-devices",
+    "group": "8.2 I/O设备及其特性",
+    "stem": "应用程序调用 read 后阻塞，设备控制器与 CPU 独立工作。这两个事实如何共存？",
+    "explanationSupplement": "系统调用可等待一个独立运行的设备，软件接口是否阻塞和设备执行是否异步是不同层面。",
+    "type": "single",
+    "options": {
+      "A": "设备一定与 CPU 共用同一执行时钟",
+      "B": "阻塞证明 I/O 只能由 CPU 轮询",
+      "C": "阻塞描述 API 行为，异步描述设备与 CPU 的执行节奏",
+      "D": "异步证明调用者一定立即拿到结果"
+    },
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "co-08-11",
+    "number": 11,
+    "conceptId": "io-interface",
+    "group": "8.3 I/O接口",
+    "stem": "控制寄存器写 START 后，软件发现设备完成可读数据，应先从哪里判断 READY？",
+    "explanationSupplement": "READY 是设备状态，题设的状态端口负责报告。数据和控制端口分别传载荷、接命令。",
+    "type": "single",
+    "options": {
+      "A": "数据寄存器的载荷字段",
+      "B": "状态寄存器",
+      "C": "CPU 的通用寄存器编号字段",
+      "D": "主存长度寄存器"
+    },
+    "answer": [
+      "B"
+    ]
+  },
+  {
+    "id": "co-08-12",
+    "number": 12,
+    "conceptId": "io-control",
+    "group": "8.4 I/O控制方式",
+    "stem": "DMA 使用周期挪用与 CPU 共享单一内存总线，CPU 最可能受到什么影响？",
+    "explanationSupplement": "周期挪用让 DMA 获取部分总线周期。CPU 的总线访问可能等待，内部计算仍可推进。",
+    "type": "single",
+    "options": {
+      "A": "每次搬一个字都必须由 CPU 计算目的地址",
+      "B": "CPU 从此完全不能访问主存",
+      "C": "所有定时中断都必须无限延期",
+      "D": "部分访存机会被占用，仍可执行不需要总线的内部工作"
+    },
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "co-08-13",
+    "number": 13,
+    "conceptId": "io-control",
+    "group": "8.4 I/O控制方式",
+    "stem": "设备连续产生 1.2 MB/s（1 MB=10⁶ B）。方式 A 每中断传 6 B，每次 ISR 共 120 周期。方式 B 用 6000 B DMA 块，每块配置和结束处理 900 周期。CPU 主频 600 MHz，忽略访存冲突。",
+    "explanationSupplement": "A：1.2×10⁶/6=200000 次/s，CPU 负担 24×10⁶ 周期/s，占 4%。B：每秒 200 块，CPU 负担 180000 周期/s，占 0.03%。DMA 虽减少 CPU 搬运，访存仲裁、缓冲一致性和总线争用仍可能影响实测。",
+    "type": "case",
+    "prompts": [
+      "分别求每秒中断或完成次数。",
+      "分别求 CPU 时间占比，并说明共享总线行为为何会让实测值不同。"
+    ],
+    "source": {
+      "year": 2009,
+      "number": 43,
+      "url": "https://csgraduates.com/study_methods/408quiz/2009/#43"
+    }
+  },
+  {
+    "id": "co-bank-2009-43",
+    "type": "case",
+    "conceptId": "io-control",
+    "group": "8.4 I/O控制方式",
+    "source": {
+      "year": 2009,
+      "number": 43,
+      "paperPage": 9,
+      "answerPage": 9
+    },
+    "stem": "500 MHz、CPI=5 的 CPU 服务一个外设。中断模式速率 0.5 MB/s，每次传 4 B，处理程序 18 条指令，外加约等于 2 条指令的开销。改为 DMA 后速率 5 MB/s，每块 5000 B，CPU 每块花 500 拍，无访存冲突。取 MB=10⁶ B。",
+    "prompts": [
+      "中断模式每秒产生多少次请求，CPU 时间占多少？",
+      "DMA 模式每秒完成多少块，CPU 时间占多少？"
+    ],
+    "explanationSupplement": "中断每秒 500000/4=125000 次，每次 (18+2)×5=100 拍，合计 12.5×10⁶ 拍/s，占 2.5%。\nDMA 每秒 5000000/5000=1000 块，CPU 共花 500000 拍/s，占 0.1%。DMA 的数据搬运时间按题意不计入 CPU 服务开销。",
+    "number": 14
+  },
+  {
+    "id": "co-bank-2010-21",
+    "type": "single",
+    "conceptId": "io-control",
+    "group": "8.4 I/O控制方式",
+    "source": {
+      "year": 2010,
+      "number": 21,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 4
+    },
+    "stem": "单级中断已由硬件完成关中断和断点保护。按本题约定，服务程序恢复现场后开中断再返回。哪个序列符合这一路径？",
+    "options": {
+      "A": "保存现场→服务→恢复现场→开中断→返回",
+      "B": "关中断→保存现场→服务→返回",
+      "C": "关中断→存断点→服务→恢复现场→返回",
+      "D": "存断点→保存现场→服务→恢复现场→返回"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "硬件受理已完成断点和中断使能处理；软件须先保存会被改动的现场，服务后依相反顺序恢复，再执行题设的退出顺序。",
+    "number": 15
+  },
+  {
+    "id": "co-bank-2010-22",
+    "type": "single",
+    "conceptId": "io-devices",
+    "group": "8.2 I/O设备及其特性",
+    "source": {
+      "year": 2010,
+      "number": 22,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 4
+    },
+    "stem": "显示存储器支持 1600×1200、每像素 24 位、85 帧/s。扫屏最多占总带宽的一半。总带宽最低约是多少？",
+    "options": {
+      "A": "245 Mbit/s",
+      "B": "979 Mbit/s",
+      "C": "1958 Mbit/s",
+      "D": "7834 Mbit/s"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "读取完整画面的速率为 1600×1200×24×85=3916.8 Mbit/s。总带宽至少是其两倍。",
+    "number": 16
+  },
+  {
+    "id": "co-bank-2011-21",
+    "type": "single",
+    "conceptId": "io-control",
+    "group": "8.4 I/O控制方式",
+    "source": {
+      "year": 2011,
+      "number": 21,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 4
+    },
+    "stem": "屏蔽字写作 M4M3M2M1M0，1 表示禁止该级。响应优先级 L0>L1>L2>L3>L4，服务处理优先级 L4>L0>L2>L1>L3。L1 服务期间允许更高级嵌套，应设哪个屏蔽字？",
+    "options": {
+      "A": "11110",
+      "B": "01101",
+      "C": "00011",
+      "D": "01010"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "按处理优先级，L1 屏蔽自己和比它低的 L3，即 M1、M3 为 1。",
+    "number": 17
+  },
+  {
+    "id": "co-bank-2011-22",
+    "type": "single",
+    "conceptId": "io-control",
+    "group": "8.4 I/O控制方式",
+    "source": {
+      "year": 2011,
+      "number": 22,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "50 MHz CPU 使用定时查询。每次至少 500 拍，最低查询频率 200 次/s。查询最少占 CPU 时间多少？",
+    "options": {
+      "A": "0.02%",
+      "B": "0.05%",
+      "C": "0.20%",
+      "D": "0.50%"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "最低每秒用 500×200=100000 个周期，除以每秒 50000000 个周期得 0.002。",
+    "number": 18
+  },
+  {
+    "id": "co-bank-2013-20",
+    "type": "single",
+    "conceptId": "io-devices",
+    "group": "8.2 I/O设备及其特性",
+    "source": {
+      "year": 2013,
+      "number": 20,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 4
+    },
+    "stem": "要让 RAID 在单盘故障时仍有可重建数据，以下哪些机制直接提供冗余？①镜像；②无冗余条带；③奇偶校验；④加入缓存。",
+    "options": {
+      "A": "①②",
+      "B": "①③",
+      "C": "①③④",
+      "D": "②③④"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "镜像留副本，校验信息可与幸存盘数据重建丢失块。普通条带和 Cache 本身没有副本保证。",
+    "number": 19
+  },
+  {
+    "id": "co-bank-2013-21",
+    "type": "single",
+    "conceptId": "io-devices",
+    "group": "8.2 I/O设备及其特性",
+    "source": {
+      "year": 2013,
+      "number": 21,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 4
+    },
+    "stem": "磁盘转速 10000 rpm，平均寻道 6 ms，控制器延迟 0.2 ms，传输 20 MB/s。随机读一个 4 KiB 扇区约多久？",
+    "options": {
+      "A": "9 ms",
+      "B": "9.4 ms",
+      "C": "12 ms",
+      "D": "12.4 ms"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "一转 6 ms，平均等待半转 3 ms。传 4 KiB 约 0.2 ms，再加控制器延迟，总约 9.4 ms。",
+    "number": 20
+  },
+  {
+    "id": "co-bank-2013-22",
+    "type": "single",
+    "conceptId": "io-control",
+    "group": "8.4 I/O控制方式",
+    "source": {
+      "year": 2013,
+      "number": 22,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 4
+    },
+    "stem": "比较中断驱动 I/O 与传统 DMA，哪一说法有误？",
+    "options": {
+      "A": "中断请求 CPU 服务，DMA 请求传输通路",
+      "B": "前者可在指令边界响应，后者可在总线事务边界获准",
+      "C": "两者的数据搬运者分别是 CPU 和 DMA 控制器",
+      "D": "所有设备都适合用逐单位中断搬运，只需将 DMA 留给高速设备"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "中断驱动不持续忙等，但高频事件会增加响应与服务开销。连续成块高速 I/O 适合由 DMA 搬运。",
+    "number": 21
+  },
+  {
+    "id": "co-bank-2014-21",
+    "type": "single",
+    "conceptId": "io-interface",
+    "group": "8.3 I/O接口",
+    "source": {
+      "year": 2014,
+      "number": 21,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 4
+    },
+    "stem": "关于 I/O 端口与编址的四种说法，哪项不成立？",
+    "options": {
+      "A": "状态读和控制写可以共享一个寄存器地址",
+      "B": "CPU 可访问的接口寄存器称端口",
+      "C": "独立编址时端口与内存地址可能数值相同",
+      "D": "统一编址下仍不能用访存指令访问端口"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "统一编址把端口映射到地址空间。读写方向与地址译码共同决定是否访问端口和端口的语义。",
+    "number": 22
+  },
+  {
+    "id": "co-bank-2014-22",
+    "type": "single",
+    "conceptId": "io-control",
+    "group": "8.4 I/O控制方式",
+    "source": {
+      "year": 2014,
+      "number": 22,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 4
+    },
+    "stem": "设备每 400 ns 请求一次中断，每次占用 CPU 100 ns，允许最多延迟 50 ns 才进入服务。至少占用多少 CPU 时间？",
+    "options": {
+      "A": "12.5%",
+      "B": "25%",
+      "C": "37.5%",
+      "D": "50%"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "有效服务负荷由 100÷400 决定。50 ns 是响应时限，等待期间不是设备实际占用的处理时间。",
+    "number": 23
+  },
+  {
+    "id": "co-bank-2015-20",
+    "type": "single",
+    "conceptId": "io-devices",
+    "group": "8.2 I/O设备及其特性",
+    "source": {
+      "year": 2015,
+      "number": 20,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 4
+    },
+    "stem": "磁盘转速 7200 rpm，每轨 1000 扇区，平均寻道 8 ms。忽略控制器附加延迟，平均读一扇区的时间约为？",
+    "options": {
+      "A": "8.1 ms",
+      "B": "12.2 ms",
+      "C": "16.3 ms",
+      "D": "20.5 ms"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "一周约 8.333 ms，平均旋转等待约 4.167 ms，一扇区传送约 0.0083 ms。三项相加约 12.2 ms。",
+    "number": 24
+  },
+  {
+    "id": "co-bank-2015-21",
+    "type": "single",
+    "conceptId": "io-interface",
+    "group": "8.3 I/O接口",
+    "source": {
+      "year": 2015,
+      "number": 21,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 4
+    },
+    "stem": "CPU 用中断驱动方式逐单位向打印接口送数据。CPU 和端口间的直接交换通常不包含什么？",
+    "options": {
+      "A": "字符编码",
+      "B": "字符所在的主存地址",
+      "C": "设备状态",
+      "D": "控制字"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "CPU 先从主存拿到字符，然后访问 I/O 端口；接口无需自己去该主存地址取字符。",
+    "number": 25
+  },
+  {
+    "id": "co-bank-2016-44",
+    "type": "case",
+    "conceptId": "io-control",
+    "group": "8.4 I/O控制方式",
+    "source": {
+      "year": 2016,
+      "number": 44,
+      "paperPage": 12,
+      "answerPage": 10
+    },
+    "stem": "50 MHz、CPI=4。外设 D 发送 7 位 ASCII，异步串行含一位奇校验和一位停止。从启动到字符到达端口用 0.5 ms。每字符一次中断，硬件受理 10 拍，ISR 20 条指令，其中第 15 条启动设备准备下一字符。",
+    "prompts": [
+      "每字符线路共传多少位，连续准备的上限是多少字符/s？",
+      "采集 1000 个字符，完成时钟拍数和 CPU 实际忙碌拍数分别约多少？",
+      "硬件受理这次中断时完成何种动作？"
+    ],
+    "explanationSupplement": "加上 1 位起始位，共 10 位。外设准备间隔至少 0.5 ms，上限 2000 字符/s。\n设备等待 25000 拍/字符。前 15 条服务指令需 60 拍，加硬件 10 拍；后 5 条与下一次准备重合。总耗时约 25070000 拍，若算最终五条服务指令则为 25070020 拍。实际 CPU 用 1000×(10+20×4)=90000 拍。\n典型硬件响应保存断点和必要状态、关可屏蔽中断，并装入 ISR 入口，软件再保存所需通用寄存器。",
+    "number": 26
+  },
+  {
+    "id": "co-bank-2017-21",
+    "type": "single",
+    "conceptId": "io-interface",
+    "group": "8.3 I/O接口",
+    "source": {
+      "year": 2017,
+      "number": 21,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 4
+    },
+    "stem": "在独立端口编址机上，一条普通 IN 或 OUT 指令直接传输的是哪两个端点间的数据？",
+    "options": {
+      "A": "外设与自己的控制器",
+      "B": "通用寄存器与外设机械单元",
+      "C": "两个外围端口",
+      "D": "通用寄存器与 I/O 端口"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "CPU 按指令规定读写端口寄存器。端口与外设本体间的传输走控制器的设备侧。",
+    "number": 27
+  },
+  {
+    "id": "co-bank-2017-22",
+    "type": "single",
+    "conceptId": "io-control",
+    "group": "8.4 I/O控制方式",
+    "source": {
+      "year": 2017,
+      "number": 22,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 4
+    },
+    "stem": "可嵌套的外部中断系统，哪项说法有误？",
+    "options": {
+      "A": "通常检查指令结束边界",
+      "B": "整个服务过程中始终禁止中断",
+      "C": "设备请求可独立于执行的指令",
+      "D": "硬件通过请求线、控制器状态等检测请求"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "保存现场和设屏蔽字时可暂时关中断；随后允许更高级请求，才能形成嵌套。",
+    "number": 28
+  },
+  {
+    "id": "co-bank-2018-43",
+    "type": "case",
+    "conceptId": "io-control",
+    "group": "8.4 I/O控制方式",
+    "source": {
+      "year": 2018,
+      "number": 43,
+      "paperPage": 10,
+      "answerPage": 9
+    },
+    "stem": "CPU 为 500 MHz、CPI 4。A、B 分别持续供应 2 MB/s 和 40 MB/s，都只有一个 32 位缓冲（MB=10⁶ B）。A 轮询的一次读取至少执行 10 条指令；若 B 中断，每次响应和服务需至少 400 拍；改用 DMA 则每 1000 B 用 500 拍做 CPU 配置和收尾。",
+    "prompts": [
+      "A 最迟多长时间检查一次？最低 CPU 占比是多少？",
+      "B 用逐字中断能否跟上持续数据？",
+      "B 用 DMA 后，按题设求 CPU 占比。"
+    ],
+    "explanationSupplement": "A 一次 4 B，每 2 μs 填满一次，至少 500000 次/s，每次 40 拍。2000 万拍占 500 MHz 的 4%。\nB 每 0.1 μs 到一个字，中断处理至少 0.8 μs，约八倍于到达间隔，单缓冲会积压或丢失。\nDMA 每秒 40000 块，CPU 共 2000 万拍/s，占 4%。未计内存争用。",
+    "number": 29
+  },
+  {
+    "id": "co-bank-2019-20",
+    "type": "single",
+    "conceptId": "io-devices",
+    "group": "8.2 I/O设备及其特性",
+    "source": {
+      "year": 2019,
+      "number": 20,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "关于磁盘存储器，选出错误的一项。",
+    "options": {
+      "A": "格式化后可用容量比原始物理记录容量小",
+      "B": "扇区组织除数据外还可包含标识与校验",
+      "C": "物理磁盘以单个字节为最小读写单位",
+      "D": "磁盘系统包含盘片、驱动机构与控制逻辑"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "通常以一个逻辑扇区或物理扇区作为基本读写单位。应用读单字节时由上层缓冲或块操作处理。",
+    "number": 30
+  },
+  {
+    "id": "co-bank-2019-21",
+    "type": "single",
+    "conceptId": "io-control",
+    "group": "8.4 I/O控制方式",
+    "source": {
+      "year": 2019,
+      "number": 21,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 4
+    },
+    "stem": "CPU 1 GHz，设备以 50 kB/s 供数，缓冲寄存器 32 位，每满一次中断耗 1000 拍。CPU 时间占比是多少？",
+    "options": {
+      "A": "1.25%",
+      "B": "2.5%",
+      "C": "5%",
+      "D": "12.5%"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "每个中断传 4 B，每秒 12500 次，总开销 1250 万拍，除以每秒 10⁹ 拍得 1.25%。",
+    "number": 31
+  },
+  {
+    "id": "co-bank-2019-22",
+    "type": "single",
+    "conceptId": "io-control",
+    "group": "8.4 I/O控制方式",
+    "source": {
+      "year": 2019,
+      "number": 22,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 4
+    },
+    "stem": "典型块 DMA 中哪些动作成立？①驱动设置传送参数；②控制器申请通路；③DMA 直接搬运数据；④传输完成可交给中断服务收尾。",
+    "options": {
+      "A": "①②",
+      "B": "①③④",
+      "C": "②③④",
+      "D": "①②③④"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "CPU 和驱动承担初始化与完成处理，中间由 DMA 仲裁并执行块传输，四项连成一个请求的生命周期。",
+    "number": 32
+  },
+  {
+    "id": "co-bank-2020-22",
+    "type": "single",
+    "conceptId": "io-control",
+    "group": "8.4 I/O控制方式",
+    "source": {
+      "year": 2020,
+      "number": 22,
+      "paperPage": 5,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "周期挪用 DMA 将 512 B 输入主存，设备缓冲 32 位。下列哪项与题设方式不符？",
+    "options": {
+      "A": "每准备满一个 32 位单位可申请总线",
+      "B": "常让有实时输入的 DMA 获较高总线优先级",
+      "C": "从块开始到块结束，CPU 完全无法访存",
+      "D": "一块完毕可发完成中断"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "周期挪用按单位占用存储或总线周期。其余周期可以由 CPU 使用。",
+    "number": 33
+  },
+  {
+    "id": "co-bank-2021-20",
+    "type": "single",
+    "conceptId": "io-interface",
+    "group": "8.3 I/O接口",
+    "source": {
+      "year": 2021,
+      "number": 20,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 4
+    },
+    "stem": "四个部件中，哪一个是外设本体，而不属于主机侧接口适配逻辑？",
+    "options": {
+      "A": "磁盘驱动器",
+      "B": "打印适配器",
+      "C": "网络控制器",
+      "D": "可编程中断控制器"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "磁盘驱动器实际执行物理存取。适配器和控制器负责接口及控制信号，在题设分类中不属于设备本体。",
+    "number": 34
+  },
+  {
+    "id": "co-bank-2021-22",
+    "type": "single",
+    "conceptId": "io-control",
+    "group": "8.4 I/O控制方式",
+    "source": {
+      "year": 2021,
+      "number": 22,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 4
+    },
+    "stem": "在多重可屏蔽中断模型中，哪一项错误？",
+    "options": {
+      "A": "只有 CPU 在用户态才能检测并响应请求",
+      "B": "进入响应周期前要检测到有效请求",
+      "C": "响应前 CPU 处于允许状态",
+      "D": "有效的可受理请求来自未被屏蔽的源"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "中断服务程序运行在内核态，仍可嵌套受理更高优先级请求。用户态并非必要条件。",
+    "number": 35
+  },
+  {
+    "id": "co-bank-2022-21",
+    "type": "single",
+    "conceptId": "io-control",
+    "group": "8.4 I/O控制方式",
+    "source": {
+      "year": 2022,
+      "number": 21,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "关于中断驱动 I/O，哪项是错误的时序要求？",
+    "options": {
+      "A": "可用于低速字符外设",
+      "B": "CPU 服务程序可执行数据传送指令",
+      "C": "外设准备每单位数据的时间必须小于中断处理时间",
+      "D": "外设准备时 CPU 可去执行其它任务"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "持续输入下，到达间隔小于处理时间会积压并可能丢数据。中断避免忙等，但不改变服务能力上限。",
+    "number": 36
+  },
+  {
+    "id": "co-bank-2022-44",
+    "type": "case",
+    "conceptId": "io-devices",
+    "group": "8.2 I/O设备及其特性",
+    "source": {
+      "year": 2022,
+      "number": 44,
+      "paperPage": 11,
+      "answerPage": 10
+    },
+    "stem": "有 4 个双面盘片，共 8 个可用盘面。每盘面 20000 道，每道 500 扇区，每扇区 512 B。转速 7200 rpm，平均寻道 5 ms。周期挪用 DMA 的磁盘数据缓冲为 64 bit。",
+    "prompts": [
+      "扇区地址有哪些字段？各至少几位？",
+      "求平均访问一扇区的时间。",
+      "每扇区需多少次 DMA 请求？CPU 同时报访存需求时，按本题典型仲裁原则说明谁可先传。"
+    ],
+    "explanationSupplement": "柱面号区分 20000 道，需要 15 位；磁头号区分 8 个盘面，需要 3 位；扇区号区分 500 项，需要 9 位。\n一圈用 60/7200 s≈8.333 ms。总时延为寻道 5 ms、平均半圈 4.167 ms、一扇区传输 8.333/500≈0.0167 ms，约 9.18 ms。\n每周期 64 bit=8 B，512/8=64 次请求。DMA 可先获得某一周期，避免连续到来的磁盘数据覆写缓冲。",
+    "number": 37
+  },
+  {
+    "id": "co-bank-2023-22",
+    "type": "single",
+    "conceptId": "io-control",
+    "group": "8.4 I/O控制方式",
+    "source": {
+      "year": 2023,
+      "number": 22,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "比较轮询、中断与 DMA，哪项说法错误？",
+    "options": {
+      "A": "CPU 执行查询循环来读取状态",
+      "B": "CPU 参与中断受理及服务",
+      "C": "DMA 数据阶段由 CPU 逐笔执行搬运指令",
+      "D": "SSD、网卡常用 DMA"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "DMA 控制器取得通路后自动更新地址、计数并搬运。CPU 负责初始化和完成处理。",
+    "number": 38
+  },
+  {
+    "id": "co-bank-2024-21",
+    "type": "single",
+    "conceptId": "io-control",
+    "group": "8.4 I/O控制方式",
+    "source": {
+      "year": 2024,
+      "number": 21,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 4
+    },
+    "stem": "有关硬件响应和软件服务分工的哪一项说法错误？",
+    "options": {
+      "A": "中断屏蔽字用来决定同时到达的请求硬件响应优先顺序",
+      "B": "硬件响应保存断点和状态字",
+      "C": "通用寄存器与新屏蔽字可由软件保存或设置",
+      "D": "单重中断服务期间可保持关闭可屏蔽中断"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "硬件仲裁在当前有效请求中按响应优先级选择。软件设置屏蔽字主要约束哪些请求能嵌套抢占。",
+    "number": 39
+  },
+  {
+    "id": "co-bank-2024-22",
+    "type": "single",
+    "conceptId": "io-control",
+    "group": "8.4 I/O控制方式",
+    "source": {
+      "year": 2024,
+      "number": 22,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "用于读写外部设备的 DMA 通道，搬运数据的两个实际端点通常在哪里？",
+    "options": {
+      "A": "CPU 和主存",
+      "B": "CPU 和 DMA 控制器",
+      "C": "设备接口和主存",
+      "D": "设备接口和 DMA 控制器内部寄存器"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "DMA 控制器管理地址、方向与计数，最终载荷在设备接口和内存间传送。",
+    "number": 40
+  },
+  {
+    "id": "co-bank-2025-21",
+    "type": "single",
+    "conceptId": "io-control",
+    "group": "8.4 I/O控制方式",
+    "source": {
+      "year": 2025,
+      "number": 21,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "B"
+    },
+    "stem": "①键盘；②网卡；③SSD；④针式打印机。在常见连续成块传输场景下，哪两种设备最适合 DMA？",
+    "options": {
+      "A": "①②",
+      "B": "②③",
+      "C": "②④",
+      "D": "③④"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "网络和固态存储常产生高带宽块传输。DMA 可减少 CPU 逐字或逐字节服务负荷。",
+    "number": 41
+  },
+  {
+    "id": "co-bank-2026-21",
+    "type": "single",
+    "conceptId": "io-interface",
+    "group": "8.3 I/O接口",
+    "source": {
+      "year": 2026,
+      "number": 21,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "D"
+    },
+    "stem": "系统通过设备驱动和中断服务程序操作外设。为让普通用户程序发起请求，下列哪条在本题架构中可由用户态执行？",
+    "options": {
+      "A": "直接 I/O 指令",
+      "B": "关中断",
+      "C": "中断返回",
+      "D": "系统调用指令"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "系统调用指令可由低权限程序发起，由硬件检查并转入受控内核入口。前三项需要系统级权限。",
+    "number": 42
+  }
+]

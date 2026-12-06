@@ -1,0 +1,489 @@
+{
+  "title": "存储器",
+  "subtitle": "由存储单元走到主存扩展、Cache 映射和虚拟地址转换。",
+  "sections": [
+    {
+      "summary": "用编址、容量和访存时序拆解主存，再把它放入多级存储系统。",
+      "keyTakeaway": "容量等于可寻址单元数乘单元位数，存取时间和存储周期描述不同的时间间隔。",
+      "pitfall": "32 位字长不直接确定主存容量，先看地址位数与编址单位。",
+      "id": "memory-overview",
+      "title": "4.1 存储器概述",
+      "example": "64 KiB、按字节编址的主存需要 16 位地址，范围 0～0xFFFF。在一次可读 4 B 且地址按 4 对齐的接口上，从 0x0003 开始的 4 B 对象会跨越 0x0000 和 0x0004 两个对齐块。",
+      "bodyHtml": "<h4>存储器分类</h4>\n<p><strong>按位置、材料、存取方式和易失性分类</strong>　按位置区分寄存器、Cache、主存、辅存；按器件可区分半导体、磁和光存储。RAM 支持随机读写，磁带偏顺序访问，磁盘按地址定位后顺序传输。</p>\n<h4>存储器性能指标和存储系统层次结构</h4>\n<p><strong>存储容量与存取速度｜容量＝地址数×单元宽度</strong>　存取时间从请求到数据有效，存储周期是可再次启动同类访问的最短间隔，带宽以单位时间传出的数据量计。</p>\n<p><strong>存储系统层次结构｜寄存器→Cache→主存→辅存</strong>　近 CPU 的层次速度快、单位容量成本高，较远层提供容量。层间通常按块传送，局部性决定近层的实际收益。</p>\n<h4>主存的基本结构</h4>\n<p><strong>MAR、MDR、存储体和读写控制协作</strong>　地址进入译码器选中单元，控制器使能读或写。读数据经感应与输出电路到 MDR，写则由输入电路驱动位线。</p>\n<h4>用于地址译码的译码结构</h4>\n<p><strong>单译码直接选一行，双译码分别选行和列</strong>　6 位地址可由 6→64 译码直接产生选通信号，也可拆成两个 3→8 译码选择 8×8 阵列交点，减少单级译码线规模。</p>\n<h4>主存中数据的存放</h4>\n<p><strong>地址访问模式、大端和小端方式、数据的边界对齐</strong>　字节编址地址每增 1 跨 1 B。字地址转换为字节地址须乘字长字节数。边界对齐减少访问跨过字边界的机会，端序决定跨多个地址的字节次序。</p>\n<h4>存储可靠性与海明码</h4><p>把 r 个校验位放在编号为 2 的幂的位置，每个校验位覆盖编号的相应二进制位为 1 的位置。接收端重算 r 位校验综合征，0 表示没有发现错误，非零值在单错假设下指向出错位置。</p><p>若 m 个数据位要纠正任意一位错误，需要区分 m+r 个错位和一种无错状态，因此 <code>2ʳ ≥ m+r+1</code>。例如 8 个数据位至少需要 4 个校验位。单错纠正、双错检测通常还需增加独立的总体奇偶校验位。</p>\n<figure class=\"organization-figure\"><div class=\"scan-diagram\" role=\"region\" aria-label=\"相邻存储层和典型交换单位\" tabindex=\"0\"><svg viewBox=\"0 0 720 272\" role=\"img\" aria-label=\"相邻存储层和典型交换单位\"><title>相邻存储层和典型交换单位</title><rect x=\"10\" y=\"8\" width=\"700\" height=\"56\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><path d=\"M244 8v56\" stroke=\"var(--accent-line)\"/><text x=\"25\" y=\"32\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"25\" dy=\"0\">寄存器</tspan></text><text x=\"259\" y=\"32\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--muted)\"><tspan x=\"259\" dy=\"0\">机器字与操作数</tspan></text><rect x=\"10\" y=\"73\" width=\"700\" height=\"56\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><path d=\"M244 73v56\" stroke=\"var(--accent-line)\"/><text x=\"25\" y=\"97\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"25\" dy=\"0\">Cache</tspan></text><text x=\"259\" y=\"97\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--muted)\"><tspan x=\"259\" dy=\"0\">Cache 行与主存块</tspan></text><rect x=\"10\" y=\"138\" width=\"700\" height=\"56\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><path d=\"M244 138v56\" stroke=\"var(--accent-line)\"/><text x=\"25\" y=\"162\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"25\" dy=\"0\">主存</tspan></text><text x=\"259\" y=\"162\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--muted)\"><tspan x=\"259\" dy=\"0\">页框与可寻址字节</tspan></text><rect x=\"10\" y=\"203\" width=\"700\" height=\"56\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><path d=\"M244 203v56\" stroke=\"var(--accent-line)\"/><text x=\"25\" y=\"227\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"25\" dy=\"0\">辅存</tspan></text><text x=\"259\" y=\"227\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--accent)\"><tspan x=\"259\" dy=\"0\">页或数据块</tspan></text></svg></div><figcaption>相邻存储层和典型交换单位</figcaption><p class=\"diagram-scroll-hint\">左右滑动查看完整配图。</p></figure>\n<p><a href=\"https://github.com/Destinnnnn/Note/blob/672b98ae21c5cefc3d6aa463be18c4acdae36801/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86-%E5%9B%BE%E8%B0%B1%E7%89%88/4.1%20%E5%AD%98%E5%82%A8%E5%99%A8%E6%A6%82%E8%BF%B0.md\">原笔记 · 4.1 存储器概述</a></p>"
+    },
+    {
+      "summary": "用晶体管锁存单元推到 SRAM 阵列布局、片选和读写信号。",
+      "keyTakeaway": "SRAM 单元用双稳态电路维持状态，供电期间无需周期刷新。",
+      "pitfall": "静态表示无需刷新，断电后普通 SRAM 仍丢失内容。",
+      "id": "sram",
+      "title": "4.2 静态随机存取存储器SRAM",
+      "example": "2K×8 SRAM 具有 2048 个地址，每个地址 8 位，需要 11 根地址线和 8 根数据线，容量为 2048 B。读时选片且使输出有效，写时输入端给出待写的 8 位。",
+      "bodyHtml": "<h4>存储元</h4>\n<p><strong>典型 6T 单元｜两个反相器互锁，两只访问晶体管选通</strong>　字线 WL 打开访问管，BL 与互补 BL 用于读写。读出通过差分感放识别扰动，写入用位线驱动克服原锁存状态。</p>\n<h4>存储元扩展和存储阵列扩展</h4>\n<p><strong>存储元扩展和存储阵列扩展｜一行取多个位，多个组扩容量</strong>　同行存储元共享字线，按输出宽度组成存储字。扩展阵列列数提高字宽，扩展行数或增加阵列提高深度，需要额外地址译码。</p>\n<h4>存储器结构及其芯片实例</h4>\n<p><strong>地址译码、片选、读使能、写使能与三态数据输出</strong>　常见芯片用有效低信号 CE#、OE#、WE# 控制，具体组合查题目给出的时序。未选芯片输出高阻，避免与其他器件争用总线。</p>\n<figure class=\"organization-figure\"><div class=\"scan-diagram\" role=\"region\" aria-label=\"SRAM 的一次差分读\" tabindex=\"0\"><svg viewBox=\"0 0 720 112\" role=\"img\" aria-label=\"SRAM 的一次差分读\"><title>SRAM 的一次差分读</title><rect x=\"10\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"89\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"89\" dy=\"0\">地址 A10…A0</tspan></text><text x=\"89\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"89\" dy=\"0\">选择 2048 个字之一</tspan></text><path d=\"M172 55h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"190\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"269\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"269\" dy=\"0\">字线 WL</tspan></text><text x=\"269\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"269\" dy=\"0\">一行 8 位被选</tspan></text><path d=\"M352 55h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"370\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"449\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"449\" dy=\"0\">BL 与互补 BL</tspan></text><text x=\"449\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"449\" dy=\"0\">感应差分</tspan></text><path d=\"M532 55h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"550\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"629\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"629\" dy=\"0\">D7…D0</tspan></text><text x=\"629\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"629\" dy=\"0\">对外输出 1 B</tspan></text></svg></div><figcaption>SRAM 的一次差分读</figcaption><p class=\"diagram-scroll-hint\">左右滑动查看完整配图。</p></figure>\n<p><a href=\"https://github.com/Destinnnnn/Note/blob/672b98ae21c5cefc3d6aa463be18c4acdae36801/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86-%E5%9B%BE%E8%B0%B1%E7%89%88/4.2%20%E9%9D%99%E6%80%81%E9%9A%8F%E6%9C%BA%E5%AD%98%E5%8F%96%E5%AD%98%E5%82%A8%E5%99%A8SRAM.md\">原笔记 · 4.2 静态随机存取存储器SRAM</a></p>"
+    },
+    {
+      "summary": "理解 DRAM 电容存储、行列复用、读出恢复和刷新调度。",
+      "keyTakeaway": "DRAM 读出会扰动电荷，感放判读后恢复。同一芯片的行也必须在保持期限内刷新。",
+      "pitfall": "刷新周期不能用内存访问延迟代替。逐行启动刷新时要用总保持期限除以待刷新行数。",
+      "id": "dram",
+      "title": "4.3 动态随机存取存储器DRAM",
+      "example": "8192 行须在 64 ms 内遍历一次，平均行刷新启动间隔为 64 ms÷8192≈7.8125 μs。若每次刷新占 350 ns，理想化总占用约 350 ns÷7.8125 μs=4.48%。",
+      "bodyHtml": "<h4>存储元及其扩展</h4>\n<p><strong>1T1C｜字线开通后电容与位线共享电荷</strong>　单元用一个晶体管和一个电容表示一位，感放识别电压扰动并恢复电荷。行地址打开整行，列选择从打开的行中取相应数据。</p>\n<h4>存储器的动态刷新</h4>\n<p><strong>集中刷新、分散刷新、异步刷新｜按行组织刷新请求</strong>　集中安排刷新会形成连续停访窗口；分散插入刷新占用每次循环的一部分；异步安排按最大保持期限均匀分摊刷新的启动间隔。刷新与读写共用阵列资源时会影响访问时序。</p>\n<h4>存储器芯片实例和DRAM发展</h4>\n<p><strong>RAS/CAS 行列复用；SDRAM 同步；DDR 双边沿传输</strong>　异步 DRAM 可把行列地址分时送入同一组引脚。SDRAM 使用时钟组织命令，DDR 系列提高数据接口传输率，具体延迟还取决于激活和预充电等时序。</p>\n<figure class=\"organization-figure\"><div class=\"scan-diagram\" role=\"region\" aria-label=\"DRAM 行打开、列读取与关闭\" tabindex=\"0\"><svg viewBox=\"0 0 720 112\" role=\"img\" aria-label=\"DRAM 行打开、列读取与关闭\"><title>DRAM 行打开、列读取与关闭</title><rect x=\"10\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"89\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"89\" dy=\"0\">ACT：行地址</tspan></text><text x=\"89\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"89\" dy=\"0\">接入 1T1C 单元</tspan></text><path d=\"M172 55h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"190\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"269\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"269\" dy=\"0\">感应放大</tspan></text><text x=\"269\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"269\" dy=\"0\">判读并恢复一整行</tspan></text><path d=\"M352 55h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"370\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"449\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"449\" dy=\"0\">READ：列地址</tspan></text><text x=\"449\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"449\" dy=\"0\">选择目标数据</tspan></text><path d=\"M532 55h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"550\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"629\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"629\" dy=\"0\">PRE：预充电</tspan></text><text x=\"629\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"629\" dy=\"0\">准备访问另一个行</tspan></text></svg></div><figcaption>DRAM 行打开、列读取与关闭</figcaption><p class=\"diagram-scroll-hint\">左右滑动查看完整配图。</p></figure>\n<p><a href=\"https://github.com/Destinnnnn/Note/blob/672b98ae21c5cefc3d6aa463be18c4acdae36801/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86-%E5%9B%BE%E8%B0%B1%E7%89%88/4.3%20%E5%8A%A8%E6%80%81%E9%9A%8F%E6%9C%BA%E5%AD%98%E5%8F%96%E5%AD%98%E5%82%A8%E5%99%A8DRAM.md\">原笔记 · 4.3 动态随机存取存储器DRAM</a></p>"
+    },
+    {
+      "summary": "比较掩膜 ROM、PROM、EPROM、EEPROM 和 Flash 的写入与擦除粒度。",
+      "keyTakeaway": "ROM 家族用于非易失存储。Flash 通常按页编程、按块擦除，读写擦时序和普通 RAM 不同。",
+      "pitfall": "Flash 可改写，但直接覆盖任意已编程位通常不可行。常见 Flash 需要先擦除整个块。",
+      "id": "rom",
+      "title": "4.4 只读存储器ROM简介",
+      "example": "假设某 NAND 设备一块含 64 页，每页 4 KiB。页 3 中的位需要从已编程态改回擦除态时，可先迁移块内仍有效的数据，再擦除整块 256 KiB，或由控制器重映射到空闲页。",
+      "bodyHtml": "<h4>非易失类型和用途</h4>\n<p><strong>掩膜 ROM 制造时确定；PROM 只编程一次</strong>　掩膜 ROM 适合固定批量内容，PROM 允许用户用编程设备写一次。它们的内容需要跨断电保留。</p>\n<p><strong>EPROM 用紫外擦除；EEPROM 支持电擦除；Flash 按块擦除</strong>　Flash 依赖擦除与编程操作，典型 NOR 支持细粒度读取，典型 NAND 以页读写、块擦除。具体规格以器件或题设为准。</p>\n<figure class=\"organization-figure\"><div class=\"scan-diagram\" role=\"region\" aria-label=\"ROM 家族的更新能力\" tabindex=\"0\"><svg viewBox=\"0 0 720 272\" role=\"img\" aria-label=\"ROM 家族的更新能力\"><title>ROM 家族的更新能力</title><rect x=\"10\" y=\"8\" width=\"700\" height=\"56\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><path d=\"M244 8v56\" stroke=\"var(--accent-line)\"/><text x=\"25\" y=\"32\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"25\" dy=\"0\">掩膜 ROM</tspan></text><text x=\"259\" y=\"32\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--muted)\"><tspan x=\"259\" dy=\"0\">制造时固定</tspan></text><rect x=\"10\" y=\"73\" width=\"700\" height=\"56\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><path d=\"M244 73v56\" stroke=\"var(--accent-line)\"/><text x=\"25\" y=\"97\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"25\" dy=\"0\">PROM</tspan></text><text x=\"259\" y=\"97\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--muted)\"><tspan x=\"259\" dy=\"0\">用户可编程一次</tspan></text><rect x=\"10\" y=\"138\" width=\"700\" height=\"56\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><path d=\"M244 138v56\" stroke=\"var(--accent-line)\"/><text x=\"25\" y=\"162\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"25\" dy=\"0\">EPROM / EEPROM</tspan></text><text x=\"259\" y=\"162\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--muted)\"><tspan x=\"259\" dy=\"0\">紫外擦除 / 电擦除</tspan></text><rect x=\"10\" y=\"203\" width=\"700\" height=\"56\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--line)\"/><path d=\"M244 203v56\" stroke=\"var(--accent-line)\"/><text x=\"25\" y=\"227\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"25\" dy=\"0\">Flash</tspan></text><text x=\"259\" y=\"227\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--accent)\"><tspan x=\"259\" dy=\"0\">页编程，块擦除</tspan></text></svg></div><figcaption>ROM 家族的更新能力</figcaption><p class=\"diagram-scroll-hint\">左右滑动查看完整配图。</p></figure>\n<p><a href=\"https://github.com/Destinnnnn/Note/blob/672b98ae21c5cefc3d6aa463be18c4acdae36801/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86-%E5%9B%BE%E8%B0%B1%E7%89%88/4.4%20%E5%8F%AA%E8%AF%BB%E5%AD%98%E5%82%A8%E5%99%A8ROM%E7%AE%80%E4%BB%8B.md\">原笔记 · 4.4 只读存储器ROM简介</a></p>"
+    },
+    {
+      "summary": "分别做位扩展、字扩展和组合扩展，并给出 CPU 地址线与片选译码。",
+      "keyTakeaway": "芯片总数＝目标字宽÷芯片字宽 × 目标字数÷芯片字数，若不能整除应计算所需覆盖并说明空余。",
+      "pitfall": "字扩展增加可寻址单元，位扩展增加同一地址可并行读写的位数。",
+      "id": "memory-expansion",
+      "title": "4.5 主存的扩展及其与CPU的连接",
+      "example": "构成 32K×16 时，访问字地址 0x5ABC。A14:A13=10₂ 选第 2 组，片内地址 0x1ABC；同组四片分别提供 D3…D0、D7…D4、D11…D8 和 D15…D12。",
+      "bodyHtml": "<h4>位扩展</h4>\n<p><strong>同组芯片共享地址和控制，分别接数据总线的不同位</strong>　例如四片 8K×4 共用 A0～A12 和片选，两两位段互不重叠，得到 8K×16。</p>\n<h4>字扩展</h4>\n<p><strong>低位送片内地址，高位进译码器选择芯片组</strong>　扩成更深的地址范围时，同一时刻按高位选中一组。未选的芯片输出高阻。</p>\n<h4>字位同时扩展</h4>\n<p><strong>先扩位组成一组，再按高位扩字｜32K×16 用 16 片 8K×4</strong>　每组 4 片，共 4 组。按 16 位字编址，A0～A12 给所有芯片，A13～A14 送 2→4 译码，输出四路片选。若 CPU 按字节编址，最低地址位还涉及字节使能，片内字地址从上一级地址位接入。</p>\n<figure class=\"organization-figure\"><div class=\"scan-diagram\" role=\"region\" aria-label=\"32K×16 主存的字位级联\" tabindex=\"0\"><svg viewBox=\"0 0 720 112\" role=\"img\" aria-label=\"32K×16 主存的字位级联\"><title>32K×16 主存的字位级联</title><rect x=\"10\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"89\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"89\" dy=\"0\">A14:A13=10</tspan></text><text x=\"89\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"89\" dy=\"0\">2→4 译码选组 2</tspan></text><path d=\"M172 55h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"190\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"269\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"269\" dy=\"0\">A12…A0=1ABCH</tspan></text><text x=\"269\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"269\" dy=\"0\">同时送入组内 4 片</tspan></text><path d=\"M352 55h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"370\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"449\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"449\" dy=\"0\">四片 8K×4</tspan></text><text x=\"449\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"449\" dy=\"0\">并行输出 4 个半字节</tspan></text><path d=\"M532 55h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"550\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"629\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"629\" dy=\"0\">CPU D15…D0</tspan></text><text x=\"629\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"629\" dy=\"0\">合成 16 位字</tspan></text></svg></div><figcaption>32K×16 主存的字位级联</figcaption><p class=\"diagram-scroll-hint\">左右滑动查看完整配图。</p></figure>\n<p><a href=\"https://github.com/Destinnnnn/Note/blob/672b98ae21c5cefc3d6aa463be18c4acdae36801/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86-%E5%9B%BE%E8%B0%B1%E7%89%88/4.5%20%E4%B8%BB%E5%AD%98%E7%9A%84%E6%89%A9%E5%B1%95%E5%8F%8A%E5%85%B6%E4%B8%8ECPU%E7%9A%84%E8%BF%9E%E6%8E%A5.md\">原笔记 · 4.5 主存的扩展及其与CPU的连接</a></p>"
+    },
+    {
+      "summary": "比较双端口、单体多字、高位和低位交叉编址的吞吐特性。",
+      "keyTakeaway": "低位交叉时连续字分布在不同体，常用体号=字地址 mod 体数。",
+      "pitfall": "交叉编址改善连续访问吞吐，单次访存延迟仍由存储体决定。",
+      "id": "memory-optimization",
+      "title": "4.6 主存系统的优化",
+      "example": "四体低位交叉，对齐读 4 个字，设每体从启动到数据可用为 40 ns，发起间隔 10 ns。发起时刻为 0、10、20、30 ns，数据依次在 40、50、60、70 ns 可用，首字延迟仍为 40 ns。",
+      "bodyHtml": "<h4>双端口存储器</h4>\n<p><strong>两套访问端口允许独立发请求，同地址写冲突要仲裁</strong>　两个读操作可并发的程度和读写同一单元行为由器件约定。端口数量与存储体数量是不同设计参数。</p>\n<h4>单体多字存储器</h4>\n<p><strong>一次读出同一存储字组的多字，适合对齐的成组访问</strong>　长存储字经宽内部通路同时取出，外部总线可分拍送出。遇到跨组边界的访问可能需要两次启动。</p>\n<h4>多体交叉存储器</h4>\n<p><strong>高位多体交叉｜高位定体，连续地址多留在同一体</strong>　适合把不同区域放入独立存储体供多个访问源并行。一个连续短序列的访问通常不能充分利用多个体。</p>\n<p><strong>低位多体交叉｜低位定体，高位定体内地址</strong>　四体时字地址 0、1、2、3 分别落在四个体，地址 4 回到体 0 的第二个字。若体周期 T 和发起间隔 τ 满足体数≥⌈T/τ⌉，理想连续流可每 τ 发起一项。</p>\n<figure class=\"organization-figure\"><div class=\"scan-diagram\" role=\"region\" aria-label=\"四体低位交叉在时间轴上的启动\" tabindex=\"0\"><svg viewBox=\"0 0 720 112\" role=\"img\" aria-label=\"四体低位交叉在时间轴上的启动\"><title>四体低位交叉在时间轴上的启动</title><rect x=\"10\" y=\"10\" width=\"171\" height=\"92\" rx=\"8\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"95\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"95\" dy=\"0\">t=0 ns；体 0</tspan></text><text x=\"95\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"95\" dy=\"0\">地址 0 → 40 ns</tspan></text><rect x=\"186\" y=\"10\" width=\"171\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"271\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"271\" dy=\"0\">t=10 ns；体 1</tspan></text><text x=\"271\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"271\" dy=\"0\">地址 1 → 50 ns</tspan></text><rect x=\"362\" y=\"10\" width=\"171\" height=\"92\" rx=\"8\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"447\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"447\" dy=\"0\">t=20 ns；体 2</tspan></text><text x=\"447\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"447\" dy=\"0\">地址 2 → 60 ns</tspan></text><rect x=\"538\" y=\"10\" width=\"171\" height=\"92\" rx=\"8\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"623\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"623\" dy=\"0\">t=30 ns；体 3</tspan></text><text x=\"623\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"623\" dy=\"0\">地址 3 → 70 ns</tspan></text></svg></div><figcaption>四体低位交叉在时间轴上的启动</figcaption><p class=\"diagram-scroll-hint\">左右滑动查看完整配图。</p></figure>\n<p><a href=\"https://github.com/Destinnnnn/Note/blob/672b98ae21c5cefc3d6aa463be18c4acdae36801/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86-%E5%9B%BE%E8%B0%B1%E7%89%88/4.6%20%E4%B8%BB%E5%AD%98%E7%B3%BB%E7%BB%9F%E7%9A%84%E4%BC%98%E5%8C%96.md\">原笔记 · 4.6 主存系统的优化</a></p>"
+    },
+    {
+      "summary": "将访存拆成地址映射、标记比对、读写、替换和回写，并计算实际位数和时延。",
+      "keyTakeaway": "缓存组数=数据容量÷块大小÷路数；地址宽度依次减去块内和组索引位即得 Tag 位数。",
+      "pitfall": "Cache 数据区只计数据位。若题目问每行总位数，应再加 Tag、有效位及需要的脏位等开销。",
+      "id": "cache",
+      "title": "4.7 高速缓冲存储器cache",
+      "example": "对上面的 4 路 Cache，读 0x1234 时组 8 中若已有有效 Tag 1，则取块内 0x34。若读 0x2234，则仍进组 8，Tag 变为 2；组满时才选择牺牲路。",
+      "bodyHtml": "<h4>cache的相关基本概念</h4>\n<p><strong>程序局部性｜循环复用是时间局部性，顺序扫数组是空间局部性</strong>　用包含目标字节的主存块填充一行，随后访问该块其他字节可命中。</p>\n<p><strong>cache 性能评价｜命中率、缺失率和平均访问时间</strong>　命中率 H=命中数/访问数；缺失代价指在命中检测之外的额外开销时，AMAT=T命中+(1−H)×T缺失代价。</p>\n<h4>cache的读、写流程</h4>\n<p><strong>读流程｜定位组、检查有效位与 Tag、按块内偏移取数据</strong>　缺失时选择空行或替换行，必要时先回写脏块，再从下层取得完整数据块并更新元数据。</p>\n<p><strong>写流程｜查找命中行再应用写策略｜缺失是否装块另定</strong>　写请求先完成同样的映射和比较；写命中是否立即更新下层、写缺失是否分配行，是两项可分别配置的决策。</p>\n<h4>地址映射</h4>\n<p><strong>直接映射｜每块只对应一行，行号＝块号 mod 行数</strong>　只做一个 Tag 比较。同一行的不同块会发生冲突，即使其他行空闲。</p>\n<p><strong>全相联映射｜块可进入任何一行，比对所有有效 Tag</strong>　只有 Tag 与块内偏移，无索引字段。全相联消除直接映射造成的受限位置冲突，但比较逻辑更多。</p>\n<p><strong>组相联映射｜32 位地址、16 KiB Cache、4 路、64 B 块 → 64 组 → Tag 20 / Index 6 / Offset 6 位</strong>　每块先映射到唯一一组，再在该组任一路放置。例中 16 KiB÷64÷4=64。0x00001234 的块号为 0x48，组号 8，Tag 1，偏移 0x34；命中要比较该组四路中有效的 Tag。</p>\n<h4>替换算法</h4>\n<p><strong>LRU、FIFO、随机｜优先使用无效行，再按策略选牺牲行</strong>　LRU 淘汰最长时间未访问的行，访问命中也会更新次序；FIFO 按装入顺序，命中不改变装入先后；随机使用较少历史状态。</p>\n<h4>写入策略</h4>\n<p><strong>写命中｜直写同时更新下层，回写先改本行并置脏</strong>　直写可经写缓冲隐藏等待。回写在脏行替换时承担下层写入代价，干净行可直接丢弃。</p>\n<p><strong>写缺失｜写分配装入块，不写分配直接写下层</strong>　回写常与写分配搭配，直写常与不写分配搭配，设计上可按题设选择。写分配即使只改一个字节也通常要取得该行其余内容。</p>\n<h4>cache的分类和应用</h4>\n<p><strong>分离指令/数据 Cache 与多级 Cache｜区分局部和全局缺失率</strong>　一级分离 I/D Cache 可支持同拍取指和读数据，后续级可能统一。若 L1 缺失 5%、L2 局部缺失 20%，忽略其他来源时，全局到主存的缺失率是 1%。</p>\n<figure class=\"organization-figure\"><div class=\"scan-diagram\" role=\"region\" aria-label=\"4 路、16 KiB Cache 的地址字段\" tabindex=\"0\"><svg viewBox=\"0 0 720 260\" role=\"img\" aria-label=\"4 路、16 KiB Cache 的地址字段\"><title>4 路、16 KiB Cache 的地址字段</title><text x=\"24\" y=\"23\" text-anchor=\"start\" fill=\"var(--text)\" font-size=\"15\" font-weight=\"700\">物理地址 0x00001234</text><rect x=\"24\" y=\"35\" width=\"400\" height=\"53\" rx=\"6\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"224.0\" y=\"55\" text-anchor=\"middle\" fill=\"var(--text)\" font-size=\"15\" font-weight=\"700\">Tag · 位 31…12</text><text x=\"224.0\" y=\"77\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"15\">0x00001</text><rect x=\"426\" y=\"35\" width=\"132\" height=\"53\" rx=\"6\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"492.0\" y=\"55\" text-anchor=\"middle\" fill=\"var(--text)\" font-size=\"15\" font-weight=\"700\">Index · 位 11…6</text><text x=\"492.0\" y=\"77\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"15\">组 8</text><rect x=\"560\" y=\"35\" width=\"136\" height=\"53\" rx=\"6\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"628.0\" y=\"55\" text-anchor=\"middle\" fill=\"var(--text)\" font-size=\"15\" font-weight=\"700\">Offset · 位 5…0</text><text x=\"628.0\" y=\"77\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"15\">0x34</text><path d=\"M492 89v31H206v15\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M206 135l-5-6m5 6 5-6\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"25\" y=\"121\" text-anchor=\"start\" fill=\"var(--text)\" font-size=\"15\" font-weight=\"700\">第 8 组 · 并行检查四路</text><rect x=\"24\" y=\"143\" width=\"162\" height=\"72\" rx=\"6\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"105\" y=\"163\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">Way 0</text><text x=\"105\" y=\"184\" text-anchor=\"middle\" fill=\"var(--text)\" font-size=\"15\">1 · Tag 3</text><text x=\"105\" y=\"204\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"15\">不匹配</text><rect x=\"194\" y=\"143\" width=\"162\" height=\"72\" rx=\"6\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"275\" y=\"163\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">Way 1</text><text x=\"275\" y=\"184\" text-anchor=\"middle\" fill=\"var(--text)\" font-size=\"15\" font-weight=\"700\">1 · Tag 1</text><text x=\"275\" y=\"204\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"15\">命中</text><rect x=\"364\" y=\"143\" width=\"162\" height=\"72\" rx=\"6\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"445\" y=\"163\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">Way 2</text><text x=\"445\" y=\"184\" text-anchor=\"middle\" fill=\"var(--text)\" font-size=\"15\">0 · 空行</text><text x=\"445\" y=\"204\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"15\">忽略</text><rect x=\"534\" y=\"143\" width=\"162\" height=\"72\" rx=\"6\" fill=\"var(--surface-subtle)\" stroke=\"var(--line)\"/><text x=\"615\" y=\"163\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">Way 3</text><text x=\"615\" y=\"184\" text-anchor=\"middle\" fill=\"var(--text)\" font-size=\"15\">1 · Tag 5</text><text x=\"615\" y=\"204\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"15\">不匹配</text><text x=\"24\" y=\"241\" text-anchor=\"start\" fill=\"var(--text)\" font-size=\"15\">取命中行内偏移 0x34 的数据。Tag 相同但 V=0 的行不参与命中。</text></svg></div><figcaption>4 路、16 KiB Cache 的地址字段</figcaption><p class=\"diagram-scroll-hint\">左右滑动查看完整配图。</p></figure>\n<p>相关考点　<a href=\"./04.html#virtual-memory\">4.8 虚拟存储器</a></p>\n<p><a href=\"https://github.com/Destinnnnn/Note/blob/672b98ae21c5cefc3d6aa463be18c4acdae36801/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86-%E5%9B%BE%E8%B0%B1%E7%89%88/4.7%20%E9%AB%98%E9%80%9F%E7%BC%93%E5%86%B2%E5%AD%98%E5%82%A8%E5%99%A8cache.md\">原笔记 · 4.7 高速缓冲存储器cache</a></p>"
+    },
+    {
+      "summary": "从 VA 分解、页表项和 TLB 查找追踪到物理 Cache，区分两类缺失。",
+      "keyTakeaway": "页号经映射变成物理页框号，页内偏移保持不变。TLB 缺失只表示翻译缓存未命中。",
+      "pitfall": "TLB 缺失可能查到有效页表项，缺页才需要操作系统处理。权限检查也可能导致异常。",
+      "id": "virtual-memory",
+      "title": "4.8 虚拟存储器",
+      "example": "VA=0x12345ABC，页 4 KiB。VPN=0x12345，偏移=0xABC。TLB 命中并给出 PFN=0x345 时，PA=0x345ABC。TLB 未命中但 PTE 有效时仍可得到同一 PA。",
+      "bodyHtml": "<h4>相关概念和基本工作原理</h4>\n<p><strong>虚拟地址空间与物理地址空间解耦｜按页形成映射</strong>　程序在各自虚拟地址空间中运行。操作系统建立映射和访问权限，MMU 负责使用映射完成转换，未驻留页面按规则请求调入。</p>\n<h4>页式虚拟存储器</h4>\n<p><strong>概述｜固定等大页与页框，页大小决定偏移位数</strong>　4 KiB 页对应 12 位偏移。页内偏移在翻译前后相同，可独立用于地址低位计算。</p>\n<p><strong>地址映射和页表｜VPN 查 PTE，取 PFN 并检查存在位与权限</strong>　多级页表把 VPN 分成多级索引，逐级读取下一级页表地址，末级获得 PFN。页表项还可记录访问、脏位和保护状态。</p>\n<p><strong>访问流程｜页在内存则继续，缺页则陷入并按需重启</strong>　查不到驻留映射时，操作系统判定访问是否合法，分配或替换页框，从后备存储加载并更新页表，对可恢复缺页重新执行故障指令。</p>\n<p><strong>使用快表TLB加速地址转换｜按虚页号匹配并缓存物理页号</strong>　TLB 可按组索引，并根据进程标识与 Tag 匹配。快表缺失后查页表，若页表记录有效则回填 TLB 并重试。</p>\n<p><strong>基于TLB、cache的访存流程｜物理 Cache 在得到物理地址后核验 Tag</strong>　对物理索引物理标记模型，先完成地址转换，再用物理地址访问 Cache。某些实现可用页内低位同时查 Cache 组并等待物理 Tag，题目须给出组织模型。</p>\n<figure class=\"organization-figure\"><div class=\"scan-diagram\" role=\"region\" aria-label=\"一次虚拟地址到物理地址的转换\" tabindex=\"0\"><svg viewBox=\"0 0 720 112\" role=\"img\" aria-label=\"一次虚拟地址到物理地址的转换\"><title>一次虚拟地址到物理地址的转换</title><rect x=\"10\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"89\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"89\" dy=\"0\">VA=12345ABCH</tspan></text><text x=\"89\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"89\" dy=\"0\">VPN=12345H，偏移=</tspan><tspan x=\"89\" dy=\"19\">ABCH</tspan></text><path d=\"M172 55h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"190\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"269\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"269\" dy=\"0\">TLB 或页表</tspan></text><text x=\"269\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"269\" dy=\"0\">VPN → PFN=345H</tspan></text><path d=\"M352 55h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"370\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"449\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"449\" dy=\"0\">合成物理地址</tspan></text><text x=\"449\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"449\" dy=\"0\">PFN 左移 12 位加偏</tspan><tspan x=\"449\" dy=\"19\">移</tspan></text><path d=\"M532 55h14m-5-5 5 5-5 5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"550\" y=\"10\" width=\"158\" height=\"92\" rx=\"8\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"629\" y=\"33\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\"><tspan x=\"629\" dy=\"0\">物理 Cache</tspan></text><text x=\"629\" y=\"58\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--text)\"><tspan x=\"629\" dy=\"0\">查 345ABCH 对应组</tspan><tspan x=\"629\" dy=\"19\">与 Tag</tspan></text></svg></div><figcaption>一次虚拟地址到物理地址的转换</figcaption><p class=\"diagram-scroll-hint\">左右滑动查看完整配图。</p></figure>\n<p>相关考点　<a href=\"./04.html#cache\">4.7 Cache 映射</a></p>\n<p><a href=\"https://github.com/Destinnnnn/Note/blob/672b98ae21c5cefc3d6aa463be18c4acdae36801/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BB%84%E6%88%90%E5%8E%9F%E7%90%86-%E5%9B%BE%E8%B0%B1%E7%89%88/4.8%20%E8%99%9A%E6%8B%9F%E5%AD%98%E5%82%A8%E5%99%A8.md\">原笔记 · 4.8 虚拟存储器</a></p>"
+    }
+  ],
+  "mindmap": [
+    {
+      "label": "4.1 存储器概述",
+      "target": "memory-overview",
+      "children": [
+        {
+          "label": "存储器分类",
+          "target": "memory-overview",
+          "children": [
+            {
+              "label": "按位置、材料、存取方式和易失性分类",
+              "target": "memory-overview",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "label": "存储器性能指标和存储系统层次结构",
+          "target": "memory-overview",
+          "children": [
+            {
+              "label": "存储容量与存取速度｜容量＝地址数×单元宽度",
+              "target": "memory-overview",
+              "highlight": true
+            },
+            {
+              "label": "存储系统层次结构｜寄存器→Cache→主存→辅存",
+              "target": "memory-overview"
+            }
+          ]
+        },
+        {
+          "label": "主存的基本结构",
+          "target": "memory-overview",
+          "children": [
+            {
+              "label": "MAR、MDR、存储体和读写控制协作",
+              "target": "memory-overview",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "label": "用于地址译码的译码结构",
+          "target": "memory-overview",
+          "children": [
+            {
+              "label": "单译码直接选一行，双译码分别选行和列",
+              "target": "memory-overview",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "label": "主存中数据的存放",
+          "target": "memory-overview",
+          "children": [
+            {
+              "label": "地址访问模式、大端和小端方式、数据的边界对齐",
+              "target": "memory-overview",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "label": "存储可靠性",
+          "target": "memory-overview",
+          "children": [
+            {
+              "label": "单错海明码｜2ʳ ≥ m+r+1，8 个数据位需 4 个校验位",
+              "target": "memory-overview",
+              "highlight": true
+            },
+            {
+              "label": "综合征定位错误位｜增设总体奇偶位可辅助检测双错",
+              "target": "memory-overview"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "4.2 静态随机存取存储器SRAM",
+      "target": "sram",
+      "children": [
+        {
+          "label": "存储元",
+          "target": "sram",
+          "children": [
+            {
+              "label": "典型 6T 单元｜两个反相器互锁，两只访问晶体管选通",
+              "target": "sram",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "label": "存储元扩展和存储阵列扩展",
+          "target": "sram",
+          "children": [
+            {
+              "label": "存储元扩展和存储阵列扩展｜一行取多个位，多个组扩容量",
+              "target": "sram",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "label": "存储器结构及其芯片实例",
+          "target": "sram",
+          "children": [
+            {
+              "label": "地址译码、片选、读使能、写使能与三态数据输出",
+              "target": "sram",
+              "highlight": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "4.3 动态随机存取存储器DRAM",
+      "target": "dram",
+      "children": [
+        {
+          "label": "存储元及其扩展",
+          "target": "dram",
+          "children": [
+            {
+              "label": "1T1C｜字线开通后电容与位线共享电荷",
+              "target": "dram",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "label": "存储器的动态刷新",
+          "target": "dram",
+          "children": [
+            {
+              "label": "集中刷新、分散刷新、异步刷新｜按行组织刷新请求",
+              "target": "dram",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "label": "存储器芯片实例和DRAM发展",
+          "target": "dram",
+          "children": [
+            {
+              "label": "RAS/CAS 行列复用；SDRAM 同步；DDR 双边沿传输",
+              "target": "dram",
+              "highlight": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "4.4 只读存储器ROM简介",
+      "target": "rom",
+      "children": [
+        {
+          "label": "非易失类型和用途",
+          "target": "rom",
+          "children": [
+            {
+              "label": "掩膜 ROM 制造时确定；PROM 只编程一次",
+              "target": "rom",
+              "highlight": true
+            },
+            {
+              "label": "EPROM 用紫外擦除；EEPROM 支持电擦除；Flash 按块擦除",
+              "target": "rom"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "4.5 主存的扩展及其与CPU的连接",
+      "target": "memory-expansion",
+      "children": [
+        {
+          "label": "位扩展",
+          "target": "memory-expansion",
+          "children": [
+            {
+              "label": "同组芯片共享地址和控制，分别接数据总线的不同位",
+              "target": "memory-expansion",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "label": "字扩展",
+          "target": "memory-expansion",
+          "children": [
+            {
+              "label": "低位送片内地址，高位进译码器选择芯片组",
+              "target": "memory-expansion",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "label": "字位同时扩展",
+          "target": "memory-expansion",
+          "children": [
+            {
+              "label": "先扩位组成一组，再按高位扩字｜32K×16 用 16 片 8K×4",
+              "target": "memory-expansion",
+              "highlight": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "4.6 主存系统的优化",
+      "target": "memory-optimization",
+      "children": [
+        {
+          "label": "双端口存储器",
+          "target": "memory-optimization",
+          "children": [
+            {
+              "label": "两套访问端口允许独立发请求，同地址写冲突要仲裁",
+              "target": "memory-optimization",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "label": "单体多字存储器",
+          "target": "memory-optimization",
+          "children": [
+            {
+              "label": "一次读出同一存储字组的多字，适合对齐的成组访问",
+              "target": "memory-optimization",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "label": "多体交叉存储器",
+          "target": "memory-optimization",
+          "children": [
+            {
+              "label": "高位多体交叉｜高位定体，连续地址多留在同一体",
+              "target": "memory-optimization",
+              "highlight": true
+            },
+            {
+              "label": "低位多体交叉｜低位定体，高位定体内地址",
+              "target": "memory-optimization"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "4.7 高速缓冲存储器cache",
+      "target": "cache",
+      "children": [
+        {
+          "label": "cache的相关基本概念",
+          "target": "cache",
+          "children": [
+            {
+              "label": "程序局部性｜循环复用是时间局部性，顺序扫数组是空间局部性",
+              "target": "cache",
+              "highlight": true
+            },
+            {
+              "label": "cache 性能评价｜命中率、缺失率和平均访问时间",
+              "target": "cache"
+            }
+          ]
+        },
+        {
+          "label": "cache的读、写流程",
+          "target": "cache",
+          "children": [
+            {
+              "label": "读流程｜定位组、检查有效位与 Tag、按块内偏移取数据",
+              "target": "cache",
+              "highlight": true
+            },
+            {
+              "label": "写流程｜查找命中行再应用写策略｜缺失是否装块另定",
+              "target": "cache"
+            }
+          ]
+        },
+        {
+          "label": "地址映射",
+          "target": "cache",
+          "children": [
+            {
+              "label": "直接映射｜每块只对应一行，行号＝块号 mod 行数",
+              "target": "cache",
+              "highlight": true
+            },
+            {
+              "label": "全相联映射｜块可进入任何一行，比对所有有效 Tag",
+              "target": "cache",
+              "highlight": true
+            },
+            {
+              "label": "组相联映射｜32 位地址、16 KiB Cache、4 路、64 B 块 → 64 组 → Tag 20 / Index 6 / Offset 6 位",
+              "target": "cache",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "label": "替换算法",
+          "target": "cache",
+          "children": [
+            {
+              "label": "LRU、FIFO、随机｜优先使用无效行，再按策略选牺牲行",
+              "target": "cache",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "label": "写入策略",
+          "target": "cache",
+          "children": [
+            {
+              "label": "写命中｜直写同时更新下层，回写先改本行并置脏",
+              "target": "cache",
+              "highlight": true
+            },
+            {
+              "label": "写缺失｜写分配装入块，不写分配直接写下层",
+              "target": "cache"
+            }
+          ]
+        },
+        {
+          "label": "cache的分类和应用",
+          "target": "cache",
+          "children": [
+            {
+              "label": "分离指令/数据 Cache 与多级 Cache｜区分局部和全局缺失率",
+              "target": "cache",
+              "highlight": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "4.8 虚拟存储器",
+      "target": "virtual-memory",
+      "children": [
+        {
+          "label": "相关概念和基本工作原理",
+          "target": "virtual-memory",
+          "children": [
+            {
+              "label": "虚拟地址空间与物理地址空间解耦｜按页形成映射",
+              "target": "virtual-memory",
+              "highlight": true
+            }
+          ]
+        },
+        {
+          "label": "页式虚拟存储器",
+          "target": "virtual-memory",
+          "children": [
+            {
+              "label": "概述｜固定等大页与页框，页大小决定偏移位数",
+              "target": "virtual-memory",
+              "highlight": true
+            },
+            {
+              "label": "地址映射和页表｜VPN 查 PTE，取 PFN 并检查存在位与权限",
+              "target": "virtual-memory"
+            },
+            {
+              "label": "访问流程｜页在内存则继续，缺页则陷入并按需重启",
+              "target": "virtual-memory"
+            },
+            {
+              "label": "使用快表TLB加速地址转换｜按虚页号匹配并缓存物理页号",
+              "target": "virtual-memory"
+            },
+            {
+              "label": "基于TLB、cache的访存流程｜物理 Cache 在得到物理地址后核验 Tag",
+              "target": "virtual-memory"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "type": "co-cache",
+      "sectionId": "cache"
+    },
+    {
+      "type": "co-tlb",
+      "sectionId": "virtual-memory"
+    }
+  ]
+}

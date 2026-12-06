@@ -1,0 +1,774 @@
+[
+  {
+    "id": "co-07-01",
+    "number": 1,
+    "conceptId": "bus-overview",
+    "group": "7.1 总线概述",
+    "stem": "一条 32 位总线每笔传一个字，总线周期等于 4 个时钟周期，时钟 80 MHz。忽略额外开销的带宽是？",
+    "explanationSupplement": "每笔 4 B，事务率 80÷4=20 M/s，故 80 MB/s。320 MB/s 假定每个时钟都传一个字。",
+    "type": "single",
+    "options": {
+      "A": "320 MB/s",
+      "B": "80 MB/s",
+      "C": "20 MB/s",
+      "D": "640 MB/s"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "year": 2009,
+      "number": 20,
+      "url": "https://csgraduates.com/study_methods/408quiz/2009/#20"
+    }
+  },
+  {
+    "id": "co-07-02",
+    "number": 2,
+    "conceptId": "bus-transactions",
+    "group": "7.2 总线传输的相关基本原理",
+    "stem": "链式查询仲裁中，最靠近授权源的有效请求者截获授权。哪项成立？",
+    "explanationSupplement": "授权沿固定次序传递，因此距离会形成静态优先级，低优先级可能长期等待。",
+    "type": "single",
+    "options": {
+      "A": "请求者永远公平轮换",
+      "B": "每个设备必须各有独立授权线",
+      "C": "总线时钟频率决定谁得授权",
+      "D": "物理位置影响优先级"
+    },
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "co-07-03",
+    "number": 3,
+    "conceptId": "bus-transfer",
+    "group": "7.3 总线上信息的传送方式",
+    "stem": "复用总线宽 32 位、50 MHz，可突发，每个地址或数据各占一拍。传输 3 个连续数据字至少多少时间？",
+    "explanationSupplement": "一个地址加三个数据共 4 拍，每拍 20 ns。60 ns 漏算地址，120 ns 等价于每字重发地址。",
+    "type": "single",
+    "options": {
+      "A": "80 ns",
+      "B": "60 ns",
+      "C": "120 ns",
+      "D": "40 ns"
+    },
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "year": 2012,
+      "number": 19,
+      "url": "https://csgraduates.com/study_methods/408quiz/2012/#19"
+    }
+  },
+  {
+    "id": "co-07-04",
+    "number": 4,
+    "conceptId": "system-buses",
+    "group": "7.4 系统总线的结构",
+    "stem": "拆成 CPU–主存高速总线与低速 I/O 总线后，低速设备向主存持续写入首先需要穿过什么？",
+    "explanationSupplement": "跨总线设备流量依赖桥接，不要求 CPU 通过 ALU 搬运，DMA 可作为主设备。",
+    "type": "single",
+    "options": {
+      "A": "CPU 内部 ALU",
+      "B": "每一次都由程序主动写内存",
+      "C": "跨高速与低速总线的桥接路径",
+      "D": "控制存储器"
+    },
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "co-07-05",
+    "number": 5,
+    "conceptId": "common-buses",
+    "group": "7.5 常用总线",
+    "stem": "对 USB 的典型拓扑和连接，哪项准确？",
+    "explanationSupplement": "USB 由主机、Hub 和端设备组成分层互连，支持协议约定的热插拔，不是并联地址线模型。",
+    "type": "single",
+    "options": {
+      "A": "所有 USB 设备并挂在一组地址线上",
+      "B": "可经 Hub 扩展，通常由主机安排通信",
+      "C": "一定要在停机后才可插拔",
+      "D": "它是并行处理器存储器总线"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "year": 2012,
+      "number": 20,
+      "url": "https://csgraduates.com/study_methods/408quiz/2012/#20"
+    }
+  },
+  {
+    "id": "co-07-06",
+    "number": 6,
+    "conceptId": "bus-transactions",
+    "group": "7.2 总线传输的相关基本原理",
+    "stem": "在四相异步握手中，发起者先拉高 REQ，接收者已拉高 ACK。正常下一步是？",
+    "explanationSupplement": "四相顺序是 REQ↑、ACK↑、REQ↓、ACK↓，先完成当前事务的去使能。",
+    "type": "single",
+    "options": {
+      "A": "发起者撤去 REQ",
+      "B": "接收者再拉高一次 ACK",
+      "C": "发起者立即将 REQ 再置 1 传下一笔",
+      "D": "时钟边沿先撤 ACK 再撤 REQ"
+    },
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "co-07-07",
+    "number": 7,
+    "conceptId": "bus-transactions",
+    "group": "7.2 总线传输的相关基本原理",
+    "stem": "同一公共时钟下，从设备用 READY 插入一个等待拍。该定时依然依靠什么？",
+    "explanationSupplement": "半同步仍按公共时钟前进，只允许待应答前延长事务。仲裁策略与采样方式无关。",
+    "type": "single",
+    "options": {
+      "A": "无公共时钟的四相握手",
+      "B": "固定物理优先级",
+      "C": "每拍同时重复地址与数据",
+      "D": "共用时钟边沿"
+    },
+    "answer": [
+      "D"
+    ]
+  },
+  {
+    "id": "co-07-08",
+    "number": 8,
+    "conceptId": "bus-transfer",
+    "group": "7.3 总线上信息的传送方式",
+    "stem": "UART 使用 8N1，线路速率 20 kbit/s。无帧间空闲时有效数据率多少？",
+    "explanationSupplement": "10 位帧含 8 数据位，效率 80%，即 16 kbit/s。20 kbit/s 含起始和停止位。",
+    "type": "single",
+    "options": {
+      "A": "20 kbit/s",
+      "B": "18 kbit/s",
+      "C": "16 kbit/s",
+      "D": "2 kbit/s"
+    },
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "co-07-09",
+    "number": 9,
+    "conceptId": "bus-overview",
+    "group": "7.1 总线概述",
+    "stem": "规格给出 800 MT/s，宽度 64 位，忽略协议开销。单向峰值带宽是？",
+    "explanationSupplement": "每次 8 B，乘 800×10⁶。12.8 重复计算了倍率，51.2 是换成 Gbit/s 的结果。",
+    "type": "single",
+    "options": {
+      "A": "6.4 GB/s",
+      "B": "3.2 GB/s",
+      "C": "12.8 GB/s",
+      "D": "51.2 GB/s"
+    },
+    "answer": [
+      "A"
+    ]
+  },
+  {
+    "id": "co-07-10",
+    "number": 10,
+    "conceptId": "common-buses",
+    "group": "7.5 常用总线",
+    "stem": "四条全双工串行 lane，每条每方向 2 GB/s。单方向总净速率为？",
+    "explanationSupplement": "四条同向各 2 GB/s 共 8。全双工两个方向的合计不能作单向值。",
+    "type": "single",
+    "options": {
+      "A": "16 GB/s",
+      "B": "2 GB/s",
+      "C": "8 GB/s",
+      "D": "4 GB/s"
+    },
+    "answer": [
+      "C"
+    ]
+  },
+  {
+    "id": "co-07-11",
+    "number": 11,
+    "conceptId": "system-buses",
+    "group": "7.4 系统总线的结构",
+    "stem": "PCIe x8 的「x8」在物理层代表什么？",
+    "explanationSupplement": "链路宽度按串行通道数说明，多个通道不改变每条 lane 的串行属性。",
+    "type": "single",
+    "options": {
+      "A": "8 位共用并行数据总线",
+      "B": "聚合 8 条串行 lane",
+      "C": "每个 lane 同拍传 8 个地址",
+      "D": "必须有 8 个可访问端设备"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "year": 2017,
+      "number": 20,
+      "url": "https://csgraduates.com/study_methods/408quiz/2017/#20"
+    }
+  },
+  {
+    "id": "co-07-12",
+    "number": 12,
+    "conceptId": "bus-transfer",
+    "group": "7.3 总线上信息的传送方式",
+    "stem": "无突发的总线读取 32 B，宽 64 位，每次地址 2 ns、主存准备 5 ns、数据 2 ns，三段都不重叠。总耗时？",
+    "explanationSupplement": "64 位为 8 B，要 4 笔独立事务。每笔 2+5+2=9 ns，合计 36 ns。只计算一次地址与等待隐含了突发。",
+    "type": "single",
+    "options": {
+      "A": "30 ns",
+      "B": "9 ns",
+      "C": "26 ns",
+      "D": "36 ns"
+    },
+    "answer": [
+      "D"
+    ],
+    "source": {
+      "year": 2023,
+      "number": 20,
+      "url": "https://csgraduates.com/study_methods/408quiz/2023/#20"
+    }
+  },
+  {
+    "id": "co-07-13",
+    "number": 13,
+    "conceptId": "bus-transfer",
+    "group": "7.3 总线上信息的传送方式",
+    "stem": "同步复用总线 125 MHz，每拍传输 8 B，地址和数据均占 1 拍。每次事务开始时另外等待 2 拍；连续读 64 B。",
+    "explanationSupplement": "时钟周期 8 ns。突发一次：1 地址+2 等待+8 数据=11 拍，88 ns，64 B/88 ns≈727.3 MB/s。独立事务 8×(1+2+1)=32 拍、256 ns、250 MB/s。",
+    "type": "case",
+    "prompts": [
+      "可突发时求耗时与带宽。",
+      "若每个数据拍都必须重新启动独立事务，再求耗时与带宽。"
+    ],
+    "source": {
+      "year": 2012,
+      "number": 19,
+      "url": "https://csgraduates.com/study_methods/408quiz/2012/#19"
+    }
+  },
+  {
+    "id": "co-bank-2009-20",
+    "type": "single",
+    "conceptId": "bus-overview",
+    "group": "7.1 总线概述",
+    "source": {
+      "year": 2009,
+      "number": 20,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 4
+    },
+    "stem": "总线时钟 10 MHz，每两个时钟构成一次 4 B 的传送。带宽是多少？",
+    "options": {
+      "A": "10 MB/s",
+      "B": "20 MB/s",
+      "C": "40 MB/s",
+      "D": "80 MB/s"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "一秒有 5×10⁶ 笔传送，每笔 4 B，因此是 20×10⁶ B/s。",
+    "number": 14
+  },
+  {
+    "id": "co-bank-2010-20",
+    "type": "single",
+    "conceptId": "common-buses",
+    "group": "7.5 常用总线",
+    "source": {
+      "year": 2010,
+      "number": 20,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 4
+    },
+    "stem": "以下每组仅选一组，其四项全部是互连标准。",
+    "options": {
+      "A": "PCI、CRT、USB、EISA",
+      "B": "ISA、CPI、VESA、EISA",
+      "C": "ISA、SCSI、RAM、MIPS",
+      "D": "ISA、EISA、PCI、PCIe"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "CRT 是显示技术，CPI 和 MIPS 衡量处理器性能，RAM 是存储器类别。最后一组都指硬件接口或总线标准。",
+    "number": 15
+  },
+  {
+    "id": "co-bank-2011-20",
+    "type": "single",
+    "conceptId": "bus-overview",
+    "group": "7.1 总线概述",
+    "source": {
+      "year": 2011,
+      "number": 20,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "系统总线的数据线可以承载指令字、操作数和中断类型号。哪一类信号按总线协议应走控制线？",
+    "options": {
+      "A": "指令字",
+      "B": "操作数",
+      "C": "握手应答",
+      "D": "中断类型号"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "握手是控制信号，用来推进总线事务。中断类型号可以作为一个数值在数据线上传送。",
+    "number": 16
+  },
+  {
+    "id": "co-bank-2012-19",
+    "type": "single",
+    "conceptId": "bus-transfer",
+    "group": "7.3 总线上信息的传送方式",
+    "source": {
+      "year": 2012,
+      "number": 19,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "32 位同步总线的时钟为 100 MHz，地址和数据复用引脚，每地址或每数据拍都占一拍。一次突发写 128 位要多长？",
+    "options": {
+      "A": "20 ns",
+      "B": "40 ns",
+      "C": "50 ns",
+      "D": "80 ns"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "一个地址拍加四个数据拍，每拍 10 ns。突发后续数据无需重新发地址。",
+    "number": 17
+  },
+  {
+    "id": "co-bank-2012-20",
+    "type": "single",
+    "conceptId": "common-buses",
+    "group": "7.5 常用总线",
+    "source": {
+      "year": 2012,
+      "number": 20,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 4
+    },
+    "stem": "以下关于 USB 的说法，选出错误的一项。",
+    "options": {
+      "A": "可支持即插即用与热插拔",
+      "B": "可经 Hub 扩展到多个设备",
+      "C": "可连接多种外设",
+      "D": "按一组两位并行数据线发送"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "USB 使用串行协议；一对差分线共同传送一个差分信号，不是两条并行数据位。",
+    "number": 18
+  },
+  {
+    "id": "co-bank-2012-21",
+    "type": "single",
+    "conceptId": "bus-overview",
+    "group": "7.1 总线概述",
+    "source": {
+      "year": 2012,
+      "number": 21,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 4
+    },
+    "stem": "哪几项可作为字在 I/O 总线的数据线上传送？①接口命令字；②接口状态字；③中断类型号。",
+    "options": {
+      "A": "①②",
+      "B": "①③",
+      "C": "②③",
+      "D": "①②③"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "三项都是编码后传送的数值。命令字和状态字不能与独立的读写、握手控制信号混为一谈。",
+    "number": 19
+  },
+  {
+    "id": "co-bank-2013-19",
+    "type": "single",
+    "conceptId": "common-buses",
+    "group": "7.5 常用总线",
+    "source": {
+      "year": 2013,
+      "number": 19,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 4
+    },
+    "stem": "在传统教材的接口分类中，哪一项常用于连接外部设备和主机控制器？",
+    "options": {
+      "A": "PCI",
+      "B": "USB",
+      "C": "AGP",
+      "D": "PCIe"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "USB 是常见外设接口。其他三项在本题分类中指主机内部扩展互连。",
+    "number": 20
+  },
+  {
+    "id": "co-bank-2013-43",
+    "type": "case",
+    "conceptId": "bus-transfer",
+    "group": "7.3 总线上信息的传送方式",
+    "source": {
+      "year": 2013,
+      "number": 43,
+      "paperPage": 10,
+      "answerPage": 9
+    },
+    "stem": "32 位系统，CPU 800 MHz，命中条件下 CPI=4，Cache 块 32 B。8 体交叉主存，每体字宽 32 bit、周期 40 ns。总线 32 bit、200 MHz，每拍送一个地址或一字。突发先送首地址和命令，备数可以在各体交错，后续送满 32 B。",
+    "prompts": [
+      "求 CPU 和总线的周期、总线峰值带宽。",
+      "填充一个 Cache 行需几笔突发读？一笔总时延多少？",
+      "若程序有 100 条指令，每条 1.2 次访存，缺失率 5%，忽略替换开销，算执行时间。"
+    ],
+    "explanationSupplement": "CPU 和总线周期分别 1.25 ns、5 ns，数据相位一拍 4 B，峰值 800 MB/s。\n行和突发长度相同，因此一笔。首地址用 5 ns，最晚一体备好数据需 40+7×5=75 ns，最后一字再传 5 ns，共 85 ns。\n基本时间 100×4×1.25=500 ns。120 次访存缺失 6 次，另花 6×85=510 ns，合计 1010 ns。",
+    "number": 21
+  },
+  {
+    "id": "co-bank-2014-19",
+    "type": "single",
+    "conceptId": "bus-overview",
+    "group": "7.1 总线概述",
+    "source": {
+      "year": 2014,
+      "number": 19,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "32 根地址/数据复用线，66 MHz，在每个时钟的两个边沿各传一次。数据相位的峰值带宽是多少？",
+    "options": {
+      "A": "132 MB/s",
+      "B": "264 MB/s",
+      "C": "528 MB/s",
+      "D": "1056 MB/s"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "每秒 132×10⁶ 次传送，每次 4 B。复用地址阶段会降低实际吞吐，这里只求峰值。",
+    "number": 22
+  },
+  {
+    "id": "co-bank-2014-20",
+    "type": "single",
+    "conceptId": "bus-transfer",
+    "group": "7.3 总线上信息的传送方式",
+    "source": {
+      "year": 2014,
+      "number": 20,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "发起者只给出连续区域的首地址，随后一个事务内交换多个数据字。这种传送是什么？",
+    "options": {
+      "A": "并行传送",
+      "B": "串行传送",
+      "C": "突发传送",
+      "D": "同步传送"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "突发在多个数据拍之间复用首地址计算。同步、串行和并行描述的是其它维度。",
+    "number": 23
+  },
+  {
+    "id": "co-bank-2015-19",
+    "type": "single",
+    "conceptId": "bus-transactions",
+    "group": "7.2 总线传输的相关基本原理",
+    "source": {
+      "year": 2015,
+      "number": 19,
+      "paperPage": 3,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "以下关于总线定时的哪项叙述错误？",
+    "options": {
+      "A": "四相全握手引入的步骤较多",
+      "B": "非互锁异步方式更依赖相对时延",
+      "C": "同步总线的各设备可各用独立时钟作为采样基准",
+      "D": "半同步握手仍由共同的时钟采样"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "同步定时依靠共同采样节奏。半同步允许等待应答但仍按共有时钟推进。",
+    "number": 24
+  },
+  {
+    "id": "co-bank-2016-21",
+    "type": "single",
+    "conceptId": "bus-transfer",
+    "group": "7.3 总线上信息的传送方式",
+    "source": {
+      "year": 2016,
+      "number": 21,
+      "paperPage": 5,
+      "answerPage": 1,
+      "referenceAnswer": "A",
+      "explanationPage": 4
+    },
+    "stem": "审查总线设计的四种断言，选出错误项。",
+    "options": {
+      "A": "并行方式一定比串行方式快",
+      "B": "时分复用可以省引脚",
+      "C": "突发可摊薄每字的地址开销",
+      "D": "分离事务可在等待响应时让别的请求利用总线"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "速率还和每线速率、采样、协议开销有关。并行线间偏斜会限制频率，因此不存在第一种普遍排序。",
+    "number": 25
+  },
+  {
+    "id": "co-bank-2017-20",
+    "type": "single",
+    "conceptId": "system-buses",
+    "group": "7.4 系统总线的结构",
+    "source": {
+      "year": 2017,
+      "number": 20,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 4
+    },
+    "stem": "在多层总线平台中，哪一叙述不正确？",
+    "options": {
+      "A": "靠近 CPU 的主干通常要求更高带宽",
+      "B": "存储器互连可支持突发",
+      "C": "不同总线域通过桥接交换数据",
+      "D": "PCIe x16 以传统并行总线方式发送一个字"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "PCIe x16 是 16 条串行 lane 的聚合。并行聚合通道并不等价于共享时钟下的传统多位总线。",
+    "number": 26
+  },
+  {
+    "id": "co-bank-2018-21",
+    "type": "single",
+    "conceptId": "bus-overview",
+    "group": "7.1 总线概述",
+    "source": {
+      "year": 2018,
+      "number": 21,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 4
+    },
+    "stem": "同步总线中哪些手段可提高数据传输率？①加宽；②提高频率；③支持突发；④地址与数据复用同一组引脚。",
+    "options": {
+      "A": "①②",
+      "B": "①②③",
+      "C": "③④",
+      "D": "①②③④"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "前三种分别增加载荷、节拍频率、或减小地址开销。复用主要省引脚，仍要占用额外相位。",
+    "number": 27
+  },
+  {
+    "id": "co-bank-2019-19",
+    "type": "single",
+    "conceptId": "bus-overview",
+    "group": "7.1 总线概述",
+    "source": {
+      "year": 2019,
+      "number": 19,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 4
+    },
+    "stem": "三通道存储器每通道 64 bit，DDR3-1333 中 1333 表示 MT/s。三个通道合计峰值带宽约是多少？",
+    "options": {
+      "A": "10.66 GB/s",
+      "B": "32 GB/s",
+      "C": "64 GB/s",
+      "D": "96 GB/s"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "每次每通道传 8 B，合计 3×8×1333×10⁶ B/s。MT/s 已经计入 DDR 的两次传送。",
+    "number": 28
+  },
+  {
+    "id": "co-bank-2020-19",
+    "type": "single",
+    "conceptId": "common-buses",
+    "group": "7.5 常用总线",
+    "source": {
+      "year": 2020,
+      "number": 19,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "QPI 时钟 2.4 GHz，每个周期传两次，每次每方向有效载荷 16 bit。双向均满速时，合计有效带宽是多少？",
+    "options": {
+      "A": "4.8 GB/s",
+      "B": "9.6 GB/s",
+      "C": "19.2 GB/s",
+      "D": "38.4 GB/s"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "每次每向 2 B，每秒 4.8×10⁹ 次，再乘两个方向，得 19.2×10⁹ B/s。",
+    "number": 29
+  },
+  {
+    "id": "co-bank-2021-19",
+    "type": "single",
+    "conceptId": "bus-transactions",
+    "group": "7.2 总线传输的相关基本原理",
+    "source": {
+      "year": 2021,
+      "number": 19,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "C",
+      "explanationPage": 4
+    },
+    "stem": "关于常见总线，哪种说法不成立？",
+    "options": {
+      "A": "总线承担两部件间信息交换",
+      "B": "时钟频率与传送率可能不同",
+      "C": "异步握手一次只允许交换 1 bit",
+      "D": "突发事务可以连续送多个数据字"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "握手只规定完成一次交换的时刻。并行数据通路的一次交换可以是整个字。",
+    "number": 30
+  },
+  {
+    "id": "co-bank-2023-20",
+    "type": "single",
+    "conceptId": "bus-transfer",
+    "group": "7.3 总线上信息的传送方式",
+    "source": {
+      "year": 2023,
+      "number": 20,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "D",
+      "explanationPage": 4
+    },
+    "stem": "读 32 B 主存块。64 位总线、1 GHz，每次独立读发送地址和数据各用一拍，主存准备数据 6 ns。无突发、各拍不重叠。总耗时？",
+    "options": {
+      "A": "8 ns",
+      "B": "11 ns",
+      "C": "26 ns",
+      "D": "32 ns"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "每笔最多 8 B，含 1 ns 地址、6 ns 等待和 1 ns 数据。总共四笔，每笔都要发地址。",
+    "number": 31
+  },
+  {
+    "id": "co-bank-2024-20",
+    "type": "single",
+    "conceptId": "bus-overview",
+    "group": "7.1 总线概述",
+    "source": {
+      "year": 2024,
+      "number": 20,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "B",
+      "explanationPage": 4
+    },
+    "stem": "64 位总线 420 MHz，每拍送两次数据。突发事务第 1 拍送命令和地址、第 4～7 拍送 8 份数据。仅按数据相位求最大传输率。",
+    "options": {
+      "A": "3.84 GB/s",
+      "B": "6.72 GB/s",
+      "C": "30.72 GB/s",
+      "D": "53.76 GB/s"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "数据相位每拍发 16 B，乘 420×10⁶ 拍/s 得 6.72 GB/s。计算完整事务平均带宽还要计前 3 拍。",
+    "number": 32
+  },
+  {
+    "id": "co-bank-2025-20",
+    "type": "single",
+    "conceptId": "bus-overview",
+    "group": "7.1 总线概述",
+    "source": {
+      "year": 2025,
+      "number": 20,
+      "paperPage": 4,
+      "answerPage": 1,
+      "referenceAnswer": "A"
+    },
+    "stem": "64 位同步总线标称有效传送率 1333 MT/s，物理时钟的一拍可以做四次传送。其额定带宽约是多少？",
+    "options": {
+      "A": "10.66 GB/s",
+      "B": "42.66 GB/s",
+      "C": "85.31 GB/s",
+      "D": "341.25 GB/s"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "1333 MT/s 已包含一拍四传的倍率。乘以每次 8 B 得约 10.664 GB/s。把 1333 再乘四会重复计数。",
+    "number": 33
+  }
+]
