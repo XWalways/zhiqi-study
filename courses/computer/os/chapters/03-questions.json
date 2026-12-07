@@ -1,0 +1,3972 @@
+[
+  {
+    "id": "os-year-2009-26",
+    "number": 1,
+    "conceptId": "memory-allocation",
+    "group": "年度题",
+    "type": "single",
+    "stem": "连续分区分配后，系统主要依靠哪项检查阻止一个作业访问其分区边界之外的物理地址？",
+    "options": {
+      "A": "界限地址校验",
+      "B": "代码段保护",
+      "C": "为数据单独授权",
+      "D": "栈访问检查"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "比较地址与区间上下界，或把偏移与分区长度比较。分区保护覆盖分区内的各种内容。",
+    "source": {
+      "basis": "2009 年卷 · 第 26 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2009/#26",
+      "references": [
+        {
+          "ref": "year-2009/26",
+          "label": "2009 年卷 · 第 26 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2009/#26"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2009-27",
+    "number": 2,
+    "conceptId": "segmentation",
+    "group": "年度题",
+    "type": "single",
+    "stem": "采用字节编址的分段系统给逻辑地址 32 位，其中段号 8 位。单个段理论上最多包含多少字节？",
+    "options": {
+      "A": "2⁸",
+      "B": "2¹⁶",
+      "C": "2²⁴",
+      "D": "2³²"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "低 24 位用于段内偏移，能表示从 0 至 2²⁴−1 共 2²⁴ 个字节位置。",
+    "source": {
+      "basis": "2009 年卷 · 第 27 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2009/#27",
+      "references": [
+        {
+          "ref": "year-2009/27",
+          "label": "2009 年卷 · 第 27 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2009/#27"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2009-46",
+    "number": 3,
+    "conceptId": "virtual-memory",
+    "group": "年度题",
+    "type": "case",
+    "stem": "页面为 4 KiB，访存 100 ns，查询 TLB 10 ns，TLB 起初无项。TLB 未命中再查询内存页表；页表有效位为 0 会引发缺页。处理缺页耗时 10⁸ ns，已经计入页表及 TLB 的更新，处理后重试原指令。仅分配两个页框、局部 LRU。",
+    "prompts": [
+      "顺序访问 2362H、1565H、25A5H，逐次求访存用时。",
+      "写出第二次访问的物理地址与被换出的页。"
+    ],
+    "explanationSupplement": "4 KiB 留出低 12 位作为页内偏移。首个地址属于页 2，查快表、查页表、读实际数据，耗时 210 ns。第二个属于页 1，先用 110 ns 发现缺页；最近用过页 2，淘汰页 0 并使用其页框 101H。缺页处理后重试，快表命中且读内存另用 110 ns，合计 100000220 ns。拼合 101H 与 565H 得 101565H。最后返回页 2，仍命中，耗时 110 ns。",
+    "material": {
+      "headers": [
+        "页号",
+        "页框",
+        "存在位"
+      ],
+      "rows": [
+        [
+          "0",
+          "101H",
+          "1"
+        ],
+        [
+          "1",
+          "—",
+          "0"
+        ],
+        [
+          "2",
+          "254H",
+          "1"
+        ]
+      ]
+    },
+    "source": {
+      "basis": "2009 年卷 · 第 46 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2009/#46",
+      "references": [
+        {
+          "ref": "year-2009/46",
+          "label": "2009 年卷 · 第 46 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2009/#46"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2010-28",
+    "number": 4,
+    "conceptId": "memory-allocation",
+    "group": "年度题",
+    "type": "single",
+    "stem": "从一块 55 MiB 空闲区开始按低地址端切出分区。最佳适应下依次申请 15、申请 30、释放最初的 15、申请 8、申请 6 MiB。最大剩余空闲区有多大？",
+    "options": {
+      "A": "7 MiB",
+      "B": "9 MiB",
+      "C": "10 MiB",
+      "D": "15 MiB"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "释放后两个洞分别是 15 和 10，隔着 30 MiB 的占用区。8 从 10 切走，留下 2；6 从 15 切走，留下 9。",
+    "source": {
+      "basis": "2010 年卷 · 第 28 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2010/#28",
+      "references": [
+        {
+          "ref": "year-2010/28",
+          "label": "2010 年卷 · 第 28 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2010/#28"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2010-29",
+    "number": 5,
+    "conceptId": "paging",
+    "group": "年度题",
+    "type": "single",
+    "stem": "按字节编址，每页 2¹⁰ B、页表项 2 B，每张二级页表恰用一个页框。虚空间包含 2¹⁶ 页。一级目录至少需要多少条目？",
+    "options": {
+      "A": "64",
+      "B": "128",
+      "C": "256",
+      "D": "512"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "二级表有 1024÷2=512 项，一项映射一个虚页，因此 2¹⁶÷512=128 张二级表，对应 128 个一级条目。",
+    "source": {
+      "basis": "2010 年卷 · 第 29 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2010/#29",
+      "references": [
+        {
+          "ref": "year-2010/29",
+          "label": "2010 年卷 · 第 29 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2010/#29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2010-46",
+    "number": 6,
+    "conceptId": "page-replacement",
+    "group": "年度题",
+    "type": "case",
+    "stem": "虚拟、物理空间各 64 KiB，页为 1 KiB，进程至多占 6 页，局部分配固定的 4 个页框。进程下一次读取 17CAH。Clock 扫描从页框 2 开始，顺序为 2→9→7→4→2。",
+    "prompts": [
+      "分离本次访问的虚页号与偏移。",
+      "分别用 FIFO 和 Clock 计算置换页及最终物理地址。"
+    ],
+    "explanationSupplement": "17CAH 除以 400H 的商为 5，余数 3CAH，虚页 5 还未驻留。FIFO 找最早装入的页 0，使用页框 7，地址为 7×400H+3CAH=1FCAH。Clock 的四个访问位均为 1，首圈全部清零；再次到达页框 2，淘汰页 2，地址为 2×400H+3CAH=0BCAH。",
+    "material": {
+      "headers": [
+        "虚页号",
+        "页框号",
+        "装入时刻",
+        "访问位"
+      ],
+      "rows": [
+        [
+          "0",
+          "7",
+          "130",
+          "1"
+        ],
+        [
+          "1",
+          "4",
+          "230",
+          "1"
+        ],
+        [
+          "2",
+          "2",
+          "200",
+          "1"
+        ],
+        [
+          "3",
+          "9",
+          "260",
+          "1"
+        ]
+      ]
+    },
+    "source": {
+      "basis": "2010 年卷 · 第 46 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2010/#46",
+      "references": [
+        {
+          "ref": "year-2010/46",
+          "label": "2010 年卷 · 第 46 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2010/#46"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2011-28",
+    "number": 7,
+    "conceptId": "virtual-memory",
+    "group": "年度题",
+    "type": "single",
+    "stem": "某合法虚页访问触发缺页，需要操作系统恢复映射。下列哪些动作可能发生？Ⅰ 更新 PTE；Ⅱ 读取磁盘；Ⅲ 分配页框。",
+    "options": {
+      "A": "只有Ⅰ、Ⅱ",
+      "B": "只有Ⅱ",
+      "C": "只有Ⅲ",
+      "D": "Ⅰ、Ⅱ、Ⅲ均可能"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "典型路径需取得页框，按需要从后备存储读取目标页，再把页表置为有效。按需清零的页面可能无需读盘，但题目问可能。",
+    "source": {
+      "basis": "2011 年卷 · 第 28 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2011/#28",
+      "references": [
+        {
+          "ref": "year-2011/28",
+          "label": "2011 年卷 · 第 28 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2011/#28"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2011-29",
+    "number": 8,
+    "conceptId": "frame-allocation",
+    "group": "年度题",
+    "type": "single",
+    "stem": "系统频繁缺页而没有足够时间执行用户任务。哪些调整能从根本上减轻题设的抖动？Ⅰ 减少同时驻留的进程；Ⅱ 加大磁盘交换区；Ⅲ 提高用户进程优先级。",
+    "options": {
+      "A": "只有Ⅰ",
+      "B": "只有Ⅱ",
+      "C": "只有Ⅲ",
+      "D": "Ⅰ和Ⅱ"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "抖动源于活跃工作集超过可提供页框。减少活跃进程可释放页框；扩大交换空间没有增加物理页框，也不会消除频繁置换。",
+    "source": {
+      "basis": "2011 年卷 · 第 29 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2011/#29",
+      "references": [
+        {
+          "ref": "year-2011/29",
+          "label": "2011 年卷 · 第 29 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2011/#29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2012-25",
+    "number": 9,
+    "conceptId": "virtual-memory",
+    "group": "年度题",
+    "type": "single",
+    "stem": "题设采用教科书的请求分页、请求分段等虚存模型。哪项成立？",
+    "options": {
+      "A": "虚存仅使用连续分配",
+      "B": "虚存以离散分配作为基础",
+      "C": "虚拟容量只由后备存储大小决定",
+      "D": "虚拟容量只由物理内存大小决定"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "只把运行所需的部分页或段置于内存，不同页或段可以分散放置。可表达地址范围还受地址位宽约束。",
+    "source": {
+      "basis": "2012 年卷 · 第 25 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2012/#25",
+      "references": [
+        {
+          "ref": "year-2012/25",
+          "label": "2012 年卷 · 第 25 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2012/#25"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2012-45",
+    "number": 10,
+    "conceptId": "frame-allocation",
+    "group": "年度题",
+    "type": "case",
+    "stem": "每 5 个时间单位，系统从驻留集中收回在本轮未访问的页框，排到空闲链表末端，旧内容保留到再次分配。缺页若能在空闲链找到原页，直接从链表移回驻留集；否则分配链首。初始链表为 [32,15,21,41]，驻留集为空。按（页号,时刻）访问 (1,1)、(3,2)、(0,4)、(0,6)、(1,11)、(0,13)、(2,14)。",
+    "prompts": [
+      "指出时刻 4、11、14 访问所用页框与原因。",
+      "这套规则是否会受益于时间局部性？"
+    ],
+    "explanationSupplement": "首次访问页 1、3、0 分别分配 32、15、21，所以 t=4 用 21。t=10 时本轮没用到的 32 与 15 被收回，仍保留上一内容；t=11 把 32 从空闲链移回。页 0 在 t=13 仍用 21。t=14 首见页 2，空闲链首 41 接收它。近期再次引用的页可被及时找回，在内容未被覆盖时省掉调盘。",
+    "source": {
+      "basis": "2012 年卷 · 第 45 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2012/#45",
+      "references": [
+        {
+          "ref": "year-2012/45",
+          "label": "2012 年卷 · 第 45 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2012/#45"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2013-30",
+    "number": 11,
+    "conceptId": "virtual-memory",
+    "group": "年度题",
+    "type": "single",
+    "stem": "一次对合法虚地址的读取发现目标页尚未驻留。下列哪些是相应处理程序可能做的事？Ⅰ 处理地址越界；Ⅱ 淘汰现有页；Ⅲ 为目标页取得物理页框。",
+    "options": {
+      "A": "Ⅰ、Ⅱ",
+      "B": "Ⅱ、Ⅲ",
+      "C": "Ⅰ、Ⅲ",
+      "D": "Ⅰ、Ⅱ、Ⅲ"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "目标合法而页不存在才走这条缺页路径。可从空闲表分配页框；空闲量不足时还需淘汰，越界应按另一类错误处理。",
+    "source": {
+      "basis": "2013 年卷 · 第 30 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2013/#30",
+      "references": [
+        {
+          "ref": "year-2013/30",
+          "label": "2013 年卷 · 第 30 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2013/#30"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2013-46",
+    "number": 12,
+    "conceptId": "paging",
+    "group": "年度题",
+    "type": "case",
+    "stem": "逻辑、物理地址宽 32 位，按字节编址，页表项占 4 B。一级地址格式含 20 位页号和 12 位偏移，二级格式另将页号均分为两组 10 位。",
+    "prompts": [
+      "算一级页表的页大小及最大表长。",
+      "以按位公式求 LA 的两级索引。",
+      "在一级方案中，页表实地址从 00200000H 开始，8 KiB 代码从虚地址 00008000H 映射至连续主存 00900000H。求两条页表项物理地址、页框号和后页起址。"
+    ],
+    "explanationSupplement": "页大小 2¹² B=4 KiB；一级表最大 2²⁰×4 B=4 MiB。二级目录索引为 LA≫22，页表索引为 (LA≫12)&03FFH。代码虚页为 8、9，条目位于 00200020H、00200024H；物理页框 900H、901H，第二页从 00901000H 开始。",
+    "source": {
+      "basis": "2013 年卷 · 第 46 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2013/#46",
+      "references": [
+        {
+          "ref": "year-2013/46",
+          "label": "2013 年卷 · 第 46 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2013/#46"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2014-28",
+    "number": 13,
+    "conceptId": "paging",
+    "group": "年度题",
+    "type": "single",
+    "stem": "以下调整哪些能帮助地址转换提速？Ⅰ 扩大 TLB；Ⅱ 保持页表驻留内存；Ⅲ 扩大磁盘交换区。",
+    "options": {
+      "A": "仅Ⅰ",
+      "B": "仅Ⅱ",
+      "C": "Ⅰ、Ⅱ",
+      "D": "Ⅱ、Ⅲ"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "更大 TLB 有利于提高命中率；驻留页表使快表未命中后仍可直接从主存读取表项。交换区的容量并不缩短地址转换。",
+    "source": {
+      "basis": "2014 年卷 · 第 28 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2014/#28",
+      "references": [
+        {
+          "ref": "year-2014/28",
+          "label": "2014 年卷 · 第 28 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2014/#28"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2014-30",
+    "number": 14,
+    "conceptId": "page-replacement",
+    "group": "年度题",
+    "type": "single",
+    "stem": "为一个进程多分配页框之后，某种算法却可能增加同一引用串的缺页数。候选为 Ⅰ LRU、Ⅱ FIFO、Ⅲ OPT。哪种可发生此现象？",
+    "options": {
+      "A": "仅Ⅱ",
+      "B": "Ⅰ、Ⅱ",
+      "C": "Ⅰ、Ⅲ",
+      "D": "Ⅱ、Ⅲ"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "FIFO 的驻留集合不保证随帧数增加而包含较小帧数时的集合，可发生 Belady 异常。LRU 和 OPT 具有相应单调性。",
+    "source": {
+      "basis": "2014 年卷 · 第 30 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2014/#30",
+      "references": [
+        {
+          "ref": "year-2014/30",
+          "label": "2014 年卷 · 第 30 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2014/#30"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2014-32",
+    "number": 15,
+    "conceptId": "paging",
+    "group": "年度题",
+    "type": "single",
+    "stem": "虚拟地址空间较稀疏时，多级页表相对单个大数组的主要好处是？",
+    "options": {
+      "A": "每次表遍历必定更快",
+      "B": "直接消除数据缺页",
+      "C": "每个页表项一定更短",
+      "D": "不用为完整页表预留一整段连续内存"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "只分配实际需要的子表，并可将子表置于分散页框。快表未命中的多级遍历反而可能增加访存。",
+    "source": {
+      "basis": "2014 年卷 · 第 32 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2014/#32",
+      "references": [
+        {
+          "ref": "year-2014/32",
+          "label": "2014 年卷 · 第 32 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2014/#32"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2015-27",
+    "number": 16,
+    "conceptId": "page-replacement",
+    "group": "年度题",
+    "type": "single",
+    "stem": "4 个页框用 LRU。已依次访问 2,0,2,9,3,4,2,8,2,4,8,4,5，下一页为 7。谁被换出？",
+    "options": {
+      "A": "页 2",
+      "B": "页 3",
+      "C": "页 4",
+      "D": "页 8"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "从串尾向前找最近四个不同页，依次为 5、4、8、2。页 2 最久未访问。",
+    "source": {
+      "basis": "2015 年卷 · 第 27 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2015/#27",
+      "references": [
+        {
+          "ref": "year-2015/27",
+          "label": "2015 年卷 · 第 27 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2015/#27"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2015-30",
+    "number": 17,
+    "conceptId": "frame-allocation",
+    "group": "年度题",
+    "type": "single",
+    "stem": "从页框配额与牺牲页范围同时考虑，哪种组合互相矛盾？",
+    "options": {
+      "A": "可变配额加全局置换",
+      "B": "可变配额加局部置换",
+      "C": "固定配额加全局置换",
+      "D": "固定配额加局部置换"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "全局置换可从别的进程拿走页框，导致进程拥有页框数变化；固定配额要求保持数目，通常只能从自己的驻留页置换。",
+    "source": {
+      "basis": "2015 年卷 · 第 30 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2015/#30",
+      "references": [
+        {
+          "ref": "year-2015/30",
+          "label": "2015 年卷 · 第 30 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2015/#30"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2015-46",
+    "number": 18,
+    "conceptId": "paging",
+    "group": "年度题",
+    "type": "case",
+    "stem": "每个字节有单独地址。虚地址的高 10 位是目录索引，中间 10 位是二级索引，低 12 位是页内偏移；两级条目均为 4 B。",
+    "prompts": [
+      "每页和每页框多大？虚拟空间能有多少页？",
+      "映射整个虚拟空间时，两级表总共占多少页？",
+      "访问 01000000H 和 01112048H 至多访问几个不同的二级表？"
+    ],
+    "explanationSupplement": "偏移 12 位给出 4 KiB，逻辑页和物理页框大小相同。共有 2²⁰ 个虚页。每级表 1024×4 B=4 KiB，完整映射需 1 个页目录和 1024 个二级表，占 1025 页；按需分配时可更少。两个地址右移 22 位均为 4，访问同一目录项指向的二级表。",
+    "source": {
+      "basis": "2015 年卷 · 第 46 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2015/#46",
+      "references": [
+        {
+          "ref": "year-2015/46",
+          "label": "2015 年卷 · 第 46 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2015/#46"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2016-26",
+    "number": 19,
+    "conceptId": "page-replacement",
+    "group": "年度题",
+    "type": "single",
+    "stem": "改进 Clock 用访问位 A 和脏位 M 给页分类。在教材的四类优先级中，由最适合淘汰排到最不适合是哪组？",
+    "options": {
+      "A": "00、01、10、11",
+      "B": "00、10、01、11",
+      "C": "00、01、11、10",
+      "D": "00、11、01、10"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "先看最近使用，再在同一访问类别中偏好干净页。扫描过程中清访问位会改变后续类别。",
+    "source": {
+      "basis": "2016 年卷 · 第 26 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2016/#26",
+      "references": [
+        {
+          "ref": "year-2016/26",
+          "label": "2016 年卷 · 第 26 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2016/#26"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2016-28",
+    "number": 20,
+    "conceptId": "segmentation",
+    "group": "年度题",
+    "type": "single",
+    "stem": "进程段 2 已在内存，基址 4000、长度 300，可读可写。CPU 请求段号 2、偏移 400 的地址，结果是什么？",
+    "options": {
+      "A": "段尚未装入",
+      "B": "正常得到物理地址 4400",
+      "C": "访问权限不够",
+      "D": "段内偏移超出范围"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "允许的偏移为 0 至 299。先过段内界限检查才可把位移加到 4000。",
+    "source": {
+      "basis": "2016 年卷 · 第 28 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2016/#28",
+      "references": [
+        {
+          "ref": "year-2016/28",
+          "label": "2016 年卷 · 第 28 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2016/#28"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2016-29",
+    "number": 21,
+    "conceptId": "frame-allocation",
+    "group": "年度题",
+    "type": "single",
+    "stem": "引用串片段是 1,3,4,5,6,0,3,2,3,2,0,4。观察时刻在第二次访问页 2 之后、后面的访问 0 之前。若以最近 6 次引用定义工作集，集合是什么？",
+    "options": {
+      "A": "{6,0,3,2}",
+      "B": "{2,3,0,4}",
+      "C": "{0,4,3,2,9}",
+      "D": "{4,5,6,0,3,2}"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "往前取六个引用为 6、0、3、2、3、2，再删掉重复项。窗口长度表示引用次数，并非集合须包含六页。",
+    "source": {
+      "basis": "2016 年卷 · 第 29 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2016/#29",
+      "references": [
+        {
+          "ref": "year-2016/29",
+          "label": "2016 年卷 · 第 29 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2016/#29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2017-25",
+    "number": 22,
+    "conceptId": "memory-allocation",
+    "group": "年度题",
+    "type": "single",
+    "stem": "按最佳适应维护空闲链并按长度排序。当前空闲块是（起点, 长度）(20K,40K)、(500K,80K)、(1000K,100K)、(200K,200K)。回收 (60K,140K)。最终有几个区，链首是什么？",
+    "options": {
+      "A": "3；(20K,380K)",
+      "B": "3；(500K,80K)",
+      "C": "4；(20K,180K)",
+      "D": "4；(500K,80K)"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "回收的 [60K,200K) 和左右空闲区相接，合并成 [20K,400K)。另有 80K 与 100K 两区，共三处，80K 的 500K 起点排首。",
+    "source": {
+      "basis": "2017 年卷 · 第 25 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2017/#25",
+      "references": [
+        {
+          "ref": "year-2017/25",
+          "label": "2017 年卷 · 第 25 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2017/#25"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2017-45",
+    "number": 23,
+    "conceptId": "paging",
+    "group": "年度题",
+    "type": "case",
+    "stem": "二级页表按 10 位、10 位、12 位划分虚拟地址。机器代码落在 00401020H 至 0040107FH，首条为 push ebp。键盘用中断方式，进程在调用这段代码前用 scanf 等待输入。",
+    "prompts": [
+      "代码跨过几页？",
+      "首条指令取指时，按从 0 起算分别读哪个目录项和哪个页表项？",
+      "等待键盘时进程如何改变状态？CPU 是否进入内核态？"
+    ],
+    "explanationSupplement": "起、末地址右移 12 位都得到 401H，代码只占一页。00401020H≫22=1；页表索引为 401H & 03FFH=1，两个表都选第 1 项（从 0 计）。读取系统调用从用户态陷入内核；未收到数据则阻塞。输入中断让等待者就绪，调度后进程再运行并返回用户态。",
+    "source": {
+      "basis": "2017 年卷 · 第 45 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2017/#45",
+      "references": [
+        {
+          "ref": "year-2017/45",
+          "label": "2017 年卷 · 第 45 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2017/#45"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2018-45",
+    "number": 24,
+    "conceptId": "paging",
+    "group": "年度题",
+    "type": "case",
+    "stem": "32 位二级分页地址由 10 位目录号、10 位页表索引和 12 位页内偏移构成。PDBR 保存当前页目录基址。",
+    "prompts": [
+      "目录索引 6、页表索引 6、偏移 8，写出十六进制虚址。",
+      "PDBR 属于何种地址？切换到不同进程及切换同进程线程时，各有何影响？",
+      "改进 Clock 算法专门读取哪些状态位？"
+    ],
+    "explanationSupplement": "(6≪22)+(6≪12)+8=01806008H。PDBR 指向物理内存中的页目录，可直接启动转换。常规模型中切换到另一独立地址空间要装入其页目录基址，同进程各线程共享该基址。改进 Clock 同时查看访问位和修改位，优先考虑近期未访问且未修改的页。",
+    "source": {
+      "basis": "2018 年卷 · 第 45 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2018/#45",
+      "references": [
+        {
+          "ref": "year-2018/45",
+          "label": "2018 年卷 · 第 45 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2018/#45"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2019-28",
+    "number": 25,
+    "conceptId": "segmentation",
+    "group": "年度题",
+    "type": "single",
+    "stem": "P1 与 P2 通过同一个共享段表引用段 S。哪项不是实现共享共同物理段所必需的条件？",
+    "options": {
+      "A": "物理内存只保留一份 S 供二者访问",
+      "B": "S 在两个私有段表里的段号一致",
+      "C": "两进程关联共享段表中的同一段描述",
+      "D": "没有这两个进程的引用后才回收 S"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "段号是本进程段表中的逻辑索引。不同索引可以经过映射指向同一共享条目和物理存储。",
+    "source": {
+      "basis": "2019 年卷 · 第 28 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2019/#28",
+      "references": [
+        {
+          "ref": "year-2019/28",
+          "label": "2019 年卷 · 第 28 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2019/#28"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2019-29",
+    "number": 26,
+    "conceptId": "page-replacement",
+    "group": "年度题",
+    "type": "single",
+    "stem": "进程初有 4 个空页框，局部 LRU 处理引用串 0,1,2,7,0,5,3,5,0,2,7,6。仅算驱逐旧页并加载新页的操作，共有几次？",
+    "options": {
+      "A": "3",
+      "B": "4",
+      "C": "5",
+      "D": "6"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "装满四帧前不驱逐。后续访页 5、3、2、7、6 时分别淘汰 1、2、7、3、5，合计五次。",
+    "source": {
+      "basis": "2019 年卷 · 第 29 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2019/#29",
+      "references": [
+        {
+          "ref": "year-2019/29",
+          "label": "2019 年卷 · 第 29 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2019/#29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2019-31",
+    "number": 27,
+    "conceptId": "paging",
+    "group": "年度题",
+    "type": "single",
+    "stem": "二级分页把 32 位虚拟地址划为 10 位目录索引、10 位页表索引、12 位页内偏移。对 20501225H，两个索引是什么？",
+    "options": {
+      "A": "081H、101H",
+      "B": "081H、401H",
+      "C": "201H、101H",
+      "D": "201H、401H"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "高位索引为地址右移 22 位得到 81H；地址右移 12 位后用 3FFH 掩码得到 101H。",
+    "source": {
+      "basis": "2019 年卷 · 第 31 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2019/#31",
+      "references": [
+        {
+          "ref": "year-2019/31",
+          "label": "2019 年卷 · 第 31 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2019/#31"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2019-32",
+    "number": 28,
+    "conceptId": "memory-allocation",
+    "group": "年度题",
+    "type": "single",
+    "stem": "动态分区算法里，哪项总尝试把请求放入满足尺寸的最小洞，因此常留下大量难以使用的小余块？",
+    "options": {
+      "A": "首次适应",
+      "B": "最坏适应",
+      "C": "最佳适应",
+      "D": "循环首次适应"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "最佳适应优先选择最接近请求大小的空闲分区，经拆分留下的差值经常很小，有造成外部碎片的倾向。",
+    "source": {
+      "basis": "2019 年卷 · 第 32 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2019/#32",
+      "references": [
+        {
+          "ref": "year-2019/32",
+          "label": "2019 年卷 · 第 32 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2019/#32"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2020-28",
+    "number": 29,
+    "conceptId": "virtual-memory",
+    "group": "年度题",
+    "type": "single",
+    "stem": "用缺页概率对请求分页的正常路径与缺页路径做加权平均。哪些因素进入平均访存代价？Ⅰ 缺页率；Ⅱ 外存读写时间；Ⅲ 主存访问时间；Ⅳ 缺页服务占用的 CPU 时间。",
+    "options": {
+      "A": "Ⅱ、Ⅲ",
+      "B": "Ⅰ、Ⅳ",
+      "C": "Ⅰ、Ⅲ、Ⅳ",
+      "D": "Ⅰ、Ⅱ、Ⅲ、Ⅳ"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "平常分支耗时受主存影响；异常分支可另含内核执行及换入换出。两个分支的权重由缺页率决定。",
+    "source": {
+      "basis": "2020 年卷 · 第 28 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2020/#28",
+      "references": [
+        {
+          "ref": "year-2020/28",
+          "label": "2020 年卷 · 第 28 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2020/#28"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2020-46",
+    "number": 30,
+    "conceptId": "paging",
+    "group": "年度题",
+    "type": "case",
+    "stem": "32 位按字节编址，二级分页格式 10+10+12 位，两级条目都是 4 B。按行连续存放的 a[1024][1024] 每元素 4 B，起始虚地址为 10800000H。目录表的物理起址 00201000H。",
+    "prompts": [
+      "求 a[1][2] 的虚地址、两级索引及所在目录项的物理地址；目录项指向 00301H 号页框时，再求二级表项的物理地址。",
+      "整个数组在虚拟、物理地址空间各需连续吗？比较按行和按列遍历。"
+    ],
+    "explanationSupplement": "元素偏移 (1×1024+2)×4=1008H，虚址 10801008H。目录项索引 42H，二级索引 1，目录项实地址 00201000H+108H=00201108H；二级项在 00301000H+4=00301004H。数组的线性虚拟布局是连续的，物理页框可以分散。每行恰占一个 4 KiB 页，按行步长 4 B，按列步长 4096 B，前者空间局部性更好。",
+    "source": {
+      "basis": "2020 年卷 · 第 46 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2020/#46",
+      "references": [
+        {
+          "ref": "year-2020/46",
+          "label": "2020 年卷 · 第 46 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2020/#46"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2021-28",
+    "number": 31,
+    "conceptId": "page-replacement",
+    "group": "年度题",
+    "type": "single",
+    "stem": "请求分页的页长 4 KiB。P 固定两帧：页 3 在 60H，访问位为 1、脏位为 0；页 4 在 80H，访问位和脏位均 1；页 2 尚未装入。改进型 Clock 下访问虚址 02A01H 的实址是什么？",
+    "options": {
+      "A": "00A01H",
+      "B": "20A01H",
+      "C": "60A01H",
+      "D": "80A01H"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "目标是页 2、偏移 A01H。最初两页都刚被访问，清除访问位后优先淘汰未修改的页 3，选择帧 60H，物理地址为 60A01H。",
+    "source": {
+      "basis": "2021 年卷 · 第 28 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2021/#28",
+      "references": [
+        {
+          "ref": "year-2021/28",
+          "label": "2021 年卷 · 第 28 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2021/#28"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2021-29",
+    "number": 32,
+    "conceptId": "paging",
+    "group": "年度题",
+    "type": "single",
+    "stem": "二级页表 MMU 在地址转换前只有一份根地址寄存器。它保存当前进程哪张表的何种地址？",
+    "options": {
+      "A": "一级表虚拟起址",
+      "B": "一级表物理起址",
+      "C": "二级表虚拟起址",
+      "D": "二级表物理起址"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先用目前可直接寻址的一级表物理基址，再从一个目录项得到选中的二级表物理位置。",
+    "source": {
+      "basis": "2021 年卷 · 第 29 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2021/#29",
+      "references": [
+        {
+          "ref": "year-2021/29",
+          "label": "2021 年卷 · 第 29 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2021/#29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2022-29",
+    "number": 33,
+    "conceptId": "virtual-memory",
+    "group": "年度题",
+    "type": "single",
+    "stem": "请求分页中，合法页面 b 保存在外存且当前不驻留。为恢复访问，以下哪个动作可以在有空闲物理页框时省掉？",
+    "options": {
+      "A": "淘汰一个当前驻留页",
+      "B": "把 b 和选定页框关联",
+      "C": "把 b 的数据从外存读入",
+      "D": "在相应页表项标记为存在"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "直接从空闲集合取帧就无须先驱逐。读数据并建立有效映射后才能重试出错指令。",
+    "source": {
+      "basis": "2022 年卷 · 第 29 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2022/#29",
+      "references": [
+        {
+          "ref": "year-2022/29",
+          "label": "2022 年卷 · 第 29 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2022/#29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2022-30",
+    "number": 34,
+    "conceptId": "frame-allocation",
+    "group": "年度题",
+    "type": "single",
+    "stem": "在区分缺页次数与缺页后真实磁盘 I/O 次数的页缓冲模型中，哪项主要改变磁盘读写代价，而不改变页表已标记不存在情况下的缺页率？",
+    "options": {
+      "A": "替换策略",
+      "B": "进程的工作集",
+      "C": "并发常驻的进程数",
+      "D": "回收页的缓冲队列长度"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "页被换出时已清其存在位；之后若还留在缓冲里，可在发生缺页后迅速恢复而不从磁盘重读。其它三项会影响当前驻留集与缺页概率。",
+    "source": {
+      "basis": "2022 年卷 · 第 30 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2022/#30",
+      "references": [
+        {
+          "ref": "year-2022/30",
+          "label": "2022 年卷 · 第 30 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2022/#30"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2023-25",
+    "number": 35,
+    "conceptId": "memory-allocation",
+    "group": "年度题",
+    "type": "single",
+    "stem": "物理内存 16 GiB，以 4 KiB 页框为单位分配。每帧在空闲图中占一位，位图要多少字节空间？",
+    "options": {
+      "A": "128 B",
+      "B": "128 KiB",
+      "C": "512 KiB",
+      "D": "4 MiB"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "16×2³⁰÷2¹²=2²² 个页框。转成字节为 2²²÷8=2¹⁹ B，即 512 KiB。",
+    "source": {
+      "basis": "2023 年卷 · 第 25 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2023/#25",
+      "references": [
+        {
+          "ref": "year-2023/25",
+          "label": "2023 年卷 · 第 25 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2023/#25"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2023-28",
+    "number": 36,
+    "conceptId": "virtual-memory",
+    "group": "年度题",
+    "type": "single",
+    "stem": "以下关于应用所见虚拟空间的说法中，哪项错误？",
+    "options": {
+      "A": "不同进程可以有各自独立虚拟地址空间",
+      "B": "malloc 返回的是进程可见的虚址",
+      "C": "代码映射与数据映射可使用不同权限位",
+      "D": "虚拟地址位数由当前磁盘和内存总容量直接决定"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "架构的虚拟地址宽度和系统的布局限制能表达的地址范围。物理内存和后备存储约束实际可获得的支持资源。",
+    "source": {
+      "basis": "2023 年卷 · 第 28 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2023/#28",
+      "references": [
+        {
+          "ref": "year-2023/28",
+          "label": "2023 年卷 · 第 28 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2023/#28"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2023-30",
+    "number": 37,
+    "conceptId": "mapped-files",
+    "group": "年度题",
+    "type": "single",
+    "stem": "共享内存 data 在进程 R、S 中分别落到虚页 p1、p2；驻留时所用页框 f1、f2。两边共享同一物理数据的条件下，哪项正确？",
+    "options": {
+      "A": "虚页和页框都必须编号相同",
+      "B": "虚页一定相同但页框可不同",
+      "C": "虚页号可不相同，页框号必须相同",
+      "D": "虚页和页框编号都可不同"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "虚页号按各自进程空间分配。共享的页表项指向同一物理页框，才会读写同一份数据。",
+    "source": {
+      "basis": "2023 年卷 · 第 30 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2023/#30",
+      "references": [
+        {
+          "ref": "year-2023/30",
+          "label": "2023 年卷 · 第 30 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2023/#30"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2024-27",
+    "number": 38,
+    "conceptId": "memory-allocation",
+    "group": "年度题",
+    "type": "single",
+    "stem": "释放分区时，哪项分配策略只允许大小相同且地址满足配对关系的相邻分区合并？",
+    "options": {
+      "A": "伙伴算法",
+      "B": "最佳适应",
+      "C": "最坏适应",
+      "D": "首次适应"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "伙伴块由同一个两倍大小的块对半拆出，合并要求同阶同父节点；普通连续分区释放时可合并各段相邻空闲区。",
+    "source": {
+      "basis": "2024 年卷 · 第 27 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2024/#27",
+      "references": [
+        {
+          "ref": "year-2024/27",
+          "label": "2024 年卷 · 第 27 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2024/#27"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2024-45",
+    "number": 39,
+    "conceptId": "paging",
+    "group": "年度题",
+    "type": "case",
+    "stem": "32 位虚拟和物理地址都按字节编址，页面 4 MiB，PTE 4 B。P 的页表有连续映射，虚起址 B8C00000H，物理起址 65400000H。访问 12345678H 发生缺页，处理完后实地址为 BAB45678H。",
+    "prompts": [
+      "求被改写的 PTE 的虚地址、实地址和新页框号。",
+      "求页表自身所在虚页号、描述该页的 PTE 虚地址及对应物理页框。"
+    ],
+    "explanationSupplement": "页内偏移 22 位，缺页的 VPN=12345678H≫22=48H。乘 4 得条目偏移 120H，因此虚址 B8C00120H，实址 65400120H；目标页框号 BAB45678H≫22=2EAH。页表自身 VPN=B8C00000H≫22=2E3H，偏移 2E3H×4=B8CH，条目虚址 B8C00B8CH，物理页框号 65400000H≫22=195H。",
+    "source": {
+      "basis": "2024 年卷 · 第 45 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2024/#45",
+      "references": [
+        {
+          "ref": "year-2024/45",
+          "label": "2024 年卷 · 第 45 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2024/#45"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2025-26",
+    "number": 40,
+    "conceptId": "page-replacement",
+    "group": "年度题",
+    "type": "single",
+    "stem": "三个固定页框里已按本串最初三次引用装入 0、1、2。整个访问串是 0,1,2,0,5,1,4,3,0,2,3,2,0。局部 LRU 下忽略这次预装入，余下缺页多少次？",
+    "options": {
+      "A": "5",
+      "B": "6",
+      "C": "7",
+      "D": "8"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "首个再访 0 命中，后面连续访问 5、1、4、3、0、2 各造成一次缺页，留下 {3,0,2}；末三次都命中。",
+    "source": {
+      "basis": "2025 年卷 · 第 26 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2025/#26",
+      "references": [
+        {
+          "ref": "year-2025/26",
+          "label": "2025 年卷 · 第 26 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2025/#26"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2025-27",
+    "number": 41,
+    "conceptId": "frame-allocation",
+    "group": "年度题",
+    "type": "single",
+    "stem": "为保证一条指令在缺页后最终能够完整执行，要估计一个进程允许的最少页框数。哪项决定单条指令可能同时需要访问多少页？",
+    "options": {
+      "A": "代码段总长",
+      "B": "整个虚拟空间容量",
+      "C": "整个物理空间容量",
+      "D": "指令集可用的寻址方式"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "取指、操作数和间接寻址都可能落在不同页。最少页框数要覆盖指令可能一次涉及的页。",
+    "source": {
+      "basis": "2025 年卷 · 第 27 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2025/#27",
+      "references": [
+        {
+          "ref": "year-2025/27",
+          "label": "2025 年卷 · 第 27 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2025/#27"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2025-30",
+    "number": 42,
+    "conceptId": "mapped-files",
+    "group": "年度题",
+    "type": "single",
+    "stem": "从用户看到的 mmap 接口功能判断：Ⅰ 共享映射可做进程间通信；Ⅱ 接口向应用提供直接指定物理磁盘块的映射；Ⅲ 文件区域映入进程的虚拟地址空间；Ⅳ 应用取得系统物理地址。哪组成立？",
+    "options": {
+      "A": "Ⅰ、Ⅲ",
+      "B": "Ⅰ、Ⅳ",
+      "C": "Ⅱ、Ⅲ",
+      "D": "Ⅰ、Ⅱ、Ⅲ"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "应用访问已映射的虚址，内核再处理缺页和文件偏移的关联。共享映射可让多个进程访问同一份数据，应用无需管理物理块或页框。",
+    "source": {
+      "basis": "2025 年卷 · 第 30 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2025/#30",
+      "references": [
+        {
+          "ref": "year-2025/30",
+          "label": "2025 年卷 · 第 30 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2025/#30"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2026-24",
+    "number": 43,
+    "conceptId": "virtual-memory",
+    "group": "年度题",
+    "type": "single",
+    "stem": "关于采用虚拟存储的普通 MMU 机器，哪种硬件与软件分工正确？",
+    "options": {
+      "A": "每次虚实转换均由内核代码计算",
+      "B": "PTE 的物理页框由编译器填好",
+      "C": "硬件通知缺页后自行从外存读入目标数据",
+      "D": "内核异常处理程序负责恢复或报告异常"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "硬件负责地址转换和异常入口；合法缺页由内核取得页框和所需数据，再修正映射。",
+    "source": {
+      "basis": "2026 年卷 · 第 24 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2026/#24",
+      "references": [
+        {
+          "ref": "year-2026/24",
+          "label": "2026 年卷 · 第 24 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2026/#24"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2026-28",
+    "number": 44,
+    "conceptId": "paging",
+    "group": "年度题",
+    "type": "single",
+    "stem": "64 位存储使用三级页表。高端 25 位是扩展位，接着三组 9 位索引，再接 12 位偏移。每张三级页表占一帧；把该格式可用的全部虚拟地址映射起来，三级页表合计可占多少帧？",
+    "options": {
+      "A": "1",
+      "B": "256",
+      "C": "256 Ki",
+      "D": "256 Mi"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "每对一级、二级索引都可以指向一张三级表，最多 2⁹×2⁹=2¹⁸ 张，即 256 Ki 个页框。",
+    "source": {
+      "basis": "2026 年卷 · 第 28 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2026/#28",
+      "references": [
+        {
+          "ref": "year-2026/28",
+          "label": "2026 年卷 · 第 28 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2026/#28"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2026-29",
+    "number": 45,
+    "conceptId": "frame-allocation",
+    "group": "年度题",
+    "type": "single",
+    "stem": "以下哪些机制可用于直接减少转换或缺页处理的平均时间？Ⅰ TLB；Ⅱ 把页表改成多级组织；Ⅲ 用工作集指导分配；Ⅳ 缓冲近期释放的页框。",
+    "options": {
+      "A": "Ⅰ、Ⅲ",
+      "B": "Ⅱ、Ⅲ",
+      "C": "Ⅰ、Ⅲ、Ⅳ",
+      "D": "Ⅰ、Ⅱ、Ⅳ"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "TLB 命中免遍历；工作集有助减少频繁置换；页缓冲可省去部分磁盘重读。多级页表的直接收益是节约页表空间，未命中时遍历可能更慢。",
+    "source": {
+      "basis": "2026 年卷 · 第 29 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2026/#29",
+      "references": [
+        {
+          "ref": "year-2026/29",
+          "label": "2026 年卷 · 第 29 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2026/#29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2026-30",
+    "number": 46,
+    "conceptId": "mapped-files",
+    "group": "年度题",
+    "type": "single",
+    "stem": "P1、P2 用共享映射映入同一个普通文件的同一页，且该页已驻留。对应虚址分别为 W1、W2。哪项必须成立？",
+    "options": {
+      "A": "两份 PTE 的每一位都不同",
+      "B": "两个进程的相应字节落在同一物理地址",
+      "C": "共享映射中一端的写总是对另一端不可见",
+      "D": "虚址 W1 与 W2 必须同值"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "两份页表可用不同虚页号和访问标志，把它们映射到同一物理页框和偏移。共享映射按其语义可让修改传播给另一个映射。",
+    "source": {
+      "basis": "2026 年卷 · 第 30 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2026/#30",
+      "references": [
+        {
+          "ref": "year-2026/30",
+          "label": "2026 年卷 · 第 30 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2026/#30"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-1",
+    "number": 47,
+    "conceptId": "page-replacement",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "在 FIFO、LRU 和 OPT 中，哪种可能出现同一引用串使用更多页框反而缺页更多的情况？",
+    "explanationSupplement": "FIFO 的换出由进入顺序决定，其页框内容在相邻容量之间不具有包含关系。LRU 与最优置换可按栈算法处理，不会有这种 Belady 异常。",
+    "options": {
+      "A": "FIFO",
+      "B": "LRU",
+      "C": "OPT",
+      "D": "FIFO 和 LRU"
+    },
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 1 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#1",
+      "references": [
+        {
+          "ref": "topic-memory/1",
+          "label": "经典练习 · 存储管理 · 第 1 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#1"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-2",
+    "number": 48,
+    "conceptId": "virtual-memory",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "主存紧张时，系统可能把匿名内存页换出。磁盘上的交换区负责保存哪类内容？",
+    "explanationSupplement": "匿名页没有可直接重新读取的程序文件后备，换出时由交换区保存其内容，访问时可以再换入。",
+    "options": {
+      "A": "用于浏览的临时网页",
+      "B": "被换出的进程内存数据",
+      "C": "文件系统超级块",
+      "D": "设备驱动程序本体"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#2",
+      "references": [
+        {
+          "ref": "topic-memory/2",
+          "label": "经典练习 · 存储管理 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#2"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-3",
+    "number": 49,
+    "conceptId": "frame-allocation",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "在相同程序和常规局部性负载下，增加可用 RAM 常能改善运行性能。哪项解释最恰当？",
+    "explanationSupplement": "更大的驻留集能保留更多反复访问的页，通常减少昂贵的缺页处理。它不会自动扩大进程的地址位宽，也不会直接使存储器读写变快。",
+    "options": {
+      "A": "同一 CPU 的虚拟地址位数增多",
+      "B": "容量更大的 RAM 必然更快",
+      "C": "需要的缺页处理通常变少",
+      "D": "非法访问异常必然变少"
+    },
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#3",
+      "references": [
+        {
+          "ref": "topic-memory/3",
+          "label": "经典练习 · 存储管理 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#3"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-4",
+    "number": 50,
+    "conceptId": "memory-allocation",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "一台机器的虚拟地址和物理地址都是 32 位。系统打算关闭请求分页，但仍要隔离不同用户进程的内存。哪条结论可以由这些条件推出？",
+    "options": {
+      "A": "失去请求分页后无法再实现多用户系统",
+      "B": "可以改用基址与界限等机制提供内存保护",
+      "C": "同样的地址位数证明地址保护硬件可以全部删除",
+      "D": "关闭请求分页一定会加快 CPU 调度"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "地址宽度相同并不意味着映射或权限相同。系统即使放弃按需调页，仍需阻止进程越权访问，基址与界限是可选机制之一。缓存和调度的性能也不能单凭地址宽度推断。",
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#4",
+      "references": [
+        {
+          "ref": "topic-memory/4",
+          "label": "经典练习 · 存储管理 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#4"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-5",
+    "number": 51,
+    "conceptId": "virtual-memory",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "从应用的角度看，虚拟内存是什么？",
+    "explanationSupplement": "进程使用虚拟地址表示逻辑内存。系统负责把所需内容映射到页框，并为未驻留数据安排后备。应用看到的可寻址容量可超过物理主存。",
+    "options": {
+      "A": "只有一块大容量外存",
+      "B": "只有一块大容量物理 RAM",
+      "C": "可由主存与后备存储共同实现的逻辑内存",
+      "D": "以上都不是"
+    },
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#5",
+      "references": [
+        {
+          "ref": "topic-memory/5",
+          "label": "经典练习 · 存储管理 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#5"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-6",
+    "number": 52,
+    "conceptId": "virtual-memory",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "在正常的按需调页过程中，下列哪一项会触发“页未驻留”缺页异常？",
+    "explanationSupplement": "合法虚拟页尚未装入页框时，硬件无法完成当前访存。内核可以调页并重试；某些体系结构也把保护错误通过更广泛的缺页异常入口报告。",
+    "options": {
+      "A": "合法且已驻留的页被访问",
+      "B": "合法但未驻留的页被访问",
+      "C": "页面上的程序数据自行损坏",
+      "D": "任意异常发生"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 6 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#6",
+      "references": [
+        {
+          "ref": "topic-memory/6",
+          "label": "经典练习 · 存储管理 · 第 6 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#6"
+        },
+        {
+          "ref": "topic-memory/68",
+          "label": "经典练习 · 存储管理 · 第 68 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#68"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-7",
+    "number": 53,
+    "conceptId": "frame-allocation",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "哪种运行迹象最能说明页面抖动已经发生？",
+    "explanationSupplement": "工作集容不下时，进程屡次把仍要访问的页面换出又立刻换回。大量时间被调页占据，正常执行反而变少。",
+    "options": {
+      "A": "出现过一次缺页",
+      "B": "反复访问被换出的活跃页而频繁缺页",
+      "C": "进程正在执行指令",
+      "D": "存在普通 I/O 阻塞"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 7 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#7",
+      "references": [
+        {
+          "ref": "topic-memory/7",
+          "label": "经典练习 · 存储管理 · 第 7 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#7"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-8",
+    "number": 54,
+    "conceptId": "paging",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "46 位虚拟地址由三段同宽的页表索引和一段页内偏移组成。三级表都占一页，表项取 4 字节且整表填满。物理地址为 32 位。求页大小。",
+    "explanationSupplement": "若一页有 2ᵇ 字节，每表有 2ᵇ⁻² 项，每级索引用 b−2 位。总宽 3(b−2)+b=46，得到 b=13，页大小 8 KiB。在此仅由页表几何结构确定。",
+    "options": {
+      "A": "2 KiB",
+      "B": "4 KiB",
+      "C": "8 KiB",
+      "D": "16 KiB"
+    },
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 8 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#8",
+      "references": [
+        {
+          "ref": "topic-memory/8",
+          "label": "经典练习 · 存储管理 · 第 8 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#8"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-9",
+    "number": 55,
+    "conceptId": "page-replacement",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "空的 3 个页框依次接收引用 1、2、3、2、4、1、3、2、4、1。比较 OPT、LRU、FIFO 的缺页次数。",
+    "explanationSupplement": "按 OPT 产生 5 次，FIFO 产生 6 次，LRU 产生 9 次。第 5 次引用页 4 时三者分别换出未来最晚再用的页 2、最早装入的页 1、最久没用的页 1。",
+    "options": {
+      "A": "OPT<LRU<FIFO",
+      "B": "OPT<FIFO<LRU",
+      "C": "OPT=LRU",
+      "D": "OPT=FIFO"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 9 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#9",
+      "references": [
+        {
+          "ref": "topic-memory/9",
+          "label": "经典练习 · 存储管理 · 第 9 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#9"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-10",
+    "number": 56,
+    "conceptId": "virtual-memory",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "内存普通访问用时 20 ns，每百万次访存一次缺页。一次缺页补页用时为 10 ms，求平均访问时间的近似值。",
+    "explanationSupplement": "10 ms 等于 10,000,000 ns，乘缺页率 10⁻⁶，额外成本约 10 ns。因此平均为 20+10≈30 ns。",
+    "options": {
+      "A": "21 ns",
+      "B": "30 ns",
+      "C": "23 ns",
+      "D": "35 ns"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 10 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#10",
+      "references": [
+        {
+          "ref": "topic-memory/10",
+          "label": "经典练习 · 存储管理 · 第 10 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#10"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-11",
+    "number": 57,
+    "conceptId": "page-replacement",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "4 个空页框采用 FIFO。先正序访问 100 个互异页，再逆序访问它们。缺页总数是多少？",
+    "explanationSupplement": "第一次所有页都缺页。回头时开始的 4 个页仍在框内，随后 96 个页各次都没有驻留，所以是 100+96=196。",
+    "options": {
+      "A": "196",
+      "B": "192",
+      "C": "197",
+      "D": "195"
+    },
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 11 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#11",
+      "references": [
+        {
+          "ref": "topic-memory/11",
+          "label": "经典练习 · 存储管理 · 第 11 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#11"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-12",
+    "number": 58,
+    "conceptId": "paging",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "对于常规页表中一个有效的驻留映射，读取表项后至少要拿到哪种地址信息？",
+    "explanationSupplement": "虚拟页号已用于索引。表项提供的物理页框号和原来的页内偏移拼接即可形成物理地址。保护位可按体系结构需要另行定义。",
+    "options": {
+      "A": "用作索引的虚拟页号",
+      "B": "物理页框号",
+      "C": "虚拟页号和页框号都必须再存一次",
+      "D": "仅访问保护信息"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 12 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#12",
+      "references": [
+        {
+          "ref": "topic-memory/12",
+          "label": "经典练习 · 存储管理 · 第 12 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#12"
+        },
+        {
+          "ref": "topic-memory/73",
+          "label": "经典练习 · 存储管理 · 第 73 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#73"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-13",
+    "number": 59,
+    "conceptId": "paging",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "进程只使用巨大虚拟地址范围中的少数连续区域。与完整平铺表相比，多级页表在这种情况下的主要优势是什么？",
+    "explanationSupplement": "未映射的大片虚拟地址可由上级的空表项表示，根本无需分配相应下级表。主要节省页表空置空间，未命中时遍历反而可增加读表次数。",
+    "options": {
+      "A": "保证每次访存延迟更低",
+      "B": "只为用到的区域分配下级表",
+      "C": "不采用它就不能使用 TLB",
+      "D": "直接减少页面置换的缺页次数"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 13 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#13",
+      "references": [
+        {
+          "ref": "topic-memory/13",
+          "label": "经典练习 · 存储管理 · 第 13 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#13"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-14",
+    "number": 60,
+    "conceptId": "paging",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "物理地址 36 位，虚拟地址 32 位，分为 2 位一级索引、9 位二级索引、9 位三级索引、12 位页内偏移。表项 4 字节，二、三级页表按自身大小 2 KiB 对齐并可紧凑存放。三级的表项指向 4 KiB 对齐的物理数据页。三层表项分别至少保留多少物理定位位？",
+    "explanationSupplement": "下级表的对齐是 2⁹×4=2¹¹ 字节，低 11 位固定为零，一级和二级各需 36−11=25 位。数据页按 2¹² 对齐，叶项需 24 位。",
+    "options": {
+      "A": "20、20、20",
+      "B": "24、24、24",
+      "C": "24、24、20",
+      "D": "25、25、24"
+    },
+    "answer": [
+      "D"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 14 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#14",
+      "references": [
+        {
+          "ref": "topic-memory/14",
+          "label": "经典练习 · 存储管理 · 第 14 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#14"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-15",
+    "number": 61,
+    "conceptId": "page-replacement",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "判定两条陈述。P：FIFO 加页框后可能发生更多缺页。Q：有些程序的引用没有明显局部性。若二者均正确，Q 是否解释 P？",
+    "explanationSupplement": "P 是 Belady 异常，Q 是对某些工作负载的描述。异常来自 FIFO 在不同容量下的驻留集合不一定互相包含，缺乏局部性并不能作为根因。",
+    "options": {
+      "A": "P 错、Q 对",
+      "B": "两条都对，Q 不是 P 的原因",
+      "C": "两条都对，Q 是 P 的原因",
+      "D": "两条都错"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 15 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#15",
+      "references": [
+        {
+          "ref": "topic-memory/15",
+          "label": "经典练习 · 存储管理 · 第 15 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#15"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-16",
+    "number": 62,
+    "conceptId": "page-replacement",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "3 个页框初始为空。引用串为 1、2、1、3、7、4、5、6、3、1，采用 OPT 时缺页多少次？",
+    "explanationSupplement": "前 3 个不同页 1、2、3 首次装入。7、4、5、6 又各触发一次换页，优先淘汰未来不再出现的 2、7、4、5。最后访问的 3 和 1 仍在，合计 7 次。",
+    "options": {
+      "A": "7",
+      "B": "8",
+      "C": "9",
+      "D": "10"
+    },
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 16 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#16",
+      "references": [
+        {
+          "ref": "topic-memory/16",
+          "label": "经典练习 · 存储管理 · 第 16 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#16"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-17",
+    "number": 63,
+    "conceptId": "page-replacement",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "以 3 个空页框处理引用串 1、2、1、3、7、4、5、6、3、1。LRU 比 OPT 多多少次缺页？",
+    "explanationSupplement": "OPT 只在新页第一次出现时缺页，共 7 次。LRU 在连续新页访问时把早前的 1、3 淘汰，最后的 3、1 各再缺一次，因此多 2 次。",
+    "options": {
+      "A": "0",
+      "B": "1",
+      "C": "2",
+      "D": "3"
+    },
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 17 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#17",
+      "references": [
+        {
+          "ref": "topic-memory/17",
+          "label": "经典练习 · 存储管理 · 第 17 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#17"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-18",
+    "number": 64,
+    "conceptId": "page-replacement",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "可供本次扫描使用的 20 个页框均可从初始旧页中收回，旧页不会再次访问，优先回收它们再开始换出本次数据。引用依次是 1 至 100 的顺序扫描，共重复三轮。下列哪种策略的缺页次数与 OPT 相同？",
+    "explanationSupplement": "OPT 三轮缺页 100、80、80 次。在顺序循环中，首次装满之后最近刚访问过的页面正好最晚再次用到，因此 MRU 在每轮保持 20 个命中，与 OPT 次数相同。FIFO 与 LRU 三轮均全缺，LIFO 后两轮各只有 19 个命中。",
+    "options": {
+      "A": "LRU",
+      "B": "FIFO",
+      "C": "LIFO",
+      "D": "MRU"
+    },
+    "answer": [
+      "D"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 18 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#18",
+      "references": [
+        {
+          "ref": "topic-memory/18",
+          "label": "经典练习 · 存储管理 · 第 18 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#18"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-19",
+    "number": 65,
+    "conceptId": "paging",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "单级页表及其映射的页都在主存。TLB 查表 10 ms，主存一次 80 ms，查 TLB 与随后访存串行。命中率 60%，有效访存时长是多少？",
+    "explanationSupplement": "命中用 10+80=90 ms，不命中需多取一次页表项，用 170 ms。加权 0.6×90+0.4×170=122 ms。",
+    "options": {
+      "A": "120",
+      "B": "122",
+      "C": "124",
+      "D": "118"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 19 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#19",
+      "references": [
+        {
+          "ref": "topic-memory/19",
+          "label": "经典练习 · 存储管理 · 第 19 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#19"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-21",
+    "number": 66,
+    "conceptId": "paging",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "虚拟地址宽 32 位，页大小 4 KiB。一组相联 TLB 有 128 项、4 路，低位虚拟页号选组。忽略进程标识，匹配标签最少需要几位？",
+    "explanationSupplement": "页内偏移 12 位，剩余 20 位是虚拟页号。128/4=32 组，组索引取 5 位，其余 15 位保留为标签。",
+    "options": {
+      "A": "11 位",
+      "B": "13 位",
+      "C": "15 位",
+      "D": "20 位"
+    },
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 21 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#21",
+      "references": [
+        {
+          "ref": "topic-memory/21",
+          "label": "经典练习 · 存储管理 · 第 21 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#21"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-22",
+    "number": 67,
+    "conceptId": "frame-allocation",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "对支持按需分页的机器，保证一条指令能向前执行所需的最少驻留页框数，主要由哪项决定？",
+    "explanationSupplement": "一条机器指令可能跨代码页，数据操作数也可能跨越多个页。需要多少页面才能保证完成这条指令取决于指令格式、寻址方式和体系结构的执行语义。",
+    "options": {
+      "A": "指令集体系结构",
+      "B": "只有页面的字节数",
+      "C": "物理 RAM 容量",
+      "D": "正在内存中的进程数"
+    },
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 22 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#22",
+      "references": [
+        {
+          "ref": "topic-memory/22",
+          "label": "经典练习 · 存储管理 · 第 22 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#22"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-23",
+    "number": 68,
+    "conceptId": "virtual-memory",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "两级页表每次主存访问用 150 ns，忽略 TLB 自身延迟。每条指令用 100 ns CPU 和两次访存，TLB 命中率 90%。每一万条指令平均有一次缺页，处理额外耗时 8 ms。求平均指令执行时间。",
+    "explanationSupplement": "算正常访存 2×(150+0.1×2×150)=360 ns，再加 CPU 的 100 ns。缺页的摊销成本为 8,000,000/10,000=800 ns，合计 1260 ns。",
+    "options": {
+      "A": "645 ns",
+      "B": "1050 ns",
+      "C": "1215 ns",
+      "D": "1260 ns"
+    },
+    "answer": [
+      "D"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 23 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#23",
+      "references": [
+        {
+          "ref": "topic-memory/23",
+          "label": "经典练习 · 存储管理 · 第 23 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#23"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-24",
+    "number": 69,
+    "conceptId": "paging",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "虚拟地址 32 位、页大小只有 1 KiB。每进程建立覆盖所有虚拟页的平铺页表，最显著的代价是什么？",
+    "explanationSupplement": "32−10=22 位虚拟页号，即每个进程预留逾四百万个表项。若每项 4 字节，页表本身就占 16 MiB，即使大部分地址从未用到。",
+    "options": {
+      "A": "页尾内部碎片必然增多",
+      "B": "出现相邻页框不能衔接的外部碎片",
+      "C": "页表自身消耗大量内存",
+      "D": "对每次取地址都必然执行复杂计算"
+    },
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 24 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#24",
+      "references": [
+        {
+          "ref": "topic-memory/24",
+          "label": "经典练习 · 存储管理 · 第 24 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#24"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-26",
+    "number": 70,
+    "conceptId": "paging",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "两级页表在主存，单次查 TLB 为 1 ns，命中率 96%。未命中执行两次 10 ns 的主存读表。取得物理地址后，90% 的数据访问用缓存，1 ns；其余直接按主存的 10 ns 计。不缺页。最接近的平均耗时是哪一项？",
+    "explanationSupplement": "每次固定 1 ns，读页表摊销 0.04×20=0.8 ns，数据取回为 0.9×1+0.1×10=1.9 ns，总计 3.7 ns，最接近 4 ns。",
+    "options": {
+      "A": "1.5 ns",
+      "B": "2 ns",
+      "C": "3 ns",
+      "D": "4 ns"
+    },
+    "answer": [
+      "D"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 26 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#26",
+      "references": [
+        {
+          "ref": "topic-memory/26",
+          "label": "经典练习 · 存储管理 · 第 26 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#26"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-27",
+    "number": 71,
+    "conceptId": "paging",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "32 位虚拟地址分为 10 位一级索引、10 位二级索引和 12 位偏移。每项 4 字节，两级表按完整大小分配。若仅映射 0x00000000 起两页、0x00400000 起两页及 0xFFFFF000 一页，页表共用多少空间？",
+    "explanationSupplement": "一级索引把虚拟空间按 2²² 字节分区，三段所在区分别为 0、1、1023。要分配一张一级表和三张二级表，每张 1024×4 B=4 KiB，共 16 KiB。",
+    "options": {
+      "A": "8 KiB",
+      "B": "12 KiB",
+      "C": "16 KiB",
+      "D": "20 KiB"
+    },
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 27 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#27",
+      "references": [
+        {
+          "ref": "topic-memory/27",
+          "label": "经典练习 · 存储管理 · 第 27 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#27"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-29",
+    "number": 72,
+    "conceptId": "page-replacement",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "OPT 需要在几个驻留页中选牺牲者时，它如何利用未来引用串？",
+    "explanationSupplement": "选下一次访问最靠后的一页。若某页以后永不被访问，其下次访问位置可视为无穷远。",
+    "options": {
+      "A": "当前累计使用最少",
+      "B": "未来最晚再被访问",
+      "C": "过去最久未被访问",
+      "D": "当前累计使用最多"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 29 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#29",
+      "references": [
+        {
+          "ref": "topic-memory/29",
+          "label": "经典练习 · 存储管理 · 第 29 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-31",
+    "number": 73,
+    "conceptId": "virtual-memory",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "关于虚拟内存的作用，下列哪一项不能从它的机制直接推出？",
+    "explanationSupplement": "虚拟内存把程序地址映射到物理地址，可只保留近期使用的页面，从而容纳更大程序与更多驻留进程。上下文切换仍需保存现场，跨地址空间时也可能处理 TLB，开销没有因此必然降低。",
+    "options": {
+      "A": "支持地址映射",
+      "B": "程序地址空间可大于主存",
+      "C": "按需驻留可支持更多并发进程",
+      "D": "必然减少上下文切换开销"
+    },
+    "answer": [
+      "D"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 31 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#31",
+      "references": [
+        {
+          "ref": "topic-memory/31",
+          "label": "经典练习 · 存储管理 · 第 31 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#31"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-33",
+    "number": 74,
+    "conceptId": "paging",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "字节寻址机器有 64 MiB 物理内存，32 位虚拟地址和 4 KiB 页。若平铺表只存物理页框号，并把每项向整字节取整，页表约多大？",
+    "explanationSupplement": "物理页框数 2²⁶/2¹²=2¹⁴，页框号 14 位向上取为 2 字节。虚拟页有 2²⁰ 个，完整表约需 2 MiB。状态及权限字段另外计入时会改变结果。",
+    "options": {
+      "A": "16 MiB",
+      "B": "8 MiB",
+      "C": "2 MiB",
+      "D": "24 MiB"
+    },
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 33 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#33",
+      "references": [
+        {
+          "ref": "topic-memory/33",
+          "label": "经典练习 · 存储管理 · 第 33 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#33"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-34",
+    "number": 75,
+    "conceptId": "virtual-memory",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "普通内存访问耗时 1 ms。缺页还额外花费 10 秒处理，完成后正常访存。若页驻留命中率是 99.99%，访存均值如何？",
+    "explanationSupplement": "缺页概率为 0.0001；换算为 10,000 ms 后，缺页成本的均摊值是 1 ms。加上每次普通访问的 1 ms，得到 2 ms。",
+    "options": {
+      "A": "1.9999 ms",
+      "B": "1 ms",
+      "C": "9.999 ms",
+      "D": "2 ms"
+    },
+    "answer": [
+      "D"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 34 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#34",
+      "references": [
+        {
+          "ref": "topic-memory/34",
+          "label": "经典练习 · 存储管理 · 第 34 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#34"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-35",
+    "number": 76,
+    "conceptId": "memory-allocation",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "初始有大小为 200、400、600、500、300、250 KiB 的空闲块。按 357、210、468、491 KiB 的次序分配，采用最佳适配。哪些原始块完全没用过？",
+    "explanationSupplement": "依次选择可容纳请求的最小空闲块，即 400、250、500、600 KiB，分割出来的尾料不足以后各请求。只有 200、300 KiB 两块未动过。",
+    "options": {
+      "A": "200、300 KiB",
+      "B": "200、250 KiB",
+      "C": "250、300 KiB",
+      "D": "300、400 KiB"
+    },
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 35 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#35",
+      "references": [
+        {
+          "ref": "topic-memory/35",
+          "label": "经典练习 · 存储管理 · 第 35 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#35"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-36",
+    "number": 77,
+    "conceptId": "paging",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "页大小 8 KiB，物理地址宽 32 位。页表项除物理页框号外还需有效 1 位、脏 1 位与权限 3 位。平铺表每项紧凑按字节存放，最大 24 MiB。虚拟地址能有多少位？",
+    "explanationSupplement": "页框号占 32−13=19 位，加 5 位后每项 24 位即 3 字节。24 MiB 对应 2²³ 项，虚拟页号需 23 位，加上 13 位偏移得 36。",
+    "options": {
+      "A": "36",
+      "B": "32",
+      "C": "28",
+      "D": "40"
+    },
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 36 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#36",
+      "references": [
+        {
+          "ref": "topic-memory/36",
+          "label": "经典练习 · 存储管理 · 第 36 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#36"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-41",
+    "number": 78,
+    "conceptId": "paging",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "字节寻址系统的物理地址宽 30 位，虚拟地址宽 32 位，页大小 4 KiB，每项页表占 32 位。可分配给保护位与其他状态的位数最多是多少？",
+    "explanationSupplement": "物理地址的低 12 位是偏移，不存在页表项中。高 18 位是页框号，表项剩余 32−18=14 位。",
+    "options": {
+      "A": "2",
+      "B": "10",
+      "C": "12",
+      "D": "14"
+    },
+    "answer": [
+      "D"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 41 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#41",
+      "references": [
+        {
+          "ref": "topic-memory/41",
+          "label": "经典练习 · 存储管理 · 第 41 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#41"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-43",
+    "number": 79,
+    "conceptId": "paging",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "40 位虚拟地址、16 KiB 页面，每个页表项 48 位，按字节紧凑存放。每进程用一张完整线性页表，需要多少 MiB？",
+    "explanationSupplement": "虚拟页号宽 40−14=26 位，表有 2²⁶ 项，页表项为 6 字节，所以页表需 2²⁶×6 B=384 MiB。",
+    "options": {
+      "A": "384",
+      "B": "48",
+      "C": "192",
+      "D": "96"
+    },
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 43 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#43",
+      "references": [
+        {
+          "ref": "topic-memory/43",
+          "label": "经典练习 · 存储管理 · 第 43 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#43"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-44",
+    "number": 80,
+    "conceptId": "page-replacement",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "10 个空页框，20 个互异页面按同一顺序循环两次。比较 LIFO（缺页时换出最近装入者）和 OPT 的缺页次数差。",
+    "explanationSupplement": "第一次两者都缺页 20 次；LIFO 第二轮只命中初次留住的前 9 页，余下 11 页缺页。OPT 首轮结束有前 9 页及最后一页驻留，第二轮可保留末页，只有 10 次缺页。总差为 1。",
+    "options": {
+      "A": "0",
+      "B": "1",
+      "C": "2",
+      "D": "3"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 44 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#44",
+      "references": [
+        {
+          "ref": "topic-memory/44",
+          "label": "经典练习 · 存储管理 · 第 44 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#44"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-46",
+    "number": 81,
+    "conceptId": "paging",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "页表单级且驻留于主存。查 TLB 用 10 ns，主存各次 50 ns，TLB 命中率 90%，没有缺页。平均访问时间为多少 ns？",
+    "explanationSupplement": "命中成本 60 ns，未命中多 50 ns。因而均值 60+0.1×50=65 ns。",
+    "options": {
+      "A": "54",
+      "B": "60",
+      "C": "65",
+      "D": "75"
+    },
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 46 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#46",
+      "references": [
+        {
+          "ref": "topic-memory/46",
+          "label": "经典练习 · 存储管理 · 第 46 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#46"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-47",
+    "number": 82,
+    "conceptId": "page-replacement",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "初始 4 个页框为空，每页 16 字节。虚拟地址依次为 0、4、8、20、24、36、44、12、68、72、80、84、28、32、88、92。LRU 下缺页几次，最终有哪些页号？",
+    "explanationSupplement": "地址除以 16 取整，所得页号为 0,0,0,1,1,2,2,0,4,4,5,5,1,2,5,5。缺页出现在第 1、4、6、9、11、13、14 次访问；最终驻留 1、2、4、5。",
+    "options": {
+      "A": "6 次，1、2、3、4",
+      "B": "7 次，1、2、4、5",
+      "C": "8 次，1、2、4、5",
+      "D": "9 次，1、2、3、5"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 47 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#47",
+      "references": [
+        {
+          "ref": "topic-memory/47",
+          "label": "经典练习 · 存储管理 · 第 47 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#47"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-48",
+    "number": 83,
+    "conceptId": "paging",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "匹配页表中四类标记的用途。Ⅰ 修改位、Ⅱ 写权限位、Ⅲ 引用位、Ⅳ 存在位；a 判断页是否驻留、b 决定换出时是否需要写回、c 访问保护、d 为选换出页提供依据。",
+    "explanationSupplement": "修改位保存写过与否；写权限限制写操作；引用状态记录页面是否被访问过，供置换近似判断；存在位表示映射对应的页当前是否可直接访问。",
+    "options": {
+      "A": "Ⅰd、Ⅱa、Ⅲb、Ⅳc",
+      "B": "Ⅰb、Ⅱc、Ⅲa、Ⅳd",
+      "C": "Ⅰc、Ⅱd、Ⅲa、Ⅳb",
+      "D": "Ⅰb、Ⅱc、Ⅲd、Ⅳa"
+    },
+    "answer": [
+      "D"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 48 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#48",
+      "references": [
+        {
+          "ref": "topic-memory/48",
+          "label": "经典练习 · 存储管理 · 第 48 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#48"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-49",
+    "number": 84,
+    "conceptId": "page-replacement",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "驻留页命中后计数加一，新装页计数清零。缺页且页框满时逐出计数最小者，并列时选最早装入者。3 个空页框顺序处理 A B C D A B E A B C D E B A D，缺页次数是多少？",
+    "explanationSupplement": "前七个引用均缺页；E 装入后的 A、B 分别积到 1，此后 C、D、E 反复换出未命中的第三页。B、A 各再命中，最后 D 再缺一次，因此共 7+3+1=11 次。",
+    "options": {
+      "A": "7",
+      "B": "9",
+      "C": "11",
+      "D": "13"
+    },
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 49 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#49",
+      "references": [
+        {
+          "ref": "topic-memory/49",
+          "label": "经典练习 · 存储管理 · 第 49 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#49"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-51",
+    "number": 85,
+    "conceptId": "virtual-memory",
+    "group": "经典练习",
+    "type": "multiple",
+    "stem": "在采用按需分页并具备适当硬件权限检查的系统上，哪些是虚拟内存允许实现的能力？",
+    "options": {
+      "A": "保证每一次访存都比直接访问物理内存更快",
+      "B": "为进程提供受隔离的地址空间",
+      "C": "使程序采用的虚拟地址独立于实际载入的物理页框号",
+      "D": "让合法虚拟映射占用的地址范围大于物理内存容量"
+    },
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "explanationSupplement": "页表使相同的虚拟地址在不同进程中对应各自的物理页框，权限位使内核能够施加访问限制。按需分页允许部分页面在外存或按需生成，但走页表和缺页都会增加额外开销。",
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 51 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#51",
+      "references": [
+        {
+          "ref": "topic-memory/51",
+          "label": "经典练习 · 存储管理 · 第 51 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#51"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-53",
+    "number": 86,
+    "conceptId": "virtual-memory",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "若一个进程呈现时间局部性，最符合它的下一次页访问的是哪种预测？",
+    "explanationSupplement": "近期被用过的页更可能很快再次访问，例如循环反复读取相同指令和数据。这是高概率的行为趋势，并不意味着肯定命中。",
+    "options": {
+      "A": "一定反复只访问刚才那一页",
+      "B": "有较大概率访问最近用过的一页",
+      "C": "一定访问当前驻留的一页",
+      "D": "必然触发缺页"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 53 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#53",
+      "references": [
+        {
+          "ref": "topic-memory/53",
+          "label": "经典练习 · 存储管理 · 第 53 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#53"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-54",
+    "number": 87,
+    "conceptId": "frame-allocation",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "系统经历分页抖动时，性能计数器中最直接的负担是什么？",
+    "explanationSupplement": "被换出的活跃页很快又被访问，使换入换出反复发生。调页 I/O 数上升，正常执行占用的时间降低。",
+    "options": {
+      "A": "调页 I/O 变少",
+      "B": "直接执行任务的时间一定变长",
+      "C": "发生过多的调页 I/O",
+      "D": "所有任务的响应更好"
+    },
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 54 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#54",
+      "references": [
+        {
+          "ref": "topic-memory/54",
+          "label": "经典练习 · 存储管理 · 第 54 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#54"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-55",
+    "number": 88,
+    "conceptId": "page-replacement",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "内核为何在页表项保留“脏”状态，尤其在置换前会读取它？",
+    "explanationSupplement": "从后备加载且一直未被写过的页可以直接丢弃，后续仍可从原副本加载。记录修改状态可让系统只在需要保存变化时写回。",
+    "options": {
+      "A": "避免换出未修改页面时做无用写入",
+      "B": "直接记录访问次序供精确 LRU",
+      "C": "用于阻止对页面的一切写操作",
+      "D": "与换页无关"
+    },
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 55 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#55",
+      "references": [
+        {
+          "ref": "topic-memory/55",
+          "label": "经典练习 · 存储管理 · 第 55 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#55"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-56",
+    "number": 89,
+    "conceptId": "memory-allocation",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "甲认为“分散空洞总量够但凑不出连续区”属于内部碎片，“已分配块比实际需求多的部分”属于外部碎片。乙认为分页消除了页框层面的外部碎片，但页内尾部仍可能浪费，分段可能产生外部碎片。判断两者。",
+    "explanationSupplement": "甲把名称反过来了：分配区以外的散洞叫外部碎片，分配区里面剩余空间叫内部碎片。页框固定大小、映射允许离散放置，支持乙的判断。",
+    "options": {
+      "A": "甲错乙对",
+      "B": "甲对乙错",
+      "C": "都对",
+      "D": "都错"
+    },
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 56 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#56",
+      "references": [
+        {
+          "ref": "topic-memory/56",
+          "label": "经典练习 · 存储管理 · 第 56 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#56"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-57",
+    "number": 90,
+    "conceptId": "virtual-memory",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "驻留命中时访存平均耗 M，缺页时从检测到最终访存全部平均耗 D。若总体平均为 X 且 D>M，怎样由三者求缺页概率？",
+    "explanationSupplement": "若缺页概率 p，则 X=(1−p)M+pD。移项得到 p=(X−M)/(D−M)。",
+    "options": {
+      "A": "(D - M) / (X - M)",
+      "B": "(X - M) / (D - M)",
+      "C": "(D - X) / (D - M)",
+      "D": "(X - M) / (D - X)"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 57 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#57",
+      "references": [
+        {
+          "ref": "topic-memory/57",
+          "label": "经典练习 · 存储管理 · 第 57 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#57"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-58",
+    "number": 91,
+    "conceptId": "virtual-memory",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "与把进程的整个地址空间作为一个单位换入换出相比，哪项是对请求分页的不可靠断言？",
+    "explanationSupplement": "按需调入可避免搬运未使用的页，也可以支持超过主存容量的逻辑地址空间。负载和页分配策略不当才容易引起更多 I/O，不能断言每次场景都更多。",
+    "options": {
+      "A": "程序可使用比 RAM 更大的地址范围",
+      "B": "一定比整进程交换做更多 I/O",
+      "C": "可让部分页面暂不驻留",
+      "D": "可只调入近期实际访问的页"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 58 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#58",
+      "references": [
+        {
+          "ref": "topic-memory/58",
+          "label": "经典练习 · 存储管理 · 第 58 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#58"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-59",
+    "number": 92,
+    "conceptId": "paging",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "系统的虚拟地址空间有 64 页，主存有 32 个页框，每页 512 字节。逻辑地址、物理地址最少分别用几位？",
+    "explanationSupplement": "页内偏移是 9 位。虚拟页号要 6 位、物理页框号要 5 位，合计分别为 15 位和 14 位。",
+    "options": {
+      "A": "14 和 15",
+      "B": "14 和 29",
+      "C": "15 和 14",
+      "D": "16 和 32"
+    },
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 59 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#59",
+      "references": [
+        {
+          "ref": "topic-memory/59",
+          "label": "经典练习 · 存储管理 · 第 59 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#59"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-60",
+    "number": 93,
+    "conceptId": "segmentation",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "段表项中，2 号段基址 1527、长度 498。若 CPU 访问（段号 2，偏移 1000），分段硬件如何处理？",
+    "explanationSupplement": "在作基址加法形成合法地址前应先检查偏移。1000≥498，超过段长，触发越界异常。",
+    "options": {
+      "A": "正常读取物理地址 2527",
+      "B": "触发地址越界异常",
+      "C": "产生资源死锁",
+      "D": "继续读取下一段内的单元"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 60 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#60",
+      "references": [
+        {
+          "ref": "topic-memory/60",
+          "label": "经典练习 · 存储管理 · 第 60 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#60"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-61",
+    "number": 94,
+    "conceptId": "paging",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "系统按字寻址，每页 2048 字，主存有 4 框。0、1、2 号虚页分别驻留框 3、2、0；3 号不驻留，其余虚页没有别名映射。物理字地址 25 对应哪个虚拟字地址？",
+    "explanationSupplement": "25<2048，因此物理地址落在 0 号框，偏移 25。给定页表中只有 2 号虚页映射这只框，故虚拟字地址为 2×2048+25=4121。",
+    "options": {
+      "A": "25",
+      "B": "6169",
+      "C": "2073",
+      "D": "4121"
+    },
+    "answer": [
+      "D"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 61 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#61",
+      "references": [
+        {
+          "ref": "topic-memory/61",
+          "label": "经典练习 · 存储管理 · 第 61 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#61"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-62",
+    "number": 95,
+    "conceptId": "page-replacement",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "虚拟页有 16 个，4 个物理页框最初为空。访问串为 0、2、4、5、2、4、3、11、2、10。采用 LRU 会缺几次？",
+    "explanationSupplement": "开头四个新页都缺页，接着 2、4 命中。随后请求 3 换去 0，11 换去 5，2 命中，10 换去 4，共 7 次缺页。",
+    "options": {
+      "A": "3",
+      "B": "5",
+      "C": "7",
+      "D": "8"
+    },
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 62 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#62",
+      "references": [
+        {
+          "ref": "topic-memory/62",
+          "label": "经典练习 · 存储管理 · 第 62 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#62"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-63",
+    "number": 96,
+    "conceptId": "frame-allocation",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "某系统调度进程数量增加后免费页框不断减少，近期访问的页无法同时驻留。以下哪项最能说明分页抖动的成因？",
+    "explanationSupplement": "多道程序度过高会让进程的活跃工作集无法被主存容纳。刚换出的页面很快再被访问，甚至连 LRU 等合理策略也无法仅凭替换顺序解决容量不足。",
+    "options": {
+      "A": "页面本身取很小的字节数",
+      "B": "驻留的进程工作集总和超过可用页框",
+      "C": "系统启用了 LRU",
+      "D": "系统启用了 FIFO"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 63 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#63",
+      "references": [
+        {
+          "ref": "topic-memory/63",
+          "label": "经典练习 · 存储管理 · 第 63 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#63"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-64",
+    "number": 97,
+    "conceptId": "paging",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "一段逻辑地址空间有 8 页，页大小为 1024 个字，物理内存共有 32 框。按字寻址时，物理地址和逻辑地址分别要几位？",
+    "explanationSupplement": "偏移 10 位，物理框号 5 位，逻辑页号 3 位，分别相加可得 15 位、13 位。",
+    "options": {
+      "A": "5, 3",
+      "B": "10, 10",
+      "C": "15, 13",
+      "D": "15, 15"
+    },
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 64 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#64",
+      "references": [
+        {
+          "ref": "topic-memory/64",
+          "label": "经典练习 · 存储管理 · 第 64 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#64"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-66",
+    "number": 98,
+    "conceptId": "paging",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "虚拟地址 32 位，页面为 4 KiB，每个线性页表项占 4 字节。一张覆盖整个进程虚拟地址空间的页表有多大？",
+    "explanationSupplement": "虚拟页号宽 20 位，需 2²⁰ 项。每项 4 B，合计 2²² B=4 MiB。",
+    "options": {
+      "A": "1 MB",
+      "B": "2 MB",
+      "C": "4 MB",
+      "D": "4 KB"
+    },
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 66 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#66",
+      "references": [
+        {
+          "ref": "topic-memory/66",
+          "label": "经典练习 · 存储管理 · 第 66 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#66"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-67",
+    "number": 99,
+    "conceptId": "paging",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "四级页表中的每一级以及实际数据都需 100 ns 主存读取，除非 TLB 已命中而可略过读表。查 TLB 用 20 ns，命中率 98%，不计缺页。平均访问耗时多少？",
+    "explanationSupplement": "基本成本 20+100 ns。只有 2% 的访问加四次读表，平均加 0.02×400=8 ns，得到 128 ns。",
+    "options": {
+      "A": "126",
+      "B": "128",
+      "C": "122",
+      "D": "120"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 67 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#67",
+      "references": [
+        {
+          "ref": "topic-memory/67",
+          "label": "经典练习 · 存储管理 · 第 67 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#67"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-71",
+    "number": 100,
+    "conceptId": "virtual-memory",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "驻留页命中率为 40%。命中时一次访问总时长 15 ns，未命中时已把辅存访问等费用统计在 120 ns 内。访问平均耗时多少 ns？",
+    "explanationSupplement": "以 0.40 和 0.60 分别作为两类访问的权重，计算 0.40×15+0.60×120=78 ns。",
+    "options": {
+      "A": "105",
+      "B": "68",
+      "C": "75",
+      "D": "78"
+    },
+    "answer": [
+      "D"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 71 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#71",
+      "references": [
+        {
+          "ref": "topic-memory/71",
+          "label": "经典练习 · 存储管理 · 第 71 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#71"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-72",
+    "number": 101,
+    "conceptId": "memory-allocation",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "判断三个断言。甲：总空闲够但找不出足够大的连续块是外部碎片的表现。乙：碎片可分为内部与外部。丙：若允许重定位，内存紧凑可以合并外部空洞。哪些成立？",
+    "explanationSupplement": "碎片空间可位于分配块之内，也可散落于块之间。甲描述后者；把在用分区搬到一侧可汇集空闲区域，故三条均成立。",
+    "options": {
+      "A": "仅甲、乙",
+      "B": "仅甲、丙",
+      "C": "仅乙、丙",
+      "D": "甲、乙、丙"
+    },
+    "answer": [
+      "D"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 72 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#72",
+      "references": [
+        {
+          "ref": "topic-memory/72",
+          "label": "经典练习 · 存储管理 · 第 72 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#72"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-74",
+    "number": 102,
+    "conceptId": "memory-allocation",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "可变分区表中有多个空闲块大于当前申请，选定一个后会切下申请大小，留下尾料。关于本次新尾料的大小，哪一项一定正确？",
+    "explanationSupplement": "最佳适配在所有能容纳申请的空闲块中选最小者。首次适配选遇到的第一个合适块，可以是同一块或更大块，因此最佳适配留下的尾料不可能更大。",
+    "options": {
+      "A": "首次适配总比下次适配留得大",
+      "B": "最差适配一定严格大于首次适配",
+      "C": "最佳适配不大于首次适配",
+      "D": "下次适配不大于最佳适配"
+    },
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 74 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#74",
+      "references": [
+        {
+          "ref": "topic-memory/74",
+          "label": "经典练习 · 存储管理 · 第 74 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#74"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-75",
+    "number": 103,
+    "conceptId": "paging",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "一级页表驻留主存。每次访问先串行查 TLB，耗时 20 ns，每次主存访问耗时 100 ns。95% 的访问命中 TLB；在未命中中，10% 缺页。每次调页 I/O 需 5000 ns，20% 的缺页还须先写回一个脏页。缺页路径计一次查表、调页开销和一次取数据，不另计重启、更新或其他开销。平均耗时是多少？",
+    "options": {
+      "A": "154.5 ns",
+      "B": "155.0 ns",
+      "C": "725.0 ns",
+      "D": "755.0 ns"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "三条路径分别是 0.95×120 ns，0.05×0.90×220 ns，0.05×0.10×6220 ns。缺页时调页期望成本是 5000+0.2×5000=6000 ns，加 TLB、页表与取数据得 6220 ns。三项加总为 155.0 ns。",
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 75 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#75",
+      "references": [
+        {
+          "ref": "topic-memory/75",
+          "label": "经典练习 · 存储管理 · 第 75 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#75"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-76",
+    "number": 104,
+    "conceptId": "paging",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "对普通固定大小页框的分页系统，哪项说法正确？",
+    "explanationSupplement": "一个进程的不同页可置入不连续页框，所以页框层面无需保留大块连续空间。页内尾料受页大小影响，页表有额外成本，多级表主要有助于管理稀疏地址范围。",
+    "options": {
+      "A": "可避免页框分配的外部碎片",
+      "B": "页大小无关内部碎片",
+      "C": "保存页表不消耗内存",
+      "D": "多级表唯一用途是支持不同页大小"
+    },
+    "answer": [
+      "A"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 76 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#76",
+      "references": [
+        {
+          "ref": "topic-memory/76",
+          "label": "经典练习 · 存储管理 · 第 76 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#76"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-process-33",
+    "number": 105,
+    "conceptId": "memory-allocation",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "系统同时有 4、8、20、2 KiB 四个固定分区，每个分区至多运行一个作业。六个作业在 t=0 按题表顺序等待，选择能容纳的最小空闲分区；释放分区后，先安排等待最早且可容纳的作业。各作业获分区后即可并行运行，忽略调度开销。第六个作业什么时候完成？",
+    "options": {
+      "A": "t=8",
+      "B": "t=18",
+      "C": "t=11",
+      "D": "t=19"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "t=0 的两个小分区分别给 2 KiB 和 3 KiB 作业，8 KiB 分区给 6 KiB 作业，14 KiB 作业进入 20 KiB 分区，直到 t=10。其后仅该分区能容纳 10 KiB 和 20 KiB 作业，它们依次运行 1 和 8 个时间单位，因此完成时刻是 10+1+8=19。",
+    "material": {
+      "headers": [
+        "作业",
+        "所需空间",
+        "运行时间"
+      ],
+      "rows": [
+        [
+          "1",
+          "2 KiB",
+          "4"
+        ],
+        [
+          "2",
+          "14 KiB",
+          "10"
+        ],
+        [
+          "3",
+          "3 KiB",
+          "2"
+        ],
+        [
+          "4",
+          "6 KiB",
+          "1"
+        ],
+        [
+          "5",
+          "10 KiB",
+          "1"
+        ],
+        [
+          "6",
+          "20 KiB",
+          "8"
+        ]
+      ]
+    },
+    "source": {
+      "basis": "经典练习 · 进程管理 · 第 33 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/process/#33",
+      "references": [
+        {
+          "ref": "topic-process/33",
+          "label": "经典练习 · 进程管理 · 第 33 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/process/#33"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-1-28",
+    "number": 106,
+    "conceptId": "virtual-memory",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "请求分页系统中，被访问的页尚未驻留，且没有空闲页框。假定选中的牺牲页需要写回，正确的时间顺序是哪一组？",
+    "options": {
+      "A": "选牺牲页，写回，报告缺页，再调入",
+      "B": "选牺牲页，调入，报告缺页，再写回",
+      "C": "检测缺页，选牺牲页并写回，再调入",
+      "D": "检测缺页，选牺牲页并先调入，再写回"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "访存触发缺页异常后才进入内核换页流程。先保全牺牲页的脏数据，再把缺页页内容装入空出的页框并修正映射。",
+    "source": {
+      "basis": "模拟卷 1 · 第 28 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/1/#28",
+      "references": [
+        {
+          "ref": "sim-1/28",
+          "label": "模拟卷 1 · 第 28 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/1/#28"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-1-46",
+    "number": 107,
+    "conceptId": "page-replacement",
+    "group": "模拟卷",
+    "type": "case",
+    "stem": "下表给出四个已占用页帧。装入及最近访问时刻自进程启动起计，R 为引用位，M 为修改位。换入虚页 4 时考虑 FIFO、LRU 和改进 CLOCK。",
+    "prompts": [
+      "三个算法各换出哪个物理页帧？",
+      "从表中原状态开始，用 LRU 执行引用序列 4、0、0、0、2、4、2、1、0、3、2，写出发生缺页的虚页及总次数。"
+    ],
+    "explanationSupplement": "FIFO 比较装入时刻，20 最早，换页帧 3。LRU 比较最后访问时刻，160 最早，换页帧 1。改进 CLOCK 的第一轮寻找(0,0)，页帧 1 唯一符合。演算 LRU，先后因访问 4、1、3 缺页，并分别换出 1、3、4，共三次。",
+    "material": {
+      "headers": [
+        "页帧",
+        "虚页",
+        "装入",
+        "最近访问",
+        "R",
+        "M"
+      ],
+      "rows": [
+        [
+          "0",
+          "2",
+          "60",
+          "161",
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "130",
+          "160",
+          "0",
+          "0"
+        ],
+        [
+          "2",
+          "0",
+          "26",
+          "162",
+          "1",
+          "0"
+        ],
+        [
+          "3",
+          "3",
+          "20",
+          "163",
+          "1",
+          "1"
+        ]
+      ]
+    },
+    "source": {
+      "basis": "模拟卷 1 · 第 46 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/1/#46",
+      "references": [
+        {
+          "ref": "sim-1/46",
+          "label": "模拟卷 1 · 第 46 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/1/#46"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-2-28",
+    "number": 108,
+    "conceptId": "virtual-memory",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "专供内存换页使用的磁盘区，其分配策略首先要优化什么？",
+    "options": {
+      "A": "整体作业数",
+      "B": "空间利用率",
+      "C": "每字节的成本",
+      "D": "换入与换出的耗时"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "换入延迟会阻塞缺页访存，换出延迟影响页框何时可重用，优先考虑快速定位和低开销 I/O。",
+    "source": {
+      "basis": "模拟卷 2 · 第 28 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/2/#28",
+      "references": [
+        {
+          "ref": "sim-2/28",
+          "label": "模拟卷 2 · 第 28 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/2/#28"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-2-29",
+    "number": 109,
+    "conceptId": "virtual-memory",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "找出错误的判断。I 页长翻倍必使缺页次数减半；II 请求分页能让进程使用大于当前获得的物理内存的虚拟空间；III 页越小总是越节省；IV 虚拟地址空间大小等于内存容量加外存容量。",
+    "options": {
+      "A": "I、III、IV",
+      "B": "II、III、IV",
+      "C": "III、IV",
+      "D": "I、II、III、IV"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "缺页取决于局部性和页框数，不能由页长的倍数单独推出。缩小页长或能减少内部碎片，也会增大页表。虚拟地址空间由地址宽度和系统约定限定。",
+    "source": {
+      "basis": "模拟卷 2 · 第 29 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/2/#29",
+      "references": [
+        {
+          "ref": "sim-2/29",
+          "label": "模拟卷 2 · 第 29 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/2/#29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-2-30",
+    "number": 110,
+    "conceptId": "paging",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "一台 64 位机器实际使用 48 位虚拟地址，用 8 KiB 页和 8 B 页表项。若每张页表最多占一页，至少需要几级？",
+    "options": {
+      "A": "3",
+      "B": "4",
+      "C": "5",
+      "D": "6"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "偏移量用 13 位，剩下 35 位页号。每页能放 1024 项，每级索引最多 10 位，三级不足而四级可覆盖。",
+    "source": {
+      "basis": "模拟卷 2 · 第 30 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/2/#30",
+      "references": [
+        {
+          "ref": "sim-2/30",
+          "label": "模拟卷 2 · 第 30 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/2/#30"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-2-46",
+    "number": 111,
+    "conceptId": "paging",
+    "group": "模拟卷",
+    "type": "case",
+    "stem": "分页系统有 256 KiB 主存，页大小为 1 KiB，位图中 0 表示空闲。按编号递增顺序，最先遇到的六个空闲页框是 21、22、28、29、34、35。给约 5.2 KiB 的作业依次分配最低号空闲框。",
+    "prompts": [
+      "列出从页号 0 起算的映射。",
+      "说明碎片的类型与大小。",
+      "另一套系统有 64 MiB 主存与 4 KiB 页，整段主存的页框位图需要多少字节？"
+    ],
+    "explanationSupplement": "作业占 6 页，页号 0～5 按顺序映射到 21、22、28、29、34、35。尾页剩约 0.8 KiB，是内部碎片。另一套系统有 2²⁶/2¹² 个页框，每框一位，位图长 2048 B。",
+    "source": {
+      "basis": "模拟卷 2 · 第 46 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/2/#46",
+      "references": [
+        {
+          "ref": "sim-2/46",
+          "label": "模拟卷 2 · 第 46 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/2/#46"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-3-27",
+    "number": 112,
+    "conceptId": "page-replacement",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "在请求分页的页表项中，修改位记录页是否写过。它主要在下面哪个环节提供信息？",
+    "options": {
+      "A": "应用修改变量之前",
+      "B": "系统选择空闲页框之前",
+      "C": "页被替换时，决定是否需要写回",
+      "D": "系统读入一张此前不在内存的页之前"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "内存副本自调入以来若未被修改，可直接丢弃有有效后备副本的页。脏页一般要先把修改写回，再重用物理页框。",
+    "source": {
+      "basis": "模拟卷 3 · 第 27 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/3/#27",
+      "references": [
+        {
+          "ref": "sim-3/27",
+          "label": "模拟卷 3 · 第 27 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/3/#27"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-3-28",
+    "number": 113,
+    "conceptId": "memory-allocation",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "动态分区的空洞按地址从低到高为 100、450、250、200、600 KiB，扫描位置初始在最低地址。依次申请 212、417、112、426 KiB，每次从选中空洞低地址划出，不做紧凑，下一次适应从上次分配处继续。哪个策略能全部满足？",
+    "options": {
+      "A": "首次适应",
+      "B": "循环首次适应",
+      "C": "最佳适应",
+      "D": "最坏适应"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "最佳适应依次选 250、450、200、600，剩余 38、33、88、174 KiB。首次适应先取 450 再取 600，最后没有能放 426 的区；循环首次及最坏适应也提前拆掉最后所需的大块。",
+    "source": {
+      "basis": "模拟卷 3 · 第 28 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/3/#28",
+      "references": [
+        {
+          "ref": "sim-3/28",
+          "label": "模拟卷 3 · 第 28 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/3/#28"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-3-29",
+    "number": 114,
+    "conceptId": "paging",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "主存 128 KiB 均分为 32 个页框。某作业的虚页 0～4 依次映到页框 3、8、4、6、9。若逻辑地址写成（虚页号，页内字节偏移）=(3,70)，对应的十进制物理地址是？",
+    "options": {
+      "A": "24646",
+      "B": "24576",
+      "C": "24070",
+      "D": "670"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "每页为 128 KiB÷32=4096 B。虚页 3 在页框 6，地址为 6×4096+70=24646。",
+    "source": {
+      "basis": "模拟卷 3 · 第 29 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/3/#29",
+      "references": [
+        {
+          "ref": "sim-3/29",
+          "label": "模拟卷 3 · 第 29 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/3/#29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-4-27",
+    "number": 115,
+    "conceptId": "memory-allocation",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "仅考虑被分配的区域内因尺寸舍入而未用的空间。六种方式为 I 固定分区、II 按需切分的动态分区、III 分页、IV 简单分段、V 段页式、VI 请求分段。按教材理想模型，哪几种会有内部碎片？",
+    "options": {
+      "A": "I、II",
+      "B": "I、III、V",
+      "C": "IV、V、VI",
+      "D": "III、V"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "固定分区和分页都从固定单位中分配，程序或段尾部可能只用掉其中一部分。按实际段长或请求长切割的模型则主要面对外部碎片。",
+    "source": {
+      "basis": "模拟卷 4 · 第 27 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/4/#27",
+      "references": [
+        {
+          "ref": "sim-4/27",
+          "label": "模拟卷 4 · 第 27 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/4/#27"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-4-28",
+    "number": 116,
+    "conceptId": "page-replacement",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "从空页框开始按 LRU 访问虚页 1、3、2、1、1、3、5、1、3、2、1、5。分别使用 3 个和 4 个页框时，缺页率约为哪组？",
+    "options": {
+      "A": "50%、33.3%",
+      "B": "25%、100%",
+      "C": "25%、33.3%",
+      "D": "50%、75%"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "三个页框在第 1、2、3、7、10、12 次访问缺页，6/12=50%。四个页框留得下全部四种虚页，只有首次引用各页时缺页，4/12≈33.3%。",
+    "source": {
+      "basis": "模拟卷 4 · 第 28 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/4/#28",
+      "references": [
+        {
+          "ref": "sim-4/28",
+          "label": "模拟卷 4 · 第 28 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/4/#28"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-4-31",
+    "number": 117,
+    "conceptId": "memory-allocation",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "管理内存的位图由 8 个字组成，每字 32 位，字和位均从 0 编号。归还编号 100 的内存块，需要改动哪个位置？",
+    "options": {
+      "A": "字 3 位 5",
+      "B": "字 4 位 4",
+      "C": "字 3 位 4",
+      "D": "字 4 位 5"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "100÷32 的整数商为 3、余数为 4，所以清字 3 的第 4 位。",
+    "source": {
+      "basis": "模拟卷 4 · 第 31 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/4/#31",
+      "references": [
+        {
+          "ref": "sim-4/31",
+          "label": "模拟卷 4 · 第 31 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/4/#31"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-5-28",
+    "number": 118,
+    "conceptId": "virtual-memory",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "大数组按下标连续存放且跨很多页。若比较访问相邻数据的倾向，哪种典型访问方式更容易在不相邻页间跳跃？",
+    "options": {
+      "A": "连续存储的栈顶访问",
+      "B": "从头到尾线性扫描",
+      "C": "依次遍历连续向量元素",
+      "D": "对有序数组做二分查找"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "二分查找在前几步会将索引移动一大段，连续两次比较可能跨过很多页。这里考查空间局部性，整体复杂度仍要另行比较。",
+    "source": {
+      "basis": "模拟卷 5 · 第 28 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/5/#28",
+      "references": [
+        {
+          "ref": "sim-5/28",
+          "label": "模拟卷 5 · 第 28 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/5/#28"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-5-29",
+    "number": 119,
+    "conceptId": "virtual-memory",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "请求分页系统的驻留页访问为 1 μs。若缺页且被替换页为干净页，处理并完成本次访问需 8 μs；若换出脏页则需 20 μs。假定缺页换出时遇到脏页的比例为 70%，忽略 TLB 的额外耗时。要使期望访问时间不超过 2 μs，允许的缺页率约为多少？",
+    "options": {
+      "A": "5.7%",
+      "B": "11%",
+      "C": "6.5%",
+      "D": "50%"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "条件在缺页下的平均时长为 0.3×8+0.7×20=16.4 μs。设缺页率 p，整体期望为 1(1−p)+16.4p μs。不超过 2 要求 p≤1/15.4≈6.49%。",
+    "source": {
+      "basis": "模拟卷 5 · 第 29 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/5/#29",
+      "references": [
+        {
+          "ref": "sim-5/29",
+          "label": "模拟卷 5 · 第 29 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/5/#29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-5-30",
+    "number": 120,
+    "conceptId": "frame-allocation",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "某请求分页系统的 CPU 利用率仅 8%，交换区用了 55%，交换磁盘却有 97% 的时间在忙。已查明大量缺页源于同时驻留的工作集放不进内存。哪组措施直接减少这类频繁换页？I 扩大交换区；II 增加物理内存；III 增加 CPU；IV 提高磁盘速度；V 降低多道程度。",
+    "options": {
+      "A": "II、III、IV",
+      "B": "II、V",
+      "C": "I、II",
+      "D": "II、III、V"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "更大的主存或更少的并发作业都使每个工作集更可能在内存驻留。更快的盘能缩短一次调页的耗时，但不直接降低缺页发生次数。",
+    "source": {
+      "basis": "模拟卷 5 · 第 30 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/5/#30",
+      "references": [
+        {
+          "ref": "sim-5/30",
+          "label": "模拟卷 5 · 第 30 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/5/#30"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-5-46",
+    "number": 121,
+    "conceptId": "segmentation",
+    "group": "模拟卷",
+    "type": "case",
+    "stem": "采用 32 位分段地址，高 16 位为段号，低 16 位为偏移。代码在段 0，读取参数 x 的地址为 0x10108。指令按 4 字节前进，0x240 处为 push x，0x244 为 call 0x360，随后一条在 0x248。SP 初始为 0x70FF0，每次入栈先减 4 再写。",
+    "prompts": [
+      "写出 x 的物理地址和 push x 的物理写入地址。",
+      "执行 call 后，入栈的返回地址、新 SP 和新 PC 分别是什么？",
+      "函数内从 [SP+4] 读入寄存器会取得什么？"
+    ],
+    "explanationSupplement": "x 位于段 1 偏移 0x0108，物理地址 0x11900+0x0108=0x11A08。push 后 SP=0x70FEC，段 7 基址加偏移得到 0x13FEC。call 把下一条指令的逻辑地址 0x248 压栈，SP 变为 0x70FE8，PC 变为 0x360。此时 [SP+4] 对应先前保存参数的槽位，读到 x。",
+    "material": {
+      "headers": [
+        "段号",
+        "物理基址",
+        "长度",
+        "权限"
+      ],
+      "rows": [
+        [
+          "0",
+          "0x10000",
+          "0x18C0",
+          "只读"
+        ],
+        [
+          "1",
+          "0x11900",
+          "0x03FF",
+          "只读"
+        ],
+        [
+          "7",
+          "0x13000",
+          "0x0FFF",
+          "读写"
+        ]
+      ]
+    },
+    "source": {
+      "basis": "模拟卷 5 · 第 46 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/5/#46",
+      "references": [
+        {
+          "ref": "sim-5/46",
+          "label": "模拟卷 5 · 第 46 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/5/#46"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-6-28",
+    "number": 122,
+    "conceptId": "paging",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "讨论用主存页表进行动态地址转换的分页管理。I 没有 TLB 和 Cache 时，读取一个驻留数据单元至少访问主存两次；II 分页完全没有碎片；III 应用必须自行在汇编寻址表达式中给出页号；IV 装入时把所有地址一次改成物理地址后仍通过页表逐次动态翻译。哪项成立？",
+    "options": {
+      "A": "I、II、IV",
+      "B": "I、IV",
+      "C": "仅 I",
+      "D": "I、III"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "最简一级页表也要先读页表项，再读数据。页内舍入仍会出现内部碎片，程序通常使用线性虚拟地址，地址翻译发生于访问时。",
+    "source": {
+      "basis": "模拟卷 6 · 第 28 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/6/#28",
+      "references": [
+        {
+          "ref": "sim-6/28",
+          "label": "模拟卷 6 · 第 28 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/6/#28"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-6-29",
+    "number": 123,
+    "conceptId": "page-replacement",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "页式系统的二维数组 A 有 128 行、每行 128 个元素，按行连续且页对齐，每页存一行。进程占两个页框，代码页初始驻留并在每次数据访问之间反复使用，另一个框初为空。按 LRU，分别以列优先和行优先遍历并写全数组，发生多少次数据缺页？",
+    "options": {
+      "A": "128×128，128",
+      "B": "128，128×128",
+      "C": "64，64×64",
+      "D": "64×64，64"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "代码常驻将另一个框留给数据。列优先相邻两次访问分别落在不同行，每次访问都会替换数据页。行优先同一行的后续 127 次访问命中，仅切行时首次缺页。",
+    "source": {
+      "basis": "模拟卷 6 · 第 29 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/6/#29",
+      "references": [
+        {
+          "ref": "sim-6/29",
+          "label": "模拟卷 6 · 第 29 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/6/#29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-6-30",
+    "number": 124,
+    "conceptId": "frame-allocation",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "考虑 I 普通动态分区、II 简单分页、III 请求分页、IV 不做按需调入的简单段页式、V 简单分段、VI 请求分段。进程的工作集反复被换出并很快又要调入，这种抖动会在哪些方案中出现？",
+    "options": {
+      "A": "I、II、V",
+      "B": "III、IV",
+      "C": "仅 III",
+      "D": "III、VI"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "本题抖动指由于不在内存引起的持续调入、置换。请求分页与请求分段都允许进程只部分驻留，其他列出的简单方案不按需求调入被访问的部分。",
+    "source": {
+      "basis": "模拟卷 6 · 第 30 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/6/#30",
+      "references": [
+        {
+          "ref": "sim-6/30",
+          "label": "模拟卷 6 · 第 30 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/6/#30"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-7-27",
+    "number": 125,
+    "conceptId": "memory-allocation",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "用户地址区间为 [126,512) KiB。采用首次适应，选中空洞后从高地址向低地址分配，相邻空洞立即合并。依次分配 A=80、B=56、C=120 KiB，释放 A、C，再分配 D=156、E=81 KiB。最小剩余空洞多大？",
+    "options": {
+      "A": "12 KiB",
+      "B": "13 KiB",
+      "C": "89 KiB",
+      "D": "56 KiB"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "首次三次分配后，低地址仅剩 130 KiB。释放 C 后与之合并成 250 KiB，释放 A 另外形成一个 80 KiB 空洞，中间被 B 隔开。D 和 E 先后从 250 KiB 的低址空洞上端划走 156、81 KiB，剩 13 KiB。",
+    "source": {
+      "basis": "模拟卷 7 · 第 27 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/7/#27",
+      "references": [
+        {
+          "ref": "sim-7/27",
+          "label": "模拟卷 7 · 第 27 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/7/#27"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-7-28",
+    "number": 126,
+    "conceptId": "page-replacement",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "比较 I FIFO 可能出现页框变多而缺页也增加；II LRU 可能出现该现象；III 工作集在虚拟地址空间中已经足以避免工作集缺页；IV 工作集尽可能驻留在物理内存，才可大幅减少对应的缺页。哪两项成立？",
+    "options": {
+      "A": "I、III",
+      "B": "I、IV",
+      "C": "II、III",
+      "D": "II、IV"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "FIFO 缺少包含性，可能有 Belady 异常。LRU 较小容量的驻留集是较大容量驻留集的子集，增加页框不会使缺页更多。热页必须实际驻留才能命中。",
+    "source": {
+      "basis": "模拟卷 7 · 第 28 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/7/#28",
+      "references": [
+        {
+          "ref": "sim-7/28",
+          "label": "模拟卷 7 · 第 28 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/7/#28"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-7-29",
+    "number": 127,
+    "conceptId": "virtual-memory",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "请求分页下，访存的地址转换环节可能因哪些情况陷入内核？I 虚拟地址超出合法映射；II 目标虚页尚未驻留；III 本次访问违反读写权限；IV 系统内存分配器先前返回“容量不足”。",
+    "options": {
+      "A": "I、II",
+      "B": "I、II、III、IV",
+      "C": "仅 II",
+      "D": "I、II、III"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "地址越界、不驻留、权限不符都可由当前访存检测并报异常；分配器的错误返回本身不是 MMU 对一次地址转换的异常。",
+    "source": {
+      "basis": "模拟卷 7 · 第 29 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/7/#29",
+      "references": [
+        {
+          "ref": "sim-7/29",
+          "label": "模拟卷 7 · 第 29 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/7/#29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-7-46",
+    "number": 128,
+    "conceptId": "page-replacement",
+    "group": "模拟卷",
+    "type": "case",
+    "stem": "虚拟页式系统用主存中一级页表且无 TLB，页面 100 B。虚拟地址访问顺序为 10、11、104、170、73、309、185、245、246、434、458、364，程序共 460 B。给它两个初始为空的物理页框。",
+    "prompts": [
+      "本题的缺页异常和外设异步中断，分别由什么触发，处理后回到哪里？",
+      "分别计算 FIFO 与 LRU 的缺页次数。",
+      "主存单次访问 10 ms，缺页服务另耗 25 ms，结束后重启整个访存。如果平均有效访问不超过 22 ms，缺页率最大是多少？"
+    ],
+    "explanationSupplement": "缺页由当前指令同步触发，调页后可重新执行访存；设备中断源于独立的外设事件，通常在指令边界处理后恢复现场。引用页号为 0、0、1、1、0、3、1、2、2、4、4、3；FIFO 缺页 6 次，LRU 在装入 3 的时候换出 1，因此紧接着访问 1 也缺页，共 7 次。正常访问两次主存费 20 ms；发现缺页再做服务和重试共 10+25+20=55 ms。由 20(1−p)+55p≤22，得 p≤2/35≈5.71%。",
+    "source": {
+      "basis": "模拟卷 7 · 第 46 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/7/#46",
+      "references": [
+        {
+          "ref": "sim-7/46",
+          "label": "模拟卷 7 · 第 46 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/7/#46"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-8-28",
+    "number": 129,
+    "conceptId": "segmentation",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "假定一个程序可能由多个段或页组成。I 动态分区、II 固定分区、III 分页、IV 段页式、V 分段，这些方案中哪些能把同一个程序放在若干不相邻的内存区域？",
+    "options": {
+      "A": "I、II",
+      "B": "III、IV",
+      "C": "III、IV、V",
+      "D": "I、III、IV、V"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "III、IV 以页为物理分配单位，各页可放不同位置；V 要求每个段内部连续，允许不同段分开。普通分区方案给一个作业一整片。",
+    "source": {
+      "basis": "模拟卷 8 · 第 28 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/8/#28",
+      "references": [
+        {
+          "ref": "sim-8/28",
+          "label": "模拟卷 8 · 第 28 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/8/#28"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-8-29",
+    "number": 130,
+    "conceptId": "virtual-memory",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "针对虚拟存储的常见实现，哪项理解成立？",
+    "options": {
+      "A": "段页式以段组织逻辑空间、以页框分配物理内存；虚存允许工作集以外的合法页暂不驻留",
+      "B": "请求分页必须任由每个进程使用任意页大小",
+      "C": "启动作业固定只装入它的 10%～30%",
+      "D": "最佳适应空洞搜索是实现虚存的必要机制"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "段页式先确定段，再用页表选择物理页框。部分驻留由虚拟内存支持，初始调入量与页大小都由系统策略和硬件约束决定。",
+    "source": {
+      "basis": "模拟卷 8 · 第 29 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/8/#29",
+      "references": [
+        {
+          "ref": "sim-8/29",
+          "label": "模拟卷 8 · 第 29 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/8/#29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-8-45",
+    "number": 131,
+    "conceptId": "page-replacement",
+    "group": "模拟卷",
+    "type": "case",
+    "stem": "某进程按字节寻址，页大小 1024 B，表内各数字为十进制。逐项查看地址时只根据同一页表判断命中与否、忽略访存造成的位更新。随后单独执行一次对虚页 2 的读访问，假定没有空闲页框，改进 CLOCK 在本进程的驻留页中选牺牲页。",
+    "prompts": [
+      "在换页前分别转换地址 793、1197、2099、3320、4188、5332。",
+      "指出哪一虚页被淘汰，新页和旧页的表项如何更新，再按更新后的页表复查这六个地址。"
+    ],
+    "explanationSupplement": "虚页号是地址除 1024 的整数商，分别为 0～5，偏移依次为 793、173、51、248、92、212。原结果为 4889、3245、缺页、1272、缺页、5332。驻留页中虚页 3 是唯一 (R,M)=(0,0) 的页，应回收它的页框 1，并把其存在位清零。将页 2 置存在、页框设为 1，完成读访问后 R=1、M=0。复查结果为 4889、3245、1075、缺页、缺页、5332。",
+    "material": {
+      "headers": [
+        "虚页",
+        "存在",
+        "R",
+        "M",
+        "页框"
+      ],
+      "rows": [
+        [
+          "0",
+          "1",
+          "1",
+          "0",
+          "4"
+        ],
+        [
+          "1",
+          "1",
+          "1",
+          "1",
+          "3"
+        ],
+        [
+          "2",
+          "0",
+          "0",
+          "0",
+          "—"
+        ],
+        [
+          "3",
+          "1",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "4",
+          "0",
+          "0",
+          "0",
+          "—"
+        ],
+        [
+          "5",
+          "1",
+          "0",
+          "1",
+          "5"
+        ]
+      ]
+    },
+    "source": {
+      "basis": "模拟卷 8 · 第 45 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/8/#45",
+      "references": [
+        {
+          "ref": "sim-8/45",
+          "label": "模拟卷 8 · 第 45 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/8/#45"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,552 @@
+{
+  "title": "内存管理",
+  "subtitle": "从一个虚拟地址出发，跟踪地址转换、缺页和页面置换。",
+  "sections": [
+    {
+      "id": "memory-allocation",
+      "title": "3.1 地址重定位与连续分配",
+      "summary": "用内存空洞图比较首次、最佳和最坏适应，并区分两种碎片。",
+      "keyTakeaway": "动态重定位在访存时形成物理地址。动态分区的分配算法比较的是符合条件的空闲分区。",
+      "pitfall": "内部碎片位于已分配单元内，外部碎片位于单元之间。地址界限检查通常发生在加上基址之前。",
+      "example": "最佳适应先完整使用 6，再由 8 分出 7，剩下 1 与 12，最大 12。",
+      "bodyHtml": "<h4 id=\"memory-allocation-detail-1\" class=\"lesson-detail\">逻辑地址、物理地址与保护</h4>\n<p>固定装入可在装入时完成地址变换。动态重定位常在执行时由 MMU 把作业地址加上基址，检查 0≤偏移&lt;界限，允许在更新基址后搬移进程。</p>\n<p>覆盖技术让同一程序不同部分分时使用一块内存；交换以进程等较大单位暂存；请求分页通常以页为调入调出单位。共享区域需要对映射和权限共同管理。</p>\n<h4 id=\"memory-allocation-detail-2\" class=\"lesson-detail\">固定分区和动态分区</h4>\n<p>单一连续分配通常只为一个用户作业提供连续区域。固定分区按预划边界分配，可能在分区内部浪费。动态分区按需求切割，释放时合并物理相邻的空洞。</p>\n<table class=\"reference-table\"><thead><tr><th scope=\"col\">算法</th><th scope=\"col\">挑选规则</th></tr></thead><tbody><tr><td>首次适应</td><td>按地址从头找第一个足够大的空洞</td></tr><tr><td>循环首次适应</td><td>从上次查找位置出发，必要时回绕</td></tr><tr><td>最佳适应</td><td>选能容纳请求的最小空洞</td></tr><tr><td>最坏适应</td><td>选最大的空洞</td></tr></tbody></table>\n<p>若多块空闲总量充足却没有足够大的连续分区，可以在允许重定位的前提下紧凑。</p>\n<figure class=\"lesson-figure\" data-os-wide><div class=\"scan-diagram\" role=\"region\" aria-label=\"共用地址轴的首次适应与最佳适应\" tabindex=\"0\"><svg viewBox=\"0 0 590 214\" role=\"img\" aria-label=\"共用地址轴的首次适应与最佳适应\"><title>共用地址轴的首次适应与最佳适应</title><text x=\"565\" y=\"26\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">地址</text><text x=\"122\" y=\"26\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">0</text><path d=\"M122 38 L122 198\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><text x=\"182\" y=\"26\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">6</text><path d=\"M182 38 L182 198\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><text x=\"202\" y=\"26\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">8</text><path d=\"M202 38 L202 198\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><text x=\"282\" y=\"26\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">16</text><path d=\"M282 38 L282 198\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><text x=\"402\" y=\"26\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">28</text><path d=\"M402 38 L402 198\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><text x=\"482\" y=\"26\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">36</text><path d=\"M482 38 L482 198\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><text x=\"542\" y=\"26\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">42</text><path d=\"M542 38 L542 198\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><text x=\"12\" y=\"69\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\">请求前</text><rect x=\"122\" y=\"44\" width=\"80\" height=\"35\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"162\" y=\"66.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">空 8</text><rect x=\"202\" y=\"44\" width=\"80\" height=\"35\" rx=\"7\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><text x=\"242\" y=\"66.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">占用</text><rect x=\"282\" y=\"44\" width=\"120\" height=\"35\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"342\" y=\"66.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">空 12</text><rect x=\"402\" y=\"44\" width=\"80\" height=\"35\" rx=\"7\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><text x=\"442\" y=\"66.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">占用</text><rect x=\"482\" y=\"44\" width=\"60\" height=\"35\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"512\" y=\"66.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">空 6</text><text x=\"12\" y=\"121\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\">首次适应</text><rect x=\"122\" y=\"96\" width=\"60\" height=\"35\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"152\" y=\"118.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">新 6</text><rect x=\"182\" y=\"96\" width=\"20\" height=\"35\" rx=\"7\" fill=\"var(--warning-soft)\" stroke=\"var(--control-line)\"/><text x=\"192\" y=\"118\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"var(--heading)\">余2</text><rect x=\"202\" y=\"96\" width=\"80\" height=\"35\" rx=\"7\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><text x=\"242\" y=\"118.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">占用</text><rect x=\"282\" y=\"96\" width=\"120\" height=\"35\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"342\" y=\"118.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">空 12</text><rect x=\"402\" y=\"96\" width=\"80\" height=\"35\" rx=\"7\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><text x=\"442\" y=\"118.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">占用</text><rect x=\"482\" y=\"96\" width=\"60\" height=\"35\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"512\" y=\"118.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">空 6</text><text x=\"12\" y=\"173\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\">最佳适应</text><rect x=\"122\" y=\"148\" width=\"80\" height=\"35\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"162\" y=\"170.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">空 8</text><rect x=\"202\" y=\"148\" width=\"80\" height=\"35\" rx=\"7\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><text x=\"242\" y=\"170.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">占用</text><rect x=\"282\" y=\"148\" width=\"120\" height=\"35\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"342\" y=\"170.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">空 12</text><rect x=\"402\" y=\"148\" width=\"80\" height=\"35\" rx=\"7\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><text x=\"442\" y=\"170.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">占用</text><rect x=\"482\" y=\"148\" width=\"60\" height=\"35\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"512\" y=\"170.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">新 6</text></svg></div><figcaption>请求大小为 6。首次适应在 [0,8) 内切出 [0,6)，最佳适应占用 [36,42)。既有占用块始终位于 [8,16) 与 [28,36)。</figcaption></figure>\n<h4 id=\"memory-allocation-example\" class=\"lesson-detail\">用动态分区模拟两次分配</h4>\n<ol><li>空洞沿地址顺序为 8、12、6，另有已分配块隔开。请求序列是 6、7。</li><li>首次适应从 8 切出 6，再从 12 切出 7，余下空洞 2、5、6，最大 6。</li><li>最佳适应先完整使用 6，再由 8 分出 7，剩下 1 与 12，最大 12。</li></ol>"
+    },
+    {
+      "id": "paging",
+      "title": "3.2 页表、TLB 与地址转换",
+      "summary": "从十六进制虚拟地址一路算出物理地址，并拆开访问耗时。",
+      "keyTakeaway": "页号用于查映射，页内偏移在分页转换中保持不变。TLB 缓存地址转换，数据缓存缓存的是数据或指令。",
+      "pitfall": "TLB 未命中先走页表。页表项表明页不在内存时才进入缺页流程，权限检查失败则由相应的保护机制处理。",
+      "example": "命中率 90% 且没有缺页时，平均耗时 0.9×110+0.1×310=130 ns。",
+      "bodyHtml": "<h4 id=\"paging-detail-1\" class=\"lesson-detail\">单级页表和 TLB</h4>\n<p>页大小为 2ᵏ 字节时，低 k 位是页内偏移，其余位是虚页号。相同大小的物理页框让页内偏移原样拼接。页表项可记录页框、存在、读写权限、访问和修改等信息。</p>\n<p>TLB 命中且允许访问可直接构造物理地址。未命中时遍历页表，映射存在就补入 TLB。多进程切换时可刷新相关 TLB 项，或用地址空间标识区分。</p>\n<h4 id=\"paging-detail-2\" class=\"lesson-detail\">多级页表和访存时长</h4>\n<p>多级结构把虚页号再切分为页目录索引和下级页表索引。未使用的虚地址区可以省去对应下级表。页表容量用表项数乘表项长度计算。</p>\n<p>串行 TLB 且二级页表、不考虑缺页和缓存时，命中耗时 T+M，未命中耗时 T+3M。命中率 h 时用 h(T+M)+(1−h)(T+3M)。明确题设是否允许并行访存。</p>\n<figure class=\"lesson-figure\" data-os-compact><div class=\"scan-diagram\" role=\"region\" aria-label=\"虚拟地址 0x1234 到物理地址 0x5234\" tabindex=\"0\"><svg viewBox=\"0 0 760 250\" role=\"img\" aria-label=\"虚拟地址 0x1234 到物理地址 0x5234\"><title>虚拟地址 0x1234 到物理地址 0x5234</title><text x=\"5\" y=\"41\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">虚拟地址</text><rect x=\"112\" y=\"12\" width=\"160\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"192\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">VPN=0x1</text><rect x=\"276\" y=\"12\" width=\"480\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"516\" y=\"35\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\">偏移=0x234</text><text x=\"516\" y=\"54\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\">12 位</text><text x=\"5\" y=\"117\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">页表命中</text><rect x=\"112\" y=\"88\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"211.667\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">VPN 0x1</text><path d=\"M314.333 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"334.333\" y=\"88\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">存在、允许读</text><path d=\"M536.667 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"556.667\" y=\"88\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"656.333\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">PFN 0x5</text><text x=\"5\" y=\"193\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">物理地址</text><rect x=\"112\" y=\"164\" width=\"160\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"192\" y=\"196\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">PFN=0x5</text><rect x=\"276\" y=\"164\" width=\"480\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"516\" y=\"187\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\">偏移=0x234</text><text x=\"516\" y=\"206\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\">12 位不变</text></svg></div><div class=\"os-figure-mobile\"><div class=\"os-figure-lane\"><strong>虚拟地址</strong><ul><li>VPN=0x1</li><li>偏移=0x234 · 12 位</li></ul></div><div class=\"os-figure-lane\"><strong>页表命中</strong><ol><li>VPN 0x1</li><li>存在、允许读</li><li>PFN 0x5</li></ol></div><div class=\"os-figure-lane\"><strong>物理地址</strong><ul><li>PFN=0x5</li><li>偏移=0x234 · 12 位不变</li></ul></div></div><figcaption>页大小 4 KiB。用虚页号索引，再把页框号与原偏移拼接。</figcaption></figure>\n<h4 id=\"paging-two-level-walk\" class=\"lesson-detail\">用同一地址走三条转换路径</h4>\n<figure class=\"lesson-figure\" data-os-wide><div class=\"scan-diagram\" role=\"region\" aria-label=\"二级页表、TLB、缺页与指令重启\" tabindex=\"0\"><svg viewBox=\"0 0 760 627\" role=\"img\" aria-label=\"二级页表、TLB、缺页与指令重启\"><title>二级页表、TLB、缺页与指令重启</title><rect x=\"23\" y=\"18\" width=\"208\" height=\"54\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"127\" y=\"50\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">目录索引 1 · 10 位</text><rect x=\"232\" y=\"18\" width=\"251\" height=\"54\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"357.5\" y=\"50\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">页表索引 1 · 10 位</text><rect x=\"484\" y=\"18\" width=\"252\" height=\"54\" rx=\"7\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><text x=\"610\" y=\"50\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">页内偏移 0x234 · 12 位</text><text x=\"380\" y=\"95\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\">VA 0x00401234　VPN 0x401　4 KiB 页、4 B 表项</text><rect x=\"285\" y=\"122\" width=\"190\" height=\"43\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"380\" y=\"148.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">查 TLB：VPN 0x401</text><rect x=\"36\" y=\"207\" width=\"166\" height=\"52\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"119\" y=\"228.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">命中</text><text x=\"119\" y=\"247.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">取得 PFN 0x5</text><rect x=\"277\" y=\"207\" width=\"206\" height=\"52\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"380\" y=\"228.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">未命中</text><text x=\"380\" y=\"247.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">读目录项 [1]</text><rect x=\"277\" y=\"282\" width=\"206\" height=\"52\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"380\" y=\"313\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">读下级页表项 [1]</text><rect x=\"36\" y=\"383\" width=\"210\" height=\"50\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"141\" y=\"403.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">存在位为 1</text><text x=\"141\" y=\"422.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">取得 PFN 0x5</text><rect x=\"522\" y=\"383\" width=\"210\" height=\"50\" rx=\"7\" fill=\"var(--warning-soft)\" stroke=\"var(--warning)\"/><text x=\"627\" y=\"403.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">存在位为 0</text><text x=\"627\" y=\"422.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">合法访问触发缺页</text><rect x=\"522\" y=\"456\" width=\"210\" height=\"61\" rx=\"7\" fill=\"var(--warning-soft)\" stroke=\"var(--control-line)\"/><text x=\"627\" y=\"482\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">调入页到帧 0x5</text><text x=\"627\" y=\"501\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">重建映射、重启访存</text><rect x=\"164\" y=\"553\" width=\"378\" height=\"53\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"353\" y=\"575\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">物理地址 0x00005234</text><text x=\"353\" y=\"594\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">帧号 0x5 ＋ 原偏移 0x234</text><path d=\"M380 104 L380 121M376 112 L380 121 L384 112\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><path d=\"M310 166 L310 181 L119 181 L119 206M115 197 L119 206 L123 197\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><path d=\"M380 166 L380 206M376 197 L380 206 L384 197\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><path d=\"M380 260 L380 281M376 272 L380 281 L384 272\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><path d=\"M331 335 L331 359 L141 359 L141 382M137 373 L141 382 L145 373\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><path d=\"M429 335 L429 359 L627 359 L627 382M623 373 L627 382 L631 373\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><path d=\"M627 434 L627 455M623 446 L627 455 L631 446\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><path d=\"M119 260 L119 280 L23 280 L23 579.5 L163 579.5M154 583.5 L163 579.5 L154 575.5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><path d=\"M141 434 L141 487 L300 487 L300 552M296 543 L300 552 L304 543\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><path d=\"M627 518 L627 579.5 L543 579.5M552 575.5 L543 579.5 L552 583.5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/></svg></div><figcaption>假设访问合法、已经通过权限检查，且缺页路径调入到同一个示例页框。三条路径最终都用页内偏移 0x234，只有走表与调页成本不同。</figcaption></figure>\n<table class=\"reference-table\"><thead><tr><th scope=\"col\">路径</th><th scope=\"col\">访问过程</th><th scope=\"col\">按本节假设的耗时</th></tr></thead><tbody><tr><td>TLB 命中</td><td>查 TLB，读数据</td><td>10+100=110 ns</td></tr><tr><td>TLB 未命中且页驻留</td><td>查 TLB，读目录、页表和数据</td><td>10+3×100=310 ns</td></tr><tr><td>合法缺页</td><td>查表发现缺页，可能回写，再调页、重启</td><td>另加调页和恢复成本，按题设计算</td></tr></tbody></table>\n<h4 id=\"paging-example\" class=\"lesson-detail\">把地址转换和耗时算在同一张纸上</h4>\n<ol><li>虚拟地址 0x1234 拆为页 1 和偏移 0x234。若页 1 驻留在帧 5，物理地址为 0x5234。</li><li>若二级页表、TLB 串行查找需 10 ns、每次主存 100 ns，TLB 命中路径 110 ns，未命中但页在内存的路径 310 ns。</li><li>命中率 90% 且没有缺页时，平均耗时 0.9×110+0.1×310=130 ns。</li></ol>\n<p>联系阅读　<a href=\"../organization/04.html\">组成原理中的存储器</a></p>"
+    },
+    {
+      "id": "segmentation",
+      "title": "3.3 分段与段页式管理",
+      "summary": "用代码段和数据段说明逻辑边界、共享保护与分页的组合。",
+      "keyTakeaway": "分段先按段号取段基址与段长，检查段内偏移。段页式先查段表，再检查边界并查本段页表。",
+      "pitfall": "若段长为 L，合法偏移是 0 至 L−1，偏移恰好为 L 时越界。",
+      "example": "段内偏移 0x300 恰好为 768，越界。即使某页表项中有旧值也不能使用。",
+      "bodyHtml": "<h4 id=\"segmentation-detail-1\" class=\"lesson-detail\">基本分段</h4>\n<p>按代码、数据、栈等逻辑单位划分。逻辑地址由段号和段内偏移组成。内核可按段设权限和共享，段长可不同，物理上连续的段可能造成外部碎片。</p>\n<p>分页的分配单位固定，逻辑地址通常按页大小自动拆分，最后一页的空余属于内部碎片。</p>\n<h4 id=\"segmentation-detail-2\" class=\"lesson-detail\">段页式的三段地址</h4>\n<p>段表项指向该段的页表并记录段长或边界。把段内地址拆为段内页号和页内偏移，再按页表项查页框。</p>\n<p>先确定段合法和权限，再判断页是否驻留。若无 TLB，常见模型查段表、查页表再访数据，需要三次主存操作。</p>\n<figure class=\"lesson-figure\" data-os-compact><div class=\"scan-diagram\" role=\"region\" aria-label=\"段页式的定位链\" tabindex=\"0\"><svg viewBox=\"0 0 760 250\" role=\"img\" aria-label=\"段页式的定位链\"><title>段页式的定位链</title><text x=\"5\" y=\"41\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">逻辑地址</text><rect x=\"112\" y=\"12\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"218\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">段号 2</text><rect x=\"328\" y=\"12\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">段内页 1</text><rect x=\"544\" y=\"12\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"650\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">页内偏移 0x34</text><text x=\"5\" y=\"117\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">表项路径</text><rect x=\"112\" y=\"88\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"211.667\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">查段表并检查段限</text><path d=\"M314.333 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"334.333\" y=\"88\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">查段 2 页表的第 1 项</text><path d=\"M536.667 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"556.667\" y=\"88\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"656.333\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">物理页框 9</text><text x=\"5\" y=\"193\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">物理地址</text><rect x=\"112\" y=\"164\" width=\"213.333\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"218.667\" y=\"196\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">帧号 9</text><rect x=\"329.333\" y=\"164\" width=\"426.667\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"542.667\" y=\"196\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">偏移 0x34</text></svg></div><div class=\"os-figure-mobile\"><div class=\"os-figure-lane\"><strong>逻辑地址</strong><ul><li>段号 2</li><li>段内页 1</li><li>页内偏移 0x34</li></ul></div><div class=\"os-figure-lane\"><strong>表项路径</strong><ol><li>查段表并检查段限</li><li>查段 2 页表的第 1 项</li><li>物理页框 9</li></ol></div><div class=\"os-figure-lane\"><strong>物理地址</strong><ul><li>帧号 9</li><li>偏移 0x34</li></ul></div></div><figcaption>段限检查通过后才使用段页表中的映射信息。</figcaption></figure>\n<h4 id=\"segmentation-example\" class=\"lesson-detail\">判定一个边界访问和一个正常访问</h4>\n<ol><li>段 2 长度 768 B，页大小 256 B，第 1 页映射到物理页框 9。</li><li>段内偏移 0x134 小于 768，页号为 1、偏移为 0x34，物理地址为 0x934。</li><li>段内偏移 0x300 恰好为 768，越界。即使某页表项中有旧值也不能使用。</li></ol>"
+    },
+    {
+      "id": "virtual-memory",
+      "title": "3.4 请求分页与缺页异常",
+      "summary": "从一次写入缺页追踪保存现场、换出和重启指令。",
+      "keyTakeaway": "虚拟内存利用局部性用较少页框支持较大虚拟地址空间。缺页可以恢复，前提是访问合法且系统能取得页面。",
+      "pitfall": "对存在但只读的页写入可能触发保护异常。若系统将其标记为写时复制，则可由专门路径创建私有页。",
+      "example": "若页 7 超出映射区域，转入非法地址处理。增加页框并不会使这个地址合法。",
+      "bodyHtml": "<h4 id=\"virtual-memory-detail-1\" class=\"lesson-detail\">局部性与页面状态</h4>\n<p>循环体重复执行带来时间局部性，顺序访问相邻数组元素带来空间局部性。请求分页只装入当下实际用到的页。虚拟地址宽度约束地址空间上限，实际可用大小还受系统布局等因素影响。</p>\n<p>访问位记录近期触达，修改位标记内存内容与后备存储不同。替换干净页常可省去回写，脏页通常要先保存。</p>\n<h4 id=\"virtual-memory-detail-2\" class=\"lesson-detail\">缺页处理顺序</h4>\n<p>先检查地址和访问权限。合法缺页需取得空闲帧或选出牺牲页。若牺牲页需写回，先确保内容保存。读入或构造目标页后更新页表、刷新旧 TLB 转换，重启原指令。</p>\n<p>等待磁盘期间可运行其他进程。没有磁盘读取的缺页也可能出现，例如首次访问匿名零页。</p>\n<figure class=\"lesson-figure\" data-os-compact><div class=\"scan-diagram\" role=\"region\" aria-label=\"一次合法缺页的处理路径\" tabindex=\"0\"><svg viewBox=\"0 0 760 174\" role=\"img\" aria-label=\"一次合法缺页的处理路径\"><title>一次合法缺页的处理路径</title><text x=\"5\" y=\"41\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">CPU</text><rect x=\"112\" y=\"12\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"183.875\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">访问页 7</text><path d=\"M258.75 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"278.75\" y=\"12\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"350.625\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">缺页异常</text><path d=\"M425.5 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"445.5\" y=\"12\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"517.375\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">阻塞等待</text><path d=\"M592.25 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"612.25\" y=\"12\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"684.125\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">指令重启</text><text x=\"5\" y=\"117\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">内核</text><rect x=\"112\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"183.875\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">检查权限</text><path d=\"M258.75 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"278.75\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"350.625\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">选页框</text><path d=\"M425.5 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"445.5\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"517.375\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">回写 / 调入</text><path d=\"M592.25 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"612.25\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"684.125\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">更新映射</text></svg></div><div class=\"os-figure-mobile\"><div class=\"os-figure-lane\"><strong>CPU</strong><ol><li>访问页 7</li><li>缺页异常</li><li>阻塞等待</li><li>指令重启</li></ol></div><div class=\"os-figure-lane\"><strong>内核</strong><ol><li>检查权限</li><li>选页框</li><li>回写 / 调入</li><li>更新映射</li></ol></div></div><figcaption>两行从上向下对照追踪。只有新映射准备好，访问才能继续。</figcaption></figure>\n<p>可结合前一节的<a href=\"#paging-two-level-walk\">二级页表三条转换路径</a>，对照重启前后的页表项。</p>\n<h4 id=\"virtual-memory-example\" class=\"lesson-detail\">区分干净牺牲页、脏牺牲页和非法地址</h4>\n<ol><li>访问页 7 的读权限有效但页未驻留。若有空闲帧，可直接调入。</li><li>若没有空闲帧，换出干净且已有后备副本的页可省回写，换出脏页一般要保留修改。</li><li>若页 7 超出映射区域，转入非法地址处理。增加页框并不会使这个地址合法。</li></ol>"
+    },
+    {
+      "id": "page-replacement",
+      "title": "3.5 页面置换算法",
+      "summary": "用访问序列记录每次命中、缺页、牺牲页和指针位置。",
+      "keyTakeaway": "FIFO 看装入顺序，LRU 看最近访问，OPT 需要知道未来。Clock 通过访问位近似近期使用情况。",
+      "pitfall": "Clock 扫过 A=1 的页时先清位再前进。改进型 Clock 还考虑脏页的回写代价，扫描细节按题设。",
+      "example": "LRU 从最久到最近为 [2,3,1]，页 4 替换 2。此时两者累计缺页均为 4。",
+      "bodyHtml": "<h4 id=\"page-replacement-detail-1\" class=\"lesson-detail\">OPT、FIFO 与 LRU</h4>\n<table class=\"reference-table\"><thead><tr><th scope=\"col\">算法</th><th scope=\"col\">选择哪个页</th><th scope=\"col\">复算时记录</th></tr></thead><tbody><tr><td>OPT</td><td>下次访问最晚或以后不用的页</td><td>当前位置之后的首次出现</td></tr><tr><td>FIFO</td><td>最早进入内存且仍在其中的页</td><td>入队次序，命中不改次序</td></tr><tr><td>LRU</td><td>最近一次访问最早的页</td><td>每次命中也更新最近性</td></tr></tbody></table>\n<p>FIFO 增加页框后可能增加缺页，即 Belady 异常。LRU 和 OPT 具备栈性质，较多页框包含较少页框的常驻集合，因此缺页数不增加。</p>\n<h4 id=\"page-replacement-detail-2\" class=\"lesson-detail\">Clock、改进型 Clock</h4>\n<p>Clock 从指针开始检查，A=0 可选中，A=1 清零并向前。换入的页通常置 A=1，指针向下一帧移动。</p>\n<p>改进型 Clock 常依次寻找 (A,M)=(0,0) 与 (0,1)，并在指定扫描阶段清访问位。脏页写回比干净页替换代价更高。</p>\n<figure class=\"lesson-figure\" data-os-compact><div class=\"scan-diagram\" role=\"region\" aria-label=\"三页框下访问 1、2、3、1、4\" tabindex=\"0\"><svg viewBox=\"0 0 760 326\" role=\"img\" aria-label=\"三页框下访问 1、2、3、1、4\"><title>三页框下访问 1、2、3、1、4</title><text x=\"5\" y=\"41\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">初态</text><rect x=\"112\" y=\"12\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"218\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">框 0 空</text><rect x=\"328\" y=\"12\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">框 1 空</text><rect x=\"544\" y=\"12\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"650\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">框 2 空</text><text x=\"5\" y=\"117\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">装满</text><rect x=\"112\" y=\"88\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"218\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">1</text><rect x=\"328\" y=\"88\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">2</text><rect x=\"544\" y=\"88\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"650\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">3</text><text x=\"5\" y=\"193\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">FIFO</text><rect x=\"112\" y=\"164\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"218\" y=\"196\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">4 替换 1</text><rect x=\"328\" y=\"164\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"196\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">2</text><rect x=\"544\" y=\"164\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"650\" y=\"196\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">3</text><text x=\"5\" y=\"269\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">LRU</text><rect x=\"112\" y=\"240\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"218\" y=\"272\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">1 刚访问</text><rect x=\"328\" y=\"240\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"272\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">4 替换 2</text><rect x=\"544\" y=\"240\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"650\" y=\"272\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">3</text></svg></div><div class=\"os-figure-mobile\"><div class=\"os-figure-lane\"><strong>初态</strong><ul><li>框 0 空</li><li>框 1 空</li><li>框 2 空</li></ul></div><div class=\"os-figure-lane\"><strong>装满</strong><ul><li>1</li><li>2</li><li>3</li></ul></div><div class=\"os-figure-lane\"><strong>FIFO</strong><ul><li>4 替换 1</li><li>2</li><li>3</li></ul></div><div class=\"os-figure-lane\"><strong>LRU</strong><ul><li>1 刚访问</li><li>4 替换 2</li><li>3</li></ul></div></div><figcaption>命中页 1 时，FIFO 与 LRU 保留不同的时间顺序，下一次缺页淘汰不同页面。</figcaption></figure>\n<h4 id=\"page-replacement-example\" class=\"lesson-detail\">分别找 FIFO、LRU 遇到页 4 时的牺牲页</h4>\n<ol><li>前三次访问把 1、2、3 装入。访问 1 是命中，缺页数保持 3。</li><li>FIFO 的装入队列仍为 [1,2,3]，页 4 替换 1。</li><li>LRU 从最久到最近为 [2,3,1]，页 4 替换 2。此时两者累计缺页均为 4。</li></ol>"
+    },
+    {
+      "id": "frame-allocation",
+      "title": "3.6 页框分配、工作集与抖动",
+      "summary": "从短期热点窗口判断页框够不够用。",
+      "keyTakeaway": "固定或可变分配描述配额是否变化，局部或全局置换描述牺牲页的候选范围。活跃工作集缺少页框时易抖动。",
+      "pitfall": "工作集大小是窗口内不同页面的个数。缺页率升高也可能由访问阶段切换造成，应结合时间窗口判断。",
+      "example": "到第 7 项时窗口为 [4,2,2,5]，三帧有条件容纳当前热点。",
+      "bodyHtml": "<h4 id=\"frame-allocation-detail-1\" class=\"lesson-detail\">分配和置换的两个维度</h4>\n<p>固定分配给进程稳定页框数，可变分配允许按负载增减。局部置换只看本进程的页框，全局置换可从允许的更大范围取帧。</p>\n<p>固定分配常与局部置换配合，全局跨进程换出会改变各进程实际占有量。可从本进程是否能吃到他人帧判断问题的作用范围。</p>\n<h4 id=\"frame-allocation-detail-2\" class=\"lesson-detail\">工作集与缺页率调节</h4>\n<p>工作集 W(t,Δ) 是最近 Δ 次访问涉及的不同页面集合。若活跃进程工作集总量超出可用页框，系统可能不断重复调入刚换出的页。</p>\n<p>可增加页框或挂起部分进程以降低竞争。按缺页率调节时，高于阈值可增配或减少活跃数，低于阈值可回收部分帧。</p>\n<h4 id=\"frame-allocation-detail-3\" class=\"lesson-detail\">初始页框分配与调入时机</h4>\n<p>平均分配给各任务相同帧数，按比例分配可依据进程地址空间或申请页数，按优先级分配可倾斜给重要任务。操作系统还要为某些指令或访问模式保证最低帧数。</p>\n<p>预调页按预计局部性提前装入一组页，未使用的页会浪费 I/O。按需调页只在合法缺页时调入。文件映射一般以相关文件为后备，匿名页可按系统策略清零或使用交换空间。</p>\n<figure class=\"lesson-figure\" data-os-wide><div class=\"scan-diagram\" role=\"region\" aria-label=\"两个访问窗口中的工作集\" tabindex=\"0\"><svg viewBox=\"0 0 760 174\" role=\"img\" aria-label=\"两个访问窗口中的工作集\"><title>两个访问窗口中的工作集</title><text x=\"5\" y=\"41\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">访问流</text><rect x=\"112\" y=\"12\" width=\"88.5714\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"156.286\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">1</text><rect x=\"204.571\" y=\"12\" width=\"88.5714\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"248.857\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">3</text><rect x=\"297.143\" y=\"12\" width=\"88.5714\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"341.429\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">1</text><rect x=\"389.714\" y=\"12\" width=\"88.5714\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">4</text><rect x=\"482.286\" y=\"12\" width=\"88.5714\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"526.571\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">2</text><rect x=\"574.857\" y=\"12\" width=\"88.5714\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"619.143\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">2</text><rect x=\"667.429\" y=\"12\" width=\"88.5714\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"711.714\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">5</text><text x=\"5\" y=\"117\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">Δ=4</text><rect x=\"112\" y=\"88\" width=\"320\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"272\" y=\"111\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\">窗口 1：3,1,4,2</text><text x=\"272\" y=\"130\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\">工作集大小 4</text><rect x=\"436\" y=\"88\" width=\"320\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"596\" y=\"111\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\">窗口 2：4,2,2,5</text><text x=\"596\" y=\"130\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\">工作集大小 3</text></svg></div><figcaption>横向移动窗口时，只统计各窗口里的不同页。</figcaption></figure>\n<h4 id=\"frame-allocation-example\" class=\"lesson-detail\">判断三个页框能否装下当前工作集</h4>\n<ol><li>访问流是 1、3、1、4、2、2、5，窗口大小 4。</li><li>访问到第 5 项时，窗口 [3,1,4,2] 包含四页，三个帧放不下。</li><li>到第 7 项时窗口为 [4,2,2,5]，三帧有条件容纳当前热点。</li></ol>"
+    },
+    {
+      "id": "mapped-files",
+      "title": "3.7 内存映射文件与写时复制",
+      "summary": "沿着一次 mmap 读写追踪文件页、共享修改和私有副本。",
+      "keyTakeaway": "映射文件令虚拟地址范围对应文件偏移。共享映射可传播修改，私有映射允许写时复制。",
+      "pitfall": "建立映射之后通常仍可能在首次访问时发生缺页。写入共享映射与数据已可靠落盘不是同一事件。",
+      "example": "若该映射为私有映射，在其中写入可触发写时复制，文件原位置内容保持不变。",
+      "bodyHtml": "<h4 id=\"mapped-files-detail-1\" class=\"lesson-detail\">mmap 与文件偏移</h4>\n<p>映射指定文件偏移和虚拟地址区间的对应关系。读某个虚拟地址时，系统可将对应文件页映射入页表。若共享缓存中已有页面，建立映射可能无需访盘。</p>\n<p>共享映射使同一文件页的共享写入对其他映射可见；何时落盘由同步调用和系统回写规则决定。</p>\n<h4 id=\"mapped-files-detail-2\" class=\"lesson-detail\">私有映射和写时复制</h4>\n<p>多个映射可先共享不可写物理页。第一次写触发保护处理，系统建立只属于写入者的页副本，并更新其页表权限。</p>\n<p>fork 可借助同类机制推迟复制。仅共有只读页不会造成写入传播。</p>\n<figure class=\"lesson-figure\" data-os-compact><div class=\"scan-diagram\" role=\"region\" aria-label=\"从共享文件页到私有副本\" tabindex=\"0\"><svg viewBox=\"0 0 760 174\" role=\"img\" aria-label=\"从共享文件页到私有副本\"><title>从共享文件页到私有副本</title><text x=\"5\" y=\"41\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">写入前</text><rect x=\"112\" y=\"12\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"218\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">P1 的虚拟页</text><rect x=\"328\" y=\"12\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">文件页 F12</text><rect x=\"544\" y=\"12\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"650\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">P2 的虚拟页</text><text x=\"5\" y=\"117\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">P2 私有写</text><rect x=\"112\" y=\"88\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"211.667\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">P2 写触发异常</text><path d=\"M314.333 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"334.333\" y=\"88\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">复制 F12</text><path d=\"M536.667 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"556.667\" y=\"88\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"656.333\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">P2 映射私有帧</text></svg></div><div class=\"os-figure-mobile\"><div class=\"os-figure-lane\"><strong>写入前</strong><ul><li>P1 的虚拟页</li><li>文件页 F12</li><li>P2 的虚拟页</li></ul></div><div class=\"os-figure-lane\"><strong>P2 私有写</strong><ol><li>P2 写触发异常</li><li>复制 F12</li><li>P2 映射私有帧</li></ol></div></div><figcaption>P1 仍读取原文件页。P2 后续读取的是自己的副本。</figcaption></figure>\n<h4 id=\"mapped-files-example\" class=\"lesson-detail\">计算 mmap 区间中的文件偏移</h4>\n<ol><li>文件偏移 0x2000 映射到虚拟基址 0x400000。</li><li>读取虚拟地址 0x401234，区间内偏移是 0x1234，对应文件偏移 0x3234。</li><li>若该映射为私有映射，在其中写入可触发写时复制，文件原位置内容保持不变。</li></ol>"
+    }
+  ],
+  "mindmap": [
+    {
+      "label": "3.1 地址重定位与连续分配",
+      "target": "memory-allocation",
+      "children": [
+        {
+          "label": "逻辑地址、物理地址与保护",
+          "lessonAnchor": "memory-allocation-detail-1",
+          "children": [
+            {
+              "label": "动态重定位｜物理地址＝基址＋偏移",
+              "lessonAnchor": "memory-allocation-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "基址／界限｜检查范围后计算地址",
+              "lessonAnchor": "memory-allocation-detail-1"
+            },
+            {
+              "label": "覆盖、交换、请求分页｜关注管理单位与触发条件",
+              "lessonAnchor": "memory-allocation-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "固定分区和动态分区",
+          "lessonAnchor": "memory-allocation-detail-2",
+          "children": [
+            {
+              "label": "首次/循环首次｜差别在扫描起点",
+              "lessonAnchor": "memory-allocation-detail-2"
+            },
+            {
+              "label": "最佳适应｜优先最小可用洞，可能留下小碎片",
+              "lessonAnchor": "memory-allocation-detail-2"
+            },
+            {
+              "label": "最坏适应｜切割最大的可容纳空闲分区",
+              "lessonAnchor": "memory-allocation-detail-2"
+            },
+            {
+              "label": "合并与紧凑｜合并只处理相邻空闲，紧凑需要搬移",
+              "lessonAnchor": "memory-allocation-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "用动态分区模拟两次分配",
+          "lessonAnchor": "memory-allocation-example",
+          "children": [
+            {
+              "label": "初始空闲｜空洞按地址顺序为 8、12、6，依次请求 6、7",
+              "lessonAnchor": "memory-allocation-example"
+            },
+            {
+              "label": "首次适应｜8 切 6、12 切 7，剩余空洞 2、5、6（最大 6）",
+              "lessonAnchor": "memory-allocation-example"
+            },
+            {
+              "label": "最佳适应｜先用尽 6，再由 8 切 7，剩余 1 与 12（最大 12）",
+              "lessonAnchor": "memory-allocation-example"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "3.2 页表、TLB 与地址转换",
+      "target": "paging",
+      "children": [
+        {
+          "label": "单级页表和 TLB",
+          "lessonAnchor": "paging-detail-1",
+          "children": [
+            {
+              "label": "地址拆分｜VPN＝VA÷页大小的整数商，偏移＝余数",
+              "lessonAnchor": "paging-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "物理地址｜PFN×页大小＋偏移",
+              "lessonAnchor": "paging-detail-1"
+            },
+            {
+              "label": "TLB 失配｜先走页表，缺页由存在位决定",
+              "lessonAnchor": "paging-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "多级页表和访存时长",
+          "lessonAnchor": "paging-detail-2",
+          "children": [
+            {
+              "label": "常见 32 位拆分｜4 KiB 页、4 B 表项时 10＋10＋12",
+              "lessonAnchor": "paging-detail-2"
+            },
+            {
+              "label": "未命中访存｜两次走表，一次取数据",
+              "lessonAnchor": "paging-detail-2"
+            },
+            {
+              "label": "有效访问时间｜按路径概率加权",
+              "lessonAnchor": "paging-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "用同一地址走三条转换路径",
+          "lessonAnchor": "paging-two-level-walk",
+          "children": [
+            {
+              "label": "地址拆分｜VA 0x00401234 → 目录索引 1、页表索引 1、页内偏移 0x234",
+              "lessonAnchor": "paging-two-level-walk"
+            },
+            {
+              "label": "TLB 命中｜不读目录或页表，查 TLB 后读目标数据",
+              "lessonAnchor": "paging-two-level-walk"
+            },
+            {
+              "label": "TLB 未命中且页在内存｜读两级表，再访存，共三次主存访问",
+              "lessonAnchor": "paging-two-level-walk"
+            },
+            {
+              "label": "合法缺页｜存在位为 0，调入、更新映射后重新执行原指令",
+              "lessonAnchor": "paging-two-level-walk"
+            }
+          ]
+        },
+        {
+          "label": "把地址转换和耗时算在同一张纸上",
+          "lessonAnchor": "paging-example",
+          "children": [
+            {
+              "label": "地址转换｜0x1234 拆为页 1 + 偏移 0x234，驻留帧 5 得 0x5234",
+              "lessonAnchor": "paging-example"
+            },
+            {
+              "label": "路径耗时｜二级页表+串行 TLB(10 ns)+主存(100 ns)：命中 110 ns，未命中 310 ns",
+              "lessonAnchor": "paging-example"
+            },
+            {
+              "label": "平均访问｜90% 命中且无缺页时，0.9×110 + 0.1×310 = 130 ns",
+              "lessonAnchor": "paging-example"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "3.3 分段与段页式管理",
+      "target": "segmentation",
+      "children": [
+        {
+          "label": "基本分段",
+          "lessonAnchor": "segmentation-detail-1",
+          "children": [
+            {
+              "label": "页｜定长的存储管理单位",
+              "lessonAnchor": "segmentation-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "段｜变长的程序逻辑单位",
+              "lessonAnchor": "segmentation-detail-1"
+            },
+            {
+              "label": "段界检查｜段号有效且段内偏移小于段长",
+              "lessonAnchor": "segmentation-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "段页式的三段地址",
+          "lessonAnchor": "segmentation-detail-2",
+          "children": [
+            {
+              "label": "逻辑地址｜段号、段内页号、页内偏移",
+              "lessonAnchor": "segmentation-detail-2"
+            },
+            {
+              "label": "段表项｜段长与本段页表位置",
+              "lessonAnchor": "segmentation-detail-2"
+            },
+            {
+              "label": "段页式｜保护按段，物理分配按页框",
+              "lessonAnchor": "segmentation-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "判定一个边界访问和一个正常访问",
+          "lessonAnchor": "segmentation-example",
+          "children": [
+            {
+              "label": "段页参数｜段 2 长 768 B，页 256 B，页 1 映射到页框 9",
+              "lessonAnchor": "segmentation-example"
+            },
+            {
+              "label": "合法访问｜偏移 0x134 < 768，拆为页 1 + 0x34，得物理地址 0x934",
+              "lessonAnchor": "segmentation-example"
+            },
+            {
+              "label": "越界拦截｜偏移 0x300 = 768 触发段越界，不再继续查页表",
+              "lessonAnchor": "segmentation-example"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "3.4 请求分页与缺页异常",
+      "target": "virtual-memory",
+      "children": [
+        {
+          "label": "局部性与页面状态",
+          "lessonAnchor": "virtual-memory-detail-1",
+          "children": [
+            {
+              "label": "局部性｜近期热点与地址邻域",
+              "lessonAnchor": "virtual-memory-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "存在位｜区分驻留和缺页",
+              "lessonAnchor": "virtual-memory-detail-1"
+            },
+            {
+              "label": "访问位／修改位｜分别用于估计近期使用与回写成本",
+              "lessonAnchor": "virtual-memory-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "缺页处理顺序",
+          "lessonAnchor": "virtual-memory-detail-2",
+          "children": [
+            {
+              "label": "合法访问｜先核对映射与权限",
+              "lessonAnchor": "virtual-memory-detail-2"
+            },
+            {
+              "label": "选择帧｜空闲帧优先，必要时替换",
+              "lessonAnchor": "virtual-memory-detail-2"
+            },
+            {
+              "label": "更新页表与 TLB｜清除旧映射后恢复访存",
+              "lessonAnchor": "virtual-memory-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "区分干净牺牲页、脏牺牲页和非法地址",
+          "lessonAnchor": "virtual-memory-example",
+          "children": [
+            {
+              "label": "空闲帧调入｜页 7 权限合法但未驻留，有空闲帧时直接调入",
+              "lessonAnchor": "virtual-memory-example"
+            },
+            {
+              "label": "牺牲页回写｜无空闲帧时，干净页可省写回，脏页需先写回外存",
+              "lessonAnchor": "virtual-memory-example"
+            },
+            {
+              "label": "非法地址｜超出映射区按段错误/异常处理，与页框数量无关",
+              "lessonAnchor": "virtual-memory-example"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "3.5 页面置换算法",
+      "target": "page-replacement",
+      "children": [
+        {
+          "label": "OPT、FIFO 与 LRU",
+          "lessonAnchor": "page-replacement-detail-1",
+          "children": [
+            {
+              "label": "FIFO｜命中不移动队首",
+              "lessonAnchor": "page-replacement-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "LRU｜命中刷新最近访问次序",
+              "lessonAnchor": "page-replacement-detail-1"
+            },
+            {
+              "label": "OPT｜只看未来，通常用作基准",
+              "lessonAnchor": "page-replacement-detail-1"
+            },
+            {
+              "label": "Belady｜增加页框反而增加缺页",
+              "lessonAnchor": "page-replacement-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "Clock、改进型 Clock",
+          "lessonAnchor": "page-replacement-detail-2",
+          "children": [
+            {
+              "label": "访问位 A｜第二次机会是清位并跳过",
+              "lessonAnchor": "page-replacement-detail-2"
+            },
+            {
+              "label": "修改位 M｜同等近期使用情况优先干净页",
+              "lessonAnchor": "page-replacement-detail-2"
+            },
+            {
+              "label": "记录指针｜起始位置不同可产生不同牺牲页",
+              "lessonAnchor": "page-replacement-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "分别找 FIFO、LRU 遇到页 4 时的牺牲页",
+          "lessonAnchor": "page-replacement-example",
+          "children": [
+            {
+              "label": "前四次访问｜1、2、3 依次装入，再访 1 命中，累计缺页 3 次",
+              "lessonAnchor": "page-replacement-example"
+            },
+            {
+              "label": "FIFO 替换｜按装入队列 [1,2,3]，访问页 4 时换出最早装入的 1",
+              "lessonAnchor": "page-replacement-example"
+            },
+            {
+              "label": "LRU 替换｜按最近访问 [2,3,1]，访问页 4 时换出最久未用的 2",
+              "lessonAnchor": "page-replacement-example"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "3.6 页框分配、工作集与抖动",
+      "target": "frame-allocation",
+      "children": [
+        {
+          "label": "分配和置换的两个维度",
+          "lessonAnchor": "frame-allocation-detail-1",
+          "children": [
+            {
+              "label": "固定/可变｜进程配额是否增减",
+              "lessonAnchor": "frame-allocation-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "局部/全局｜候选页来自哪里",
+              "lessonAnchor": "frame-allocation-detail-1"
+            },
+            {
+              "label": "牺牲页、目标页与进程｜分别标记所有者",
+              "lessonAnchor": "frame-allocation-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "工作集与缺页率调节",
+          "lessonAnchor": "frame-allocation-detail-2",
+          "children": [
+            {
+              "label": "W(t,Δ)｜滑动窗口内去重",
+              "lessonAnchor": "frame-allocation-detail-2"
+            },
+            {
+              "label": "抖动｜进程活跃页频繁被反复换出",
+              "lessonAnchor": "frame-allocation-detail-2"
+            },
+            {
+              "label": "降低并发度｜挂起部分进程，给其余进程足够帧",
+              "lessonAnchor": "frame-allocation-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "初始页框分配与调入时机",
+          "lessonAnchor": "frame-allocation-detail-3",
+          "children": [
+            {
+              "label": "初始配额｜平均、按比例、按优先级",
+              "lessonAnchor": "frame-allocation-detail-3"
+            },
+            {
+              "label": "最低页框｜与指令可能涉及的页面数有关",
+              "lessonAnchor": "frame-allocation-detail-3"
+            },
+            {
+              "label": "预调页｜减少连续缺页，错误预取会浪费资源",
+              "lessonAnchor": "frame-allocation-detail-3"
+            }
+          ]
+        },
+        {
+          "label": "判断三个页框能否装下当前工作集",
+          "lessonAnchor": "frame-allocation-example",
+          "children": [
+            {
+              "label": "窗口设定｜访问流 1,3,1,4,2,2,5，工作集窗口 Δ = 4",
+              "lessonAnchor": "frame-allocation-example"
+            },
+            {
+              "label": "第 5 项抖动｜窗口 [3,1,4,2] 含 4 页，3 个页框无法容纳",
+              "lessonAnchor": "frame-allocation-example"
+            },
+            {
+              "label": "第 7 项收敛｜窗口 [4,2,2,5] 仅含 3 页，3 个页框可容纳热点",
+              "lessonAnchor": "frame-allocation-example"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "3.7 内存映射文件与写时复制",
+      "target": "mapped-files",
+      "children": [
+        {
+          "label": "mmap 与文件偏移",
+          "lessonAnchor": "mapped-files-detail-1",
+          "children": [
+            {
+              "label": "文件偏移｜映射起点＋区间内偏移",
+              "lessonAnchor": "mapped-files-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "共享映射｜写可能影响共同映射",
+              "lessonAnchor": "mapped-files-detail-1"
+            },
+            {
+              "label": "落盘｜另按同步与可靠存储语义判断",
+              "lessonAnchor": "mapped-files-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "私有映射和写时复制",
+          "lessonAnchor": "mapped-files-detail-2",
+          "children": [
+            {
+              "label": "开始｜共享同一帧并禁止直接写",
+              "lessonAnchor": "mapped-files-detail-2"
+            },
+            {
+              "label": "首次写｜异常后创建私有副本",
+              "lessonAnchor": "mapped-files-detail-2"
+            },
+            {
+              "label": "更新｜更换写者映射，其他映射仍读原页",
+              "lessonAnchor": "mapped-files-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "计算 mmap 区间中的文件偏移",
+          "lessonAnchor": "mapped-files-example",
+          "children": [
+            {
+              "label": "映射关系｜文件偏移 0x2000 映射到虚拟地址基址 0x400000",
+              "lessonAnchor": "mapped-files-example"
+            },
+            {
+              "label": "偏移换算｜读 0x401234 得区内偏移 0x1234，对应文件偏移 0x3234",
+              "lessonAnchor": "mapped-files-example"
+            },
+            {
+              "label": "私有写时复制｜MAP_PRIVATE 写入触发 COW，原文件内容不被改写",
+              "lessonAnchor": "mapped-files-example"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "type": "os-replacement",
+      "sectionId": "page-replacement"
+    }
+  ]
+}

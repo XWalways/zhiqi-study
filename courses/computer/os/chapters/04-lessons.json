@@ -1,0 +1,541 @@
+{
+  "title": "文件管理",
+  "subtitle": "顺着文件名找到数据块，理解目录、链接、分配和文件系统。",
+  "sections": [
+    {
+      "id": "file-metadata",
+      "title": "4.1 文件、元数据与打开文件表",
+      "summary": "把一个文件名、文件描述符、打开实例和索引结点串起来。",
+      "keyTakeaway": "目录项关联名字与索引结点。进程使用文件描述符指向打开文件描述，打开实例持有偏移和状态。",
+      "pitfall": "同一路径分别 open 通常有独立偏移。dup 或 fork 后共享同一个打开文件描述的描述符会共享偏移。",
+      "example": "从同一路径另一次独立 open 得到的描述符，则从自己的初始偏移开始。",
+      "bodyHtml": "<h4 id=\"file-metadata-detail-1\" class=\"lesson-detail\">文件的逻辑组织和元数据</h4>\n<p>文件可表现为字节流，也可由定长或变长记录构成。顺序访问沿当前位置推进，直接访问按偏移或记录号定位。索引结点可记录类型、权限、所有者、大小、时间戳、链接数与块映射。</p>\n<p>文件名一般位于目录项。权限管理可采用所有者/组/其他人位、ACL 等机制。路径遍历涉及上级目录的搜索权限，打开文件还要检查目标对象访问权限。</p>\n<h4 id=\"file-metadata-detail-2\" class=\"lesson-detail\">打开、读写和关闭</h4>\n<p>open 解析路径并登记打开状态，为进程分配文件描述符。read 依据打开状态中的偏移读取并推进偏移；lseek 移动偏移；close 释放本描述符的引用。</p>\n<p>unlink 移除目录项。即使目录链接数归零，仍打开的文件通常会保留到最后一个相关引用释放。</p>\n<figure class=\"lesson-figure\" data-os-compact><div class=\"scan-diagram\" role=\"region\" aria-label=\"从进程文件描述符到数据块\" tabindex=\"0\"><svg viewBox=\"0 0 760 174\" role=\"img\" aria-label=\"从进程文件描述符到数据块\"><title>从进程文件描述符到数据块</title><text x=\"5\" y=\"41\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">访问链</text><rect x=\"112\" y=\"12\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"183.875\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">进程 fd=3</text><path d=\"M258.75 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"278.75\" y=\"12\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"350.625\" y=\"35\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\">打开文件描述</text><text x=\"350.625\" y=\"54\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\">偏移与标志</text><path d=\"M425.5 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"445.5\" y=\"12\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"517.375\" y=\"35\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\">索引结点</text><text x=\"517.375\" y=\"54\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\">权限与块位置</text><path d=\"M592.25 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"612.25\" y=\"12\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"684.125\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">文件数据块</text><text x=\"5\" y=\"117\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">查名链</text><rect x=\"112\" y=\"88\" width=\"310.5\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"267.25\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">目录项 report.txt</text><path d=\"M425.5 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"445.5\" y=\"88\" width=\"310.5\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"600.75\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">同一个索引结点</text></svg></div><div class=\"os-figure-mobile\"><div class=\"os-figure-lane\"><strong>访问链</strong><ol><li>进程 fd=3</li><li>打开文件描述 · 偏移与标志</li><li>索引结点 · 权限与块位置</li><li>文件数据块</li></ol></div><div class=\"os-figure-lane\"><strong>查名链</strong><ol><li>目录项 report.txt</li><li>同一个索引结点</li></ol></div></div><figcaption>打开时先按路径解析；后续读取从文件描述符出发。</figcaption></figure>\n<h4 id=\"file-metadata-example\" class=\"lesson-detail\">跟踪 dup 后的两个文件描述符</h4>\n<ol><li>open 得到 fd3，读 8 B 后打开实例的偏移为 8。</li><li>dup(fd3) 返回 fd4。对 fd4 再读 4 B，两个描述符指向的共同偏移变为 12。</li><li>从同一路径另一次独立 open 得到的描述符，则从自己的初始偏移开始。</li></ol>"
+    },
+    {
+      "id": "file-directories",
+      "title": "4.2 目录结构、路径查找与文件保护",
+      "summary": "用 /home/lin/notes 路径演示逐级定位、重名与目录权限。",
+      "keyTakeaway": "绝对路径从根出发，相对路径从当前工作目录出发。目录查找逐个处理路径分量。",
+      "pitfall": "不同目录可以有相同文件名。知道文件名和目标文件权限仍可能因为中间目录无搜索权限而无法打开。",
+      "example": "若进程对 archive 没有搜索权限，目标文件即使允许读取，也无法通过这条路径打开。",
+      "bodyHtml": "<h4 id=\"file-directories-detail-1\" class=\"lesson-detail\">目录结构和目录操作</h4>\n<p>单级目录所有名字共享一个空间。两级目录为不同用户建立独立名字空间。树形目录允许多层组织；共享和链接可能形成目录图，需要考虑环与遍历。</p>\n<p>目录项通常至少包含名称和索引结点编号。创建、查找、改名和删除主要改变目录项关系。绝对路径从根开始，相对路径依当前工作目录。</p>\n<h4 id=\"file-directories-detail-2\" class=\"lesson-detail\">目录搜索与保护</h4>\n<p>在类 UNIX 系统中，目录读权限常用于列出名字，执行权限用于搜索或穿越；写入目录项还需考虑相关写和搜索权限。</p>\n<p>删除文件名通常需要相应父目录权限，同时还可能受到黏滞位或其他策略影响。文件内容读权限与能否改目录项分别检查。</p>\n<figure class=\"lesson-figure\" data-os-compact><div class=\"scan-diagram\" role=\"region\" aria-label=\"逐层解析一个绝对路径\" tabindex=\"0\"><svg viewBox=\"0 0 760 174\" role=\"img\" aria-label=\"逐层解析一个绝对路径\"><title>逐层解析一个绝对路径</title><text x=\"5\" y=\"41\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">路径</text><rect x=\"112\" y=\"12\" width=\"110.4\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"167.2\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">根目录 /</text><path d=\"M225.4 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"245.4\" y=\"12\" width=\"110.4\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"300.6\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">home</text><path d=\"M358.8 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"378.8\" y=\"12\" width=\"110.4\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">lin</text><path d=\"M492.2 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"512.2\" y=\"12\" width=\"110.4\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"567.4\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">notes</text><path d=\"M625.6 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"645.6\" y=\"12\" width=\"110.4\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"700.8\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">week1.txt</text><text x=\"5\" y=\"117\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">查找</text><rect x=\"112\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"183.875\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">读当前目录项</text><path d=\"M258.75 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"278.75\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"350.625\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">获得下一对象编号</text><path d=\"M425.5 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"445.5\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"517.375\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">检查对应权限</text><path d=\"M592.25 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"612.25\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"684.125\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">继续查下一级</text></svg></div><div class=\"os-figure-mobile\"><div class=\"os-figure-lane\"><strong>路径</strong><ol><li>根目录 /</li><li>home</li><li>lin</li><li>notes</li><li>week1.txt</li></ol></div><div class=\"os-figure-lane\"><strong>查找</strong><ol><li>读当前目录项</li><li>获得下一对象编号</li><li>检查对应权限</li><li>继续查下一级</li></ol></div></div><figcaption>每过一级都要满足相关搜索条件，最终才找到目标文件。</figcaption></figure>\n<h4 id=\"file-directories-directory-tree\" class=\"lesson-detail\">目录树上的逐级 inode 查找</h4>\n<figure class=\"lesson-figure\" data-os-fit><div class=\"scan-diagram\" role=\"region\" aria-label=\"从当前目录经父目录解析相对路径\" tabindex=\"0\"><svg viewBox=\"0 0 380 450\" role=\"img\" aria-label=\"从当前目录经父目录解析相对路径\"><title>从当前目录经父目录解析相对路径</title><rect x=\"118\" y=\"13\" width=\"144\" height=\"46\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"190\" y=\"41\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">/ · inode 2</text><rect x=\"20\" y=\"99\" width=\"133\" height=\"46\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"86.5\" y=\"127\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">bin · inode 8</text><rect x=\"226\" y=\"99\" width=\"134\" height=\"46\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"293\" y=\"127\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">home · inode 10</text><path d=\"M190 60 L190 79 L86 79 L86 98M82 89 L86 98 L90 89\" fill=\"none\" stroke=\"var(--control-line)\" stroke-width=\"1.7\"/><path d=\"M190 79 L293 79 L293 98M289 89 L293 98 L297 89\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><rect x=\"226\" y=\"183\" width=\"134\" height=\"46\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"293\" y=\"211\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">lin · inode 45</text><path d=\"M293 146 L293 182M289 173 L293 182 L297 173\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><rect x=\"18\" y=\"267\" width=\"144\" height=\"46\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"90\" y=\"295\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">notes · inode 51</text><rect x=\"212\" y=\"267\" width=\"162\" height=\"46\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"293\" y=\"295\" text-anchor=\"middle\" font-size=\"14.5\" fill=\"var(--heading)\">archive · inode 54</text><path d=\"M293 230 L293 245 L90 245 L90 266M86 257 L90 266 L94 257\" fill=\"none\" stroke=\"var(--control-line)\" stroke-width=\"1.7\"/><path d=\"M293 246 L293 266M289 257 L293 266 L297 257\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><path d=\"M90 315 L90 342 L190 342 L190 219 L224 219M215 223 L224 219 L215 215\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-dasharray=\"5 4\"/><text x=\"107\" y=\"361\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">.. 回到父目录</text><rect x=\"212\" y=\"385\" width=\"162\" height=\"46\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"293\" y=\"413\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--heading)\">plan.txt · inode 86</text><path d=\"M293 314 L293 384M289 375 L293 384 L297 375\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/></svg></div><figcaption>当前目录在 notes。访问 ../archive/plan.txt 时，先沿虚线回到 lin，再沿实线查 archive 的目录项，最后定位 inode 86。</figcaption></figure>\n\n<h4 id=\"file-directories-example\" class=\"lesson-detail\">求相对路径和一次失败的查找</h4>\n<ol><li>工作目录为 /home/lin/notes，从该处读 ../archive/plan.txt。</li><li>先由 .. 到 /home/lin，再找 archive，最后找 plan.txt。</li><li>若进程对 archive 没有搜索权限，目标文件即使允许读取，也无法通过这条路径打开。</li></ol>"
+    },
+    {
+      "id": "file-allocation",
+      "title": "4.3 连续、链接与混合索引分配",
+      "summary": "在同一张块映射图上换算容量和随机访问成本。",
+      "keyTakeaway": "混合索引的容量由直接项数和各级索引的扇出相加给出。算访盘次数时先判断索引结点和索引块是否已在内存。",
+      "pitfall": "一个索引项占用若干字节，块大小除以索引项长度才得到扇出。一级间接块索引的是数据块，二级的第一层索引其他索引块。",
+      "example": "逻辑块号 259 是一级区最后一块。逻辑块 260 进入二级区，索引结点已缓存时需读两次索引和一次数据。",
+      "bodyHtml": "<h4 id=\"file-allocation-detail-1\" class=\"lesson-detail\">三类分配方式</h4>\n<table class=\"reference-table\"><thead><tr><th scope=\"col\">方式</th><th scope=\"col\">逻辑块如何定位</th><th scope=\"col\">主要代价</th></tr></thead><tbody><tr><td>连续分配</td><td>起始块＋逻辑块号</td><td>扩展需要相邻空间，可能外部碎片</td></tr><tr><td>链接分配</td><td>按链接追到目标，FAT 将链接集中保存</td><td>裸链随机访问慢，FAT 用内存换查找成本</td></tr><tr><td>索引分配</td><td>以逻辑块号索引块地址</td><td>索引结构本身占用空间</td></tr></tbody></table>\n<p>文件逻辑结构关注用户看到的内容顺序。物理分配决定逻辑块如何落在磁盘上。区段分配可用多个连续区段表示大的文件。</p>\n<h4 id=\"file-allocation-detail-2\" class=\"lesson-detail\">混合索引的容量和边界</h4>\n<p>块长 B，地址项长度 p 时，每个完整间接块可放 F=⌊B/p⌋ 个地址。若有 d 个直接项，再各有一个一级和二级间接项，总数据块数为 d+F+F²。</p>\n<p>文件逻辑块号从 0 编号时，直接区是 [0,d−1]，一级区是 [d,d+F−1]。如果已在内存中持有索引结点，分别需 1、2、3 次读盘才能读直接、一级、二级的数据，假设无任何额外缓存。</p>\n<figure class=\"lesson-figure\" data-os-compact><div class=\"scan-diagram\" role=\"region\" aria-label=\"一次直接、一级间接、二级间接访问\" tabindex=\"0\"><svg viewBox=\"0 0 760 250\" role=\"img\" aria-label=\"一次直接、一级间接、二级间接访问\"><title>一次直接、一级间接、二级间接访问</title><text x=\"5\" y=\"41\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">直接</text><rect x=\"112\" y=\"12\" width=\"310.5\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"267.25\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">inode</text><path d=\"M425.5 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"445.5\" y=\"12\" width=\"310.5\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"600.75\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">数据块</text><text x=\"5\" y=\"117\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">一级</text><rect x=\"112\" y=\"88\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"211.667\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">inode</text><path d=\"M314.333 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"334.333\" y=\"88\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">一级索引块</text><path d=\"M536.667 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"556.667\" y=\"88\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"656.333\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">数据块</text><text x=\"5\" y=\"193\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">二级</text><rect x=\"112\" y=\"164\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"183.875\" y=\"196\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">inode</text><path d=\"M258.75 192h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"278.75\" y=\"164\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"350.625\" y=\"196\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">上级索引块</text><path d=\"M425.5 192h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"445.5\" y=\"164\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"517.375\" y=\"196\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">下级索引块</text><path d=\"M592.25 192h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"612.25\" y=\"164\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"684.125\" y=\"196\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">数据块</text></svg></div><div class=\"os-figure-mobile\"><div class=\"os-figure-lane\"><strong>直接</strong><ol><li>inode</li><li>数据块</li></ol></div><div class=\"os-figure-lane\"><strong>一级</strong><ol><li>inode</li><li>一级索引块</li><li>数据块</li></ol></div><div class=\"os-figure-lane\"><strong>二级</strong><ol><li>inode</li><li>上级索引块</li><li>下级索引块</li><li>数据块</li></ol></div></div><figcaption>索引结点已在内存时，每走到一个未缓存磁盘块记一次读取。</figcaption></figure>\n<h4 id=\"file-allocation-disk-block-layout\" class=\"lesson-detail\">连续、链式和 FAT 的盘块布局</h4>\n<figure class=\"lesson-figure\" data-os-wide><div class=\"scan-diagram\" role=\"region\" aria-label=\"三种分配方式保存同一文件的三个逻辑块\" tabindex=\"0\"><svg viewBox=\"0 0 760 350\" role=\"img\" aria-label=\"三种分配方式保存同一文件的三个逻辑块\"><title>三种分配方式保存同一文件的三个逻辑块</title><text x=\"26\" y=\"26\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--heading)\">同一个文件有三个逻辑块。橙色为另一个文件，绿色为本文件。</text><text x=\"16\" y=\"89\" text-anchor=\"start\" font-size=\"16\" fill=\"var(--heading)\" font-weight=\"700\">连续分配</text><rect x=\"118\" y=\"55\" width=\"92\" height=\"55\" rx=\"7\" fill=\"var(--warning-soft)\" stroke=\"var(--control-line)\"/><text x=\"164\" y=\"78\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">磁盘块 8</text><text x=\"164\" y=\"97\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">他用</text><rect x=\"220\" y=\"55\" width=\"92\" height=\"55\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"266\" y=\"78\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">磁盘块 9</text><text x=\"266\" y=\"97\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">L0</text><rect x=\"322\" y=\"55\" width=\"92\" height=\"55\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"368\" y=\"78\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">磁盘块 10</text><text x=\"368\" y=\"97\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">L1</text><rect x=\"424\" y=\"55\" width=\"92\" height=\"55\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"470\" y=\"78\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">磁盘块 11</text><text x=\"470\" y=\"97\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">L2</text><rect x=\"526\" y=\"55\" width=\"92\" height=\"55\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"572\" y=\"78\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">磁盘块 12</text><text x=\"572\" y=\"97\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">空</text><rect x=\"628\" y=\"55\" width=\"92\" height=\"55\" rx=\"7\" fill=\"var(--warning-soft)\" stroke=\"var(--control-line)\"/><text x=\"674\" y=\"78\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">磁盘块 13</text><text x=\"674\" y=\"97\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">他用</text><text x=\"16\" y=\"163\" text-anchor=\"start\" font-size=\"16\" fill=\"var(--heading)\" font-weight=\"700\">链接分配</text><rect x=\"118\" y=\"129\" width=\"92\" height=\"55\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"164\" y=\"142.5\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">磁盘块 8</text><text x=\"164\" y=\"161.5\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">L2</text><text x=\"164\" y=\"180.5\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">结束</text><rect x=\"220\" y=\"129\" width=\"92\" height=\"55\" rx=\"7\" fill=\"var(--warning-soft)\" stroke=\"var(--control-line)\"/><text x=\"266\" y=\"152\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">磁盘块 9</text><text x=\"266\" y=\"171\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">他用</text><rect x=\"322\" y=\"129\" width=\"92\" height=\"55\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"368\" y=\"152\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">磁盘块 10</text><text x=\"368\" y=\"171\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">空</text><rect x=\"424\" y=\"129\" width=\"92\" height=\"55\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"470\" y=\"142.5\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">磁盘块 11</text><text x=\"470\" y=\"161.5\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">L0</text><text x=\"470\" y=\"180.5\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">→ 13</text><rect x=\"526\" y=\"129\" width=\"92\" height=\"55\" rx=\"7\" fill=\"var(--warning-soft)\" stroke=\"var(--control-line)\"/><text x=\"572\" y=\"152\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">磁盘块 12</text><text x=\"572\" y=\"171\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">他用</text><rect x=\"628\" y=\"129\" width=\"92\" height=\"55\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"674\" y=\"142.5\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">磁盘块 13</text><text x=\"674\" y=\"161.5\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">L1</text><text x=\"674\" y=\"180.5\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">→ 8</text><text x=\"16\" y=\"237\" text-anchor=\"start\" font-size=\"16\" fill=\"var(--heading)\" font-weight=\"700\">使用 FAT</text><rect x=\"118\" y=\"203\" width=\"92\" height=\"55\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"164\" y=\"226\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">磁盘块 8</text><text x=\"164\" y=\"245\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">L2</text><rect x=\"220\" y=\"203\" width=\"92\" height=\"55\" rx=\"7\" fill=\"var(--warning-soft)\" stroke=\"var(--control-line)\"/><text x=\"266\" y=\"226\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">磁盘块 9</text><text x=\"266\" y=\"245\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">他用</text><rect x=\"322\" y=\"203\" width=\"92\" height=\"55\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"368\" y=\"226\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">磁盘块 10</text><text x=\"368\" y=\"245\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">空</text><rect x=\"424\" y=\"203\" width=\"92\" height=\"55\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"470\" y=\"226\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">磁盘块 11</text><text x=\"470\" y=\"245\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">L0</text><rect x=\"526\" y=\"203\" width=\"92\" height=\"55\" rx=\"7\" fill=\"var(--warning-soft)\" stroke=\"var(--control-line)\"/><text x=\"572\" y=\"226\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">磁盘块 12</text><text x=\"572\" y=\"245\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">他用</text><rect x=\"628\" y=\"203\" width=\"92\" height=\"55\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"674\" y=\"226\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">磁盘块 13</text><text x=\"674\" y=\"245\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">L1</text><rect x=\"152\" y=\"285\" width=\"160\" height=\"45\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"232\" y=\"312.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">FAT[11] = 13</text><rect x=\"313\" y=\"285\" width=\"160\" height=\"45\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"393\" y=\"312.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">FAT[13] = 8</text><rect x=\"474\" y=\"285\" width=\"160\" height=\"45\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"554\" y=\"312.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">FAT[8] = EOF</text></svg></div><figcaption>连续分配保存起点 9 和长度 3。链式分配从 11 出发，指针存于块内。FAT 仍从 11 出发，把下一块记录集中存放在分配表。</figcaption></figure>\n\n<h4 id=\"file-allocation-index-tree\" class=\"lesson-detail\">直接到三级间接索引的边界与访盘次数</h4>\n<figure class=\"lesson-figure\" data-os-wide><div class=\"scan-diagram\" role=\"region\" aria-label=\"混合索引树和各条查找路径\" tabindex=\"0\"><svg viewBox=\"0 0 752 437\" role=\"img\" aria-label=\"混合索引树和各条查找路径\"><title>混合索引树和各条查找路径</title><rect x=\"255\" y=\"13\" width=\"250\" height=\"58\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"380\" y=\"37.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">inode</text><text x=\"380\" y=\"56.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">4 个直接项、三级各 1 项</text><path d=\"M380 72 L380 96 L94 96 L94 123M90 114 L94 123 L98 114\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><rect x=\"24\" y=\"124\" width=\"140\" height=\"44\" rx=\"7\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><text x=\"94\" y=\"151\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">直接项</text><path d=\"M94 169 L94 198M90 189 L94 198 L98 189\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><rect x=\"24\" y=\"199\" width=\"140\" height=\"33\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"94\" y=\"220.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">数据块</text><path d=\"M380 72 L380 96 L280 96 L280 123M276 114 L280 123 L284 114\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><rect x=\"210\" y=\"124\" width=\"140\" height=\"44\" rx=\"7\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><text x=\"280\" y=\"151\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">一级间接</text><path d=\"M280 169 L280 198M276 189 L280 198 L284 189\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><rect x=\"210\" y=\"199\" width=\"140\" height=\"33\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"280\" y=\"220.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">索引块</text><path d=\"M280 232 L280 261M276 252 L280 261 L284 252\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><rect x=\"210\" y=\"262\" width=\"140\" height=\"33\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"280\" y=\"283.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">数据块</text><path d=\"M380 72 L380 96 L465 96 L465 123M461 114 L465 123 L469 114\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><rect x=\"395\" y=\"124\" width=\"140\" height=\"44\" rx=\"7\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><text x=\"465\" y=\"151\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">二级间接</text><path d=\"M465 169 L465 198M461 189 L465 198 L469 189\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><rect x=\"395\" y=\"199\" width=\"140\" height=\"33\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"465\" y=\"220.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">上级索引块</text><path d=\"M465 232 L465 261M461 252 L465 261 L469 252\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><rect x=\"395\" y=\"262\" width=\"140\" height=\"33\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"465\" y=\"283.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">下级索引块</text><path d=\"M465 295 L465 324M461 315 L465 324 L469 315\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><rect x=\"395\" y=\"325\" width=\"140\" height=\"33\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"465\" y=\"346.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">数据块</text><path d=\"M380 72 L380 96 L650 96 L650 123M646 114 L650 123 L654 114\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><rect x=\"580\" y=\"124\" width=\"140\" height=\"44\" rx=\"7\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><text x=\"650\" y=\"151\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">三级间接</text><path d=\"M650 169 L650 198M646 189 L650 198 L654 189\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><rect x=\"580\" y=\"199\" width=\"140\" height=\"33\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"650\" y=\"220.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">第 1 层索引</text><path d=\"M650 232 L650 261M646 252 L650 261 L654 252\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><rect x=\"580\" y=\"262\" width=\"140\" height=\"33\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"650\" y=\"283.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">第 2 层索引</text><path d=\"M650 295 L650 324M646 315 L650 324 L654 315\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><rect x=\"580\" y=\"325\" width=\"140\" height=\"33\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"650\" y=\"346.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">第 3 层索引</text><path d=\"M650 358 L650 387M646 378 L650 387 L654 378\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><rect x=\"580\" y=\"388\" width=\"140\" height=\"33\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"650\" y=\"409.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">数据块</text></svg></div><figcaption>每一列展示一条代表路径。每个一级索引块可指向 F 个数据块；中间索引层还可指向 F 个下一层索引块。</figcaption></figure>\n<p>用 1 KiB 块、4 B 地址项，扇出 F=256。下表从逻辑块 0 编号，并假定 inode 已驻留且各索引块和目标数据块均未缓存。</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">路径</th><th scope=\"col\">逻辑块范围</th><th scope=\"col\">读取磁盘次数</th></tr></thead><tbody><tr><td>直接</td><td>0–3</td><td>1</td></tr><tr><td>一级</td><td>4–259</td><td>2</td></tr><tr><td>二级</td><td>260–65795</td><td>3</td></tr><tr><td>三级</td><td>65796–16843011</td><td>4</td></tr></tbody></table><p>逻辑块 260 走二级间接。如果该路径上的两级索引块都已缓存，只需再读一次数据块。</p>\n<h4 id=\"file-allocation-example\" class=\"lesson-detail\">计算一个小型混合索引的上界</h4>\n<ol><li>块长 1 KiB，地址项 4 B，直接项 4、一级项 1、二级项 1。F=256。</li><li>总数据块数 4+256+256²=65796，所以最大文件长度 65796 KiB。</li><li>逻辑块号 259 是一级区最后一块。逻辑块 260 进入二级区，索引结点已缓存时需读两次索引和一次数据。</li></ol>"
+    },
+    {
+      "id": "file-links",
+      "title": "4.4 硬链接、软链接与文件回收",
+      "summary": "画出删原名后硬链接仍可读、软链接悬空的原因。",
+      "keyTakeaway": "硬链接新增指向同一索引结点的目录项。软链接有自己的对象，内容保存另一路径。",
+      "pitfall": "硬链接通常不能跨文件系统。软链接的相对目标路径按链接所在目录解释，原目标改名后原路径可能失效。",
+      "example": "删除 a 后，目标链接数为 1，b 可读。s 的自身链接数仍为 1，但解析 a 会失败。",
+      "bodyHtml": "<h4 id=\"file-links-detail-1\" class=\"lesson-detail\">链接如何指向目标</h4>\n<p>建立硬链接使两个名字指向同一索引结点，改内容影响两边读取，索引结点的链接数增加。一般不允许普通用户任意给目录建立硬链接。</p>\n<p>软链接保存目标路径，跟随链接时再做路径解析。它可跨文件系统，允许指向暂不存在的路径，也可能形成循环。</p>\n<h4 id=\"file-links-detail-2\" class=\"lesson-detail\">删除目录项与回收</h4>\n<p>删掉一个硬链接名，引用计数减一。若最后一个名字删除且对象仍被打开，通常继续保留内容；最后一个相关打开引用释放后才可回收。</p>\n<p>删除软链接只删除该链接对象。删除目标名字后，软链接是否还能解析取决于它保存的路径是否依旧有效。</p>\n<figure class=\"lesson-figure\" data-os-compact><div class=\"scan-diagram\" role=\"region\" aria-label=\"删除 a 后，b 和 s 的命运不同\" tabindex=\"0\"><svg viewBox=\"0 0 760 174\" role=\"img\" aria-label=\"删除 a 后，b 和 s 的命运不同\"><title>删除 a 后，b 和 s 的命运不同</title><text x=\"5\" y=\"41\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">删除前</text><rect x=\"112\" y=\"12\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"218\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">a → inode 17</text><rect x=\"328\" y=\"12\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">b → inode 17</text><rect x=\"544\" y=\"12\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"650\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">s → 路径 a</text><text x=\"5\" y=\"117\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">删除后</text><rect x=\"112\" y=\"88\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"218\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">a 不存在</text><rect x=\"328\" y=\"88\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">b → inode 17</text><rect x=\"544\" y=\"88\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"650\" y=\"111\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\">s → 路径 a</text><text x=\"650\" y=\"130\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\">查找失败</text></svg></div><div class=\"os-figure-mobile\"><div class=\"os-figure-lane\"><strong>删除前</strong><ul><li>a → inode 17</li><li>b → inode 17</li><li>s → 路径 a</li></ul></div><div class=\"os-figure-lane\"><strong>删除后</strong><ul><li>a 不存在</li><li>b → inode 17</li><li>s → 路径 a · 查找失败</li></ul></div></div><figcaption>b 是硬链接，s 是软链接。inode 17 仍有 b 这一个目录项引用。</figcaption></figure>\n<h4 id=\"file-links-example\" class=\"lesson-detail\">数清三个名字的链接计数</h4>\n<ol><li>创建文件 a，链接数为 1。对 a 创建硬链接 b 后，目标索引结点的链接数变为 2。</li><li>另建软链接 s→a，s 有自己的索引结点，目标链接数仍为 2。</li><li>删除 a 后，目标链接数为 1，b 可读。s 的自身链接数仍为 1，但解析 a 会失败。</li></ol>"
+    },
+    {
+      "id": "file-space",
+      "title": "4.5 空闲空间管理与位图",
+      "summary": "根据块号读写位图，并比较空闲表、链表和成组链接法。",
+      "keyTakeaway": "位图中第 b 位记录块 b 的状态。按字编排时，字号和字内位序由整除及取余得到。",
+      "pitfall": "题设中 0 或 1 表示空闲并无统一约定。位图容量按位计算，转换成字节应向上取整。",
+      "example": "若约定 1 代表已分配，分配时置 1；释放时清 0。连续分配需寻找相邻空闲位。",
+      "bodyHtml": "<h4 id=\"file-space-detail-1\" class=\"lesson-detail\">四种空闲结构</h4>\n<table class=\"reference-table\"><thead><tr><th scope=\"col\">方法</th><th scope=\"col\">表示</th><th scope=\"col\">定位特征</th></tr></thead><tbody><tr><td>空闲表</td><td>区间起点与长度</td><td>便于取连续空闲块</td></tr><tr><td>空闲块链</td><td>每块连接下一空闲块</td><td>顺序追链适合逐块分配</td></tr><tr><td>位图</td><td>每块对应一个比特</td><td>可按字扫描并查连续空闲位</td></tr><tr><td>成组链接</td><td>组首记录下一组可用块号</td><td>以组为单位读取和更新</td></tr></tbody></table>\n<p>成组链接分配到组尾时读取相应磁盘块中的下一组信息；归还时如当前组已满，可将这一组写入被归还的块，再让它作为组链接。</p>\n<h4 id=\"file-space-detail-2\" class=\"lesson-detail\">位图的下标计算</h4>\n<p>n 个块需要 ⌈n/8⌉ 字节。块号从 0 开始、每字 W 位时，第 b 块在第 ⌊b/W⌋ 字的第 b mod W 位。若题目用从 1 编号，先转换成内部的从 0 编号。</p>\n<p>分配块与文件元数据更新需一致。已经写入使用信息却忘记更新位图，可能让同一块被分给多个文件。</p>\n<figure class=\"lesson-figure\" data-os-compact><div class=\"scan-diagram\" role=\"region\" aria-label=\"128 个块与每字 32 位的位图\" tabindex=\"0\"><svg viewBox=\"0 0 760 174\" role=\"img\" aria-label=\"128 个块与每字 32 位的位图\"><title>128 个块与每字 32 位的位图</title><text x=\"5\" y=\"41\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">位图字</text><rect x=\"112\" y=\"12\" width=\"158\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"191\" y=\"35\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\">字 0</text><text x=\"191\" y=\"54\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\">块 0–31</text><rect x=\"274\" y=\"12\" width=\"158\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"353\" y=\"35\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\">字 1</text><text x=\"353\" y=\"54\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\">块 32–63</text><rect x=\"436\" y=\"12\" width=\"158\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"515\" y=\"35\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\">字 2</text><text x=\"515\" y=\"54\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\">块 64–95</text><rect x=\"598\" y=\"12\" width=\"158\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"677\" y=\"35\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\">字 3</text><text x=\"677\" y=\"54\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\">块 96–127</text><text x=\"5\" y=\"117\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">字 2</text><rect x=\"112\" y=\"88\" width=\"125.6\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"174.8\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">位 0＝块 64</text><rect x=\"241.6\" y=\"88\" width=\"125.6\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"304.4\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">位 1＝块 65</text><rect x=\"371.2\" y=\"88\" width=\"125.6\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">位 2＝块 66</text><rect x=\"500.8\" y=\"88\" width=\"125.6\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"563.6\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">…</text><rect x=\"630.4\" y=\"88\" width=\"125.6\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"693.2\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">位 31＝块 95</text></svg></div><div class=\"os-figure-mobile\"><div class=\"os-figure-lane\"><strong>位图字</strong><ul><li>字 0 · 块 0–31</li><li>字 1 · 块 32–63</li><li>字 2 · 块 64–95</li><li>字 3 · 块 96–127</li></ul></div><div class=\"os-figure-lane\"><strong>字 2</strong><ul><li>位 0＝块 64</li><li>位 1＝块 65</li><li>位 2＝块 66</li><li>…</li><li>位 31＝块 95</li></ul></div></div><figcaption>本例从 0 编号。块 66 位于字 2 的位 2。</figcaption></figure>\n<h4 id=\"file-space-grouped-free-list\" class=\"lesson-detail\">成组链接的取空补组与组满归还</h4>\n<figure class=\"lesson-figure\" data-os-wide><div class=\"scan-diagram\" role=\"region\" aria-label=\"空闲块组的两种边界操作\" tabindex=\"0\"><svg viewBox=\"0 0 720 282\" role=\"img\" aria-label=\"空闲块组的两种边界操作\"><title>空闲块组的两种边界操作</title><text x=\"26\" y=\"29\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--heading)\">当前组的栈顶指向 24，24 是本组最后一个编号。</text><rect x=\"35\" y=\"58\" width=\"172\" height=\"58\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"121\" y=\"82.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">内存当前组</text><text x=\"121\" y=\"101.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">栈顶 24</text><rect x=\"277\" y=\"58\" width=\"172\" height=\"58\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"363\" y=\"82.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">盘块 24</text><text x=\"363\" y=\"101.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">保存下一组编号</text><rect x=\"516\" y=\"58\" width=\"172\" height=\"58\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"602\" y=\"82.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">下一组编号</text><text x=\"602\" y=\"101.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">31、36、47</text><path d=\"M208 87 L276 87M267 91 L276 87 L267 83\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><path d=\"M450 87 L515 87M506 91 L515 87 L506 83\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><rect x=\"35\" y=\"177\" width=\"172\" height=\"55\" rx=\"7\" fill=\"var(--warning-soft)\" stroke=\"var(--control-line)\"/><text x=\"121\" y=\"200\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">回收盘块 59</text><text x=\"121\" y=\"219\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">内存组已满</text><rect x=\"277\" y=\"177\" width=\"172\" height=\"55\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"363\" y=\"200\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">盘块 59</text><text x=\"363\" y=\"219\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">写入旧组内容</text><rect x=\"516\" y=\"177\" width=\"172\" height=\"55\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"602\" y=\"200\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">内存新组</text><text x=\"602\" y=\"219\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">只记录 59</text><path d=\"M208 205 L276 205M267 209 L276 205 L267 201\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><path d=\"M450 205 L515 205M506 209 L515 205 L506 201\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><text x=\"26\" y=\"265\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--heading)\">读取后才可把原链接块分配出去。回收时用刚释放的块保存整组。</text></svg></div><figcaption>上行分配本组最后一个块前先读它保存的下一组。下行回收时若内存组满，把整组编号保存到回收块，再把该块设为新组的唯一入口。</figcaption></figure>\n\n<h4 id=\"file-space-example\" class=\"lesson-detail\">定位 16384 个磁盘块的空闲记录</h4>\n<ol><li>每块占一位，16384÷8=2048 B，也就是 2 KiB。</li><li>按 32 位一字存储时，块 1000 对应第 31 字的第 8 位，因为 1000=31×32+8。</li><li>若约定 1 代表已分配，分配时置 1；释放时清 0。连续分配需寻找相邻空闲位。</li></ol>"
+    },
+    {
+      "id": "file-system",
+      "title": "4.6 文件系统布局、VFS 与挂载",
+      "summary": "从超级块、目录和数据区看挂载如何接入同一目录树。",
+      "keyTakeaway": "超级块描述整个文件系统，索引结点描述具体对象。VFS 为不同具体文件系统提供统一文件接口。",
+      "pitfall": "挂载把目标文件系统的根接入某路径。挂载点原有内容通常被覆盖显示，卸载后可再次访问。",
+      "example": "正常卸载这个设备后，原来的目录内容可以再次通过原路径访问。",
+      "bodyHtml": "<h4 id=\"file-system-detail-1\" class=\"lesson-detail\">磁盘上的文件系统布局</h4>\n<p>一类典型布局包含卷控制信息或超级块、空闲空间记录、索引结点区域与数据块。目录数据块存放路径名与对象的关联，普通文件数据块存放内容。</p>\n<p>内存中还可能有已挂载文件系统信息、页缓存、目录项缓存和打开文件状态。缓存减少存储设备访问，但写入一致性需要按规则提交。</p>\n<h4 id=\"file-system-detail-2\" class=\"lesson-detail\">虚拟文件系统与挂载</h4>\n<p>VFS 提供通用对象和操作接口，路径解析在跨挂载点时找到目标文件系统的根，再交由该实现处理具体的查找、读写等操作。</p>\n<p>挂载可以接入磁盘、临时文件系统或远程文件系统。常规卸载会检查是否还有进程持有相关引用。</p>\n<h4 id=\"file-system-detail-3\" class=\"lesson-detail\">文件系统实现的层次</h4>\n<p>逻辑文件系统按目录和权限管理文件元数据。文件组织模块把文件逻辑块翻译为设备物理块，并使用空闲空间管理器。基本文件系统负责块级读写与缓冲，I/O 控制层由驱动和中断处理组成。</p>\n<p>本地磁盘、内存文件系统和网络文件系统均可经 VFS 接入。它们对持久性、缓存一致性和故障恢复的承诺各不相同。</p>\n<figure class=\"lesson-figure\" data-os-compact><div class=\"scan-diagram\" role=\"region\" aria-label=\"在目录树中接入一个新文件系统\" tabindex=\"0\"><svg viewBox=\"0 0 760 174\" role=\"img\" aria-label=\"在目录树中接入一个新文件系统\"><title>在目录树中接入一个新文件系统</title><text x=\"5\" y=\"41\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">系统目录</text><rect x=\"112\" y=\"12\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"211.667\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">/</text><path d=\"M314.333 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"334.333\" y=\"12\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">/mnt</text><path d=\"M536.667 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"556.667\" y=\"12\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"656.333\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">/mnt/data</text><text x=\"5\" y=\"117\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">挂载后</text><rect x=\"112\" y=\"88\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"211.667\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">/mnt/data</text><path d=\"M314.333 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"334.333\" y=\"88\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">切换到设备根</text><path d=\"M536.667 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"556.667\" y=\"88\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"656.333\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">读取 logs/</text></svg></div><div class=\"os-figure-mobile\"><div class=\"os-figure-lane\"><strong>系统目录</strong><ol><li>/</li><li>/mnt</li><li>/mnt/data</li></ol></div><div class=\"os-figure-lane\"><strong>挂载后</strong><ol><li>/mnt/data</li><li>切换到设备根</li><li>读取 logs/</li></ol></div></div><figcaption>挂载边界改变继续查找的文件系统，应用仍使用同一个路径接口。</figcaption></figure>\n<h4 id=\"file-system-volume-layout\" class=\"lesson-detail\">分区内部的文件系统布局</h4>\n<figure class=\"lesson-figure\" data-os-wide><div class=\"scan-diagram\" role=\"region\" aria-label=\"从物理磁盘分区到文件系统数据区\" tabindex=\"0\"><svg viewBox=\"0 0 740 268\" role=\"img\" aria-label=\"从物理磁盘分区到文件系统数据区\"><title>从物理磁盘分区到文件系统数据区</title><text x=\"25\" y=\"25\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\">磁盘划分</text><rect x=\"25\" y=\"38\" width=\"112\" height=\"46\" rx=\"7\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><text x=\"81\" y=\"66\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">分区表</text><rect x=\"137\" y=\"38\" width=\"440\" height=\"46\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"357\" y=\"66\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">文件系统分区 P1</text><rect x=\"577\" y=\"38\" width=\"137\" height=\"46\" rx=\"7\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><text x=\"645.5\" y=\"66\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">分区 P2</text><path d=\"M137 85 L25 138\" fill=\"none\" stroke=\"var(--control-line)\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><path d=\"M577 85 L714 138\" fill=\"none\" stroke=\"var(--control-line)\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><text x=\"370\" y=\"124\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\">P1 内部布局示意</text><rect x=\"25\" y=\"138\" width=\"85\" height=\"53\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"67.5\" y=\"169.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">引导块</text><rect x=\"110\" y=\"138\" width=\"106\" height=\"53\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"163\" y=\"169.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">超级块</text><rect x=\"216\" y=\"138\" width=\"107\" height=\"53\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"269.5\" y=\"169.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">空闲位图</text><rect x=\"323\" y=\"138\" width=\"122\" height=\"53\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"384\" y=\"169.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">inode 区</text><rect x=\"445\" y=\"138\" width=\"269\" height=\"53\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"579.5\" y=\"169.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">数据区</text><text x=\"32\" y=\"225\" text-anchor=\"start\" font-size=\"14\" fill=\"var(--heading)\">超级块：给出卷和区段布局</text><text x=\"32\" y=\"250\" text-anchor=\"start\" font-size=\"14\" fill=\"var(--heading)\">位图：记录资源是否可用</text><text x=\"386\" y=\"225\" text-anchor=\"start\" font-size=\"14\" fill=\"var(--heading)\">inode 区：保存文件元数据与块映射</text><text x=\"386\" y=\"250\" text-anchor=\"start\" font-size=\"14\" fill=\"var(--heading)\">数据区：保存目录项与文件内容</text></svg></div><figcaption>图中采用教学用逻辑布局。实际文件系统可能重复超级块、按块组分布位图和 inode，位置由该文件系统格式决定。</figcaption></figure>\n\n<h4 id=\"file-system-example\" class=\"lesson-detail\">解释挂载点原来的文件为什么看不到</h4>\n<ol><li>原文件系统的 /mnt/data 有 note.txt。将另一设备挂载到 /mnt/data。</li><li>后续从 /mnt/data 查找发生在新设备根目录，因此旧的 note.txt 不从该路径出现。</li><li>正常卸载这个设备后，原来的目录内容可以再次通过原路径访问。</li></ol>"
+    }
+  ],
+  "mindmap": [
+    {
+      "label": "4.1 文件、元数据与打开文件表",
+      "target": "file-metadata",
+      "children": [
+        {
+          "label": "文件的逻辑组织和元数据",
+          "lessonAnchor": "file-metadata-detail-1",
+          "children": [
+            {
+              "label": "逻辑结构｜流式、定长记录、变长记录",
+              "lessonAnchor": "file-metadata-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "索引结点｜属性与物理块映射",
+              "lessonAnchor": "file-metadata-detail-1"
+            },
+            {
+              "label": "访问控制｜路径搜索与目标访问分别判断",
+              "lessonAnchor": "file-metadata-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "打开、读写和关闭",
+          "lessonAnchor": "file-metadata-detail-2",
+          "children": [
+            {
+              "label": "文件描述符｜每进程表中的索引",
+              "lessonAnchor": "file-metadata-detail-2"
+            },
+            {
+              "label": "打开实例｜共享的是同一份偏移与状态",
+              "lessonAnchor": "file-metadata-detail-2"
+            },
+            {
+              "label": "关闭｜回收打开引用，必要时才进一步回收文件",
+              "lessonAnchor": "file-metadata-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "跟踪 dup 后的两个文件描述符",
+          "lessonAnchor": "file-metadata-example",
+          "children": [
+            {
+              "label": "初次打开｜open 得 fd3，读 8 B 后共享打开实例偏移置为 8",
+              "lessonAnchor": "file-metadata-example"
+            },
+            {
+              "label": "dup 共享偏移｜dup(fd3) 得 fd4，经 fd4 读 4 B 后共同偏移增至 12",
+              "lessonAnchor": "file-metadata-example"
+            },
+            {
+              "label": "独立 open｜对同一路径再次 open 建新打开实例，偏移独立从 0 起",
+              "lessonAnchor": "file-metadata-example"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "4.2 目录结构、路径查找与文件保护",
+      "target": "file-directories",
+      "children": [
+        {
+          "label": "目录结构和目录操作",
+          "lessonAnchor": "file-directories-detail-1",
+          "children": [
+            {
+              "label": "单级目录｜所有用户公用一个名字空间",
+              "lessonAnchor": "file-directories-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "两级｜用户名字空间分离",
+              "lessonAnchor": "file-directories-detail-1"
+            },
+            {
+              "label": "树形｜同名可以出现在不同父目录",
+              "lessonAnchor": "file-directories-detail-1"
+            },
+            {
+              "label": "改名｜主要改变路径项与父目录关系",
+              "lessonAnchor": "file-directories-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "目录搜索与保护",
+          "lessonAnchor": "file-directories-detail-2",
+          "children": [
+            {
+              "label": "路径分解｜从起点逐个查目录项",
+              "lessonAnchor": "file-directories-detail-2"
+            },
+            {
+              "label": "目录 r｜列表；x｜搜索或穿越",
+              "lessonAnchor": "file-directories-detail-2"
+            },
+            {
+              "label": "删除名字｜主要检查父目录的权限与规则",
+              "lessonAnchor": "file-directories-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "目录树上的逐级 inode 查找",
+          "lessonAnchor": "file-directories-directory-tree",
+          "children": [
+            {
+              "label": "向上查找｜notes 的 .. 指向父目录 lin",
+              "lessonAnchor": "file-directories-directory-tree"
+            },
+            {
+              "label": "向下查找｜用目录项的名字拿到下一级 inode 编号",
+              "lessonAnchor": "file-directories-directory-tree"
+            },
+            {
+              "label": "搜索保护｜某个中间目录无搜索权限会使整次查找失败",
+              "lessonAnchor": "file-directories-directory-tree"
+            }
+          ]
+        },
+        {
+          "label": "求相对路径和一次失败的查找",
+          "lessonAnchor": "file-directories-example",
+          "children": [
+            {
+              "label": "起始路径｜当前目录 /home/lin/notes，访问 ../archive/plan.txt",
+              "lessonAnchor": "file-directories-example"
+            },
+            {
+              "label": "逐级解析｜先经 .. 回 /home/lin，再查 archive，最终定位 plan.txt",
+              "lessonAnchor": "file-directories-example"
+            },
+            {
+              "label": "权限拦截｜缺 archive 目录搜索权限(x) 时，即使文件可读也无法打开",
+              "lessonAnchor": "file-directories-example"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "4.3 连续、链接与混合索引分配",
+      "target": "file-allocation",
+      "children": [
+        {
+          "label": "三类分配方式",
+          "lessonAnchor": "file-allocation-detail-1",
+          "children": [
+            {
+              "label": "连续｜顺序和随机都好定位，增长难",
+              "lessonAnchor": "file-allocation-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "链接｜增长方便，随机定位通常需要追链",
+              "lessonAnchor": "file-allocation-detail-1"
+            },
+            {
+              "label": "索引｜直接访问与可增长性的折中",
+              "lessonAnchor": "file-allocation-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "混合索引的容量和边界",
+          "lessonAnchor": "file-allocation-detail-2",
+          "children": [
+            {
+              "label": "索引扇出 F｜F ＝ ⌊块长 ÷ 地址项长度⌋",
+              "lessonAnchor": "file-allocation-detail-2"
+            },
+            {
+              "label": "最大容量｜(直接项 ＋ 一级×F ＋ 二级×F² …) × 块长",
+              "lessonAnchor": "file-allocation-detail-2"
+            },
+            {
+              "label": "访盘｜按需读取索引层加数据块",
+              "lessonAnchor": "file-allocation-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "连续、链式和 FAT 的盘块布局",
+          "lessonAnchor": "file-allocation-disk-block-layout",
+          "children": [
+            {
+              "label": "连续定位｜L2 的盘块号是 9+2=11",
+              "lessonAnchor": "file-allocation-disk-block-layout"
+            },
+            {
+              "label": "链接定位｜L0→L1→L2 对应磁盘 11→13→8",
+              "lessonAnchor": "file-allocation-disk-block-layout"
+            },
+            {
+              "label": "FAT｜按块号查集中分配表，块内可用于存放文件数据",
+              "lessonAnchor": "file-allocation-disk-block-layout"
+            }
+          ]
+        },
+        {
+          "label": "直接到三级间接索引的边界与访盘次数",
+          "lessonAnchor": "file-allocation-index-tree",
+          "children": [
+            {
+              "label": "直接区｜4 个项覆盖逻辑块 0–3",
+              "lessonAnchor": "file-allocation-index-tree"
+            },
+            {
+              "label": "一级和二级边界｜从逻辑块 4 和 260 分别开始",
+              "lessonAnchor": "file-allocation-index-tree"
+            },
+            {
+              "label": "三级间接｜从 65796 开始，若 inode 已缓存且索引未缓存，读取需要 4 次访盘",
+              "lessonAnchor": "file-allocation-index-tree"
+            }
+          ]
+        },
+        {
+          "label": "计算一个小型混合索引的上界",
+          "lessonAnchor": "file-allocation-example",
+          "children": [
+            {
+              "label": "索引参数｜块 1 KiB、指针 4 B 得 F=256；直接 4、一级 1、二级 1",
+              "lessonAnchor": "file-allocation-example"
+            },
+            {
+              "label": "容量计算｜总块数 4 + 256 + 256² = 65796，上限 65796 KiB",
+              "lessonAnchor": "file-allocation-example"
+            },
+            {
+              "label": "跨级边界｜块 259 为一级末块，块 260 入二级（缓存 inode 需 2 次索引 + 1 次数据）",
+              "lessonAnchor": "file-allocation-example"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "4.4 硬链接、软链接与文件回收",
+      "target": "file-links",
+      "children": [
+        {
+          "label": "链接如何指向目标",
+          "lessonAnchor": "file-links-detail-1",
+          "children": [
+            {
+              "label": "硬链接｜同 inode、独立目录名、共享数据",
+              "lessonAnchor": "file-links-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "软链接｜独立 inode、保存路径",
+              "lessonAnchor": "file-links-detail-1"
+            },
+            {
+              "label": "跨文件系统｜软链接可记录跨挂载路径",
+              "lessonAnchor": "file-links-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "删除目录项与回收",
+          "lessonAnchor": "file-links-detail-2",
+          "children": [
+            {
+              "label": "unlink｜移除路径项，更新链接数",
+              "lessonAnchor": "file-links-detail-2"
+            },
+            {
+              "label": "仍被打开｜链接数为零时也可能暂不回收",
+              "lessonAnchor": "file-links-detail-2"
+            },
+            {
+              "label": "悬空链接｜目标路径失效",
+              "lessonAnchor": "file-links-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "数清三个名字的链接计数",
+          "lessonAnchor": "file-links-example",
+          "children": [
+            {
+              "label": "硬链接计数｜创建 a 链接数 1，对 a 建硬链接 b 后目标 inode 计数为 2",
+              "lessonAnchor": "file-links-example"
+            },
+            {
+              "label": "软链接独立｜s→a 使用独立 inode 存路径，目标 inode 计数仍为 2",
+              "lessonAnchor": "file-links-example"
+            },
+            {
+              "label": "删除 a 后｜目标计数降为 1，b 仍可读；s 变悬空链接，解析失败",
+              "lessonAnchor": "file-links-example"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "4.5 空闲空间管理与位图",
+      "target": "file-space",
+      "children": [
+        {
+          "label": "四种空闲结构",
+          "lessonAnchor": "file-space-detail-1",
+          "children": [
+            {
+              "label": "空闲表｜区间切分与合并",
+              "lessonAnchor": "file-space-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "空闲位图｜一个二进制位对应一个盘块",
+              "lessonAnchor": "file-space-detail-1"
+            },
+            {
+              "label": "成组链接｜组空补组、组满压入下一组",
+              "lessonAnchor": "file-space-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "位图的下标计算",
+          "lessonAnchor": "file-space-detail-2",
+          "children": [
+            {
+              "label": "空间开销｜块数 ÷ 8 向上取整",
+              "lessonAnchor": "file-space-detail-2"
+            },
+            {
+              "label": "字号｜以块号除以每字的位数，取整数商",
+              "lessonAnchor": "file-space-detail-2"
+            },
+            {
+              "label": "位号｜以块号除以每字的位数，取余数",
+              "lessonAnchor": "file-space-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "成组链接的取空补组与组满归还",
+          "lessonAnchor": "file-space-grouped-free-list",
+          "children": [
+            {
+              "label": "分配边界｜读盘块 24 的下一组信息，再交付盘块 24",
+              "lessonAnchor": "file-space-grouped-free-list"
+            },
+            {
+              "label": "回收边界｜用新回收盘块 59 保存旧组，内存组转指向 59",
+              "lessonAnchor": "file-space-grouped-free-list"
+            }
+          ]
+        },
+        {
+          "label": "定位 16384 个磁盘块的空闲记录",
+          "lessonAnchor": "file-space-example",
+          "children": [
+            {
+              "label": "位图大小｜每块 1 位，16384 ÷ 8 = 2048 B（2 KiB）",
+              "lessonAnchor": "file-space-example"
+            },
+            {
+              "label": "字位定位｜32 位一字，1000 = 31×32 + 8 → 第 31 字第 8 位",
+              "lessonAnchor": "file-space-example"
+            },
+            {
+              "label": "置位与清零｜约定 1 为已分配：分配置 1、释放清 0，连续分配找相邻 0",
+              "lessonAnchor": "file-space-example"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "4.6 文件系统布局、VFS 与挂载",
+      "target": "file-system",
+      "children": [
+        {
+          "label": "磁盘上的文件系统布局",
+          "lessonAnchor": "file-system-detail-1",
+          "children": [
+            {
+              "label": "超级块｜块大小、块数量及布局等卷信息",
+              "lessonAnchor": "file-system-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "索引结点｜对象属性和块定位",
+              "lessonAnchor": "file-system-detail-1"
+            },
+            {
+              "label": "缓存｜目录项、页和打开状态",
+              "lessonAnchor": "file-system-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "虚拟文件系统与挂载",
+          "lessonAnchor": "file-system-detail-2",
+          "children": [
+            {
+              "label": "VFS｜将通用操作分派给具体实现",
+              "lessonAnchor": "file-system-detail-2"
+            },
+            {
+              "label": "跨挂载点｜继续从被挂载文件系统的根查找",
+              "lessonAnchor": "file-system-detail-2"
+            },
+            {
+              "label": "卸载｜检查打开文件与工作目录等引用",
+              "lessonAnchor": "file-system-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "文件系统实现的层次",
+          "lessonAnchor": "file-system-detail-3",
+          "children": [
+            {
+              "label": "逻辑文件系统｜管理目录、元数据和访问权限",
+              "lessonAnchor": "file-system-detail-3"
+            },
+            {
+              "label": "文件组织模块｜逻辑块映射与空间分配",
+              "lessonAnchor": "file-system-detail-3"
+            },
+            {
+              "label": "基本文件系统｜发出设备块读写请求",
+              "lessonAnchor": "file-system-detail-3"
+            },
+            {
+              "label": "I/O 控制层｜执行驱动和中断处理",
+              "lessonAnchor": "file-system-detail-3"
+            }
+          ]
+        },
+        {
+          "label": "分区内部的文件系统布局",
+          "lessonAnchor": "file-system-volume-layout",
+          "children": [
+            {
+              "label": "分区表｜描述每个卷在磁盘上的范围",
+              "lessonAnchor": "file-system-volume-layout"
+            },
+            {
+              "label": "超级块｜记录整个文件系统的块大小与布局",
+              "lessonAnchor": "file-system-volume-layout"
+            },
+            {
+              "label": "inode 区和数据区｜分别存放元数据、目录项和文件内容",
+              "lessonAnchor": "file-system-volume-layout"
+            }
+          ]
+        },
+        {
+          "label": "解释挂载点原来的文件为什么看不到",
+          "lessonAnchor": "file-system-example",
+          "children": [
+            {
+              "label": "挂载操作｜原 /mnt/data 含 note.txt，现将新设备挂载到该目录",
+              "lessonAnchor": "file-system-example"
+            },
+            {
+              "label": "目录遮蔽｜路径查找转向新设备根目录，旧 note.txt 被暂时遮蔽",
+              "lessonAnchor": "file-system-example"
+            },
+            {
+              "label": "卸载恢复｜卸载新设备后，原 /mnt/data 内容恢复可见",
+              "lessonAnchor": "file-system-example"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "visuals": []
+}

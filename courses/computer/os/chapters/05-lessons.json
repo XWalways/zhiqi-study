@@ -1,0 +1,482 @@
+{
+  "title": "I/O 管理",
+  "subtitle": "让 CPU 与设备协作，计算缓冲时序和磁头移动量。",
+  "sections": [
+    {
+      "id": "io-stack",
+      "title": "5.1 I/O 软件层次与设备控制器",
+      "summary": "拆解键盘输入和磁盘读请求从应用到设备的完整路径。",
+      "keyTakeaway": "应用提出逻辑请求，设备无关层提供统一接口，驱动组织控制器操作，中断处理程序接收设备完成通知。",
+      "pitfall": "设备驱动是软件，控制器是硬件。驱动配置控制器寄存器，设备完成后由控制器通知 CPU。",
+      "example": "字符输入缓冲有满足条件的数据后，等待的读进程被唤醒，再通过文件接口得到数据。",
+      "bodyHtml": "<h4 id=\"io-stack-detail-1\" class=\"lesson-detail\">设备、接口和控制器</h4>\n<p>块设备通常按编号块访问，例如磁盘；字符设备多以字节流交互，例如终端。驱动依控制器约定使用数据、状态和控制寄存器。</p>\n<p>内存映射 I/O 将寄存器地址编入访存地址空间，独立编址使用单独 I/O 端口和指令。读写设备寄存器需要遵守硬件顺序与权限约定。</p>\n<h4 id=\"io-stack-detail-2\" class=\"lesson-detail\">软件路径与逻辑设备名</h4>\n<p>应用经系统调用请求文件或设备服务。设备独立层提供统一命名、保护、缓冲和分配。驱动把抽象命令转换成特定控制器的操作。</p>\n<p>逻辑设备名通过映射关系定位物理设备和驱动。完成通知进入中断处理程序，驱动更新状态，可唤醒等待的请求者。</p>\n<figure class=\"lesson-figure\" data-os-compact><div class=\"scan-diagram\" role=\"region\" aria-label=\"I/O 读请求向下传，完成通知向上返回\" tabindex=\"0\"><svg viewBox=\"0 0 760 174\" role=\"img\" aria-label=\"I/O 读请求向下传，完成通知向上返回\"><title>I/O 读请求向下传，完成通知向上返回</title><text x=\"5\" y=\"41\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">请求</text><rect x=\"112\" y=\"12\" width=\"110.4\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"167.2\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">应用 read</text><path d=\"M225.4 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"245.4\" y=\"12\" width=\"110.4\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"300.6\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">设备无关层</text><path d=\"M358.8 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"378.8\" y=\"12\" width=\"110.4\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">设备驱动</text><path d=\"M492.2 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"512.2\" y=\"12\" width=\"110.4\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"567.4\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">控制器</text><path d=\"M625.6 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"645.6\" y=\"12\" width=\"110.4\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"700.8\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">设备</text><text x=\"5\" y=\"117\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">完成</text><rect x=\"112\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"183.875\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">设备完成</text><path d=\"M258.75 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"278.75\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"350.625\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">控制器发 IRQ</text><path d=\"M425.5 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"445.5\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"517.375\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">内核中断处理</text><path d=\"M592.25 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"612.25\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"684.125\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">唤醒等待者</text></svg></div><div class=\"os-figure-mobile\"><div class=\"os-figure-lane\"><strong>请求</strong><ol><li>应用 read</li><li>设备无关层</li><li>设备驱动</li><li>控制器</li><li>设备</li></ol></div><div class=\"os-figure-lane\"><strong>完成</strong><ol><li>设备完成</li><li>控制器发 IRQ</li><li>内核中断处理</li><li>唤醒等待者</li></ol></div></div><figcaption>读请求与完成通知走不同方向。阻塞任务唤醒后仍等待调度。</figcaption></figure>\n<h4 id=\"io-stack-example\" class=\"lesson-detail\">追踪一次键盘输入为何先到了内核</h4>\n<ol><li>按键生成事件，控制器缓存输入并发出中断。</li><li>处理器进入内核中断处理，由键盘驱动读取硬件数据并交给输入子系统。</li><li>字符输入缓冲有满足条件的数据后，等待的读进程被唤醒，再通过文件接口得到数据。</li></ol>"
+    },
+    {
+      "id": "io-control",
+      "title": "5.2 程序查询、中断、DMA 与通道",
+      "summary": "画出相同数据在 CPU、内存和设备之间的三种搬运路径。",
+      "keyTakeaway": "程序查询由 CPU 主动检查设备。中断方式使设备通知 CPU。DMA 由控制器直接在设备与内存之间搬运数据。",
+      "pitfall": "DMA 避免 CPU 逐字搬运，CPU 仍要设置传输并处理完成，DMA 与 CPU 还可能争用内存访问带宽。",
+      "example": "传输完成后控制器中断。驱动确认成功，再让读取者使用已就绪的数据。",
+      "bodyHtml": "<h4 id=\"io-control-detail-1\" class=\"lesson-detail\">查询、中断和 DMA</h4>\n<table class=\"reference-table\"><thead><tr><th scope=\"col\">方式</th><th scope=\"col\">谁等待</th><th scope=\"col\">谁搬数据</th></tr></thead><tbody><tr><td>程序查询</td><td>CPU 轮询设备状态</td><td>CPU 经寄存器搬运</td></tr><tr><td>中断驱动</td><td>CPU 可先做别的事</td><td>CPU 在中断路径处理数据</td></tr><tr><td>DMA</td><td>控制器发起传输并报告完成</td><td>DMA 控制器在设备与内存间搬块</td></tr><tr><td>通道</td><td>专门的 I/O 处理部件解释通道程序</td><td>通道通过控制多个设备完成 I/O</td></tr></tbody></table>\n<p>中断驱动减少轮询占用，频繁中断和小数据搬运仍有成本。DMA 可按传输段或块搬运数据，常用于数据量较大的设备。</p>\n<h4 id=\"io-control-detail-2\" class=\"lesson-detail\">DMA 的控制与边界</h4>\n<p>CPU 或驱动提交内存位置、传输长度、方向等信息。DMA 控制器获得总线或内存访问机会，将数据写入目标缓冲区，完成后中断。</p>\n<p>驱动需要确保缓冲区在传输期间可访问，按平台协议处理缓存一致性。CPU 可与 DMA 重叠工作，互斥资源使用仍需仲裁。</p>\n<figure class=\"lesson-figure\" data-os-compact><div class=\"scan-diagram\" role=\"region\" aria-label=\"中断驱动与 DMA 的数据路线\" tabindex=\"0\"><svg viewBox=\"0 0 760 250\" role=\"img\" aria-label=\"中断驱动与 DMA 的数据路线\"><title>中断驱动与 DMA 的数据路线</title><text x=\"5\" y=\"41\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">中断驱动</text><rect x=\"112\" y=\"12\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"183.875\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">设备</text><path d=\"M258.75 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"278.75\" y=\"12\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"350.625\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">控制器寄存器</text><path d=\"M425.5 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"445.5\" y=\"12\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"517.375\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">CPU</text><path d=\"M592.25 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"612.25\" y=\"12\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"684.125\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">内存</text><text x=\"5\" y=\"117\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">DMA 搬运</text><rect x=\"112\" y=\"88\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"211.667\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">设备</text><path d=\"M314.333 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"334.333\" y=\"88\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">DMA 控制器</text><path d=\"M536.667 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"556.667\" y=\"88\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"656.333\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">内存缓冲区</text><text x=\"5\" y=\"193\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">DMA 控制</text><rect x=\"112\" y=\"164\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"211.667\" y=\"196\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">CPU 配置</text><path d=\"M314.333 192h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"334.333\" y=\"164\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"196\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">传输进行</text><path d=\"M536.667 192h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"556.667\" y=\"164\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"656.333\" y=\"196\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">完成中断给 CPU</text></svg></div><div class=\"os-figure-mobile\"><div class=\"os-figure-lane\"><strong>中断驱动</strong><ol><li>设备</li><li>控制器寄存器</li><li>CPU</li><li>内存</li></ol></div><div class=\"os-figure-lane\"><strong>DMA 搬运</strong><ol><li>设备</li><li>DMA 控制器</li><li>内存缓冲区</li></ol></div><div class=\"os-figure-lane\"><strong>DMA 控制</strong><ol><li>CPU 配置</li><li>传输进行</li><li>完成中断给 CPU</li></ol></div></div><figcaption>区分数据通路和控制通路。DMA 完成后 CPU 仍处理状态和通知。</figcaption></figure>\n<h4 id=\"io-control-example\" class=\"lesson-detail\">用 DMA 读一个 4 KiB 磁盘块</h4>\n<ol><li>驱动准备 4096 B 的缓冲区，写入 DMA 读请求的参数。</li><li>设备与 DMA 控制器传送块内容，CPU 在此期间可运行另一进程。</li><li>传输完成后控制器中断。驱动确认成功，再让读取者使用已就绪的数据。</li></ol>\n<p>联系阅读　<a href=\"../organization/08.html\">组成原理中的 I/O 控制</a></p>"
+    },
+    {
+      "id": "io-buffer",
+      "title": "5.3 单缓冲、双缓冲与缓冲池",
+      "summary": "在同一时间轴上确认哪些读盘、搬运和处理可以重叠。",
+      "keyTakeaway": "单缓冲的块接力受缓冲占用限制。双缓冲允许两个缓冲轮换，流水速度受各环节及共享资源的瓶颈限制。",
+      "pitfall": "计算题先按题设画出两块以上的占用时序。首块启动和末块排空会影响总时间。",
+      "example": "双缓冲的块 2 可在 3–6 读入，并在 6–7 搬运、7–9 处理。两块总耗时分别为 10 和 9。",
+      "bodyHtml": "<h4 id=\"io-buffer-detail-1\" class=\"lesson-detail\">缓冲解决什么问题</h4>\n<p>CPU 与外设速度不匹配、传输粒度不同，常用缓冲吸收突发数据。缓冲面向传递过程，缓存面向对数据的重复访问。</p>\n<p>单缓冲由生产和消费共享一块，双缓冲可轮流填充和取走。环形缓冲以读写位置维护 FIFO；缓冲池用空闲与占用队列管理多个缓冲。</p>\n<h4 id=\"io-buffer-detail-2\" class=\"lesson-detail\">时序计算和资源限制</h4>\n<p>标记读入 T、搬运 M、处理 C；画首块从读到处理的完整链，判断后续操作如何重叠。若缓冲区已经放入数据，在搬运完成前无法再次写入。</p>\n<p>常用教材模型下，CPU 可并行于设备，搬运和处理共享 CPU。单缓冲相邻块间隔为 M+max(T,C)，双缓冲允许独立设备读入与另一块的 M+C 重叠。</p>\n<figure class=\"lesson-figure\" data-os-wide><div class=\"scan-diagram\" role=\"region\" aria-label=\"两块数据的双缓冲时序\" tabindex=\"0\"><svg viewBox=\"0 0 760 174\" role=\"img\" aria-label=\"两块数据的双缓冲时序\"><title>两块数据的双缓冲时序</title><text x=\"5\" y=\"41\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">设备流</text><rect x=\"112\" y=\"12\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"218\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">0–3 读块 1</text><rect x=\"328\" y=\"12\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">3–6 读块 2</text><rect x=\"544\" y=\"12\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"650\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">设备空闲</text><text x=\"5\" y=\"117\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">CPU 流</text><rect x=\"112\" y=\"88\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"218\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">0–3 等待</text><rect x=\"328\" y=\"88\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"111\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\">3–4 搬1</text><text x=\"434\" y=\"130\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\">4–6 处理1</text><rect x=\"544\" y=\"88\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"650\" y=\"111\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\">6–7 搬2</text><text x=\"650\" y=\"130\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\">7–9 处理2</text></svg></div><figcaption>示例 T=3、M=1、C=2，第二块写入不同缓冲区。</figcaption></figure>\n<h4 id=\"io-buffer-example\" class=\"lesson-detail\">在相同耗时下比较两个缓冲方案</h4>\n<ol><li>一块读入耗时 3，搬到用户区耗时 1，处理耗时 2。搬运、处理共享 CPU；读入可独立进行。</li><li>单缓冲块 1 在 3–4 被移走，块 2 最早在 4–7 读入，之后于 7–8 搬运、8–10 处理。</li><li>双缓冲的块 2 可在 3–6 读入，并在 6–7 搬运、7–9 处理。两块总耗时分别为 10 和 9。</li></ol>"
+    },
+    {
+      "id": "io-allocation",
+      "title": "5.4 设备分配、逻辑设备和 SPOOLing",
+      "summary": "用三份排队的打印请求说明假脱机怎样共享独占设备。",
+      "keyTakeaway": "进程使用逻辑设备或文件接口发请求。设备独立层负责分配，SPOOLing 用磁盘队列使独占设备看起来可共享。",
+      "pitfall": "打印 enqueue 成功表示请求进入队列，完成输出仍取决于打印机逐份服务。缓冲主要协调短期传输，假脱机可用磁盘排队保存整份作业。",
+      "example": "当设备打印结束并回报成功，才可将 A 标记为已完成。",
+      "bodyHtml": "<h4 id=\"io-allocation-detail-1\" class=\"lesson-detail\">设备分配的管理对象</h4>\n<p>独占设备同一时刻只服务一个使用者，共享设备允许多个请求按策略交错。设备分配可能需同时匹配设备、控制器和通道等资源。</p>\n<p>逻辑设备表映射设备名字与具体设备。同步操作可等完成，异步操作可在稍后用事件、回调等取得完成结果。</p>\n<h4 id=\"io-allocation-detail-2\" class=\"lesson-detail\">假脱机输出</h4>\n<p>应用将待打印内容写入磁盘输出井并提交队列。打印服务依序取作业，调度物理打印机。应用可继续计算或退出。</p>\n<p>输入假脱机可将外设输入先送到磁盘输入井。磁盘是中转介质，队列中的作业有自己的状态与顺序。</p>\n<figure class=\"lesson-figure\" data-os-compact><div class=\"scan-diagram\" role=\"region\" aria-label=\"三份作业共享一台打印机\" tabindex=\"0\"><svg viewBox=\"0 0 760 174\" role=\"img\" aria-label=\"三份作业共享一台打印机\"><title>三份作业共享一台打印机</title><text x=\"5\" y=\"41\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">应用</text><rect x=\"112\" y=\"12\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"218\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">稿件 A</text><rect x=\"328\" y=\"12\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">表格 B</text><rect x=\"544\" y=\"12\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"650\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">票据 C</text><text x=\"5\" y=\"117\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">交付</text><rect x=\"112\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"183.875\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">磁盘输出井</text><path d=\"M258.75 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"278.75\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"350.625\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">队列 A → B → C</text><path d=\"M425.5 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"445.5\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"517.375\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">打印服务</text><path d=\"M592.25 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"612.25\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"684.125\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">物理打印机</text></svg></div><div class=\"os-figure-mobile\"><div class=\"os-figure-lane\"><strong>应用</strong><ul><li>稿件 A</li><li>表格 B</li><li>票据 C</li></ul></div><div class=\"os-figure-lane\"><strong>交付</strong><ol><li>磁盘输出井</li><li>队列 A → B → C</li><li>打印服务</li><li>物理打印机</li></ol></div></div><figcaption>三个进程均可提交作业，纸张输出依设备调度顺序进行。</figcaption></figure>\n<h4 id=\"io-allocation-example\" class=\"lesson-detail\">判断用户何时可以关闭应用</h4>\n<ol><li>A 已写入输出井，系统返回队列编号，打印机当前在打印上一份作业。</li><li>应用可以关闭，打印服务仍持有队列内容。此时只能确认 A 已提交。</li><li>当设备打印结束并回报成功，才可将 A 标记为已完成。</li></ol>"
+    },
+    {
+      "id": "disk-layout",
+      "title": "5.5 磁盘结构、访问时间和固态盘",
+      "summary": "把机械磁盘的访问拆成找磁道、等扇区和传送数据。",
+      "keyTakeaway": "机械盘一次访问常分为寻道、旋转等待与传输三个阶段。SSD 没有磁头移动，仍有擦除、映射和回收成本。",
+      "pitfall": "平均旋转等待常按半圈计算。转速以 rpm 给出，先除以 60 得每秒转数。",
+      "example": "平均寻道 4 ms，忽略控制开销，总耗时 4+5+0.1=9.1 ms。",
+      "bodyHtml": "<h4 id=\"disk-layout-detail-1\" class=\"lesson-detail\">磁道、扇区与时间</h4>\n<p>机械盘盘面按磁道分区，磁道分扇区。同半径的各盘面磁道构成柱面。访问时先把磁头定位到目标磁道，等目标扇区转来，然后传数据。</p>\n<p>转速 r rpm 时一圈 60000/r 毫秒。常见平均等待为半圈。传输若占一圈的 1/n，则时间约一圈的 1/n。多块是否相邻决定能否省掉后续寻道或旋转等待。</p>\n<h4 id=\"disk-layout-detail-2\" class=\"lesson-detail\">SSD 的逻辑到物理映射</h4>\n<p>闪存常以页读写、以擦除块为单位擦除。更新数据可写到新页并使旧页失效，由 FTL 维护逻辑地址映射。</p>\n<p>垃圾回收搬迁仍有效的页，再擦除块以复用。磨损均衡让擦除次数分布更均匀。SSD 调度仍可考虑并行度、请求合并和延迟。</p>\n<h4 id=\"disk-layout-detail-3\" class=\"lesson-detail\">格式化、分区与坏块</h4>\n<p>物理格式化建立设备读写所需的扇区结构，现代硬盘通常由制造商完成。分区划定逻辑地址范围，逻辑格式化在某一范围内建立超级块、空闲记录与根目录等文件系统结构。</p>\n<p>启动可由固件选择可引导的设备或分区。控制器可用保留扇区重新映射缺陷位置，文件系统也可以记录不可分配的块。</p>\n<figure class=\"lesson-figure\" data-os-compact><div class=\"scan-diagram\" role=\"region\" aria-label=\"从定位到数据交付\" tabindex=\"0\"><svg viewBox=\"0 0 760 174\" role=\"img\" aria-label=\"从定位到数据交付\"><title>从定位到数据交付</title><text x=\"5\" y=\"41\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">机械盘</text><rect x=\"112\" y=\"12\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"211.667\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">寻道 4 ms</text><path d=\"M314.333 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"334.333\" y=\"12\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">平均等待 5 ms</text><path d=\"M536.667 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"556.667\" y=\"12\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"656.333\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">传输 0.1 ms</text><text x=\"5\" y=\"117\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">固态盘</text><rect x=\"112\" y=\"88\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"211.667\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">转换逻辑地址</text><path d=\"M314.333 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"334.333\" y=\"88\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">访问闪存页</text><path d=\"M536.667 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"556.667\" y=\"88\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"656.333\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">队列完成</text></svg></div><div class=\"os-figure-mobile\"><div class=\"os-figure-lane\"><strong>机械盘</strong><ol><li>寻道 4 ms</li><li>平均等待 5 ms</li><li>传输 0.1 ms</li></ol></div><div class=\"os-figure-lane\"><strong>固态盘</strong><ol><li>转换逻辑地址</li><li>访问闪存页</li><li>队列完成</li></ol></div></div><figcaption>两类介质采用不同实现。机械盘的旋转项由转速计算。</figcaption></figure>\n<h4 id=\"disk-layout-platter-geometry\" class=\"lesson-detail\">盘面、磁道、扇区和柱面</h4>\n<figure class=\"lesson-figure\" data-os-wide><div class=\"scan-diagram\" role=\"region\" aria-label=\"机械盘俯视、侧视和一次读请求\" tabindex=\"0\"><svg viewBox=\"0 0 760 299\" role=\"img\" aria-label=\"机械盘俯视、侧视和一次读请求\"><title>机械盘俯视、侧视和一次读请求</title><text x=\"18\" y=\"27\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\">俯视单盘面</text><text x=\"423\" y=\"27\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\">侧视多盘面</text><circle cx=\"158\" cy=\"147\" r=\"104\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><circle cx=\"158\" cy=\"147\" r=\"83\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><circle cx=\"158\" cy=\"147\" r=\"63\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><circle cx=\"158\" cy=\"147\" r=\"43\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><path d=\"M159 64 A83 83 0 0 1 231 106 L213 115 A63 63 0 0 0 159 84 Z\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/><circle cx=\"158\" cy=\"147\" r=\"83\" fill=\"none\" stroke=\"var(--accent)\" stroke-dasharray=\"4 3\"/><circle cx=\"158\" cy=\"147\" r=\"10\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><path d=\"M201 77 L249 60 L309 60M300 64 L309 60 L300 56\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><text x=\"315\" y=\"65\" text-anchor=\"start\" font-size=\"14\" fill=\"var(--heading)\">目标扇区</text><path d=\"M89 101 L27 74M36.8486 73.9261 L27 74 L33.6544 81.2607\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><text x=\"20\" y=\"66\" text-anchor=\"start\" font-size=\"14\" fill=\"var(--heading)\">磁道</text><path d=\"M280 175 L233 170M242.373 166.975 L233 170 L241.526 174.93\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><text x=\"282\" y=\"194\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">磁头沿半径寻道</text><path d=\"M248 92 A109 109 0 0 1 264 148 m-5-8 5 8 5-8\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.8\"/><text x=\"312\" y=\"124\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">盘片旋转</text><ellipse cx=\"556\" cy=\"91\" rx=\"124\" ry=\"23\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><ellipse cx=\"556\" cy=\"91\" rx=\"81\" ry=\"14\" fill=\"none\" stroke=\"var(--accent)\" stroke-dasharray=\"4 3\"/><text x=\"688\" y=\"95\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--heading)\">盘面 0</text><ellipse cx=\"556\" cy=\"144\" rx=\"124\" ry=\"23\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><ellipse cx=\"556\" cy=\"144\" rx=\"81\" ry=\"14\" fill=\"none\" stroke=\"var(--accent)\" stroke-dasharray=\"4 3\"/><text x=\"688\" y=\"148\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--heading)\">盘面 1</text><ellipse cx=\"556\" cy=\"197\" rx=\"124\" ry=\"23\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><ellipse cx=\"556\" cy=\"197\" rx=\"81\" ry=\"14\" fill=\"none\" stroke=\"var(--accent)\" stroke-dasharray=\"4 3\"/><text x=\"688\" y=\"201\" text-anchor=\"start\" font-size=\"12\" fill=\"var(--heading)\">盘面 2</text><path d=\"M636 91 L636 197\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-dasharray=\"5 4\"/><text x=\"559\" y=\"245\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--heading)\">各盘面上半径相同的磁道组成柱面</text><text x=\"369\" y=\"281\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\">寻道定位磁道 → 等目标扇区转到磁头下 → 传输扇区数据</text></svg></div><figcaption>左图从同心磁道中框出一个扇区。右图虚线串联多个盘面中同一半径处的磁道，表示一个柱面。</figcaption></figure>\n\n<h4 id=\"disk-layout-example\" class=\"lesson-detail\">估算 6000 rpm 磁盘读一个扇区的平均耗时</h4>\n<ol><li>6000 rpm = 100 转每秒，一圈 10 ms，均匀随机时平均等 5 ms。</li><li>若一圈包含 100 等长扇区，读一个扇区耗时 10/100=0.1 ms。</li><li>平均寻道 4 ms，忽略控制开销，总耗时 4+5+0.1=9.1 ms。</li></ol>"
+    },
+    {
+      "id": "disk-scheduling",
+      "title": "5.6 磁头调度与移动量",
+      "summary": "用同一请求队列比较访问顺序、折返与循环归零的代价。",
+      "keyTakeaway": "总移动量是连续磁头位置差的绝对值之和。SCAN 和 C-SCAN 的端点以及回卷是否计费，应按算法定义和题意。",
+      "pitfall": "LOOK 到当前方向最远请求处就折返，标准 SCAN 到磁盘端点折返。只有服务点序列时，仍须把需要的途经端点计入移动量。",
+      "example": "C-SCAN 向上，回卷计入移动量：25+15+9+99+20=168。",
+      "bodyHtml": "<h4 id=\"disk-scheduling-detail-1\" class=\"lesson-detail\">FCFS、SSTF、SCAN 和 C-SCAN</h4>\n<table class=\"reference-table\"><thead><tr><th scope=\"col\">方式</th><th scope=\"col\">下一站</th><th scope=\"col\">特点</th></tr></thead><tbody><tr><td>FCFS</td><td>按请求进入顺序</td><td>公平但可能来回远跳</td></tr><tr><td>SSTF</td><td>当前最近未完成请求</td><td>短程优先，远端请求可能饥饿</td></tr><tr><td>SCAN</td><td>同向服务，到端点再反向</td><td>双向扫描</td></tr><tr><td>C-SCAN</td><td>固定方向服务，到端点后回卷</td><td>回卷途中不服务</td></tr><tr><td>LOOK / C-LOOK</td><td>只到最远待服务请求再折返或回卷</td><td>可减少空跑</td></tr></tbody></table>\n<p>相同距离的 SSTF 请求按题目规定选择。对固定的一批请求，求从初始位置服务完全部请求时的总移动量，处理完成即停止。</p>\n<h4 id=\"disk-scheduling-detail-2\" class=\"lesson-detail\">计算顺序、移动和延迟</h4>\n<p>先确定磁道上下界、初始磁头和方向。把服务顺序与只经过的端点分开列出，对每段取绝对值求和。</p>\n<p>磁盘调度主要改变寻道距离。总移动磁道数和时间之间的关系要按题设给出的模型或速度计算，不能自动等同。</p>\n<figure class=\"lesson-figure\" data-os-wide><div class=\"scan-diagram\" role=\"region\" aria-label=\"请求队列 90、20、75，初始 50\" tabindex=\"0\"><svg viewBox=\"0 0 760 326\" role=\"img\" aria-label=\"请求队列 90、20、75，初始 50\"><title>请求队列 90、20、75，初始 50</title><text x=\"5\" y=\"41\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">FCFS</text><rect x=\"112\" y=\"12\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"183.875\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">50</text><path d=\"M258.75 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"278.75\" y=\"12\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"350.625\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">90</text><path d=\"M425.5 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"445.5\" y=\"12\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"517.375\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">20</text><path d=\"M592.25 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"612.25\" y=\"12\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"684.125\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">75</text><text x=\"5\" y=\"117\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">SSTF</text><rect x=\"112\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"183.875\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">50</text><path d=\"M258.75 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"278.75\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"350.625\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">75</text><path d=\"M425.5 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"445.5\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"517.375\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">90</text><path d=\"M592.25 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"612.25\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"684.125\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">20</text><text x=\"5\" y=\"193\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">SCAN 向上</text><rect x=\"112\" y=\"164\" width=\"110.4\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"167.2\" y=\"196\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">50</text><path d=\"M225.4 192h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"245.4\" y=\"164\" width=\"110.4\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"300.6\" y=\"196\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">75</text><path d=\"M358.8 192h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"378.8\" y=\"164\" width=\"110.4\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"196\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">90</text><path d=\"M492.2 192h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"512.2\" y=\"164\" width=\"110.4\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"567.4\" y=\"196\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">到 99 反向</text><path d=\"M625.6 192h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"645.6\" y=\"164\" width=\"110.4\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"700.8\" y=\"196\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">20</text><text x=\"5\" y=\"269\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">C-SCAN 向上</text><rect x=\"112\" y=\"240\" width=\"88.1667\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"156.083\" y=\"272\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">50</text><path d=\"M203.167 268h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"223.167\" y=\"240\" width=\"88.1667\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"267.25\" y=\"272\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">75</text><path d=\"M314.333 268h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"334.333\" y=\"240\" width=\"88.1667\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"378.417\" y=\"272\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">90</text><path d=\"M425.5 268h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"445.5\" y=\"240\" width=\"88.1667\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"489.583\" y=\"272\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">到 99</text><path d=\"M536.667 268h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"556.667\" y=\"240\" width=\"88.1667\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"600.75\" y=\"272\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">回到 0</text><path d=\"M647.833 268h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"667.833\" y=\"240\" width=\"88.1667\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"711.917\" y=\"272\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">20</text></svg></div><figcaption>磁道 0–99。端点 0 和 99 只经过，无对应请求。</figcaption></figure>\n<h4 id=\"disk-scheduling-example\" class=\"lesson-detail\">逐段求四种算法的总移动量</h4>\n<ol><li>FCFS：40+70+55=165；SSTF：25+15+70=110。</li><li>SCAN 向上：25+15+9+79=128。</li><li>C-SCAN 向上，回卷计入移动量：25+15+9+99+20=168。</li></ol>"
+    }
+  ],
+  "mindmap": [
+    {
+      "label": "5.1 I/O 软件层次与设备控制器",
+      "target": "io-stack",
+      "children": [
+        {
+          "label": "设备、接口和控制器",
+          "lessonAnchor": "io-stack-detail-1",
+          "children": [
+            {
+              "label": "块设备与字符设备｜按编号块和字节流区分",
+              "lessonAnchor": "io-stack-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "数据寄存器｜交付输入或输出数据",
+              "lessonAnchor": "io-stack-detail-1"
+            },
+            {
+              "label": "状态与控制寄存器｜查忙闲与发命令",
+              "lessonAnchor": "io-stack-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "软件路径与逻辑设备名",
+          "lessonAnchor": "io-stack-detail-2",
+          "children": [
+            {
+              "label": "应用接口｜open、read、write",
+              "lessonAnchor": "io-stack-detail-2"
+            },
+            {
+              "label": "设备无关层｜命名、保护、分配",
+              "lessonAnchor": "io-stack-detail-2"
+            },
+            {
+              "label": "驱动→控制器｜发命令，处理完成事件",
+              "lessonAnchor": "io-stack-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "追踪一次键盘输入为何先到了内核",
+          "lessonAnchor": "io-stack-example",
+          "children": [
+            {
+              "label": "步骤 1 硬件中断｜按键生成扫描码，控制器缓存并发出外部中断",
+              "lessonAnchor": "io-stack-example"
+            },
+            {
+              "label": "步骤 2 驱动接管｜CPU 进内核执行中断处理，驱动读数据送输入子系统",
+              "lessonAnchor": "io-stack-example"
+            },
+            {
+              "label": "步骤 3 唤醒读进程｜缓冲就绪后唤醒等待进程，经文件接口取回数据",
+              "lessonAnchor": "io-stack-example"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "5.2 程序查询、中断、DMA 与通道",
+      "target": "io-control",
+      "children": [
+        {
+          "label": "查询、中断和 DMA",
+          "lessonAnchor": "io-control-detail-1",
+          "children": [
+            {
+              "label": "程序查询｜CPU 循环读状态寄存器直到设备就绪",
+              "lessonAnchor": "io-control-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "中断｜由设备发通知，CPU 处理",
+              "lessonAnchor": "io-control-detail-1"
+            },
+            {
+              "label": "DMA｜初始化、搬运、完成中断",
+              "lessonAnchor": "io-control-detail-1"
+            },
+            {
+              "label": "通道｜执行通道程序组织 I/O",
+              "lessonAnchor": "io-control-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "DMA 的控制与边界",
+          "lessonAnchor": "io-control-detail-2",
+          "children": [
+            {
+              "label": "配置｜地址、计数、读写方向",
+              "lessonAnchor": "io-control-detail-2"
+            },
+            {
+              "label": "搬运｜设备↔内存，CPU 可处理其它任务",
+              "lessonAnchor": "io-control-detail-2"
+            },
+            {
+              "label": "完成｜检查状态，交付缓冲区并唤醒",
+              "lessonAnchor": "io-control-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "用 DMA 读一个 4 KiB 磁盘块",
+          "lessonAnchor": "io-control-example",
+          "children": [
+            {
+              "label": "步骤 1 配置 DMA｜驱动准备 4096 B 缓冲并写入 DMA 传输参数",
+              "lessonAnchor": "io-control-example"
+            },
+            {
+              "label": "步骤 2 后台传送｜DMA 控制器与设备直传数据，CPU 并行执行其他进程",
+              "lessonAnchor": "io-control-example"
+            },
+            {
+              "label": "步骤 3 完成中断｜整块传完后发一次中断，驱动确认并交付读取者",
+              "lessonAnchor": "io-control-example"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "5.3 单缓冲、双缓冲与缓冲池",
+      "target": "io-buffer",
+      "children": [
+        {
+          "label": "缓冲解决什么问题",
+          "lessonAnchor": "io-buffer-detail-1",
+          "children": [
+            {
+              "label": "单缓冲｜同一位置读入与取出互斥",
+              "lessonAnchor": "io-buffer-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "双缓冲｜一块填入时可处理另一块",
+              "lessonAnchor": "io-buffer-detail-1"
+            },
+            {
+              "label": "环形缓冲｜读写指针和满空条件",
+              "lessonAnchor": "io-buffer-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "时序计算和资源限制",
+          "lessonAnchor": "io-buffer-detail-2",
+          "children": [
+            {
+              "label": "先画首块｜读入、搬运、处理的依赖",
+              "lessonAnchor": "io-buffer-detail-2"
+            },
+            {
+              "label": "再画稳态｜用资源占用判断允许重叠的环节",
+              "lessonAnchor": "io-buffer-detail-2"
+            },
+            {
+              "label": "尾部清空｜计算到最后一块处理结束",
+              "lessonAnchor": "io-buffer-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "在相同耗时下比较两个缓冲方案",
+          "lessonAnchor": "io-buffer-example",
+          "children": [
+            {
+              "label": "耗时设定｜读入 3、搬运 1、处理 2；搬运与处理占 CPU，读入可并行",
+              "lessonAnchor": "io-buffer-example"
+            },
+            {
+              "label": "单缓冲 10｜块 1 于 3–4 移走，块 2 于 4–7 读、7–8 搬、8–10 处",
+              "lessonAnchor": "io-buffer-example"
+            },
+            {
+              "label": "双缓冲 9｜块 2 提前在 3–6 读入，6–7 搬、7–9 处，总耗时 9",
+              "lessonAnchor": "io-buffer-example"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "5.4 设备分配、逻辑设备和 SPOOLing",
+      "target": "io-allocation",
+      "children": [
+        {
+          "label": "设备分配的管理对象",
+          "lessonAnchor": "io-allocation-detail-1",
+          "children": [
+            {
+              "label": "独占设备｜明确持有和释放时刻",
+              "lessonAnchor": "io-allocation-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "逻辑设备名｜经映射选物理设备与驱动",
+              "lessonAnchor": "io-allocation-detail-1"
+            },
+            {
+              "label": "异步完成｜申请、传输、完成可以分开",
+              "lessonAnchor": "io-allocation-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "假脱机输出",
+          "lessonAnchor": "io-allocation-detail-2",
+          "children": [
+            {
+              "label": "输出井｜持久或较大的暂存空间",
+              "lessonAnchor": "io-allocation-detail-2"
+            },
+            {
+              "label": "服务进程｜取作业、占用设备、记录结果",
+              "lessonAnchor": "io-allocation-detail-2"
+            },
+            {
+              "label": "逻辑共享｜多进程可提交，设备按次序输出",
+              "lessonAnchor": "io-allocation-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "判断用户何时可以关闭应用",
+          "lessonAnchor": "io-allocation-example",
+          "children": [
+            {
+              "label": "进入输出井｜A 写入磁盘输出井并获队列号，打印机正忙于前序作业",
+              "lessonAnchor": "io-allocation-example"
+            },
+            {
+              "label": "可关闭应用｜打印守护进程接管队列，此时仅代表 A 已提交",
+              "lessonAnchor": "io-allocation-example"
+            },
+            {
+              "label": "真正完成｜须待物理打印机输出完毕并回报成功，才算完成",
+              "lessonAnchor": "io-allocation-example"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "5.5 磁盘结构、访问时间和固态盘",
+      "target": "disk-layout",
+      "children": [
+        {
+          "label": "磁道、扇区与时间",
+          "lessonAnchor": "disk-layout-detail-1",
+          "children": [
+            {
+              "label": "总时延｜寻道＋旋转等待＋传输（按题意计控制开销）",
+              "lessonAnchor": "disk-layout-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "旋转周期｜每圈毫秒 ＝ 60000 ÷ r",
+              "lessonAnchor": "disk-layout-detail-1"
+            },
+            {
+              "label": "平均旋转延迟｜半圈旋转时间（30000 ÷ r ms）",
+              "lessonAnchor": "disk-layout-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "SSD 的逻辑到物理映射",
+          "lessonAnchor": "disk-layout-detail-2",
+          "children": [
+            {
+              "label": "FTL｜逻辑块映射到闪存位置",
+              "lessonAnchor": "disk-layout-detail-2"
+            },
+            {
+              "label": "擦除粒度｜以块擦除，页写之前需可用位置",
+              "lessonAnchor": "disk-layout-detail-2"
+            },
+            {
+              "label": "回收与磨损｜可用空间、写放大与寿命",
+              "lessonAnchor": "disk-layout-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "格式化、分区与坏块",
+          "lessonAnchor": "disk-layout-detail-3",
+          "children": [
+            {
+              "label": "物理格式化｜建立扇区及设备所需结构",
+              "lessonAnchor": "disk-layout-detail-3"
+            },
+            {
+              "label": "分区｜描述卷的起点和长度",
+              "lessonAnchor": "disk-layout-detail-3"
+            },
+            {
+              "label": "逻辑格式化｜建立文件系统的初始结构",
+              "lessonAnchor": "disk-layout-detail-3"
+            },
+            {
+              "label": "坏块处理｜替换底层映射或避用相关块",
+              "lessonAnchor": "disk-layout-detail-3"
+            }
+          ]
+        },
+        {
+          "label": "盘面、磁道、扇区和柱面",
+          "lessonAnchor": "disk-layout-platter-geometry",
+          "children": [
+            {
+              "label": "寻道｜移动磁臂到目标磁道半径",
+              "lessonAnchor": "disk-layout-platter-geometry"
+            },
+            {
+              "label": "旋转等待｜盘片继续转动直至目标扇区经过磁头",
+              "lessonAnchor": "disk-layout-platter-geometry"
+            },
+            {
+              "label": "数据传输｜目标扇区经过磁头时才完成读取",
+              "lessonAnchor": "disk-layout-platter-geometry"
+            }
+          ]
+        },
+        {
+          "label": "估算 6000 rpm 磁盘读一个扇区的平均耗时",
+          "lessonAnchor": "disk-layout-example",
+          "children": [
+            {
+              "label": "旋转延迟｜6000 rpm = 100 转/秒，一圈 10 ms，平均等待 5 ms",
+              "lessonAnchor": "disk-layout-example"
+            },
+            {
+              "label": "传输时间｜每圈 100 扇区，读单个扇区耗时 10 ÷ 100 = 0.1 ms",
+              "lessonAnchor": "disk-layout-example"
+            },
+            {
+              "label": "总计耗时｜平均寻道 4 + 旋转 5 + 传输 0.1 = 9.1 ms",
+              "lessonAnchor": "disk-layout-example"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "5.6 磁头调度与移动量",
+      "target": "disk-scheduling",
+      "children": [
+        {
+          "label": "FCFS、SSTF、SCAN 和 C-SCAN",
+          "lessonAnchor": "disk-scheduling-detail-1",
+          "children": [
+            {
+              "label": "FCFS｜使用原队列顺序",
+              "lessonAnchor": "disk-scheduling-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "SSTF｜每服务一项都重比距离",
+              "lessonAnchor": "disk-scheduling-detail-1"
+            },
+            {
+              "label": "SCAN｜扫描到当前方向的磁道端点再折返",
+              "lessonAnchor": "disk-scheduling-detail-1"
+            },
+            {
+              "label": "C-SCAN｜同向服务与空回卷",
+              "lessonAnchor": "disk-scheduling-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "计算顺序、移动和延迟",
+          "lessonAnchor": "disk-scheduling-detail-2",
+          "children": [
+            {
+              "label": "状态｜范围、初始位置、方向、待处理队列",
+              "lessonAnchor": "disk-scheduling-detail-2"
+            },
+            {
+              "label": "终点｜最后一个请求完成即停止",
+              "lessonAnchor": "disk-scheduling-detail-2"
+            },
+            {
+              "label": "移动量｜Σ|下一位置−当前位置|",
+              "lessonAnchor": "disk-scheduling-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "逐段求四种算法的总移动量",
+          "lessonAnchor": "disk-scheduling-example",
+          "children": [
+            {
+              "label": "FCFS 与 SSTF｜FCFS: 40+70+55=165；SSTF: 25+15+70=110",
+              "lessonAnchor": "disk-scheduling-example"
+            },
+            {
+              "label": "SCAN 向上｜到顶 99 后折返：25 + 15 + 9 + 79 = 128",
+              "lessonAnchor": "disk-scheduling-example"
+            },
+            {
+              "label": "C-SCAN 向上｜回卷 99→0 计入移动：25 + 15 + 9 + 99 + 20 = 168",
+              "lessonAnchor": "disk-scheduling-example"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "type": "os-disk-schedule",
+      "sectionId": "disk-scheduling"
+    }
+  ]
+}

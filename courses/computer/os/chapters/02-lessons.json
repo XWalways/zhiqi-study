@@ -1,0 +1,686 @@
+{
+  "title": "进程与线程",
+  "subtitle": "沿着状态、队列与资源交接，推演调度、同步和死锁。",
+  "sections": [
+    {
+      "id": "process-states",
+      "title": "2.1 进程、PCB 与状态转换",
+      "summary": "用就绪队列和磁盘等待队列重放编辑器读盘。",
+      "keyTakeaway": "就绪进程已有运行所需条件，等待 CPU。阻塞进程等待某个事件。PCB 保存管理和恢复执行所需的信息。",
+      "pitfall": "设备完成只使等待进程就绪。由调度器选择并恢复现场后，进程才进入运行态。",
+      "example": "磁盘完成时编辑器进入就绪队列；待再次派发后才恢复 read。",
+      "bodyHtml": "<h4 id=\"process-states-detail-1\" class=\"lesson-detail\">进程、PCB 和运行现场</h4>\n<p>程序是静态指令与数据，进程是一次动态执行。内核以 PCB 记录进程标识、状态、调度信息、打开资源和保存的运行现场。进程映像还包括代码、数据和栈等。</p>\n<p>切走进程时保存 PC、寄存器和必要的体系结构状态，恢复另一进程的现场并切换相关地址空间上下文。切换消耗时间，未直接执行用户任务。</p>\n<h4 id=\"process-states-detail-2\" class=\"lesson-detail\">三态、队列与挂起</h4>\n<table class=\"reference-table\"><thead><tr><th scope=\"col\">转换</th><th scope=\"col\">触发事件</th></tr></thead><tbody><tr><td>就绪 → 运行</td><td>被调度器选中</td></tr><tr><td>运行 → 就绪</td><td>时间片到或被更高优先级任务抢占</td></tr><tr><td>运行 → 阻塞</td><td>主动等待 I/O、锁或其他事件</td></tr><tr><td>阻塞 → 就绪</td><td>所等事件完成</td></tr><tr><td>新建 → 就绪</td><td>系统完成建立并允许调度</td></tr><tr><td>运行 → 终止</td><td>正常退出或被终止</td></tr></tbody></table>\n<p>挂起状态表示暂时停止调度并可能被换出。挂起阻塞的等待事件完成后可成为挂起就绪，重新激活后再进入可调度队列。</p>\n<figure class=\"lesson-figure\" data-os-fit><div class=\"scan-diagram\" role=\"region\" aria-label=\"进程五态与转换触发事件\" tabindex=\"0\"><svg viewBox=\"0 0 380 351\" role=\"img\" aria-label=\"进程五态与转换触发事件\"><title>进程五态与转换触发事件</title><rect x=\"18\" y=\"24\" width=\"136\" height=\"47\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"86\" y=\"52.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">新建</text><rect x=\"222\" y=\"24\" width=\"136\" height=\"47\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"290\" y=\"52.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">就绪</text><rect x=\"222\" y=\"151\" width=\"136\" height=\"47\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\" stroke-width=\"1.8\"/><text x=\"290\" y=\"179.5\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"650\" fill=\"var(--heading)\">运行</text><rect x=\"18\" y=\"151\" width=\"136\" height=\"47\" rx=\"7\" fill=\"var(--warning-soft)\" stroke=\"var(--control-line)\"/><text x=\"86\" y=\"179.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">阻塞</text><rect x=\"222\" y=\"287\" width=\"136\" height=\"47\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"290\" y=\"315.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">终止</text><path d=\"M154 47 L221 47M212 51 L221 47 L212 43\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><text x=\"188\" y=\"39\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">接纳</text><path d=\"M266 72 L266 150M262 141 L266 150 L270 141\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><text x=\"259\" y=\"110\" text-anchor=\"end\" font-size=\"13\" fill=\"var(--heading)\">派发</text><path d=\"M315 150 L315 72M319 81 L315 72 L311 81\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><text x=\"323\" y=\"111\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--heading)\">抢占</text><path d=\"M221 175 L155 175M164 171 L155 175 L164 179\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><text x=\"187\" y=\"167\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">等待</text><path d=\"M86 150 L86 96 L242 96 L242 72M238 81 L242 72 L246 81\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><text x=\"160\" y=\"88\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">事件完成</text><path d=\"M290 199 L290 285M286 276 L290 285 L294 276\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><text x=\"298\" y=\"242\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--heading)\">退出</text></svg></div><figcaption>I/O 完成把阻塞进程送回就绪。它重新获得 CPU 时才进入运行。时间片到或被抢占走运行→就绪。</figcaption></figure>\n<h4 id=\"process-states-example\" class=\"lesson-detail\">追踪一次读盘的四个事件</h4>\n<ol><li>编辑器进程就绪，被调度后进入运行态。</li><li>read 等待磁盘，进程进入阻塞队列。调度器可选择其他进程。</li><li>磁盘完成时编辑器进入就绪队列；待再次派发后才恢复 read。</li></ol>"
+    },
+    {
+      "id": "threads-ipc",
+      "title": "2.2 线程实现、进程控制与通信",
+      "summary": "用多标签应用说明线程共享和进程通信的各自代价。",
+      "keyTakeaway": "同一进程的线程共享地址空间和打开资源，各自保存 PC、寄存器与栈。进程间可用共享内存、消息和管道。",
+      "pitfall": "多对一线程模型受单个内核线程限制。是否整组阻塞取决于映射模型和调用方式。",
+      "example": "P 结束时关闭写端。所有写端关闭且管道已读空后，Q 看到 EOF。",
+      "bodyHtml": "<h4 id=\"threads-ipc-detail-1\" class=\"lesson-detail\">线程控制与映射模型</h4>\n<p>线程是执行流，进程通常是资源组织单位。线程控制块记录线程状态和执行现场。同一地址空间的线程切换通常无需更换地址空间，仍需保存各自寄存器。</p>\n<table class=\"reference-table\"><thead><tr><th scope=\"col\">映射</th><th scope=\"col\">调度后果</th><th scope=\"col\">代价</th></tr></thead><tbody><tr><td>多对一</td><td>同一时刻最多一个用户线程在内核上运行</td><td>运行库切换快，阻塞调用可影响整组</td></tr><tr><td>一对一</td><td>多个线程可在不同核心执行</td><td>内核维护每个线程</td></tr><tr><td>多对多</td><td>用户运行库将多条执行流映射到多个内核线程</td><td>两级调度和协作更复杂</td></tr></tbody></table>\n<h4 id=\"threads-ipc-detail-2\" class=\"lesson-detail\">创建、结束和进程通信</h4>\n<p>fork 创建子进程；通常采用写时复制。exec 用新程序替换当前进程映像；wait 可取得子进程退出状态并回收记录。</p>\n<p>共享内存用同一物理区域传递数据，需要双方同步。消息传递以发送和接收为接口。管道提供字节流；普通匿名管道常用于有亲缘关系的进程，FIFO 可通过名字打开。</p>\n<figure class=\"lesson-figure\" data-os-compact><div class=\"scan-diagram\" role=\"region\" aria-label=\"进程、线程与通信关系\" tabindex=\"0\"><svg viewBox=\"0 0 760 174\" role=\"img\" aria-label=\"进程、线程与通信关系\"><title>进程、线程与通信关系</title><text x=\"5\" y=\"41\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">进程 P</text><rect x=\"112\" y=\"12\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"218\" y=\"35\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\">线程 T1</text><text x=\"218\" y=\"54\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\">私有栈</text><rect x=\"328\" y=\"12\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">共享堆和文件表</text><rect x=\"544\" y=\"12\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"650\" y=\"35\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\">线程 T2</text><text x=\"650\" y=\"54\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"13\">私有栈</text><text x=\"5\" y=\"117\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">进程通信</text><rect x=\"112\" y=\"88\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"211.667\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">进程 P</text><path d=\"M314.333 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"334.333\" y=\"88\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">管道 / 消息 / 共享内存</text><path d=\"M536.667 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"556.667\" y=\"88\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"656.333\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">进程 Q</text></svg></div><div class=\"os-figure-mobile\"><div class=\"os-figure-lane\"><strong>进程 P</strong><ul><li>线程 T1 · 私有栈</li><li>共享堆和文件表</li><li>线程 T2 · 私有栈</li></ul></div><div class=\"os-figure-lane\"><strong>进程通信</strong><ol><li>进程 P</li><li>管道 / 消息 / 共享内存</li><li>进程 Q</li></ol></div></div><figcaption>P 内的线程共享资源，跨进程通信使用指定接口。</figcaption></figure>\n<h4 id=\"threads-ipc-pcb-tcb\" class=\"lesson-detail\">PCB 与多个 TCB</h4>\n<figure class=\"lesson-figure\" data-os-wide><div class=\"scan-diagram\" role=\"region\" aria-label=\"线程私有现场与进程共享资源\" tabindex=\"0\"><svg viewBox=\"86 0 548 310\" role=\"img\" aria-label=\"线程私有现场与进程共享资源\"><title>线程私有现场与进程共享资源</title><rect x=\"110\" y=\"13\" width=\"500\" height=\"69\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"360\" y=\"43\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">进程 P 的 PCB</text><text x=\"360\" y=\"62\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">PID、地址空间／页表、文件描述符表、线程列表</text><rect x=\"110\" y=\"115\" width=\"224\" height=\"90\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"222\" y=\"146\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">TCB 0</text><text x=\"222\" y=\"165\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">线程状态、PC、寄存器</text><text x=\"222\" y=\"184\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">栈指针 → 私有栈 0</text><rect x=\"385\" y=\"115\" width=\"224\" height=\"90\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"497\" y=\"146\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">TCB 1</text><text x=\"497\" y=\"165\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">线程状态、PC、寄存器</text><text x=\"497\" y=\"184\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">栈指针 → 私有栈 1</text><path d=\"M359 83 L359 99 L222 99 L222 114M218 105 L222 114 L226 105\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><path d=\"M359 99 L497 99 L497 114M493 105 L497 114 L501 105\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><rect x=\"165\" y=\"239\" width=\"390\" height=\"54\" rx=\"7\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><text x=\"360\" y=\"261.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">两个线程共用</text><text x=\"360\" y=\"280.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">代码段、堆、全局数据、打开的文件</text><path d=\"M222 206 L222 238M218 229 L222 238 L226 229\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-dasharray=\"5 4\"/><path d=\"M497 206 L497 238M493 229 L497 238 L501 229\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-dasharray=\"5 4\"/></svg></div><figcaption>同一进程的线程切换时保存各自的 PC、寄存器和栈指针。共享地址空间与打开文件仍由进程管理。</figcaption></figure>\n\n<h4 id=\"threads-ipc-example\" class=\"lesson-detail\">选择日志传输机制</h4>\n<ol><li>进程 P 持续产生日志，进程 Q 顺序消费，无需随机访问消息。</li><li>用管道传字节流，给每条日志加分隔符或长度字段以恢复记录边界。</li><li>P 结束时关闭写端。所有写端关闭且管道已读空后，Q 看到 EOF。</li></ol>"
+    },
+    {
+      "id": "cpu-scheduling",
+      "title": "2.3 调度时机、层次与指标",
+      "summary": "在甘特图上区分响应、等待、周转和 CPU 忙碌比例。",
+      "keyTakeaway": "周转＝完成−到达，带权周转＝周转÷服务；响应＝首次运行−到达。等待只累计就绪队列中的时间。",
+      "pitfall": "周转减服务只有在题设没有额外阻塞时间等因素时，才等于就绪等待时间。",
+      "example": "P2 没有 I/O 阻塞，就绪等待为 3，带权周转为 5÷2=2.5。",
+      "bodyHtml": "<h4 id=\"cpu-scheduling-detail-1\" class=\"lesson-detail\">谁能进系统，谁在内存，谁得到 CPU</h4>\n<p>高级调度决定哪些作业被接纳，中级调度管理挂起与恢复，低级调度从就绪任务中分配 CPU。分派涉及上下文恢复。</p>\n<p>运行结束或主动阻塞时需要选下一任务。抢占还可在时间片耗尽或更高优先级任务就绪时发生，精确边界按题设。</p>\n<h4 id=\"cpu-scheduling-detail-2\" class=\"lesson-detail\">读甘特图的计算顺序</h4>\n<p>先排到达、阻塞、唤醒和完成事件。同一时刻有多个事件时声明排队规则。记下每个任务首次上 CPU、最后完成和每段就绪等待。</p>\n<table class=\"reference-table\"><thead><tr><th scope=\"col\">指标</th><th scope=\"col\">表达式</th></tr></thead><tbody><tr><td>响应时间</td><td>首次开始 − 到达</td></tr><tr><td>周转时间</td><td>完成 − 到达</td></tr><tr><td>带权周转时间</td><td>周转 ÷ CPU 服务时间</td></tr><tr><td>吞吐量</td><td>完成任务数 ÷ 观察时间</td></tr><tr><td>CPU 利用率</td><td>忙碌时间 ÷ 观察时间</td></tr></tbody></table>\n<figure class=\"lesson-figure\" data-os-wide><div class=\"scan-diagram\" role=\"region\" aria-label=\"两个任务的处理机时序\" tabindex=\"0\"><svg viewBox=\"0 0 760 174\" role=\"img\" aria-label=\"两个任务的处理机时序\"><title>两个任务的处理机时序</title><text x=\"5\" y=\"41\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">CPU</text><rect x=\"112\" y=\"12\" width=\"426.667\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"325.333\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">P1  0–4</text><rect x=\"542.667\" y=\"12\" width=\"213.333\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"649.333\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">P2  4–6</text><text x=\"5\" y=\"117\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">P2</text><rect x=\"112\" y=\"88\" width=\"106\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"165\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">未到 0–1</text><rect x=\"222\" y=\"88\" width=\"318\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"381\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">就绪 1–4</text><rect x=\"544\" y=\"88\" width=\"212\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"650\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">运行 4–6</text></svg></div><figcaption>这里忽略切换开销，P2 的就绪等待区间为 [1,4)。</figcaption></figure>\n<h4 id=\"cpu-scheduling-example\" class=\"lesson-detail\">计算 P2 的三个指标</h4>\n<ol><li>P1 到达 0、服务 4，P2 到达 1、服务 2。FCFS 下 P2 首次运行于 4，完成于 6。</li><li>P2 的响应时间 4−1=3，周转时间 6−1=5。</li><li>P2 没有 I/O 阻塞，就绪等待为 3，带权周转为 5÷2=2.5。</li></ol>"
+    },
+    {
+      "id": "scheduling-algorithms",
+      "title": "2.4 处理机调度算法",
+      "summary": "用同一组任务对照先来先服务、短作业和抢占式规则。",
+      "keyTakeaway": "先确认抢占与比较条件，再处理到达、完成、时间片用尽等事件。RR 的时间片越短，响应机会越密，切换开销也可能越高。",
+      "pitfall": "非抢占式 SJF 只在分派时从已就绪任务中选择。SRTF 必须比较当前任务的剩余时间。",
+      "example": "C 在 3–4 运行，A 在 4–8 运行。由完成时间可进一步得到三者的周转时间 8、2、2。",
+      "bodyHtml": "<h4 id=\"scheduling-algorithms-detail-1\" class=\"lesson-detail\">调度算法对照</h4>\n<table class=\"reference-table\"><thead><tr><th scope=\"col\">规则</th><th scope=\"col\">选择依据</th><th scope=\"col\">是否抢占</th></tr></thead><tbody><tr><td>FCFS</td><td>按进入就绪队列的顺序</td><td>通常非抢占</td></tr><tr><td>SJF</td><td>预计服务时间最短</td><td>非抢占</td></tr><tr><td>SRTF</td><td>剩余服务时间最短</td><td>抢占</td></tr><tr><td>HRRN</td><td>响应比 (等待+服务)÷服务 最大</td><td>非抢占</td></tr><tr><td>优先级</td><td>选择最高优先级</td><td>取决于题设</td></tr><tr><td>RR</td><td>队首页运行一个时间片</td><td>时间片用完回队尾</td></tr></tbody></table>\n<p>优先级调度可能饥饿，老化可逐步提高等待任务优先级。高优先级任务等待低优先级持有的锁并受中优先级任务干扰时，可用优先级继承缓解。</p>\n<h4 id=\"scheduling-algorithms-detail-2\" class=\"lesson-detail\">多级反馈队列</h4>\n<p>新任务通常进入高优先级队列。高优先级任务先服务，低优先级队列可用更长时间片。执行完本级配额仍未完成的任务降级；周期提升可缓解饥饿。</p>\n<p>发生抢占、I/O 阻塞、主动让出时，剩余配额在不同实现中处理不同。模拟题要按给定规则结算。</p>\n<figure class=\"lesson-figure\" data-os-wide><div class=\"scan-diagram\" role=\"region\" aria-label=\"同一组作业的执行顺序\" tabindex=\"0\"><svg viewBox=\"0 0 760 174\" role=\"img\" aria-label=\"同一组作业的执行顺序\"><title>同一组作业的执行顺序</title><text x=\"5\" y=\"41\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">FCFS</text><rect x=\"112\" y=\"12\" width=\"397.5\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"310.75\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">A 0–5</text><rect x=\"513.5\" y=\"12\" width=\"159\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"593\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">B 5–7</text><rect x=\"676.5\" y=\"12\" width=\"79.5\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"716.25\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">C 7–8</text><text x=\"5\" y=\"117\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">SRTF</text><rect x=\"112\" y=\"88\" width=\"79\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"151.5\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">A 0–1</text><rect x=\"195\" y=\"88\" width=\"158\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"274\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">B 1–3</text><rect x=\"357\" y=\"88\" width=\"79\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"396.5\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">C 3–4</text><rect x=\"440\" y=\"88\" width=\"316\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"598\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">A 4–8</text></svg></div><figcaption>A(0,5)、B(1,2)、C(2,1)。SRTF 中剩余时间相同时保留当前任务。</figcaption></figure>\n<h4 id=\"scheduling-algorithms-feedback-queues\" class=\"lesson-detail\">多级反馈队列如何降级和提升</h4>\n<figure class=\"lesson-figure\" data-os-wide><div class=\"scan-diagram\" role=\"region\" aria-label=\"三级反馈队列与 CPU 分派\" tabindex=\"0\"><svg viewBox=\"0 0 720 288\" role=\"img\" aria-label=\"三级反馈队列与 CPU 分派\"><title>三级反馈队列与 CPU 分派</title><rect x=\"28\" y=\"14\" width=\"150\" height=\"48\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"103\" y=\"43\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">新任务</text><rect x=\"221\" y=\"14\" width=\"240\" height=\"48\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"341\" y=\"43\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">Q0 · 量子 2 ms</text><rect x=\"221\" y=\"105\" width=\"240\" height=\"48\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"341\" y=\"134\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">Q1 · 量子 4 ms</text><rect x=\"221\" y=\"196\" width=\"240\" height=\"48\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"341\" y=\"225\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">Q2 · 量子 8 ms</text><rect x=\"532\" y=\"14\" width=\"158\" height=\"48\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"611\" y=\"43\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">CPU 分派</text><path d=\"M179 38 L220 38M211 42 L220 38 L211 34\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><path d=\"M462 38 L531 38M522 42 L531 38 L522 34\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><path d=\"M341 63 L341 104M337 95 L341 104 L345 95\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><path d=\"M341 154 L341 195M337 186 L341 195 L345 186\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><text x=\"350\" y=\"90\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--heading)\">用完配额降级</text><text x=\"350\" y=\"181\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--heading)\">用完配额降级</text><path d=\"M222 220 L135 220 L135 82 L199 82 L199 56 L220 56M211 60 L220 56 L211 52\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-dasharray=\"5 4\"/><text x=\"123\" y=\"163\" text-anchor=\"end\" font-size=\"13\" fill=\"var(--heading)\">周期提升</text><path d=\"M462 129 L611 129 L611 63M615 72 L611 63 L607 72\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><path d=\"M462 220 L611 220 L611 130M615 139 L611 130 L607 139\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><text x=\"355\" y=\"274\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">Q0 非空时先从 Q0 取任务，队列内按轮转排队。</text></svg></div><figcaption>示例量子分别为 2、4、8 ms。新任务从 Q0 开始，用完本级配额且未完成时降级。高优先级任务就绪后可抢占低级任务，周期提升缓解长期等待。</figcaption></figure>\n\n<h4 id=\"scheduling-algorithms-example\" class=\"lesson-detail\">手算一次到达时的抢占</h4>\n<ol><li>t=1 时 A 剩 4，B 剩 2，改运行 B。</li><li>t=2 时 B 和新到的 C 都剩 1，按假设 B 继续到 3。</li><li>C 在 3–4 运行，A 在 4–8 运行。由完成时间可进一步得到三者的周转时间 8、2、2。</li></ol>"
+    },
+    {
+      "id": "mutual-exclusion",
+      "title": "2.5 竞态、临界区与互斥实现",
+      "summary": "用两个线程更新计数器复现一次丢失更新。",
+      "keyTakeaway": "互斥保护临界区。同步表达事件先后。测试并设置等原子操作可实现取锁，但忙等会占用 CPU。",
+      "pitfall": "只关闭当前核心的中断无法阻止其他核心访问共享变量。普通读后写也不具备原子性。",
+      "example": "若 A 先写回 1，随后 B 必须读取 1 并写回 2。交换线程次序仍得到 2。",
+      "bodyHtml": "<h4 id=\"mutual-exclusion-detail-1\" class=\"lesson-detail\">竞态与临界区规则</h4>\n<p>两个线程的读、改、写可能交错；最终结果由顺序决定即存在竞态。访问同一共享对象的相关操作应置于同一互斥协议下。</p>\n<p>常见要求包括空闲让进、忙则等待、有限等待；让权等待针对等待方式，阻塞锁可让等待者不持续占用处理机。</p>\n<h4 id=\"mutual-exclusion-detail-2\" class=\"lesson-detail\">软件与硬件方案</h4>\n<p>Peterson 两线程算法使用 flag 表示进入意愿、turn 在双方竞争时礼让。经典证明假设共享读写原子和顺序一致；真实系统要考虑编译与处理器重排。</p>\n<p>TSL/TAS、交换和 CAS 提供原子读改写。自旋锁适合持锁极短且可在多核同时推进的场景；长等待一般更适合睡眠阻塞。</p>\n<figure class=\"lesson-figure\" data-os-wide><div class=\"scan-diagram\" role=\"region\" aria-label=\"x 初值为 0 时的丢失更新\" tabindex=\"0\"><svg viewBox=\"0 0 760 174\" role=\"img\" aria-label=\"x 初值为 0 时的丢失更新\"><title>x 初值为 0 时的丢失更新</title><text x=\"5\" y=\"41\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">线程 A</text><rect x=\"112\" y=\"12\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"211.667\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">读到 0</text><path d=\"M314.333 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"334.333\" y=\"12\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">算出 1</text><path d=\"M536.667 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"556.667\" y=\"12\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"656.333\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">写回 1</text><text x=\"5\" y=\"117\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">线程 B</text><rect x=\"112\" y=\"88\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"211.667\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">读到 0</text><path d=\"M314.333 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"334.333\" y=\"88\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">算出 1</text><path d=\"M536.667 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"556.667\" y=\"88\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"656.333\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">写回 1</text></svg></div><figcaption>两条读取可发生在任何一次写回之前，最后两次写回都为 1。</figcaption></figure>\n<h4 id=\"mutual-exclusion-example\" class=\"lesson-detail\">把计数器加一改成正确实现</h4>\n<ol><li>先找到读 x、加一、回写 x 的共同临界区。</li><li>让两个线程使用同一把锁包住全部三步，或使用原子加法。</li><li>若 A 先写回 1，随后 B 必须读取 1 并写回 2。交换线程次序仍得到 2。</li></ol>"
+    },
+    {
+      "id": "semaphores",
+      "title": "2.6 信号量、条件变量和前驱关系",
+      "summary": "把许可数量、等待队列以及唤醒条件写成可追踪的状态。",
+      "keyTakeaway": "计数信号量描述可用许可。按负值实现约定，P 原子减一并可能阻塞，V 原子加一并可能唤醒。",
+      "pitfall": "阻塞实现允许记录负值，常用其绝对值表示等待数。某些实现用非负许可加独立等待队列，推题时先识别约定。",
+      "example": "C 只有成功获得两份许可后才能运行。A 和 B 之间无需规定先后。",
+      "bodyHtml": "<h4 id=\"semaphores-detail-1\" class=\"lesson-detail\">P/V 的操作和初始值</h4>\n<p>互斥信号量通常初值 1，表示有一个进入许可；表达 A 完成再做 B 的同步信号量初值 0。在 A 完成后 V，B 开始前 P。</p>\n<p>采用有符号模型时 P 后小于 0 进入等待，V 后小于等于 0 唤醒一名等待者。操作必须具有原子性。</p>\n<h4 id=\"semaphores-detail-2\" class=\"lesson-detail\">管程和条件变量</h4>\n<p>管程把共享状态和操作封装在一起。条件变量往往与一把互斥锁配合，wait 原子释放锁并阻塞，返回前重新获得锁。</p>\n<p>signal 或 broadcast 通知等待者重新竞争锁。唤醒至真正获得锁之间条件可能又被改变，常用 while 循环重查谓词。</p>\n<figure class=\"lesson-figure\" data-os-compact><div class=\"scan-diagram\" role=\"region\" aria-label=\"用两个同步信号量落实前驱图\" tabindex=\"0\"><svg viewBox=\"0 0 760 250\" role=\"img\" aria-label=\"用两个同步信号量落实前驱图\"><title>用两个同步信号量落实前驱图</title><text x=\"5\" y=\"41\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">前驱 A</text><rect x=\"112\" y=\"12\" width=\"310.5\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"267.25\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">A 执行</text><path d=\"M425.5 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"445.5\" y=\"12\" width=\"310.5\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"600.75\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">V(aDone)</text><text x=\"5\" y=\"117\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">前驱 B</text><rect x=\"112\" y=\"88\" width=\"310.5\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"267.25\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">B 执行</text><path d=\"M425.5 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"445.5\" y=\"88\" width=\"310.5\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"600.75\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">V(bDone)</text><text x=\"5\" y=\"193\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">后继 C</text><rect x=\"112\" y=\"164\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"211.667\" y=\"196\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">P(aDone)</text><path d=\"M314.333 192h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"334.333\" y=\"164\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"196\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">P(bDone)</text><path d=\"M536.667 192h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"556.667\" y=\"164\" width=\"199.333\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"656.333\" y=\"196\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">C 执行</text></svg></div><div class=\"os-figure-mobile\"><div class=\"os-figure-lane\"><strong>前驱 A</strong><ol><li>A 执行</li><li>V(aDone)</li></ol></div><div class=\"os-figure-lane\"><strong>前驱 B</strong><ol><li>B 执行</li><li>V(bDone)</li></ol></div><div class=\"os-figure-lane\"><strong>后继 C</strong><ol><li>P(aDone)</li><li>P(bDone)</li><li>C 执行</li></ol></div></div><figcaption>两个信号量初值均为 0，C 需要获得来自 A、B 的两份独立许可。</figcaption></figure>\n<h4 id=\"semaphores-example\" class=\"lesson-detail\">实现 A、B 均完成后才能运行的 C</h4>\n<ol><li>设置 aDone=0、bDone=0，A 和 B 各自在完成后 V 自己的信号量。</li><li>C 先 P(aDone) 再 P(bDone)。即使 B 先完成，它释放的许可也可保留。</li><li>C 只有成功获得两份许可后才能运行。A 和 B 之间无需规定先后。</li></ol>"
+    },
+    {
+      "id": "sync-cases",
+      "title": "2.7 经典同步问题",
+      "summary": "用容量为 2 的缓冲区检查 P/V 的每一步，再迁移到读写者和哲学家。",
+      "keyTakeaway": "资源计数负责先后，mutex 负责临界区。生产者先等空位再加锁，消费者先等数据再加锁。",
+      "pitfall": "先持有 mutex 再等待 empty 或 full 时，一旦对应条件需要对方进入临界区才能改变，双方可能互等。",
+      "example": "把生产者顺序改为先 P(empty)，等待时释放了消费者拿 mutex 的机会。",
+      "bodyHtml": "<h4 id=\"sync-cases-detail-1\" class=\"lesson-detail\">生产者和消费者</h4>\n<p>对于容量 N，empty=N、full=0、mutex=1。生产者拿到空位许可后保护缓冲指针，放入物品并通知有数据。消费者按相反资源关系工作。</p>\n<pre><code>producer: P(empty); P(mutex); put(item); V(mutex); V(full)\nconsumer: P(full);  P(mutex); get(item); V(mutex); V(empty)</code></pre>\n<p>如果有专用信号量负责资源，先获取资源许可，再进互斥区，还有利于让告警和排队行为更容易审查。</p>\n<h4 id=\"sync-cases-detail-2\" class=\"lesson-detail\">读者—写者与哲学家就餐</h4>\n<p>首位读者取得写者也使用的资源锁，末位读者归还，读者计数本身须互斥。持续到来的读者可能让写者长时间等待；公平方案可加入口队列。</p>\n<p>哲学家各持一把叉子等待下一把会形成环。可固定叉子全局获取顺序、限制同时尝试者至 N−1，或用一个协调者原子发放两把。</p>\n<h4 id=\"sync-cases-detail-3\" class=\"lesson-detail\">吸烟者问题中的组合许可</h4>\n<p>三个吸烟者分别持有一种材料，供应者每次放出另外两种。应按本次材料组合通知唯一可配齐三种材料的吸烟者。</p>\n<p>可用 offer[0..2] 表示三种互斥的组合，初值均为 0。供应者发布某一组合后等待 done，吸烟者取走并处理后 V(done)，再安排下一轮。</p>\n<figure class=\"lesson-figure\" data-os-compact><div class=\"scan-diagram\" role=\"region\" aria-label=\"缓冲区中的资源流动\" tabindex=\"0\"><svg viewBox=\"0 0 760 174\" role=\"img\" aria-label=\"缓冲区中的资源流动\"><title>缓冲区中的资源流动</title><text x=\"5\" y=\"41\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">生产者</text><rect x=\"112\" y=\"12\" width=\"110.4\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"167.2\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">P(empty)</text><path d=\"M225.4 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"245.4\" y=\"12\" width=\"110.4\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"300.6\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">P(mutex)</text><path d=\"M358.8 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"378.8\" y=\"12\" width=\"110.4\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">放入数据</text><path d=\"M492.2 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"512.2\" y=\"12\" width=\"110.4\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"567.4\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">V(mutex)</text><path d=\"M625.6 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"645.6\" y=\"12\" width=\"110.4\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"700.8\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">V(full)</text><text x=\"5\" y=\"117\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">消费者</text><rect x=\"112\" y=\"88\" width=\"110.4\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"167.2\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">P(full)</text><path d=\"M225.4 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"245.4\" y=\"88\" width=\"110.4\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"300.6\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">P(mutex)</text><path d=\"M358.8 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"378.8\" y=\"88\" width=\"110.4\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">取出数据</text><path d=\"M492.2 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"512.2\" y=\"88\" width=\"110.4\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"567.4\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">V(mutex)</text><path d=\"M625.6 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"645.6\" y=\"88\" width=\"110.4\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"700.8\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">V(empty)</text></svg></div><div class=\"os-figure-mobile\"><div class=\"os-figure-lane\"><strong>生产者</strong><ol><li>P(empty)</li><li>P(mutex)</li><li>放入数据</li><li>V(mutex)</li><li>V(full)</li></ol></div><div class=\"os-figure-lane\"><strong>消费者</strong><ol><li>P(full)</li><li>P(mutex)</li><li>取出数据</li><li>V(mutex)</li><li>V(empty)</li></ol></div></div><figcaption>同向看每条执行路径，交叉比较 empty 与 full 的配对。</figcaption></figure>\n<h4 id=\"sync-cases-readers-writers\" class=\"lesson-detail\">读者共享与写者独占</h4>\n<figure class=\"lesson-figure\" data-os-wide><div class=\"scan-diagram\" role=\"region\" aria-label=\"读者—写者共用一把资源锁的时序\" tabindex=\"0\"><svg viewBox=\"0 0 700 220\" role=\"img\" aria-label=\"读者—写者共用一把资源锁的时序\"><title>读者—写者共用一把资源锁的时序</title><text x=\"15\" y=\"23\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\">同一文件，两个读者和一个写者</text><text x=\"13\" y=\"70\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--heading)\">读者 R1</text><rect x=\"128\" y=\"46\" width=\"264\" height=\"33\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"260\" y=\"67.5\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--heading)\">申请写锁并开始读</text><text x=\"13\" y=\"116\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--heading)\">读者 R2</text><rect x=\"216\" y=\"92\" width=\"264\" height=\"33\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"348\" y=\"113.5\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--heading)\">与 R1 重叠读取</text><text x=\"13\" y=\"162\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--heading)\">写者 W</text><rect x=\"304\" y=\"138\" width=\"176\" height=\"33\" rx=\"7\" fill=\"var(--warning-soft)\" stroke=\"var(--control-line)\"/><text x=\"392\" y=\"159.5\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--heading)\">等待最后一名读者退出</text><rect x=\"480\" y=\"138\" width=\"176\" height=\"33\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"568\" y=\"159.5\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--heading)\">独占写入</text><path d=\"M128 182 L128 189\" fill=\"none\" stroke=\"var(--control-line)\" stroke-width=\"1.7\"/><text x=\"128\" y=\"207\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">0</text><path d=\"M216 182 L216 189\" fill=\"none\" stroke=\"var(--control-line)\" stroke-width=\"1.7\"/><text x=\"216\" y=\"207\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">1</text><path d=\"M304 182 L304 189\" fill=\"none\" stroke=\"var(--control-line)\" stroke-width=\"1.7\"/><text x=\"304\" y=\"207\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">2</text><path d=\"M392 182 L392 189\" fill=\"none\" stroke=\"var(--control-line)\" stroke-width=\"1.7\"/><text x=\"392\" y=\"207\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">3</text><path d=\"M480 182 L480 189\" fill=\"none\" stroke=\"var(--control-line)\" stroke-width=\"1.7\"/><text x=\"480\" y=\"207\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">4</text><path d=\"M568 182 L568 189\" fill=\"none\" stroke=\"var(--control-line)\" stroke-width=\"1.7\"/><text x=\"568\" y=\"207\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">5</text><path d=\"M656 182 L656 189\" fill=\"none\" stroke=\"var(--control-line)\" stroke-width=\"1.7\"/><text x=\"656\" y=\"207\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">6</text></svg></div><figcaption>R1 首先取得资源锁，R2 加入时只更新读者计数。R1 在 t=3 离开时 R2 仍在读，写者继续等待。R2 在 t=4 释放锁后写者获得独占访问。</figcaption></figure>\n\n<h4 id=\"sync-cases-philosophers\" class=\"lesson-detail\">哲学家就餐的五人等待环</h4>\n<figure class=\"lesson-figure\" data-os-fit><div class=\"scan-diagram\" role=\"region\" aria-label=\"五位哲学家各持一把叉的死锁局面\" tabindex=\"0\"><svg viewBox=\"0 0 380 350\" role=\"img\" aria-label=\"五位哲学家各持一把叉的死锁局面\"><title>五位哲学家各持一把叉的死锁局面</title><circle cx=\"190\" cy=\"172\" r=\"83\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><text x=\"190\" y=\"174\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\">五人圆桌</text><circle cx=\"190\" cy=\"40\" r=\"22\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\"/><text x=\"190\" y=\"45\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--heading)\">P0</text><circle cx=\"231.733\" cy=\"114.56\" r=\"15\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"231.733\" y=\"118.56\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">F0</text><path d=\"M201.234 60.07 L223.43 99.7254\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><path d=\"M178.766 60.07 L156.57 99.7254M157.476 89.9183 L156.57 99.7254 L164.457 93.8256\" fill=\"none\" stroke=\"var(--warning)\" stroke-width=\"1.7\" stroke-dasharray=\"5 4\"/><circle cx=\"315.539\" cy=\"131.21\" r=\"22\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\"/><text x=\"315.539\" y=\"136.21\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--heading)\">P1</text><circle cx=\"257.525\" cy=\"193.94\" r=\"15\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"257.525\" y=\"197.94\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">F1</text><path d=\"M299.923 148.096 L269.068 181.459\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><path d=\"M292.98 126.728 L248.407 117.872M258.014 115.703 L248.407 117.872 L256.455 123.55\" fill=\"none\" stroke=\"var(--warning)\" stroke-width=\"1.7\" stroke-dasharray=\"5 4\"/><circle cx=\"267.588\" cy=\"278.79\" r=\"22\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\"/><text x=\"267.588\" y=\"283.79\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--heading)\">P2</text><circle cx=\"190\" cy=\"243\" r=\"15\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"190\" y=\"247\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">F2</text><path d=\"M246.703 269.156 L205.437 250.121\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><path d=\"M264.879 255.95 L259.527 210.822M264.559 219.288 L259.527 210.822 L256.615 220.23\" fill=\"none\" stroke=\"var(--warning)\" stroke-width=\"1.7\" stroke-dasharray=\"5 4\"/><circle cx=\"112.412\" cy=\"278.79\" r=\"22\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\"/><text x=\"112.412\" y=\"283.79\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--heading)\">P3</text><circle cx=\"122.475\" cy=\"193.94\" r=\"15\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"122.475\" y=\"197.94\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">F3</text><path d=\"M115.121 255.95 L120.473 210.822\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><path d=\"M133.297 269.156 L174.563 250.121M168.066 257.523 L174.563 250.121 L164.715 250.258\" fill=\"none\" stroke=\"var(--warning)\" stroke-width=\"1.7\" stroke-dasharray=\"5 4\"/><circle cx=\"64.4605\" cy=\"131.21\" r=\"22\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\"/><text x=\"64.4605\" y=\"136.21\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--heading)\">P4</text><circle cx=\"148.267\" cy=\"114.56\" r=\"15\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"148.267\" y=\"118.56\" text-anchor=\"middle\" font-size=\"12\" fill=\"var(--heading)\">F4</text><path d=\"M87.0196 126.728 L131.593 117.872\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><path d=\"M80.0769 148.096 L110.932 181.459M101.885 177.568 L110.932 181.459 L107.758 172.136\" fill=\"none\" stroke=\"var(--warning)\" stroke-width=\"1.7\" stroke-dasharray=\"5 4\"/><text x=\"190\" y=\"333\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">每人已拿一把叉，等待相邻的一把</text></svg></div><figcaption>实线连接已持有的叉，虚线箭头指向正在等待的另一把叉。若统一按编号从小到大取叉，最后一条等待边无法闭合成环。</figcaption></figure>\n\n<h4 id=\"sync-cases-example\" class=\"lesson-detail\">判断缓冲区满时先拿互斥锁的后果</h4>\n<ol><li>缓冲区已满，empty=0。生产者如果先拿到 mutex，再 P(empty)，会持锁等待。</li><li>消费者可以通过 P(full)，但取走物品前需要 mutex；此时它也阻塞。</li><li>把生产者顺序改为先 P(empty)，等待时释放了消费者拿 mutex 的机会。</li></ol>"
+    },
+    {
+      "id": "deadlock",
+      "title": "2.8 死锁与银行家算法",
+      "summary": "从资源图的等待环推到分配矩阵的安全检查。",
+      "keyTakeaway": "互斥、占有并等待、不可抢占、循环等待是死锁的必要条件。银行家算法在试分配后检查能否找到安全序列。",
+      "pitfall": "不安全状态可能尚未死锁。资源图有环在每类资源只有一个实例且使用标准模型时足以判死锁。",
+      "example": "P2 也可完成，P1→P0→P2 是安全序列。最初 P0 无法立即完成并不代表死锁。",
+      "bodyHtml": "<h4 id=\"deadlock-detail-1\" class=\"lesson-detail\">资源图和四种处理方式</h4>\n<p>资源分配图中，进程指向资源是请求边，资源实例指向进程是分配边。死锁表示一组进程中的每一个都等待组内其他成员才能提供的事件。</p>\n<table class=\"reference-table\"><thead><tr><th scope=\"col\">方式</th><th scope=\"col\">做法</th></tr></thead><tbody><tr><td>预防</td><td>从规则上破坏一个必要条件</td></tr><tr><td>避免</td><td>预知最大需求，每次试分配后判安全</td></tr><tr><td>检测</td><td>允许申请，检查当前等待与可完成性</td></tr><tr><td>解除</td><td>回收或抢占资源、回滚、终止进程</td></tr></tbody></table>\n<h4 id=\"deadlock-detail-2\" class=\"lesson-detail\">银行家算法和 Work 向量</h4>\n<p>Need=Max−Allocation，全部比较逐分量进行。申请先检查 Request≤Need 和 Request≤Available，再试扣 Available。安全检查以 Work=Available 开始。</p>\n<p>反复选择一个未完成且 Need≤Work 的进程，假定它执行完后令 Work+=Allocation。全员可完成才保留分配，否则回滚并等待。</p>\n<figure class=\"lesson-figure\" data-os-fit><div class=\"scan-diagram\" role=\"region\" aria-label=\"两个进程与两个单实例资源的分配图\" tabindex=\"0\"><svg viewBox=\"0 0 380 293\" role=\"img\" aria-label=\"两个进程与两个单实例资源的分配图\"><title>两个进程与两个单实例资源的分配图</title><circle cx=\"77\" cy=\"65\" r=\"27\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\"/><text x=\"77\" y=\"70\" text-anchor=\"middle\" font-size=\"16\" fill=\"var(--heading)\">P0</text><circle cx=\"302\" cy=\"217\" r=\"27\" fill=\"var(--accent-soft)\" stroke=\"var(--accent)\"/><text x=\"302\" y=\"222\" text-anchor=\"middle\" font-size=\"16\" fill=\"var(--heading)\">P1</text><rect x=\"250\" y=\"35\" width=\"104\" height=\"60\" rx=\"7\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><text x=\"302\" y=\"60.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">资源 A</text><text x=\"302\" y=\"79.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">单实例</text><rect x=\"25\" y=\"187\" width=\"104\" height=\"60\" rx=\"7\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><text x=\"77\" y=\"212.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">资源 B</text><text x=\"77\" y=\"231.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">单实例</text><path d=\"M248 65 L106 65M115 61 L106 65 L115 69\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><text x=\"177\" y=\"57\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--heading)\">分配</text><path d=\"M77 93 L77 186M73 177 L77 186 L81 177\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-dasharray=\"5 4\"/><text x=\"88\" y=\"139\" text-anchor=\"start\" font-size=\"14\" fill=\"var(--heading)\">申请</text><path d=\"M130 217 L273 217M264 221 L273 217 L264 213\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><text x=\"196\" y=\"208\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--heading)\">分配</text><path d=\"M302 188 L302 96M306 105 L302 96 L298 105\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\" stroke-dasharray=\"5 4\"/><text x=\"315\" y=\"139\" text-anchor=\"start\" font-size=\"14\" fill=\"var(--heading)\">申请</text><text x=\"189\" y=\"280\" text-anchor=\"middle\" font-size=\"14\" fill=\"var(--heading)\">资源 → 进程为分配，进程 → 资源为申请</text></svg></div><figcaption>A 已分给 P0，P0 等待 B；B 已分给 P1，P1 等待 A。两条申请边和两条分配边组成闭环。</figcaption></figure>\n<h4 id=\"deadlock-banker-matrix\" class=\"lesson-detail\">两种资源的安全序列与试分配回滚</h4>\n<figure class=\"lesson-figure\" data-os-wide><div class=\"scan-diagram\" role=\"region\" aria-label=\"银行家算法中的一次试分配失败\" tabindex=\"0\"><svg viewBox=\"0 0 720 273\" role=\"img\" aria-label=\"银行家算法中的一次试分配失败\"><title>银行家算法中的一次试分配失败</title><rect x=\"24\" y=\"20\" width=\"172\" height=\"51\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"110\" y=\"50.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">请求 (0,1)</text><rect x=\"245\" y=\"20\" width=\"230\" height=\"51\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"360\" y=\"41\" text-anchor=\"middle\" font-size=\"14.5\" fill=\"var(--heading)\">逐分量比较</text><text x=\"360\" y=\"60\" text-anchor=\"middle\" font-size=\"13.5\" fill=\"var(--heading)\">Request ≤ Need、Available</text><rect x=\"524\" y=\"20\" width=\"172\" height=\"51\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--control-line)\"/><text x=\"610\" y=\"41\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">试分配后</text><text x=\"610\" y=\"60\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">Work = (1,0)</text><path d=\"M197 45 L244 45M235 49 L244 45 L235 41\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><path d=\"M476 45 L523 45M514 49 L523 45 L514 41\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><rect x=\"524\" y=\"101\" width=\"172\" height=\"52\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"610\" y=\"122.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">寻找 Need ≤ Work</text><text x=\"610\" y=\"141.5\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">的进程</text><path d=\"M610 72 L610 100M606 91 L610 100 L614 91\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><rect x=\"35\" y=\"197\" width=\"215\" height=\"55\" rx=\"7\" fill=\"var(--warning-soft)\" stroke=\"var(--warning)\"/><text x=\"142.5\" y=\"220\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">本轮找不到</text><text x=\"142.5\" y=\"239\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">回滚三项试分配</text><rect x=\"320\" y=\"197\" width=\"365\" height=\"55\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"502.5\" y=\"220\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">找到就完成并归还 Allocation</text><text x=\"502.5\" y=\"239\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">全员完成才正式分配</text><path d=\"M542 153 L542 174 L142 174 L142 196M138 187 L142 196 L146 187\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><text x=\"171\" y=\"167\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">本例</text><path d=\"M610 153 L610 196M606 187 L610 196 L614 187\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/><text x=\"619\" y=\"178\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--heading)\">有进程可完成</text></svg></div><figcaption>系统有 A、B 两类资源。P0 请求 (0,1) 时通过请求上界检查；试分配后的 Work 为 (1,0)，没有进程能完成，需回滚。</figcaption></figure>\n<p>初始 Available=(1,1)。先对原状态做一遍安全检查，再比较试分配后的状态。</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">进程</th><th scope=\"col\">Max (A,B)</th><th scope=\"col\">Allocation (A,B)</th><th scope=\"col\">Need (A,B)</th></tr></thead><tbody><tr><td>P0</td><td>(3,2)</td><td>(1,0)</td><td>(2,2)</td></tr><tr><td>P1</td><td>(1,2)</td><td>(1,1)</td><td>(0,1)</td></tr><tr><td>P2</td><td>(4,1)</td><td>(1,1)</td><td>(3,0)</td></tr></tbody></table><table class=\"reference-table\"><thead><tr><th scope=\"col\">安全检查步骤</th><th scope=\"col\">可完成进程</th><th scope=\"col\">归还后 Work</th></tr></thead><tbody><tr><td>初始 Work=(1,1)</td><td>P1，Need=(0,1)</td><td>(2,2)</td></tr><tr><td>Work=(2,2)</td><td>P0，Need=(2,2)</td><td>(3,2)</td></tr><tr><td>Work=(3,2)</td><td>P2，Need=(3,0)</td><td>(4,3)</td></tr></tbody></table><p>若 P0 请求 (0,1)，试分配后 P0 的 Allocation=(1,1)、Need=(2,1)，其余进程不变。Work=(1,0) 同时无法满足 P0 的 A 和 B、P1 的 B、P2 的 A。回滚这份 B 后，原安全序列仍然成立。</p>\n<h4 id=\"deadlock-example\" class=\"lesson-detail\">用一类资源判断一个安全状态</h4>\n<ol><li>Available=2，P0/P1/P2 的 Allocation 分别为 1/2/1，Need 分别为 3/2/4。</li><li>先选 P1，Work 从 2 变到 4。接着 P0 可完成，Work 变为 5。</li><li>P2 也可完成，P1→P0→P2 是安全序列。最初 P0 无法立即完成并不代表死锁。</li></ol>"
+    }
+  ],
+  "mindmap": [
+    {
+      "label": "2.1 进程、PCB 与状态转换",
+      "target": "process-states",
+      "children": [
+        {
+          "label": "进程、PCB 和运行现场",
+          "lessonAnchor": "process-states-detail-1",
+          "children": [
+            {
+              "label": "PCB｜身份、状态、调度和资源记录",
+              "lessonAnchor": "process-states-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "进程映像｜PCB 与运行所需的地址空间内容",
+              "lessonAnchor": "process-states-detail-1"
+            },
+            {
+              "label": "切换现场｜保存旧 PC/寄存器，恢复新状态",
+              "lessonAnchor": "process-states-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "三态、队列与挂起",
+          "lessonAnchor": "process-states-detail-2",
+          "children": [
+            {
+              "label": "运行 → 阻塞｜先找进程主动等待的事件",
+              "lessonAnchor": "process-states-detail-2"
+            },
+            {
+              "label": "阻塞 → 就绪｜事件完成只解除等待",
+              "lessonAnchor": "process-states-detail-2"
+            },
+            {
+              "label": "挂起就绪｜激活后才能参与调度",
+              "lessonAnchor": "process-states-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "追踪一次读盘的四个事件",
+          "lessonAnchor": "process-states-example",
+          "children": [
+            {
+              "label": "步骤 1 就绪→运行｜编辑器进程被调度器选中，进入运行态",
+              "lessonAnchor": "process-states-example"
+            },
+            {
+              "label": "步骤 2 运行→阻塞｜read 等待磁盘进入阻塞队列，CPU 改派其他进程",
+              "lessonAnchor": "process-states-example"
+            },
+            {
+              "label": "步骤 3 阻塞→就绪｜磁盘完成中断唤醒至就绪队列，再派发才恢复运行",
+              "lessonAnchor": "process-states-example"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "2.2 线程实现、进程控制与通信",
+      "target": "threads-ipc",
+      "children": [
+        {
+          "label": "线程控制与映射模型",
+          "lessonAnchor": "threads-ipc-detail-1",
+          "children": [
+            {
+              "label": "线程私有｜PC、寄存器、栈",
+              "lessonAnchor": "threads-ipc-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "线程共享｜代码、数据、堆、进程级资源",
+              "lessonAnchor": "threads-ipc-detail-1"
+            },
+            {
+              "label": "映射模型｜可用核心数受内核线程数限制",
+              "lessonAnchor": "threads-ipc-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "创建、结束和进程通信",
+          "lessonAnchor": "threads-ipc-detail-2",
+          "children": [
+            {
+              "label": "fork/exec/wait｜创建、替换、回收",
+              "lessonAnchor": "threads-ipc-detail-2"
+            },
+            {
+              "label": "共享内存｜数据共享与同步都要设计",
+              "lessonAnchor": "threads-ipc-detail-2"
+            },
+            {
+              "label": "管道｜字节流与读写端，读到 EOF 依赖写端关闭",
+              "lessonAnchor": "threads-ipc-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "PCB 与多个 TCB",
+          "lessonAnchor": "threads-ipc-pcb-tcb",
+          "children": [
+            {
+              "label": "每线程现场｜PC、寄存器、栈和调度状态分别保存",
+              "lessonAnchor": "threads-ipc-pcb-tcb"
+            },
+            {
+              "label": "进程共享资源｜地址空间和打开文件同时供多个线程使用",
+              "lessonAnchor": "threads-ipc-pcb-tcb"
+            }
+          ]
+        },
+        {
+          "label": "选择日志传输机制",
+          "lessonAnchor": "threads-ipc-example",
+          "children": [
+            {
+              "label": "通信特征｜P 持续产出日志、Q 顺序消费，无需随机访问",
+              "lessonAnchor": "threads-ipc-example"
+            },
+            {
+              "label": "管道与定界｜用管道传字节流，靠分隔符或长度字段恢复记录边界",
+              "lessonAnchor": "threads-ipc-example"
+            },
+            {
+              "label": "结束信号｜写端全部关闭且读空管道后，Q 读到 EOF",
+              "lessonAnchor": "threads-ipc-example"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "2.3 调度时机、层次与指标",
+      "target": "cpu-scheduling",
+      "children": [
+        {
+          "label": "谁能进系统，谁在内存，谁得到 CPU",
+          "lessonAnchor": "cpu-scheduling-detail-1",
+          "children": [
+            {
+              "label": "高级调度｜决定是否接纳外存中的作业",
+              "lessonAnchor": "cpu-scheduling-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "中级调度｜挂起或重新激活内存中的进程",
+              "lessonAnchor": "cpu-scheduling-detail-1"
+            },
+            {
+              "label": "低级｜就绪队列选择及分派",
+              "lessonAnchor": "cpu-scheduling-detail-1"
+            },
+            {
+              "label": "抢占时刻｜时钟、唤醒、规则与临界区约束",
+              "lessonAnchor": "cpu-scheduling-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "读甘特图的计算顺序",
+          "lessonAnchor": "cpu-scheduling-detail-2",
+          "children": [
+            {
+              "label": "响应｜只找第一次得到 CPU 的时间",
+              "lessonAnchor": "cpu-scheduling-detail-2"
+            },
+            {
+              "label": "等待｜把多个就绪区间相加",
+              "lessonAnchor": "cpu-scheduling-detail-2"
+            },
+            {
+              "label": "带权周转｜先对每个任务做除法，再平均",
+              "lessonAnchor": "cpu-scheduling-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "计算 P2 的三个指标",
+          "lessonAnchor": "cpu-scheduling-example",
+          "children": [
+            {
+              "label": "FCFS 时序｜P1(0,4)、P2(1,2)，P2 于 t=4 启动、t=6 完成",
+              "lessonAnchor": "cpu-scheduling-example"
+            },
+            {
+              "label": "响应与周转｜响应时间 4−1=3，周转时间 6−1=5",
+              "lessonAnchor": "cpu-scheduling-example"
+            },
+            {
+              "label": "等待与带权｜无 I/O 阻塞，等待 3，带权周转 5÷2=2.5",
+              "lessonAnchor": "cpu-scheduling-example"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "2.4 处理机调度算法",
+      "target": "scheduling-algorithms",
+      "children": [
+        {
+          "label": "调度算法对照",
+          "lessonAnchor": "scheduling-algorithms-detail-1",
+          "children": [
+            {
+              "label": "SRTF｜新任务到达时重比剩余量",
+              "lessonAnchor": "scheduling-algorithms-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "HRRN｜每次重新计算候选任务响应比",
+              "lessonAnchor": "scheduling-algorithms-detail-1"
+            },
+            {
+              "label": "RR｜时间片用尽且未完成时回队尾",
+              "lessonAnchor": "scheduling-algorithms-detail-1"
+            },
+            {
+              "label": "优先级反转｜低优先级持锁及中优先级抢占",
+              "lessonAnchor": "scheduling-algorithms-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "多级反馈队列",
+          "lessonAnchor": "scheduling-algorithms-detail-2",
+          "children": [
+            {
+              "label": "队列层级｜高层优先，层内常用 RR",
+              "lessonAnchor": "scheduling-algorithms-detail-2"
+            },
+            {
+              "label": "降级｜消耗完时间配额后进入低层",
+              "lessonAnchor": "scheduling-algorithms-detail-2"
+            },
+            {
+              "label": "提升｜定期让等待的低层任务获得机会",
+              "lessonAnchor": "scheduling-algorithms-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "多级反馈队列如何降级和提升",
+          "lessonAnchor": "scheduling-algorithms-feedback-queues",
+          "children": [
+            {
+              "label": "高优先级非空｜先为高优先级队列分派，队列内轮转",
+              "lessonAnchor": "scheduling-algorithms-feedback-queues"
+            },
+            {
+              "label": "两次降级｜连续消耗 2 与 4 ms 后进入 Q2",
+              "lessonAnchor": "scheduling-algorithms-feedback-queues"
+            },
+            {
+              "label": "周期提升｜将低级队列任务重新放回最高优先级队列",
+              "lessonAnchor": "scheduling-algorithms-feedback-queues"
+            }
+          ]
+        },
+        {
+          "label": "手算一次到达时的抢占",
+          "lessonAnchor": "scheduling-algorithms-example",
+          "children": [
+            {
+              "label": "t=1 抢占｜A 剩 4、B 剩 2，最短剩余优先改运行 B",
+              "lessonAnchor": "scheduling-algorithms-example"
+            },
+            {
+              "label": "t=2 平局｜B 与新到 C 均剩 1，按约定 B 继续运行至 3",
+              "lessonAnchor": "scheduling-algorithms-example"
+            },
+            {
+              "label": "后续与周转｜C(3–4)、A(4–8)，三者周转时间分别为 8、2、2",
+              "lessonAnchor": "scheduling-algorithms-example"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "2.5 竞态、临界区与互斥实现",
+      "target": "mutual-exclusion",
+      "children": [
+        {
+          "label": "竞态与临界区规则",
+          "lessonAnchor": "mutual-exclusion-detail-1",
+          "children": [
+            {
+              "label": "临界资源｜同一时刻受约束的共享资源",
+              "lessonAnchor": "mutual-exclusion-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "临界区｜访问该资源的代码段",
+              "lessonAnchor": "mutual-exclusion-detail-1"
+            },
+            {
+              "label": "有限等待｜申请成功前的等待有界",
+              "lessonAnchor": "mutual-exclusion-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "软件与硬件方案",
+          "lessonAnchor": "mutual-exclusion-detail-2",
+          "children": [
+            {
+              "label": "Peterson｜flag 表意愿，turn 冲突时决定让行",
+              "lessonAnchor": "mutual-exclusion-detail-2"
+            },
+            {
+              "label": "TAS/CAS｜一次不可分割的读改写",
+              "lessonAnchor": "mutual-exclusion-detail-2"
+            },
+            {
+              "label": "自旋与阻塞｜比较切换成本和预期等待",
+              "lessonAnchor": "mutual-exclusion-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "把计数器加一改成正确实现",
+          "lessonAnchor": "mutual-exclusion-example",
+          "children": [
+            {
+              "label": "识别临界区｜读 x、加一、回写 x 三步构成共同临界区",
+              "lessonAnchor": "mutual-exclusion-example"
+            },
+            {
+              "label": "加锁或原子化｜用同一把互斥锁包裹三步，或直接采用原子加法",
+              "lessonAnchor": "mutual-exclusion-example"
+            },
+            {
+              "label": "结果一致性｜A 写回 1 后 B 读 1 写 2，交换次序最终仍得 2",
+              "lessonAnchor": "mutual-exclusion-example"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "2.6 信号量、条件变量和前驱关系",
+      "target": "semaphores",
+      "children": [
+        {
+          "label": "P/V 的操作和初始值",
+          "lessonAnchor": "semaphores-detail-1",
+          "children": [
+            {
+              "label": "mutex＝1｜一份互斥许可",
+              "lessonAnchor": "semaphores-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "event＝0｜先由前驱释放许可",
+              "lessonAnchor": "semaphores-detail-1"
+            },
+            {
+              "label": "负值模型｜负值绝对值表示等待数量",
+              "lessonAnchor": "semaphores-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "管程和条件变量",
+          "lessonAnchor": "semaphores-detail-2",
+          "children": [
+            {
+              "label": "wait｜释放锁、阻塞、返回前重获锁",
+              "lessonAnchor": "semaphores-detail-2"
+            },
+            {
+              "label": "signal｜唤醒等待者，通知不累计为许可",
+              "lessonAnchor": "semaphores-detail-2"
+            },
+            {
+              "label": "while 重查｜应对竞争和虚假唤醒",
+              "lessonAnchor": "semaphores-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "实现 A、B 均完成后才能运行的 C",
+          "lessonAnchor": "semaphores-example",
+          "children": [
+            {
+              "label": "初始化与释放｜设 aDone=0、bDone=0，A、B 完成后各自 V",
+              "lessonAnchor": "semaphores-example"
+            },
+            {
+              "label": "双条件等待｜C 依次 P(aDone)、P(bDone)，先完成的许可会被保留",
+              "lessonAnchor": "semaphores-example"
+            },
+            {
+              "label": "同步结果｜C 集齐两份许可才运行，A 与 B 无需约束先后",
+              "lessonAnchor": "semaphores-example"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "2.7 经典同步问题",
+      "target": "sync-cases",
+      "children": [
+        {
+          "label": "生产者和消费者",
+          "lessonAnchor": "sync-cases-detail-1",
+          "children": [
+            {
+              "label": "empty/full｜描述空位和物品的可用许可",
+              "lessonAnchor": "sync-cases-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "锁顺序｜P(资源) → P(mutex)",
+              "lessonAnchor": "sync-cases-detail-1"
+            },
+            {
+              "label": "通知顺序｜先完成实际缓冲操作，再公布许可",
+              "lessonAnchor": "sync-cases-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "读者—写者与哲学家就餐",
+          "lessonAnchor": "sync-cases-detail-2",
+          "children": [
+            {
+              "label": "首读者/末读者｜用计数确定锁的获取与释放",
+              "lessonAnchor": "sync-cases-detail-2"
+            },
+            {
+              "label": "写者饥饿｜持续读流需要公平策略",
+              "lessonAnchor": "sync-cases-detail-2"
+            },
+            {
+              "label": "哲学家｜统一次序破坏循环等待",
+              "lessonAnchor": "sync-cases-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "吸烟者问题中的组合许可",
+          "lessonAnchor": "sync-cases-detail-3",
+          "children": [
+            {
+              "label": "组合判断｜有纸和胶水的组合唤醒持烟草者",
+              "lessonAnchor": "sync-cases-detail-3"
+            },
+            {
+              "label": "done｜控制供应者何时放下一批",
+              "lessonAnchor": "sync-cases-detail-3"
+            },
+            {
+              "label": "许可粒度｜信号量对应可用组合，避免两人分别取走材料",
+              "lessonAnchor": "sync-cases-detail-3"
+            }
+          ]
+        },
+        {
+          "label": "读者共享与写者独占",
+          "lessonAnchor": "sync-cases-readers-writers",
+          "children": [
+            {
+              "label": "首读者和末读者｜0→1 获取资源锁，1→0 归还资源锁",
+              "lessonAnchor": "sync-cases-readers-writers"
+            },
+            {
+              "label": "读者计数｜在另一个互斥区内更新",
+              "lessonAnchor": "sync-cases-readers-writers"
+            },
+            {
+              "label": "写者等待｜最后一名读者退出后才可独占写入",
+              "lessonAnchor": "sync-cases-readers-writers"
+            }
+          ]
+        },
+        {
+          "label": "哲学家就餐的五人等待环",
+          "lessonAnchor": "sync-cases-philosophers",
+          "children": [
+            {
+              "label": "循环等待｜每人持有一把叉，等待下一位持有的另一把叉",
+              "lessonAnchor": "sync-cases-philosophers"
+            },
+            {
+              "label": "统一顺序｜先取较小编号再取较大编号，等待边无法构成环",
+              "lessonAnchor": "sync-cases-philosophers"
+            }
+          ]
+        },
+        {
+          "label": "判断缓冲区满时先拿互斥锁的后果",
+          "lessonAnchor": "sync-cases-example",
+          "children": [
+            {
+              "label": "错误加锁｜缓冲满时 empty=0，先锁 mutex 再 P(empty) 将持锁阻塞",
+              "lessonAnchor": "sync-cases-example"
+            },
+            {
+              "label": "双方死锁｜消费者过 P(full) 后卡在 P(mutex)，双向无法推进",
+              "lessonAnchor": "sync-cases-example"
+            },
+            {
+              "label": "正确顺序｜改为先 P(empty) 后 P(mutex)，等待空位时不占互斥锁",
+              "lessonAnchor": "sync-cases-example"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "2.8 死锁与银行家算法",
+      "target": "deadlock",
+      "children": [
+        {
+          "label": "资源图和四种处理方式",
+          "lessonAnchor": "deadlock-detail-1",
+          "children": [
+            {
+              "label": "四条件｜互斥、占有并等待、不可抢占、循环等待",
+              "lessonAnchor": "deadlock-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "单实例资源图｜环可判死锁",
+              "lessonAnchor": "deadlock-detail-1"
+            },
+            {
+              "label": "多实例资源图｜还要检查剩余资源与可完成进程",
+              "lessonAnchor": "deadlock-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "银行家算法和 Work 向量",
+          "lessonAnchor": "deadlock-detail-2",
+          "children": [
+            {
+              "label": "试分配｜同时更新 Available、Allocation、Need",
+              "lessonAnchor": "deadlock-detail-2"
+            },
+            {
+              "label": "Work｜将可完成进程原有占用归还",
+              "lessonAnchor": "deadlock-detail-2"
+            },
+            {
+              "label": "安全序列｜仅要求存在一条完整顺序",
+              "lessonAnchor": "deadlock-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "两种资源的安全序列与试分配回滚",
+          "lessonAnchor": "deadlock-banker-matrix",
+          "children": [
+            {
+              "label": "原状态｜Available 为 (1,1)，安全序列 P1→P0→P2",
+              "lessonAnchor": "deadlock-banker-matrix"
+            },
+            {
+              "label": "逐分量比较｜任一分量不足，当前进程不能进入安全序列",
+              "lessonAnchor": "deadlock-banker-matrix"
+            },
+            {
+              "label": "回滚｜恢复 Available、Allocation 与 Need",
+              "lessonAnchor": "deadlock-banker-matrix"
+            }
+          ]
+        },
+        {
+          "label": "用一类资源判断一个安全状态",
+          "lessonAnchor": "deadlock-example",
+          "children": [
+            {
+              "label": "初始状态｜Available=2，Alloc=(1,2,1)，Need=(3,2,4)",
+              "lessonAnchor": "deadlock-example"
+            },
+            {
+              "label": "逐步回收｜先完成 P1（Work 2→4），再完成 P0（Work 4→5）",
+              "lessonAnchor": "deadlock-example"
+            },
+            {
+              "label": "安全序列｜P2 随后可完成，P1→P0→P2 安全，初态受阻非死锁",
+              "lessonAnchor": "deadlock-example"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "type": "os-round-robin",
+      "sectionId": "scheduling-algorithms"
+    },
+    {
+      "type": "os-producer-consumer",
+      "sectionId": "sync-cases"
+    }
+  ]
+}

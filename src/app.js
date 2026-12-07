@@ -14,7 +14,7 @@
  const KEY=chapter?chapterKey(course,chapter.id):null;
  const recordKeys=new Set(site.courses.flatMap(entry=>entry.chapters
   .filter(ch=>ch.ready).map(ch=>chapterKey(entry,ch.id))));
- const bankSize=['computer/security','computer/network','computer/database','computer/organization'].includes(course?.route)?C.questions?.length:undefined;
+ const bankSize=['computer/security','computer/network','computer/database','computer/organization','computer/os'].includes(course?.route)?C.questions?.length:undefined;
  const scoredBankSize=bankSize===undefined?undefined:C.questions.filter(window.StudyQuiz.isScored).length;
  const empty=()=>({version:1,answers:{},drafts:{},caseDrafts:{},favorites:[],reading:{seen:[],lastConcept:'',scrollY:0},test:{drafts:{},caseDrafts:{},submitted:false,bankSize,scoredBankSize}});
  let storageAvailable=true,state=empty(),quizCleanup=null,view='learn',toastTimer,ppfTimer=null;
@@ -501,6 +501,23 @@
  }
  function toggleFavorite(id){store.update(s=>{const i=s.favorites.indexOf(id);if(i===-1)s.favorites.push(id);else s.favorites.splice(i,1);});}
 
+ function addOsDiagramControls(region, caption) {
+  const title = region.getAttribute('aria-label');
+  const tools = el('div', 'os-figure-tools');
+  tools.append(el('span', 'os-figure-hint', '左右滑动查看完整图解。'));
+  const enlarge = button('放大图解', 'text-button', () => {
+   const expanded = el('div', 'os-figure-expanded');
+   expanded.append(el('p', '', '可左右滑动查看图解细节。'), region.cloneNode(true));
+   if (caption) expanded.append(el('p', 'muted', caption));
+   openModal(title, expanded);
+  });
+  enlarge.setAttribute('aria-label', `放大图解：${title}`);
+  tools.append(enlarge);
+  region.after(tools);
+ }
+
+ document.addEventListener('study:os-wide-diagram', event => addOsDiagramControls(event.target));
+
  function renderLessons() {
   const chapterVisuals = chapter.visuals || [];
   let firstVisualAssigned = false;
@@ -537,8 +554,11 @@
 
    const body = el('div', 'lesson-body');
    body.innerHTML = section.bodyHtml;
-   card.dataset.searchText += ' ' + $$('.organization-worked-example', body)
+   card.dataset.searchText += ' ' + $$('.organization-worked-example, .lesson-detail', body)
     .map(heading => heading.textContent.toLowerCase()).join(' ');
+   for (const figure of $$('.lesson-figure[data-os-wide]', body)) {
+    addOsDiagramControls($('.scan-diagram', figure), $('figcaption', figure)?.textContent);
+   }
    $$('table', body).forEach(table => {
     const wrap = el('div', 'table-wrap');
     if (table.classList.contains('reference-table')) {

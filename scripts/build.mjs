@@ -226,6 +226,7 @@ function renderPage(relHtmlPath, pageType, payload, visuals = []) {
     'computer/network': '?v=network-8',
     'computer/database': '?v=database-5',
     'computer/organization': '?v=organization-5',
+    'computer/os': '?v=os-2',
   };
   const chapterVersion = pageType === 'chapter' ? chapterVersions[payload.course.route] : '';
   const inlineTemplates = visuals
@@ -244,6 +245,9 @@ function renderPage(relHtmlPath, pageType, payload, visuals = []) {
   }
   if (visuals.some(visual => visual.type.startsWith('co-'))) {
     visualScriptTags.push(`<script src="${rootPrefix}assets/visuals/organization-visuals.js${chapterVersion}"></script>`);
+  }
+  if (visuals.some(visual => visual.type.startsWith('os-'))) {
+    visualScriptTags.push(`<script src="${rootPrefix}assets/visuals/os-visuals.js${chapterVersion}"></script>`);
   }
   const questionImages = [...new Set(payload.questions?.flatMap(question => question.figure ? [question.figure.asset] : []))];
   const inlineData = JSON.stringify(payload)
@@ -278,7 +282,7 @@ fs.mkdirSync(dist, { recursive: true });
 writeOut('assets/styles.css', read('src/styles.css'));
 writeOut('assets/quiz.js', read('src/quiz.js'));
 writeOut('assets/app.js', read('src/app.js'));
-for (const fname of ['market.js', 'micro-visuals.js', 'macro-fin-visuals.js', 'static-visuals.js', 'extra-visuals.js', 'security-visuals.js', 'network-visuals.js', 'database-visuals.js', 'organization-visuals.js']) {
+for (const fname of ['market.js', 'micro-visuals.js', 'macro-fin-visuals.js', 'static-visuals.js', 'extra-visuals.js', 'security-visuals.js', 'network-visuals.js', 'database-visuals.js', 'organization-visuals.js', 'os-visuals.js']) {
   writeOut(`assets/visuals/${fname}`, read(`src/visuals/${fname}`));
 }
 writeOut('manifest.webmanifest', read('src/manifest.webmanifest'));

@@ -58,7 +58,6 @@ test('computer organization preserves the pinned chapter order and links all les
       assert.doesNotMatch(section.bodyHtml, /&lt;a\s/);
       assert.doesNotMatch(section.example, /(?:见|参见)\s*[。，]/);
       assert.ok(section.example && section.keyTakeaway && section.pitfall);
-      assert.ok(section.bodyHtml.includes(sections[i].sourceUrl));
       assert.ok(sections[i].sourceUrl.includes(coverage.revision));
       const lessonText = normalized(section.bodyHtml.replace(/<[^>]*>/g, ' '));
       for (const heading of sections[i].sourceHeadings) {
@@ -230,7 +229,7 @@ test('computer organization reconciles the supplemental source inventory and kee
   }
 });
 
-test('public organization pages and shared entries use neutral course wording', () => {
+test('public organization pages and shared entries omit source links and use neutral course wording', () => {
   const publicPages = [
     'index.html',
     'computer/index.html',
@@ -238,6 +237,8 @@ test('public organization pages and shared entries use neutral course wording', 
     ...coverage.chapters.map(({ chapter }) => `${route}/${chapter}.html`),
   ];
   for (const file of publicPages) {
-    assert.doesNotMatch(readPage(file).html, /408|考研|考纲|真题|统考|考试|csgraduates\.com/, file);
+    const { html } = readPage(file);
+    assert.doesNotMatch(html, /408|考研|考纲|真题|统考|考试|原笔记/, file);
+    assert.doesNotMatch(html, /github\.com\/(?:Destinnnnn\/Note|ddy-ddy\/)|csgraduates\.com|eze-root\.github\.io|pgcode\.cn|static\.kaoyan\.cn/i, file);
   }
 });

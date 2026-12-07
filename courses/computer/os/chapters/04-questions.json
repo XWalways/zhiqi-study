@@ -1,0 +1,1525 @@
+[
+  {
+    "id": "os-year-2009-28",
+    "number": 1,
+    "conceptId": "file-allocation",
+    "group": "年度题",
+    "type": "single",
+    "stem": "一个文件需要经常按块号随机访问，写入时也可能扩展。下列磁盘布局哪种最适合？",
+    "options": {
+      "A": "固定连续区段",
+      "B": "索引块指向各数据块",
+      "C": "等长块按隐式链连接",
+      "D": "不同大小的块按隐式链连接"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "索引能按文件内逻辑块号取地址，扩展时添加指针即可。连续布局要求相邻空块，隐式链需沿链逐个定位。",
+    "source": {
+      "basis": "2009 年卷 · 第 28 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2009/#28",
+      "references": [
+        {
+          "ref": "year-2009/28",
+          "label": "2009 年卷 · 第 28 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2009/#28"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2009-30",
+    "number": 2,
+    "conceptId": "file-metadata",
+    "group": "年度题",
+    "type": "single",
+    "stem": "在经典文件模型中，要保存某个文件的访问权限信息，哪类结构最合适？",
+    "options": {
+      "A": "该文件的控制块",
+      "B": "卷的 FAT",
+      "C": "口令账户表",
+      "D": "系统配置注册项"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "权限描述属于该文件的元数据，与大小、属主等一起存放于 FCB 或 inode；FAT 的职责是记录簇链。",
+    "source": {
+      "basis": "2009 年卷 · 第 30 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2009/#30",
+      "references": [
+        {
+          "ref": "year-2009/30",
+          "label": "2009 年卷 · 第 30 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2009/#30"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2009-31",
+    "number": 3,
+    "conceptId": "file-links",
+    "group": "年度题",
+    "type": "single",
+    "stem": "F1 的 inode 起初仅有 F1 这个目录名。创建软链接 F2→F1 和硬链接 F3，再移除名称 F1。F2 自身 inode 和 F3 所指 inode 的硬链接计数分别为？",
+    "options": {
+      "A": "0，1",
+      "B": "1，1",
+      "C": "1，2",
+      "D": "2，1"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "F2 有自己的 inode，目录项仍在所以为 1，即便目标路径失效。F3 对原 inode 新增一个引用，删去 F1 名字后原 inode 计数又为 1。",
+    "source": {
+      "basis": "2009 年卷 · 第 31 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2009/#31",
+      "references": [
+        {
+          "ref": "year-2009/31",
+          "label": "2009 年卷 · 第 31 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2009/#31"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2010-30",
+    "number": 4,
+    "conceptId": "file-allocation",
+    "group": "年度题",
+    "type": "single",
+    "stem": "索引节点提供 4 个直指、2 个一级间接和 1 个二级间接。索引块、数据块均为 256 B，单指针 4 B。最大逻辑文件长度是多少？",
+    "options": {
+      "A": "33 KiB",
+      "B": "519 KiB",
+      "C": "1057 KiB",
+      "D": "1651 KiB"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "每个索引块装 64 指针，可描述 4+2×64+64²=4228 个数据块。乘以 256 B 得 1057 KiB。",
+    "source": {
+      "basis": "2010 年卷 · 第 30 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2010/#30",
+      "references": [
+        {
+          "ref": "year-2010/30",
+          "label": "2010 年卷 · 第 30 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2010/#30"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2010-31",
+    "number": 5,
+    "conceptId": "file-directories",
+    "group": "年度题",
+    "type": "single",
+    "stem": "在目录树下支持以当前目录为起点解析相对路径，主要可以改善什么？",
+    "options": {
+      "A": "磁盘空间占用",
+      "B": "主存分配大小",
+      "C": "按名定位的开销",
+      "D": "文件内容的传输速率"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "相对路径从已知目录向下查找，可省略绝对路径的前缀查询。找到数据块后，读取速率取决于磁盘和缓存。",
+    "source": {
+      "basis": "2010 年卷 · 第 31 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2010/#31",
+      "references": [
+        {
+          "ref": "year-2010/31",
+          "label": "2010 年卷 · 第 31 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2010/#31"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2011-46",
+    "number": 6,
+    "conceptId": "file-allocation",
+    "group": "年度题",
+    "type": "case",
+    "stem": "某单级目录文件系统一次写出每个文件的全部数据，写成后文件从不扩展或修改，并允许继续创建其他文件。",
+    "prompts": [
+      "连续、隐式链式、索引三种布局如何选择？位置元数据有哪些？",
+      "为了快速按名查找，FCB 应在目录区域内集中，还是和各文件数据分别放置？"
+    ],
+    "explanationSupplement": "文件大小在写前已知，扩展不是需求，连续分配能减小元数据和顺序访问开销，也可通过起始块加偏移直接随机访问。FCB 需记录起始盘块与块数或文件长度。把用于查找的 FCB 集中存放便于少量读盘和批量缓存；散在各文件旁时，按名搜集元数据易产生多次随机读。连续布局的代价仍包括外部碎片。",
+    "source": {
+      "basis": "2011 年卷 · 第 46 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2011/#46",
+      "references": [
+        {
+          "ref": "year-2011/46",
+          "label": "2011 年卷 · 第 46 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2011/#46"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2012-46",
+    "number": 7,
+    "conceptId": "file-allocation",
+    "group": "年度题",
+    "type": "case",
+    "stem": "磁盘空间上限 4 TiB、盘块 1 KiB，FCB 划出 512 B 保存索引。",
+    "prompts": [
+      "只做直接索引时，块号最少占几个字节，最多索引多少数据？",
+      "首 8 B 改作连续区段（6 B 起始块号，2 B 无符号块数），其余每个直指占 6 B。计算最大长度，再优化区段字段宽度。"
+    ],
+    "explanationSupplement": "总块数 4 TiB÷1 KiB=2³²，块号需 32 位。直接索引共 512÷4=128 项，可指 128 KiB。区段方案的块数字段最大为 65535，另有 504÷6=84 个独立块，指向 (65535+84) KiB。将首部改为 4 B 块号加 4 B 块数，即可寻址全部磁盘，并以连续段描述最多 2³²−1 块，再用直指填余下一块；理论极限为 4 TiB，忽略元数据所占盘块。",
+    "source": {
+      "basis": "2012 年卷 · 第 46 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2012/#46",
+      "references": [
+        {
+          "ref": "year-2012/46",
+          "label": "2012 年卷 · 第 46 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2012/#46"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2013-23",
+    "number": 8,
+    "conceptId": "file-metadata",
+    "group": "年度题",
+    "type": "single",
+    "stem": "用户删除的是一个普通文件。以下哪项不属于为完成这次删除可执行的动作？",
+    "options": {
+      "A": "一并删掉文件的父目录",
+      "B": "从父目录移除此文件的目录项",
+      "C": "条件满足后回收对应文件控制块",
+      "D": "回收已无须保留的文件缓冲"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "移除的是父目录中的名字，不会因此删除父目录本身。若最后的引用和打开占用都已解除，可进一步回收文件元数据、数据和缓冲。",
+    "source": {
+      "basis": "2013 年卷 · 第 23 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2013/#23",
+      "references": [
+        {
+          "ref": "year-2013/23",
+          "label": "2013 年卷 · 第 23 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2013/#23"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2013-24",
+    "number": 9,
+    "conceptId": "file-allocation",
+    "group": "年度题",
+    "type": "single",
+    "stem": "光盘中有写入后不再扩展的大视频文件，需要快读和频繁跳转到任意片段。哪种文件布局最有利？",
+    "options": {
+      "A": "连续占用相邻盘块",
+      "B": "隐式链式布局",
+      "C": "单级索引布局",
+      "D": "多级索引布局"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "从首块加偏移便可定位，希望连续播放时盘块也相邻；不需另读索引盘块。只读使用免去了扩展连续区域的代价。",
+    "source": {
+      "basis": "2013 年卷 · 第 24 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2013/#24",
+      "references": [
+        {
+          "ref": "year-2013/24",
+          "label": "2013 年卷 · 第 24 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2013/#24"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2013-26",
+    "number": 10,
+    "conceptId": "file-allocation",
+    "group": "年度题",
+    "type": "single",
+    "stem": "一个 inode 通过若干直接指针和若干级间接寻址描述文件。哪一项本身不影响一个 inode 可寻址的单文件上限？",
+    "options": {
+      "A": "卷上的 inode 总数",
+      "B": "间接索引层数",
+      "C": "inode 中的地址项数",
+      "D": "数据块大小"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "单个节点能覆盖几层树和多少块由后面三项决定；全卷的节点数量限制可建立多少个文件。",
+    "source": {
+      "basis": "2013 年卷 · 第 26 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2013/#26",
+      "references": [
+        {
+          "ref": "year-2013/26",
+          "label": "2013 年卷 · 第 26 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2013/#26"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2014-27",
+    "number": 11,
+    "conceptId": "file-space",
+    "group": "年度题",
+    "type": "single",
+    "stem": "卷大小 10 GiB，分配粒度 4 KiB，以一个位记录一个簇是否占用。位图本身按簇存储，要占多少簇？",
+    "options": {
+      "A": "80",
+      "B": "320",
+      "C": "80 Ki",
+      "D": "320 Ki"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "簇数 10×2³⁰÷2¹²=10×2¹⁸，除以 8 得位图字节数 10×2¹⁵，再除以 2¹² 得 80 簇。",
+    "source": {
+      "basis": "2014 年卷 · 第 27 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2014/#27",
+      "references": [
+        {
+          "ref": "year-2014/27",
+          "label": "2014 年卷 · 第 27 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2014/#27"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2014-29",
+    "number": 12,
+    "conceptId": "file-metadata",
+    "group": "年度题",
+    "type": "single",
+    "stem": "某文件尚未在内存中有打开项。进程第一次成功调用 open，需要取得什么内容来建立打开项？",
+    "options": {
+      "A": "把全部文件内容读到 RAM",
+      "B": "读取这个文件的控制块",
+      "C": "修改永久读写权限",
+      "D": "给调用者返回内核缓冲地址"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "获取文件控制块才能检查权限并建立内核打开表；open 返回文件描述符或句柄，具体数据随后按需读取。",
+    "source": {
+      "basis": "2014 年卷 · 第 29 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2014/#29",
+      "references": [
+        {
+          "ref": "year-2014/29",
+          "label": "2014 年卷 · 第 29 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2014/#29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2014-46",
+    "number": 13,
+    "conceptId": "file-allocation",
+    "group": "年度题",
+    "type": "case",
+    "stem": "F 有 200 条记录，索引从 1 开始。文件已经打开。内存中的新记录要插到位置 30，原第 30 条及后续记录顺序保持。",
+    "prompts": [
+      "每块一条记录并连续分配，两端都有空块。写出最少盘块访问次数及 FCB 变化。",
+      "每块一条记录并在块尾保留链接指针。写出访问次数，以及 1 KiB 块、4 B 指针的理论最大文件长度。"
+    ],
+    "explanationSupplement": "连续分配把前 29 条各读写一次，再写入新记录，共 59 次。搬后 171 条成本更高。变更首块号和文件长度，并在分配结构中标记新增块。隐式链从首块逐块读至第 29 条，共 29 次；写新块并改写第 29 块指针再计 2 次，共 31 次。按 32 位指针可标识 2³² 块的题设估算，上限 2³²×(1024−4) B=4080 GiB，若另保留链尾编号则按实际可用块数折减。",
+    "source": {
+      "basis": "2014 年卷 · 第 46 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2014/#46",
+      "references": [
+        {
+          "ref": "year-2014/46",
+          "label": "2014 年卷 · 第 46 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2014/#46"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2015-29",
+    "number": 14,
+    "conceptId": "file-allocation",
+    "group": "年度题",
+    "type": "single",
+    "stem": "inode 已缓存，含 10 个直指、一级和二级指针各 1 个。盘块 1 KiB，每个指针 4 B。分别独立读取位于字节偏移 1234 和 307400 的块，各有多少次盘块访问？",
+    "options": {
+      "A": "1、2",
+      "B": "1、3",
+      "C": "2、3",
+      "D": "2、4"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "偏移 1234 属于逻辑块 1，直指只读数据。偏移 307400 属于块 300，超过前 10+256 块的范围，须读二级、一级索引和数据共 3 块。",
+    "source": {
+      "basis": "2015 年卷 · 第 29 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2015/#29",
+      "references": [
+        {
+          "ref": "year-2015/29",
+          "label": "2015 年卷 · 第 29 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2015/#29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2015-31",
+    "number": 15,
+    "conceptId": "file-space",
+    "group": "年度题",
+    "type": "single",
+    "stem": "空闲位图从第 32 块开始保存，盘块 1024 B，块号和块内字节位置均从 0 编。若要回收编号 409612 的盘块，需改哪一位图盘块的哪一个字节？",
+    "options": {
+      "A": "81 号块第 1 字节",
+      "B": "81 号块第 2 字节",
+      "C": "82 号块第 1 字节",
+      "D": "82 号块第 2 字节"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "一块位图覆盖 8192 块。409612=50×8192+12，故位图盘块 32+50=82，块内字节位置 ⌊12÷8⌋=1。",
+    "source": {
+      "basis": "2015 年卷 · 第 31 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2015/#31",
+      "references": [
+        {
+          "ref": "year-2015/31",
+          "label": "2015 年卷 · 第 31 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2015/#31"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2016-47",
+    "number": 16,
+    "conceptId": "file-allocation",
+    "group": "年度题",
+    "type": "case",
+    "stem": "盘簇为 4 KiB，目录项含名称与首簇，FAT 表项只含后继簇号并占 2 B。dir 中只有 dir1 子目录，dir1 的簇为 48；其中 file1 链 100→106→108，file2 链 200→201→202。",
+    "prompts": [
+      "写出两个目录的文件名与首簇项。",
+      "估算最大 FAT 长度与单文件理论最大长度。",
+      "在 FAT 中定位 106 和 108 两个值。",
+      "只有 FAT 与 dir 已缓存，读 file1 的第 5000 字节要读哪些盘簇？"
+    ],
+    "explanationSupplement": "目录 dir 含 dir1→48，目录 dir1 含 file1→100、file2→200。忽略保留号，16 位可标识 65536 簇，FAT 上限 128 KiB，单文件理论上限 256 MiB。FAT[100]=106、FAT[106]=108。先读子目录簇 48，再从内存 FAT 取第二个簇号 106，读数据簇 106。",
+    "source": {
+      "basis": "2016 年卷 · 第 47 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2016/#47",
+      "references": [
+        {
+          "ref": "year-2016/47",
+          "label": "2016 年卷 · 第 47 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2016/#47"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2017-26",
+    "number": 17,
+    "conceptId": "file-space",
+    "group": "年度题",
+    "type": "single",
+    "stem": "文件系统以 1024 B 簇分配磁盘，底层扇区 512 B。文件含 1026 B 数据，需要分配给它多少字节空间？",
+    "options": {
+      "A": "1026 B",
+      "B": "1536 B",
+      "C": "1538 B",
+      "D": "2048 B"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "按簇向上取整，⌈1026÷1024⌉=2，每簇 1024 B。扇区尺寸不改变文件系统的分配单位。",
+    "source": {
+      "basis": "2017 年卷 · 第 26 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2017/#26",
+      "references": [
+        {
+          "ref": "year-2017/26",
+          "label": "2017 年卷 · 第 26 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2017/#26"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2017-29",
+    "number": 18,
+    "conceptId": "file-system",
+    "group": "年度题",
+    "type": "single",
+    "stem": "逻辑格式化操作建立文件系统时会做什么？Ⅰ 重新划分整盘分区；Ⅱ 初始化根目录；Ⅲ 确定物理扇区校验位长度；Ⅳ 初始化空闲块描述。",
+    "options": {
+      "A": "仅Ⅱ",
+      "B": "Ⅱ、Ⅳ",
+      "C": "Ⅲ、Ⅳ",
+      "D": "Ⅰ、Ⅱ、Ⅳ"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "逻辑格式化写入卷内的文件系统管理结构。分区是前序操作，扇区级编码属于更底层。",
+    "source": {
+      "basis": "2017 年卷 · 第 29 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2017/#29",
+      "references": [
+        {
+          "ref": "year-2017/29",
+          "label": "2017 年卷 · 第 29 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2017/#29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2017-30",
+    "number": 19,
+    "conceptId": "file-metadata",
+    "group": "年度题",
+    "type": "single",
+    "stem": "文件权限矩阵有 4 类使用者、5 类独立的权限，每个“类别 × 权限”都需能单独开关。用固定二进制串编码至少需多少位？",
+    "options": {
+      "A": "5",
+      "B": "9",
+      "C": "12",
+      "D": "20"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "五种权限对每个类别分别用一位，一共有 4×5=20 个独立的是非量。",
+    "source": {
+      "basis": "2017 年卷 · 第 30 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2017/#30",
+      "references": [
+        {
+          "ref": "year-2017/30",
+          "label": "2017 年卷 · 第 30 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2017/#30"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2017-31",
+    "number": 20,
+    "conceptId": "file-links",
+    "group": "年度题",
+    "type": "single",
+    "stem": "f2 是 f1 的硬链接。两个独立进程各自调用 open 打开一个名字，返回 fd1、fd2。Ⅰ 两者的文件偏移总相同；Ⅱ 两者共享底层内存 inode；Ⅲ 各 fd 用作本进程打开表的索引。正确的是？",
+    "options": {
+      "A": "仅Ⅲ",
+      "B": "Ⅱ、Ⅲ",
+      "C": "Ⅰ、Ⅱ",
+      "D": "Ⅰ、Ⅱ、Ⅲ"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "两个路径指同一 inode。两次独立 open 产生各自读写偏移；每个 fd 先在自己的进程表中解释。",
+    "source": {
+      "basis": "2017 年卷 · 第 31 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2017/#31",
+      "references": [
+        {
+          "ref": "year-2017/31",
+          "label": "2017 年卷 · 第 31 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2017/#31"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2018-46",
+    "number": 21,
+    "conceptId": "file-allocation",
+    "group": "年度题",
+    "type": "case",
+    "stem": "索引节点 64 B，每个地址项 4 B，8 个直指，一级、二级、三级间接各 1 个。磁盘簇大小 4 KiB。系统中有 1 Mi 个簇留给索引节点，另有 512 Mi 个数据簇。",
+    "prompts": [
+      "用表达式求节点能描述的最大文件长度。",
+      "估算最多可装入多少个 5600 B 文件。",
+      "6 KiB 与 40 KiB 文件的最后一个簇号，取得它们的盘访问代价是否相同？"
+    ],
+    "explanationSupplement": "每个间接块装 1024 个指针，上限 (8+1024+1024²+1024³)×4 KiB，仍受卷容量等限制。索引节点池可容纳 2²⁰×4096÷64=64 Mi 个节点；每个小文件需要两个数据簇，数据区够用，节点数为瓶颈。6 KiB 最后一簇可从直指取得；40 KiB 有 10 簇，末簇须再访问一级间接块，通常多一次读盘（若未缓存）。",
+    "source": {
+      "basis": "2018 年卷 · 第 46 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2018/#46",
+      "references": [
+        {
+          "ref": "year-2018/46",
+          "label": "2018 年卷 · 第 46 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2018/#46"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2019-26",
+    "number": 22,
+    "conceptId": "file-space",
+    "group": "年度题",
+    "type": "single",
+    "stem": "管理空闲盘块时，以下哪些结构能直接记录块是否可用？Ⅰ 位图；Ⅱ 某普通文件的 inode；Ⅲ 空闲块链；Ⅳ 约定特定表项值为空闲的 FAT。",
+    "options": {
+      "A": "Ⅰ、Ⅱ",
+      "B": "Ⅰ、Ⅲ、Ⅳ",
+      "C": "Ⅰ、Ⅲ",
+      "D": "Ⅱ、Ⅲ、Ⅳ"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "位图、空闲链与带空闲标记的 FAT 都能标识空间归属；单文件 inode 只能描述自身的文件属性和块布局。",
+    "source": {
+      "basis": "2019 年卷 · 第 26 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2019/#26",
+      "references": [
+        {
+          "ref": "year-2019/26",
+          "label": "2019 年卷 · 第 26 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2019/#26"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2020-23",
+    "number": 23,
+    "conceptId": "file-metadata",
+    "group": "年度题",
+    "type": "single",
+    "stem": "按系统打开表给每个打开文件保留一条公共属性记录、进程另有各自文件描述符的教材模型，多进程打开 F 后哪项成立？",
+    "options": {
+      "A": "大家都只能读 F",
+      "B": "系统共享属性表仅有一项对应 F",
+      "C": "各进程打开项必须内容一致",
+      "D": "任何一个进程 close 都删除系统记录"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "共享属性可以只存一次，但每次打开的权限、读写状态可各异。公共记录应等到引用清空才释放。",
+    "source": {
+      "basis": "2020 年卷 · 第 23 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2020/#23",
+      "references": [
+        {
+          "ref": "year-2020/23",
+          "label": "2020 年卷 · 第 23 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2020/#23"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2020-24",
+    "number": 24,
+    "conceptId": "file-allocation",
+    "group": "年度题",
+    "type": "single",
+    "stem": "选择允许文件延长又让逻辑块随机查找高效的一种磁盘块分配方式。",
+    "options": {
+      "A": "索引分配",
+      "B": "隐式链式分配",
+      "C": "连续分配",
+      "D": "面向内存的动态分区"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "索引按逻辑块查用一个地址项；新增盘块可放在任意空闲区，仅需扩展索引。",
+    "source": {
+      "basis": "2020 年卷 · 第 24 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2020/#24",
+      "references": [
+        {
+          "ref": "year-2020/24",
+          "label": "2020 年卷 · 第 24 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2020/#24"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2020-31",
+    "number": 25,
+    "conceptId": "file-metadata",
+    "group": "年度题",
+    "type": "single",
+    "stem": "目录项共 64 B，文件名占 60 B（小写英文字母），索引节点号只有 4 B。忽略保留编号和存储容量，最多可标识多少不同的文件 inode？",
+    "options": {
+      "A": "2²⁶",
+      "B": "2³²",
+      "C": "2⁶⁰",
+      "D": "2⁶⁴"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "4 B 的编号字段最多区分 2³² 个节点号。名字可以比节点号更多，因为多个名字可能指同一 inode。",
+    "source": {
+      "basis": "2020 年卷 · 第 31 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2020/#31",
+      "references": [
+        {
+          "ref": "year-2020/31",
+          "label": "2020 年卷 · 第 31 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2020/#31"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2021-30",
+    "number": 26,
+    "conceptId": "file-links",
+    "group": "年度题",
+    "type": "single",
+    "stem": "删除目录 dir 中的普通文件 file1，并假定没有其它硬链接或打开引用。下面哪项不属于此次删除必须处理的对象？",
+    "options": {
+      "A": "其他目录中的独立快捷方式",
+      "B": "file1 的文件控制块",
+      "C": "file1 分配的数据块",
+      "D": "dir 里 file1 的目录项"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "快捷方式有自己的目录项和存储，只是保存一个目标引用，可以继续存在而成为失效链接。无其它引用时可释放原文件的元数据与数据块。",
+    "source": {
+      "basis": "2021 年卷 · 第 30 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2021/#30",
+      "references": [
+        {
+          "ref": "year-2021/30",
+          "label": "2021 年卷 · 第 30 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2021/#30"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2022-45",
+    "number": 27,
+    "conceptId": "file-allocation",
+    "group": "年度题",
+    "type": "case",
+    "stem": "盘块 4 KiB，目录项存名字及 inode 号。每个 inode 256 B，10 个直接地址项、一级至三级间接各一个，地址宽 4 B。stu 包含 course 和 doc；course 包含 course1 与 course2。当前只知道 doc 的数据块尚标为未知。",
+    "prompts": [
+      "列出 stu 的目录项，求 doc 的数据盘块号。",
+      "若只有 course 的目录内容已缓存，读取 course1 的全部数据要读几个块？",
+      "course2 扩到 6 MiB，要用哪些级别的间接指针？"
+    ],
+    "explanationSupplement": "stu 的目录项是 (course,2)、(doc,10)。doc 与 course1 的 inode 号同为 10，因此它们引用的是同一份文件数据，未知值为 30。读 course1 要先取 inode 10 所在块再取数据块 30，共两块。在 6 MiB 下需要 1536 个数据块，10 个直指和 1024 个一级间接项合计只能覆盖 1034 块，因此还需二级间接项。",
+    "material": {
+      "headers": [
+        "名字",
+        "inode 号",
+        "已知数据块"
+      ],
+      "rows": [
+        [
+          "stu",
+          "1",
+          "10"
+        ],
+        [
+          "course",
+          "2",
+          "20"
+        ],
+        [
+          "course1",
+          "10",
+          "30"
+        ],
+        [
+          "course2",
+          "100",
+          "40"
+        ],
+        [
+          "doc",
+          "10",
+          "?"
+        ]
+      ]
+    },
+    "source": {
+      "basis": "2022 年卷 · 第 45 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2022/#45",
+      "references": [
+        {
+          "ref": "year-2022/45",
+          "label": "2022 年卷 · 第 45 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2022/#45"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2023-31",
+    "number": 28,
+    "conceptId": "file-metadata",
+    "group": "年度题",
+    "type": "single",
+    "stem": "按教材不额外维护 inode 缓存的打开文件模型，F 的最后一次打开由 P 关闭，目录中仍有文件名。哪项资源随此次 close 释放？",
+    "options": {
+      "A": "F 的目录项",
+      "B": "F 为打开状态加载的内存 inode",
+      "C": "F 在磁盘中的 inode 槽",
+      "D": "F 的硬链接数减一所代表的引用"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "close 撤销打开引用；最后一个打开者结束后，内存打开记录可回收。目录项及磁盘 inode 在仍有名字时保留。",
+    "source": {
+      "basis": "2023 年卷 · 第 31 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2023/#31",
+      "references": [
+        {
+          "ref": "year-2023/31",
+          "label": "2023 年卷 · 第 31 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2023/#31"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2024-26",
+    "number": 29,
+    "conceptId": "file-space",
+    "group": "年度题",
+    "type": "single",
+    "stem": "以下空闲空间记录形式中，哪种所需存储大小由磁盘总体块数决定，与这时空闲多少无关？",
+    "options": {
+      "A": "每块一位的位示图",
+      "B": "逐条列出空闲区间的表",
+      "C": "把空闲块成组挂链",
+      "D": "逐块维护的空闲链"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "一块固定对应一个位，不论每位实际取值是什么。其他形式的条目用来表示实际存在的空闲区或空闲块。",
+    "source": {
+      "basis": "2024 年卷 · 第 26 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2024/#26",
+      "references": [
+        {
+          "ref": "year-2024/26",
+          "label": "2024 年卷 · 第 26 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2024/#26"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2024-29",
+    "number": 30,
+    "conceptId": "file-directories",
+    "group": "年度题",
+    "type": "single",
+    "stem": "应用只知道待访问文件的路径，以下哪种典型系统调用需要从路径解析到文件对象？",
+    "options": {
+      "A": "open",
+      "B": "read",
+      "C": "write",
+      "D": "close"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "open 接收路径并查目录，成功后返回 fd。read、write 和 close 通过该 fd 操作已打开对象。",
+    "source": {
+      "basis": "2024 年卷 · 第 29 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2024/#29",
+      "references": [
+        {
+          "ref": "year-2024/29",
+          "label": "2024 年卷 · 第 29 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2024/#29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2025-28",
+    "number": 31,
+    "conceptId": "file-system",
+    "group": "年度题",
+    "type": "single",
+    "stem": "在操作系统内核中设置 VFS 层，它最核心的职责是什么？",
+    "options": {
+      "A": "指明文件数据必在虚拟内存",
+      "B": "保证任意文件读取更快",
+      "C": "向上提供不同具体文件系统的统一接口",
+      "D": "只允许挂载本地文件系统"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "上层的打开、读取、命名等接口可在 VFS 解析后分派给相应文件系统；具体实现可以是本地、远程或虚拟的。",
+    "source": {
+      "basis": "2025 年卷 · 第 28 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2025/#28",
+      "references": [
+        {
+          "ref": "year-2025/28",
+          "label": "2025 年卷 · 第 28 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2025/#28"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2025-29",
+    "number": 32,
+    "conceptId": "file-metadata",
+    "group": "年度题",
+    "type": "single",
+    "stem": "在目录仅维护名字与 inode 引用的系统中创建 F。哪项不是写入该目录文件时需做的事？",
+    "options": {
+      "A": "初始化 F 的 inode",
+      "B": "把 F 的 inode 号纳入新目录项",
+      "C": "把 F 的访问控制位写到目录项里",
+      "D": "在目录增加 F 的名字项"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "文件访问控制属于 inode 元数据，与名字到 inode 号的映射分开。此模型允许多个名字引用同一份权限信息。",
+    "source": {
+      "basis": "2025 年卷 · 第 29 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2025/#29",
+      "references": [
+        {
+          "ref": "year-2025/29",
+          "label": "2025 年卷 · 第 29 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2025/#29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2025-31",
+    "number": 33,
+    "conceptId": "file-space",
+    "group": "年度题",
+    "type": "single",
+    "stem": "在采用 FAT 的文件系统中，哪一种结构可利用预留表项值记录每个簇有无分配？",
+    "options": {
+      "A": "目录",
+      "B": "系统打开文件表",
+      "C": "文件分配表",
+      "D": "某一个文件的控制块"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "FAT 中每簇对应的条目可以是空闲、已分配指向后继、链尾或坏簇等状态。",
+    "source": {
+      "basis": "2025 年卷 · 第 31 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2025/#31",
+      "references": [
+        {
+          "ref": "year-2025/31",
+          "label": "2025 年卷 · 第 31 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2025/#31"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2026-46",
+    "number": 34,
+    "conceptId": "file-allocation",
+    "group": "年度题",
+    "type": "case",
+    "stem": "根链包含 dir→dir1→file，三个 inode 号为 100、201、1000。盘块 4 KiB，块号 4 B。inode 长 128 B，自 0 编号，表从第 100 盘块起连续占 4096 块。节点含 5 个直指和一级至三级间接，各一个。file 长 30 KiB，块和 inode 位图使用 1 表示已占。",
+    "prompts": [
+      "求 file 节点的盘块号。节点已读入时，取偏移 21460 的字节最坏读几块？磁盘空间充足时容量受多少个索引节点限制？",
+      "递归删除 dir1 且文件无额外链接或打开引用，要改哪些元数据？"
+    ],
+    "explanationSupplement": "每块装 4096÷128=32 个节点，所以 file 在 100+⌊1000÷32⌋=131 号盘块。21460÷4096 的整数部分是 5，已超过五个直指的下标 0–4，要读一级索引和目标数据两块。节点表总容量 4096×32=131072。删除 dir 中指向 dir1 的目录项；递归释放 file 与 dir1 的数据块及 file 的间接索引块，清对应块位图；清 inode 201 和 1000 的使用位，并更新目录等相关元数据。",
+    "source": {
+      "basis": "2026 年卷 · 第 46 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2026/#46",
+      "references": [
+        {
+          "ref": "year-2026/46",
+          "label": "2026 年卷 · 第 46 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2026/#46"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-39",
+    "number": 35,
+    "conceptId": "file-allocation",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "inode 有 10 个直接块地址及一级、二级、三级间接指针各一个。数据块 1 KiB，间接块可放 128 个块地址。最大文件最接近多大？",
+    "explanationSupplement": "可引用 10+128+128²+128³ 个数据块，主项 128³×1 KiB=2 GiB，其他项仅增加约 16 MiB。",
+    "options": {
+      "A": "512 MiB",
+      "B": "2 GiB",
+      "C": "8 GiB",
+      "D": "16 GiB"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 39 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#39",
+      "references": [
+        {
+          "ref": "topic-memory/39",
+          "label": "经典练习 · 存储管理 · 第 39 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#39"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-52",
+    "number": 36,
+    "conceptId": "file-space",
+    "group": "经典练习",
+    "type": "case",
+    "stem": "某磁盘有 13 个块，其中 F 个空闲。用 13 位位图，或保留一张按项存放每个空闲块编号的链表索引，每个编号 d 位。先忽略链表头、指针和对齐开销。",
+    "explanationSupplement": "位图不随 F 变化，需 13 位。索引需 Fd 位，所以在 Fd<13 时更少；等于 13 时同样大。若编号采用 4 位，F 为 0 到 3 时编号清单更省。链表头和指针若占用额外空间，应加入左侧再比较。",
+    "prompts": [
+      "写出索引占用小于位图的判定式。",
+      "当 d=4 时，哪些空闲块数可使索引更小？"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 52 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#52",
+      "references": [
+        {
+          "ref": "topic-memory/52",
+          "label": "经典练习 · 存储管理 · 第 52 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#52"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-78",
+    "number": 37,
+    "conceptId": "file-allocation",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "文件索引含 8 个直接指针、1 个一级间接指针和 1 个二级间接指针。块长 128 B，地址占 8 B，磁盘空间足够。文件最大能容纳多少有效负载？",
+    "explanationSupplement": "每个间接块容纳 16 个地址。可寻址 8+16+16²=280 个数据块，乘 128 B 恰好 35 KiB。",
+    "options": {
+      "A": "3 KiB",
+      "B": "35 KiB",
+      "C": "280 B",
+      "D": "只能由总磁盘容量确定"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 78 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#78",
+      "references": [
+        {
+          "ref": "topic-memory/78",
+          "label": "经典练习 · 存储管理 · 第 78 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#78"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-79",
+    "number": 38,
+    "conceptId": "file-allocation",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "在一种使用传统 Unix inode 多级块指针的文件系统中，文件大到超过直接指针覆盖范围时，通常怎样定位较远的数据块？",
+    "explanationSupplement": "inode 先提供若干直接指针，超过直接范围再经一层或多层间接块索引数据块。这是一般索引分配在大文件上的多级扩展。",
+    "options": {
+      "A": "要求所有数据块连续",
+      "B": "依靠每个数据块指向下个数据块",
+      "C": "全部只用 inode 中的直接块指针",
+      "D": "通过多级间接块扩展索引"
+    },
+    "answer": [
+      "D"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 79 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#79",
+      "references": [
+        {
+          "ref": "topic-memory/79",
+          "label": "经典练习 · 存储管理 · 第 79 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#79"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-80",
+    "number": 39,
+    "conceptId": "file-allocation",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "inode 包含 10 个直接指针以及一、二、三级间接指针各一。块长 1 KiB，索引块中的磁盘块地址取 32 位，文件偏移字段足以容纳结果。下列哪项最接近可寻址的最大文件字节数？",
+    "explanationSupplement": "每个索引块可放 256 项。可覆盖 10+256+256²+256³ 个数据块，乘以 1024 B 后主项为 2³⁴ 字节。48 位的偏移字段不改变每个索引块的指针数。",
+    "options": {
+      "A": "2²⁴",
+      "B": "2³²",
+      "C": "2³⁴",
+      "D": "2⁴⁸"
+    },
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 80 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#80",
+      "references": [
+        {
+          "ref": "topic-memory/80",
+          "label": "经典练习 · 存储管理 · 第 80 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#80"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-1-29",
+    "number": 40,
+    "conceptId": "file-metadata",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "假定文件系统尚未缓存打开目标需要的元数据。一次成功的 open 主要为后续访问建立什么？",
+    "options": {
+      "A": "预读整份文件的用户数据",
+      "B": "取得文件控制信息并建立打开文件引用",
+      "C": "为此文件加载整张 FAT",
+      "D": "重新读取并挂载磁盘超级块"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "打开操作解析名称、核对权限并建立打开表项，再给调用者文件描述符。文件内容一般等 read 请求发出才读取。",
+    "source": {
+      "basis": "模拟卷 1 · 第 29 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/1/#29",
+      "references": [
+        {
+          "ref": "sim-1/29",
+          "label": "模拟卷 1 · 第 29 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/1/#29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-1-30",
+    "number": 41,
+    "conceptId": "file-metadata",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "在将文件组织成定长或不定长记录的记录式文件抽象里，哪项成立？",
+    "options": {
+      "A": "文件系统无法把文件名与数据位置联系起来",
+      "B": "打开树形目录中的文件必须另给用户目录名",
+      "C": "磁盘物理块大小可由每个记录任意决定",
+      "D": "应用可用一条逻辑记录作为读写单位"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "逻辑记录是记录式文件向应用暴露的单位。文件系统可经目录及元数据定位块，路径不要求另给用户目录，物理块大小由文件系统和设备约定。",
+    "source": {
+      "basis": "模拟卷 1 · 第 30 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/1/#30",
+      "references": [
+        {
+          "ref": "sim-1/30",
+          "label": "模拟卷 1 · 第 30 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/1/#30"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-2-31",
+    "number": 42,
+    "conceptId": "file-allocation",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "采用纯三级索引分配文件，索引和数据块均为 1024 B，每个块指针占 4 B。一个顶层索引块能覆盖的最大文件数据量约为多少？",
+    "options": {
+      "A": "16 GiB",
+      "B": "32 GiB",
+      "C": "8 GiB",
+      "D": "上述容量均不符合"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "单块容纳 256 个指针，三层覆盖 256³ 个数据块。单块为 2¹⁰ B，容量为 2³⁴ B。",
+    "source": {
+      "basis": "模拟卷 2 · 第 31 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/2/#31",
+      "references": [
+        {
+          "ref": "sim-2/31",
+          "label": "模拟卷 2 · 第 31 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/2/#31"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-3-30",
+    "number": 43,
+    "conceptId": "file-allocation",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "文件采用隐式链接分配，每个 512 B 的盘块容纳连续多条完整的 100 B 逻辑记录，并保存下一块指针。目录已给出首块地址，所有数据块均需现场读。找到记录 22（从 1 数）须启动磁盘多少次？",
+    "options": {
+      "A": "3",
+      "B": "4",
+      "C": "5",
+      "D": "6"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "按本题每块五条记录，前四块容纳记录 1～20，记录 22 在第五块。后继地址藏在前一个块中，从首块开始依次读取就需要五次。",
+    "source": {
+      "basis": "模拟卷 3 · 第 30 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/3/#30",
+      "references": [
+        {
+          "ref": "sim-3/30",
+          "label": "模拟卷 3 · 第 30 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/3/#30"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-3-46",
+    "number": 44,
+    "conceptId": "file-directories",
+    "group": "模拟卷",
+    "type": "case",
+    "stem": "一个目录有 254 个等概率被查到的 FCB，盘块 512 B，完整 FCB 64 B，目录块按顺序读。现把每个 FCB 拆成 16 B 的名称与内部号、48 B 的其余元数据。找到内部号后能用一次额外盘块访问取得其余信息。",
+    "prompts": [
+      "比较拆分前后找到完整 FCB 的平均盘块读取次数。",
+      "如果拆分前目录正好填满 n 块，拆分后的名称部分正好填满 m 块，何时拆分有收益？"
+    ],
+    "explanationSupplement": "拆前每块八条，前 31 块满、最后 6 条，平均 [8×(1+…+31)+6×32]/254=2080/127≈16.38。拆后名称每块 32 条，前七块满、末块 30 条，平均 [32×(1+…+7)+30×8]/254+1=695/127≈5.47。均填满时，分别为 (n+1)/2 和 (m+1)/2+1，后者更少等价于 m<n−2。",
+    "source": {
+      "basis": "模拟卷 3 · 第 46 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/3/#46",
+      "references": [
+        {
+          "ref": "sim-3/46",
+          "label": "模拟卷 3 · 第 46 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/3/#46"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-4-29",
+    "number": 45,
+    "conceptId": "file-metadata",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "辨认错误说法。I 同一文件复制到别的存储介质必须保留相同物理布局；II 文件权限通常随使用者的 CPU 调度优先级提高；III 树形目录要求不同目录的文件名也都不同；IV 访问控制矩阵可恢复故障破坏的数据。",
+    "options": {
+      "A": "I、II、III",
+      "B": "I、III",
+      "C": "I、III、IV",
+      "D": "I、II、III、IV"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "复制只须保留对应的逻辑内容。授权依据身份、权限等规则，而非 CPU 优先级。不同目录可复用名称；访问控制只决定访问许可，恢复需备份或日志等机制。",
+    "source": {
+      "basis": "模拟卷 4 · 第 29 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/4/#29",
+      "references": [
+        {
+          "ref": "sim-4/29",
+          "label": "模拟卷 4 · 第 29 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/4/#29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-4-30",
+    "number": 46,
+    "conceptId": "file-directories",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "用户甲和用户乙分别创建 notes.txt，系统用哪个主要机制从名称上区分这两个文件？",
+    "options": {
+      "A": "将所有重名文件名翻译成无关字符串",
+      "B": "同名时为二者合建一个文件索引",
+      "C": "把同名项放进不同目录并按路径解析",
+      "D": "只给文件的数据块增加一个指针"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "目录项名只须在所在目录内唯一。不同目录中的同名文件具有不同完整路径。",
+    "source": {
+      "basis": "模拟卷 4 · 第 30 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/4/#30",
+      "references": [
+        {
+          "ref": "sim-4/30",
+          "label": "模拟卷 4 · 第 30 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/4/#30"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-6-31",
+    "number": 47,
+    "conceptId": "file-allocation",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "inode 中有 12 个直接地址、一个一级间接地址、一个二级间接地址。题设每个间接索引块最多可用 256 个指针槽，即使盘块还有空间也不扩槽。inode 已在内存，搜索文件逻辑块 500，从定位它到实际读出其数据共需几次读盘？",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "直接项覆盖 0～11，一级间接覆盖 12～267。500 需走二级间接，读顶级与下级索引块各一次，再读数据块一次，总计三次；若只求块地址，则只读两次。",
+    "source": {
+      "basis": "模拟卷 6 · 第 31 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/6/#31",
+      "references": [
+        {
+          "ref": "sim-6/31",
+          "label": "模拟卷 6 · 第 31 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/6/#31"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-6-43",
+    "number": 48,
+    "conceptId": "file-allocation",
+    "group": "模拟卷",
+    "type": "case",
+    "stem": "磁盘块和普通文件页均为 512 B，地址存为 2 B。目录块的末 4 B 保存链接，单目录项 4 B。根目录常驻内存。普通文件控制块有 10 个直接指针，以及各一个一、二、三级间接指针。J 位于 /A/D/J，A、D 各只占一个目录块；W 位于 /C/I/P/U/W，各处可在目录的首块找到对应项。除根外假定所需块均未缓存。",
+    "prompts": [
+      "不受整个设备容量限制，索引布局理论上提供多少个数据页指针槽位？",
+      "读 J 的一页，在最坏的索引层级下访盘几次？",
+      "读 W 的一页，在最好的目录与索引情况下访盘几次？",
+      "将 W 的目录项挂在根目录中，最坏访盘能减到几次？"
+    ],
+    "explanationSupplement": "间接块容纳 256 个 2 B 指针，布局的理论槽位数为 10+256+256²+256³=16843018；这不是采用 16 位块号的磁盘实际容量。J 顺序读 A、D、FCB、三个间接索引块、数据页，共 7 次。W 最好读 C、I、P、U、FCB、数据页共 6 次。若根目录中可直接取得 W 的 FCB 地址，最坏代价为读 FCB、三个索引块和目标数据页，共 5 次。",
+    "source": {
+      "basis": "模拟卷 6 · 第 43 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/6/#43",
+      "references": [
+        {
+          "ref": "sim-6/43",
+          "label": "模拟卷 6 · 第 43 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/6/#43"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-7-30",
+    "number": 49,
+    "conceptId": "file-allocation",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "这里的索引指文件系统的块地址索引，并假定索引块未缓存。关于文件的物理块定位，哪个判断成立？",
+    "options": {
+      "A": "索引块每项必然同时保存记录内容的检索键",
+      "B": "非索引结构可从 FCB 的文件首块开始定位，索引分配通过 FCB 定位索引块",
+      "C": "经过三级索引读取一个数据块共需三次读盘",
+      "D": "大文件无论怎样读取，索引分配都最省时"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "索引分配从控制块指定的索引入口找数据块。若目标块经过三级索引则读三级索引后还需读数据，合计四次；块地址索引也不要求应用记录键。",
+    "source": {
+      "basis": "模拟卷 7 · 第 30 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/7/#30",
+      "references": [
+        {
+          "ref": "sim-7/30",
+          "label": "模拟卷 7 · 第 30 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/7/#30"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-7-31",
+    "number": 50,
+    "conceptId": "file-allocation",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "文件的物理组织是数据如何在外存块上布局。它主要取决于哪两方面？",
+    "options": {
+      "A": "应用源代码和变量类型",
+      "B": "只有存储介质",
+      "C": "只有剩余容量",
+      "D": "设备的存储特性与操作系统的文件分配方式"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "操作系统决定以连续、链接或索引等方式安排数据，而存储介质提供块大小、访问约束和性能特征。",
+    "source": {
+      "basis": "模拟卷 7 · 第 31 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/7/#31",
+      "references": [
+        {
+          "ref": "sim-7/31",
+          "label": "模拟卷 7 · 第 31 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/7/#31"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-8-30",
+    "number": 51,
+    "conceptId": "file-directories",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "按路径逐级查目录时，在本级目录中顺序扫描名字。途中找不到某个普通路径分量且未配置自动创建，接下来怎样处理？",
+    "options": {
+      "A": "改用哈希继续尝试后面的分量",
+      "B": "从根目录向下复查，哪怕原路径是相对的",
+      "C": "当前路径解析失败，不再检索其后各分量",
+      "D": "直接认为已经得到了目标数据所在物理块"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "后续目录的含义取决于已解析出的父目录。没有匹配项就无处继续。起点由路径是绝对还是相对决定，成功找到名称也可能只是拿到元数据位置。",
+    "source": {
+      "basis": "模拟卷 8 · 第 30 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/8/#30",
+      "references": [
+        {
+          "ref": "sim-8/30",
+          "label": "模拟卷 8 · 第 30 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/8/#30"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-8-31",
+    "number": 52,
+    "conceptId": "file-allocation",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "某文件的五个 512 B 逻辑记录各占一块，依次链到物理块 50、121、75、80、63。文件中编号为 1569 的字节落在哪个物理块？",
+    "options": {
+      "A": "3",
+      "B": "80",
+      "C": "75",
+      "D": "63"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "1569 附近的字节位于第四个 512 B 区间，不论此处字节号从零或从一起算。第四个逻辑块映到物理块 80。",
+    "source": {
+      "basis": "模拟卷 8 · 第 31 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/8/#31",
+      "references": [
+        {
+          "ref": "sim-8/31",
+          "label": "模拟卷 8 · 第 31 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/8/#31"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-8-46",
+    "number": 53,
+    "conceptId": "file-allocation",
+    "group": "模拟卷",
+    "type": "case",
+    "stem": "用 4096 B 盘块保存 20 MiB 与 20 KiB 两个文件，盘块地址为 4 B。连续分配和隐式链接都把首地址记录在文件控制块。链接方式的每一数据块固定预留 4 B 放后继地址。",
+    "prompts": [
+      "以地址宽度为上界，不扣实际元数据块及预留地址时，求连续和链接方式所能表示的文件数据量。",
+      "两种方案是否需要专门存放地址的额外盘块？各文件的数据块数是多少？",
+      "若分别从零缓存开始且 FCB 都已在内存，读取大文件在 5.5 KiB 和 16 MiB+5.5 KiB 两处偏移时各访盘几次？"
+    ],
+    "explanationSupplement": "地址资源的理论块数上界为 2³²，连续方式上界为 2³²×4096 B=16 TiB，链接方式为 2³²×4092 B=16368 GiB；实际容量还受文件系统格式限制。两者无需另设索引块，连续用 5120 和 5 个数据块，隐式链接用 5126 和 6 个。连续方式两处都可算出物理块，均读一次。链接方式有效块长 4092 B，目标为逻辑块 1 和 4101（零起算），须各走完整前缀，独立访问分别 2 次、4102 次。",
+    "source": {
+      "basis": "模拟卷 8 · 第 46 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/8/#46",
+      "references": [
+        {
+          "ref": "sim-8/46",
+          "label": "模拟卷 8 · 第 46 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/8/#46"
+        }
+      ]
+    }
+  }
+]

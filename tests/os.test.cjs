@@ -1,0 +1,202 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { roundRobin, replacementTrace, clockTrace, diskRoute } = require('../src/visuals/os-visuals.js');
+const quiz = require('../src/quiz.js');
+const course = require('../courses/computer/os/course.json');
+const coverage = require('../courses/computer/os/source-coverage.json');
+
+const dist = path.resolve(__dirname, '..', 'dist');
+const read = relative => fs.readFileSync(path.join(dist, relative), 'utf8');
+const payload = html => JSON.parse(html.match(/<script>window\.STUDY_CONTENT=(.*);<\/script>/)[1]);
+const route = 'computer/os';
+const chapterData = () => course.chapters.map(({ id }) => payload(read(`${route}/${id}.html`)));
+
+test('the OS catalog and five chapters offer anchored detailed maps and offline-safe illustrations', () => {
+  const expected = ['计算机系统概述','进程与线程','内存管理','文件管理','I/O 管理'];
+  assert.deepEqual(payload(read(`${route}/index.html`)).course.chapters.map(ch => ch.title), expected);
+  assert.ok(payload(read('index.html')).site.courses.some(entry => entry.route === route));
+  assert.ok(payload(read('computer/index.html')).domain.courses.includes(route));
+  assert.equal(coverage.pdfs.length, 7);
+
+  const diagrams = [];
+  let figureCount = 0;
+  for (const { chapter, lessons } of chapterData()) {
+    assert.equal(chapter.title, expected[chapter.number - 1]);
+    assert.deepEqual(lessons.mindmap.map(node => node.target), lessons.sections.map(section => section.id));
+    diagrams.push(...chapter.visuals.map(visual => visual.type));
+    for (const [index, section] of lessons.sections.entries()) {
+      const figures = [...section.bodyHtml.matchAll(/<figure class="lesson-figure" data-os-(compact|wide|fit)>(.*?)<\/figure>/gs)];
+      assert.ok(figures.length, section.id);
+      figureCount += figures.length;
+      for (const [, layout, markup] of figures) {
+        if (layout === 'compact') assert.match(markup, /class="os-figure-mobile"/);
+        else assert.doesNotMatch(markup, /class="os-figure-mobile"/);
+      }
+      assert.match(section.bodyHtml, /<svg [^>]*role="img"[^>]*>/);
+      assert.match(section.bodyHtml, /<figcaption>[^<]+<\/figcaption>/);
+      assert.doesNotMatch(section.bodyHtml, /<(?:img|iframe)[^>]*src="https?:\/\//);
+      assert.ok(section.example && section.keyTakeaway && section.pitfall);
+      assert.ok(section.bodyHtml.includes(`id="${section.id}-example"`));
+      const anchors = new Set([...section.bodyHtml.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]));
+      const branch = lessons.mindmap[index];
+      assert.ok(branch.children.length >= 3);
+      for (const topic of branch.children) {
+        assert.ok(anchors.has(topic.lessonAnchor), topic.lessonAnchor);
+        assert.ok(topic.children.length >= 2);
+        for (const leaf of topic.children) {
+          assert.ok(anchors.has(leaf.lessonAnchor), leaf.lessonAnchor);
+          assert.ok(leaf.label.length > 10, leaf.label);
+        }
+      }
+    }
+    if (chapter.visuals.length) {
+      const html = read(`${route}/${chapter.id}.html`);
+      assert.match(html, /assets\/visuals\/os-visuals\.js\?v=os-2/);
+      for (const visual of chapter.visuals) {
+        assert.ok(lessons.sections.some(section => section.id === visual.sectionId));
+      }
+    }
+  }
+  assert.equal(figureCount, 45);
+  assert.deepEqual(diagrams.sort(), ['os-disk-schedule','os-producer-consumer','os-replacement','os-round-robin']);
+});
+
+test('OS comparison illustrations keep shared time and address coordinates', () => {
+  const sections = chapterData().flatMap(data => data.lessons.sections);
+  const rectangles = sectionId => {
+    const figure = sections.find(section => section.id === sectionId).bodyHtml.match(/<svg.*?<\/svg>/s)[0];
+    return [...figure.matchAll(/<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)"/g)]
+      .map(([, x, y, width]) => [Number(x), Number(y), Number(width)]);
+  };
+  const cpu = rectangles('os-types');
+  const single = cpu.filter(([, y]) => y === 46);
+  const multi = cpu.filter(([, y]) => y === 156);
+  assert.deepEqual(single[0].filter((_, i) => i !== 1), multi[0].filter((_, i) => i !== 1));
+  assert.equal(single.at(-1)[0] + single.at(-1)[2], 158 + 9 * 63);
+  assert.equal(multi.at(-1)[0] + multi.at(-1)[2], 158 + 6 * 63);
+
+  const compare = rectangles('memory-allocation');
+  const before = compare.filter(([, y]) => y === 44).map(([x, , width]) => [x, width]);
+  const after = compare.filter(([, y]) => y === 96).map(([x, , width]) => [x, width]);
+  assert.deepEqual(after.slice(2), before.slice(1));
+  assert.equal(after[0][1] + after[1][1], before[0][1]);
+});
+
+test('each OS source item is accounted for and each playable question is complete and linked', () => {
+  const pages = [
+    ...Array.from({ length: 18 }, (_, i) => `year-${2009 + i}`),
+    ...Array.from({ length: 8 }, (_, i) => `sim-${i + 1}`),
+    ...['cpu_schedule','deadlock','memory','process'].map(group => `topic-${group}`),
+  ];
+  assert.deepEqual(coverage.sources.map(source => source.id).sort(), pages.sort());
+  assert.ok(!fs.existsSync(path.join(dist, route, 'source-coverage.json')));
+  const questions = new Map();
+  for (const { chapter, lessons, questions: published } of chapterData()) {
+    const local = require(`../courses/computer/os/chapters/${chapter.id}-questions.json`);
+    const sections = new Set(lessons.sections.map(section => section.id));
+    assert.equal(local.length, published.length);
+    for (const [i, question] of local.entries()) {
+      assert.ok(!questions.has(question.id), question.id);
+      assert.equal(question.number, i + 1);
+      assert.ok(sections.has(question.conceptId), question.id);
+      assert.ok(question.stem && question.explanationSupplement, question.id);
+      assert.equal(published[i].source.basisUrl, question.source.references[0].url);
+      if (question.type === 'case') {
+        assert.ok(question.prompts.length > 0);
+        assert.ok(!quiz.isScored(question));
+      } else {
+        assert.ok(quiz.isScored(question), question.id);
+        assert.ok(quiz.grade(question, question.answer), question.id);
+        assert.ok(Object.values(question.options).every(value => value.trim()), question.id);
+      }
+      if (question.material) {
+        assert.ok(question.material.headers.length);
+        assert.ok(question.material.rows.every(row => row.length === question.material.headers.length), question.id);
+      }
+      questions.set(question.id, question);
+    }
+  }
+  const allRefs = new Set();
+  const playable = new Set();
+  for (const source of coverage.sources) {
+    assert.ok(source.items.length, source.id);
+    for (const item of source.items) {
+      assert.ok(!allRefs.has(item.ref), item.ref);
+      allRefs.add(item.ref);
+      if (['held', 'excluded'].includes(item.status)) {
+        assert.ok(item.reason && !item.questionId, item.ref);
+        continue;
+      }
+      assert.ok(['published','duplicate'].includes(item.status), item.ref);
+      const entry = questions.get(item.questionId);
+      assert.ok(entry, item.ref);
+      assert.ok(entry.source.references.some(ref => ref.ref === item.ref && new URL(ref.url).hash === '#' + item.anchor), item.ref);
+      if (item.status === 'published') {
+        assert.ok(!playable.has(entry.id), entry.id);
+        assert.equal(entry.source.references[0].ref, item.ref);
+        playable.add(entry.id);
+      }
+    }
+  }
+  assert.ok(allRefs.size >= 550);
+  assert.equal(playable.size, questions.size);
+});
+
+test('OS demos reproduce scheduling, Belady anomaly and charged disk endpoints', () => {
+  const tasks = [
+    { name: 'A', arrival: 0, service: 5 },
+    { name: 'B', arrival: 1, service: 2 },
+    { name: 'C', arrival: 2, service: 1 },
+  ];
+  const rr = roundRobin(tasks, 2);
+  assert.deepEqual(rr.slices.map(slice => [slice.name, slice.start, slice.end]),
+    [['A', 0, 2], ['B', 2, 4], ['C', 4, 5], ['A', 5, 7], ['A', 7, 8]]);
+  assert.deepEqual(rr.slices[0].queue, ['B','C','A']);
+  assert.deepEqual([...rr.finished], [['B', 4], ['C', 5], ['A', 8]]);
+  assert.equal(roundRobin([{ name: 'P', arrival: 3, service: 1 }], 2).slices[0].end, 3);
+
+  const references = [1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5];
+  assert.equal(replacementTrace(references, 3, 'FIFO').at(-1).faults, 9);
+  assert.equal(replacementTrace(references, 4, 'FIFO').at(-1).faults, 10);
+  assert.equal(replacementTrace(references, 3, 'LRU').at(-1).faults, 10);
+  assert.equal(replacementTrace(references, 3, 'OPT').at(-1).faults, 7);
+  for (const [policy, cylinders, expected] of [
+    ['FCFS', [50, 90, 20, 75], 165],
+    ['SSTF', [50, 75, 90, 20], 110],
+    ['SCAN', [50, 75, 90, 99, 20], 128],
+    ['C-SCAN', [50, 75, 90, 99, 0, 20], 168],
+  ]) {
+    const events = diskRoute([90, 20, 75], 50, 0, 99, policy, true);
+    assert.deepEqual(events.map(event => event.cylinder), cylinders);
+    assert.equal(events.reduce((total, event) => total + event.movement, 0), expected);
+  }
+  assert.deepEqual(diskRoute([90, 20, 75], 50, 0, 99, 'SCAN', false).map(e => e.cylinder), [50, 20, 0, 75, 90]);
+});
+
+test('Clock grants a second chance and modified Clock chooses a clean frame before writing dirty pages', () => {
+  const references = [1, 2, 3, 4].map(page => ({ page, write: page <= 2 }));
+  const basic = clockTrace(references, 3, false).filter(event => event.access === 4);
+  assert.deepEqual(basic.filter(event => event.kind === 'clear').map(event => event.slot), [0, 1, 2]);
+  assert.equal(basic.find(event => event.kind === 'select').slot, 0);
+  assert.equal(basic.find(event => event.kind === 'writeback').frames[0].page, 1);
+  assert.equal(basic.at(-1).hand, 1);
+
+  const improved = clockTrace(references, 3, true).filter(event => event.access === 4);
+  assert.ok(improved.filter(event => event.kind === 'clear').every(event => event.pass === 2));
+  assert.equal(improved.find(event => event.kind === 'select').slot, 2);
+  assert.ok(improved.every(event => event.kind !== 'writeback'));
+  assert.equal(improved.at(-1).faults, 4);
+
+  const allDirty = clockTrace(references.map(({ page }) => ({ page, write: true })), 3, true);
+  assert.equal(allDirty.find(event => event.kind === 'select').pass, 4);
+  assert.equal(allDirty.at(-2).kind, 'writeback');
+  assert.equal(allDirty.at(-1).frames[0].page, 4);
+
+  const hits = clockTrace([{page: 1, write: false}, {page: 1, write: true}], 3, true);
+  assert.equal(hits.at(-1).faults, 1);
+  assert.equal(hits.at(-1).hand, 1);
+  assert.equal(hits.at(-1).frames[0].dirty, true);
+});

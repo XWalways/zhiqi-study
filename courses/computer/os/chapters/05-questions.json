@@ -1,0 +1,1227 @@
+[
+  {
+    "id": "os-year-2009-29",
+    "number": 1,
+    "conceptId": "disk-scheduling",
+    "group": "年度题",
+    "type": "single",
+    "stem": "磁头在 105 道并朝大号方向移动，等候访问 35、45、12、68、110、180、170、195 道。按电梯式双向扫描，实际访问请求的次序是？",
+    "options": {
+      "A": "110→170→180→195→68→45→35→12",
+      "B": "110→68→45→35→12→170→180→195",
+      "C": "110→170→180→195→12→35→45→68",
+      "D": "12→35→45→68→110→170→180→195"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "先完成当前扫描方向的 110、170、180、195，再反向处理较小编号，按降序访问 68、45、35、12。",
+    "source": {
+      "basis": "2009 年卷 · 第 29 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2009/#29",
+      "references": [
+        {
+          "ref": "year-2009/29",
+          "label": "2009 年卷 · 第 29 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2009/#29"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2009-32",
+    "number": 2,
+    "conceptId": "io-allocation",
+    "group": "年度题",
+    "type": "single",
+    "stem": "应用程序要打开一台可由系统重新映射的外设，通常会在系统调用中给哪种设备标识？",
+    "options": {
+      "A": "逻辑设备名称",
+      "B": "具体物理设备名称",
+      "C": "主设备编号",
+      "D": "次设备编号"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "设备独立软件将逻辑名解析成合适的设备。底层的主、次设备号等标识由内核和驱动处理。",
+    "source": {
+      "basis": "2009 年卷 · 第 32 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2009/#32",
+      "references": [
+        {
+          "ref": "year-2009/32",
+          "label": "2009 年卷 · 第 32 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2009/#32"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2010-32",
+    "number": 3,
+    "conceptId": "io-control",
+    "group": "年度题",
+    "type": "single",
+    "stem": "本地登录时，键盘控制器已经准备好用户输入的字符。下列哪个程序通常最先从控制器接收这一输入？",
+    "options": {
+      "A": "命令解释器",
+      "B": "键盘中断处理程序",
+      "C": "普通系统调用服务入口",
+      "D": "登录客户端"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "有数据时键盘发出中断，ISR 把数据取入系统缓冲；等待输入的上层程序之后才能读取。",
+    "source": {
+      "basis": "2010 年卷 · 第 32 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2010/#32",
+      "references": [
+        {
+          "ref": "year-2010/32",
+          "label": "2010 年卷 · 第 32 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2010/#32"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2010-45",
+    "number": 4,
+    "conceptId": "disk-scheduling",
+    "group": "年度题",
+    "type": "case",
+    "stem": "用 2 KiB 记录 16384 个磁盘块的占用情况。单面磁盘转速 6000 rpm，每道 100 扇区；相邻磁道间寻道平均 1 ms。当前在 100 道向编号增大方向移动，待处理请求为 50、90、30、120，每道只读取一个随机扇区。",
+    "prompts": [
+      "说明如何编码空闲块。",
+      "沿编号递增方向循环服务，按回卷在边界 120→30 的约定求总耗时。",
+      "换成 Flash 介质后，寻找相邻磁道的优先级还有多大作用？"
+    ],
+    "explanationSupplement": "用一个位表示一个块，16384÷8=2048 B 正好放入管理区。按题设回卷约定，寻道为 100→120→30→50→90，距离 20+90+20+40=170 道。每转 10 ms，平均转半周，每个扇区连续传输 0.1 ms，因此总时间 170+4×5+4×0.1=190.4 ms。这种在末尾请求间回卷的约定对应 C-LOOK；若按严格 C-SCAN 移至物理端点，需要给出末磁道。Flash 无机械寻道和旋转等待，可采用先来先服务，设备内部仍可为并行与合并请求调度。",
+    "source": {
+      "basis": "2010 年卷 · 第 45 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2010/#45",
+      "references": [
+        {
+          "ref": "year-2010/45",
+          "label": "2010 年卷 · 第 45 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2010/#45"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2011-26",
+    "number": 5,
+    "conceptId": "io-stack",
+    "group": "年度题",
+    "type": "single",
+    "stem": "一次典型异步硬盘读取从用户调用开始，由硬件完成时通知 CPU。哪种层次顺序正确？",
+    "options": {
+      "A": "应用→系统调用→完成中断→驱动提交",
+      "B": "应用→系统调用→驱动提交→完成中断",
+      "C": "应用→驱动提交→系统调用→完成中断",
+      "D": "应用→驱动提交→完成中断→系统调用"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "系统调用进入受保护内核，驱动负责提交设备请求。控制器完成后才通知中断处理例程。",
+    "source": {
+      "basis": "2011 年卷 · 第 26 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2011/#26",
+      "references": [
+        {
+          "ref": "year-2011/26",
+          "label": "2011 年卷 · 第 26 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2011/#26"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2011-31",
+    "number": 6,
+    "conceptId": "io-buffer",
+    "group": "年度题",
+    "type": "single",
+    "stem": "要顺序读并分析 10 块数据。填满一个系统缓冲要 100 μs，把块拷贝给用户要 50 μs，分析要 50 μs。按教材单缓冲与双缓冲模型，总时间分别为？",
+    "options": {
+      "A": "1500 μs，1000 μs",
+      "B": "1550 μs，1100 μs",
+      "C": "1550 μs，1550 μs",
+      "D": "2000 μs，2000 μs"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "单缓冲稳态 max(100,50)+50=150，10×150+50=1550。双缓冲可重叠下一块输入与处理上一块，周期 max(100,50+50)=100，最后一块拷贝加分析共 100，合计 1100。",
+    "source": {
+      "basis": "2011 年卷 · 第 31 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2011/#31",
+      "references": [
+        {
+          "ref": "year-2011/31",
+          "label": "2011 年卷 · 第 31 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2011/#31"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2012-26",
+    "number": 7,
+    "conceptId": "io-stack",
+    "group": "年度题",
+    "type": "single",
+    "stem": "把 I/O 软件从最靠近应用的位置排列到最靠近硬件的位置，顺序应为？",
+    "options": {
+      "A": "用户层、设备无关层、驱动、ISR",
+      "B": "用户层、设备无关层、ISR、驱动",
+      "C": "用户层、驱动、设备无关层、ISR",
+      "D": "用户层、ISR、设备无关层、驱动"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "用户库调用通用 I/O 接口，设备无关层协调设备和缓冲，驱动执行设备专用控制，ISR 处理硬件中断。",
+    "source": {
+      "basis": "2012 年卷 · 第 26 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2012/#26",
+      "references": [
+        {
+          "ref": "year-2012/26",
+          "label": "2012 年卷 · 第 26 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2012/#26"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2012-32",
+    "number": 8,
+    "conceptId": "disk-layout",
+    "group": "年度题",
+    "type": "single",
+    "stem": "对同一块机械硬盘，哪种改变本身没有普遍减少 I/O 代价的作用？",
+    "options": {
+      "A": "按位置重排一批请求",
+      "B": "把同一磁盘拆分成多个逻辑分区",
+      "C": "使用预读和延迟写",
+      "D": "让频繁一起访问的块靠近"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "分区改变逻辑管理边界，仍共享磁头和主轴。请求调度、缓冲与布局优化可分别减少寻道或实际设备访问量。",
+    "source": {
+      "basis": "2012 年卷 · 第 32 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2012/#32",
+      "references": [
+        {
+          "ref": "year-2012/32",
+          "label": "2012 年卷 · 第 32 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2012/#32"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2013-25",
+    "number": 9,
+    "conceptId": "io-stack",
+    "group": "年度题",
+    "type": "single",
+    "stem": "在题设 CHS 寻址系统里，哪个组件把硬盘读请求转换成柱面号、磁头号和扇区号？",
+    "options": {
+      "A": "发起读取的应用",
+      "B": "通用系统调用入口",
+      "C": "磁盘设备驱动",
+      "D": "完成中断处理入口"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "磁盘几何和控制器命令属于设备实现细节，设备驱动组装请求时计算；完成中断处理的是已发出的请求。",
+    "source": {
+      "basis": "2013 年卷 · 第 25 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2013/#25",
+      "references": [
+        {
+          "ref": "year-2013/25",
+          "label": "2013 年卷 · 第 25 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2013/#25"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2013-27",
+    "number": 10,
+    "conceptId": "io-buffer",
+    "group": "年度题",
+    "type": "single",
+    "stem": "系统缓冲和用户工作区都只容纳一块，外设填系统缓冲用 100 单位，复制到工作区用 5，分析工作区用 90。分析两个块最早可在哪一时刻完成？",
+    "options": {
+      "A": "200",
+      "B": "295",
+      "C": "300",
+      "D": "390"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "第一个块输入 0–100，复制 100–105，分析 105–195。系统缓冲在 105–205 接收第二块，复制 205–210，再分析 210–300。",
+    "source": {
+      "basis": "2013 年卷 · 第 27 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2013/#27",
+      "references": [
+        {
+          "ref": "year-2013/27",
+          "label": "2013 年卷 · 第 27 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2013/#27"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2015-28",
+    "number": 11,
+    "conceptId": "io-buffer",
+    "group": "年度题",
+    "type": "single",
+    "stem": "对磁盘读写在主存使用缓冲或缓存，从 I/O 操作数量角度主要得到什么？",
+    "options": {
+      "A": "减少实际磁盘访问",
+      "B": "直接降低每次物理寻道时间",
+      "C": "为磁盘数据提供额外可靠副本",
+      "D": "自动实现逻辑设备寻址"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "可用内存中的块满足重复访问，也可合并写入；这样较少向磁盘提交读写命令。",
+    "source": {
+      "basis": "2015 年卷 · 第 28 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2015/#28",
+      "references": [
+        {
+          "ref": "year-2015/28",
+          "label": "2015 年卷 · 第 28 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2015/#28"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2015-32",
+    "number": 12,
+    "conceptId": "disk-scheduling",
+    "group": "年度题",
+    "type": "single",
+    "stem": "0–199 道的硬盘上，磁头从 58 道向较大编号移动。待访问 130、42、180、15、199。SCAN 完成所有请求时总共跨过多少道？",
+    "options": {
+      "A": "208",
+      "B": "287",
+      "C": "325",
+      "D": "382"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先向 199 走 199−58=141 道，反向服务 42、15，再走 199−15=184 道。最后一个请求完成即可停止，总计 325。",
+    "source": {
+      "basis": "2015 年卷 · 第 32 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2015/#32",
+      "references": [
+        {
+          "ref": "year-2015/32",
+          "label": "2015 年卷 · 第 32 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2015/#32"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2016-31",
+    "number": 13,
+    "conceptId": "io-allocation",
+    "group": "年度题",
+    "type": "single",
+    "stem": "关于用磁盘输入井、输出井实现的 SPOOLing，下列哪项对职责的描述不正确？",
+    "options": {
+      "A": "通常借助外存缓冲",
+      "B": "后台服务需与作业并发",
+      "C": "多个作业可共享一台串行打印设备",
+      "D": "每个用户作业自行控制真实设备在井区中传输"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "后台输入输出服务在井区与真实设备间转送数据；用户作业访问其逻辑接口与队列。",
+    "source": {
+      "basis": "2016 年卷 · 第 31 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2016/#31",
+      "references": [
+        {
+          "ref": "year-2016/31",
+          "label": "2016 年卷 · 第 31 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2016/#31"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2017-32",
+    "number": 14,
+    "conceptId": "io-control",
+    "group": "年度题",
+    "type": "single",
+    "stem": "磁盘向内存 DMA 传输一块数据。① DMA 发完成中断，② 初始化控制器并启动读取，③ 设备和主存之间传输，④ 执行完成中断例程。顺序如何？",
+    "options": {
+      "A": "③①②④",
+      "B": "②③①④",
+      "C": "②①③④",
+      "D": "①②④③"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "驱动先向设备和 DMA 控制器设置缓冲地址、传输长度等；块传完后控制器发中断，由处理器运行结束处理程序。",
+    "source": {
+      "basis": "2017 年卷 · 第 32 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2017/#32",
+      "references": [
+        {
+          "ref": "year-2017/32",
+          "label": "2017 年卷 · 第 32 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2017/#32"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2018-30",
+    "number": 15,
+    "conceptId": "disk-scheduling",
+    "group": "年度题",
+    "type": "single",
+    "stem": "热门磁道不断到来新请求。如果扫描策略会在离开该道之前继续接纳同道请求，那么哪项仍能凭请求抵达次序保证已排队的其他磁道最终得到服务？",
+    "options": {
+      "A": "FCFS",
+      "B": "SSTF",
+      "C": "允许同道插入的 SCAN",
+      "D": "允许同道插入的 C-SCAN"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "FCFS 不让持续新到的请求跨越既有请求；SSTF 会反复偏好零寻道请求。严格限制扫描批次的实现可缓解黏着，题设允许不断加入当前道。",
+    "source": {
+      "basis": "2018 年卷 · 第 30 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2018/#30",
+      "references": [
+        {
+          "ref": "year-2018/30",
+          "label": "2018 年卷 · 第 30 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2018/#30"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2018-31",
+    "number": 16,
+    "conceptId": "io-buffer",
+    "group": "年度题",
+    "type": "single",
+    "stem": "文件访问可以采用下列哪些优化？Ⅰ 预读之后可能使用的块；Ⅱ 把相邻数据放在连续簇；Ⅲ 合并延迟写；Ⅳ 设置磁盘块缓存。",
+    "options": {
+      "A": "Ⅰ、Ⅱ",
+      "B": "Ⅱ、Ⅲ",
+      "C": "Ⅰ、Ⅲ、Ⅳ",
+      "D": "Ⅰ、Ⅱ、Ⅲ、Ⅳ"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "预读隐藏部分 I/O，连续块减少物理寻道，延迟写整合写请求，缓存可直接在主存满足部分读。",
+    "source": {
+      "basis": "2018 年卷 · 第 31 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2018/#31",
+      "references": [
+        {
+          "ref": "year-2018/31",
+          "label": "2018 年卷 · 第 31 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2018/#31"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2019-44",
+    "number": 17,
+    "conceptId": "disk-layout",
+    "group": "年度题",
+    "type": "case",
+    "stem": "磁盘 300 柱面，每个柱面有 10 条磁道，每道有 200 个扇区，每扇区 512 B。连续 2 个扇区构成一簇，编号从 0 编起。当前磁头在柱面 85，四个请求的簇号是 100260、60005、101660、110560。",
+    "prompts": [
+      "求盘容量与 SSTF 的服务次序。",
+      "把簇 100530 转成柱面、磁头、首扇区三元组，并指出转换职责。"
+    ],
+    "explanationSupplement": "容量 300×10×200×512=307200000 B。每柱面 1000 簇，四个请求对应 100、60、101、110 柱面；最近者依序是 100、101、110、60。100530=100×1000+5×100+30，首扇区为 2×30，所以地址 (100,5,60)。题设 CHS 模型中由磁盘设备驱动将逻辑位置交给设备。",
+    "source": {
+      "basis": "2019 年卷 · 第 44 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2019/#44",
+      "references": [
+        {
+          "ref": "year-2019/44",
+          "label": "2019 年卷 · 第 44 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2019/#44"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2020-30",
+    "number": 18,
+    "conceptId": "io-allocation",
+    "group": "年度题",
+    "type": "single",
+    "stem": "实现设备独立性后，哪句话与它的设计目的相冲突？",
+    "options": {
+      "A": "设备也可以由文件名表示",
+      "B": "程序可用逻辑设备名请求访问",
+      "C": "内核维持逻辑设备到实际设备的绑定",
+      "D": "换上一台兼容设备便必须重写应用"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "只要接口兼容，驱动或系统配置可更新物理映射，程序继续用相同逻辑名与系统接口。",
+    "source": {
+      "basis": "2020 年卷 · 第 30 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2020/#30",
+      "references": [
+        {
+          "ref": "year-2020/30",
+          "label": "2020 年卷 · 第 30 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2020/#30"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2021-26",
+    "number": 19,
+    "conceptId": "disk-scheduling",
+    "group": "年度题",
+    "type": "single",
+    "stem": "当前磁头在 184，道号 0–199。待办访问 184、187、176、182、199，SSTF 会让磁头总共移动多少道？",
+    "options": {
+      "A": "37",
+      "B": "38",
+      "C": "41",
+      "D": "42"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "每一步重新找最近请求，顺序 184→182→187→176→199，距离 0+2+5+11+23=41。",
+    "source": {
+      "basis": "2021 年卷 · 第 26 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2021/#26",
+      "references": [
+        {
+          "ref": "year-2021/26",
+          "label": "2021 年卷 · 第 26 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2021/#26"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2022-32",
+    "number": 20,
+    "conceptId": "io-stack",
+    "group": "年度题",
+    "type": "single",
+    "stem": "关于设备驱动，哪项描述有误？",
+    "options": {
+      "A": "驱动不受设备控制方案影响",
+      "B": "驱动负责控制初始化设备",
+      "C": "同步设备操作可能使调用进程等待",
+      "D": "驱动控制读写设备的命令"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "轮询、中断及 DMA 各需不同的控制协议和状态处理，驱动必须与硬件的实现匹配，向上提供统一接口。",
+    "source": {
+      "basis": "2022 年卷 · 第 32 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2022/#32",
+      "references": [
+        {
+          "ref": "year-2022/32",
+          "label": "2022 年卷 · 第 32 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2022/#32"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2023-32",
+    "number": 21,
+    "conceptId": "io-allocation",
+    "group": "年度题",
+    "type": "single",
+    "stem": "内核接到一个设备申请，需检查哪些因素？Ⅰ 设备类别；Ⅱ 调用者权限；Ⅲ 实际设备当前是否占用；Ⅳ 逻辑名对应哪个设备。",
+    "options": {
+      "A": "Ⅰ、Ⅱ",
+      "B": "Ⅱ、Ⅲ",
+      "C": "Ⅲ、Ⅳ",
+      "D": "Ⅰ、Ⅱ、Ⅲ、Ⅳ"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "先确认逻辑请求对应的设备类别及权限，查得物理映射，再根据占用与调度规则分配可用资源。",
+    "source": {
+      "basis": "2023 年卷 · 第 32 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2023/#32",
+      "references": [
+        {
+          "ref": "year-2023/32",
+          "label": "2023 年卷 · 第 32 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2023/#32"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2023-46",
+    "number": 22,
+    "conceptId": "io-stack",
+    "group": "年度题",
+    "type": "case",
+    "stem": "进程 P 用阻塞式系统调用读一个尚未输入的键盘字符。事件集合如下：A 让 P 就绪，B 让 P 阻塞，C 把键盘控制器数据移入内核缓冲，D 开始中断处理，E P 从系统调用返回，F 用户按键。",
+    "prompts": [
+      "为六个事件排序。",
+      "找到系统必须离开 P 的位置与可再次派发 P 的位置。",
+      "指出键盘驱动的数据读取动作；说明中断开始时 P 的状态和 CPU 模式。"
+    ],
+    "explanationSupplement": "顺序 B、F、D、C、A、E。B 后 P 无法继续运行，调度器切往其他任务或空闲任务；A 后 P 才是候选者。C 由键盘驱动执行。D 开始时 P 仍在阻塞队列，CPU 已进入内核态执行中断处理，在通知等待者时才把它置为就绪。",
+    "source": {
+      "basis": "2023 年卷 · 第 46 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2023/#46",
+      "references": [
+        {
+          "ref": "year-2023/46",
+          "label": "2023 年卷 · 第 46 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2023/#46"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2024-31",
+    "number": 23,
+    "conceptId": "io-stack",
+    "group": "年度题",
+    "type": "single",
+    "stem": "典型中断驱动的键盘输入中，ISR 结束时，从控制器取出的这个字符通常先在哪里？",
+    "options": {
+      "A": "当前用户进程的缓冲区",
+      "B": "CPU 的通用寄存器",
+      "C": "内核输入缓冲",
+      "D": "键盘控制器自己的寄存器"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "中断可能由不相关进程的执行上下文触发，驱动把输入转存内核缓冲等待后续用户请求，而不是直接写任意应用的内存。",
+    "source": {
+      "basis": "2024 年卷 · 第 31 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2024/#31",
+      "references": [
+        {
+          "ref": "year-2024/31",
+          "label": "2024 年卷 · 第 31 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2024/#31"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2024-32",
+    "number": 24,
+    "conceptId": "disk-scheduling",
+    "group": "年度题",
+    "type": "single",
+    "stem": "磁道范围 0–399。C-SCAN 刚处理完 200，继续朝 0 方向。还有 300、120、110、0、160、210、399，完成后共走多少道，回卷包含实际移动距离？",
+    "options": {
+      "A": "599",
+      "B": "619",
+      "C": "788",
+      "D": "799"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "下降服务至 0 共走 200，回卷至 399 再走 399；继续下降到 210，走 189。合计 788。",
+    "source": {
+      "basis": "2024 年卷 · 第 32 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2024/#32",
+      "references": [
+        {
+          "ref": "year-2024/32",
+          "label": "2024 年卷 · 第 32 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2024/#32"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2025-32",
+    "number": 25,
+    "conceptId": "disk-layout",
+    "group": "年度题",
+    "type": "single",
+    "stem": "机械磁盘与 SSD 作为文件系统的后端时，哪个抽象都可由文件系统自身定义？",
+    "options": {
+      "A": "设备上的物理扇区划分",
+      "B": "其分配和布局所用的文件系统块大小",
+      "C": "寻道臂的平均行程",
+      "D": "Flash 设备固件的擦写均衡"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "文件系统选择逻辑分配单位并对该单位管理文件。物理扇区、机械位置和内部磨损均衡由设备层决定。",
+    "source": {
+      "basis": "2025 年卷 · 第 32 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2025/#32",
+      "references": [
+        {
+          "ref": "year-2025/32",
+          "label": "2025 年卷 · 第 32 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2025/#32"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2026-31",
+    "number": 26,
+    "conceptId": "io-stack",
+    "group": "年度题",
+    "type": "single",
+    "stem": "关于驱动程序与设备类型的关系，哪个说法错误？",
+    "options": {
+      "A": "驱动为内核提供操作硬件的适配层",
+      "B": "底层实现需配合实际硬件",
+      "C": "可向通用设备层提供约定的入口",
+      "D": "所有字符设备、块设备都必须用同一套传输控制方案"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "不同设备提供字符流或可寻址数据块，可采用轮询、硬件中断或 DMA 等不同方案。统一接口不等于内部协议相同。",
+    "source": {
+      "basis": "2026 年卷 · 第 31 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2026/#31",
+      "references": [
+        {
+          "ref": "year-2026/31",
+          "label": "2026 年卷 · 第 31 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2026/#31"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-year-2026-32",
+    "number": 27,
+    "conceptId": "io-stack",
+    "group": "年度题",
+    "type": "single",
+    "stem": "鼠标控制器上报一个输入事件。教材中快速中断处理阶段的工作是什么？",
+    "options": {
+      "A": "解释用户操作会触发哪个界面命令",
+      "B": "立即把数据写进某个用户应用的私有缓冲",
+      "C": "控制器把输入转换并写入自己的数据寄存器",
+      "D": "从控制器数据寄存器取值到内核缓冲"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "ISR 取出当前可用的数据并保存，让内核后续阶段或用户态消费。把传感输入放入控制器寄存器是硬件本身行为。",
+    "source": {
+      "basis": "2026 年卷 · 第 32 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2026/#32",
+      "references": [
+        {
+          "ref": "year-2026/32",
+          "label": "2026 年卷 · 第 32 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2026/#32"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-cpu-schedule-24",
+    "number": 28,
+    "conceptId": "disk-scheduling",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "若磁盘调度每步都希望即刻降低机械寻道距离，应采用哪种局部决策？",
+    "explanationSupplement": "挑距当前磁头最近的等待请求就是 SSTF。单次移动最短是其决策原则，长程吞吐还受到请求分布和负载影响。",
+    "options": {
+      "A": "服务距当前位置最远者",
+      "B": "服务距当前位置最近者",
+      "C": "优先服务最早到达者",
+      "D": "沿当前扫描方向处理"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "basis": "经典练习 · CPU 调度 · 第 24 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/cpu_schedule/#24",
+      "references": [
+        {
+          "ref": "topic-cpu_schedule/24",
+          "label": "经典练习 · CPU 调度 · 第 24 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/cpu_schedule/#24"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-40",
+    "number": 29,
+    "conceptId": "disk-scheduling",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "磁头上一位置 90，当前到 120，因此原方向是向大编号。队列按到达为 30、70、115、130、110、80、20、25。分别用 SSTF 与 FCFS，接下来的方向反转次数各是多少？",
+    "explanationSupplement": "SSTF 从 120 走 115→110→130→80→70→30→25→20，方向改 3 次。FCFS 从 120 按队列原次序，符号在 120→30、30→70、130→110、20→25 处变四次。",
+    "options": {
+      "A": "2、3",
+      "B": "3、3",
+      "C": "3、4",
+      "D": "4、4"
+    },
+    "answer": [
+      "C"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 40 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#40",
+      "references": [
+        {
+          "ref": "topic-memory/40",
+          "label": "经典练习 · 存储管理 · 第 40 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#40"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-topic-memory-77",
+    "number": 30,
+    "conceptId": "io-control",
+    "group": "经典练习",
+    "type": "single",
+    "stem": "在采用内存映射 I/O 的机器上，驱动如何读写设备寄存器？",
+    "explanationSupplement": "控制器寄存器出现在处理器可寻址的范围中，向该物理地址执行合适的普通装载或存储，访问就交给设备。驱动仍需遵守访问权限、缓存及顺序要求。",
+    "options": {
+      "A": "必须用独立的端口空间指令",
+      "B": "访问分配给控制器寄存器的内存地址",
+      "C": "只要写一个通道地址就无需再读设备",
+      "D": "必须开启分页才能作任何设备访问"
+    },
+    "answer": [
+      "B"
+    ],
+    "source": {
+      "basis": "经典练习 · 存储管理 · 第 77 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/os/memory/#77",
+      "references": [
+        {
+          "ref": "topic-memory/77",
+          "label": "经典练习 · 存储管理 · 第 77 题",
+          "url": "https://csgraduates.com/study_methods/exercise/os/memory/#77"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-1-31",
+    "number": 31,
+    "conceptId": "disk-layout",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "某磁道有 8 个扇区，每扇区 512 B，磁盘每分钟转 3000 圈。按逻辑扇区 0～7 读，交错布局让每两个连续逻辑扇区间隔两个物理扇区，控制器恰好用这两段时间把数据送至内存。初始等待半圈，末扇区的数据也要送到内存。总耗时和十进制传输速率约为多少？",
+    "options": {
+      "A": "70 ms，58.5 kB/s",
+      "B": "70 ms，57.1 kB/s",
+      "C": "80 ms，57.1 kB/s",
+      "D": "80 ms，58.5 kB/s"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "每圈 20 ms，每个扇区占 2.5 ms。初等半圈 10 ms，再读并传输每个扇区共用 3×2.5 ms，八份合计 70 ms。4096 B÷0.07 s≈58.5 kB/s。",
+    "source": {
+      "basis": "模拟卷 1 · 第 31 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/1/#31",
+      "references": [
+        {
+          "ref": "sim-1/31",
+          "label": "模拟卷 1 · 第 31 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/1/#31"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-1-32",
+    "number": 32,
+    "conceptId": "io-buffer",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "打印机消费数据较慢，CPU 产生输出较快。哪项直接提供临时存放空间来平滑两者的速率差？",
+    "options": {
+      "A": "单纯并行执行",
+      "B": "改用通道控制",
+      "C": "设置缓冲区",
+      "D": "改变堆的组织方式"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "缓冲区暂存生产者已提交、消费者尚未取走的数据。缓冲满后仍需等待或施加背压。",
+    "source": {
+      "basis": "模拟卷 1 · 第 32 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/1/#32",
+      "references": [
+        {
+          "ref": "sim-1/32",
+          "label": "模拟卷 1 · 第 32 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/1/#32"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-1-45",
+    "number": 33,
+    "conceptId": "disk-layout",
+    "group": "模拟卷",
+    "type": "case",
+    "stem": "磁盘有 19456 个柱面、16 个磁头、每磁道 63 个扇区，转速 5400 rpm。普通访问的平均寻道为 10 ms。若它用作交换设备，每页正好一个扇区，写出页平均寻道仍为 10 ms，随后换入页平均寻道缩短到 1 ms。忽略其他开销。",
+    "prompts": [
+      "计算普通一次读扇区的平均耗时。",
+      "计算先换出一个脏页、再换入一页的平均总耗时。",
+      "若多个文件的访问请求同时竞争磁盘，可出现什么排队现象？"
+    ],
+    "explanationSupplement": "每圈约 11.111 ms，平均旋转等待为 5.556 ms，单扇区传输时间约 0.176 ms，一般读取共约 15.73 ms。换出、换入按两次独立旋转等待计算，分别约 15.73 ms、6.73 ms，合计 22.46 ms。请求多时会增加排队与寻道；无公平保障时个别请求可能长期得不到服务。仅有文件被打开不能推出 I/O 压力。",
+    "source": {
+      "basis": "模拟卷 1 · 第 45 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/1/#45",
+      "references": [
+        {
+          "ref": "sim-1/45",
+          "label": "模拟卷 1 · 第 45 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/1/#45"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-2-32",
+    "number": 34,
+    "conceptId": "disk-scheduling",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "起始磁道为 100，待服务磁道为 55、58、39、18、90、160、150、38、184。按 SSTF 处理后，磁头共走过多少道？",
+    "options": {
+      "A": "55",
+      "B": "184",
+      "C": "200",
+      "D": "248"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "每次选最近请求，顺序为 100→90→58→55→39→38→18→150→160→184。各段距离和为 248。",
+    "source": {
+      "basis": "模拟卷 2 · 第 32 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/2/#32",
+      "references": [
+        {
+          "ref": "sim-2/32",
+          "label": "模拟卷 2 · 第 32 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/2/#32"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-3-31",
+    "number": 35,
+    "conceptId": "io-stack",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "在用户级 I/O、设备无关软件、设备驱动和中断处理这四个层次中，正常发出设备命令前检查特定控制器状态，最直接由哪一层负责？",
+    "options": {
+      "A": "设备驱动",
+      "B": "用户级 I/O",
+      "C": "设备无关软件",
+      "D": "中断入口例程"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "驱动知道各型设备的控制寄存器位含义，可查询硬件就绪再发命令。设备无关层提出统一类型的请求，中断处理应对设备随后报告的事件。",
+    "source": {
+      "basis": "模拟卷 3 · 第 31 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/3/#31",
+      "references": [
+        {
+          "ref": "sim-3/31",
+          "label": "模拟卷 3 · 第 31 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/3/#31"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-3-32",
+    "number": 36,
+    "conceptId": "io-buffer",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "双缓冲处理中，磁盘填满一个缓冲区耗时 T₁，复制至用户区耗时 T₂，CPU 分析耗时 T₃。按理想化模型，稳定阶段 T₂ 可忽略，磁盘读和 CPU 分析可重叠；首尾仍计入单块的三个阶段。n 块总时长约为多少？",
+    "options": {
+      "A": "n(T₁+T₂+T₃)",
+      "B": "n·max(T₂,T₃)+T₁",
+      "C": "n·max(T₁,T₂,T₃)",
+      "D": "(n−1)·max(T₁,T₃)+T₁+T₂+T₃"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "首块单独通过读入、复制、分析三个阶段。此后每块的启动间隔由不能重叠掉的较慢阶段决定。在稳定阶段忽略 T₂ 的假设下，这一间隔为 max(T₁,T₃)。",
+    "source": {
+      "basis": "模拟卷 3 · 第 32 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/3/#32",
+      "references": [
+        {
+          "ref": "sim-3/32",
+          "label": "模拟卷 3 · 第 32 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/3/#32"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-4-32",
+    "number": 37,
+    "conceptId": "io-control",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "在通道方式的正常 I/O 完成路径上，CPU 发起后可继续其它工作。哪一步通道会发出完成中断？",
+    "options": {
+      "A": "CPU 提交启动请求但通道拒绝",
+      "B": "通道一接收启动请求",
+      "C": "通道按程序完成本次 I/O",
+      "D": "通道执行普通的数据传送指令时"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "通道独立执行 I/O 程序，在完成时通过中断报告，CPU 无需逐项参与。题问完成中断，异常信号不在此路径。",
+    "source": {
+      "basis": "模拟卷 4 · 第 32 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/4/#32",
+      "references": [
+        {
+          "ref": "sim-4/32",
+          "label": "模拟卷 4 · 第 32 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/4/#32"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-4-46",
+    "number": 38,
+    "conceptId": "disk-layout",
+    "group": "模拟卷",
+    "type": "case",
+    "stem": "一磁道分成九块，磁盘转速 6000 rpm。逻辑记录 A 到 I 各占一块，必须按逻辑顺序读取，每读一块还要处理 2.5 ms，处理时无法并行读取下一块。磁头起初恰到 A 的起始位置。",
+    "prompts": [
+      "物理顺序也为 A 到 I 时，从开始读取到最后一块处理完需要多久？",
+      "给出最快的物理排布及总时间。"
+    ],
+    "explanationSupplement": "转一圈要 10 ms，块周期为 10/9 ms，完整读和处理至少用 10/9+2.5 ms。连续布局中会错过紧贴的下一块，每次下一块开始时刻相隔 10+10/9 ms，共八段加最后读和处理为 92.5 ms。理想下一块开始相隔四个块周期，九个块与步长 4 互质，能布满而不冲突。按块号 1～9 排为 A、H、F、D、B、I、G、E、C，耗时 8×4×10/9+10/9+2.5≈39.17 ms。",
+    "source": {
+      "basis": "模拟卷 4 · 第 46 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/4/#46",
+      "references": [
+        {
+          "ref": "sim-4/46",
+          "label": "模拟卷 4 · 第 46 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/4/#46"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-5-31",
+    "number": 39,
+    "conceptId": "disk-layout",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "每转 20 ms 的一磁道上有十块，必须依次读 A 到 J，每读完一块还需独占处理 4 ms。初始正对 A。如果物理次序从 A、B、C、D、E、F、G、H、I、J 改为 A、H、E、B、I、F、C、J、G、D，读取并处理全文件的时间缩短多少？",
+    "options": {
+      "A": "60 ms",
+      "B": "104 ms",
+      "C": "144 ms",
+      "D": "204 ms"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "一块经过需 2 ms，读后处理 4 ms。连续布局下已错过下块的首到，下一次起读要等 22 ms，九段加末次 6 ms 共 204 ms。交错后相邻逻辑块的起读时刻只隔 6 ms，共 60 ms，节约 144 ms。",
+    "source": {
+      "basis": "模拟卷 5 · 第 31 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/5/#31",
+      "references": [
+        {
+          "ref": "sim-5/31",
+          "label": "模拟卷 5 · 第 31 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/5/#31"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-5-32",
+    "number": 40,
+    "conceptId": "io-allocation",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "SPOOLing 等技术让多个应用各自拥有逻辑输出通道，而真实设备仍按设备约束逐一服务。下列哪项准确描述了这种设备虚拟化？",
+    "options": {
+      "A": "物理设备能同时执行原本互斥的多个实际操作",
+      "B": "只要给物理设备规定统一接口就完成了虚拟化",
+      "C": "以一个物理设备为后端向外呈现多个逻辑设备",
+      "D": "要求应用把所有代码和数据搬进实体设备"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "设备虚拟化改变应用可见的设备抽象。底层仍按设备能处理的方式排队，统一接口本身只实现设备独立性，不自动增加逻辑实例。",
+    "source": {
+      "basis": "模拟卷 5 · 第 32 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/5/#32",
+      "references": [
+        {
+          "ref": "sim-5/32",
+          "label": "模拟卷 5 · 第 32 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/5/#32"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-6-32",
+    "number": 41,
+    "conceptId": "io-allocation",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "I/O 设备独立性主要对哪一方隐藏什么细节？",
+    "options": {
+      "A": "让控制器脱离 CPU 自由工作",
+      "B": "让应用使用逻辑名或通用接口，无须绑定具体物理设备",
+      "C": "让任意设备在硬件层都可并发共享",
+      "D": "让最低层驱动免除对设备寄存器的了解"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "用户程序向操作系统提出逻辑设备请求，由系统根据配置或挂载映射实际设备。驱动仍负责设备特定的控制。",
+    "source": {
+      "basis": "模拟卷 6 · 第 32 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/6/#32",
+      "references": [
+        {
+          "ref": "sim-6/32",
+          "label": "模拟卷 6 · 第 32 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/6/#32"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-7-32",
+    "number": 42,
+    "conceptId": "io-control",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "设备在数据就绪后中断 CPU，驱动通过 CPU 读写数据寄存器来传输，不使用 DMA。一个数据块需多次寄存器收发时，哪项正确？",
+    "options": {
+      "A": "CPU 在设备准备期间必须等待",
+      "B": "同一块数据的搬运仍可需要 CPU 多次参与",
+      "C": "响应中断必须马上保存整个当前进程 PCB",
+      "D": "准备数据时设备和 CPU 不能并行"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "中断替代了忙等，设备准备时 CPU 可另做工作。数据搬运仍由驱动在 CPU 上执行。保存中断现场也不等于保存整个 PCB 或发生进程切换。",
+    "source": {
+      "basis": "模拟卷 7 · 第 32 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/7/#32",
+      "references": [
+        {
+          "ref": "sim-7/32",
+          "label": "模拟卷 7 · 第 32 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/7/#32"
+        }
+      ]
+    }
+  },
+  {
+    "id": "os-sim-8-32",
+    "number": 43,
+    "conceptId": "io-control",
+    "group": "模拟卷",
+    "type": "single",
+    "stem": "判断有关通道的说法。I 通道只是软件；II 通道程序可置于主存供通道取用；III 应用给出的设备名必为物理设备地址；IV 通道报告的中断由操作系统 I/O 子系统处理。哪些错误？",
+    "options": {
+      "A": "I、III",
+      "B": "I、IV",
+      "C": "II、III、IV",
+      "D": "II、IV"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "通道是可执行相应 I/O 序列的硬件，可取主存中的通道命令。应用通常通过逻辑设备名或描述符请求操作，并不直接指定设备物理地址。",
+    "source": {
+      "basis": "模拟卷 8 · 第 32 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/8/#32",
+      "references": [
+        {
+          "ref": "sim-8/32",
+          "label": "模拟卷 8 · 第 32 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/8/#32"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,441 @@
+{
+  "title": "计算机系统概述",
+  "subtitle": "顺着一次文件读取，理解用户程序、内核与硬件之间的边界。",
+  "sections": [
+    {
+      "id": "os-role",
+      "title": "1.1 操作系统的职责与特征",
+      "summary": "从下载、听歌和打印同时进行，理解资源管理的四个方面。",
+      "keyTakeaway": "并发关注同一时间段内的交错推进，并行关注同一时刻真正同时执行。进程间共享需要权限、互斥和调度。",
+      "pitfall": "单核 CPU 同一时刻只执行一个指令流，CPU 与独立控制的设备仍可同时工作。共享资源也可能只允许轮流访问。",
+      "example": "t=2 时打印机也在运行。下载和播放器在单核上并发，CPU、声卡和打印机可以并行。",
+      "bodyHtml": "<h4 id=\"os-role-detail-1\" class=\"lesson-detail\">资源管理与接口</h4>\n<p>进程管理分配 CPU 并维护状态，内存管理分配和保护地址空间，文件管理维护名字与持久数据，设备管理把驱动与控制器组织成统一接口。</p>\n<p>普通程序通过库和系统调用访问系统服务。命令行是一种用户接口，系统调用是程序接口。机制回答怎样实现，策略决定怎样选择。例如保存现场是机制，选谁运行是策略。</p>\n<h4 id=\"os-role-detail-2\" class=\"lesson-detail\">并发、共享、虚拟与异步</h4>\n<p>多个任务交替使用 CPU 构成并发。独立核心可同时执行，CPU 和设备也可重叠工作。文件可被多个进程访问，一台打印机可以按顺序供多个任务使用。</p>\n<p>时间复用让每个进程轮到 CPU，空间与地址空间抽象让应用按私有虚拟地址访问内存。异步表示进程何时推进受调度和事件影响。</p>\n<figure class=\"lesson-figure\" data-os-wide><div class=\"scan-diagram\" role=\"region\" aria-label=\"单核 CPU 和设备可重叠工作\" tabindex=\"0\"><svg viewBox=\"0 0 760 250\" role=\"img\" aria-label=\"单核 CPU 和设备可重叠工作\"><title>单核 CPU 和设备可重叠工作</title><text x=\"5\" y=\"41\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">CPU</text><rect x=\"112\" y=\"12\" width=\"181.714\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"202.857\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">播放器</text><rect x=\"297.714\" y=\"12\" width=\"272.571\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">下载进程</text><rect x=\"574.286\" y=\"12\" width=\"181.714\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"665.143\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">播放器</text><text x=\"5\" y=\"117\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">声卡</text><rect x=\"112\" y=\"88\" width=\"644\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">播放缓冲中的音频</text><text x=\"5\" y=\"193\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">打印机</text><rect x=\"112\" y=\"164\" width=\"644\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"196\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">处理上一份作业</text></svg></div><figcaption>横向表示时间。单核在两个任务间切换，声卡和打印机各自推进。</figcaption></figure>\n<h4 id=\"os-role-example\" class=\"lesson-detail\">跟踪一次前后台资源分配</h4>\n<ol><li>t=0 时播放器提交音频缓冲，声卡启动播放。</li><li>t=1 时调度器让下载进程使用 CPU，声卡仍从缓冲读取数据。</li><li>t=2 时打印机也在运行。下载和播放器在单核上并发，CPU、声卡和打印机可以并行。</li></ol>"
+    },
+    {
+      "id": "os-types",
+      "title": "1.2 批处理、分时与实时系统",
+      "summary": "通过三个工作负载辨认目标、响应约束和外设重叠。",
+      "keyTakeaway": "批处理关注吞吐与资源利用，分时关注交互响应，实时系统关注能否在截止时间内完成。",
+      "pitfall": "实时性的核心是时间上可预测。平均响应快仍可能错过硬实时截止时间。",
+      "example": "多道中 B 于 t=2 接续运行到 t=5，A 于 t=6 完成。CPU 利用率为 5/6≈83.3%。",
+      "bodyHtml": "<h4 id=\"os-types-detail-1\" class=\"lesson-detail\">从单道到多道</h4>\n<p>单道批处理让一道作业完成后再启动下一道，作业等待 I/O 时 CPU 容易空闲。多道批处理把多道作业保留在内存中，一道作业等待 I/O 时可调度另一道。</p>\n<p>连续安排计算和 I/O 可以缩短总时长。CPU 利用率按忙碌时间除以观察区间，吞吐量按区间内完成的作业数计算。</p>\n<h4 id=\"os-types-detail-2\" class=\"lesson-detail\">分时与实时</h4>\n<table class=\"reference-table\"><thead><tr><th scope=\"col\">类别</th><th scope=\"col\">主要目标</th><th scope=\"col\">案例</th></tr></thead><tbody><tr><td>多道批处理</td><td>提高吞吐与利用率</td><td>夜间批量生成报表</td></tr><tr><td>分时</td><td>缩短交互等待，使任务轮流运行</td><td>多人终端编辑代码</td></tr><tr><td>硬实时</td><td>保证关键截止时间</td><td>设备保护控制</td></tr><tr><td>软实时</td><td>偶尔迟到会降低服务质量</td><td>视频解码</td></tr></tbody></table>\n<p>分时系统用时间片和抢占限制一次连续占用。硬实时系统要针对最坏情况证明截止时间可满足，软实时系统可以容忍偶发违约。</p>\n<figure class=\"lesson-figure\" data-os-wide><div class=\"scan-diagram\" role=\"region\" aria-label=\"共用时间轴的单道与多道处理\" tabindex=\"0\"><svg viewBox=\"0 0 760 281\" role=\"img\" aria-label=\"共用时间轴的单道与多道处理\"><title>共用时间轴的单道与多道处理</title><text x=\"13\" y=\"25\" text-anchor=\"start\" font-size=\"13\" fill=\"var(--heading)\">时间 (ms)</text><text x=\"158\" y=\"25\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">0</text><path d=\"M158 35 L158 255\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><text x=\"221\" y=\"25\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">1</text><path d=\"M221 35 L221 255\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><text x=\"284\" y=\"25\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">2</text><path d=\"M284 35 L284 255\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><text x=\"347\" y=\"25\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">3</text><path d=\"M347 35 L347 255\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><text x=\"410\" y=\"25\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">4</text><path d=\"M410 35 L410 255\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><text x=\"473\" y=\"25\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">5</text><path d=\"M473 35 L473 255\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><text x=\"536\" y=\"25\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">6</text><path d=\"M536 35 L536 255\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><text x=\"599\" y=\"25\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">7</text><path d=\"M599 35 L599 255\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><text x=\"662\" y=\"25\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">8</text><path d=\"M662 35 L662 255\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><text x=\"725\" y=\"25\" text-anchor=\"middle\" font-size=\"13\" fill=\"var(--heading)\">9</text><path d=\"M725 35 L725 255\" fill=\"none\" stroke=\"var(--line)\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><text x=\"13\" y=\"69\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\">单道 CPU</text><text x=\"13\" y=\"116\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--heading)\">单道磁盘</text><text x=\"13\" y=\"179\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--heading)\" font-weight=\"700\">多道 CPU</text><text x=\"13\" y=\"226\" text-anchor=\"start\" font-size=\"15\" fill=\"var(--heading)\">多道磁盘</text><rect x=\"158\" y=\"46\" width=\"126\" height=\"36\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"221\" y=\"69\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">A 计算</text><rect x=\"284\" y=\"46\" width=\"252\" height=\"36\" rx=\"7\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><text x=\"410\" y=\"69\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">CPU 空闲</text><rect x=\"536\" y=\"46\" width=\"189\" height=\"36\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"630.5\" y=\"69\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">B 计算</text><rect x=\"284\" y=\"93\" width=\"252\" height=\"36\" rx=\"7\" fill=\"var(--warning-soft)\" stroke=\"var(--control-line)\"/><text x=\"410\" y=\"116\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">A 读盘</text><rect x=\"158\" y=\"156\" width=\"126\" height=\"36\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"221\" y=\"179\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">A 计算</text><rect x=\"284\" y=\"156\" width=\"189\" height=\"36\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--control-line)\"/><text x=\"378.5\" y=\"179\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">B 计算</text><rect x=\"473\" y=\"156\" width=\"63\" height=\"36\" rx=\"7\" fill=\"var(--surface-subtle)\" stroke=\"var(--control-line)\"/><text x=\"504.5\" y=\"179\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">空闲</text><rect x=\"284\" y=\"203\" width=\"252\" height=\"36\" rx=\"7\" fill=\"var(--warning-soft)\" stroke=\"var(--control-line)\"/><text x=\"410\" y=\"226\" text-anchor=\"middle\" font-size=\"15\" fill=\"var(--heading)\">A 读盘</text></svg></div><figcaption>单道 t=9 完成，多道 t=6 完成。两种方式的 A 都计算 2 ms。多道方式中，B 在 t=2–5 使用 CPU，同时 A 的磁盘 I/O 仍在进行。</figcaption></figure>\n<h4 id=\"os-types-example\" class=\"lesson-detail\">手算两种处理方式的 CPU 利用率</h4>\n<ol><li>作业 A 先计算 2 ms 再 I/O 4 ms，作业 B 只计算 3 ms。忽略调度开销。</li><li>单道按 A、B 顺序运行，总时间 2+4+3=9 ms，CPU 利用率 5/9≈55.6%。</li><li>多道中 B 于 t=2 接续运行到 t=5，A 于 t=6 完成。CPU 利用率为 5/6≈83.3%。</li></ol>"
+    },
+    {
+      "id": "os-entry",
+      "title": "1.3 用户态、内核态与系统调用",
+      "summary": "以缓存读取、缺页、键盘输入三个入口区分触发者和返回位置。",
+      "keyTakeaway": "系统调用通过同步陷入进入内核。外设中断与当前指令无直接因果关系。缺页是当前访存指令引起的同步异常。",
+      "pitfall": "一次陷入必然有特权级切换的前提是从用户态进入内核态。发生中断或系统调用时，当前进程也可能继续运行。",
+      "example": "读进程再次被选中以后才继续读路径。完成中断不保证该进程立刻运行。",
+      "bodyHtml": "<h4 id=\"os-entry-detail-1\" class=\"lesson-detail\">三种进入内核的路径</h4>\n<table class=\"reference-table\"><thead><tr><th scope=\"col\">事件</th><th scope=\"col\">触发源</th><th scope=\"col\">典型后续</th></tr></thead><tbody><tr><td>系统调用</td><td>用户指令主动请求服务</td><td>处理后回到调用点之后</td></tr><tr><td>可恢复缺页</td><td>当前访存遇到不存在页</td><td>补齐映射后重试该指令</td></tr><tr><td>外设中断</td><td>设备通知 CPU</td><td>返回被中断的程序，或由调度器切换</td></tr></tbody></table>\n<p>硬件按体系结构保存返回现场并跳转至对应入口，内核按入口类型处理。内核态才能执行特权操作，例如修改页表相关控制寄存器。</p>\n<h4 id=\"os-entry-detail-2\" class=\"lesson-detail\">read 的参数与返回路径</h4>\n<p>应用把文件描述符、缓冲区指针和长度交给库，库发出系统调用。内核查描述符和权限，校验用户缓冲区，再从页缓存或设备取数据。</p>\n<p>有数据时复制并返回读到的字节数。缓存缺失且调用采用阻塞方式时，内核可以让调用者等待设备，设备完成后该进程重新进入就绪队列。</p>\n<figure class=\"lesson-figure\" data-os-compact><div class=\"scan-diagram\" role=\"region\" aria-label=\"三条常见内核入口\" tabindex=\"0\"><svg viewBox=\"0 0 760 250\" role=\"img\" aria-label=\"三条常见内核入口\"><title>三条常见内核入口</title><text x=\"5\" y=\"41\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">主动请求</text><rect x=\"112\" y=\"12\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"183.875\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">read 调用</text><path d=\"M258.75 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"278.75\" y=\"12\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"350.625\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">陷入入口</text><path d=\"M425.5 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"445.5\" y=\"12\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"517.375\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">校验与读取</text><path d=\"M592.25 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"612.25\" y=\"12\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"684.125\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">返回字节数</text><text x=\"5\" y=\"117\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">当前指令</text><rect x=\"112\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"183.875\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">访问缺页</text><path d=\"M258.75 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"278.75\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"350.625\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">缺页异常</text><path d=\"M425.5 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"445.5\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"517.375\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">调页与更新映射</text><path d=\"M592.25 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"612.25\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"684.125\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">重试此指令</text><text x=\"5\" y=\"193\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">外部事件</text><rect x=\"112\" y=\"164\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"183.875\" y=\"196\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">键盘输入</text><path d=\"M258.75 192h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"278.75\" y=\"164\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"350.625\" y=\"196\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">设备中断</text><path d=\"M425.5 192h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"445.5\" y=\"164\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"517.375\" y=\"196\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">驱动读取数据</text><path d=\"M592.25 192h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"612.25\" y=\"164\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"684.125\" y=\"196\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">恢复或调度</text></svg></div><div class=\"os-figure-mobile\"><div class=\"os-figure-lane\"><strong>主动请求</strong><ol><li>read 调用</li><li>陷入入口</li><li>校验与读取</li><li>返回字节数</li></ol></div><div class=\"os-figure-lane\"><strong>当前指令</strong><ol><li>访问缺页</li><li>缺页异常</li><li>调页与更新映射</li><li>重试此指令</li></ol></div><div class=\"os-figure-lane\"><strong>外部事件</strong><ol><li>键盘输入</li><li>设备中断</li><li>驱动读取数据</li><li>恢复或调度</li></ol></div></div><figcaption>对比触发者、内核处理内容以及处理后的执行位置。</figcaption></figure>\n<h4 id=\"os-entry-example\" class=\"lesson-detail\">区分两次进入内核的原因</h4>\n<ol><li>编辑器执行阻塞 read，系统调用指令让 CPU 进入内核。页缓存尚无数据，进程让出 CPU。</li><li>磁盘传输完成，控制器发出外部中断。驱动记录完成，唤醒读进程使其就绪。</li><li>读进程再次被选中以后才继续读路径。完成中断不保证该进程立刻运行。</li></ol>\n<p>联系阅读　<a href=\"./02.html#process-states\">进程状态</a>、<a href=\"./05.html#io-stack\">I/O 路径</a></p>"
+    },
+    {
+      "id": "os-kernel",
+      "title": "1.4 操作系统结构",
+      "summary": "比较一次文件请求在宏内核和微内核中的交付路径。",
+      "keyTakeaway": "宏内核把多数服务放在内核空间，微内核把部分功能移到用户态服务进程，通常通过 IPC 协作。",
+      "pitfall": "模块化内核仍可在内核态运行驱动。模块边界方便维护，权限边界决定故障隔离能力。",
+      "example": "若驱动作为受保护的用户态服务运行，系统可将故障局限于它所持的权限，并按实现尝试重启服务。",
+      "bodyHtml": "<h4 id=\"os-kernel-detail-1\" class=\"lesson-detail\">分层、模块和内核边界</h4>\n<p>分层结构约束依赖方向。模块化允许功能按接口分开维护，某些模块可动态加载。宏内核常在同一内核地址空间提供文件、内存、网络和设备服务。</p>\n<p>微内核保留基础调度、底层地址空间机制和 IPC 等关键功能，让文件系统、驱动等服务通过消息协作。额外通信可能增加延迟，隔离效果取决于服务权限设计。</p>\n<h4 id=\"os-kernel-detail-2\" class=\"lesson-detail\">机制、策略与外核</h4>\n<p>把系统策略与机制分离后，可以替换分配规则而复用底层操作。外核强调安全地复用物理资源，把更多抽象交给应用侧的库操作系统。</p>\n<p>比较结构时，写清服务位于哪个保护域、跨域怎样通信、故障影响哪些服务。</p>\n<figure class=\"lesson-figure\" data-os-compact><div class=\"scan-diagram\" role=\"region\" aria-label=\"两种文件服务路径\" tabindex=\"0\"><svg viewBox=\"0 0 760 174\" role=\"img\" aria-label=\"两种文件服务路径\"><title>两种文件服务路径</title><text x=\"5\" y=\"41\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">宏内核</text><rect x=\"112\" y=\"12\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"183.875\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">应用</text><path d=\"M258.75 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"278.75\" y=\"12\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"350.625\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">系统调用</text><path d=\"M425.5 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"445.5\" y=\"12\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"517.375\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">内核文件系统</text><path d=\"M592.25 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"612.25\" y=\"12\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"684.125\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">内核驱动</text><text x=\"5\" y=\"117\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">微内核</text><rect x=\"112\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"183.875\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">应用</text><path d=\"M258.75 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"278.75\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"350.625\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">微内核 IPC</text><path d=\"M425.5 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"445.5\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"517.375\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">文件服务器</text><path d=\"M592.25 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"612.25\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"684.125\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">驱动服务</text></svg></div><div class=\"os-figure-mobile\"><div class=\"os-figure-lane\"><strong>宏内核</strong><ol><li>应用</li><li>系统调用</li><li>内核文件系统</li><li>内核驱动</li></ol></div><div class=\"os-figure-lane\"><strong>微内核</strong><ol><li>应用</li><li>微内核 IPC</li><li>文件服务器</li><li>驱动服务</li></ol></div></div><figcaption>箭头表示请求路径。微内核实现中，服务间的消息由内核机制传递。</figcaption></figure>\n<h4 id=\"os-kernel-example\" class=\"lesson-detail\">判断一个驱动故障的影响</h4>\n<ol><li>设备驱动接到一条读取请求，随后因内部错误崩溃。</li><li>若驱动在内核保护域内执行，错误可能破坏同一保护域的数据。</li><li>若驱动作为受保护的用户态服务运行，系统可将故障局限于它所持的权限，并按实现尝试重启服务。</li></ol>"
+    },
+    {
+      "id": "os-loading",
+      "title": "1.5 程序的链接、装入与内存映像",
+      "summary": "把磁盘上的程序映射成一个有栈、有权限的进程地址空间。",
+      "keyTakeaway": "链接解析符号和重定位关系，装入建立可执行映射。请求分页可把读取物理页面的工作推迟到首次访问。",
+      "pitfall": "程序文件大小、进程虚拟地址空间大小以及实际驻留物理内存大小是三个不同的度量。",
+      "example": "栈和可写数据各用自己的映射。一个编辑器修改缓冲区时，另一个编辑器的数据保持独立。",
+      "bodyHtml": "<h4 id=\"os-loading-detail-1\" class=\"lesson-detail\">从目标文件到进程</h4>\n<p>编译生成的目标文件包含机器码、符号和重定位信息。链接确定符号引用的目标，静态链接把所需目标代码合入文件，动态链接可在装入或运行时解析共享库符号。</p>\n<p>装入器建立代码与数据映射，提供初始用户栈、参数和环境，设定入口。动态装入按需将某部分代码带入内存，动态链接关注符号何时绑定。</p>\n<h4 id=\"os-loading-detail-2\" class=\"lesson-detail\">进程地址空间与保护</h4>\n<p>代码通常只读可执行，常量通常只读，数据可读写。零初始化区由系统提供清零内存。堆用于动态分配，栈保存调用帧和局部状态。</p>\n<p>映射相同共享库的进程可共享只读物理页，栈、私有可写数据各自隔离。具体地址与增长方向由系统和 ABI 约定。</p>\n<figure class=\"lesson-figure\" data-os-compact><div class=\"scan-diagram\" role=\"region\" aria-label=\"运行时地址空间示意\" tabindex=\"0\"><svg viewBox=\"0 0 760 98\" role=\"img\" aria-label=\"运行时地址空间示意\"><title>运行时地址空间示意</title><text x=\"5\" y=\"41\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">典型分区</text><rect x=\"112\" y=\"12\" width=\"104\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"164\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">代码 R-X</text><rect x=\"220\" y=\"12\" width=\"104\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"272\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">常量 R--</text><rect x=\"328\" y=\"12\" width=\"104\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"380\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">数据 / BSS</text><rect x=\"436\" y=\"12\" width=\"104\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"488\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">堆 R-W</text><rect x=\"544\" y=\"12\" width=\"104\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"596\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">库映射</text><rect x=\"652\" y=\"12\" width=\"104\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"704\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">栈 R-W</text></svg></div><div class=\"os-figure-mobile\"><div class=\"os-figure-lane\"><strong>典型分区</strong><ul><li>代码 R-X</li><li>常量 R--</li><li>数据 / BSS</li><li>堆 R-W</li><li>库映射</li><li>栈 R-W</li></ul></div></div><figcaption>仅表示类别和权限，实际布局由平台决定。</figcaption></figure>\n<h4 id=\"os-loading-example\" class=\"lesson-detail\">解释两个编辑器进程为何都能读取同一段代码</h4>\n<ol><li>启动两次同一个编辑器，装入器为每个进程建立独立虚拟地址空间。</li><li>将两段只读代码映射到相同物理页，节省驻留内存。</li><li>栈和可写数据各用自己的映射。一个编辑器修改缓冲区时，另一个编辑器的数据保持独立。</li></ol>"
+    },
+    {
+      "id": "os-boot",
+      "title": "1.6 系统引导与虚拟机",
+      "summary": "画出从通电到首个用户进程的控制权交接。",
+      "keyTakeaway": "引导链依次建立硬件、内核和用户环境。虚拟机监控器向客体提供可管理的虚拟硬件。",
+      "pitfall": "UEFI 直接从 EFI 系统分区装入程序是一种典型路径，传统 BIOS 常通过启动扇区进入引导器。两者的加载细节分别判断。",
+      "example": "挂载失败会影响首个用户进程启动。可按日志定位为设备发现、文件系统支持或根目录参数的问题。",
+      "bodyHtml": "<h4 id=\"os-boot-detail-1\" class=\"lesson-detail\">引导的交接点</h4>\n<p>复位后 CPU 从规定入口执行固件。固件初始化硬件、选择启动介质，再启动引导程序。引导程序加载内核及必要的初始镜像和参数。</p>\n<p>内核接管后初始化内存、中断、调度和驱动，挂载根文件系统并启动首个用户态进程。</p>\n<h4 id=\"os-boot-detail-2\" class=\"lesson-detail\">虚拟机监控器</h4>\n<p>裸机型监控器直接位于硬件之上，宿主型监控器利用已有宿主系统。在两种架构中，客体系统获得虚拟 CPU、虚拟内存和虚拟设备。</p>\n<p>虚拟 CPU 被映射到物理核上的执行机会，客体存储可由宿主文件或块设备支持。客体的设备访问可由模拟、半虚拟化或直通实现。</p>\n<figure class=\"lesson-figure\" data-os-compact><div class=\"scan-diagram\" role=\"region\" aria-label=\"从固件到用户程序\" tabindex=\"0\"><svg viewBox=\"0 0 760 174\" role=\"img\" aria-label=\"从固件到用户程序\"><title>从固件到用户程序</title><text x=\"5\" y=\"41\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">引导</text><rect x=\"112\" y=\"12\" width=\"110.4\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"167.2\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">复位</text><path d=\"M225.4 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"245.4\" y=\"12\" width=\"110.4\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"300.6\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">固件</text><path d=\"M358.8 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"378.8\" y=\"12\" width=\"110.4\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"434\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">引导器</text><path d=\"M492.2 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"512.2\" y=\"12\" width=\"110.4\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"567.4\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">内核初始化</text><path d=\"M625.6 40h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"645.6\" y=\"12\" width=\"110.4\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"700.8\" y=\"44\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">首个用户进程</text><text x=\"5\" y=\"117\" fill=\"var(--heading)\" font-size=\"15\" font-weight=\"700\">虚拟环境</text><rect x=\"112\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"183.875\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">物理硬件</text><path d=\"M258.75 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"278.75\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"350.625\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">虚拟机监控器</text><path d=\"M425.5 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"445.5\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--accent-soft)\" stroke=\"var(--accent-line)\"/><text x=\"517.375\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">客体内核</text><path d=\"M592.25 116h16m-5-5 5 5-5 5\" stroke=\"var(--accent)\" fill=\"none\"/><rect x=\"612.25\" y=\"88\" width=\"143.75\" height=\"56\" rx=\"7\" fill=\"var(--surface)\" stroke=\"var(--accent-line)\"/><text x=\"684.125\" y=\"120\" text-anchor=\"middle\" fill=\"var(--heading)\" font-size=\"14\">客体应用</text></svg></div><div class=\"os-figure-mobile\"><div class=\"os-figure-lane\"><strong>引导</strong><ol><li>复位</li><li>固件</li><li>引导器</li><li>内核初始化</li><li>首个用户进程</li></ol></div><div class=\"os-figure-lane\"><strong>虚拟环境</strong><ol><li>物理硬件</li><li>虚拟机监控器</li><li>客体内核</li><li>客体应用</li></ol></div></div><figcaption>上排是控制权交接，下排是虚拟执行环境的依赖方向。</figcaption></figure>\n<h4 id=\"os-boot-example\" class=\"lesson-detail\">定位一次找不到根文件系统的启动故障</h4>\n<ol><li>如果已输出内核日志，引导程序已经把控制权交给内核。</li><li>内核仍需让存储设备可用，并用正确的根设备和文件系统参数挂载根目录。</li><li>挂载失败会影响首个用户进程启动。可按日志定位为设备发现、文件系统支持或根目录参数的问题。</li></ol>"
+    }
+  ],
+  "mindmap": [
+    {
+      "label": "1.1 操作系统的职责与特征",
+      "target": "os-role",
+      "children": [
+        {
+          "label": "资源管理与接口",
+          "lessonAnchor": "os-role-detail-1",
+          "children": [
+            {
+              "label": "处理机管理｜调度、切换与同步",
+              "lessonAnchor": "os-role-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "内存管理｜分配、映射、保护、回收",
+              "lessonAnchor": "os-role-detail-1"
+            },
+            {
+              "label": "文件和设备管理｜文件名、设备名与权限",
+              "lessonAnchor": "os-role-detail-1"
+            },
+            {
+              "label": "机制与策略｜上下文切换与选择就绪进程",
+              "lessonAnchor": "os-role-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "并发、共享、虚拟与异步",
+          "lessonAnchor": "os-role-detail-2",
+          "children": [
+            {
+              "label": "并行判断｜定位同时执行的硬件资源",
+              "lessonAnchor": "os-role-detail-2"
+            },
+            {
+              "label": "互斥共享｜锁保护临界资源",
+              "lessonAnchor": "os-role-detail-2"
+            },
+            {
+              "label": "虚拟化｜CPU 时间复用、虚拟地址空间",
+              "lessonAnchor": "os-role-detail-2"
+            },
+            {
+              "label": "异步｜进度取决于调度与外部事件",
+              "lessonAnchor": "os-role-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "跟踪一次前后台资源分配",
+          "lessonAnchor": "os-role-example",
+          "children": [
+            {
+              "label": "t=0 启动播放｜播放器提交音频缓冲，声卡开始输出",
+              "lessonAnchor": "os-role-example"
+            },
+            {
+              "label": "t=1 切换下载｜调度器让下载占用 CPU，声卡仍从缓冲读数据",
+              "lessonAnchor": "os-role-example"
+            },
+            {
+              "label": "t=2 并发与并行｜下载与播放器在单核并发，CPU、声卡与打印机并行",
+              "lessonAnchor": "os-role-example"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "1.2 批处理、分时与实时系统",
+      "target": "os-types",
+      "children": [
+        {
+          "label": "从单道到多道",
+          "lessonAnchor": "os-types-detail-1",
+          "children": [
+            {
+              "label": "单道｜I/O 等待期间没有其它作业占用 CPU",
+              "lessonAnchor": "os-types-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "多道｜保存现场，转交 CPU 给就绪任务",
+              "lessonAnchor": "os-types-detail-1"
+            },
+            {
+              "label": "CPU 利用率｜CPU 忙碌时间 ÷ 总时间",
+              "lessonAnchor": "os-types-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "分时与实时",
+          "lessonAnchor": "os-types-detail-2",
+          "children": [
+            {
+              "label": "分时｜计时器中断支持时间片回收",
+              "lessonAnchor": "os-types-detail-2"
+            },
+            {
+              "label": "硬实时｜每次关键任务必须赶上限时",
+              "lessonAnchor": "os-types-detail-2"
+            },
+            {
+              "label": "软实时｜允许少量超时，响应质量下降",
+              "lessonAnchor": "os-types-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "手算两种处理方式的 CPU 利用率",
+          "lessonAnchor": "os-types-example",
+          "children": [
+            {
+              "label": "题设条件｜A 计算 2 ms + I/O 4 ms，B 仅计算 3 ms（忽略调度开销）",
+              "lessonAnchor": "os-types-example"
+            },
+            {
+              "label": "单道结果｜A、B 顺序执行共 9 ms，CPU 利用率 5/9 ≈ 55.6%",
+              "lessonAnchor": "os-types-example"
+            },
+            {
+              "label": "多道结果｜B 于 t=2–5 接续运行，A 于 t=6 完成，利用率 5/6 ≈ 83.3%",
+              "lessonAnchor": "os-types-example"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "1.3 用户态、内核态与系统调用",
+      "target": "os-entry",
+      "children": [
+        {
+          "label": "三种进入内核的路径",
+          "lessonAnchor": "os-entry-detail-1",
+          "children": [
+            {
+              "label": "同步陷入｜系统调用号及参数决定内核服务",
+              "lessonAnchor": "os-entry-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "同步异常｜缺页可恢复，非法访问可能终止",
+              "lessonAnchor": "os-entry-detail-1"
+            },
+            {
+              "label": "异步中断｜设备或时钟请求内核服务",
+              "lessonAnchor": "os-entry-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "read 的参数与返回路径",
+          "lessonAnchor": "os-entry-detail-2",
+          "children": [
+            {
+              "label": "入口参数｜文件描述符、用户地址、请求长度",
+              "lessonAnchor": "os-entry-detail-2"
+            },
+            {
+              "label": "命中页缓存｜复制数据、返回实际字节数",
+              "lessonAnchor": "os-entry-detail-2"
+            },
+            {
+              "label": "等待设备｜阻塞，完成中断使进程就绪",
+              "lessonAnchor": "os-entry-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "区分两次进入内核的原因",
+          "lessonAnchor": "os-entry-example",
+          "children": [
+            {
+              "label": "系统调用入核｜阻塞 read 触发陷进，页缓存无数据时让出 CPU",
+              "lessonAnchor": "os-entry-example"
+            },
+            {
+              "label": "外部中断唤醒｜磁盘完成发中断，驱动记录状态并唤醒进程至就绪",
+              "lessonAnchor": "os-entry-example"
+            },
+            {
+              "label": "再次调度恢复｜进程被重新选中才继续执行，中断不保证立刻运行",
+              "lessonAnchor": "os-entry-example"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "1.4 操作系统结构",
+      "target": "os-kernel",
+      "children": [
+        {
+          "label": "分层、模块和内核边界",
+          "lessonAnchor": "os-kernel-detail-1",
+          "children": [
+            {
+              "label": "分层｜上层依赖下层接口",
+              "lessonAnchor": "os-kernel-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "模块化｜接口隔离，模块可以同处内核态",
+              "lessonAnchor": "os-kernel-detail-1"
+            },
+            {
+              "label": "微内核｜小型特权核心加用户态服务",
+              "lessonAnchor": "os-kernel-detail-1"
+            },
+            {
+              "label": "开销来源｜IPC、调度与地址空间切换",
+              "lessonAnchor": "os-kernel-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "机制、策略与外核",
+          "lessonAnchor": "os-kernel-detail-2",
+          "children": [
+            {
+              "label": "机制｜受保护传送消息、管理地址映射",
+              "lessonAnchor": "os-kernel-detail-2"
+            },
+            {
+              "label": "策略｜文件缓存或资源调度规则",
+              "lessonAnchor": "os-kernel-detail-2"
+            },
+            {
+              "label": "外核｜保护与复用物理资源，库提供抽象",
+              "lessonAnchor": "os-kernel-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "判断一个驱动故障的影响",
+          "lessonAnchor": "os-kernel-example",
+          "children": [
+            {
+              "label": "故障场景｜设备驱动处理读请求时因内部错误崩溃",
+              "lessonAnchor": "os-kernel-example"
+            },
+            {
+              "label": "宏内核影响｜驱动位于内核保护域，越界或错误可能破坏内核数据",
+              "lessonAnchor": "os-kernel-example"
+            },
+            {
+              "label": "微内核隔离｜驱动运行在用户态，故障局限于其权限且可尝试重启",
+              "lessonAnchor": "os-kernel-example"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "1.5 程序的链接、装入与内存映像",
+      "target": "os-loading",
+      "children": [
+        {
+          "label": "从目标文件到进程",
+          "lessonAnchor": "os-loading-detail-1",
+          "children": [
+            {
+              "label": "静态链接｜构建时解析并合入所需代码",
+              "lessonAnchor": "os-loading-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "动态链接｜共享库符号在装入或运行时绑定",
+              "lessonAnchor": "os-loading-detail-1"
+            },
+            {
+              "label": "装入｜建立映射与栈，设置程序入口",
+              "lessonAnchor": "os-loading-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "进程地址空间与保护",
+          "lessonAnchor": "os-loading-detail-2",
+          "children": [
+            {
+              "label": "代码与常量｜可共享物理页",
+              "lessonAnchor": "os-loading-detail-2"
+            },
+            {
+              "label": "堆和栈｜用途与常见边界",
+              "lessonAnchor": "os-loading-detail-2"
+            },
+            {
+              "label": "零初始化数据｜可执行文件无需保存成片零字节",
+              "lessonAnchor": "os-loading-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "解释两个编辑器进程为何都能读取同一段代码",
+          "lessonAnchor": "os-loading-example",
+          "children": [
+            {
+              "label": "独立地址空间｜两次启动编辑器，装入器各建独立虚拟地址空间",
+              "lessonAnchor": "os-loading-example"
+            },
+            {
+              "label": "共享只读代码｜两进程代码段映射到相同物理页，节省驻留内存",
+              "lessonAnchor": "os-loading-example"
+            },
+            {
+              "label": "私有可写数据｜栈与数据段各自映射，修改缓冲区互不影响",
+              "lessonAnchor": "os-loading-example"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "1.6 系统引导与虚拟机",
+      "target": "os-boot",
+      "children": [
+        {
+          "label": "引导的交接点",
+          "lessonAnchor": "os-boot-detail-1",
+          "children": [
+            {
+              "label": "固件｜初始化硬件、选择启动目标",
+              "lessonAnchor": "os-boot-detail-1",
+              "highlight": true
+            },
+            {
+              "label": "引导器｜加载内核与参数、转交控制权",
+              "lessonAnchor": "os-boot-detail-1"
+            },
+            {
+              "label": "内核｜建立内存、中断、调度与根文件系统",
+              "lessonAnchor": "os-boot-detail-1"
+            }
+          ]
+        },
+        {
+          "label": "虚拟机监控器",
+          "lessonAnchor": "os-boot-detail-2",
+          "children": [
+            {
+              "label": "资源映射｜虚拟 CPU 到物理执行时间",
+              "lessonAnchor": "os-boot-detail-2"
+            },
+            {
+              "label": "虚拟设备｜客体驱动面向虚拟接口",
+              "lessonAnchor": "os-boot-detail-2"
+            },
+            {
+              "label": "可见边界｜客体与宿主各有执行环境",
+              "lessonAnchor": "os-boot-detail-2"
+            }
+          ]
+        },
+        {
+          "label": "定位一次找不到根文件系统的启动故障",
+          "lessonAnchor": "os-boot-example",
+          "children": [
+            {
+              "label": "判断阶段｜已输出内核日志，说明引导程序已完成内核交接",
+              "lessonAnchor": "os-boot-example"
+            },
+            {
+              "label": "挂载前提｜内核需驱动存储设备，并用正确根设备与文件系统参数挂载",
+              "lessonAnchor": "os-boot-example"
+            },
+            {
+              "label": "故障定位｜挂载失败阻塞首个用户进程，按日志排查设备、驱动或参数",
+              "lessonAnchor": "os-boot-example"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "visuals": []
+}
