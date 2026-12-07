@@ -24,8 +24,18 @@
 
  // Register PWA Service Worker for automatic offline caching
  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', () => {
-   navigator.serviceWorker.register(rootPrefix + 'sw.js').catch(() => {});
+  window.addEventListener('load', async () => {
+   const worker = navigator.serviceWorker;
+   const firstChapterVisit = pageType === 'chapter' && !worker.controller;
+   try {
+    await worker.register(rootPrefix + 'sw.js');
+    if (!firstChapterVisit) return;
+    const registration = await worker.ready;
+    // The first chapter and its assets loaded before the worker could intercept them.
+    const assets = $$('script[src], link[rel="stylesheet"], link[rel="preload"][as="image"]')
+     .map(node => node.src || node.href);
+    registration.active?.postMessage({type:'cache-first-chapter',assets});
+   } catch {}
   });
  }
 
@@ -438,18 +448,23 @@
  document.addEventListener('study:code-blocks', event=>enhanceCodeBlocks(event.target));
 
  function jumpConcept(id) {
-  if(!sectionIds.has(id))return;
+  const target=document.getElementById(id);
+  const section=target?.closest('.lesson-card');
+  if(!sectionIds.has(section?.id))return;
   switchView('learn',false);
+  if(section.hidden) {
+   $('#lesson-search').value='';
+   lessonQuery='';
+   $('[data-lesson-filter="all"]').click();
+  }
   history.replaceState(null,'','#'+id);
   readingTracking=false;
   requestAnimationFrame(()=>{
-   const target=document.getElementById(id);
-   if(!target)return;
    target.scrollIntoView({behavior:'instant',block:'start'});
-   const heading=$('h3',target);
+   const heading=target===section?$('h3',section):target;
    heading.tabIndex=-1;
    heading.focus({preventScroll:true});
-   store.update(record=>{record.reading.lastConcept=id;record.reading.scrollY=window.scrollY;});
+   store.update(record=>{record.reading.lastConcept=section.id;record.reading.scrollY=window.scrollY;});
    requestAnimationFrame(()=>{readingTracking=true;});
   });
  }
@@ -522,6 +537,8 @@
 
    const body = el('div', 'lesson-body');
    body.innerHTML = section.bodyHtml;
+   card.dataset.searchText += ' ' + $$('.organization-worked-example', body)
+    .map(heading => heading.textContent.toLowerCase()).join(' ');
    $$('table', body).forEach(table => {
     const wrap = el('div', 'table-wrap');
     if (table.classList.contains('reference-table')) {
@@ -666,7 +683,7 @@
    const label = el(isRoot ? 'span' : 'a', 'map-label');
    populateMapLabel(label, node.label, isRoot);
    const face = el('div', isRoot ? 'map-node map-root' : (node.highlight ? 'map-node is-focus' : 'map-node'));
-   if (!isRoot) { label.href = '#' + target; label.dataset.concept = target; }
+   if (!isRoot) { label.dataset.concept = node.lessonAnchor || target; label.href = '#' + label.dataset.concept; }
    face.append(label); item.append(face);
    if (!node.children?.length) return item;
    const children = el('ul', 'map-children');
@@ -897,7 +914,7 @@
   updateProgress();
   let hash=location.hash.slice(1);
   try{hash=decodeURIComponent(hash);}catch{hash='';}
-  if(sectionIds.has(hash))jumpConcept(hash);
+  if(document.getElementById(hash)?.closest('.lesson-card'))jumpConcept(hash);
   else{
    switchView(hash,false);
    if(view==='learn'&&hash!=='map'&&hash!=='visual')restoreReadingPosition({...state.reading});

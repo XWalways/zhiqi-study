@@ -22,6 +22,17 @@ self.addEventListener('activate', event => {
   );
 });
 
+self.addEventListener('message', event => {
+  if (event.data?.type !== 'cache-first-chapter' || !event.source?.url) return;
+  const scope = self.registration.scope;
+  const urls = [event.source.url, ...(Array.isArray(event.data.assets) ? event.data.assets : [])]
+    .filter(url => typeof url === 'string' && url.startsWith(scope))
+    .map(url => url.split('#')[0]);
+  event.waitUntil(caches.open(CACHE_NAME).then(cache =>
+    Promise.allSettled([...new Set(urls)].map(url => cache.add(url)))
+  ));
+});
+
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;

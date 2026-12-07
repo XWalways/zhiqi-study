@@ -36,6 +36,33 @@ test('dist contains multi-discipline structure, PWA files, and zero duplicate of
   assert.equal(allFiles.some(f => f.includes('-离线学习.html')), false, 'No duplicate offline HTML should exist');
 });
 
+test('the service worker caches a chapter opened before it gained control', async () => {
+  const scope = 'https://example.test/study/';
+  const chapter = scope + 'computer/organization/01.html';
+  const assets = ['assets/app.js', 'assets/quiz.js', 'assets/styles.css']
+    .map(path => scope + path + '?v=organization-test');
+  const handlers = new Map();
+  const cached = [];
+  vm.runInNewContext(fs.readFileSync(path.join(dist, 'sw.js'), 'utf8'), {
+    self: {
+      registration: { scope },
+      addEventListener(type, handler) { handlers.set(type, handler); },
+    },
+    caches: {
+      async open() { return { async add(url) { cached.push(url); } }; },
+    },
+  });
+  let caching;
+  handlers.get('message')({
+    source: { url: chapter + '#worked-amdahl' },
+    data: { type: 'cache-first-chapter', assets: [...assets, assets[0], 'https://other.test/image.svg'] },
+    waitUntil(promise) { caching = promise; },
+  });
+  assert.ok(caching);
+  await caching;
+  assert.deepEqual(cached, [chapter, ...assets]);
+});
+
 test('all 31 migrated chapters exist in economy/finance/insurance with 41 visuals and valid legacy redirects', () => {
   const expectedCounts = { economy: 17, finance: 8, insurance: 6 };
   let totalVisuals = 0;

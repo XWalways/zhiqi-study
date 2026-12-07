@@ -395,7 +395,7 @@
         Object.entries(q.optionExplanations).forEach(([key, text]) => reasons.append(el('li', '', `${key}　${text}`))); feedback.append(reasons);
       }
       renderBasis(feedback, q);
-      const links = el('div', 'quiz-actions'); const jump = button('回看对应知识点', 'concept'); jump.dataset.concept = q.conceptId;
+      const links = el('div', 'quiz-actions'); const jump = button('回看对应知识点', 'concept'); jump.dataset.concept = q.lessonAnchor || q.conceptId;
       links.append(jump); feedback.append(links); card.append(feedback);
     }
     function handleClick(event) {
@@ -421,7 +421,7 @@
         else { update((draft) => { recordAttempt(draft, q, selected); delete draft.drafts[q.id]; }); statusText = grade(q, selected) ? '答案已保存，回答正确。' : '答案已保存，已加入错题本。'; }
       } else if (action === 'finish-test') { update((draft) => submitTest(draft, questions)); statusText = '测试已交卷，答题记录已保存。'; }
       else if (action === 'restart-test') { update((draft) => { Object.assign(draft.test, { drafts: {}, caseDrafts: {}, submitted: false }); }); currentId = testQuestions[0]?.id; statusText = '新一轮测试已开始，历史答题记录保留。'; }
-      else if (action === 'concept') { if (typeof onConceptJump === 'function') onConceptJump(target.dataset.concept); return; }
+      else if (action === 'concept') { event.stopPropagation(); onConceptJump?.(target.dataset.concept); return; }
       render();
       if (action === 'discussion') root.querySelector('[data-action="discussion"]')?.focus();
     }
@@ -599,6 +599,12 @@
           feedback.append(reasons);
         }
         renderBasis(feedback, q);
+        if (q.lessonAnchor) {
+          const jump = el('a', 'text-button', '回看对应讲解');
+          jump.href = '#' + q.lessonAnchor;
+          jump.dataset.concept = q.lessonAnchor;
+          feedback.append(jump);
+        }
         card.append(feedback);
       }
 

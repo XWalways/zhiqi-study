@@ -88,9 +88,9 @@
           </svg>`,
         ],
         [
-          '② 左移规格化',
+          '② 转成 1.x 的规格化形式',
           [['符号', 'S = 1'], ['有效尾数', '1.10101₂'], ['真实阶 e', 'e = +3']],
-          '小数点向左移 3 位写成 1.10101₂ × 2³；规格化正常数的前导 1. 隐含，不占 F 的 23 位。',
+          '尾数除以 2³，二进制点向左移 3 位，同时把指数加 3，得到 1.10101₂ × 2³。规格化数的前导 1 不占 F 的 23 位。',
           `<svg viewBox="0 0 680 132" role="img" aria-label="二进制规格化移位与隐含首位1">
             <rect x="20" y="22" width="280" height="82" rx="8" fill="var(--surface)" stroke="var(--line)"/>
             <text x="160" y="50" text-anchor="middle" fill="var(--muted)" font-size="13">移位前</text>
@@ -331,13 +331,13 @@
             <rect x="416" y="28" width="234" height="52" rx="7" fill="var(--surface)" stroke="var(--accent-line)" stroke-width="1.6"/>
             <text x="533" y="50" text-anchor="middle" fill="var(--heading)" font-size="13.5" font-weight="700">页内偏移（位 11…0）= ABCH</text>
             <text x="533" y="70" text-anchor="middle" fill="var(--muted)" font-size="12">4 KiB 页内原样保留直通物理地址低 12 位</text>
-            <text x="340" y="112" text-anchor="middle" fill="var(--text)" font-size="13">若物理 Cache 组索引全部落在低 12 位内（VIPT），还可在查 TLB 的同时并行索引 Cache 组</text>
+            <text x="340" y="112" text-anchor="middle" fill="var(--text)" font-size="13">VIPT 用页内位并行选组；取得物理页框号后再比对物理标记</text>
           </svg>`,
         ],
         [
           '② TLB 快表命中',
           [['匹配快表项', 'VPN=12345H, V=1'], ['输出页框号', 'PFN = 345H'], ['合成物理地址', '345ABCH → 查 Cache']],
-          'TLB 命中无需为地址转换访问主存页表，当拍拼接 PFN|ABCH = 345ABCH 并核验权限，直接访问物理 Cache。',
+          'TLB 命中提供页框号与权限。权限通过后，将页框号左移 12 位再拼接 ABCH 得到 345ABCH。此次翻译无需遍历页表。',
           `<svg viewBox="0 0 680 136" role="img" aria-label="TLB命中快速合成物理地址">
             <rect x="18" y="34" width="136" height="66" rx="7" fill="var(--surface)" stroke="var(--accent)"/>
             <text x="86" y="62" text-anchor="middle" fill="var(--heading)" font-size="13" font-weight="700">VA 12345ABCH</text>
@@ -349,7 +349,7 @@
             <path d="M348 67h22m-5-5 5 5-5 5" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
             <rect x="374" y="34" width="142" height="66" rx="7" fill="var(--accent-soft)" stroke="var(--accent)"/>
             <text x="445" y="60" text-anchor="middle" fill="var(--heading)" font-size="13" font-weight="700">PA = 345ABCH</text>
-            <text x="445" y="82" text-anchor="middle" fill="var(--accent)" font-size="12">PFN 345H + ABCH</text>
+            <text x="445" y="82" text-anchor="middle" fill="var(--accent)" font-size="12">345000H + ABCH</text>
             <path d="M520 67h22m-5-5 5 5-5 5" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
             <rect x="546" y="34" width="116" height="66" rx="7" fill="var(--surface)" stroke="var(--accent-line)"/>
             <text x="604" y="62" text-anchor="middle" fill="var(--heading)" font-size="13" font-weight="700">数据 Cache</text>
@@ -380,8 +380,8 @@
         ],
         [
           '④ 缺页异常（PTE 不驻留）',
-          [['页表项状态', '存在位 P = 0（不在主存）'], ['异常处理', '陷入 OS 内核，DMA 从磁盘调页'], ['异常返回点', '回到原故障指令 PC 重新执行']],
-          'TLB 必未命中且页表 P=0 时触发缺页故障（Fault）：OS 调入页面、更新页表后，返回故障指令本身重执（此时 TLB/页表命中）。',
+          [['页表项状态', '合法页尚未驻留，P = 0'], ['异常处理', '本例从磁盘装入所需页面'], ['异常返回点', '回到原故障指令 PC 重新执行']],
+          '本例 TLB 未命中后查到合法页的存在位 P=0。系统从磁盘装入该页并更新页表，再重试原指令。若未预填 TLB，重试先遍历已有效的页表，再回填 TLB。',
           `<svg viewBox="0 0 680 136" role="img" aria-label="缺页异常陷入内核调页并重执原指令">
             <rect x="18" y="34" width="142" height="66" rx="7" fill="var(--warning-soft)" stroke="var(--mv-c2)" stroke-width="1.7"/>
             <text x="89" y="60" text-anchor="middle" fill="var(--mv-c2)" font-size="13" font-weight="700">1. PTE 存在位=0</text>
@@ -635,12 +635,12 @@
         [
           '① CPU 预处理配置',
           [['传送方向', '外设 → 主存'], ['主存地址 AR', '8000H'], ['剩余字节计数 WC', '4096 B (1024 个 32 位字)']],
-          'CPU 执行几条 I/O 指令向 DMA 控制器写入主存首址、外设址、传送长度和启动命令，随后转去执行其他程序。',
+          'CPU 配置主存首址、设备地址、传送方向和长度，再启动 DMA。搬运期间，CPU 可以继续执行其他指令。',
           `<svg viewBox="0 0 680 138" role="img" aria-label="CPU初始化配置DMA控制器寄存器">
             <rect x="24" y="32" width="168" height="74" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.7"/>
             <text x="108" y="58" text-anchor="middle" fill="var(--accent)" font-size="13.5" font-weight="700">CPU（预处理）</text>
             <text x="108" y="80" text-anchor="middle" fill="var(--heading)" font-size="12">写命令与参数后</text>
-            <text x="108" y="96" text-anchor="middle" fill="var(--muted)" font-size="11.5">继续运行原程序</text>
+            <text x="108" y="96" text-anchor="middle" fill="var(--muted)" font-size="11.5">继续执行其他指令</text>
             <path d="M196 69h38m-5-5 5 5-5 5" fill="none" stroke="var(--accent)" stroke-width="2"/>
             <rect x="238" y="24" width="224" height="90" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.6"/>
             <text x="350" y="48" text-anchor="middle" fill="var(--heading)" font-size="13.5" font-weight="700">DMA 控制器内部寄存器</text>
@@ -654,7 +654,7 @@
         [
           '② 周期挪用写首字',
           [['总线控制权', 'DMA 挪用 1 个存储周期'], ['本次写入范围', 'M[8000H…8003H] (4 B)'], ['更新后寄存器', 'AR = 8004H；WC = 4092 B']],
-          '外设每准备好 4 B，DMA 申请挪用一次总线直接写主存并硬件自动更新 AR 与 WC，全程不打断 CPU 指令流（无需保存现场）。',
+          '外设准备好 4 B 时，DMA 申请总线，获准后写主存并自动更新 AR、WC。该次搬运无需 CPU 保存中断现场，但 CPU 对同一总线的访问可能等待。',
           `<svg viewBox="0 0 680 138" role="img" aria-label="DMA周期挪用写入首字并自增地址递减计数">
             <rect x="20" y="32" width="150" height="74" rx="8" fill="var(--surface)" stroke="var(--accent-line)"/>
             <text x="95" y="60" text-anchor="middle" fill="var(--heading)" font-size="13" font-weight="700">高速外设接口</text>
@@ -672,8 +672,8 @@
         ],
         [
           '③ 写完末字计数归零',
-          [['末次写入范围', 'M[8FFCH…8FFFH]'], ['更新后 AR', '9000H'], ['剩余计数 WC', '0 B（溢出触发结束信号）']],
-          '完成全部 1024 次 4 B 周期挪用后，WC 减至 0，DMA 硬件检测到计数溢出，准备向 CPU 发整块结束中断。',
+          [['末次写入范围', 'M[8FFCH…8FFFH]'], ['更新后 AR', '9000H'], ['剩余计数 WC', '0 B（计数归零）']],
+          '本例 WC 保存的是正向递减的剩余字节数。第 1024 个字写入后，4096 B 全部传完，控制器检测 WC=0 并置完成状态。',
           `<svg viewBox="0 0 680 138" role="img" aria-label="DMA写完第1024个字后计数器归零">
             <rect x="20" y="32" width="150" height="74" rx="8" fill="var(--surface-subtle)" stroke="var(--line)"/>
             <text x="95" y="60" text-anchor="middle" fill="var(--muted)" font-size="13" font-weight="700">外设数据块</text>
@@ -689,12 +689,12 @@
         ],
         [
           '④ 后处理完成中断',
-          [['中断时机', '当前机器指令执行结束边界'], ['中断次数', '整块 4 KiB 仅 1 次中断'], ['驱动收尾', '校验状态并唤醒等待进程']],
-          '注意区分：DMA 周期挪用请求在存取周期末即可响应（优先级高于 CPU 访存）；而整块结束后的「DMA 中断」属于普通外中断，在指令周期末响应。',
+          [['中断时机', '处理器在允许的指令边界受理'], ['中断次数', '本例每块产生 1 次完成中断'], ['驱动收尾', '检查状态并唤醒等待进程']],
+          '数据搬运前的 DMA 请求由总线仲裁器在可授予的边界处理。块传完后的设备中断由 CPU 在允许的指令边界受理，实际顺序取决于屏蔽和优先级。',
           `<svg viewBox="0 0 680 138" role="img" aria-label="DMA整块完成后向CPU发起一次后处理中断">
             <rect x="30" y="32" width="240" height="74" rx="8" fill="var(--surface)" stroke="var(--mv-c2)" stroke-width="1.6"/>
             <text x="150" y="58" text-anchor="middle" fill="var(--mv-c2)" font-size="13.5" font-weight="700">DMA 控制器释放总线</text>
-            <text x="150" y="82" text-anchor="middle" fill="var(--text)" font-size="12">发出唯一 1 次「块传送结束中断」</text>
+            <text x="150" y="82" text-anchor="middle" fill="var(--text)" font-size="12">本例发出一次块传送结束中断</text>
             <path d="M276 69h96m-6-5 6 5-6 5" fill="none" stroke="var(--mv-c2)" stroke-width="2"/>
             <text x="324" y="56" text-anchor="middle" fill="var(--mv-c2)" font-size="12" font-weight="660">指令边界响应</text>
             <rect x="378" y="32" width="272" height="74" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.7"/>

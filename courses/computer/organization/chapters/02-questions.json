@@ -1014,5 +1014,189 @@
     ],
     "explanationSupplement": "12.1=1.100000110011…₂×2³。S=0、E=130，截断对应 41419999H。被丢位超过半个 ULP，向上选 4141999AH。",
     "number": 43
+  },
+  {
+    "id": "co-supp-float-spacing",
+    "conceptId": "floating-format",
+    "group": "2.4 浮点数的表示",
+    "stem": "按最近偶数舍入到单精度，2²⁴+3 和 2²⁴+5 分别得到什么？",
+    "explanationSupplement": "此处相邻值间距是 2。2²⁴+3 夹在 +2 与 +4 之间，2²⁴+5 夹在 +4 与 +6 之间，两次都选保留末位为 0 的 +4。统一向上或向下都忽略了最低保留位。",
+    "lessonAnchor": "worked-float-spacing",
+    "type": "single",
+    "options": {
+      "A": "2²⁴+2、2²⁴+4",
+      "B": "2²⁴+4、2²⁴+6",
+      "C": "都得到 2²⁴+4",
+      "D": "精确得到原输入"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 44
+  },
+  {
+    "id": "co-supp-integer-promotion",
+    "conceptId": "c-conversions",
+    "group": "2.5 C语言中的数据类型及转换",
+    "stem": "机器的 int 为 32 位、short 为 16 位。令 short x=−2，unsigned int y=2。表达式 x+y 的类型与值是什么？",
+    "explanationSupplement": "x 先提升为 int，随后因 y 为同等级的无符号类型而转成 2³²−2。运算按模 2³²，和为 0，类型是 unsigned int。A 忽略共同类型，B 把模运算遗漏了。",
+    "lessonAnchor": "worked-integer-promotion",
+    "type": "single",
+    "options": {
+      "A": "int，0",
+      "B": "unsigned int，2³²",
+      "C": "int，−4",
+      "D": "unsigned int，0"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 45
+  },
+  {
+    "id": "co-supp-radix-carry",
+    "conceptId": "radix-conversion",
+    "group": "2.2 进位计数制及其数据之间的相互转换",
+    "stem": "五进制加法 (243)₅+(134)₅ 的结果是什么？",
+    "explanationSupplement": "个位 3+4=7，写 2 进 1；十位 4+3+1=8，写 3 进 1；百位 2+1+1=4。B 漏了个位进位，D 含五进制不能使用的数码。",
+    "type": "single",
+    "options": {
+      "A": "(432)₅",
+      "B": "(422)₅",
+      "C": "(332)₅",
+      "D": "(377)₅"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 46
+  },
+  {
+    "id": "co-supp-fixed-point-grid",
+    "conceptId": "fixed-encoding",
+    "group": "2.3 定点数的编码",
+    "stem": "无符号 8 位定点数包含 5 位整数和 3 位小数。哪些值都能精确存下？",
+    "explanationSupplement": "步长 1/8，范围 0 到 255/8=31.875。31.875 和 0.75 都是步长的整数倍且在范围内。32 超范围，0.1 与 0.0625 不在网格点。",
+    "type": "single",
+    "options": {
+      "A": "31.875 和 0.75",
+      "B": "32 和 0.75",
+      "C": "31.875 和 0.1",
+      "D": "0.25 和 0.0625"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 47
+  },
+  {
+    "id": "co-supp-bcd-patterns",
+    "conceptId": "data-basics",
+    "group": "2.1 数据表示的相关基本概念",
+    "stem": "采用标准 8421 BCD，16 位恰存四个十进制数位，允许前导零。可接受的 16 位编码一共有多少种？",
+    "explanationSupplement": "每组 4 位仅允许 0000 到 1001 共 10 种，独立四组共 10⁴。65536 误将 1010 至 1111 算入每组，9999 漏掉全部为零。",
+    "type": "single",
+    "options": {
+      "A": "65536",
+      "B": "10000",
+      "C": "9999",
+      "D": "16"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 48
+  },
+  {
+    "id": "co-supp-twos-fixedpoints",
+    "conceptId": "fixed-encoding",
+    "group": "2.3 定点数的编码",
+    "stem": "在 6 位补码模运算中，哪些位型执行按位取反再加 1（丢弃进位）后保持不变？",
+    "explanationSupplement": "满足 x≡−x (mod 64) 即 2x≡0 (mod 64)，只有 0 和 32 对应的位型。111111 对应 −1，取负得 1。100000 的算术相反数 +32 已超出有符号范围。",
+    "type": "single",
+    "options": {
+      "A": "只有 000000",
+      "B": "000000 与 111111",
+      "C": "000000 与 100000",
+      "D": "100000 与 011111"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 49
+  },
+  {
+    "id": "co-supp-parity-byte",
+    "conceptId": "data-basics",
+    "group": "2.1 数据表示的相关基本概念",
+    "stem": "ASCII 码 0x4F 存入字节的低七位，最高位用于偶校验。整个字节是什么？",
+    "explanationSupplement": "0x4F 的低七位有 5 个 1，需把最高位设为 1 才有 6 个。低七位保持不变，结果为 0xCF。0x4F 对应奇数个 1，0x50 改了原编码。",
+    "type": "single",
+    "options": {
+      "A": "0x4F",
+      "B": "0x50",
+      "C": "0xCF",
+      "D": "0x8F"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 50
+  },
+  {
+    "id": "co-supp-boundary-negative",
+    "conceptId": "floating-format",
+    "group": "2.4 浮点数的表示",
+    "stem": "哪一个单精度负数与 0 最接近，同时仍属于规格化数？",
+    "explanationSupplement": "规格化编码最小阶码字段是 1，减偏置 127 得 −126。有效数取 1.0，得到 −2⁻¹²⁶。两项更接近零的非零值都属于非规格化范围，−2⁻²³ 绝对值更大。",
+    "lessonAnchor": "worked-float-spacing",
+    "type": "single",
+    "options": {
+      "A": "−2⁻¹⁴⁹",
+      "B": "−2⁻¹²⁶",
+      "C": "−2⁻¹²⁷",
+      "D": "−2⁻²³"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 51
+  },
+  {
+    "id": "co-supp-endian-after-shift",
+    "conceptId": "c-conversions",
+    "group": "2.5 C语言中的数据类型及转换",
+    "stem": "初始 16 位无符号数为 0xA384，先逻辑右移一位再写入小端内存。低到高地址两个字节依次是什么？",
+    "explanationSupplement": "零补入最高位，右移值是 0x51C2，小端将低字节 C2 写在低地址。A 是大端排列，B 没执行移位，D 用了符号扩展式右移。",
+    "type": "single",
+    "options": {
+      "A": "0x51、0xC2",
+      "B": "0x84、0xA3",
+      "C": "0xC2、0x51",
+      "D": "0xC2、0xD1"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 52
+  },
+  {
+    "id": "co-supp-cast-before-divide",
+    "conceptId": "c-conversions",
+    "group": "2.5 C语言中的数据类型及转换",
+    "stem": "对 C 表达式 (float)(7+8)/4 + (int)5.9f % (int)3.1f 求值，保留两位小数，结果是多少？",
+    "explanationSupplement": "左项先把 15 转为浮点数，除法结果 3.75。右项截断成 5 % 3=2，合计 5.75。5.00 把左项当作整除，6.75 把右项错当余 3。",
+    "lessonAnchor": "worked-integer-promotion",
+    "type": "single",
+    "options": {
+      "A": "3.00",
+      "B": "5.00",
+      "C": "5.75",
+      "D": "6.75"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 53
   }
 ]

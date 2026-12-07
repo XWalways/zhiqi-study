@@ -988,5 +988,94 @@
       ]
     },
     "number": 37
+  },
+  {
+    "id": "co-supp-indexed-loop",
+    "conceptId": "addressing",
+    "group": "5.3 寻址方式",
+    "stem": "32 位数组基址 0x3000，循环处理 a[0] 到 a[3]。每轮执行 4 条定长指令，其中 1 条从数组取值，其余仅用寄存器。第三轮数据地址及完整循环的取指与数据访问次数分别是多少？",
+    "explanationSupplement": "第三轮索引为 2，EA=0x3000+2×4=0x3008。四轮各执行四条指令并取一个数组元素。A 把第三轮的下标设成 3，D 把元素下标当字节偏移。",
+    "lessonAnchor": "worked-indexed-loop",
+    "type": "single",
+    "options": {
+      "A": "0x300C，16 次取指、4 次数据",
+      "B": "0x3008，4 次取指、16 次数据",
+      "C": "0x3008，16 次取指、4 次数据",
+      "D": "0x3002，16 次取指、4 次数据"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 38
+  },
+  {
+    "id": "co-supp-call-stack",
+    "conceptId": "instruction-types",
+    "group": "5.4 指令的操作类型",
+    "stem": "栈向低地址增长，栈操作宽度为 4 B。子程序刚入口时 SP=0x7FFC，[SP] 为返回地址 0x204。子程序依次压入 R2 与 R3，尚未恢复时执行 RET 会将哪个值写入 PC？",
+    "explanationSupplement": "两次压栈后 SP 为 0x7FF4，顶层内容是保存的 R3。RET 从当前栈顶取一个字用作地址。正确顺序应先弹出 R3 再弹出 R2，最后才弹出 0x204。",
+    "lessonAnchor": "worked-call-stack",
+    "type": "single",
+    "options": {
+      "A": "0x204",
+      "B": "保存的 R3",
+      "C": "保存的 R2",
+      "D": "当时的 SP"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 39
+  },
+  {
+    "id": "co-supp-opcode-space",
+    "conceptId": "instruction-format",
+    "group": "5.2 指令格式",
+    "stem": "定长 16 位指令，32 个寄存器。I 格式携带一个 5 位立即数与一个寄存器，R 格式携带两个寄存器。I 格式已有 12 种操作，且每种操作允许所有操作数字段组合。两类完整编码不重叠时，R 格式最多几种操作？",
+    "explanationSupplement": "两类每种操作都占 2¹⁰ 个编码。共 2¹⁶ 个字，折合 64 种完整操作。留出 12 种后还有 52。64 忽略 I，20 错把两个寄存器字段占用当成减少可编码条数。",
+    "type": "single",
+    "options": {
+      "A": "64",
+      "B": "63",
+      "C": "52",
+      "D": "20"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 40
+  },
+  {
+    "id": "co-supp-pc-relative-scale",
+    "conceptId": "addressing",
+    "group": "5.3 寻址方式",
+    "stem": "字节编址机每条指令 4 B。位于 0x130 的分支以顺序 PC 为基准，编码中的有符号位移以 4 B 为单位。要跳到 0x120，位移字段的数值是多少？",
+    "explanationSupplement": "顺序 PC 为 0x134，目标差为 −0x14=−20 B，除以位移单位 4 B 得 −5。−4 忽略顺序 PC，−20 没换成编码单位。",
+    "lessonAnchor": "worked-indexed-loop",
+    "type": "single",
+    "options": {
+      "A": "−5",
+      "B": "−4",
+      "C": "−16",
+      "D": "−20"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 41
+  },
+  {
+    "id": "co-supp-indexed-indirect-case",
+    "conceptId": "addressing",
+    "group": "5.3 寻址方式",
+    "stem": "按字编址。指令长一个字，当前指令地址 0x2000，地址码 0x0016，变址寄存器为 0x3000。主存中 M[0x0016]=0x3000，M[0x3000]=0x44，M[0x3016]=0x88。相对分支以取指完成后的 PC 为基准。",
+    "explanationSupplement": "变址有效地址为 0x3000+0x16=0x3016，读 1 次取到 0x88。间接先读 M[0x16] 得指针 0x3000，再读该地址得 0x44，共 2 次。\n取指后 PC=0x2001，目标为 0x2017。反求目标 0x2100 的偏移是 0x2100−0x2001=0xFF 个字。",
+    "lessonAnchor": "worked-indexed-loop",
+    "type": "case",
+    "prompts": [
+      "按变址寻址、一次存储器间接寻址分别求操作数与数据访存次数。",
+      "按相对寻址求转移目标。若希望跳到 0x2100，应填哪个位移？"
+    ],
+    "number": 42
   }
 ]

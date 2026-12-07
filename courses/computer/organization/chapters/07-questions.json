@@ -770,5 +770,79 @@
     ],
     "explanationSupplement": "1333 MT/s 已包含一拍四传的倍率。乘以每次 8 B 得约 10.664 GB/s。把 1333 再乘四会重复计数。",
     "number": 33
+  },
+  {
+    "id": "co-supp-bus-arbitration",
+    "conceptId": "bus-transactions",
+    "group": "7.2 总线传输的相关基本原理",
+    "stem": "32 位总线时钟 100 MHz。A、B 各突发传 4 字和 2 字，每笔先传 1 拍地址。只有 A 额外等待 1 拍，交接无空拍。有效数据带宽约为多少？",
+    "explanationSupplement": "负载是 24 B。A 用 1+4+1 拍，B 用 1+2 拍，总 9 拍即 90 ns。184.6 MB/s 来自每个字重复发地址。400 MB/s 是每拍都能传 4 B 的峰值。",
+    "lessonAnchor": "worked-bus-arbitration",
+    "type": "single",
+    "options": {
+      "A": "184.6 MB/s",
+      "B": "240 MB/s",
+      "C": "266.7 MB/s",
+      "D": "400 MB/s"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 34
+  },
+  {
+    "id": "co-supp-handshake-release",
+    "conceptId": "bus-transactions",
+    "group": "7.2 总线传输的相关基本原理",
+    "stem": "异步设备在 REQ 有效时提供数据，从设备锁存后置 ACK。按四相全互锁协议，主设备看到 ACK 置位并撤掉 REQ 后，下一次请求什么时候可以发？",
+    "explanationSupplement": "四相握手为 REQ↑、ACK↑、REQ↓、ACK↓。末相完成，两端都回空闲才能开始下一次。A 与 D 可能使从端把新旧事务混淆，C 将异步应答误当固定时钟延迟。",
+    "type": "single",
+    "options": {
+      "A": "与 REQ 的下降沿同时",
+      "B": "从设备看到 REQ 撤掉、ACK 回到无效后",
+      "C": "等固定一个 CPU 周期",
+      "D": "ACK 保持有效就可以发"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 35
+  },
+  {
+    "id": "co-supp-bus-payload-pointer",
+    "conceptId": "bus-overview",
+    "group": "7.1 总线概述",
+    "stem": "采用内存间接寻址。CPU 第一次读内存单元取得指针值，随后用指针再读数据。在第一次读的返回阶段，指针经哪条信号路径返回？",
+    "explanationSupplement": "第一次访问把指针当作内存读出的负载，走数据总线。第二次访问才将该值作为请求地址送上地址总线。控制和片选信号承担时序或设备选择。",
+    "type": "single",
+    "options": {
+      "A": "数据总线",
+      "B": "地址总线",
+      "C": "中断控制线",
+      "D": "片选线"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 36
+  },
+  {
+    "id": "co-supp-priority-chain-failure",
+    "conceptId": "bus-transactions",
+    "group": "7.2 总线传输的相关基本原理",
+    "stem": "三个主设备接同一条菊花链授权线，优先顺序 A、B、C。A 未请求，但其转发授权的硬件断开。B、C 同时请求时，最直接的影响是什么？",
+    "explanationSupplement": "授权必须沿 A→B→C 前进。A 转发断开时，下游即使发出请求也接不到授权。独立请求才会按设备配置独立授权线。",
+    "lessonAnchor": "worked-bus-arbitration",
+    "type": "single",
+    "options": {
+      "A": "B 和 C 都可能收不到授权",
+      "B": "C 会优先取得授权",
+      "C": "A 依靠断开的器件自动获得总线",
+      "D": "B 和 C 用独立的返回授权线解决"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 37
   }
 ]

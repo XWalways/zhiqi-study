@@ -979,5 +979,143 @@
     ],
     "explanationSupplement": "系统调用指令可由低权限程序发起，由硬件检查并转入受控内核入口。前三项需要系统级权限。",
     "number": 42
+  },
+  {
+    "id": "co-supp-dma-modes",
+    "conceptId": "io-control",
+    "group": "8.4 I/O控制方式",
+    "stem": "要传四个 32 位字，DMA 每占用总线一拍传一字，从第 1 拍开始。若 DMA 与 CPU 交替占总线，DMA 完成时刻和初值 0x1000 的地址寄存器是什么？",
+    "explanationSupplement": "DMA 用第 1、3、5、7 拍，完成后地址推进四个 4 B 字到 0x1010。A 对应成组传送，C 把 CPU 接下来的总线拍当作 DMA 完成时间，并遗漏最后一次地址更新。",
+    "lessonAnchor": "worked-dma-modes",
+    "type": "single",
+    "options": {
+      "A": "第 4 拍末，0x1010",
+      "B": "第 7 拍末，0x1010",
+      "C": "第 8 拍末，0x100C",
+      "D": "第 7 拍末，0x1004"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 43
+  },
+  {
+    "id": "co-supp-dma-service-cost",
+    "conceptId": "io-control",
+    "group": "8.4 I/O控制方式",
+    "stem": "设备持续以 12 MB/s 传输，每块 24 000 B。每块 DMA 配置与完成服务分别用 250 和 750 个 CPU 周期，CPU 主频 500 MHz。处理开销可与后续块重叠。CPU 时间占比是多少？",
+    "explanationSupplement": "每块耗时 2 ms，CPU 服务需 1000 ÷ 500 MHz = 2 μs。2 μs/2 ms=0.001=0.1%。1% 混淆了比例与百分数，10% 把 CPU 计时尺度错了两个数量级。",
+    "lessonAnchor": "worked-dma-modes",
+    "type": "single",
+    "options": {
+      "A": "0.01%",
+      "B": "0.1%",
+      "C": "1%",
+      "D": "10%"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 44
+  },
+  {
+    "id": "co-supp-disk-random-read",
+    "conceptId": "io-devices",
+    "group": "8.2 I/O设备及其特性",
+    "stem": "磁盘为 7500 rpm、每磁道 400 扇区，随机访问一个扇区平均寻道 5 ms。连续两次独立的随机读均只读一个扇区。忽略控制器开销，总期望用时是多少？",
+    "explanationSupplement": "每转 8 ms，平均旋转等待 4 ms，扇区传输 8/400=0.02 ms。两次共 2×(5+4+0.02)=18.04 ms。A 只算一次，B 忽略旋转等待，D 把平均等待当作整周。",
+    "type": "single",
+    "options": {
+      "A": "9.02 ms",
+      "B": "10.04 ms",
+      "C": "18.04 ms",
+      "D": "26.04 ms"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 45
+  },
+  {
+    "id": "co-supp-framebuffer-size",
+    "conceptId": "io-devices",
+    "group": "8.2 I/O设备及其特性",
+    "stem": "显存预留 2 MiB 仅给一个帧缓冲，像素按字节紧密存放且没有额外对齐。哪种分辨率与色深超出容量？",
+    "explanationSupplement": "A 用 1024×768×3=2 359 296 B，大于 2 097 152 B。B 为 1 920 000 B，C 为 1 440 000 B，D 为 2 048 000 B，均能容纳。不能拿屏幕物理尺寸或颜色数直接乘。",
+    "type": "single",
+    "options": {
+      "A": "1024×768，24 位",
+      "B": "800×600，32 位",
+      "C": "1600×900，8 位",
+      "D": "1280×800，16 位"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 46
+  },
+  {
+    "id": "co-supp-disk-geometry-case",
+    "conceptId": "io-devices",
+    "group": "8.2 I/O设备及其特性",
+    "stem": "某盘有 240 个柱面，每柱面 8 条磁道，每磁道 160 个扇区，每扇区 512 B。存储连续编号的逻辑块，每块 2 个扇区。柱面、磁头、扇区与块都从 0 编号，扇区编号变化最快。",
+    "explanationSupplement": "共有 240×8×160=307200 扇区，总 157286400 B，有 153600 个逻辑块。\n第 1285 块的首扇区线性编号是 2570。每柱面 1280 扇区，因此柱面 2，余 10。磁头为 ⌊10/160⌋=0，扇区为 10，位置是 (2,0,10)。只计算物理转址与容量。",
+    "type": "case",
+    "prompts": [
+      "求可用总容量（B）和逻辑块数。",
+      "求第 1285 号逻辑块的首扇区在柱面、磁头、扇区三个维度的编号。"
+    ],
+    "number": 47
+  },
+  {
+    "id": "co-supp-interrupt-masks-case",
+    "conceptId": "io-control",
+    "group": "8.4 I/O控制方式",
+    "stem": "四级中断的硬件响应顺序为 A>B>C>D。软件按服务时间越短越优先配置嵌套，A、B、C、D 的服务时间分别为 5、15、3、12 μs。A 与 D 在时刻 0 到达，B 在 8 μs 到达，C 在 10 μs 到达。进入服务后允许更高软件优先级抢占。忽略切换成本。",
+    "explanationSupplement": "软件处理优先级为 C>A>D>B。C 屏蔽全部；A 仅允许 C；D 允许 C、A；B 允许 C、A、D。\nCPU 空闲时 A、D 并发请求，硬件先响应 A，故 A 在 0–5 μs，D 在 5–10 μs，B 于 8 μs 请求后等待。C 在 10–13 μs 抢占，D 从 13–20 μs 做完余下的 7 μs，B 在 20–35 μs 完成。",
+    "type": "case",
+    "prompts": [
+      "写出每个服务例程运行期间允许抢占的来源。",
+      "从时刻 0 画到全部服务完成的时间线，说明同时请求时哪个优先级生效。"
+    ],
+    "number": 48
+  },
+  {
+    "id": "co-supp-dma-stolen-cycles",
+    "conceptId": "io-control",
+    "group": "8.4 I/O控制方式",
+    "stem": "总线可用于 DMA 的时钟为 8 MHz。每窃取一拍可搬 16 位，实测 DMA 抢到 0.25% 的总线拍。有效数据率是多少？",
+    "explanationSupplement": "每秒占用 8×10⁶×0.0025=20000 拍，每拍 16 bit，共 320000 bit/s。40 是换算后的 kB/s 数值，160 把每拍当 8 位。",
+    "lessonAnchor": "worked-dma-modes",
+    "type": "single",
+    "options": {
+      "A": "20 kbit/s",
+      "B": "40 kbit/s",
+      "C": "160 kbit/s",
+      "D": "320 kbit/s"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 49
+  },
+  {
+    "id": "co-supp-dma-notification",
+    "conceptId": "io-control",
+    "group": "8.4 I/O控制方式",
+    "stem": "CPU 已将一批数据搬运委托给 DMA。传输完成时，哪项最准确地描述 DMA 接口内的中断部件？",
+    "explanationSupplement": "控制器的数据通路和计数器负责搬运，完成后由中断部件通知 CPU。每个字都中断属于把中断驱动传送混入 DMA 的错误，Cache 标记也不是中断部件生成的。",
+    "lessonAnchor": "worked-dma-modes",
+    "type": "single",
+    "options": {
+      "A": "逐字访问外设数据寄存器是它的职责",
+      "B": "通常负责把块完成状态通知处理器",
+      "C": "由它形成每个主存块的 Cache 标记",
+      "D": "每收到一个设备字就需要 CPU 执行中断服务"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 50
   }
 ]

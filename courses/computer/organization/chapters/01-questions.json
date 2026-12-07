@@ -737,5 +737,79 @@
     ],
     "explanationSupplement": "超流水线改变内部节拍和实现。其余选项直接关系到系统软件可见的控制接口。",
     "number": 32
+  },
+  {
+    "id": "co-supp-amdahl",
+    "conceptId": "performance-metrics",
+    "group": "1.7 计算机系统的性能指标",
+    "stem": "原程序耗时 120 ms。分析发现访存占 48 ms，优化后这段快 4 倍，其他阶段用时相同。整机加速比是多少？",
+    "explanationSupplement": "访存降到 48÷4=12 ms，其他阶段 72 ms，总耗时 84 ms。原耗时除以新耗时 120/84≈1.43。2.20 相当于按占比错误地线性叠加加速比，4.00 只描述访存。",
+    "lessonAnchor": "worked-amdahl",
+    "type": "single",
+    "options": {
+      "A": "1.18",
+      "B": "1.43",
+      "C": "2.20",
+      "D": "4.00"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 33
+  },
+  {
+    "id": "co-supp-amdahl-limit",
+    "conceptId": "performance-metrics",
+    "group": "1.7 计算机系统的性能指标",
+    "stem": "程序原用时 200 s，其中 10% 必须串行，其余部分可以理想并行。即使并行部分的用时趋近零，速度上限是多少？",
+    "explanationSupplement": "串行时间至少 20 s，故比值最多 200/20=10。9 是可并行与串行时间之比，没有把原总时间放在分子。",
+    "lessonAnchor": "worked-amdahl",
+    "type": "single",
+    "options": {
+      "A": "1.1 倍",
+      "B": "9 倍",
+      "C": "10 倍",
+      "D": "没有上限"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 34
+  },
+  {
+    "id": "co-supp-measured-cpi",
+    "conceptId": "performance-metrics",
+    "group": "1.7 计算机系统的性能指标",
+    "stem": "计数器记录处理器在 3 GHz 下实际退休速率为 12 亿条指令/秒，其中包括访存停顿。有效 CPI 是多少？",
+    "explanationSupplement": "每秒 30 亿周期除以每秒 12 亿条已退休指令，得 2.5 周期/条。0.4 是 IPC；3.5 又把已经反映在测量结果中的等待算进一次。",
+    "type": "single",
+    "options": {
+      "A": "0.4",
+      "B": "1.5",
+      "C": "2.5",
+      "D": "3.5"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 35
+  },
+  {
+    "id": "co-supp-cpu-share",
+    "conceptId": "performance-metrics",
+    "group": "1.7 计算机系统的性能指标",
+    "stem": "一段程序退休 8×10⁸ 条指令，平均 CPI 为 1.5，CPU 为 2 GHz。观察到从启动到完成共 2 s。这段程序消耗的 CPU 时间占该观察区间多少？",
+    "explanationSupplement": "实际消耗 1.2×10⁹ 个 CPU 周期，即 0.6 s。除以墙上时间 2 s 得 30%。60% 等于把 0.6 s 误作比例，观察区间还包括未使用 CPU 的时间。",
+    "type": "single",
+    "options": {
+      "A": "12%",
+      "B": "30%",
+      "C": "60%",
+      "D": "75%"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 36
   }
 ]

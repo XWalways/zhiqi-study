@@ -1585,5 +1585,194 @@
       "caption": "题目配图"
     },
     "number": 63
+  },
+  {
+    "id": "co-supp-load-wait",
+    "conceptId": "datapath",
+    "group": "6.3 数据通路",
+    "stem": "单内部总线执行 LOAD，MAR 已有有效地址，存储器还未拉高 READY。此时控制器应该怎样做？",
+    "explanationSupplement": "未完成同一笔读事务时应保持地址和请求。READY 有效后将返回数据锁存到 MDR，再通过内部总线写回。A 与 C 会破坏事务，B 把地址当数据。",
+    "lessonAnchor": "worked-load-wait",
+    "type": "single",
+    "options": {
+      "A": "撤掉读请求并立即写目的寄存器",
+      "B": "把 MAR 内容直接送入目标寄存器",
+      "C": "每等一拍就递增 MAR",
+      "D": "保持 MAR 和读请求，等有效数据后先锁存 MDR"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 64
+  },
+  {
+    "id": "co-supp-pipeline-redirect",
+    "conceptId": "pipeline",
+    "group": "6.6 指令流水线",
+    "stem": "五级流水线按顺序取指，分支在 EX 末解析。已知 I1 加载、I2 紧接使用其结果而停 1 拍，I3 为采用的分支，随后执行目标 I6。无其他阻塞。这四条实际完成的指令共需几拍？",
+    "explanationSupplement": "四条完成的指令的理想时长是 4+4=8 拍。相邻 LOAD 与使用者多一拍，EX 末更正分支路径多两拍，得到 11 拍。9 拍只计了数据冒险，12 拍把分支本身另算了一次。",
+    "lessonAnchor": "worked-pipeline-redirect",
+    "type": "single",
+    "options": {
+      "A": "11",
+      "B": "8",
+      "C": "9",
+      "D": "12"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 65
+  },
+  {
+    "id": "co-supp-control-sets",
+    "conceptId": "control-unit",
+    "group": "6.4 控制器",
+    "stem": "控制器有 22 根独立控制线，一条微指令可同时激活任意两根、任意一根或零根。允许用译码表给所有合法组合统一编号，最少几位？",
+    "explanationSupplement": "合法状态数为 1+22+22×21/2=254，因此 8 位足够，且 7 位只能编码 128 种。10 位是把两个信号编号分成两个字段的方案，未达到统一编号的下限。",
+    "type": "single",
+    "options": {
+      "A": "5",
+      "B": "8",
+      "C": "10",
+      "D": "22"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 66
+  },
+  {
+    "id": "co-supp-steady-throughput",
+    "conceptId": "pipeline",
+    "group": "6.6 指令流水线",
+    "stem": "四段流水线的组合延迟见图。每段输出寄存器另增加 2 ns。与总组合延迟等于各段之和的非流水实现相比，长期吞吐率加速比是多少？",
+    "explanationSupplement": "非流水每条用 7+5+8+6=26 ns。流水时钟由最慢段 8 ns 加寄存器 2 ns 决定，每 10 ns 可完成一条。比值 2.6。4.0 需要各段完全平衡且寄存器无额外开销。",
+    "lessonAnchor": "worked-pipeline-redirect",
+    "type": "single",
+    "options": {
+      "A": "2.3",
+      "B": "2.6",
+      "C": "3.1",
+      "D": "4.0"
+    },
+    "answer": [
+      "B"
+    ],
+    "figure": {
+      "asset": "assets/organization/pipeline-register-delay.svg",
+      "alt": "四段组合延迟依次为 7、5、8、6 ns，四段输出均接 2 ns 的寄存器。"
+    },
+    "number": 67
+  },
+  {
+    "id": "co-supp-parallel-units",
+    "conceptId": "pipeline",
+    "group": "6.6 指令流水线",
+    "stem": "有两个相同的 G 单元与两个相同的 F 单元，计算每条记录都要先过 G 再过 F。G 用 2 ns，F 用 6 ns，各单元处理期间不可接新记录。忽略传输成本，8 条记录最快多久完成？",
+    "explanationSupplement": "两个 G 同时工作，首批两条在 2 ns 就绪。随后两个 F 并行处理四批，每批 6 ns，F 均无需等下一批 G，最后时刻是 2+4×6=26 ns。24 ns 忽略启动时延，32 ns 当成两级不重叠。",
+    "lessonAnchor": "worked-pipeline-redirect",
+    "type": "single",
+    "options": {
+      "A": "20 ns",
+      "B": "24 ns",
+      "C": "26 ns",
+      "D": "32 ns"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 68
+  },
+  {
+    "id": "co-supp-rename-dependence",
+    "conceptId": "pipeline",
+    "group": "6.6 指令流水线",
+    "stem": "允许乱序执行的机器中，I1 先读 R5，随后 I2 写 R5。若 I2 的目标改为新的物理寄存器，I1 仍读旧映射，消除了什么？",
+    "explanationSupplement": "同名寄存器的先读后写会限制乱序，给写者分配新物理寄存器后旧值仍可读。RAW 仍必须传递真实生产结果，地址端口和分支也不由寄存器重命名解决。",
+    "type": "single",
+    "options": {
+      "A": "这两条的 WAR 假相关",
+      "B": "所有指令的 RAW 真相关",
+      "C": "全部分支重定向",
+      "D": "加载产生的结构冲突"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 69
+  },
+  {
+    "id": "co-supp-fetch-store-path",
+    "conceptId": "datapath",
+    "group": "6.3 数据通路",
+    "stem": "某简化 CPU 的连接如图。累加器 AC 原先为 5，所执行的指令是把内存单元 M[0x130] 加到 AC，然后将结果写回同一个内存地址。M[0x130] 原先为 9。取指起点 PC=0x100，固定 4 B 一条。",
+    "explanationSupplement": "PC→MAR，读主存后数据从总线进入 MDR，再送 IR 译码。PC 加 4 得 0x104。读写均使用 MDR，MAR 负责给出地址。\n执行时先将 0x130 送 MAR，读得 MDR=9。ALU 将 AC+MDR 算为 14，结果送 AC，再经 MDR 由数据总线写回 M[0x130]。两个数据事务用同一有效地址。",
+    "lessonAnchor": "worked-load-wait",
+    "type": "case",
+    "prompts": [
+      "写出取指和顺序 PC 更新，并说明读写共用的寄存器。",
+      "写出执行期间两次数据事务的寄存器传送及结果。"
+    ],
+    "figure": {
+      "asset": "assets/organization/fetch-store-path.svg",
+      "alt": "取指路径 PC 到 MAR，主存经 MDR 到 IR；数据操作用 AC 和 ALU，写回经 MDR 到主存。"
+    },
+    "number": 70
+  },
+  {
+    "id": "co-supp-bottleneck-duplication",
+    "conceptId": "pipeline",
+    "group": "6.6 指令流水线",
+    "stem": "功能段 A、C 各需 100 ns，段 B 单元需 300 ns，图中有三个并行 B 单元。每个 B 单元忙时不能接第二条指令，A 每隔 100 ns 收到一条指令。A、B、C 的传递无额外时延。",
+    "explanationSupplement": "从 t=0 起依次进入 A，I1 到 I4 在 100、200、300、400 ns 到 B。依次使用 B1、B2、B3、B1。B1 在 400 ns 已完成 I1 的 B 阶段。\n各条经 C 完成的时刻为 500、600、700、800 ns。实际吞吐率 4/800 ns=5×10⁶ 条/s。流水稳定后每 100 ns 完成一条，为 10⁷ 条/s。",
+    "lessonAnchor": "worked-pipeline-redirect",
+    "type": "case",
+    "prompts": [
+      "列出 I1 到 I4 各自占用的 B 单元与完成时刻。",
+      "求四条指令自时刻 0 到全部完成的实际吞吐率，并求稳定态吞吐率。"
+    ],
+    "figure": {
+      "asset": "assets/organization/bottleneck-duplication.svg",
+      "alt": "100 ns 的 A 段并行接三个 300 ns 的 B 单元，输出汇到 100 ns 的 C 段。"
+    },
+    "number": 71
+  },
+  {
+    "id": "co-supp-branch-frequency",
+    "conceptId": "pipeline",
+    "group": "6.6 指令流水线",
+    "stem": "五级流水线在 EX 末得到条件分支结果。每条分支都从译码阶段开始暂停取指，到结果确定的下一拍恢复。忽略填充与其他冒险，执行 4×10⁸ 条指令，其中 15% 为条件分支。1 GHz 时需要多久？",
+    "explanationSupplement": "每条分支在 ID、EX 两拍均阻止后续取指，平均 CPI 为 1+0.15×2=1.30。总需 5.2×10⁸ 周期，即 0.52 s。0.46 s 只算了一拍停顿；0.58 s 把分支自己的 IF 也计作停顿。",
+    "lessonAnchor": "worked-pipeline-redirect",
+    "type": "single",
+    "options": {
+      "A": "0.40 s",
+      "B": "0.46 s",
+      "C": "0.52 s",
+      "D": "0.58 s"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 72
+  },
+  {
+    "id": "co-supp-parallel-speedup",
+    "conceptId": "multiprocessor",
+    "group": "6.7 多处理器",
+    "stem": "某任务单核耗时 80 ms，20% 的时间必须串行，其余时间可在 4 个核心间理想平均，无额外开销。新耗时与加速比各是多少？",
+    "explanationSupplement": "串行 16 ms 保持不变。并行部分 64 ms 分给四核需 16 ms，共 32 ms。80/32=2.5 倍。16 ms 只表示理论下限，20 ms 假定所有工作能并行。",
+    "type": "single",
+    "options": {
+      "A": "16 ms，5 倍",
+      "B": "32 ms，2.5 倍",
+      "C": "20 ms，4 倍",
+      "D": "64 ms，1.25 倍"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 73
   }
 ]

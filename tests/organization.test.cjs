@@ -6,6 +6,7 @@ const path = require('node:path');
 const quiz = require('../src/quiz.js');
 const coverage = require('../courses/computer/organization/source-coverage.json');
 const questionCoverage = require('../courses/computer/organization/question-coverage.json');
+const supplement = require('../courses/computer/organization/supplement-review.json');
 
 const dist = path.resolve(__dirname, '..', 'dist');
 const route = 'computer/organization';
@@ -28,6 +29,7 @@ test('computer organization preserves the pinned chapter order and links all les
   assert.equal(coverage.revision, '672b98ae21c5cefc3d6aa463be18c4acdae36801');
   const allQuestions = new Set();
   const addedQuestions = new Map();
+  const supplementalQuestions = new Map(supplement.questions.map(question => [question.id, question]));
   const interactive = new Set();
   const links = [];
   const sectionTargets = new Map();
@@ -36,6 +38,12 @@ test('computer organization preserves the pinned chapter order and links all les
     const { html, data } = readPage(`${route}/${id}.html`);
     const originalQuestions = JSON.parse(fs.readFileSync(path.join(courseDir, 'chapters', `${id}-questions.json`), 'utf8'));
     const sectionIds = new Set(data.lessons.sections.map(section => section.id));
+    const lessonAdditions = supplement.lessons.filter(item => item.chapter === id);
+    const workedExamples = new Map(lessonAdditions.flatMap(item =>
+      item.additions.map(addition => [addition.anchor, { ...addition, section: item.section }])));
+    const reviewedFigures = supplement.figureReview.figures.filter(figure => figure.chapter === id);
+    assert.deepEqual(lessonAdditions.map(item => item.section), [...sectionIds]);
+    assert.ok(workedExamples.size >= 1);
     sectionTargets.set(id, sectionIds);
     assert.equal(data.chapter.title, titles[index]);
     assert.equal(data.chapter.number, index + 1);
@@ -68,6 +76,12 @@ test('computer organization preserves the pinned chapter order and links all les
       assert.ok(leaves.length >= 2);
       assert.ok(leaves.some(leaf => leaf.highlight));
       assert.ok(leaves.every(leaf => leaf.target === branch.target && leaf.label.trim() && !leaf.children));
+      const newLeaves = leaves.filter(leaf => leaf.lessonAnchor);
+      const expectedAnchors = [...workedExamples.entries()]
+        .filter(([, example]) => example.section === branch.target).map(([anchor]) => anchor);
+      expectedAnchors.push(...reviewedFigures.filter(figure => figure.section === branch.target).map(figure => figure.anchor));
+      assert.deepEqual(newLeaves.map(leaf => leaf.lessonAnchor), expectedAnchors);
+      assert.ok(newLeaves.every(leaf => leaf.highlight));
     }
 
     for (const visual of data.chapter.visuals) {
@@ -99,6 +113,13 @@ test('computer organization preserves the pinned chapter order and links all les
       }
       assert.equal(question.id, originalQuestions[i].id);
       assert.equal(question.source, undefined);
+      if (question.id.startsWith('co-supp-')) {
+        const entry = supplementalQuestions.get(question.id);
+        assert.equal(entry?.chapter, id);
+        assert.equal(entry.section, question.conceptId);
+        assert.equal(entry.anchor, question.lessonAnchor || question.conceptId);
+        if (question.lessonAnchor) assert.equal(workedExamples.get(question.lessonAnchor)?.section, question.conceptId);
+      }
       const source = originalQuestions[i].source;
       if (source) {
         const { year, number, url } = source;
@@ -119,8 +140,21 @@ test('computer organization preserves the pinned chapter order and links all les
         assert.ok(html.includes(`as="image" href="../../${question.figure.asset}"`));
       }
     }
+    for (const [anchor, example] of workedExamples) {
+      const body = data.lessons.sections.find(section => section.id === example.section).bodyHtml;
+      assert.ok(body.includes(`id="${anchor}"`) && body.includes(`aria-labelledby="${anchor}-title"`));
+      assert.ok(example.references.length >= 1);
+      assert.ok(example.questions.some(id => scored.some(question => question.id === id && question.lessonAnchor === anchor)));
+    }
+    for (const { anchor, caption, section } of reviewedFigures) {
+      const body = data.lessons.sections.find(lesson => lesson.id === section).bodyHtml;
+      assert.ok(body.includes(`id="${anchor}"`) && body.includes(`aria-labelledby="${anchor}-title"`));
+      assert.ok(body.includes(caption));
+    }
   }
-  assert.equal(allQuestions.size, 339);
+  assert.equal(supplementalQuestions.size, supplement.questions.length);
+  assert.ok(supplement.questions.every(question => allQuestions.has(question.id)));
+  assert.equal(allQuestions.size, 339 + supplementalQuestions.size);
   assert.equal(addedQuestions.size, 235);
   assert.deepEqual(questionCoverage.years.map(item => item.year),
     Array.from({ length: 18 }, (_, i) => 2009 + i));
@@ -155,6 +189,47 @@ test('computer organization preserves the pinned chapter order and links all les
     .some(leaf => leaf.label.includes('Tag 20 / Index 6 / Offset 6 位')));
 });
 
+test('computer organization reconciles the supplemental source inventory and keeps audit data internal', () => {
+  assert.equal(supplement.lessonSources.length, 14);
+  assert.equal(supplement.lessons.length, 47);
+  const totals = {};
+  const sourceItems = Object.entries(supplement.items);
+  assert.equal(Object.keys(supplement.pages).length, 31);
+  for (const [page, entry] of Object.entries(supplement.pages)) {
+    const items = sourceItems.filter(([key]) => key.startsWith(page + '/')).map(([, item]) => item);
+    assert.equal(items.length + entry.outOfScope.length, entry.checked);
+    assert.equal(new URL(entry.url).hostname, 'csgraduates.com');
+    if (!page.startsWith('topic-')) {
+      const expected = Array.from({ length: 47 }, (_, index) => index + 1);
+      if (page === 'sim-8') expected.splice(15, 0, 16);
+      assert.deepEqual([...items.map(item => item.number), ...entry.outOfScope].sort((a, b) => a - b), expected);
+    }
+    const decisions = {};
+    for (const item of items) {
+      assert.ok(item.fragment && item.reason);
+      decisions[item.decision] = (decisions[item.decision] || 0) + 1;
+      if (item.sameAs) assert.ok(supplement.items[item.sameAs]);
+    }
+    assert.deepEqual(decisions, entry.decisions);
+    for (const [key, count] of Object.entries({ ...decisions, outOfScope: entry.outOfScope.length })) {
+      totals[key] = (totals[key] || 0) + count;
+    }
+  }
+  assert.deepEqual(totals, supplement.decisionTotals);
+  for (const question of supplement.questions) {
+    for (const ref of question.refs) {
+      const item = supplement.items[ref];
+      assert.equal(item?.decision, 'included');
+      assert.ok(item.questions.includes(question.id));
+    }
+  }
+  assert.ok(!fs.existsSync(path.join(dist, route, 'supplement-review.json')));
+  const reviewedPages = new Set(supplement.figureReview.pages.map(page => page.url));
+  for (const entry of [...supplement.figureReview.figures, ...supplement.figureReview.corrections]) {
+    assert.ok(reviewedPages.has(entry.url), entry.url);
+  }
+});
+
 test('public organization pages and shared entries use neutral course wording', () => {
   const publicPages = [
     'index.html',
@@ -163,6 +238,6 @@ test('public organization pages and shared entries use neutral course wording', 
     ...coverage.chapters.map(({ chapter }) => `${route}/${chapter}.html`),
   ];
   for (const file of publicPages) {
-    assert.doesNotMatch(readPage(file).html, /408|考研|考纲|真题|统考|考试/, file);
+    assert.doesNotMatch(readPage(file).html, /408|考研|考纲|真题|统考|考试|csgraduates\.com/, file);
   }
 });

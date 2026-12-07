@@ -638,5 +638,79 @@
     ],
     "explanationSupplement": "复制符号位，右移后是 11110100。左移 2 位并截低 8 位得到 11010000。",
     "number": 29
+  },
+  {
+    "id": "co-supp-division-trace",
+    "conceptId": "integer-divide",
+    "group": "3.4 定点数的除法运算",
+    "stem": "用不恢复余数法对无符号数 1101₂÷0011₂ 逐位计算，第四拍刚生成商位但尚未修正余数。此时商和 R 分别是什么？",
+    "explanationSupplement": "四次试算的 R 为 −2、0、−3、−2，对应商位 0、1、0、0。最终只将 R 加 3 得 1。B 提前执行了末拍修正，C 与 D 把末位商错置为 1。",
+    "lessonAnchor": "worked-division-trace",
+    "type": "single",
+    "options": {
+      "A": "0100₂，−2",
+      "B": "0100₂，1",
+      "C": "0101₂，−2",
+      "D": "0101₂，1"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 30
+  },
+  {
+    "id": "co-supp-guard-round-sticky",
+    "conceptId": "floating-arithmetic",
+    "group": "3.5 浮点运算",
+    "stem": "某正浮点数规格化后为 1.11010001₂，格式仅保留首位和后三位。采用最近偶数舍入时，GRS 和最终尾数是什么？",
+    "explanationSupplement": "保留 1.110，接下来两位为 1、0，再后面的 001 至少有一个 1，所以 GRS=101。输入超过中点，最低保留位加一。A 丢弃了粘滞位，B 错把超过中点当成等距，D 将后续的 1 当成 R。",
+    "lessonAnchor": "worked-guard-round-sticky",
+    "type": "single",
+    "options": {
+      "A": "100，1.110",
+      "B": "101，1.110",
+      "C": "101，1.111",
+      "D": "110，1.111"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 31
+  },
+  {
+    "id": "co-supp-floating-accumulation",
+    "conceptId": "floating-arithmetic",
+    "group": "3.5 浮点运算",
+    "stem": "单精度最近偶数舍入，每次加法分别舍入。令 a=2³⁰，b=−a，c=1。两个表达式 (a+b)+c 和 a+(b+c) 的结果各是什么？",
+    "explanationSupplement": "a+b 精确抵消，之后再加 1 得 1。b+c 的 1 比该处半个间距还小，被舍回 b，再加 a 得 0。A 误用实数结合律，D 忽略先抵消时 c 能完整保留。",
+    "type": "single",
+    "options": {
+      "A": "1 和 1",
+      "B": "1 和 0",
+      "C": "0 和 1",
+      "D": "0 和 0"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 32
+  },
+  {
+    "id": "co-supp-carry-and-sign",
+    "conceptId": "alu",
+    "group": "3.6 运算器",
+    "stem": "8 位加法器计算 0x70+0xB0，截断结果以及 C（无符号进位）、V（补码溢出）、N（符号位）分别为多少？",
+    "explanationSupplement": "完整无符号和为 0x120，低 8 位为 0x20 且 C=1。作为补码，112+(−80)=32 属于表示范围，V=0；结果最高位为 0。A 混淆进位与溢出，C 遗忘第九位。",
+    "type": "single",
+    "options": {
+      "A": "0x20；1、1、0",
+      "B": "0x20；1、0、0",
+      "C": "0x20；0、1、0",
+      "D": "0xA0；1、0、1"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 33
   }
 ]
