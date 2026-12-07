@@ -47,6 +47,8 @@ test('computer organization preserves the pinned chapter order and links all les
 
     for (const [i, section] of data.lessons.sections.entries()) {
       assert.match(section.bodyHtml, /<figure class="organization-figure">.*<svg /);
+      assert.doesNotMatch(section.bodyHtml, /&lt;a\s/);
+      assert.doesNotMatch(section.example, /(?:见|参见)\s*[。，]/);
       assert.ok(section.example && section.keyTakeaway && section.pitfall);
       assert.ok(section.bodyHtml.includes(sections[i].sourceUrl));
       assert.ok(sections[i].sourceUrl.includes(coverage.revision));
@@ -57,6 +59,8 @@ test('computer organization preserves the pinned chapter order and links all les
       }
       links.push(...section.bodyHtml.matchAll(/href="\.\/(\d{2})\.html#([a-z-]+)"/g));
     }
+    assert.ok(data.chapter.visuals.length >= 1, `chapter ${id} should have at least 1 interactive visual`);
+    assert.match(data.lessons.sections.map(s => s.bodyHtml).join('\n'), /<table class="reference-table">/, `chapter ${id} should have a reference table`);
     assert.deepEqual(data.lessons.mindmap.map(node => node.target), [...sectionIds]);
     for (const branch of data.lessons.mindmap) {
       assert.ok(branch.children.length);
@@ -140,7 +144,10 @@ test('computer organization preserves the pinned chapter order and links all les
       assert.ok(found.question.prompts.length >= 2);
     }
   }
-  assert.deepEqual([...interactive].sort(), ['co-add-sub', 'co-cache', 'co-dma', 'co-float', 'co-pipeline', 'co-tlb']);
+  assert.deepEqual(
+    [...interactive].sort(),
+    ['co-add-sub', 'co-addressing', 'co-bus', 'co-cache', 'co-dma', 'co-float', 'co-perf', 'co-pipeline', 'co-tlb']
+  );
   for (const [, id, target] of links) assert.ok(sectionTargets.get(id)?.has(target), `${id}#${target}`);
   const { data: storage } = readPage(`${route}/04.html`);
   const cache = storage.lessons.mindmap.find(branch => branch.target === 'cache');

@@ -602,6 +602,7 @@ test('all shared JS assets parse cleanly as valid JavaScript', () => {
     'assets/visuals/security-visuals.js',
     'assets/visuals/network-visuals.js',
     'assets/visuals/database-visuals.js',
+    'assets/visuals/organization-visuals.js',
     'sw.js',
   ];
   for (const rel of jsFiles) {

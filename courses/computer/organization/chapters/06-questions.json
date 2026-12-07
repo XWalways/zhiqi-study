@@ -723,9 +723,9 @@
       "哪些编号要接控制器输出？哪些成对端点需要接数据线，并标方向。",
       "为何 MUX 有一个常数输入 2？"
     ],
-    "explanationSupplement": "程序可用 R0～R3 和 PC。总线仅能有一个独立源，T 先锁存 A 输入，让 B 从另一条实际通路得到不同操作数。\n7 个 ALU 操作至少 3 位，3 个移位选项至少 2 位。SRout 控制三态输出，决定 SR 是否驱动内部总线。\n控制器连到①、②、③、⑤、⑧。⑥→⑨把移位器经门控后的输出连到总线；⑦→④把总线连接到输入路径。\nPC 顺序前进一条 16 位指令即前进两个字节，常数 2 让 ALU 可以直接形成 PC+2。",
+    "explanationSupplement": "程序可用 R0～R3 和 PC。总线仅能有一个独立源，T 先锁存 A 输入，让 B 从另一条实际通路得到不同操作数。\n7 个 ALU 操作至少 3 位，3 个移位选项至少 2 位。SRout 控制三态输出，决定 SR 是否驱动内部总线。\n控制器连到①、②、③、⑤、⑧。⑥→⑨把 CPU 内总线连到 MUX 的 1 号输入端；⑦→④把 MUX 输出连到 ALU 的 B 输入端。\nPC 顺序前进一条 16 位指令即前进两个字节，常数 2 让 ALU 可以直接形成 PC+2。",
     "figure": {
-      "asset": "assets/organization/case-2015-43.png",
+      "asset": "assets/organization/case-2015-43.svg",
       "alt": "带暂存器 T、二选一 MUX、ALU 与移位寄存器 SR 的 CPU 单总线通路，端点编号①到⑨。",
       "caption": "题目配图"
     },
@@ -742,7 +742,7 @@
       "paperPage": 11,
       "answerPage": 10
     },
-    "stem": "16 位指令格式为 7 位 OP，随后依次是目的、源 1、源 2 各 3 位。每个操作数描述符的高位是方式（0=寄存器直接，1=寄存器间接），低两位选 R0～R3。二地址末 3 位为零，单地址末 6 位为零。该机的分拍控制如图。",
+    "stem": "某 16 位字节编址单总线 CPU（通路要点见图左侧）的指令格式为高 7 位 OP，随后依次是目的、源 1、源 2 各 3 位。每个 3 位操作数描述符的最高位为寻址方式（0=寄存器直接，1=寄存器间接），低两位选 R0～R3；二地址指令末 3 位全 0，单地址指令末 6 位全 0。该机取指与部分指令执行的分拍控制信号如图右侧所示。",
     "prompts": [
       "指令操作码最多可定义多少种？",
       "inc、shl、sub 的 OP 为 01H、02H、03H。分别编码 INC R1、SHL R2,R1、SUB R3,(R1),R2。",
@@ -751,7 +751,7 @@
     ],
     "explanationSupplement": "OP 可表达 2⁷=128 个操作。根据目的和源描述符从高位依次拼接，编码是 0240H、0488H、06EAH。\n① 0；② mov；③ mova；④ left；⑤ read；⑥ sub；⑦ mov；⑧ SRout。取指的 PC 路径只加固定字节宽度，不应误作移位。间接寄存器要先提供地址，再由 MDR 返回数据。\nSUB 执行至少四拍，可在等待内存读取的一拍锁存 R3，随后相减和写回。INC 先用 ALU 加一并锁存在移位输出路径、再写回，至少两拍。",
     "figure": {
-      "asset": "assets/organization/case-2015-44.png",
+      "asset": "assets/organization/case-2015-44.svg",
       "alt": "取指、译码以及 shl、sub 的控制阶段，标出空缺①～⑧。",
       "caption": "题目配图"
     },
@@ -1571,7 +1571,7 @@
       "paperPage": 13,
       "answerPage": 5
     },
-    "stem": "16 位字节编址教学机的部分通路如图。IR.rt/IR.rs 为字段，IR[11:0] 连接立即数扩展器；取指的同周期还需计算 PC+2。I 型的 imm8 可能有符号或无符号，M 型采用带符号 12 位位移。左移位数 num 是 IR[7:4]。",
+    "stem": "某 16 位字节编址教学机的定长指令含三类：R 型（0000｜rt｜rs或num｜op1，执行 R[rt]←R[rt] op R[rs] 或将 R[rt] 左移 num 位，num 为 IR[7:4]）、I 型（op2｜rt｜imm8，8 位立即数 imm8 可能做零扩展或符号扩展）及 M 型（op3｜offset12，采用 12 位带符号位移，隐含以 R15 为基址访问 M[R15+offset12] 并读写 R0）。该机的部分数据通路如图，取指同周期还需计算 PC+2。",
     "prompts": [
       "图中①和②是什么元件？",
       "ExtOp 最少几位？要区分哪些动作？",
@@ -1580,7 +1580,7 @@
     ],
     "explanationSupplement": "①② 均为多路选择器。ExtOp 至少两位，分别能区分 8 位有符号扩展、8 位零扩展及 12 位有符号扩展。\n取指使 MAR 取 PC，ALU 的 A 端选 PC、B 端选常数 2，且不写 GPR，所以 MARsrc=0、ALUAsrc=0、ALUBsrc=01、RegWr=0。\n执行左移时选扩展器通往 B 的输入、ALU 作为写回源、IR.rt 作为目的并使能写。分别为 ALUBsrc=10、RegWsrc=1、RegDst=1、RegWr=1。num 位于低八位内，8/12 位扩展均不改 IR[7:4]，因此可用 M 型同一 ExtOp。",
     "figure": {
-      "asset": "assets/organization/case-2026-44.png",
+      "asset": "assets/organization/case-2026-44.svg",
       "alt": "含 PC、IR、GPRs、扩展器、ALU 与 MAR/MDR 的数据通路。信号 ExtOp、ALUAsrc/ALUBsrc、MARsrc、RegDst 和 RegWsrc 标示各选择端。",
       "caption": "题目配图"
     },

@@ -513,7 +513,7 @@
       "paperPage": 11,
       "answerPage": 10
     },
-    "stem": "下面是上题无符号循环函数 f1 的 x86 字节编址代码片段。循环条件计算 i<=n−1，cmp 用 i−(n−1) 设置标志。末条 RET 为一个字节；f2 的 power 存为 IEEE 754 单精度。",
+    "stem": "无符号循环函数 f1(unsigned n) 令 32 位 int 型 sum=power=1，用 unsigned i 从 0 起在 i<=n−1 条件下循环，每轮令 power 左移加倍并累加到 sum；同结构的 f2 将 sum 与 power 改为 IEEE 754 单精度 float。下表给出 f1 的 x86 字节编址代码片段，cmp 用 i−(n−1) 设置标志，末条 RET 占 1 个字节。",
     "prompts": [
       "依据给出该机器常见的 ISA 分类，并算 f1 机器码字节数。",
       "n=i=0 时，CMP 产生的无符号借位 CF 是多少？",
@@ -779,7 +779,7 @@
       "paperPage": 11,
       "answerPage": 10
     },
-    "stem": "同一程序对行优先 int a[24][64] 执行 a[i][j]=10，首址 00422000H，edx 保存 j。下表列出这段代码的部分机器指令。字节编址，页 4 KiB，且没有页换出。",
+    "stem": "某程序对行优先整型数组 int a[24][64] 执行双重循环赋值 a[i][j]=10，数组首址 00422000H，寄存器 edx 保存列下标 j。下表列出这段代码的部分机器指令。按字节编址，页大小 4 KiB，代码已装入且运行期间没有页换出。",
     "prompts": [
       "算出第 20 条指令首址。",
       "判断 jmp、jge 的寻址方式，计算 jmp 目标。",
@@ -844,7 +844,7 @@
     ],
     "explanationSupplement": "5 位编号可选 32 个寄存器。32 位数的移位量 0～31 正好用 5 位。\nALUBsrc=0 选寄存器 B。完整和 11FDB9753H，F=1FDB9753H，CF=1；两个负数得到表面正值，OF=1。无符号加法看进位 CF。\nSLLI 只使用移位输入低五位，Ext 改变更高位而不影响 shamt。LW 用 Ext=1 形成有符号位移，ALUctr=000 计算地址。\nA040A103H 的 opcode 是 0000011，funct3=010，rs1=1，imm=A04H，故 FFFFA2D0H+FFFFFA04H=FFFF9CD4H。",
     "figure": {
-      "asset": "assets/organization/case-2024-43.png",
+      "asset": "assets/organization/case-2024-43.svg",
       "alt": "32 位 ALU 的 B 端可选寄存器 B 或由指令高 12 位扩展的值，输出包括 F、OF、CF。",
       "caption": "题目配图"
     },

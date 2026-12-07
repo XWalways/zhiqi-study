@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 404" role="img" aria-labelledby="t-2015-44 d-2015-44">
+  <title id="t-2015-44">单总线CPU取指阶段与执行阶段分拍控制信号流（含通路速查）</title>
+  <desc id="d-2015-44">上方列出该单总线机的关键部件与控制编码，下方给出取指阶段及shl R2,R1与sub R0,R2,(R1)执行阶段的控制信号序列，标出待填项①至⑧。</desc>
+  <rect width="760" height="404" rx="10" fill="#ffffff"/>
+
+  <!-- Top wide banner: Datapath Reference -->
+  <rect x="14" y="12" width="732" height="72" rx="7" fill="#f3f9f6" stroke="#38795a" stroke-width="1.5"/>
+  <g font-family="system-ui, -apple-system, sans-serif" font-size="11.8" fill="#1f3f34">
+    <text x="28" y="33"><tspan font-weight="700" fill="#18362c">通路要点：</tspan>R0~R3、PC、MDR 双向接总线；总线单向写 MAR、IR、T；ALU.A←T(Tin)，B←MUX(0:2, 1:总线)。</text>
+    <text x="28" y="53"><tspan font-weight="700" fill="#18362c">ALUop：</tspan>mova(直送A)、add、sub、and、or、not、inc(A加1)。</text>
+    <text x="28" y="73"><tspan font-weight="700" fill="#18362c">移位与输出：</tspan>ALU 结果进 SR（SRop：mov 不移 / left 左移 / right 右移），再经三态门（SRout=1）送回内总线。</text>
+  </g>
+
+  <!-- Main panel: Control Signal Flow Diagram -->
+  <rect x="14" y="94" width="732" height="298" rx="8" fill="#ffffff" stroke="#18362c" stroke-width="1.6"/>
+
+  <text x="32" y="198" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#18362c">取指阶段</text>
+  <text x="32" y="242" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#18362c">执行阶段</text>
+  <line x1="26" y1="216" x2="734" y2="216" stroke="#568774" stroke-width="1.4" stroke-dasharray="5 4"/>
+
+  <!-- Fetch Box -->
+  <rect x="176" y="106" width="420" height="98" rx="5" fill="#fcfefd" stroke="#18362c" stroke-width="1.8"/>
+  <g font-family="ui-monospace, SFMono-Regular, monospace" font-size="13.5" fill="#18362c">
+    <text x="196" y="129">PCout=1, MARin=1, Tin=1, MEMop=read</text>
+    <text x="196" y="152">MUXop=<tspan font-weight="700" text-decoration="underline">①</tspan>, ALUop=add, SRop=<tspan font-weight="700" text-decoration="underline">②</tspan></text>
+    <text x="196" y="175">SRout=1, PCin=1</text>
+    <text x="196" y="196">MDRout=1, IRin=1</text>
+  </g>
+
+  <!-- Tree connectors -->
+  <path d="M386,204 V234 M192,234 H552 M192,234 V262 M552,234 V262" fill="none" stroke="#18362c" stroke-width="1.8"/>
+  <text x="204" y="253" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#245c4a">shl R2, R1</text>
+  <text x="564" y="253" font-family="ui-monospace, monospace" font-size="13.5" font-weight="700" fill="#245c4a">sub R0, R2, (R1)</text>
+
+  <!-- Left Exec Box: shl R2, R1 -->
+  <rect x="32" y="262" width="320" height="72" rx="5" fill="#fcfefd" stroke="#18362c" stroke-width="1.8"/>
+  <g font-family="ui-monospace, SFMono-Regular, monospace" font-size="13.2" fill="#18362c">
+    <text x="48" y="290">R1out=1, Tin=1, ALUop=<tspan font-weight="700" text-decoration="underline">③</tspan>, SRop=<tspan font-weight="700" text-decoration="underline">④</tspan></text>
+    <text x="48" y="318">SRout=1, R2in=1</text>
+  </g>
+
+  <!-- Right Exec Box: sub R0, R2, (R1) -->
+  <rect x="372" y="262" width="358" height="114" rx="5" fill="#fcfefd" stroke="#18362c" stroke-width="1.8"/>
+  <g font-family="ui-monospace, SFMono-Regular, monospace" font-size="13.2" fill="#18362c">
+    <text x="388" y="288">R1out=1, MARin=1, MEMop=<tspan font-weight="700" text-decoration="underline">⑤</tspan></text>
+    <text x="388" y="313">R2out=1, Tin=1</text>
+    <text x="388" y="338">MDRout=1, MUXop=1, ALUop=<tspan font-weight="700" text-decoration="underline">⑥</tspan>, SRop=<tspan font-weight="700" text-decoration="underline">⑦</tspan></text>
+    <text x="388" y="363"><tspan font-weight="700" text-decoration="underline">⑧</tspan>=1, R0in=1</text>
+  </g>
+
+  <!-- Footnote -->
+  <g font-family="system-ui, sans-serif" font-size="12" fill="#3b594e">
+    <text x="32" y="356">注：值为 0 的寄存器输入/输出控制信号以及</text>
+    <text x="32" y="374">值为任意的其他控制信号均未在图中标出。</text>
+  </g>
+</svg>
