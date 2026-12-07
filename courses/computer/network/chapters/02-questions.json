@@ -4314,5 +4314,430 @@
     "answer": [
       "A"
     ]
+  },
+  {
+    "id": "net-csg-152538184fd6fd",
+    "type": "case",
+    "stem": "某理想带宽受限线路的带宽为 4 kHz，目标速率为 32 kb/s。仅按香农容量模型，忽略编码实现限制。",
+    "conceptId": "capacity",
+    "group": "信道的极限容量",
+    "explanationSupplement": "（1）32/4=8 bit/s/Hz，解 1+S/N=2⁸ 得线性比 255。\n（2）10log₁₀255≈24.07 dB。\n（3）不足。四个状态每码元携带 2 bit，奈奎斯特约束给出 2×4 kHz×2=16 kb/s，还要改变带宽或调制状态数。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/physical_layer/#13",
+      "ref": "topic-physical/13",
+      "number": 13,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "prompts": [
+      "写出最低线性信噪比。",
+      "把它换算成 dB。",
+      "若系统实际仅以 4 状态调制在理想低通最大码元速率运行，提升信噪比足以实现目标速率吗？"
+    ],
+    "number": 151
+  },
+  {
+    "id": "net-csg-5368ac4e94a915",
+    "type": "single",
+    "stem": "理想无噪声低通信道带宽 5 kHz，用 64-QAM（64 个可判别状态）。最大比特率是多少？",
+    "conceptId": "capacity",
+    "group": "信道的极限容量",
+    "explanationSupplement": "奈奎斯特上限为 2×5000×log₂64=60000 bit/s。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2009/#34",
+      "ref": "year-2009/34",
+      "number": 34,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "30 kb/s",
+      "B": "320 kb/s",
+      "C": "10 kb/s",
+      "D": "60 kb/s"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 152
+  },
+  {
+    "id": "net-csg-a886a99b500754",
+    "type": "single",
+    "stem": "某链路采用 8-PSK，映射不加冗余，每秒传 18000 bit。每秒需要多少码元？",
+    "conceptId": "encoding",
+    "group": "基带编码与载波调制",
+    "explanationSupplement": "每个码元携带 log₂8=3 bit，所以为 18000/3。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2011/#34",
+      "ref": "year-2011/34",
+      "number": 34,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "9000 Baud",
+      "B": "18000 Baud",
+      "C": "2250 Baud",
+      "D": "6000 Baud"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 153
+  },
+  {
+    "id": "net-csg-2a1a6d92be751a",
+    "type": "single",
+    "stem": "16-QAM 信号每秒发送 2500 个码元，忽略编码和帧开销。它的原始比特率是？",
+    "conceptId": "encoding",
+    "group": "基带编码与载波调制",
+    "explanationSupplement": "每码元 log₂16=4 bit，因此 2500×4=10000 bit/s。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/physical_layer/#10",
+      "ref": "topic-physical/10",
+      "number": 10,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "625 bit/s",
+      "B": "2500 bit/s",
+      "C": "10000 bit/s",
+      "D": "40000 bit/s"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 154
+  },
+  {
+    "id": "net-csg-de1707f8cf0e0f",
+    "type": "single",
+    "stem": "带宽 10 kHz 的信道线性信噪比为 31。实际实现做到香农上限的 60%，速率是多少？",
+    "conceptId": "capacity",
+    "group": "信道的极限容量",
+    "explanationSupplement": "香农上限是 10 kHz×log₂32=50 kb/s，乘 0.6 为 30 kb/s。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2016/#34",
+      "ref": "year-2016/34",
+      "number": 34,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "18 kb/s",
+      "B": "60 kb/s",
+      "C": "30 kb/s",
+      "D": "50 kb/s"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 155
+  },
+  {
+    "id": "net-csg-69827d7d6e3488",
+    "type": "single",
+    "stem": "线路带宽 100 kHz，线性 S/N=63。发送一个 1500 B 的分组，按香农上限计算的最短发送时延为？",
+    "conceptId": "capacity",
+    "group": "信道的极限容量",
+    "explanationSupplement": "容量上限 600 kb/s，发送时间为 1500×8/600000=0.02 s。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2026/#34",
+      "ref": "year-2026/34",
+      "number": 34,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "40 ms",
+      "B": "20 ms",
+      "C": "2.5 ms",
+      "D": "25 ms"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 156
+  },
+  {
+    "id": "net-csg-674d3a3308aa8b",
+    "type": "single",
+    "stem": "同一理想带宽下，希望无噪声时的奈奎斯特上限至少达到线性 S/N=255 的香农上限。最少需要多少个信号状态？",
+    "conceptId": "capacity",
+    "group": "信道的极限容量",
+    "explanationSupplement": "解 2W log₂M ≥ W log₂256，得到 log₂M≥4。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2017/#34",
+      "ref": "year-2017/34",
+      "number": 34,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "8",
+      "B": "256",
+      "C": "32",
+      "D": "16"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 157
+  },
+  {
+    "id": "net-csg-0095ccdae87a14",
+    "type": "single",
+    "stem": "某信道频段 1.2–1.5 MHz，信号功率为噪声的 15 倍。香农上限是什么？",
+    "conceptId": "capacity",
+    "group": "信道的极限容量",
+    "explanationSupplement": "带宽为 0.3 MHz，乘 log₂(1+15)=4，得 1.2 Mb/s。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408simulate/6/#34",
+      "ref": "sim-6/34",
+      "number": 34,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "4.5 Mb/s",
+      "B": "6.0 Mb/s",
+      "C": "1.2 Mb/s",
+      "D": "0.9 Mb/s"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 158
+  },
+  {
+    "id": "net-csg-2ab03a1fca404b",
+    "type": "single",
+    "stem": "某线路采用差分曼彻斯特，约定“位首发生跳变表示 0”。第一位开始前电平为高。按图读出四位。",
+    "conceptId": "encoding",
+    "group": "基带编码与载波调制",
+    "explanationSupplement": "第一位起始不变、第二位起始跳变、第三位起始不变、第四位起始跳变。四位中间都跳变。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2013/#34",
+      "ref": "year-2013/34",
+      "number": 34,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "0101",
+      "B": "1001",
+      "C": "1010",
+      "D": "1111"
+    },
+    "answer": [
+      "C"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-2ab03a1fca404b.svg",
+      "alt": "某差分曼彻斯特信号的四个位区间"
+    },
+    "number": 159
+  },
+  {
+    "id": "net-csg-8ded1a8a865bf4",
+    "type": "single",
+    "stem": "一根二进制异步串行线每秒发送 19200 bit，每字符含 1 个起始位、8 个数据位、1 个校验位及 2 个停止位。持续 3 秒能传多少字符？",
+    "conceptId": "direction",
+    "group": "串行、并行与通信方向",
+    "explanationSupplement": "字符占用 12 bit，19200×3/12=4800。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#19",
+      "ref": "topic-datalink/19",
+      "number": 19,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "7200",
+      "B": "4800",
+      "C": "5760",
+      "D": "6400"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 160
+  },
+  {
+    "id": "net-csg-f7fb2846b0f09d",
+    "type": "single",
+    "stem": "某信号最高频率 6 kHz，采样恰取理论无失真最低采样率。每个样值用 10 bit 表示，PCM 原始码流是多少？",
+    "conceptId": "encoding",
+    "group": "基带编码与载波调制",
+    "explanationSupplement": "最低采样率 12 ksample/s，每样本 10 bit。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#68",
+      "ref": "topic-datalink/68",
+      "number": 68,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "240 kb/s",
+      "B": "60 kb/s",
+      "C": "96 kb/s",
+      "D": "120 kb/s"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 161
+  },
+  {
+    "id": "net-csg-c25575d2bc4780",
+    "type": "single",
+    "stem": "采用异步串行传送的接收器，为什么每字符以一个起始位开头？",
+    "conceptId": "direction",
+    "group": "串行、并行与通信方向",
+    "explanationSupplement": "异步接收端利用起始沿对齐本字符的采样时刻，之后按约定速率读取数据位和停止位。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#23",
+      "ref": "topic-datalink/23",
+      "number": 23,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "指示使用全双工",
+      "B": "让校验覆盖更多位",
+      "C": "保证所有字符长度可变",
+      "D": "为该字符重新建立采样定时"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 162
+  },
+  {
+    "id": "net-csg-3e214d30a07471",
+    "type": "single",
+    "stem": "一份接口规范给出了信号先拉高、保持 10 ns、随后采样的顺序。该约定属于接口的什么特性？",
+    "conceptId": "physical-basics",
+    "group": "物理层的接口特性",
+    "explanationSupplement": "规程特性描述事件发生的先后顺序和时序。电气特性描述如电平数值与阻抗。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2012/#34",
+      "ref": "year-2012/34",
+      "number": 34,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "机械特性",
+      "B": "单纯电气特性",
+      "C": "规程特性",
+      "D": "地址分配特性"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 163
+  },
+  {
+    "id": "net-csg-5b1e5697f5792b",
+    "type": "single",
+    "stem": "以太网接入端口记录“双方共同选择 1 Gb/s 全双工”。标称能力的交换与共同模式选择属于什么机制？",
+    "conceptId": "media",
+    "group": "有线与无线传输媒体及以太网物理标准",
+    "explanationSupplement": "自动协商在链路建立期间交换双方能力，按共同参数建立正常工作模式。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#55",
+      "ref": "topic-datalink/55",
+      "number": 55,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "自动协商",
+      "B": "截断指数退避",
+      "C": "静态链路聚合",
+      "D": "ARP"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 164
+  },
+  {
+    "id": "net-csg-ea6658fa1acf9f",
+    "type": "single",
+    "stem": "一种二进制载波调制用两个载波频率分别表示 0 和 1，振幅保持不变。是哪种方式？",
+    "conceptId": "encoding",
+    "group": "基带编码与载波调制",
+    "explanationSupplement": "FSK 通过频率区分码元；ASK 改振幅，PSK 改相位。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2024/#34",
+      "ref": "year-2024/34",
+      "number": 34,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "差分曼彻斯特",
+      "B": "2-FSK",
+      "C": "BPSK",
+      "D": "2-ASK"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 165
+  },
+  {
+    "id": "net-csg-afcc5f58917561",
+    "type": "single",
+    "stem": "理想低通无噪声信道带宽 80 kHz，采用 4 个离散电平。只按奈奎斯特算，每秒最多能发送多少比特？",
+    "conceptId": "capacity",
+    "group": "信道的极限容量",
+    "explanationSupplement": "80 kHz×2=160 kBaud，每个码元 log₂4=2 bit。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2022/#34",
+      "ref": "year-2022/34",
+      "number": 34,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "160 kb/s",
+      "B": "320 kb/s",
+      "C": "640 kb/s",
+      "D": "80 kb/s"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 166
+  },
+  {
+    "id": "net-csg-0eca96c2985468",
+    "type": "single",
+    "stem": "一个测试信号的相邻两个周期起点相差 25 ms。其频率是多少？",
+    "conceptId": "physical-basics",
+    "group": "物理层的接口特性",
+    "explanationSupplement": "周期是 0.025 s，频率为其倒数 40 Hz。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#78",
+      "ref": "topic-datalink/78",
+      "number": 78,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "400 Hz",
+      "B": "40 Hz",
+      "C": "25 Hz",
+      "D": "4 Hz"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 167
   }
 ]

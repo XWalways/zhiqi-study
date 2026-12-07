@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zhiqi-study-v6';
+const CACHE_NAME = 'zhiqi-study-v7';
 
 self.addEventListener('install', event => {
   self.skipWaiting();
@@ -6,8 +6,8 @@ self.addEventListener('install', event => {
     caches.open(CACHE_NAME).then(cache => cache.addAll([
       './',
       './index.html',
-      './assets/styles.css?v=organization-3',
-      './assets/app.js?v=organization-3',
+      './assets/styles.css?v=network-8',
+      './assets/app.js?v=network-8',
       './assets/quiz.js',
       './manifest.webmanifest',
     ]).catch(() => {}))

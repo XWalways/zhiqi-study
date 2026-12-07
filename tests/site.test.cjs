@@ -384,7 +384,11 @@ test('computer/network builds the lecture and supplements with diagram and quiz 
       assert.ok(sections.has(question.conceptId), question.id);
       assert.equal(question.source, undefined);
       const source = originals[i].source;
-      assert.ok(source.url.startsWith(questionBank.catalog.replace('/category/network', '/paper/paperId/')));
+      if (source.collection === 'csgraduates') {
+        assert.match(source.url, /^https:\/\/csgraduates\.com\/study_methods\/.*#\d/);
+      } else {
+        assert.ok(source.url.startsWith(questionBank.catalog.replace('/category/network', '/paper/paperId/')));
+      }
       const key = `${source.url}#${source.part || ''}`;
       assert.ok(!sourceParts.has(key), key);
       sourceParts.add(key);
@@ -434,7 +438,7 @@ test('computer/network accounts for each deduplicated item and assigns each publ
   const { chapters } = require(`${base}/course.json`);
   const { courseSelection } = questionBank;
   for (const { id } of chapters) {
-    const questions = require(`${base}/chapters/${id}-questions.json`);
+    const questions = require(`${base}/chapters/${id}-questions.json`).filter(q => q.source.collection !== 'csgraduates');
     assert.equal(questions.length, courseSelection.countByChapter[id]);
     for (const question of questions) {
       assert.ok(!questionsById.has(question.id), question.id);
@@ -497,7 +501,7 @@ test('computer/network publishes verified answers and keeps exercises with unava
   }
   assert.equal(questions.filter(q => q.type === 'pending').length, siteReview.pendingAfterReview);
 
-  const cases = questions.filter(q => q.type === 'case');
+  const cases = questions.filter(q => q.type === 'case' && q.source.collection !== 'csgraduates');
   assert.equal(cases.length, siteReview.requestedCases);
   assert.equal(cases.filter(q => q.source.answerReview.referenceAnswerAvailable).length, siteReview.casesWithSourceAnswer);
   for (const q of cases) {
@@ -519,6 +523,64 @@ test('computer/network publishes verified answers and keeps exercises with unava
   assert.match(corrected.stem, /202\.115\.2\.160/);
   assert.deepEqual(corrected.answer, ['B']);
   assert.equal(corrected.options.B, '202.115.2.128/26');
+});
+
+test('computer/network reconciles the supplemental question review and publishes complete exercises', () => {
+  const base = '../courses/computer/network';
+  const { chapters } = require(`${base}/course.json`);
+  const { questionBank, supplementReferences } = require(`${base}/source-coverage.json`);
+  const { supplementReview: review } = questionBank;
+  const selection = require(`${base}/${review.index}`);
+  const all = chapters.flatMap(({ id }) => require(`${base}/chapters/${id}-questions.json`));
+  const questionsById = new Map(all.map(q => [q.id, q]));
+  const published = new Set();
+  const counts = {};
+  for (const [ref, record] of Object.entries(selection.items)) {
+    counts[record.status] = (counts[record.status] || 0) + 1;
+    assert.equal(record.url.split('#')[0], selection.pages[ref.split('/')[0]].url, ref);
+    if (record.status !== 'included') {
+      assert.ok(record.reason.trim(), ref);
+      assert.equal(record.id, undefined, ref);
+      if (record.retained) {
+        assert.ok(questionsById.has(record.retained) || selection.items[record.retained], ref);
+      }
+      continue;
+    }
+    const question = questionsById.get(record.id);
+    assert.ok(question, ref);
+    assert.equal(question.source.ref, ref);
+    assert.equal(question.source.url, record.url);
+    assert.equal(question.conceptId, record.conceptId);
+    assert.ok(!published.has(question.id), question.id);
+    published.add(question.id);
+    if (question.type === 'case') {
+      assert.equal(question.prompts.length, question.explanationSupplement.split('\n').length, ref);
+      assert.equal(quiz.isScored(question), false, ref);
+    } else {
+      assert.equal(record.type, 'choice', ref);
+      assert.equal(quiz.grade(question, question.answer), true, ref);
+    }
+  }
+  const added = all.filter(q => q.source.collection === 'csgraduates');
+  assert.deepEqual(published, new Set(added.map(q => q.id)));
+  assert.equal(added.filter(quiz.isScored).length, review.addedScored);
+  assert.equal(added.filter(q => q.type === 'case').length, review.addedCases);
+  assert.equal(added.filter(q => q.figure).length, review.diagramExercises);
+  assert.equal(all.length, review.baseline + published.size);
+  assert.deepEqual(counts, review.decisions);
+  assert.deepEqual(counts, selection.decisionTotals);
+  assert.equal(Object.keys(selection.pages).length, review.pages);
+  assert.equal(Object.keys(selection.items).length, review.courseCandidates);
+  assert.equal(Object.values(selection.pages).reduce((sum, page) => sum + page.reviewedHeadings, 0), review.reviewedHeadings);
+  assert.equal(Object.values(selection.pages).reduce((sum, page) => sum + page.courseCandidates, 0), review.courseCandidates);
+  assert.equal(added.find(q => q.source.ref === 'year-2018/42').source.part, '3');
+  assert.ok(!fs.existsSync(path.join(dist, 'computer/network', review.index)));
+
+  const visuals = chapters.flatMap(({ id }) => require(`${base}/chapters/${id}-lessons.json`).visuals);
+  const qam = visuals.find(visual => visual.type === 'net-qam-constellation');
+  assert.equal(new Set(qam.diagram.series[0].points.map(point => point.join(','))).size, 16);
+  assert.equal(qam.diagram.series[0].scatter, true);
+  assert.equal(visuals.length, 82 + supplementReferences.lessonFiguresAdded);
 });
 
 test('computer/network publishes each device lab in its lesson with copyable commands', () => {

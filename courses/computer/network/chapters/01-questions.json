@@ -2782,5 +2782,525 @@
     "answer": [
       "C"
     ]
+  },
+  {
+    "id": "net-csg-c2ef45a1283ecb",
+    "type": "single",
+    "stem": "6400 B 文件均分，每个分组可用载荷 800 B、线上总长 1000 B。经过两条 8 Mb/s 等速存储转发链路，忽略传播和处理时延，从开始发送到全部收到至少多久？",
+    "conceptId": "switching",
+    "group": "电路交换、报文交换和分组交换",
+    "explanationSupplement": "8 个分组，每跳发送一个需 1 ms；两跳流水线用 (8+2−1)×1=9 ms。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408simulate/8/#33",
+      "ref": "sim-8/33",
+      "number": 33,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "10 ms",
+      "B": "8 ms",
+      "C": "16 ms",
+      "D": "9 ms"
+    },
+    "answer": [
+      "D"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-c2ef45a1283ecb.svg",
+      "alt": "发送端、路由器、接收端的连接示意"
+    },
+    "number": 97
+  },
+  {
+    "id": "net-csg-cd1ade2bf23346",
+    "type": "single",
+    "stem": "某条两跳路径的两段均为 4 Mb/s。一个 8000 bit 报文可以整体存储转发，也可以分成四个等长分组逐个存储转发。忽略首部和传播，两方案分别多久？",
+    "conceptId": "switching",
+    "group": "电路交换、报文交换和分组交换",
+    "explanationSupplement": "整份报文每跳发送 2 ms；分组每跳 0.5 ms，按 4+2−1 个时隙计。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2013/#35",
+      "ref": "year-2013/35",
+      "number": 35,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "4 ms、2.5 ms",
+      "B": "8 ms、2 ms",
+      "C": "4 ms、4 ms",
+      "D": "2 ms、2 ms"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 98
+  },
+  {
+    "id": "net-csg-a1e06a79e85b07",
+    "type": "single",
+    "stem": "A 与 B 之间有一个存储转发节点。两跳均为 8 Mb/s，传播时延忽略。发送同一份 6000 B 数据：整体报文转发、分成 6 个等大分组（无首部开销）、或经过 4 ms 建链后电路交换。哪种先完成？",
+    "conceptId": "switching",
+    "group": "电路交换、报文交换和分组交换",
+    "explanationSupplement": "两跳报文转发 12 ms，分组流水 7 ms，电路交换 4+6=10 ms。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2025/#33",
+      "ref": "year-2025/33",
+      "number": 33,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "三者同时",
+      "B": "分组交换",
+      "C": "电路交换",
+      "D": "报文交换"
+    },
+    "answer": [
+      "B"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-a1e06a79e85b07.svg",
+      "alt": "发送端、中间节点、接收端的连接示意"
+    },
+    "number": 99
+  },
+  {
+    "id": "net-csg-562d3aae54a901",
+    "type": "single",
+    "stem": "两条候选路径各由三段链路组成。甲为 80、10、40 Mb/s，乙为 20、20、20 Mb/s。固定走一条路径传大文件，两条路径各自的长期吞吐上限是多少？",
+    "conceptId": "performance",
+    "group": "速率、时延与利用率",
+    "explanationSupplement": "串联链路的长期吞吐取瓶颈速率，各路径分别取最小值。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2024/#33",
+      "ref": "year-2024/33",
+      "number": 33,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "甲 40 Mb/s，乙 20 Mb/s",
+      "B": "甲 80 Mb/s，乙 20 Mb/s",
+      "C": "甲 10 Mb/s，乙 60 Mb/s",
+      "D": "甲 10 Mb/s，乙 20 Mb/s"
+    },
+    "answer": [
+      "D"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-562d3aae54a901.svg",
+      "alt": "两条路径的各段速率"
+    },
+    "number": 100
+  },
+  {
+    "id": "net-csg-2c70303705bc91",
+    "type": "single",
+    "stem": "一个 8000 B 文件切成 8 个同样大小的线上分组。经过两条 20 Mb/s 存储转发链路，每条链路的单向带宽时延积是 6000 bit。全部到达要多久？",
+    "conceptId": "performance",
+    "group": "速率、时延与利用率",
+    "explanationSupplement": "每跳发送 8000/20 Mb/s=0.4 ms，两个单程各传播 6000/20 Mb/s=0.3 ms。因此 (8+2−1)×0.4+2×0.3=4.2 ms。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2023/#33",
+      "ref": "year-2023/33",
+      "number": 33,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "4.2 ms",
+      "B": "3.9 ms",
+      "C": "4.8 ms",
+      "D": "3.6 ms"
+    },
+    "answer": [
+      "A"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-2c70303705bc91.svg",
+      "alt": "发送端、路由器、接收端的连接示意"
+    },
+    "number": 101
+  },
+  {
+    "id": "net-csg-d9051e228ebfc4",
+    "type": "single",
+    "stem": "一个 1500 B 分组以 1/4 概率进入 3 Mb/s 链路，以 3/4 概率进入 12 Mb/s 链路。仅计算发送时延，平均是多少？",
+    "conceptId": "performance",
+    "group": "速率、时延与利用率",
+    "explanationSupplement": "两条链路的发送时间分别为 4 ms 和 1 ms，加权得 4×1/4+1×3/4=1.75 ms。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/network_layer/#28",
+      "ref": "topic-network/28",
+      "number": 28,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "1.25 ms",
+      "B": "3.25 ms",
+      "C": "1.75 ms",
+      "D": "2.5 ms"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 102
+  },
+  {
+    "id": "net-csg-64f4d058b5011e",
+    "type": "single",
+    "stem": "一段 480 B 的应用数据经过三层封装，每层各增加 20 B，且各层都只有一个数据单元。按最终数据单元计算，有效载荷比例约为？",
+    "conceptId": "encapsulation",
+    "group": "封装、转发与解封装",
+    "explanationSupplement": "有效载荷 480 B，线上计算口径为 480+3×20=540 B。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2017/#33",
+      "ref": "year-2017/33",
+      "number": 33,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "88.9%",
+      "B": "92.3%",
+      "C": "80.0%",
+      "D": "96.0%"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 103
+  },
+  {
+    "id": "net-csg-41e5ce7e81d140",
+    "type": "single",
+    "stem": "某协议规定收到 REQ 后须在 30 ms 内发 ACK。限制“30 ms 内”属于协议哪个要素？",
+    "conceptId": "protocol-service",
+    "group": "对等实体、协议与层间服务",
+    "explanationSupplement": "REQ 与 ACK 的含义由语义定义；等待期限属于事件时序。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2020/#33",
+      "ref": "year-2020/33",
+      "number": 33,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "地址分配",
+      "B": "语法",
+      "C": "时序",
+      "D": "语义"
+    },
+    "answer": [
+      "C"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-41e5ce7e81d140.svg",
+      "alt": "请求和确认的先后顺序"
+    },
+    "number": 104
+  },
+  {
+    "id": "net-csg-359e2081094d28",
+    "type": "single",
+    "stem": "6 个终端彼此用独立全双工点到点链路直连。总链路数、每台所需端口数分别是多少？",
+    "conceptId": "network-types",
+    "group": "计算机网络的定义与分类",
+    "explanationSupplement": "每台接其他 5 台，两端重复计数，6×5/2=15。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#56",
+      "ref": "topic-datalink/56",
+      "number": 56,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "15、5",
+      "B": "30、5",
+      "C": "6、1",
+      "D": "15、6"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 105
+  },
+  {
+    "id": "net-csg-d26504e9f0997a",
+    "type": "single",
+    "stem": "一份 IPv4 数据报经过 2 个中间路由器到目的主机。只统计参与该数据报处理的设备，哪一层在四个设备上都处理同一网络层数据报，而 TCP 只由两个端系统处理？",
+    "conceptId": "encapsulation",
+    "group": "封装、转发与解封装",
+    "explanationSupplement": "源、两台中间路由器与目的端都处理 IP；在普通 IP 转发中，中间路由器不终止 TCP。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/network_layer/#61",
+      "ref": "topic-network/61",
+      "number": 61,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "应用层",
+      "B": "网络层",
+      "C": "会话层",
+      "D": "传输层"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 106
+  },
+  {
+    "id": "net-csg-aede80a4583b0e",
+    "type": "single",
+    "stem": "一个采集器每秒发送 30 页等长文本，每页 25 行，每行 72 字符，按一个字符 1 B、无额外开销计算。至少需要多少比特率？",
+    "conceptId": "performance",
+    "group": "速率、时延与利用率",
+    "explanationSupplement": "30×25×72×8=432000 bit/s。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#45",
+      "ref": "topic-datalink/45",
+      "number": 45,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "3456 kb/s",
+      "B": "54 kb/s",
+      "C": "432 kb/s",
+      "D": "432 B/s"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 107
+  },
+  {
+    "id": "net-csg-b5c8e9767ccc00",
+    "type": "single",
+    "stem": "传播往返时延 160 ms，链路速率 100 kb/s。向另一端发送一个完整的 1200 bit 帧，忽略处理和排队，最早何时全部到达？",
+    "conceptId": "performance",
+    "group": "速率、时延与利用率",
+    "explanationSupplement": "传播单程 80 ms；最后一比特发上链路还用 1200/100000=12 ms。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#53",
+      "ref": "topic-datalink/53",
+      "number": 53,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "80 ms",
+      "B": "12 ms",
+      "C": "172 ms",
+      "D": "92 ms"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 108
+  },
+  {
+    "id": "net-csg-06b31bdd5e50b1",
+    "type": "single",
+    "stem": "两跳存储转发，每段 8 Mb/s，无传播时延。承载 2400 B 载荷，三个候选有效载荷长度为 1200、600、300 B，每包另加 200 B 首部。哪个候选完成最快？",
+    "conceptId": "switching",
+    "group": "电路交换、报文交换和分组交换",
+    "explanationSupplement": "三种分别为 (2+1)×1.4=4.2 ms、(4+1)×0.8=4.0 ms、(8+1)×0.5=4.5 ms。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/network_layer/#12",
+      "ref": "topic-network/12",
+      "number": 12,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "300 B",
+      "B": "1200 B",
+      "C": "三种一样",
+      "D": "600 B"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 109
+  },
+  {
+    "id": "net-csg-bf2a6d9bac62eb",
+    "type": "single",
+    "stem": "一个恰好 1600 B 的分组沿 4、8、16 Mb/s 三跳链路经过存储转发，单程传播各 2 ms。首包从源开始发送到目的端全部收到至少多少？",
+    "conceptId": "switching",
+    "group": "电路交换、报文交换和分组交换",
+    "explanationSupplement": "三跳发送时间分别 3.2、1.6、0.8 ms，传播共 6 ms，总计 11.6 ms。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/network_layer/#63",
+      "ref": "topic-network/63",
+      "number": 63,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "15.6 ms",
+      "B": "5.6 ms",
+      "C": "11.6 ms",
+      "D": "8.0 ms"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 110
+  },
+  {
+    "id": "net-csg-d514bcec87130c",
+    "type": "single",
+    "stem": "每份应用数据 360 B，经 TCP、IP、以太网封装各增加 20、20、18 B。按以太帧在 8 Mb/s 链路上连续发送，忽略帧间隔和其他开销，有效载荷速率约多少？",
+    "conceptId": "encapsulation",
+    "group": "封装、转发与解封装",
+    "explanationSupplement": "应用占比 360/(360+58)≈86.12%，乘 8 得约 6.89 Mb/s。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/network_layer/#15",
+      "ref": "topic-network/15",
+      "number": 15,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "5.80 Mb/s",
+      "B": "7.60 Mb/s",
+      "C": "6.89 Mb/s",
+      "D": "8 Mb/s"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 111
+  },
+  {
+    "id": "net-csg-50b764f30089e3",
+    "type": "single",
+    "stem": "某连接固定用 120 B 建连和 40 B 拆除。业务希望固定会话开销不超过所发送总字节的 10%，忽略数据分组的其他首部。每次连接至少传多少有效数据？",
+    "conceptId": "performance",
+    "group": "速率、时延与利用率",
+    "explanationSupplement": "令有效数据为 D，有 160/(D+160)≤0.10，因此 D≥1440。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/transport_layer/#39",
+      "ref": "topic-transport/39",
+      "number": 39,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "1600 B",
+      "B": "160 B",
+      "C": "1280 B",
+      "D": "1440 B"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 112
+  },
+  {
+    "id": "net-csg-3cfdb7debb6771",
+    "type": "single",
+    "stem": "在以太网封装 IPv4/UDP 时，目的 MAC、目的 IPv4 地址、目的 UDP 端口的长度依次是多少？",
+    "conceptId": "encapsulation",
+    "group": "封装、转发与解封装",
+    "explanationSupplement": "三层分别使用 48 位以太网地址、32 位 IPv4 地址和 16 位 UDP 端口。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/transport_layer/#27",
+      "ref": "topic-transport/27",
+      "number": 27,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "32、48、16 bit",
+      "B": "48、32、16 bit",
+      "C": "48、16、32 bit",
+      "D": "64、32、8 bit"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 113
+  },
+  {
+    "id": "net-csg-0ccfca3aafc2dc",
+    "type": "single",
+    "stem": "监控系统每 60 秒看到 4500 帧，每帧平均记录 1600 bit，以此统计口径测得平均吞吐是多少？",
+    "conceptId": "performance",
+    "group": "速率、时延与利用率",
+    "explanationSupplement": "4500×1600 bit 除以 60 秒得到 120000 bit/s。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/network_layer/#42",
+      "ref": "topic-network/42",
+      "number": 42,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "960 kb/s",
+      "B": "7.2 Mb/s",
+      "C": "12 kb/s",
+      "D": "120 kb/s"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 114
+  },
+  {
+    "id": "net-csg-afea10ce634ee2",
+    "type": "single",
+    "stem": "应用把一个数据单元交给本机传输层。此时哪一项属于同层协议而非本机层间服务接口？",
+    "conceptId": "protocol-service",
+    "group": "对等实体、协议与层间服务",
+    "explanationSupplement": "同层实体遵循横向的协议；层间调用与通知属于本地的服务。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2026/#33",
+      "ref": "year-2026/33",
+      "number": 33,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "本机内核把收到的数据交给应用",
+      "B": "本机应用调用 write 发出数据",
+      "C": "两端 TCP 实体约定如何解释序号及确认号",
+      "D": "本地网卡向驱动报告收包"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 115
+  },
+  {
+    "id": "net-csg-840d4a89830fd4",
+    "type": "single",
+    "stem": "接收端从标准以太网帧中取出 IPv4 数据报，再从 IPv4 载荷中取出 TCP 段。这个过程所展示的关系是什么？",
+    "conceptId": "encapsulation",
+    "group": "封装、转发与解封装",
+    "explanationSupplement": "下层封装时，把完整上层 PDU 作为载荷。接收端按协议标记逐层处理并去掉本层首部。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/network_layer/#56",
+      "ref": "topic-network/56",
+      "number": 56,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "每一层的首部都不可移除",
+      "B": "上层 PDU 作为下层的载荷逐层承载",
+      "C": "传输层首部总会出现在以太网首部外侧",
+      "D": "交换机转发时须先取出 TCP 应用数据"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 116
   }
 ]

@@ -14182,5 +14182,1861 @@
     "answer": [
       "B"
     ]
+  },
+  {
+    "id": "net-csg-67d49549e4b2d7",
+    "type": "case",
+    "stem": "两个共享半双工站点相隔 3 km，传播速度为 200 m/μs，发送速率为 10 Mb/s。忽略中间设备时延。无冲突时，两站之间连续传输 1500 B 载荷的普通以太网帧，每帧另有 18 B 帧开销、8 B 前导码及帧定界符和 12 字节时间的帧间隔。",
+    "conceptId": "csma-cd",
+    "group": "共享以太网的 CSMA/CD",
+    "explanationSupplement": "（1）单向传播 15 μs。同时发送时 A 在 15 μs 后检测，最迟接近 30 μs。\n（2）每帧占用 1538 字节时间，载荷效率为 1500/1538≈97.53%。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2010/#47",
+      "ref": "year-2010/47",
+      "number": 47,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "prompts": [
+      "比较两端同时发送与 B 在 A 的信号到达前一刻发送时，A 检测到碰撞的时间。",
+      "忽略首尾传播影响，连续传输的载荷效率约是多少？"
+    ],
+    "number": 488
+  },
+  {
+    "id": "net-csg-1ffcd57ae88ac7",
+    "type": "case",
+    "stem": "客户端 C 访问不同网段的 Web 服务，通过只有一层 NAT 的边界路由器 R。抓包位于 C 的网卡。假设同网段无静态邻居条目。",
+    "conceptId": "ip-mac-boundary",
+    "group": "MAC 与 IP 的寻址范围",
+    "explanationSupplement": "（1）C 解析 10.0.0.1，即第一跳网关的地址。\n（2）R 执行源地址转换，线上源 IP 为 198.51.100.10，目的 IP 仍是 203.0.113.20。\n（3）0x0800 表明链路载荷为 IPv4，协议号 6 表明 IPv4 载荷是 TCP。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2011/#47",
+      "ref": "year-2011/47",
+      "number": 47,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "prompts": [
+      "首次发送该 TCP 连接的报文前，C 需要解析谁的 MAC 地址？",
+      "图中 R 外网接口转出 HTTP 请求时，源 IP 和目的 IP 各是什么？",
+      "抓到的类型字段为 0x0800，IPv4 协议字段为 6，这两处字段分别说明什么？"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-1ffcd57ae88ac7.svg",
+      "alt": "客户端 C、NAT 路由器 R、外网接口、Web 服务的连接示意"
+    },
+    "number": 489
+  },
+  {
+    "id": "net-csg-7c6f2a37c6d05e",
+    "type": "case",
+    "stem": "两端通过双向 GBN 发送等长帧并捎带确认。发送和确认号都是 3 位，确认号代表期待对方的下一帧。帧发送耗时 60 μs，数据首比特发出至确认开始返回前的往返传播共 540 μs。忽略确认帧发送和等待确认的额外时间。",
+    "conceptId": "go-back-n",
+    "group": "回退 N 帧协议 GBN",
+    "explanationSupplement": "（1）GBN 上限是 7。满载要求至少 (60+540)/60=10，故该编号长度达不到满载。\n（2）甲收到 5 后期待 6，下次捎带的确认号写 6。乙报文中的确认号 2 表示乙还在等待甲的 2。\n（3）从最早未确认的 2 起，依次重发 2、3、4、5、6。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2017/#47",
+      "ref": "year-2017/47",
+      "number": 47,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "prompts": [
+      "窗口最大可设多大，达到满载至少需多大？",
+      "甲收到乙发送的 F(5,2)，若甲期望乙的 5 号帧且其 CRC 正确，下次捎带确认标号是多少？",
+      "若甲最早未确认的是 2，已连续发至 6，随后 2 超时，应重发哪些？"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-7c6f2a37c6d05e.svg",
+      "alt": "双向数据帧分别携带两种编号"
+    },
+    "number": 490
+  },
+  {
+    "id": "net-csg-9dc8272fbd156b",
+    "type": "case",
+    "stem": "办公主机、递归解析器和默认网关均接在同一交换机，Web 服务器在公网。开机时交换表、主机 ARP 缓存和 DNS 缓存均为空。忽略其他流量及并发预连接。",
+    "conceptId": "switch-learning",
+    "group": "以太网交换机自学习与转发",
+    "explanationSupplement": "（1）查询本地递归解析器的 IP 对应的 MAC。\n（2）按以太帧源地址，把办公主机的 MAC 学到接收请求的接入口。\n（3）如网关邻居仍未知，先 ARP 查询网关 MAC，然后和公网 Web 服务建立 TCP 连接，最后发送 HTTP 请求。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2021/#47",
+      "ref": "year-2021/47",
+      "number": 47,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "prompts": [
+      "主机需先查询谁的链路地址才能访问本地递归解析器？",
+      "交换机从 ARP 请求中学习哪一个 MAC 与端口？",
+      "从获得 DNS 结果到第一个 HTTP 请求上网，要先完成哪些步骤？"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-9dc8272fbd156b.svg",
+      "alt": "解析器在同一交换网段，服务器位于网关外"
+    },
+    "number": 491
+  },
+  {
+    "id": "net-csg-2c8f241273cee5",
+    "type": "case",
+    "stem": "H1 单独接交换机端口。H2、H3 先接共享半双工集线器，再由集线器接交换机。无线 AP 桥接到同一 VLAN。默认网关承担出网转发。",
+    "conceptId": "ethernet-devices",
+    "group": "集线器与交换机",
+    "explanationSupplement": "（1）有两个有线接入域，H1 的端口链路一个，H2/H3 的共享段一个。H2 和 H3 的传输在共享段可以碰撞。\n（2）在同一 VLAN 内处于一个二层广播域。\n（3）能。桥接 AP 会把客户端广播交给同一 VLAN，服务端可收到。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2022/#47",
+      "ref": "year-2022/47",
+      "number": 47,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "prompts": [
+      "仅看 H1 与 H2/H3 的有线接入，按共享介质分段的口径，它们共有几个碰撞域，H2 与 H3 能否碰撞？",
+      "它们和桥接 AP 的终端处于几个二层广播域？",
+      "无线终端刚加入，DHCP Discover 能否到达同一 VLAN 上的 DHCP 服务？"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-2c8f241273cee5.svg",
+      "alt": "交换机、半双工集线器与桥接 AP"
+    },
+    "number": 492
+  },
+  {
+    "id": "net-csg-5570a9f78dabbd",
+    "type": "case",
+    "stem": "应急网络借卫星中继连接两个地面站。每个地面站到卫星的单程路径为 30,000 km，信号传播速度为 300,000 km/s。两向同为 240 kb/s，采用 GBN，数据与 ACK 均为 1200 B，发送窗口为 7。",
+    "conceptId": "go-back-n",
+    "group": "回退 N 帧协议 GBN",
+    "explanationSupplement": "（1）信号经两段地空路径，总传播距离 60,000 km，单向耗时 0.2 s。\n（2）发送 6000×8/240000=0.2 s，加单向传播得 0.4 s。该问假设数据可以连续注入链路。\n（3）T_d=T_a=0.04 s，确认循环 0.04+0.4+0.04=0.48 s，利用率 7×0.04/0.48≈58.33%。ACK 沿两段地空路径逆向返回。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2025/#47",
+      "ref": "year-2025/47",
+      "number": 47,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "prompts": [
+      "计算地面站之间的单向传播。",
+      "忽略其他开销，上传 6000 B 的最短传播与发送合计时间是多少？",
+      "按无差错的窗口模型测算链路利用率。图中往返信号经过哪些段？"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-5570a9f78dabbd.svg",
+      "alt": "卫星中继的两个传播区段"
+    },
+    "number": 493
+  },
+  {
+    "id": "net-csg-b3f3f6bb67e283",
+    "type": "case",
+    "stem": "站点 A、B 使用一条共享电缆，端到端传播 12 μs。两端线速 50 Mb/s，A 先发，B 与 A 的起发间隔为 δ，且 0≤δ<12 μs。两端的帧均长到足以让发送期间检测到碰撞。",
+    "conceptId": "csma-cd",
+    "group": "共享以太网的 CSMA/CD",
+    "explanationSupplement": "（1）A 等 B 的信号传播回来，耗时 δ+12 μs；B 自己开始后 12−δ μs 收到 A 的信号。\n（2）A 在 20 μs 时检测，已发送 50 bit/μs×20 μs=1000 bit。\n（3）最坏接近两倍传播，即发送时长至少 24 μs，对应 1200 bit。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408simulate/8/#47",
+      "ref": "sim-8/47",
+      "number": 47,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "prompts": [
+      "写出 A 和 B 各自从开始发送到检测碰撞的时间。",
+      "若 δ=8 μs，发生碰撞时 A 已发出多少 bit？",
+      "帧要满足怎样的最小发送时长才不会提前结束？"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-b3f3f6bb67e283.svg",
+      "alt": "站点 A、共享线路、站点 B的连接示意"
+    },
+    "number": 494
+  },
+  {
+    "id": "net-csg-285c12d69e6310",
+    "type": "single",
+    "stem": "设计 CRC 时，希望对任意奇数位翻转都能发现。生成多项式应包含哪个因子？",
+    "conceptId": "crc",
+    "group": "奇偶校验与 CRC",
+    "explanationSupplement": "奇数项误差多项式在 x=1 处取值为 1。若生成多项式含 x+1，可整除的误差必须在 x=1 处为 0。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#2",
+      "ref": "topic-datalink/2",
+      "number": 2,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "x",
+      "B": "x+1",
+      "C": "x²",
+      "D": "任意常数即可"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 495
+  },
+  {
+    "id": "net-csg-0b1ac09a0d82ae",
+    "type": "single",
+    "stem": "用生成串 1011 对信息 1001 计算 CRC。线上码字由信息串和余数组成，应发送哪个串？",
+    "conceptId": "crc",
+    "group": "奇偶校验与 CRC",
+    "explanationSupplement": "先补三位 0，对 1001000 做模 2 除，余数 110，附在信息后。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#8",
+      "ref": "topic-datalink/8",
+      "number": 8,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "1001110",
+      "B": "1001011",
+      "C": "1001000",
+      "D": "1101001"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 496
+  },
+  {
+    "id": "net-csg-e68f9c1ffe4225",
+    "type": "single",
+    "stem": "用生成串 10011 验算收到的四个候选码字。哪一个的模 2 余数为 0？",
+    "conceptId": "crc",
+    "group": "奇偶校验与 CRC",
+    "explanationSupplement": "仅 1011111 可被生成串整除。余数为零表示本次校验未检出差错。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2023/#37",
+      "ref": "year-2023/37",
+      "number": 37,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "1011011",
+      "B": "1010111",
+      "C": "1010010",
+      "D": "1011111"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 497
+  },
+  {
+    "id": "net-csg-cb6addb59147b8",
+    "type": "single",
+    "stem": "要给 12 位有效数据增加海明校验，并支持单错纠正、双错检测。最少需增加多少位？",
+    "conceptId": "crc",
+    "group": "奇偶校验与 CRC",
+    "explanationSupplement": "海明部分至少 5 位，因为 2⁴<12+4+1；另外增加 1 位全码字奇偶校验，识别双错。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#57",
+      "ref": "topic-datalink/57",
+      "number": 57,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "5 位",
+      "B": "4 位",
+      "C": "6 位",
+      "D": "7 位"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 498
+  },
+  {
+    "id": "net-csg-4dddf9c264b1c9",
+    "type": "single",
+    "stem": "合法码集合为 000000、001111、110011、111100。仅凭最小码距，最多能保证检测几位错误、保证纠正几位错误？",
+    "conceptId": "crc",
+    "group": "奇偶校验与 CRC",
+    "explanationSupplement": "任意两码字异或都有 4 个 1，故最小码距为 4。检错上限 d−1=3，纠错上限 ⌊(d−1)/2⌋=1。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2025/#34",
+      "ref": "year-2025/34",
+      "number": 34,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "检测 1 位，纠正 3 位",
+      "B": "检测 2 位，纠正 2 位",
+      "C": "检测 4 位，纠正 2 位",
+      "D": "检测 3 位，纠正 1 位"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 499
+  },
+  {
+    "id": "net-csg-ea2f0f699f4d48",
+    "type": "single",
+    "stem": "二维偶校验接收到一个 3×4 的数据矩阵。若只有第 2 行和第 4 列奇偶校验失败，且保证数据位最多翻转一位，错误位在哪里？",
+    "conceptId": "crc",
+    "group": "奇偶校验与 CRC",
+    "explanationSupplement": "唯一的数据位错误同时改变所处行与列的奇偶性，二者交点即错误位置。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#41",
+      "ref": "topic-datalink/41",
+      "number": 41,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "无法在单错假设下定位",
+      "B": "第 2 行第 3 列",
+      "C": "第 1 行第 4 列",
+      "D": "第 2 行第 4 列"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 500
+  },
+  {
+    "id": "net-csg-fa164600d75f8d",
+    "type": "single",
+    "stem": "两个 8 位模式 0xA4 与 0xAF 的汉明距离是多少？",
+    "conceptId": "crc",
+    "group": "奇偶校验与 CRC",
+    "explanationSupplement": "异或结果为 0x0B，即二进制 00001011，其中有 3 个 1。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#85",
+      "ref": "topic-datalink/85",
+      "number": 85,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "4",
+      "B": "2",
+      "C": "3",
+      "D": "5"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 501
+  },
+  {
+    "id": "net-csg-7d87b7e279796d",
+    "type": "single",
+    "stem": "在 HDLC 的帧内容里，原始位串为 11111011111。仅对该内容应用标准位填充，发送端输出什么？",
+    "conceptId": "frames",
+    "group": "封装成帧与透明传输",
+    "explanationSupplement": "每遇五个连续的 1 就立刻插入 0，原有的第六位 0 仍原样保留。末尾五个 1 后也要插入 0。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2013/#37",
+      "ref": "year-2013/37",
+      "number": 37,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "111110111110",
+      "B": "1111100111110",
+      "C": "11111100111110",
+      "D": "111110011111"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 502
+  },
+  {
+    "id": "net-csg-cc925655de56dc",
+    "type": "single",
+    "stem": "接收方已移除两端的 HDLC 标志字段。帧内容中收到 1111100110，去除填充后得到什么？",
+    "conceptId": "frames",
+    "group": "封装成帧与透明传输",
+    "explanationSupplement": "读到五个连续的 1 后丢弃紧接的填充 0，第二个 0 属于原数据。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#14",
+      "ref": "topic-datalink/14",
+      "number": 14,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "11110110",
+      "B": "111110110",
+      "C": "1111100110",
+      "D": "11111110"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 503
+  },
+  {
+    "id": "net-csg-1c256b445e58bc",
+    "type": "single",
+    "stem": "GBN 发送端已连续发出 1 至 6 号帧，随后收到对 3 号帧的累计确认，确认号语义为“最后正确接收”。最早未确认帧超时时，重发哪些帧？",
+    "conceptId": "go-back-n",
+    "group": "回退 N 帧协议 GBN",
+    "explanationSupplement": "累计确认覆盖 1–3，从 4 起重发所有尚未确认的帧。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2009/#35",
+      "ref": "year-2009/35",
+      "number": 35,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "4、5、6",
+      "B": "3、4、5、6",
+      "C": "1 至 6",
+      "D": "仅 4"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 504
+  },
+  {
+    "id": "net-csg-a1d878b61d42f5",
+    "type": "single",
+    "stem": "SR 的序号为 3 位，接收和发送窗口都取 4。发送方按顺序发过 6、7、0、1，已分别收到 7、1 的确认。随后 0 的定时器先超时，此刻须重传哪些帧？",
+    "conceptId": "selective-repeat",
+    "group": "选择重传协议 SR",
+    "explanationSupplement": "SR 用逐帧确认和定时器，本次只重传超时的 0。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2011/#35",
+      "ref": "year-2011/35",
+      "number": 35,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "仅 0",
+      "B": "0 和 1",
+      "C": "6 和 0",
+      "D": "6、7、0、1"
+    },
+    "answer": [
+      "A"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-a1d878b61d42f5.svg",
+      "alt": "选择重传的窗口跨过序号边界"
+    },
+    "number": 505
+  },
+  {
+    "id": "net-csg-e705ac2fd60e65",
+    "type": "single",
+    "stem": "序号字段有 4 位，发送和接收窗口相同。经典 SR 为避免旧帧和新帧的编号混淆，窗口最多为多少？",
+    "conceptId": "selective-repeat",
+    "group": "选择重传协议 SR",
+    "explanationSupplement": "序号空间共 16 个。等宽收发窗口之和不得超过 16，所以单边最多 8。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/transport_layer/#11",
+      "ref": "topic-transport/11",
+      "number": 11,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "15",
+      "B": "4",
+      "C": "8",
+      "D": "16"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 506
+  },
+  {
+    "id": "net-csg-ba93fcc8d865b3",
+    "type": "single",
+    "stem": "3 位序号、相同的数据帧时间和传播条件，ACK 时间可忽略。链路吞吐尚未达到满载，采用停等、SR 等宽最大窗口或 GBN 最大窗口时，效率从低到高怎样排列？",
+    "conceptId": "selective-repeat",
+    "group": "选择重传协议 SR",
+    "explanationSupplement": "最大可流水帧数依次为 1、4、7，未饱和时其他条件相同，利用率随窗口增大。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2023/#35",
+      "ref": "year-2023/35",
+      "number": 35,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "SR、停等、GBN",
+      "B": "停等、GBN、SR",
+      "C": "停等、SR、GBN",
+      "D": "GBN、SR、停等"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 507
+  },
+  {
+    "id": "net-csg-84f9c677aefb63",
+    "type": "single",
+    "stem": "采用 GBN。数据帧发送需 1 ms，ACK 需 0.5 ms，单程传播 8 ms。要在无错时让发送端不因等待 ACK 而空闲，序号字段最少几位？",
+    "conceptId": "go-back-n",
+    "group": "回退 N 帧协议 GBN",
+    "explanationSupplement": "首 ACK 完整返回用 1+0.5+16=17.5 ms，窗口至少 18。2⁴−1=15 不够，2⁵−1=31 足够。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2012/#36",
+      "ref": "year-2012/36",
+      "number": 36,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "6 位",
+      "B": "4 位",
+      "C": "3 位",
+      "D": "5 位"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 508
+  },
+  {
+    "id": "net-csg-98fad63096e138",
+    "type": "single",
+    "stem": "数据帧发送为 2 ms，ACK 时间忽略，单程传播为 9 ms，GBN 窗口为 6。无错时发送方向的利用率是多少？",
+    "conceptId": "go-back-n",
+    "group": "回退 N 帧协议 GBN",
+    "explanationSupplement": "首 ACK 在 2+18=20 ms 返回，窗口可连续发送 6×2=12 ms。因此为 12/20。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2014/#36",
+      "ref": "year-2014/36",
+      "number": 36,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "100%",
+      "B": "60%",
+      "C": "66.7%",
+      "D": "30%"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 509
+  },
+  {
+    "id": "net-csg-7709d2e38edac9",
+    "type": "single",
+    "stem": "等宽 SR 发送窗口尚未决定。每帧发送 2 ms，单向传播 9 ms，ACK 传输时间忽略。要达到至少 80% 的利用率，序号字段最少几位？",
+    "conceptId": "selective-repeat",
+    "group": "选择重传协议 SR",
+    "explanationSupplement": "无错发送周期 20 ms，需要 8 帧才能占用 16 ms。SR 等宽窗口上限为 2^(k−1)，k=4 才能取 8。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2015/#35",
+      "ref": "year-2015/35",
+      "number": 35,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "2 位",
+      "B": "4 位",
+      "C": "5 位",
+      "D": "3 位"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 510
+  },
+  {
+    "id": "net-csg-b5086cb8438cd7",
+    "type": "single",
+    "stem": "一次停等交换中，数据发送、ACK 发送、单向传播分别为 10 ms、2 ms、4 ms。无差错时正向的数据发送利用率是多少？",
+    "conceptId": "stop-and-wait",
+    "group": "可靠传输与停止等待",
+    "explanationSupplement": "一个完整周期为 10+2+2×4=20 ms，正向发送占 10 ms。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2020/#36",
+      "ref": "year-2020/36",
+      "number": 36,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "62.5%",
+      "B": "55.6%",
+      "C": "50%",
+      "D": "83.3%"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 511
+  },
+  {
+    "id": "net-csg-dc1742cc634333",
+    "type": "single",
+    "stem": "一条 8 kb/s 线路采用停等协议，数据与 ACK 独立，每向传播 15 ms，ACK 发送耗时忽略。若要求利用率至少 50%，数据帧最少要多少 bit？",
+    "conceptId": "stop-and-wait",
+    "group": "可靠传输与停止等待",
+    "explanationSupplement": "50% 要求数据发送时间至少等于往返传播 30 ms，故至少 8000×0.03=240 bit。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#32",
+      "ref": "topic-datalink/32",
+      "number": 32,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "120 bit",
+      "B": "480 bit",
+      "C": "240 bit",
+      "D": "60 bit"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 512
+  },
+  {
+    "id": "net-csg-9ccbb926934639",
+    "type": "single",
+    "stem": "每次发送独立进行，得到成功确认的概率是 0.75。停等协议最终交付 90 帧，期望总共发送多少次？",
+    "conceptId": "stop-and-wait",
+    "group": "可靠传输与停止等待",
+    "explanationSupplement": "单帧等待首次成功的次数服从几何分布，期望为 1/0.75；90 个期望相加得到 120。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#82",
+      "ref": "topic-datalink/82",
+      "number": 82,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "360",
+      "B": "90",
+      "C": "120",
+      "D": "112.5"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 513
+  },
+  {
+    "id": "net-csg-491b02d60014c4",
+    "type": "single",
+    "stem": "某长度 40 ms 的时隙每秒平均有 50 次起发尝试，含重传。时隙 ALOHA 的归一化信道负载 G 为多少？",
+    "conceptId": "multiplex",
+    "group": "媒体接入与静态信道划分",
+    "explanationSupplement": "时隙单位换成秒，G=50×0.04=2。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#50",
+      "ref": "topic-datalink/50",
+      "number": 50,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "50",
+      "B": "2",
+      "C": "1.25",
+      "D": "0.5"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 514
+  },
+  {
+    "id": "net-csg-19dd0e2803f866",
+    "type": "single",
+    "stem": "纯 ALOHA 信道在泊松模型下维持归一化负载 G=0.5。每帧时间成功发送的平均帧数约为多少？",
+    "conceptId": "multiplex",
+    "group": "媒体接入与静态信道划分",
+    "explanationSupplement": "纯 ALOHA 的成功吞吐量为 G·e⁻²ᴳ，代入得 0.5/e≈0.184。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#51",
+      "ref": "topic-datalink/51",
+      "number": 51,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "0.184",
+      "B": "0.500",
+      "C": "0.303",
+      "D": "0.368"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 515
+  },
+  {
+    "id": "net-csg-d76cc319c34603",
+    "type": "single",
+    "stem": "四个饱和站点使用时隙随机接入，每个时隙内各自以 1/4 概率独立发送。恰有一站成功的概率是多少？",
+    "conceptId": "multiplex",
+    "group": "媒体接入与静态信道划分",
+    "explanationSupplement": "选择唯一发送站有 4 种，每种概率 (1/4)×(3/4)³。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#6",
+      "ref": "topic-datalink/6",
+      "number": 6,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "9/16",
+      "B": "27/64",
+      "C": "81/256",
+      "D": "27/256"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 516
+  },
+  {
+    "id": "net-csg-78079767a988bb",
+    "type": "single",
+    "stem": "四个站点独占轮转 TDM 的固定时隙。某一整轮中只有 A 有数据，规则禁止其他站点的时隙临时借用。该轮最多有多少比例的时隙承载有效载荷？",
+    "conceptId": "multiplex",
+    "group": "媒体接入与静态信道划分",
+    "explanationSupplement": "A 只能使用自己的一个固定时隙，其余三个空置。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#24",
+      "ref": "topic-datalink/24",
+      "number": 24,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "1/4",
+      "B": "3/4",
+      "C": "1/2",
+      "D": "1"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 517
+  },
+  {
+    "id": "net-csg-9ca00d3d0b0c1e",
+    "type": "single",
+    "stem": "四路恒定输入各为 200 字节/秒，TDM 轮询每路每帧放 1 字节，并增加 1 字节同步信息。复用线速至少是多少？",
+    "conceptId": "multiplex",
+    "group": "媒体接入与静态信道划分",
+    "explanationSupplement": "满足每路需要每秒 200 帧，每帧 5 字节，线速为 200×5×8。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#84",
+      "ref": "topic-datalink/84",
+      "number": 84,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "8000 bit/s",
+      "B": "1000 bit/s",
+      "C": "1600 bit/s",
+      "D": "6400 bit/s"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 518
+  },
+  {
+    "id": "net-csg-cd43ad6850431a",
+    "type": "single",
+    "stem": "CDMA 用户 U 的码片向量为 (+1,+1,−1,−1)。在某一符号时间内，接收端得到叠加向量 (0,−2,0,+2)。其他用户均与 U 正交。U 发送的符号是什么？",
+    "conceptId": "multiplex",
+    "group": "媒体接入与静态信道划分",
+    "explanationSupplement": "叠加向量与 U 点积为 −4，除以码片长度 4 得 −1。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2014/#37",
+      "ref": "year-2014/37",
+      "number": 37,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "没有发送",
+      "B": "+1",
+      "C": "−1",
+      "D": "无法用正交码判断"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 519
+  },
+  {
+    "id": "net-csg-31f1f4e0650eac",
+    "type": "single",
+    "stem": "共享半双工以太网为 100 Mb/s。最小帧长预算减少 400 bit，传播速度为 2×10⁸ m/s。若其他时延不变，最大直线段长应缩短多少？",
+    "conceptId": "csma-cd",
+    "group": "共享以太网的 CSMA/CD",
+    "explanationSupplement": "400 bit 对应 4 μs 往返预算，允许的单向传播少 2 μs，因此段长少 400 m。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2009/#37",
+      "ref": "year-2009/37",
+      "number": 37,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "40 m",
+      "B": "200 m",
+      "C": "800 m",
+      "D": "400 m"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 520
+  },
+  {
+    "id": "net-csg-458052b845c914",
+    "type": "single",
+    "stem": "半双工共享链路的数据率为 40 Mb/s，帧长 3200 bit。介质传播速度为 200 m/μs，无中继、无其他延迟。为了保证最远端的碰撞能返回，段长最多多少？",
+    "conceptId": "csma-cd",
+    "group": "共享以太网的 CSMA/CD",
+    "explanationSupplement": "帧发送需 80 μs，单向传播限 40 μs，段长为 8000 m。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#1",
+      "ref": "topic-datalink/1",
+      "number": 1,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "80 km",
+      "B": "16 km",
+      "C": "8 km",
+      "D": "4 km"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 521
+  },
+  {
+    "id": "net-csg-6d5152e2078c4d",
+    "type": "single",
+    "stem": "共享半双工线路长 600 m，传播速度 200 m/μs，发送速率 100 Mb/s。不计其他时延，最小帧长预算至少多少 bit？",
+    "conceptId": "csma-cd",
+    "group": "共享以太网的 CSMA/CD",
+    "explanationSupplement": "单向 3 μs，最坏往返为 6 μs。发送期间必须覆盖 6 μs，因此为 600 bit。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#26",
+      "ref": "topic-datalink/26",
+      "number": 26,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "1200 bit",
+      "B": "60 bit",
+      "C": "300 bit",
+      "D": "600 bit"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 522
+  },
+  {
+    "id": "net-csg-7e51246855e27b",
+    "type": "single",
+    "stem": "共享 10 Mb/s 以太网用 512 bit 的发送时间作为检测预算。中间设备每经过一次新增 1.6 μs 延迟，往返各通过一次该设备。传播速度 200 m/μs。最长单向电缆距离是多少？",
+    "conceptId": "csma-cd",
+    "group": "共享以太网的 CSMA/CD",
+    "explanationSupplement": "往返时间 51.2 μs，扣掉设备 3.2 μs，单向仅余 24 μs，可传播 4800 m。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2016/#36",
+      "ref": "year-2016/36",
+      "number": 36,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "9600 m",
+      "B": "4960 m",
+      "C": "4800 m",
+      "D": "5120 m"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 523
+  },
+  {
+    "id": "net-csg-87406472ab8013",
+    "type": "single",
+    "stem": "某共享以太网采用截断二进制指数退避，争用时隙 51.2 μs。连续发生 12 次碰撞后，退避能选到的最大等待时间是多少？",
+    "conceptId": "csma-cd",
+    "group": "共享以太网的 CSMA/CD",
+    "explanationSupplement": "指数截断为 10，可选最大整数 2¹⁰−1=1023，乘时隙得 52.3776 ms。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2025/#35",
+      "ref": "year-2025/35",
+      "number": 35,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "52.4288 ms",
+      "B": "52.3776 ms",
+      "C": "209.664 ms",
+      "D": "104.8064 ms"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 524
+  },
+  {
+    "id": "net-csg-067fef2fbaeb5e",
+    "type": "single",
+    "stem": "固定争用时隙 10 μs，第 3 次碰撞后均匀选整数 r∈[0,7]。等待恰好 40 μs 的概率是多少？",
+    "conceptId": "csma-cd",
+    "group": "共享以太网的 CSMA/CD",
+    "explanationSupplement": "8 个候选值等可能，只有 r=4 对应 40 μs。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2023/#36",
+      "ref": "year-2023/36",
+      "number": 36,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "1/4",
+      "B": "1/8",
+      "C": "1/16",
+      "D": "1/7"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 525
+  },
+  {
+    "id": "net-csg-443a0b4a390175",
+    "type": "single",
+    "stem": "802.11 中站点发送 DIFS 后直接完成 RTS/CTS 交换。忽略随机退避和传播，DIFS=50 μs，SIFS=10 μs，RTS、CTS、DATA、ACK 各耗时 5、5、100、5 μs。自 DIFS 开始到收到 ACK 结束需多久？",
+    "conceptId": "csma-ca",
+    "group": "无线局域网：IEEE 802.11 协议与 CSMA/CA",
+    "explanationSupplement": "RTS 与 CTS、CTS 与 DATA、DATA 与 ACK 之间各一个 SIFS。50+3×10+5+5+100+5=195 μs。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2024/#36",
+      "ref": "year-2024/36",
+      "number": 36,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "205 μs",
+      "B": "165 μs",
+      "C": "185 μs",
+      "D": "195 μs"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 526
+  },
+  {
+    "id": "net-csg-38a9f52d094f29",
+    "type": "single",
+    "stem": "站点已结束争用，从开始发送 DATA 到完整收到短 ACK 为止。发送 DATA 用 72 μs，SIFS=16 μs，ACK 用 4 μs，忽略传播。共耗时多少？",
+    "conceptId": "csma-ca",
+    "group": "无线局域网：IEEE 802.11 协议与 CSMA/CA",
+    "explanationSupplement": "起点是已开始发送 DATA，结束点是 ACK 发完。中间只计 SIFS，总和 72+16+4。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2026/#35",
+      "ref": "year-2026/35",
+      "number": 35,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "88 μs",
+      "B": "108 μs",
+      "C": "76 μs",
+      "D": "92 μs"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 527
+  },
+  {
+    "id": "net-csg-e1373c9a4f0455",
+    "type": "single",
+    "stem": "按图中的一次 802.11 RTS/CTS 交换，哪个空档使用 DIFS？",
+    "conceptId": "csma-ca",
+    "group": "无线局域网：IEEE 802.11 协议与 CSMA/CA",
+    "explanationSupplement": "RTS 前按普通竞争接入规则等待 DIFS；CTS、DATA 与 ACK 为同次交换中的响应，使用较短的 SIFS。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2020/#37",
+      "ref": "year-2020/37",
+      "number": 37,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "RTS 与 CTS 之间",
+      "B": "DATA 与 ACK 之间",
+      "C": "RTS 之前",
+      "D": "CTS 与 DATA 之间"
+    },
+    "answer": [
+      "C"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-e1373c9a4f0455.svg",
+      "alt": "802.11 竞争与响应帧"
+    },
+    "number": 528
+  },
+  {
+    "id": "net-csg-6acc1e10d84619",
+    "type": "single",
+    "stem": "一个直通交换机只需收到帧起始的目的 MAC（6 B），就能在空闲端口开始转发。若入口为 1 Gb/s，忽略前导码、查表和电路时延，开始转发前至少等待多久？",
+    "conceptId": "ethernet-devices",
+    "group": "集线器与交换机",
+    "explanationSupplement": "至少要收到目的地址的 48 bit，48/10⁹ s=48 ns。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2013/#38",
+      "ref": "year-2013/38",
+      "number": 38,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "512 ns",
+      "B": "6 ns",
+      "C": "48 ns",
+      "D": "48 μs"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 529
+  },
+  {
+    "id": "net-csg-f7742ff6f4d267",
+    "type": "single",
+    "stem": "交换机已经知道 A 所在端口 1，B 在端口 3 但尚未学习，端口 2 上还有 C。三个端口在同一 VLAN。A 发给 B，B 随即单播回答。A 发出的帧和回答帧分别会从哪些端口转发？",
+    "conceptId": "switch-learning",
+    "group": "以太网交换机自学习与转发",
+    "explanationSupplement": "首次目标 B 未知，在同一 VLAN 内排除入口向 2、3 泛洪。回答帧的目的 A 已知，只发端口 1。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2014/#34",
+      "ref": "year-2014/34",
+      "number": 34,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "先仅 3；后仅 1",
+      "B": "先仅 2；后仅 3",
+      "C": "先 1、2、3；后 1、2",
+      "D": "先 2、3；后仅 1"
+    },
+    "answer": [
+      "D"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-f7742ff6f4d267.svg",
+      "alt": "交换机的 1、2、3 端口分别连接 A、C、B"
+    },
+    "number": 530
+  },
+  {
+    "id": "net-csg-18319acac8b022",
+    "type": "single",
+    "stem": "下图中无 VLAN 划分，集线器使用共享半双工。只计三台主机与接入设备之间的链路以及交换机上联网关。按传统冲突域划分口径，共有几个冲突域和几个二层广播域？",
+    "conceptId": "ethernet-devices",
+    "group": "集线器与交换机",
+    "explanationSupplement": "A 与 B 共享一个段；C 的独立交换端口一个；交换机与路由器间的链路一个。几个二层段均在同一广播域。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2020/#35",
+      "ref": "year-2020/35",
+      "number": 35,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "2 个冲突域、2 个广播域",
+      "B": "3 个冲突域、1 个广播域",
+      "C": "1 个冲突域、3 个广播域",
+      "D": "4 个冲突域、1 个广播域"
+    },
+    "answer": [
+      "B"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-18319acac8b022.svg",
+      "alt": "主机接入、共享段和网关上联"
+    },
+    "number": 531
+  },
+  {
+    "id": "net-csg-5bb0034d00eeb6",
+    "type": "single",
+    "stem": "同一交换机上 H1、H2 在 VLAN 10，H3 在 VLAN 20。各 VLAN 经自己的三层网关接口互通。H3 首次发往已知 IP 的 H1，且缓存为空，以下哪个二层映射可能进入 H3 的 ARP 缓存？",
+    "conceptId": "vlan",
+    "group": "VLAN 与 IEEE 802.1Q",
+    "explanationSupplement": "H3 在本 VLAN 内只解析直接下一跳。该场景下直接下一跳是 VLAN 20 网关，VLAN 10 的邻居不会被直接解析。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2024/#35",
+      "ref": "year-2024/35",
+      "number": 35,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "H2 的 IP 和 H2 的 MAC",
+      "B": "VLAN 20 的网关 IP 和 MAC",
+      "C": "在 VLAN 10 中才可见的网关 MAC",
+      "D": "H1 的 IP 和 H1 的 MAC"
+    },
+    "answer": [
+      "B"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-5bb0034d00eeb6.svg",
+      "alt": "两个 VLAN 由三层网关互连"
+    },
+    "number": 532
+  },
+  {
+    "id": "net-csg-0fdcf90ed4f1ee",
+    "type": "single",
+    "stem": "交换表暂为空。主机 A 和 B 在 VLAN 7，主机 C 在 VLAN 9。以下哪次发送的帧能从 B 的端口转出？",
+    "conceptId": "vlan",
+    "group": "VLAN 与 IEEE 802.1Q",
+    "explanationSupplement": "二层广播只能在源帧所属 VLAN 内泛洪，VLAN 9 的帧不会仅因广播或 MAC 匹配而进入 VLAN 7。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2026/#36",
+      "ref": "year-2026/36",
+      "number": 36,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "C 直接单播到 B 的 MAC",
+      "B": "A 发往仅在 VLAN 9 里的广播组",
+      "C": "A 在 VLAN 7 中发以太网广播",
+      "D": "C 在 VLAN 9 中发广播"
+    },
+    "answer": [
+      "C"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-0fdcf90ed4f1ee.svg",
+      "alt": "同一交换机的两组 VLAN 接入口"
+    },
+    "number": 533
+  },
+  {
+    "id": "net-csg-f06566cb31cc23",
+    "type": "single",
+    "stem": "发送和接收窗口可以不等宽。共有 16 个循环序号，发送窗口固定为 11。为了避免下一轮序号与当前活动窗口重叠，接收窗口还可取多大？",
+    "conceptId": "selective-repeat",
+    "group": "选择重传协议 SR",
+    "explanationSupplement": "两个窗口的大小之和不得超过序号空间。16−11=5。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2019/#35",
+      "ref": "year-2019/35",
+      "number": 35,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "5",
+      "B": "11",
+      "C": "8",
+      "D": "4"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 534
+  },
+  {
+    "id": "net-csg-92815e623fd4fa",
+    "type": "single",
+    "stem": "某无差错链路每一数据帧为 500 B，线速 1 Mb/s。发出一帧到其确认完整到达，实测为 32 ms。持续发送以填满链路，最少允许几帧在途？",
+    "conceptId": "go-back-n",
+    "group": "回退 N 帧协议 GBN",
+    "explanationSupplement": "帧发送时间是 4000/10⁶=4 ms；使用题给的完整确认周期 32 ms，窗口至少 32/4=8。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#15",
+      "ref": "topic-datalink/15",
+      "number": 15,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "7",
+      "B": "64",
+      "C": "8",
+      "D": "16"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 535
+  },
+  {
+    "id": "net-csg-509f58ba5dc97a",
+    "type": "single",
+    "stem": "窗口是 4 帧，帧需发送 1 ms，首个确认在开始发送后的 5 ms 返回。正向一直有数据，填满 4 帧后第一次必须等多久？",
+    "conceptId": "go-back-n",
+    "group": "回退 N 帧协议 GBN",
+    "explanationSupplement": "第 4 帧发送完恰为 4 ms，须等到第一个确认的 5 ms 才有新的窗口额度。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#80",
+      "ref": "topic-datalink/80",
+      "number": 80,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "4 ms",
+      "B": "0 ms",
+      "C": "5 ms",
+      "D": "1 ms"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 536
+  },
+  {
+    "id": "net-csg-cf93839ca6be16",
+    "type": "single",
+    "stem": "某历史令牌环中再生器引入 1 bit 延迟，线路速率为 20 Mb/s，传播速度为 200 m/μs。这段额外延迟相当于多长的光纤传播时间？",
+    "conceptId": "multiplex",
+    "group": "媒体接入与静态信道划分",
+    "explanationSupplement": "一位时间 1/(20 Mb/s)=0.05 μs，传播距离 200×0.05=10 m。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#7",
+      "ref": "topic-datalink/7",
+      "number": 7,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "20 m",
+      "B": "40 m",
+      "C": "10 m",
+      "D": "1 m"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 537
+  },
+  {
+    "id": "net-csg-5aa2a293c70f12",
+    "type": "single",
+    "stem": "令牌环线路总长 1200 m，传播速度 200 m/μs。有 6 站，每站最长持令牌 3 μs。忽略邻接中继开销与令牌自身发送时间，正常一整圈最长多久？",
+    "conceptId": "multiplex",
+    "group": "媒体接入与静态信道划分",
+    "explanationSupplement": "线路传播合计 6 μs，6 站最多持有 18 μs，合计 24 μs。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#10",
+      "ref": "topic-datalink/10",
+      "number": 10,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "6 μs",
+      "B": "24 μs",
+      "C": "18 μs",
+      "D": "36 μs"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 538
+  },
+  {
+    "id": "net-csg-7165614b35bcf8",
+    "type": "single",
+    "stem": "三台生成树交换机同优先级，MAC 由小到大为 A、B、C。A—B 的代价为 4，A—C 为 9，B—C 为 3。选根后，C 的根端口连向哪台？",
+    "conceptId": "stp",
+    "group": "生成树协议 STP",
+    "explanationSupplement": "A 的桥 ID 最小成为根。C 经 B 到根代价 7，优于直接到 A 的 9。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#16",
+      "ref": "topic-datalink/16",
+      "number": 16,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "两个都成为根端口",
+      "B": "B",
+      "C": "C 自身",
+      "D": "A"
+    },
+    "answer": [
+      "B"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-7165614b35bcf8.svg",
+      "alt": "生成树选根与路径代价"
+    },
+    "number": 539
+  },
+  {
+    "id": "net-csg-8d6060ba9af4d2",
+    "type": "single",
+    "stem": "主机甲首次广播一帧。桥 B 位于活动生成树中，其端口 2 收到此帧、端口 3 为活动转发端口、端口 4 处于丢弃状态。桥 B 如何更新和转发？",
+    "conceptId": "switch-learning",
+    "group": "以太网交换机自学习与转发",
+    "explanationSupplement": "交换机按源地址学习；广播向同一 VLAN 的活动转发端口泛洪，排除入口及被生成树阻断的端口。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#17",
+      "ref": "topic-datalink/17",
+      "number": 17,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "从 2、3、4 全部发出",
+      "B": "学习广播地址在端口 2，发向 3 和 4",
+      "C": "学习甲在端口 2，只从端口 3 转发",
+      "D": "不学习，直接丢包"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 540
+  },
+  {
+    "id": "net-csg-54cbb20afdbca0",
+    "type": "single",
+    "stem": "站点 A 的一帧经历一次碰撞后重传成功，B 的旧帧仍等待。A 发出下一新帧时与 B 的同一旧帧再次碰撞。A 和 B 针对各自帧应按第几次碰撞计算退避？",
+    "conceptId": "csma-cd",
+    "group": "共享以太网的 CSMA/CD",
+    "explanationSupplement": "碰撞次数与正在发送的帧关联。A 已经换帧，B 的帧已经发生两次碰撞。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#20",
+      "ref": "topic-datalink/20",
+      "number": 20,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "两者都是第 1 次",
+      "B": "两者都是第 2 次",
+      "C": "A 第 1 次，B 第 2 次",
+      "D": "A 第 2 次，B 第 1 次"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 541
+  },
+  {
+    "id": "net-csg-45bbd828c9b84d",
+    "type": "single",
+    "stem": "某站点监听到共享介质忙后，等待一个随机间隔再重新监听，而不是持续守候忙信道一变空就立刻发出。这描述了哪一种 CSMA 策略？",
+    "conceptId": "csma-cd",
+    "group": "共享以太网的 CSMA/CD",
+    "explanationSupplement": "非坚持策略在介质忙时先随机等待，避免一批持续监听的节点在同一时刻同时发。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408simulate/5/#35",
+      "ref": "sim-5/35",
+      "number": 35,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "令牌传递",
+      "B": "1-坚持 CSMA",
+      "C": "固定时分复用",
+      "D": "非坚持 CSMA"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 542
+  },
+  {
+    "id": "net-csg-2cd3aa6d1ab287",
+    "type": "single",
+    "stem": "无线终端 H 向基础设施 AP 发送上行数据，To DS=1、From DS=0。相应的地址 1、地址 2 和地址 3 分别应填写什么？",
+    "conceptId": "csma-ca",
+    "group": "无线局域网：IEEE 802.11 协议与 CSMA/CA",
+    "explanationSupplement": "上行三地址帧中，地址 1 是无线侧接收者，地址 2 是无线侧发送者，地址 3 是 DS 一侧的目的地址。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2017/#35",
+      "ref": "year-2017/35",
+      "number": 35,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "AP 的管理 IP、H 的 IP、目的 MAC",
+      "B": "接收 AP 的 BSSID、发送终端 H 的 MAC、分布系统中的目的 MAC",
+      "C": "H 的 MAC、AP 的 BSSID、目的 IP",
+      "D": "广播地址、目的 MAC、H 的 MAC"
+    },
+    "answer": [
+      "B"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-2cd3aa6d1ab287.svg",
+      "alt": "无线终端 H、AP、分布系统的连接示意"
+    },
+    "number": 543
+  },
+  {
+    "id": "net-csg-54013c2abda7fd",
+    "type": "single",
+    "stem": "A 与 C 分别接交换机的普通端口，B 与 D 同接一个半双工集线器，集线器上联交换机。交换表已经学习所有地址。A 单播给 B 时，除 B 外另有哪个主机能在接收物理信号的意义上看到这一帧？",
+    "conceptId": "ethernet-devices",
+    "group": "集线器与交换机",
+    "explanationSupplement": "交换机只把单播送往集线器的上行端口。集线器重复信号给其余端口，D 也能看到信号，网卡按目的 MAC 过滤。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2016/#35",
+      "ref": "year-2016/35",
+      "number": 35,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "没有任何其他主机",
+      "B": "C",
+      "C": "A 与 C",
+      "D": "D"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 544
+  },
+  {
+    "id": "net-csg-03d3cbb3d6a71e",
+    "type": "single",
+    "stem": "终端 A 访问异网段的 B，该路由器没有 NAT。A 所在链路的以太帧头的目的 MAC 与所含 IPv4 包的目的 IP 分别指向谁？",
+    "conceptId": "ip-mac-boundary",
+    "group": "MAC 与 IP 的寻址范围",
+    "explanationSupplement": "链路层负责交给本地下一跳，网络层仍以远程终端 B 为目的。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2018/#37",
+      "ref": "year-2018/37",
+      "number": 37,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "本地网关的 MAC，B 的 IP",
+      "B": "两者都指向本地网关",
+      "C": "两者都指向 B",
+      "D": "B 的 MAC，网关的 IP"
+    },
+    "answer": [
+      "A"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-03d3cbb3d6a71e.svg",
+      "alt": "终端 A、网关路由器、终端 B的连接示意"
+    },
+    "number": 545
+  },
+  {
+    "id": "net-csg-e0cc3d2c929522",
+    "type": "single",
+    "stem": "某点到点链路使用 01111110 定界并采用按位填充。下列哪一种协议与这种按位帧格式相符？",
+    "conceptId": "frames",
+    "group": "封装成帧与透明传输",
+    "explanationSupplement": "HDLC 是面向位的链路层协议，可由比特定界与位填充保证透明传输。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/network_layer/#60",
+      "ref": "topic-network/60",
+      "number": 60,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "DNS",
+      "B": "HDLC",
+      "C": "HTTP",
+      "D": "BGP"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 546
+  },
+  {
+    "id": "net-csg-1ceb3d7ba169cb",
+    "type": "single",
+    "stem": "GBN 窗口为 7，单向传播为 14 ms，ACK 发送时间忽略。若恰达到 50% 利用率，数据帧发送时长应是多少？",
+    "conceptId": "go-back-n",
+    "group": "回退 N 帧协议 GBN",
+    "explanationSupplement": "设发送时长 t，令 7t/(t+28)=0.5，解得 t=28/13 ms。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#39",
+      "ref": "topic-datalink/39",
+      "number": 39,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "14 ms",
+      "B": "4 ms",
+      "C": "约 2.15 ms",
+      "D": "2 ms"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 547
+  },
+  {
+    "id": "net-csg-79a35ecba30aac",
+    "type": "single",
+    "stem": "抓包工具把以太网前导码与 SFD 从帧内容剥离。以下哪项仍属于标准 MAC 帧的一部分？",
+    "conceptId": "frames",
+    "group": "封装成帧与透明传输",
+    "explanationSupplement": "FCS 是 MAC 帧尾部的 CRC 字段。前导码和 SFD 用于物理接收同步，帧间隔是发送约束。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#58",
+      "ref": "topic-datalink/58",
+      "number": 58,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "帧间间隔",
+      "B": "前导码",
+      "C": "帧起始定界符 SFD",
+      "D": "FCS"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 548
+  },
+  {
+    "id": "net-csg-804c644113711a",
+    "type": "single",
+    "stem": "共享半双工站点在发送期间检测到碰撞。为让其余站点都能感知碰撞，它紧接着发送什么？",
+    "conceptId": "csma-cd",
+    "group": "共享以太网的 CSMA/CD",
+    "explanationSupplement": "CSMA/CD 检测到碰撞会发送 jam 以强化冲突，再执行退避和重试。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#48",
+      "ref": "topic-datalink/48",
+      "number": 48,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "堵塞信号（jam）",
+      "B": "ARP 应答",
+      "C": "ICMP 重定向",
+      "D": "802.11 ACK"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 549
+  },
+  {
+    "id": "net-csg-694dbae84bd975",
+    "type": "single",
+    "stem": "在一条上行和下行完全独立的点到点全双工链路上，有没有必要进行共享半双工以太网的载波侦听与碰撞检测？",
+    "conceptId": "csma-cd",
+    "group": "共享以太网的 CSMA/CD",
+    "explanationSupplement": "CSMA/CD 用来协调共享半双工介质；点到点全双工独立收发，不适用该竞争机制。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#65",
+      "ref": "topic-datalink/65",
+      "number": 65,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "必要；全双工也使用共享半双工规则",
+      "B": "没有；双方可同时收发且不争同一信道",
+      "C": "必要；只要帧超过 1518 B 就会碰撞",
+      "D": "必要；必须先由 ARP 分配时隙"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 550
+  },
+  {
+    "id": "net-csg-1918d2264cb385",
+    "type": "single",
+    "stem": "比较常规有线以太网 MAC 与 802.11 单播通信。无线接入点正确接收一个需确认的单播 DATA 后，哪项描述正确？",
+    "conceptId": "csma-ca",
+    "group": "无线局域网：IEEE 802.11 协议与 CSMA/CA",
+    "explanationSupplement": "802.11 单播常有链路层确认；以太网帧有效时交付上层，基本 MAC 不发送逐帧确认。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2011/#36",
+      "ref": "year-2011/36",
+      "number": 36,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "两个协议都依赖 TCP 的 ACK 才完成每帧接收",
+      "B": "无线采用 CSMA/CD 再确认",
+      "C": "无线接收端在 SIFS 后发链路 ACK；常规有线以太网不逐帧发送 MAC ACK",
+      "D": "有线先返回 ACK，无线只做 CRC"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 551
+  },
+  {
+    "id": "net-csg-125435411fa845",
+    "type": "single",
+    "stem": "企业无线部署文档注明 WPA2-Enterprise 配合 802.1X。以下哪个陈述正确？",
+    "conceptId": "wlan-design",
+    "group": "WLAN 组网、企业认证与漫游",
+    "explanationSupplement": "企业无线认证可通过 802.1X/EAP 与后台认证服务器完成，不要求人人共用预共享口令。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/application_layer/#17",
+      "ref": "topic-application/17",
+      "number": 17,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "所有用户只能共用同一个 WPA2 预共享口令",
+      "B": "WPA 是 TCP 拥塞控制算法",
+      "C": "无线帧改用 CSMA/CD",
+      "D": "网络准入可借 802.1X 和认证服务完成"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 552
+  },
+  {
+    "id": "net-csg-d4c81a81777af8",
+    "type": "single",
+    "stem": "下列哪种介质接入方式在多站选中同一发送机会时可能发生碰撞？",
+    "conceptId": "multiplex",
+    "group": "媒体接入与静态信道划分",
+    "explanationSupplement": "时隙 ALOHA 只规范发送边界，两个站同时选同一时隙仍会碰撞。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2013/#36",
+      "ref": "year-2013/36",
+      "number": 36,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "固定互斥时隙的 TDM",
+      "B": "各站独占频段的 FDM",
+      "C": "正常工作的单令牌环",
+      "D": "时隙 ALOHA"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 553
+  },
+  {
+    "id": "net-csg-6682ce91bf0277",
+    "type": "single",
+    "stem": "一个共享 100 Mb/s 介质在最坏情况下须在 96 B 帧发送结束前收到返回的碰撞信号。忽略中继，允许的最大单向传播时延是多少？",
+    "conceptId": "csma-cd",
+    "group": "共享以太网的 CSMA/CD",
+    "explanationSupplement": "帧发送时间 768/100 Mb/s=7.68 μs，是往返上限。单向最长一半。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2019/#36",
+      "ref": "year-2019/36",
+      "number": 36,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "9.6 μs",
+      "B": "7.68 μs",
+      "C": "3.84 μs",
+      "D": "1.92 μs"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 554
+  },
+  {
+    "id": "net-csg-d05790ad38dffe",
+    "type": "single",
+    "stem": "在一条局域网链路上，节点想在同一条链路的两个相邻站之间调节帧的发送节奏。这个功能属于哪一层？",
+    "conceptId": "link-basics",
+    "group": "数据链路层的职责",
+    "explanationSupplement": "这里控制的对象是一跳的链路帧。传输层流量控制适用于端到端进程间通信。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2022/#33",
+      "ref": "year-2022/33",
+      "number": 33,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "应用层",
+      "B": "表示层",
+      "C": "数据链路层",
+      "D": "传输层"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 555
+  },
+  {
+    "id": "net-csg-883be7e1857413",
+    "type": "single",
+    "stem": "一个 802.11 站点听到别的站发 CTS 并标出剩余会话时长，此刻物理侦听恰好觉得信道安静。它如何用虚拟侦听避免冲突？",
+    "conceptId": "csma-ca",
+    "group": "无线局域网：IEEE 802.11 协议与 CSMA/CA",
+    "explanationSupplement": "RTS/CTS 的 Duration 信息支持预约。物理瞬时空闲不解除虚拟载波侦听中仍有效的预约。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2018/#35",
+      "ref": "year-2018/35",
+      "number": 35,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "更新 NAV，在保留期内继续推迟发送",
+      "B": "侦听到冲突后再发送 jam",
+      "C": "立即重发 CTS",
+      "D": "将 NAV 置零后立即发"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 556
+  },
+  {
+    "id": "net-csg-be38fef996ca98",
+    "type": "single",
+    "stem": "数据帧已成功收到，但其 ACK 丢失。停等发送端超时重发。接收端靠什么识别这次收到的是上一帧的副本？",
+    "conceptId": "stop-and-wait",
+    "group": "可靠传输与停止等待",
+    "explanationSupplement": "停等最多一帧在途，一位序号区分上一帧和当前期待帧。相同应用数据本来可能连发，不能靠载荷去重。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408simulate/6/#35",
+      "ref": "sim-6/35",
+      "number": 35,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "交替使用的一位帧序号",
+      "B": "比较两帧载荷是否相同",
+      "C": "ACK 的发送速率",
+      "D": "接收端重新分配 IP 地址"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 557
+  },
+  {
+    "id": "net-csg-0a1b382a797ab8",
+    "type": "single",
+    "stem": "GBN 发送窗口宽度为 5，已经发送了 10、11、12、13；上一时刻最早未确认帧为 10。现在收到累计确认到 12 的 ACK。尚不重传时，还能连续发出几个新帧？",
+    "conceptId": "go-back-n",
+    "group": "回退 N 帧协议 GBN",
+    "explanationSupplement": "累计确认移除 10、11、12，只有 13 在途。5−1=4。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408simulate/7/#34",
+      "ref": "sim-7/34",
+      "number": 34,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "5",
+      "B": "1",
+      "C": "4",
+      "D": "2"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 558
+  },
+  {
+    "id": "net-csg-a9ab7de4f0322b",
+    "type": "single",
+    "stem": "一台普通主机发送标准以太网数据帧。以下哪类地址可作为该帧的源 MAC 地址？",
+    "conceptId": "mac-address",
+    "group": "以太网 MAC 地址",
+    "explanationSupplement": "普通源 MAC 表示发送接口，用单播地址；组播或广播可用于目的地址。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#66",
+      "ref": "topic-datalink/66",
+      "number": 66,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "发送接口的单播 MAC",
+      "B": "某组播组地址",
+      "C": "以太网广播地址",
+      "D": "目的接口的 IPv4 地址"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 559
+  },
+  {
+    "id": "net-csg-a4ed096a6efb98",
+    "type": "single",
+    "stem": "某接入网要求在以太网之上承载 PPP 会话。应该使用哪一种封装？",
+    "conceptId": "wan-access",
+    "group": "PON 接入、PPPoE 与传统广域链路",
+    "explanationSupplement": "PPPoE 将 PPP 会话承载在以太网帧中，包含发现和会话阶段。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/transport_layer/#33",
+      "ref": "topic-transport/33",
+      "number": 33,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "ARP over UDP",
+      "B": "PPPoE",
+      "C": "HTTP over ICMP",
+      "D": "GRE over TCP"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 560
   }
 ]

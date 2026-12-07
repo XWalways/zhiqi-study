@@ -18,7 +18,7 @@
       "keyTakeaway": "电路交换先建链独占资源，分组交换分段存储转发形成流水线；流水线核心耗时为 (p + h − 1) × T + 总传播时延。",
       "example": "3 个分组经过 2 段等速链路，每帧发送时间 1 ms。忽略其余时延时，第 4 ms 发完所有分组。",
       "pitfall": "分组并非越小越好。分段越细，累计首部字节占比越高。",
-      "bodyHtml": "<h4>三种交换方式核心对比</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">交换方式</th><th scope=\"col\">工作流程与资源占用</th><th scope=\"col\">主要优点</th><th scope=\"col\">主要缺点与适用场景</th></tr></thead><tbody><tr><td><code>电路交换</code></td><td><strong>建立连接 → 通话占用 → 释放连接</strong>；通信期间独占物理通路与带宽</td><td>建链后路径固定、传输时延小且无抖动、数据有序到达</td><td>建链耗时长、突发数据信道利用率低、单点链路故障即断话；适合传统语音专线</td></tr><tr><td><code>报文交换</code></td><td>无需建链，整份报文附带目的地址在中间结点<strong>存储—转发</strong></td><td>动态分配线路、利用率高、支持多目标与速率转换</td><td>报文长度不限导致转发时延大、对结点缓存要求高、出错需重传整份报文</td></tr><tr><td><code>分组交换</code></td><td>将报文切分为较短的固定上限<strong>分组（Packet）</strong>，各加首部后存储转发；分为无连接<strong>数据报</strong>与面向连接<strong>虚电路</strong></td><td><strong>流水线并行转发</strong>时延大幅降低、线路共享利用率高、出错只重传单个分组、健壮性强</td><td>存在分组首部额外开销、排队抖动，数据报模式下可能乱序或丢失；现代因特网核心机制</td></tr></tbody></table><h4>分组交换中的两种模式与信元交换</h4><ul><li><strong>数据报方式（如 IP）</strong>：每个分组携带完整目的地址，路由器独立选路，同一报文的多个分组可能走不同路径而乱序到达。</li><li><strong>虚电路方式（如 X.25、帧中继、MPLS LSP）</strong>：发送前沿途建立逻辑虚电路并分配虚电路号，分组按固定路径有序转发，但物理链路仍由多条虚电路统计复用。</li><li><strong>信元交换（ATM）</strong>：特殊的固定长度分组交换，每个信元固定 <strong>53 B</strong>（5 B 首部 + 48 B 载荷），便于硬件定长高速交换。</li></ul><h4>传输时间对比公式与例题</h4><ul><li><strong>电路交换总耗时</strong>：<code>t_电路 = 建链时间 s + M / R + 总传播时延</code>（M 为报文总比特数，R 为链路速率）。</li><li><strong>分组交换流水线耗时</strong>：若报文分为 <code>p</code> 个等长分组，每个分组在速率 R 链路上的发送时间 <code>T = L / R</code>，经过 <code>h</code> 条等速链路，忽略处理、排队与首部增量，则完成时间为：<code>t_分组 = (p + h − 1) × T + 总传播时延</code>。</li><li><strong>理解要点</strong>：第 1 个分组需连续走完 <code>h</code> 跳（耗时 <code>h × T</code>），此后由于流水线重叠，剩余 <code>p − 1</code> 个分组每隔 <code>T</code> 到达目的端。分组并非越小越好——分段过细会使首部字节占比飙升，反而拉长总发送时间。</li></ul>"
+      "bodyHtml": "<h4>三种交换方式核心对比</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">交换方式</th><th scope=\"col\">工作流程与资源占用</th><th scope=\"col\">主要优点</th><th scope=\"col\">主要缺点与适用场景</th></tr></thead><tbody><tr><td><code>电路交换</code></td><td><strong>建立连接 → 通话占用 → 释放连接</strong>；通信期间独占物理通路与带宽</td><td>建链后路径固定、传输时延小且无抖动、数据有序到达</td><td>建链耗时长、突发数据信道利用率低、单点链路故障即断话；适合传统语音专线</td></tr><tr><td><code>报文交换</code></td><td>无需建链，整份报文附带目的地址在中间结点<strong>存储—转发</strong></td><td>动态分配线路、利用率高、支持多目标与速率转换</td><td>报文长度不限导致转发时延大、对结点缓存要求高、出错需重传整份报文</td></tr><tr><td><code>分组交换</code></td><td>将报文切分为较短的固定上限<strong>分组（Packet）</strong>，各加首部后存储转发；分为无连接<strong>数据报</strong>与面向连接<strong>虚电路</strong></td><td><strong>流水线并行转发</strong>时延大幅降低、线路共享利用率高、出错只重传单个分组、健壮性强</td><td>存在分组首部额外开销、排队抖动，数据报模式下可能乱序或丢失；现代因特网核心机制</td></tr></tbody></table><h4>分组交换中的两种模式与信元交换</h4><ul><li><strong>数据报方式（如 IP）</strong>：每个分组携带完整目的地址，路由器独立选路，同一报文的多个分组可能走不同路径而乱序到达。</li><li><strong>虚电路方式（如 X.25、帧中继、MPLS LSP）</strong>：发送前沿途建立逻辑虚电路并分配虚电路号，分组按固定路径有序转发，但物理链路仍由多条虚电路统计复用。</li><li><strong>信元交换（ATM）</strong>：特殊的固定长度分组交换，每个信元固定 <strong>53 B</strong>（5 B 首部 + 48 B 载荷），便于硬件定长高速交换。</li></ul><h4>传输时间对比公式与例题</h4><ul><li><strong>电路交换总耗时</strong>：<code>t_电路 = 建链时间 s + M / R + 总传播时延</code>（M 为报文总比特数，R 为链路速率）。</li><li><strong>分组交换流水线耗时</strong>：若报文分为 <code>p</code> 个等长分组，每个分组在速率 R 链路上的发送时间 <code>T = L / R</code>，经过 <code>h</code> 条等速链路，忽略处理、排队与首部增量，则完成时间为：<code>t_分组 = (p + h − 1) × T + 总传播时延</code>。</li><li><strong>理解要点</strong>：第 1 个分组需连续走完 <code>h</code> 跳（耗时 <code>h × T</code>），此后由于流水线重叠，剩余 <code>p − 1</code> 个分组每隔 <code>T</code> 到达目的端。分组并非越小越好——分段过细会使首部字节占比飙升，反而拉长总发送时间。</li></ul><h4>异速链路上的存储转发</h4><p>先算每跳对单个线上分组的发送时间 <code>Tᵢ = L/Rᵢ</code>。等长分组、每跳存储转发且没有其他流量时，首包完成时间是各跳发送和传播时延之和。后续每隔最慢一跳的发送时间到达一个分组。若最后一包长度不同，逐包用“该包完整到达、该链路空闲”两者中较晚的时刻确定发送起点。</p><p>例：3600 B 数据均分为 3 份，每个分组加 50 B 首部，线上分组长 1250 B。两跳速率分别为 10 Mb/s 和 5 Mb/s，对应 1 ms 和 2 ms。忽略传播时，首包在 3 ms 到达；随后每隔 2 ms 到达一包，第三包在 7 ms 到达。有效载荷占线上字节的 3600 ÷ 3750 = 96%。</p>"
     },
     {
       "id": "network-types",
@@ -116,6 +116,10 @@
             {
               "label": "ATM 53 B 固定信元交换与首部开销权衡",
               "target": "switching"
+            },
+            {
+              "label": "异速流水线由最慢链路限速，首包逐跳相加",
+              "target": "switching"
             }
           ]
         },
@@ -168,16 +172,16 @@
           "target": "architecture",
           "children": [
             {
-              "label": "OSI 七层：物理(比特) / 链路(成帧·MAC·检错) / 网络(IP·路由) / 传输(端口·流控·拥塞) / 会话(同步) / 表示(加密·压缩) / 应用",
+              "label": "OSI 七层职责分工｜物理(比特) → 链路(成帧·MAC·检错) → 网络(IP·路由) → 传输(端口·流控·拥塞) → 会话(同步) → 表示(加密·压缩) → 应用",
               "target": "architecture",
               "highlight": true
             },
             {
-              "label": "跨层辨析：流控(L2·L4)、拥塞(L3·L4)、检错纠错(L2·L4)、加密压缩(L6)",
+              "label": "跨层易混辨析｜流量控制(L2 相邻跳 · L4 端到端)、拥塞控制(L3·L4)、检错纠错(L2·L4)、加解密与压缩(L6)",
               "target": "architecture"
             },
             {
-              "label": "TCP/IP 四层合并 L1–L2 与 L5–L7；教学五层拆开物理与链路",
+              "label": "三种模型映射｜TCP/IP 四层合并 L1–L2 为网络接口层、合并 L5–L7 为应用层；教学五层拆开物理与数据链路",
               "target": "architecture"
             }
           ]
@@ -187,12 +191,12 @@
           "target": "encapsulation",
           "children": [
             {
-              "label": "以太网最大帧 1518 B = 14 B 头 + 1500 B MTU（IP 20 + TCP 20 + MSS 1460）+ 4 B FCS",
+              "label": "标准以太网字节链：最大帧 1518 B = 14 B 帧头 + 1500 B MTU + 4 B FCS｜MTU 内含 IP 20 B + TCP 20 B + MSS 1460 B",
               "target": "encapsulation",
               "highlight": true
             },
             {
-              "label": "路由器拆帧减 TTL 重算校验再重封装：MAC 逐跳变、IP 端到端不变",
+              "label": "逐跳转发变与不变｜路由器拆帧减 TTL 重算 IP 校验并换新 MAC；无 NAT 时源/目的 IP 端到端不变",
               "target": "encapsulation"
             },
             {
@@ -231,7 +235,16 @@
           "target": "campus-design",
           "children": [
             {
-              "label": "接入连接终端，汇聚定义路由和策略边界，核心提供模块间的可靠高速转发。规模较小可合并汇聚与核心。",
+              "label": "园区三层与出口分工：接入连终端/PoE/认证，汇聚做 VLAN 网关与策略边界，核心保高速低时延转发｜小型园区可合并核心与汇聚",
+              "target": "campus-design",
+              "highlight": true
+            },
+            {
+              "label": "容量与地址规划：按员工、访客、语音、管理划分连续地址块｜结合峰值吞吐、单向时延与扩容余量定网段长度",
+              "target": "campus-design"
+            },
+            {
+              "label": "基线与故障切换验收：依次核查连通、授权访问、满载吞吐与单上联断开收敛｜记录中断时长及回切会话状态",
               "target": "campus-design"
             }
           ]
@@ -853,6 +866,92 @@
           ]
         }
       ]
+    },
+    {
+      "type": "net-unequal-pipeline",
+      "title": "两跳异速的分组时间轴",
+      "caption": "上行每包 1 ms，下行每包 2 ms。图中假设传播时延为零。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "A → 路由器",
+            "fields": [
+              {
+                "label": "分组 1",
+                "weight": 1,
+                "emphasis": true
+              },
+              {
+                "label": "分组 2",
+                "weight": 1,
+                "emphasis": true
+              },
+              {
+                "label": "分组 3",
+                "weight": 1,
+                "emphasis": true
+              },
+              {
+                "label": "空闲",
+                "weight": 4,
+                "emphasis": false,
+                "note": "3–7 ms"
+              }
+            ]
+          },
+          {
+            "name": "路由器 → B",
+            "fields": [
+              {
+                "label": "等待",
+                "weight": 1,
+                "emphasis": false
+              },
+              {
+                "label": "分组 1",
+                "weight": 2,
+                "emphasis": true,
+                "note": "1–3 ms"
+              },
+              {
+                "label": "分组 2",
+                "weight": 2,
+                "emphasis": true,
+                "note": "3–5 ms"
+              },
+              {
+                "label": "分组 3",
+                "weight": 2,
+                "emphasis": true,
+                "note": "5–7 ms"
+              }
+            ]
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "首包",
+          "detail": "路由器须完整接收第一包，1 ms 后才能转发。",
+          "parts": [
+            "1-1",
+            "2-1",
+            "2-2"
+          ]
+        },
+        {
+          "label": "找瓶颈",
+          "detail": "第二跳的 2 ms 决定后续包的间隔，首包结束后加 2 × 2 ms。",
+          "parts": [
+            "2-2",
+            "2-3",
+            "2-4"
+          ]
+        }
+      ],
+      "sectionId": "switching"
     }
   ]
 }

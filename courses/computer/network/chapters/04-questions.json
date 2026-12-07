@@ -17034,5 +17034,1626 @@
       },
       "correction": "原题 202.15.2.160，统一为选项使用的 202.115.2.160。"
     }
+  },
+  {
+    "id": "net-csg-0fc486efda551e",
+    "type": "case",
+    "stem": "研发园区出口 R2 连接外网与独立 DNS 网段。R1 管理 198.51.100.0/24，拟给两个部门分配同样大小的网段。R1 和 R2 的互联地址分别为 192.0.2.1/30、192.0.2.2/30。",
+    "conceptId": "address-plan",
+    "group": "VLSM 地址规划",
+    "explanationSupplement": "（1）每个部门至少需要 102 个地址（含网络和广播），故划为 198.51.100.0/25 和 198.51.100.128/25。\n（2）两个 /25 完整覆盖一个对齐的 /24。R2 用 198.51.100.0/24，经 192.0.2.1 转发。\n（3）R1 配置 0.0.0.0/0，下一跳为直连的 192.0.2.2。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2009/#47",
+      "ref": "year-2009/47",
+      "number": 47,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "prompts": [
+      "两部门各需 100 个终端，给出各自的网络前缀。",
+      "写出 R2 返回两部门所需的最简内部路由。",
+      "R1 未命中直连网段时，应如何配置去外部的下一跳？"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-0fc486efda551e.svg",
+      "alt": "部门网络、路由器 R1、路由器 R2、外网和 DNS的连接示意"
+    },
+    "number": 578
+  },
+  {
+    "id": "net-csg-1c89f383face18",
+    "type": "case",
+    "stem": "AS 65001 的边界 R1 向 AS 65002 的 R2 通告两个前缀。R2 与 R3 在同一自治系统。两个前缀分别为 198.51.100.0/25 和 198.51.100.128/25，具有相同出口与通告策略。",
+    "conceptId": "bgp",
+    "group": "BGP 域间路由",
+    "explanationSupplement": "（1）R1 与 R2 用 eBGP 交换跨自治系统的可达性。\n（2）两段连续且对齐，合并为 198.51.100.0/24。\n（3）聚合后仍覆盖不可达的后一半地址。须按策略撤销或调整聚合通告，避免吸引无可达路径的流量。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2013/#47",
+      "ref": "year-2013/47",
+      "number": 47,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "prompts": [
+      "跨自治系统的邻居使用什么路由协议？",
+      "将两个前缀合并为一条通告时，应公布哪个前缀？",
+      "如果后来只剩前一段可达，继续公布聚合前缀会产生什么问题？"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-1c89f383face18.svg",
+      "alt": "内部子网、边界 R1、边界 R2、路由器 R3的连接示意"
+    },
+    "number": 579
+  },
+  {
+    "id": "net-csg-1afeaa4e896b52",
+    "type": "case",
+    "stem": "图中数值为双向 OSPF 链路代价。四台路由器共用一个区域。",
+    "conceptId": "ospf",
+    "group": "OSPF 链路状态路由",
+    "explanationSupplement": "（1）到 R3 走 R1→R2→R3，代价 3。到 R4 在该路径后接 R3→R4，代价 5。\n（2）改走 R1→R3→R4，代价 7，低于 R1→R2→R4 的 9。\n（3）受影响路由器发出更新后的链路状态通告，在区域内泛洪。各路由器更新链路状态库后独立运行 SPF。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2014/#42",
+      "ref": "year-2014/42",
+      "number": 42,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "prompts": [
+      "从 R1 到 R3 和 R4 的最短路径与代价分别是多少？",
+      "R2—R3 链路故障后，R1 到 R4 应改走哪条路径？",
+      "故障如何传达到其他路由器并触发计算？"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-1afeaa4e896b52.svg",
+      "alt": "四台路由器之间的链路状态与代价"
+    },
+    "number": 580
+  },
+  {
+    "id": "net-csg-382a7dc61753b1",
+    "type": "case",
+    "stem": "R1 有如下转发表。A、B 后还各经过一台路由器，之后直接接入相应目的子网。假设所有链路正常，路由器每次转发递减 TTL 一次。",
+    "conceptId": "cidr",
+    "group": "CIDR、路由聚合与最长前缀",
+    "explanationSupplement": "（1）该地址同时匹配 /24 与 .128/26，最长的 /26 对应 B。\n（2）经过 R1 与 B 后端的路由器共两跳，接收 TTL=5。\n（3）增加 203.0.113.140/32 → C。主机路由比原有 /26 更具体。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2014/#43",
+      "ref": "year-2014/43",
+      "number": 43,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "prompts": [
+      "目的地址 203.0.113.140 从哪个出口转发？",
+      "初始 TTL=7，在该目的子网的终端上收到时是多少？",
+      "如仅需把 .140 改从 C 转发，应再加哪条路由？"
+    ],
+    "material": {
+      "headers": [
+        "网络前缀",
+        "出口"
+      ],
+      "rows": [
+        [
+          "203.0.113.0/24",
+          "A"
+        ],
+        [
+          "203.0.113.128/26",
+          "B"
+        ],
+        [
+          "0.0.0.0/0",
+          "D"
+        ]
+      ]
+    },
+    "number": 581
+  },
+  {
+    "id": "net-csg-382df5fc26e245",
+    "type": "case",
+    "stem": "同一机构把 198.51.100.0/24 均分为两个子网。入接口 MTU 为 1500 B，出接口 MTU 为 620 B。某 IPv4 数据报总长为 1220 B，首部固定 20 B，无选项且允许分片。",
+    "conceptId": "ipv4-header",
+    "group": "IPv4 首部与分片",
+    "explanationSupplement": "（1）两网络分别是 .0/25 和 .128/25，广播地址分别是 .127 与 .255。\n（2）每片可带 600 B，恰好为 8 B 的倍数。两片数据均 600 B、总长均 620 B；偏移依次 0 与 75，MF 依次 1 和 0。\n（3）由目的主机根据标识、地址、协议和偏移等信息完成重组。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2018/#47",
+      "ref": "year-2018/47",
+      "number": 47,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "prompts": [
+      "给出两个网络和广播地址。",
+      "列出各分片的数据长度、总长度、偏移量及 MF。",
+      "各片到目的端乱序后在哪里重组？"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-382df5fc26e245.svg",
+      "alt": "发送端、入链路、路由器、接收端的连接示意"
+    },
+    "number": 582
+  },
+  {
+    "id": "net-csg-3d8e970fc13b1f",
+    "type": "case",
+    "stem": "光纤建设只保留了连接所有站点且无环的最省成本方案。每个站点部署一台路由器，链路双向。",
+    "conceptId": "routing-scope",
+    "group": "自治系统与路由协议分类",
+    "explanationSupplement": "（1）东站→汇聚站→西站。北站连接只是分支。\n（2）不存在。保留的网络是树，任一边故障会切开树，该边恰好位于东站与西站唯一的路径上。\n（3）在被分开的两侧之间增加一条独立链路，例如北站直连西站，使用路由协议重新收敛。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2018/#42",
+      "ref": "year-2018/42",
+      "number": 42,
+      "verification": "课程改编，按新题面复算或核对协议依据",
+      "part": "3"
+    },
+    "prompts": [
+      "图中东站到西站的唯一可用路径是什么？",
+      "汇聚站到西站的链路故障后，是否还存在从东站到西站的路由？",
+      "若要求这一条链路故障后仍连通，应补哪种连接？"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-3d8e970fc13b1f.svg",
+      "alt": "仅保留无环骨干路径后的拓扑"
+    },
+    "number": 583
+  },
+  {
+    "id": "net-csg-9e9e76d7d0bd44",
+    "type": "case",
+    "stem": "企业的两个内网都连接到唯一的互联网边界 R。A 与 B 位于不同子网，一台普通二层交换机可以分别给各子网扩展接入口。",
+    "conceptId": "nat-vpn",
+    "group": "私有地址、VPN 与 NAT",
+    "explanationSupplement": "（1）必须使用三层转发设备，R 可提供两个子网的网关；普通二层交换机负责各自子网内交换。\n（2）查询本子网网关的 IP 对应的 MAC。对端的 IP 仍作网络层目的地址。\n（3）R 可做 NAPT，记录协议、内外地址和端口的对应关系，为并行连接分配可区分的外部端口。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2019/#47",
+      "ref": "year-2019/47",
+      "number": 47,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "prompts": [
+      "用什么设备承担两个子网间的转发？",
+      "主机在自己的子网第一次尝试通往另一内网主机时，ARP 请求目标是谁？",
+      "两个内网同时访问同一外部服务，R 只有一个外网地址，它如何区别回包？"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-9e9e76d7d0bd44.svg",
+      "alt": "内网 A、路由器 R、内网 B的连接示意"
+    },
+    "number": 584
+  },
+  {
+    "id": "net-csg-007a25dcb1faad",
+    "type": "case",
+    "stem": "两处站点恰好都把 10.0.0.0/24 用作内部网段。每处都有一台源 NAT 网关，分别使用 198.51.100.10 和 198.51.100.20。两处终端都用源 TCP 端口 45100 访问同一个公网服务器的 443 端口。",
+    "conceptId": "nat-vpn",
+    "group": "私有地址、VPN 与 NAT",
+    "explanationSupplement": "（1）分别看到 198.51.100.10 和 198.51.100.20。\n（2）公网源地址已不同，服务端可按 TCP 四元组区分；各站边界维护本地转换条目。\n（3）本机直连同一前缀，无法只靠相同目的前缀区分对端和本站。需要重新编址或在规划后转换一侧的重叠范围。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2020/#47",
+      "ref": "year-2020/47",
+      "number": 47,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "prompts": [
+      "服务器分别能看到哪些源地址？",
+      "为什么两处使用相同的私网源地址和端口也不会造成公网侧连接冲突？",
+      "两处若要通过专线直接互访，为什么不能仅添加对 10.0.0.0/24 的普通静态路由？"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-007a25dcb1faad.svg",
+      "alt": "两个重叠私网通过独立边界访问同一服务"
+    },
+    "number": 585
+  },
+  {
+    "id": "net-csg-b297af37761aeb",
+    "type": "case",
+    "stem": "AS 64510 与 AS 64520 的边界直接连接。AS 64510 内任意两点可能跨 19 跳，AS 64520 内设备较少。运维希望保留企业自己的域内选路规则。",
+    "conceptId": "routing-scope",
+    "group": "自治系统与路由协议分类",
+    "explanationSupplement": "（1）通过 eBGP 通告域间可达前缀。\n（2）RIP 正常可达上限为 15 跳。可选择能按链路代价选路的 OSPF 或 IS-IS。\n（3）AS_PATH 记录通告经过的自治系统，可用于检测自身 AS 是否已出现并参与路径选择；它不提供各 AS 内部路由器的逐跳明细。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2024/#47",
+      "ref": "year-2024/47",
+      "number": 47,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "prompts": [
+      "边界间一般通过什么协议交换前缀？",
+      "AS 64510 使用 RIP 是否适合 19 跳路径？可选哪类 IGP？",
+      "接收相同前缀的多条外部路径时，AS_PATH 能提供哪些信息？"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-b297af37761aeb.svg",
+      "alt": "AS 64510、边界 E1、边界 E2、AS 64520的连接示意"
+    },
+    "number": 586
+  },
+  {
+    "id": "net-csg-9d111545ebfc12",
+    "type": "case",
+    "stem": "一个分支拥有 203.0.113.0/24，计划从低地址起给 A、B、C 留出三个无重叠网段。终端分别有 37、13、5 台，每段另有一台占地址的网关。",
+    "conceptId": "address-plan",
+    "group": "VLSM 地址规划",
+    "explanationSupplement": "（1）含网关分别需 38、14、6 个可用地址。A 为 .0/26，B 为 .64/28，C 为 .80/29。\n（2）C 可用 .81 到 .86，广播 .87。\n（3）.0 至 .87 最长共同前缀是 203.0.113.0/25。单一汇总也覆盖未分配空间，转发前须确认它们确实属于该分支。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408simulate/3/#47",
+      "ref": "sim-3/47",
+      "number": 47,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "prompts": [
+      "由大到小给出三个最小子网。",
+      "C 的可用范围与广播地址是什么？",
+      "如果总部分配了向该分支的专线，可以用哪一条汇总覆盖全部三段，且前缀尽可能长？"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-9d111545ebfc12.svg",
+      "alt": "三个独立 LAN 连接分支路由器"
+    },
+    "number": 587
+  },
+  {
+    "id": "net-csg-cd332d053ab1a7",
+    "type": "case",
+    "stem": "路由器的四个前缀均已装入转发表。网络前缀 198.51.100.0/24 → A，198.51.100.64/26 → B，198.51.100.64/28 → C，0.0.0.0/0 → D。",
+    "conceptId": "cidr",
+    "group": "CIDR、路由聚合与最长前缀",
+    "explanationSupplement": "（1）.82 不在 .64/28 的 .64—.79 内，匹配 .64/26（出口 B）。\n（2）增加 198.51.100.82/32 → A。\n（3）.83 不匹配该 /32，仍走 B。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408simulate/4/#47",
+      "ref": "sim-4/47",
+      "number": 47,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "prompts": [
+      "目标 .82 的最长匹配为哪一条？",
+      "若仅将 .82 改向出接口 A，应增加什么条目？",
+      "增加条目后 .83 仍走哪个出口？"
+    ],
+    "number": 588
+  },
+  {
+    "id": "net-csg-ce423c6627d23b",
+    "type": "case",
+    "stem": "抓包中，三个下列 IPv4 分片属于同一个 ICMP 请求且首部均为 20 B。表中偏移字段已经从 IPv4 首部解出，单位为 8 B。",
+    "conceptId": "ipv4-header",
+    "group": "IPv4 首部与分片",
+    "explanationSupplement": "（1）顺序是 B→C→A，偏移分别 0、75、150。\n（2）末片数据长 172−20=152 B，起点 150×8=1200 B，总负载为 1352 B。\n（3）不能。偏移 75 的数据覆盖字节 600–1199；重组需要完整的区间。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408simulate/5/#47",
+      "ref": "sim-5/47",
+      "number": 47,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "prompts": [
+      "按偏移给出重组顺序。",
+      "判定原始 IP 负载总长度。",
+      "若只丢偏移为 75 的片，其他两片能否组成完整 ICMP 请求？"
+    ],
+    "material": {
+      "headers": [
+        "片",
+        "总长度",
+        "偏移",
+        "MF"
+      ],
+      "rows": [
+        [
+          "A",
+          "172",
+          "150",
+          "0"
+        ],
+        [
+          "B",
+          "620",
+          "0",
+          "1"
+        ],
+        [
+          "C",
+          "620",
+          "75",
+          "1"
+        ]
+      ]
+    },
+    "number": 589
+  },
+  {
+    "id": "net-csg-8f95a7d9b43d27",
+    "type": "case",
+    "stem": "四台主机物理接在同一以太网交换机。统一采用 /27，地址为 A 198.51.100.34、B 198.51.100.58、C 198.51.100.70、D 198.51.100.95。",
+    "conceptId": "subnet",
+    "group": "划分子网与子网掩码",
+    "explanationSupplement": "（1）A 和 B 属于 198.51.100.32/27，C 属于 198.51.100.64/27。\n（2）A、B 可直接通信。D 的 .95 是 .64/27 的广播地址，不宜分配给终端。\n（3）可将 D 改为 198.51.100.71。该网段的可用地址为 .65 至 .94。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408simulate/7/#47",
+      "ref": "sim-7/47",
+      "number": 47,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "prompts": [
+      "给出 A、B、C 分别所属网络。",
+      "按普通 IPv4 单播终端规则，哪些可直接通信，谁的地址需要改动？",
+      "替 D 选择一个不与 C 冲突且可与 C 直接通信的地址。"
+    ],
+    "number": 590
+  },
+  {
+    "id": "net-csg-bfb1b02297fbd6",
+    "type": "single",
+    "stem": "某分组网络希望一条会话的分组能各自选路，发送前不建立网络层逻辑连接。该网络层工作方式最符合哪项？",
+    "conceptId": "network-services",
+    "group": "网络层概述、服务与常见协议",
+    "explanationSupplement": "数据报按各自目的地址独立转发，分组路径可以不同。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2020/#34",
+      "ref": "year-2020/34",
+      "number": 34,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "数据报转发",
+      "B": "为每条会话预留固定时隙",
+      "C": "面向连接的虚电路",
+      "D": "电路交换"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 591
+  },
+  {
+    "id": "net-csg-4f3a13bf392d5c",
+    "type": "single",
+    "stem": "某 IPv4 末片 IHL=6，分片偏移为 50，总长度为 160 B，MF=0。原始数据报的 IP 负载长度是多少？",
+    "conceptId": "ipv4-header",
+    "group": "IPv4 首部与分片",
+    "explanationSupplement": "末片数据始于 50×8=400 B，头长 6×4=24 B，末片载荷 136 B，总长 536 B。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/network_layer/#3",
+      "ref": "topic-network/3",
+      "number": 3,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "536 B",
+      "B": "560 B",
+      "C": "186 B",
+      "D": "512 B"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 592
+  },
+  {
+    "id": "net-csg-221324408869f2",
+    "type": "single",
+    "stem": "IPv4 数据报共 1670 B，头长 20 B。出接口 MTU=810 B，允许分片。第一片和第二片的载荷应各取多少？",
+    "conceptId": "ipv4-header",
+    "group": "IPv4 首部与分片",
+    "explanationSupplement": "每片至多有 790 B 载荷，非末片要向下取 8 B 整数倍即 784 B，前两片因此均为 784 B。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/network_layer/#11",
+      "ref": "topic-network/11",
+      "number": 11,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "800 B、800 B",
+      "B": "810 B、810 B",
+      "C": "790 B、790 B",
+      "D": "784 B、784 B"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 593
+  },
+  {
+    "id": "net-csg-c84268d25a68e5",
+    "type": "single",
+    "stem": "一个 2380 B 的 IPv4 数据报含 20 B IP 首部与 20 B TCP 首部，出接口 MTU=1000 B，允许分片。第二片在原 IP 负载中的偏移字段是多少？",
+    "conceptId": "ipv4-header",
+    "group": "IPv4 首部与分片",
+    "explanationSupplement": "单片最多携带 980 B IP 负载，非末片有效长度为 976 B。第二片字段是 976/8=122。TCP 首部是 IP 负载的一部分。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/network_layer/#35",
+      "ref": "topic-network/35",
+      "number": 35,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "245",
+      "B": "125",
+      "C": "122",
+      "D": "120"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 594
+  },
+  {
+    "id": "net-csg-64db16bbf41488",
+    "type": "single",
+    "stem": "抓到 IPv4 报文首字节为十六进制 44。只检查版本和 IHL，这个首部有什么问题？",
+    "conceptId": "ipv4-header",
+    "group": "IPv4 首部与分片",
+    "explanationSupplement": "高 4 位是版本 4，低 4 位表示 4 个 32 位字，为 16 B。IPv4 基本首部至少 20 B。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/network_layer/#47",
+      "ref": "topic-network/47",
+      "number": 47,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "首部固定为 44 B",
+      "B": "IHL=4 表示 4 B，长度合法",
+      "C": "IP 版本是 6",
+      "D": "IHL=4，只有 16 B，低于合法最小值"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 595
+  },
+  {
+    "id": "net-csg-2f5cdf540a7840",
+    "type": "single",
+    "stem": "把 198.51.100.0/24 均匀切成 8 个子网，主机 198.51.100.178 属于哪一段？",
+    "conceptId": "subnet",
+    "group": "划分子网与子网掩码",
+    "explanationSupplement": "借 3 位得 /27，块大小 32，178 落入 160–191。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2026/#39",
+      "ref": "year-2026/39",
+      "number": 39,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "198.51.100.176/28",
+      "B": "198.51.100.128/27",
+      "C": "198.51.100.176/27",
+      "D": "198.51.100.160/27"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 596
+  },
+  {
+    "id": "net-csg-37a1c23de25e0f",
+    "type": "single",
+    "stem": "某组织从一个 /16 前缀借出 6 位做等长子网，允许使用全 0 和全 1 的子网号。子网个数及每段常规可用终端地址数是多少？",
+    "conceptId": "subnet",
+    "group": "划分子网与子网掩码",
+    "explanationSupplement": "可分 2⁶=64 段，主机位剩 10，每段扣除网络和广播地址后有 1022 个。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2010/#37",
+      "ref": "year-2010/37",
+      "number": 37,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "64、1024",
+      "B": "64、1022",
+      "C": "1024、62",
+      "D": "62、1024"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 597
+  },
+  {
+    "id": "net-csg-1edb0098941d5b",
+    "type": "single",
+    "stem": "普通广播型 IPv4 网络的前缀是 203.0.113.16/30。若一个主机向该子网的定向广播地址发包，同子网另有多少个正常配置的单播终端地址可作为接收端？",
+    "conceptId": "subnet",
+    "group": "划分子网与子网掩码",
+    "explanationSupplement": ".16 是网络，.19 是广播，只有 .17 与 .18 可作为单播终端地址，排除发起端只剩一个其他终端地址。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2011/#38",
+      "ref": "year-2011/38",
+      "number": 38,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "4 个",
+      "B": "2 个",
+      "C": "1 个",
+      "D": "3 个"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 598
+  },
+  {
+    "id": "net-csg-bbc9f51668c2e7",
+    "type": "single",
+    "stem": "198.51.100.101/27 所在子网的最小和最大常规可用主机地址分别是什么？",
+    "conceptId": "subnet",
+    "group": "划分子网与子网掩码",
+    "explanationSupplement": "101 落在 96–127，首尾留给网络与广播地址。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2023/#39",
+      "ref": "year-2023/39",
+      "number": 39,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "198.51.100.97 和 198.51.100.127",
+      "B": "198.51.100.97 和 198.51.100.126",
+      "C": "198.51.100.96 和 198.51.100.127",
+      "D": "198.51.100.65 和 198.51.100.94"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 599
+  },
+  {
+    "id": "net-csg-2abe6c869e96d5",
+    "type": "single",
+    "stem": "A 配置为 198.51.100.25/25，B 配置为 198.51.100.142/24，二者物理接同一交换机，没有代理 ARP。两端各自会怎样判断？",
+    "conceptId": "forwarding",
+    "group": "IP 数据报的发送与转发",
+    "explanationSupplement": "A 用自己的 /25 判断，属于 .0–.127；B 的 /24 覆盖 .0–.255。异配掩码可产生不对称。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2016/#39",
+      "ref": "year-2016/39",
+      "number": 39,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "A 视 B 为本地，B 视 A 为异网段",
+      "B": "两端都认为对方本地",
+      "C": "两端都认为对方异网段",
+      "D": "A 视 B 为异网段，B 视 A 为本地"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 600
+  },
+  {
+    "id": "net-csg-bc767ab96078b1",
+    "type": "single",
+    "stem": "需把 192.0.2.64/26 均分为四个 /28。以下哪个地址是划分后第二个子网的广播地址？",
+    "conceptId": "address-plan",
+    "group": "VLSM 地址规划",
+    "explanationSupplement": "第二段为 .80/28，覆盖 .80–.95，末地址是广播。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/network_layer/#49",
+      "ref": "topic-network/49",
+      "number": 49,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "192.0.2.94",
+      "B": "192.0.2.95",
+      "C": "192.0.2.111",
+      "D": "192.0.2.79"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 601
+  },
+  {
+    "id": "net-csg-4bdf048c1c5bc5",
+    "type": "single",
+    "stem": "转发表如表所示。目的为 203.0.113.63 时，应从哪一条记录转发？",
+    "conceptId": "cidr",
+    "group": "CIDR、路由聚合与最长前缀",
+    "explanationSupplement": ".63 同时匹配 /25、/26 与 .32/27，最长的是 /27。作为路由查表练习只判定匹配，不假设目的终端已配置。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2015/#38",
+      "ref": "year-2015/38",
+      "number": 38,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "203.0.113.0/25",
+      "B": "0.0.0.0/0",
+      "C": "203.0.113.32/27",
+      "D": "203.0.113.0/26"
+    },
+    "answer": [
+      "C"
+    ],
+    "material": {
+      "headers": [
+        "前缀",
+        "出端口"
+      ],
+      "rows": [
+        [
+          "203.0.113.0/25",
+          "P1"
+        ],
+        [
+          "203.0.113.0/26",
+          "P2"
+        ],
+        [
+          "203.0.113.32/27",
+          "P3"
+        ],
+        [
+          "0.0.0.0/0",
+          "P4"
+        ]
+      ]
+    },
+    "number": 602
+  },
+  {
+    "id": "net-csg-13f7cca7c9441a",
+    "type": "single",
+    "stem": "同一下一跳能到达 198.51.100.64/26 与 198.51.100.128/26。须用一条最具体前缀同时覆盖两段。哪条符合？",
+    "conceptId": "cidr",
+    "group": "CIDR、路由聚合与最长前缀",
+    "explanationSupplement": "两个 /26 跨越 .127/.128 的 /25 边界，共同前缀只有前 24 位。聚合会同时覆盖旁边两段，部署时须核实。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2011/#37",
+      "ref": "year-2011/37",
+      "number": 37,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "198.51.100.0/24",
+      "B": "198.51.100.0/25",
+      "C": "198.51.100.128/25",
+      "D": "198.51.100.64/26"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 603
+  },
+  {
+    "id": "net-csg-e0526ed2dff546",
+    "type": "single",
+    "stem": "相邻的两个 /24 是否总能精确合并为一个 /23？以下哪一对可以？",
+    "conceptId": "cidr",
+    "group": "CIDR、路由聚合与最长前缀",
+    "explanationSupplement": "/23 边界要求第三段为偶数，两段必须是同一对齐区块的前后两半。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408simulate/3/#38",
+      "ref": "sim-3/38",
+      "number": 38,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "192.0.1.0/24 与 192.0.2.0/24",
+      "B": "192.0.2.0/24 与 192.0.3.0/24",
+      "C": "192.0.5.0/24 与 192.0.6.0/24",
+      "D": "192.0.3.0/24 与 192.0.4.0/24"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 604
+  },
+  {
+    "id": "net-csg-6b9d53281dfbbe",
+    "type": "single",
+    "stem": "图中的路由器使用链路状态选路，各双向链路的数字为代价。A—B 的链路关闭后，A 发送往 D 的最短路径和代价是哪一个？",
+    "conceptId": "ospf",
+    "group": "OSPF 链路状态路由",
+    "explanationSupplement": "A—B 已失效。经 C 直达 D 的代价 5+2=7；转经 B 的路径代价 5+1+7=13。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2026/#37",
+      "ref": "year-2026/37",
+      "number": 37,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "A→B→D，9",
+      "B": "A→C→D，2",
+      "C": "A→C→D，7",
+      "D": "A→C→B→D，13"
+    },
+    "answer": [
+      "C"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-6b9d53281dfbbe.svg",
+      "alt": "A 到 D 的链路状态代价"
+    },
+    "number": 605
+  },
+  {
+    "id": "net-csg-bc463898bfba35",
+    "type": "single",
+    "stem": "R1 当前到 P 的 RIP 下一跳为 R2。R2 报告 P 的度量为 16，且 R1 没有其他可达邻居。R1 应怎样记录该目的？",
+    "conceptId": "rip",
+    "group": "RIP 距离向量路由",
+    "explanationSupplement": "RIP 以 16 表示不可达，到现用下一跳的路由也要反映撤销。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2016/#37",
+      "ref": "year-2016/37",
+      "number": 37,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "标为不可达",
+      "B": "保持旧度量永久有效",
+      "C": "自动改成直连",
+      "D": "增加到 17 并继续转发"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 606
+  },
+  {
+    "id": "net-csg-b7441d003117b0",
+    "type": "single",
+    "stem": "距离向量路由发生路由环路后，两个邻居可能互相把曾有的路径当作备选，每轮逐步增加度量。这是什么现象？",
+    "conceptId": "rip",
+    "group": "RIP 距离向量路由",
+    "explanationSupplement": "失效信息未及时传播时，邻居循环依赖的估计持续递增，直到达到协议的不可达阈值。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/network_layer/#27",
+      "ref": "topic-network/27",
+      "number": 27,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "链路状态泛洪",
+      "B": "最长前缀优先",
+      "C": "计数到无穷",
+      "D": "快速重传"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 607
+  },
+  {
+    "id": "net-csg-7c1b9113d89c1b",
+    "type": "single",
+    "stem": "两套协议中，一套接收邻居通告的目的距离，另一套同步本区域拓扑后各路由器独立计算。哪个对应关系正确？",
+    "conceptId": "routing-scope",
+    "group": "自治系统与路由协议分类",
+    "explanationSupplement": "距离向量与邻居交换距离，链路状态在其洪泛范围内分发链路状态，并独立运行最短路算法。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/network_layer/#33",
+      "ref": "topic-network/33",
+      "number": 33,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "链路状态、距离向量",
+      "B": "两套都是链路状态",
+      "C": "两套都是静态路由",
+      "D": "距离向量、链路状态"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 608
+  },
+  {
+    "id": "net-csg-2484dbc58028de",
+    "type": "single",
+    "stem": "大型自治系统希望把内部链路状态数据库按区域划分，并仍在域内自动计算最短路径。哪项满足这个条件？",
+    "conceptId": "ospf",
+    "group": "OSPF 链路状态路由",
+    "explanationSupplement": "OSPF 是支持区域的链路状态 IGP。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2026/#38",
+      "ref": "year-2026/38",
+      "number": 38,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "RIPv1",
+      "B": "eBGP",
+      "C": "ARP",
+      "D": "OSPF"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 609
+  },
+  {
+    "id": "net-csg-8e1ec72386b8ea",
+    "type": "single",
+    "stem": "出站 UDP 从 10.0.0.7:53000 经 NAPT 改写为 198.51.100.9:62001。校验和原本非零。在 UDP 首部里应同步更新哪些字段？",
+    "conceptId": "nat-vpn",
+    "group": "私有地址、VPN 与 NAT",
+    "explanationSupplement": "地址在 IP 首部中。UDP 源端口改变，校验和还覆盖含源 IP 的伪首部，因此需要对应更新。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2025/#37",
+      "ref": "year-2025/37",
+      "number": 37,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "源端口和校验和",
+      "B": "源端口和长度",
+      "C": "源地址和目的端口",
+      "D": "目的端口和长度"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 610
+  },
+  {
+    "id": "net-csg-3488bd4549c4a4",
+    "type": "single",
+    "stem": "图中边界路由器使用其公网接口地址做源 NAT。客户端向公网服务器发出连接请求后，外侧抓到的 IPv4 源地址是什么？",
+    "conceptId": "nat-vpn",
+    "group": "私有地址、VPN 与 NAT",
+    "explanationSupplement": "源 NAT 以题设中边界的外部接口 198.51.100.45 作为新源地址，公网服务器仍是目的地址。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2023/#38",
+      "ref": "year-2023/38",
+      "number": 38,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "203.0.113.12",
+      "B": "10.1.0.9",
+      "C": "10.1.0.1",
+      "D": "198.51.100.45"
+    },
+    "answer": [
+      "D"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-3488bd4549c4a4.svg",
+      "alt": "客户端、NAT 网关、公网服务器的连接示意"
+    },
+    "number": 611
+  },
+  {
+    "id": "net-csg-d26e9520e537a6",
+    "type": "single",
+    "stem": "采用同步距离向量更新，链路代价双向。刚发生 A—B 故障，B 立即撤销到 A 的旧路由；C 与 D 的第一轮通告仍分别是故障前的距离。C 的邻居只有 B、D。故障后第一轮更新，C 到 A 选哪个代价？",
+    "conceptId": "rip",
+    "group": "RIP 距离向量路由",
+    "explanationSupplement": "经 B 暂时不可达；经 D 的候选为 C—D 的 4 加上 D 本轮通告的 4，合计 8。同步轮中只能用本轮实际收到的旧通告。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/network_layer/#68",
+      "ref": "topic-network/68",
+      "number": 68,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "3",
+      "B": "不可达",
+      "C": "4",
+      "D": "8"
+    },
+    "answer": [
+      "D"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-d26e9520e537a6.svg",
+      "alt": "距离向量故障前的一次通告快照"
+    },
+    "number": 612
+  },
+  {
+    "id": "net-csg-5fa9973b1847a1",
+    "type": "single",
+    "stem": "某 IPv4 包由普通路由器转发前 TTL=1，允许发送 ICMP 错误，且题设不触发任何错误抑制规则。路由器会如何处理？",
+    "conceptId": "icmp",
+    "group": "ICMP、ping 与路径探测",
+    "explanationSupplement": "当前转发会让 TTL 到 0，因此应丢弃，正常可向源发送 Time Exceeded。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/network_layer/#4",
+      "ref": "topic-network/4",
+      "number": 4,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "修改目的 IP 后继续转发",
+      "B": "丢包并可返回 ICMP 超时",
+      "C": "继续以 TTL=0 转发",
+      "D": "返回 ICMP 回送应答"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 613
+  },
+  {
+    "id": "net-csg-b9dc584e4107a4",
+    "type": "single",
+    "stem": "旧资料把 ICMP 源端抑制列为拥塞通知方式。按现代路由实现，某队列拥塞导致转发丢包时，应如何理解这种报文？",
+    "conceptId": "icmp",
+    "group": "ICMP、ping 与路径探测",
+    "explanationSupplement": "ICMP Source Quench 已废弃。现代协议可通过传输层的拥塞检测或显式拥塞通知处理拥塞。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2010/#36",
+      "ref": "year-2010/36",
+      "number": 36,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "会返回 ICMP 回送应答",
+      "B": "源端抑制已废弃，拥塞丢包不要求发这种通知",
+      "C": "任何 IPv4 拥塞丢包都必须发 ICMP 类型 4",
+      "D": "必须改发重定向"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 614
+  },
+  {
+    "id": "net-csg-54f55f93134282",
+    "type": "single",
+    "stem": "把 IPv4 网络逐步过渡到 IPv6 时，以下说法哪一个正确？",
+    "conceptId": "ipv6-dual-stack",
+    "group": "IPv6 编址、邻居发现与双栈路由",
+    "explanationSupplement": "IPv6 基本首部固定 40 B，无 IHL；邻居发现使用组播。双栈允许两种协议并存。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2023/#40",
+      "ref": "year-2023/40",
+      "number": 40,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "IPv6 基本首部长度由 IHL 指定",
+      "B": "可以使用双栈，IPv6 用 Hop Limit 限制逐跳转发",
+      "C": "IPv6 用广播做邻居发现",
+      "D": "双栈主机不能同时有 IPv4 与 IPv6 地址"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 615
+  },
+  {
+    "id": "net-csg-772e1635a60ab4",
+    "type": "single",
+    "stem": "站点间 IPsec 隧道的两端由网关终止。发往对端私有地址的原 IP 报文在广域链路上怎样承载？",
+    "conceptId": "nat-vpn",
+    "group": "私有地址、VPN 与 NAT",
+    "explanationSupplement": "隧道模式把整个原始 IP 报文封进隧道，外部可路由地址写在新增的外层 IP 首部。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/network_layer/#55",
+      "ref": "topic-network/55",
+      "number": 55,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "外层 IP 仍只写两端私有主机地址",
+      "B": "每台中间路由器重写内层私网地址",
+      "C": "外层 IP 用两网关的地址，原报文放在隧道内部",
+      "D": "仅封装 TCP 首部"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 616
+  },
+  {
+    "id": "net-csg-745e41eb2fd813",
+    "type": "single",
+    "stem": "哪一个 IPv4 地址可在主机尚未得到地址时用作 DHCP Discover 的源，却不能当作普通单播目的传送？",
+    "conceptId": "ipv4-classes",
+    "group": "IPv4 地址与分类编址",
+    "explanationSupplement": "0.0.0.0 表示初始化时的未指定源地址，发现请求一般发往 255.255.255.255。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2017/#36",
+      "ref": "year-2017/36",
+      "number": 36,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "203.0.113.8",
+      "B": "0.0.0.0",
+      "C": "192.0.2.11",
+      "D": "198.51.100.14"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 617
+  },
+  {
+    "id": "net-csg-c90ab825a07eb4",
+    "type": "single",
+    "stem": "依次看 RIPv2、OSPFv2 和 BGP 的报文，它们直接使用哪种承载？",
+    "conceptId": "routing-scope",
+    "group": "自治系统与路由协议分类",
+    "explanationSupplement": "RIPv2 使用 UDP 520，OSPFv2 直接由 IPv4 协议号 89 承载，BGP 使用 TCP 179。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2017/#37",
+      "ref": "year-2017/37",
+      "number": 37,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "UDP、TCP、IP",
+      "B": "UDP、IP、TCP",
+      "C": "TCP、IP、UDP",
+      "D": "IP、UDP、TCP"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 618
+  },
+  {
+    "id": "net-csg-ce6e833ad62ed3",
+    "type": "single",
+    "stem": "同一出口负责 198.51.100.0/26、.64/26、.128/26、.192/26。如何精确汇总为最少的前缀？",
+    "conceptId": "cidr",
+    "group": "CIDR、路由聚合与最长前缀",
+    "explanationSupplement": "四个对齐的 /26 覆盖完整 /24，相邻的 .0/25 和 .128/25 能进一步合并。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2018/#38",
+      "ref": "year-2018/38",
+      "number": 38,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "198.51.100.0/25",
+      "B": "198.51.100.64/26",
+      "C": "198.51.100.0/24",
+      "D": "198.51.100.0/23"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 619
+  },
+  {
+    "id": "net-csg-9f38fb454466a2",
+    "type": "single",
+    "stem": "一段 /25 需要完整且无重叠地划为 4 个 CIDR 子网。允许 VLSM，且每个子网都按传统方式保留网络和广播地址。最小的子网最少可有多少可用地址？",
+    "conceptId": "address-plan",
+    "group": "VLSM 地址规划",
+    "explanationSupplement": "最不均衡的二分树逐次拆分一个半块，共三次拆分。可得 /26、/27、/28、/28；最小 /28 共有 16 个地址。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2019/#37",
+      "ref": "year-2019/37",
+      "number": 37,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "6",
+      "B": "30",
+      "C": "2",
+      "D": "14"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 620
+  },
+  {
+    "id": "net-csg-2374011cae8d23",
+    "type": "single",
+    "stem": "已预留 192.0.2.128/26，新的子网须与它毫无重叠。下列哪个候选一定冲突？",
+    "conceptId": "address-plan",
+    "group": "VLSM 地址规划",
+    "explanationSupplement": "原段覆盖 .128–.191，.160/27 覆盖 .160–.191，故重叠。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2021/#35",
+      "ref": "year-2021/35",
+      "number": 35,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "192.0.2.192/27",
+      "B": "192.0.2.160/27",
+      "C": "192.0.2.64/26",
+      "D": "192.0.2.96/27"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 621
+  },
+  {
+    "id": "net-csg-80b5285070da08",
+    "type": "single",
+    "stem": "无选项的 IPv4 数据报总长 1630 B，在 MTU=820 B 的链路上分片且非末片尽量填满。第二片的总长度与 MF 值是什么？",
+    "conceptId": "ipv4-header",
+    "group": "IPv4 首部与分片",
+    "explanationSupplement": "数据总长 1610 B，前两片各放 800 B 后仍余 10 B，所以第二片不是末片。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2021/#36",
+      "ref": "year-2021/36",
+      "number": 36,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "820 B，1",
+      "B": "820 B，0",
+      "C": "810 B，1",
+      "D": "810 B，0"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 622
+  },
+  {
+    "id": "net-csg-056268565fe657",
+    "type": "single",
+    "stem": "采用距离向量。R 到两个邻居 A、B 的本地代价为 4 和 2。A 通告到 D 为 3，B 通告到 D 为 7。假定无其他规则，R 应选哪个下一跳、距离为多少？",
+    "conceptId": "rip",
+    "group": "RIP 距离向量路由",
+    "explanationSupplement": "分别算 4+3=7 与 2+7=9，选代价更小的 A。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2021/#37",
+      "ref": "year-2021/37",
+      "number": 37,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "经 A，距离 3",
+      "B": "经 B，距离 9",
+      "C": "经 A，距离 7",
+      "D": "经 B，距离 7"
+    },
+    "answer": [
+      "C"
+    ],
+    "material": {
+      "headers": [
+        "邻居",
+        "本地到邻居",
+        "邻居通告到 D"
+      ],
+      "rows": [
+        [
+          "A",
+          "4",
+          "3"
+        ],
+        [
+          "B",
+          "2",
+          "7"
+        ]
+      ]
+    },
+    "number": 623
+  },
+  {
+    "id": "net-csg-68e5541a24f791",
+    "type": "single",
+    "stem": "本机配置为 192.0.2.66/27。接入交换机可达路由器三个逻辑接口，地址为 .33/27、.65/27、.97/27。普通主机要配置该子网的默认网关，应选哪一个？",
+    "conceptId": "forwarding",
+    "group": "IP 数据报的发送与转发",
+    "explanationSupplement": "本机所属范围 .64–.95。三个候选接口中只有 .65 在同一子网且为可用地址。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2022/#36",
+      "ref": "year-2022/36",
+      "number": 36,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "192.0.2.63",
+      "B": "192.0.2.97",
+      "C": "192.0.2.65",
+      "D": "192.0.2.33"
+    },
+    "answer": [
+      "C"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-68e5541a24f791.svg",
+      "alt": "主机、交换机、候选网关的连接示意"
+    },
+    "number": 624
+  },
+  {
+    "id": "net-csg-c60c695cf991a5",
+    "type": "single",
+    "stem": "SDN 控制器需要把流表写入下属交换机。这个接口在典型架构里叫什么？",
+    "conceptId": "virtual-network",
+    "group": "SDN、网络功能虚拟化与 VXLAN",
+    "explanationSupplement": "应用通过北向接口使用控制器能力；控制器借南向接口对数据平面设备下发规则。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2022/#37",
+      "ref": "year-2022/37",
+      "number": 37,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "以太网 FCS",
+      "B": "南向接口",
+      "C": "北向接口",
+      "D": "应用层套接字"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 625
+  },
+  {
+    "id": "net-csg-dbc00991e80a28",
+    "type": "single",
+    "stem": "一个 IPv6 路由器发现下一跳出口 MTU 小于包长度。它应做什么？",
+    "conceptId": "ipv6-dual-stack",
+    "group": "IPv6 编址、邻居发现与双栈路由",
+    "explanationSupplement": "IPv6 中间路由器不分片。源根据 Packet Too Big 调整报文大小，必要时由源放入分片扩展首部。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/network_layer/#37",
+      "ref": "topic-network/37",
+      "number": 37,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "丢包并返回 ICMPv6 Packet Too Big",
+      "B": "用 ICMPv6 回送应答通知源",
+      "C": "直接按 IPv4 算法分片",
+      "D": "只删除扩展首部后继续发"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 626
+  },
+  {
+    "id": "net-csg-cd9c3a97a6d2d3",
+    "type": "single",
+    "stem": "同一区域有 6 台运行链路状态协议的路由器。数据库收敛后，计算出各自到目的网络的转发表，区域中有多少张由设备各自使用的转发表？",
+    "conceptId": "ospf",
+    "group": "OSPF 链路状态路由",
+    "explanationSupplement": "各台共享同一区域的链路状态视图，仍各用自身为根计算并维护一份转发表。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/network_layer/#57",
+      "ref": "topic-network/57",
+      "number": 57,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "0 张",
+      "B": "36 张",
+      "C": "1 张",
+      "D": "6 张"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 627
+  },
+  {
+    "id": "net-csg-9f4813c2cfdbae",
+    "type": "single",
+    "stem": "只考虑一个分层路由模型。每个交换节点保存本区域另外 9 个节点的独立路由、本簇另外 5 个区域的汇总、另外 3 个簇的汇总。合计多少条？",
+    "conceptId": "routing-scope",
+    "group": "自治系统与路由协议分类",
+    "explanationSupplement": "分层时本地保留细粒度项，远端用汇总项。总数为 9+5+3=17。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/network_layer/#66",
+      "ref": "topic-network/66",
+      "number": 66,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "17 条",
+      "B": "27 条",
+      "C": "18 条",
+      "D": "135 条"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 628
+  },
+  {
+    "id": "net-csg-4d526b760eab5f",
+    "type": "single",
+    "stem": "初始 TTL=9，报文先经以太网交换机再经三台 IP 路由器，最后从目标网段的另一个交换机到达主机。忽略其他封装，主机看到的 TTL 是什么？",
+    "conceptId": "icmp",
+    "group": "ICMP、ping 与路径探测",
+    "explanationSupplement": "三台经过普通 IP 转发的路由器各递减 1，两个二层交换机不递减。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/datalink_layer/#12",
+      "ref": "topic-datalink/12",
+      "number": 12,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "7",
+      "B": "6",
+      "C": "9",
+      "D": "4"
+    },
+    "answer": [
+      "B"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-4d526b760eab5f.svg",
+      "alt": "源端、接入交换机、沿途路由器、目的 LAN的连接示意"
+    },
+    "number": 629
+  },
+  {
+    "id": "net-csg-527db086da81d6",
+    "type": "single",
+    "stem": "对远端做逐跳追踪时，第一次发 TTL=1 的探测，第二次用 TTL=2。中间路由器常通过哪种回包告知自己所在的跳？",
+    "conceptId": "icmp",
+    "group": "ICMP、ping 与路径探测",
+    "explanationSupplement": "探测到达对应跳后 TTL 到零，若允许发错误报告，该跳返回 ICMP 超时消息。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/network_layer/#26",
+      "ref": "topic-network/26",
+      "number": 26,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "ARP Reply",
+      "B": "ICMP Time Exceeded",
+      "C": "TCP SYN+ACK",
+      "D": "ICMP Redirect"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 630
+  },
+  {
+    "id": "net-csg-9e7341ad053b0e",
+    "type": "single",
+    "stem": "IPv4 主机发送 Echo Request，链路上看到 IP 的 Protocol 字段为 1。该字段说明 IP 直接承载什么？",
+    "conceptId": "icmp",
+    "group": "ICMP、ping 与路径探测",
+    "explanationSupplement": "在 IPv4 中协议号 1 对应 ICMP。ICMP 报文不使用 TCP/UDP 端口。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2012/#33",
+      "ref": "year-2012/33",
+      "number": 33,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "TCP",
+      "B": "ICMP",
+      "C": "ARP",
+      "D": "UDP"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 631
+  },
+  {
+    "id": "net-csg-2a73ff9b505553",
+    "type": "single",
+    "stem": "有 203.0.113.0/24。三个隔离子网分别需要 90、53、52 个可用地址，哪些是最小且互不重叠的三个前缀？",
+    "conceptId": "address-plan",
+    "group": "VLSM 地址规划",
+    "explanationSupplement": "90 台需要 /25，53 与 52 各需 /26。三块按 /25、/26、/26 的边界分配，合计完整 /24。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/network_layer/#29",
+      "ref": "topic-network/29",
+      "number": 29,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "203.0.113.0/25、.128/27、.160/27",
+      "B": "203.0.113.0/25、.64/26、.128/26",
+      "C": "203.0.113.0/25、.128/26、.192/26",
+      "D": "203.0.113.0/26、.64/26、.128/26"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 632
+  },
+  {
+    "id": "net-csg-69f26ed19d32e0",
+    "type": "single",
+    "stem": "一个普通 IPv4 路由器收到待转发的数据报。下列哪项工作属于它的数据平面，而不是由路由协议的控制过程承担？",
+    "conceptId": "forwarding",
+    "group": "IP 数据报的发送与转发",
+    "explanationSupplement": "逐包的转发表匹配与出接口选择发生在数据平面，计算和分发路由信息发生在控制平面。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2012/#37",
+      "ref": "year-2012/37",
+      "number": 37,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "按目的地址查询转发表并选择出接口",
+      "B": "周期性生成区域链路状态通告",
+      "C": "通过邻居通告学习远端网络",
+      "D": "重新计算某区域的最短路树"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 633
+  },
+  {
+    "id": "net-csg-94726abf2ec7ef",
+    "type": "single",
+    "stem": "普通路由器转发未分片的 IPv4 数据报，未做 NAT 和其他改写。以下哪对字段会因这次转发联动变化？",
+    "conceptId": "ipv4-header",
+    "group": "IPv4 首部与分片",
+    "explanationSupplement": "普通转发将 TTL 减一，因此原 IPv4 首部校验和也需要更新。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/network_layer/#9",
+      "ref": "topic-network/9",
+      "number": 9,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "版本与 IHL",
+      "B": "TTL 和 IPv4 首部校验和",
+      "C": "源 IP 与目的 IP",
+      "D": "标识与协议号"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 634
+  },
+  {
+    "id": "net-csg-b4816011fdf318",
+    "type": "single",
+    "stem": "主机地址为 198.51.100.141/27。其所在子网的定向广播地址是什么？",
+    "conceptId": "subnet",
+    "group": "划分子网与子网掩码",
+    "explanationSupplement": "/27 的块长为 32，141 落在 128–159，末地址为广播地址。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2012/#39",
+      "ref": "year-2012/39",
+      "number": 39,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "198.51.100.159",
+      "B": "198.51.100.128",
+      "C": "198.51.100.127",
+      "D": "198.51.100.158"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 635
+  },
+  {
+    "id": "net-csg-0c536a64a49dca",
+    "type": "single",
+    "stem": "从 192.0.2.0/24 等分得到至少 11 个前缀，实际按最少借位划分并允许使用所有子网。按从低到高且从 1 计数，第 12 个子网的可用地址是哪一段？",
+    "conceptId": "subnet",
+    "group": "划分子网与子网掩码",
+    "explanationSupplement": "至少借 4 位为 /28，每段 16 地址。第 12 个网段从 11×16=.176 开始，去首尾。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/network_layer/#13",
+      "ref": "topic-network/13",
+      "number": 13,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "192.0.2.177–192.0.2.190",
+      "B": "192.0.2.193–192.0.2.206",
+      "C": "192.0.2.161–192.0.2.174",
+      "D": "192.0.2.176–192.0.2.191"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 636
+  },
+  {
+    "id": "net-csg-f0c7e8c09c61b8",
+    "type": "single",
+    "stem": "一台主机根据目标 IP 与本地掩码算出目标在另一子网。没有更具体主机路由时，它如何交付该 IPv4 数据报？",
+    "conceptId": "forwarding",
+    "group": "IP 数据报的发送与转发",
+    "explanationSupplement": "网关只负责下一跳接力。本地主机为网关解析链路地址，IP 目的地址保持为远端。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/network_layer/#58",
+      "ref": "topic-network/58",
+      "number": 58,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "将 IPv4 目的改成网关地址",
+      "B": "把应用数据作为 ARP 负载交给网关",
+      "C": "在本地广播远端 MAC 的查询直到得到远端应答",
+      "D": "把帧交给默认网关，IPv4 目的仍为远端"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 637
+  },
+  {
+    "id": "net-csg-11c0da8f111972",
+    "type": "single",
+    "stem": "同一个 IPv4 数据报被路由器切成两片。以下哪个字段在两片中必须保持相同，以便接收方识别原数据报？",
+    "conceptId": "ipv4-header",
+    "group": "IPv4 首部与分片",
+    "explanationSupplement": "接收方结合源、目的、协议和标识识别分片组。MF、偏移随分片位置变化，首部校验和由片首部重新计算。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408simulate/3/#37",
+      "ref": "sim-3/37",
+      "number": 37,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "标识 Identification",
+      "B": "MF",
+      "C": "每片的首部校验和",
+      "D": "分片偏移"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 638
   }
 ]

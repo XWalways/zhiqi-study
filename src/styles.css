@@ -427,6 +427,8 @@ main:focus { outline: none; }
 .lesson-body > :where(ul, ol) { padding-left: 1.4em; }
 .lesson-body h4 { margin-top: 22px; margin-bottom: 8px; }
 .lesson-body li + li { margin-top: 6px; }
+.lesson-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.lesson-body a:hover { color: var(--accent-hover); }
 .lesson-body blockquote { border-left: 2px solid var(--accent-line); padding: 6px 0 6px 16px; color: var(--muted); }
 .table-wrap { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); margin: 17px 0; }
 .lesson-body table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.75; }
@@ -874,7 +876,7 @@ input[type=range] { width: 100%; min-height: 25px; margin: 0; cursor: pointer; }
 .quiz-favorite[aria-pressed=true] { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
 .quiz-stem { font-size: clamp(17px, 1.7vw, 21px); line-height: 1.65; margin-bottom: 15px; }
 .quiz-figure { margin: 0 0 16px; }
-.quiz-figure-media { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.quiz-figure-media { overflow-x: auto; overflow-y: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .quiz-figure img { display: block; width: 100%; min-width: 520px; max-width: 760px; height: auto; margin-inline: auto; }
 [data-theme="dark"] .quiz-figure-media { background: #141c1a; }
 [data-theme="dark"] .quiz-figure img { filter: invert(.91) hue-rotate(180deg) brightness(.96) contrast(.94); }
@@ -1056,7 +1058,8 @@ dialog::backdrop { background: var(--backdrop); }
 .network-diagram.is-wide > svg { min-width: 520px; }
 .network-diagram svg text.diagram-halo { paint-order: stroke; stroke: var(--surface-subtle); stroke-width: 5px; stroke-linejoin: round; }
 .network-diagram [data-part] { transition: opacity 150ms ease; }
-.network-diagram.is-stepping [data-part]:not(.is-active) { opacity: .55; }
+.network-diagram.is-stepping [data-part]:not(.is-active) { opacity: .36; }
+.network-diagram.is-stepping [data-part].is-active rect { stroke: var(--accent); stroke-width: 1.6px; }
 .network-steps { margin-top: 12px; }
 .network-steps .button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
 .network-steps p { margin: 9px 0 0; font-size: 14px; }

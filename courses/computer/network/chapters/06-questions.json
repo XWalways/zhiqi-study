@@ -12909,5 +12909,642 @@
     "answer": [
       "A"
     ]
+  },
+  {
+    "id": "net-csg-c36a5b033f076d",
+    "type": "case",
+    "stem": "办公终端 C 刚获租约，DHCP 服务在同一 LAN，Web 服务在另一网段。下图地址均以 198.51.100.0/24 的办公区为例。C 刚启动时没有缓存。",
+    "conceptId": "dhcp",
+    "group": "DHCP 地址配置与租约",
+    "explanationSupplement": "（1）客户端 UDP 68 → 服务器 UDP 67，IPv4 发往本地广播。\n（2）ARP 查询网关 198.51.100.1，由网关接收发往远端服务器的帧。\n（3）检查租约的 Router 选项（选项 3），并对照同一子网的接口地址。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2015/#47",
+      "ref": "year-2015/47",
+      "number": 47,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "prompts": [
+      "在尚未取得地址时，发现服务的 UDP 广播使用哪些端口？",
+      "租约确认后 C 要访问远端服务器，它会广播查询哪个 IP 的邻居地址？",
+      "续租之前，从哪里核对默认网关由哪个配置项下发？"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-c36a5b033f076d.svg",
+      "alt": "同一办公 LAN 上的租约服务和出口"
+    },
+    "number": 444
+  },
+  {
+    "id": "net-csg-ea1e68d84e904c",
+    "type": "single",
+    "stem": "某简短查询可分别通过 UDP 和新建 TCP 请求同一服务器。RTT 为 15 ms，忽略传输、处理及额外握手，TCP 仅在连接建立后发送请求。两种方式从开始到响应分别最少多少时间？",
+    "conceptId": "app-models",
+    "group": "客户/服务器与 P2P",
+    "explanationSupplement": "UDP 一次请求和响应耗 1 RTT，TCP 还需一个建连 RTT。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2025/#39",
+      "ref": "year-2025/39",
+      "number": 39,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "15 ms、30 ms",
+      "B": "都为 15 ms",
+      "C": "30 ms、15 ms",
+      "D": "15 ms、45 ms"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 445
+  },
+  {
+    "id": "net-csg-d4d5ae9e62c489",
+    "type": "single",
+    "stem": "本地递归解析器已缓存 example.org 的权威服务器地址，未缓存目标主机记录。权威服务器能直接回答且无重试。解析器向上游发送几次查询？",
+    "conceptId": "dns",
+    "group": "DNS 层次、资源记录与解析",
+    "explanationSupplement": "已有有效委派，可直接联系对应权威服务器。本题问解析器的上游查询，终端向解析器发出的请求不计入。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2016/#40",
+      "ref": "year-2016/40",
+      "number": 40,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "1 次",
+      "B": "0 次",
+      "C": "3 次",
+      "D": "2 次"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 446
+  },
+  {
+    "id": "net-csg-a8cb45287e341a",
+    "type": "single",
+    "stem": "客户端把递归查询交给本地解析器，本地解析器完整命中有效 A 记录。忽略缓存更新，客户端与本地解析器各自向下一方发送几次网络查询？",
+    "conceptId": "dns",
+    "group": "DNS 层次、资源记录与解析",
+    "explanationSupplement": "客户端没有命中本地记录，向解析器请求一次。解析器已有结果，无需上游查询。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2010/#40",
+      "ref": "year-2010/40",
+      "number": 40,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "客户端 1 次，本地解析器 0 次",
+      "B": "两者都是 0 次",
+      "C": "客户端 0 次，本地解析器 1 次",
+      "D": "两者都是 1 次"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 447
+  },
+  {
+    "id": "net-csg-7da696ca3767be",
+    "type": "single",
+    "stem": "终端先向解析器查询，往返需 2 ms。解析器无缓存，依次向根、顶级域、权威服务器发请求，各需 5 ms。得到记录后，浏览器通过新建 TCP 用 HTTP 请求一个对象，网络 RTT=8 ms。忽略处理、TLS 和传输开销，总时间为多少？",
+    "conceptId": "dns",
+    "group": "DNS 层次、资源记录与解析",
+    "explanationSupplement": "DNS 耗时 2+3×5=17 ms；随后 TCP 建连与单对象请求共 16 ms。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2020/#40",
+      "ref": "year-2020/40",
+      "number": 40,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "41 ms",
+      "B": "33 ms",
+      "C": "31 ms",
+      "D": "25 ms"
+    },
+    "answer": [
+      "B"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-7da696ca3767be.svg",
+      "alt": "解析先于连接及对象请求"
+    },
+    "number": 448
+  },
+  {
+    "id": "net-csg-f7261e4a3181e1",
+    "type": "single",
+    "stem": "DNS 客户端请求得到一个 UDP 响应，报文设置 TC=1。若仍需完整的答案，常见做法是？",
+    "conceptId": "dns",
+    "group": "DNS 层次、资源记录与解析",
+    "explanationSupplement": "TC 表示响应截断。DNS 可以通过 TCP 进行查询，EDNS 还能扩大可用的 UDP 报文大小。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/transport_layer/#29",
+      "ref": "topic-transport/29",
+      "number": 29,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "把 DNS 缓存时限改为 0",
+      "B": "忽略 TC 并使用不完整值",
+      "C": "扩大 IPv4 TTL 后发同一个 UDP 包",
+      "D": "使用 TCP 重发对此记录的查询"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 449
+  },
+  {
+    "id": "net-csg-690f1b603b2ce8",
+    "type": "single",
+    "stem": "某 HTTP/1.0 客户端严格串行，以新 TCP 连接获取 HTML，并在收到后用同样方法获取同源的 5 个内嵌对象。忽略传输时长和其他协议，需多少 RTT？",
+    "conceptId": "http",
+    "group": "万维网、HTTP 与 Cookie",
+    "explanationSupplement": "每个对象各耗 TCP 握手 1 RTT、HTTP 请求与响应 1 RTT；总共 6 个对象。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2024/#40",
+      "ref": "year-2024/40",
+      "number": 40,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "12 RTT",
+      "B": "7 RTT",
+      "C": "6 RTT",
+      "D": "10 RTT"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 450
+  },
+  {
+    "id": "net-csg-db0f0f893e19d1",
+    "type": "single",
+    "stem": "同一 HTTP/1.0 页面有一个 HTML 与 6 个内嵌对象。收到 HTML 后最多同时建立 3 条新 TCP 连接，各对象独立，忽略对象传输时间。总 RTT 数是多少？",
+    "conceptId": "http",
+    "group": "万维网、HTTP 与 Cookie",
+    "explanationSupplement": "HTML 首先消耗 2 RTT。随后 6 个对象分成两批，每批并行 3 个，各需 2 RTT。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/application_layer/#3",
+      "ref": "topic-application/3",
+      "number": 3,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "8 RTT",
+      "B": "14 RTT",
+      "C": "6 RTT",
+      "D": "4 RTT"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 451
+  },
+  {
+    "id": "net-csg-85711cde3dd427",
+    "type": "single",
+    "stem": "客户端已有一条可复用 HTTP/1.1 TCP 连接。HTML 引用了同一连接上的两个对象。假设服务器支持流水发送、传输时间可忽略。先请求 HTML，再连续发送两个对象请求，最快需要多少 RTT？",
+    "conceptId": "http",
+    "group": "万维网、HTTP 与 Cookie",
+    "explanationSupplement": "必须等第一个往返收到 HTML，内嵌对象请求才能开始；允许流水时，两请求可在第二个往返完成。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2022/#40",
+      "ref": "year-2022/40",
+      "number": 40,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "2 RTT",
+      "B": "1 RTT",
+      "C": "3 RTT",
+      "D": "4 RTT"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 452
+  },
+  {
+    "id": "net-csg-db8fe2e0623f26",
+    "type": "single",
+    "stem": "某 HTTP/1.1 请求含 Host: lab.example、Connection: close 与 Cookie: sid=48。哪个结论正确？",
+    "conceptId": "http",
+    "group": "万维网、HTTP 与 Cookie",
+    "explanationSupplement": "Host 用于选虚拟主机；Cookie 是应用状态标识；Connection: close 指示用完本次交换后关闭连接。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2015/#40",
+      "ref": "year-2015/40",
+      "number": 40,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "Connection: close 要求服务器重定向",
+      "B": "客户端希望该交换完成后关闭连接",
+      "C": "该请求省略了虚拟主机信息",
+      "D": "Cookie 决定 TCP 的序号"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 453
+  },
+  {
+    "id": "net-csg-a10d2277ae037c",
+    "type": "single",
+    "stem": "网站可以用 Cookie 维护登录状态，但以下哪一项不是 Cookie 机制本身负责的？",
+    "conceptId": "http",
+    "group": "万维网、HTTP 与 Cookie",
+    "explanationSupplement": "流量的有序传输属于底层传输协议，Cookie 是 HTTP 应用状态管理机制。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2026/#40",
+      "ref": "year-2026/40",
+      "number": 40,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "在符合规则的后续请求中发送标识",
+      "B": "记住用户偏好",
+      "C": "携带会话标识",
+      "D": "保证 TCP 传输有序"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 454
+  },
+  {
+    "id": "net-csg-92c8f2fdc06fe3",
+    "type": "single",
+    "stem": "一台主机选中了某个服务器的 DHCP Offer，但尚未配置自己的地址。它向多个可能存在的服务器声明所选择的租约，此时 IPv4 源、目的地址是什么？",
+    "conceptId": "dhcp",
+    "group": "DHCP 地址配置与租约",
+    "explanationSupplement": "SELECTING 阶段的 DHCPREQUEST 使用 0.0.0.0 为源并广播，以让其他提供者知道它选了谁。续租时的报文另当别论。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2025/#36",
+      "ref": "year-2025/36",
+      "number": 36,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "服务器地址 → 广播地址",
+      "B": "0.0.0.0 → 224.0.0.1",
+      "C": "获邀地址 → 服务器地址",
+      "D": "0.0.0.0 → 255.255.255.255"
+    },
+    "answer": [
+      "D"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-92c8f2fdc06fe3.svg",
+      "alt": "地址分配期间的客户端和服务端交互"
+    },
+    "number": 455
+  },
+  {
+    "id": "net-csg-15ac5bcb7ba2f1",
+    "type": "single",
+    "stem": "用户想让邮件继续保存在服务器上，在多台设备中同步已读标记和文件夹。应该优先选哪种协议？",
+    "conceptId": "email",
+    "group": "电子邮件的发送与接收",
+    "explanationSupplement": "IMAP 维护服务端邮箱及其状态，适合多终端同步。SMTP 面向提交与投递。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2025/#40",
+      "ref": "year-2025/40",
+      "number": 40,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "SMTP",
+      "B": "TFTP",
+      "C": "IMAP",
+      "D": "ARP"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 456
+  },
+  {
+    "id": "net-csg-470f4ff5e0866d",
+    "type": "single",
+    "stem": "公司邮件先从发件人软件提交到本方服务器，再由本方服务器送达对方，最后由收件人同步收件箱。三步可以分别使用什么协议？",
+    "conceptId": "email",
+    "group": "电子邮件的发送与接收",
+    "explanationSupplement": "邮件提交与服务器间转投可使用 SMTP，同步邮箱可使用 IMAP。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2012/#40",
+      "ref": "year-2012/40",
+      "number": 40,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "POP3、SMTP、DNS",
+      "B": "IMAP、SMTP、SMTP",
+      "C": "SMTP、SMTP、IMAP",
+      "D": "SMTP、IMAP、SMTP"
+    },
+    "answer": [
+      "C"
+    ],
+    "figure": {
+      "asset": "assets/network/practice-csg-470f4ff5e0866d.svg",
+      "alt": "发件端、发送方服务器、接收方服务器、收件端的连接示意"
+    },
+    "number": 457
+  },
+  {
+    "id": "net-csg-2ecfc18c8dd351",
+    "type": "single",
+    "stem": "为什么 SMTP 能传送包含图片的邮件，而接收方仍可识别附件文件名和类型？",
+    "conceptId": "email",
+    "group": "电子邮件的发送与接收",
+    "explanationSupplement": "MIME 描述附件类型和传输编码等，SMTP 仍负责传送已组织的消息。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2013/#40",
+      "ref": "year-2013/40",
+      "number": 40,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "POP3 自动把图片改成纯文本",
+      "B": "MIME 提供类型、编码及多部分封装规则",
+      "C": "DNS 在 MX 记录内保存附件",
+      "D": "SMTP 为每个附件自动建立 UDP 会话"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 458
+  },
+  {
+    "id": "net-csg-107787c7338a33",
+    "type": "single",
+    "stem": "FTP 客户端已登入服务器，发出切换远端目录的命令。命令和回复在已建立的哪条连接上传输？",
+    "conceptId": "ftp",
+    "group": "FTP 控制连接与数据连接",
+    "explanationSupplement": "FTP 的命令与状态复用控制连接。数据连接用于实际文件数据或目录列表。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2009/#40",
+      "ref": "year-2009/40",
+      "number": 40,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "控制连接",
+      "B": "主动模式的数据连接",
+      "C": "被动模式的数据连接",
+      "D": "DNS 查询连接"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 459
+  },
+  {
+    "id": "net-csg-6b301f7bd65398",
+    "type": "single",
+    "stem": "某分发系统由固定服务器负责初始引导，但各下载节点也会彼此上传自己已获得的文件块。数据分发平面最符合哪类模型？",
+    "conceptId": "app-models",
+    "group": "客户/服务器与 P2P",
+    "explanationSupplement": "即便使用固定入口，下载端彼此提供数据块的过程仍是对等分发。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2019/#40",
+      "ref": "year-2019/40",
+      "number": 40,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "纯广播",
+      "B": "电路交换",
+      "C": "只允许中心服务器发送数据",
+      "D": "P2P"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 460
+  },
+  {
+    "id": "net-csg-a0e014b1aee149",
+    "type": "single",
+    "stem": "对 IPv4 地址 192.0.2.81 做标准 DNS 反向查询，问哪一个名称的 PTR 记录？",
+    "conceptId": "dns",
+    "group": "DNS 层次、资源记录与解析",
+    "explanationSupplement": "IPv4 反向树将四个八位组倒序拼接到 in-addr.arpa 下，然后查询 PTR。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/network_layer/#30",
+      "ref": "topic-network/30",
+      "number": 30,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "192.0.2.81.in-addr.arpa",
+      "B": "81.2.0.192.in-addr.arpa",
+      "C": "81.2.0.192.ip6.arpa",
+      "D": "192.0.2.81.example"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 461
+  },
+  {
+    "id": "net-csg-1a0954931b24a7",
+    "type": "single",
+    "stem": "某资源被本地缓存且仍处于 max-age 指定的新鲜期。浏览器此时再次请求它，最可能怎样减少等待？",
+    "conceptId": "http",
+    "group": "万维网、HTTP 与 Cookie",
+    "explanationSupplement": "缓存尚新鲜时可直接复用，协商缓存通常用于需要重新验证的表示。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408simulate/3/#40",
+      "ref": "sim-3/40",
+      "number": 40,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "每次重建 TCP 重新下载资源",
+      "B": "直接使用缓存，省去向源发出的 HTTP 往返",
+      "C": "一定发送条件请求等待 304",
+      "D": "先修改服务器的 Cookie"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 462
+  },
+  {
+    "id": "net-csg-3d59c4581c58d4",
+    "type": "single",
+    "stem": "客户端已配置地址，应用直接向已知的 IPv4 地址发起 FTP 控制连接，不要求反向校验主机名。以下哪一步通常无需执行？",
+    "conceptId": "dns",
+    "group": "DNS 层次、资源记录与解析",
+    "explanationSupplement": "应用直接使用地址，省去域名到 IPv4 的正向查询。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408simulate/8/#37",
+      "ref": "sim-8/37",
+      "number": 37,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "进行 FTP 控制交互",
+      "B": "建立 TCP",
+      "C": "正向 DNS 地址解析",
+      "D": "在无邻居缓存时解析下一跳 MAC"
+    },
+    "answer": [
+      "C"
+    ],
+    "number": 463
+  },
+  {
+    "id": "net-csg-90e7f80fe80cda",
+    "type": "single",
+    "stem": "浏览器和服务器通过 TLS 建立会话。以下哪项不是 TLS 提供的能力？",
+    "conceptId": "http",
+    "group": "万维网、HTTP 与 Cookie",
+    "explanationSupplement": "TLS 提供认证、加密和完整性保护。它不承担物理误码纠正，也不替代下层的分组传输。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/application_layer/#16",
+      "ref": "topic-application/16",
+      "number": 16,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "根据证书验证对端身份",
+      "B": "保护会话机密性",
+      "C": "保护传输数据完整性",
+      "D": "把线路上误码的 IP 分组纠正成原数据"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 464
+  },
+  {
+    "id": "net-csg-3fcfceb896d939",
+    "type": "single",
+    "stem": "防火墙只按 IP、端口和 TCP 状态过滤，不解析应用内容。业务希望阻止指定 URL 路径但放行同一 HTTPS 站点的其他路径。哪项判断正确？",
+    "conceptId": "network-operations",
+    "group": "网络管理、监测与分层排障",
+    "explanationSupplement": "同站路径可以共享同一 HTTPS 连接和四元组，URL 路径不在 IP/TCP 首部中。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/transport_layer/#4",
+      "ref": "topic-transport/4",
+      "number": 4,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "按 TCP 目的端口可直接区分每条路径",
+      "B": "仅依靠这些四层字段无法区分加密后的 URL 路径",
+      "C": "按源 MAC 可区分 Web 请求路径",
+      "D": "按 IPv4 TTL 可识别 URL"
+    },
+    "answer": [
+      "B"
+    ],
+    "number": 465
+  },
+  {
+    "id": "net-csg-2529da56f86d1c",
+    "type": "single",
+    "stem": "仅支持传统 7 位文本传输，不协商扩展能力的一段 SMTP 会话中，发送二进制附件的常规做法是什么？",
+    "conceptId": "email",
+    "group": "电子邮件的发送与接收",
+    "explanationSupplement": "传统 SMTP 路径不能默认当作二进制管道，MIME 可以描述内容并用 Base64 等编码包装。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/408quiz/2018/#40",
+      "ref": "year-2018/40",
+      "number": 40,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "改在 MX 记录中存储附件",
+      "B": "把任意二进制字节原样写入所有服务器",
+      "C": "由 POP3 路由邮件",
+      "D": "用 MIME 声明附件并转换为适合传输的文本编码"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 466
+  },
+  {
+    "id": "net-csg-d6de5493ff9b7e",
+    "type": "single",
+    "stem": "普通 FTP 控制连接中，客户端先发登录命令，登录后再切换工作目录。以下哪项状态通常由服务器按该会话保留？",
+    "conceptId": "ftp",
+    "group": "FTP 控制连接与数据连接",
+    "explanationSupplement": "FTP 的控制会话可维护身份与当前目录。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/application_layer/#6",
+      "ref": "topic-application/6",
+      "number": 6,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "以太网的碰撞计数",
+      "B": "域名根服务器的地址",
+      "C": "局域网广播域配置",
+      "D": "该客户端的当前目录"
+    },
+    "answer": [
+      "D"
+    ],
+    "number": 467
+  },
+  {
+    "id": "net-csg-b3054a22f92677",
+    "type": "single",
+    "stem": "未启用缓存、代理或连接池的普通浏览器，用 HTTP/1.1 访问一个域名的首页。按常规依赖，以下哪个顺序正确？",
+    "conceptId": "http",
+    "group": "万维网、HTTP 与 Cookie",
+    "explanationSupplement": "先得到服务器地址再建立连接。建立连接后才能发起请求，服务器收到后回响应。",
+    "source": {
+      "collection": "csgraduates",
+      "url": "https://csgraduates.com/study_methods/exercise/network/application_layer/#2",
+      "ref": "topic-application/2",
+      "number": 2,
+      "verification": "课程改编，按新题面复算或核对协议依据"
+    },
+    "options": {
+      "A": "DNS 查询、TCP 建连、发 HTTP 请求、收 HTTP 响应",
+      "B": "发 HTTP 请求、DNS 查询、TCP 建连、收 HTTP 响应",
+      "C": "TCP 建连、DNS 查询、收 HTTP 响应、发 HTTP 请求",
+      "D": "收 HTTP 响应、DNS 查询、建立连接、发请求"
+    },
+    "answer": [
+      "A"
+    ],
+    "number": 468
   }
 ]

@@ -36,7 +36,7 @@
       "keyTakeaway": "曼彻斯特与差分曼彻斯特编码效率均为 50%（波特率 = 2 × 比特率）；QAM 比特率 = 波特率 × log₂ M；标准 PCM 语音 = 8000 Hz × 8 bit = 64 kb/s。",
       "example": "16-QAM 一个码元表示 4 bit，忽略纠错和其他开销时，2 Mbaud 可携带 8 Mb/s。",
       "pitfall": "载波相位状态有多少种，要与实际可区分的组合共同判断。信号图上的一个跳变不总对应一个数据位。",
-      "bodyHtml": "<h4>常见基带线路编码与编码效率对比</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">编码方式</th><th scope=\"col\">编码规则</th><th scope=\"col\">自同步能力</th><th scope=\"col\">编码效率与典型应用</th></tr></thead><tbody><tr><td><code>NRZ</code>（不归零）</td><td>高/低电平分别表示 1/0，位内电平不变</td><td>弱（长连 0 或连 1 易失步）</td><td>100%，一般需额外时钟线</td></tr><tr><td><code>NRZI</code>（反转不归零）</td><td>遇 1 电平翻转，遇 0 保持不变</td><td>较弱（长连 0 仍无跳变）</td><td>常与 4B/5B 组合用于 100BASE-FX、USB</td></tr><tr><td><code>曼彻斯特编码</code></td><td><strong>每位中点必跳变</strong>（IEEE 802.3 约定低→高为 1、高→低为 0，部分教材相反以题设为准）</td><td><strong>强</strong>（自带时钟）</td><td><strong>50%</strong>（波特率 = 2 × 比特率），用于经典 10 Mb/s 以太网</td></tr><tr><td><code>差分曼彻斯特</code></td><td>每位中点跳变仅作同步；<strong>位起始边界有跳变表 0、无跳变表 1</strong></td><td><strong>强</strong>且抗极性接反</td><td><strong>50%</strong>，用于 IEEE 802.5 令牌环网</td></tr><tr><td><code>4B/5B</code> / <code>8B/10B</code></td><td>将 4 bit 映射为 5 bit（或 8 bit→10 bit），杜绝长连 0 并兼作控制码</td><td>强</td><td><strong>80%</strong>；4B/5B 用于 100BASE-TX/FX，8B/10B 用于千兆光纤</td></tr><tr><td><code>64B/66B</code></td><td>每 64 bit 加 2 bit 同步头并加扰</td><td>强</td><td><strong>97%</strong>（64/66），用于 10GBASE-SR/LR 万兆光纤</td></tr></tbody></table><h4>数字调制（载波调制）与星座图</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">调制技术</th><th scope=\"col\">变化参数</th><th scope=\"col\">特点与每码元比特数（n = log₂ M）</th></tr></thead><tbody><tr><td><code>ASK</code>（幅移键控）</td><td>载波振幅</td><td>实现简单，但抗噪声干扰能力最弱</td></tr><tr><td><code>FSK</code>（频移键控）</td><td>载波频率</td><td>抗干扰较强，占用频带较宽，常用于低速调制解调</td></tr><tr><td><code>PSK / DPSK</code>（相移键控）</td><td>载波相位</td><td>抗噪强且频谱效率高；如 BPSK（2 相位 = 1 bit）、<strong>QPSK（4 相位 = 2 bit）</strong>、8-PSK（3 bit）</td></tr><tr><td><code>QAM</code>（正交振幅调制）</td><td><strong>振幅 + 相位</strong>联合调制</td><td>在同相 I / 正交 Q 平面形成 M 点星座：16-QAM（4 bit）、64-QAM（6 bit）、256-QAM（8 bit）、1024-QAM（10 bit）；广泛用于 Wi-Fi 与 4G/5G</td></tr></tbody></table><p><strong>码元与比特换算</strong>：若码元速率（波特率）为 <code>B</code> Baud，每个码元有 <code>M</code> 种可区分状态，则数据比特率 <code>R = B × log₂ M</code>（bit/s）。</p><h4>模拟信号数字化：PCM（脉码调制）三步骤</h4><ol><li><strong>采样（Sampling）</strong>：按等时间间隔抽取模拟信号幅值。依据<strong>奈奎斯特采样定理</strong>，采样频率必须满足 <code>f_s ≥ 2 × f_max</code> 才能无失真恢复原信号。电话话音频率上限按 <code>4 kHz</code> 计，故采样频率 <code>f_s = 8000 Hz</code>（采样周期 <code>125 μs</code>）。</li><li><strong>量化（Quantization）</strong>：将连续幅值归入离散等级（存在不可消除的量化噪声），若有 <code>L</code> 个量化级，每个样本需 <code>log₂ L</code> 位表示（电话语音分 256 级 → 8 bit）。</li><li><strong>编码（Encoding）</strong>：将量化后的整数转为二进制码流。由此得出<strong>国际标准一路 PCM 数字话音速率 = 8000 次/s × 8 bit = 64 kb/s</strong>（也是 E1/T1 复用的基础通道速率）。</li></ol>"
+      "bodyHtml": "<h4>常见基带线路编码与编码效率对比</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">编码方式</th><th scope=\"col\">编码规则</th><th scope=\"col\">自同步能力</th><th scope=\"col\">编码效率与典型应用</th></tr></thead><tbody><tr><td><code>NRZ</code>（不归零）</td><td>高/低电平分别表示 1/0，位内电平不变</td><td>弱（长连 0 或连 1 易失步）</td><td>100%，一般需额外时钟线</td></tr><tr><td><code>NRZI</code>（反转不归零）</td><td>遇 1 电平翻转，遇 0 保持不变</td><td>较弱（长连 0 仍无跳变）</td><td>常与 4B/5B 组合用于 100BASE-FX、USB</td></tr><tr><td><code>曼彻斯特编码</code></td><td><strong>每位中点必跳变</strong>（IEEE 802.3 约定低→高为 1、高→低为 0，部分教材相反以题设为准）</td><td><strong>强</strong>（自带时钟）</td><td><strong>50%</strong>（波特率 = 2 × 比特率），用于经典 10 Mb/s 以太网</td></tr><tr><td><code>差分曼彻斯特</code></td><td>每位中点跳变仅作同步；<strong>位起始边界有跳变表 0、无跳变表 1</strong></td><td><strong>强</strong>且抗极性接反</td><td><strong>50%</strong>，用于 IEEE 802.5 令牌环网</td></tr><tr><td><code>4B/5B</code> / <code>8B/10B</code></td><td>将 4 bit 映射为 5 bit（或 8 bit→10 bit），杜绝长连 0 并兼作控制码</td><td>强</td><td><strong>80%</strong>；4B/5B 用于 100BASE-TX/FX，8B/10B 用于千兆光纤</td></tr><tr><td><code>64B/66B</code></td><td>每 64 bit 加 2 bit 同步头并加扰</td><td>强</td><td><strong>97%</strong>（64/66），用于 10GBASE-SR/LR 万兆光纤</td></tr></tbody></table><h4>数字调制（载波调制）与星座图</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">调制技术</th><th scope=\"col\">变化参数</th><th scope=\"col\">特点与每码元比特数（n = log₂ M）</th></tr></thead><tbody><tr><td><code>ASK</code>（幅移键控）</td><td>载波振幅</td><td>实现简单，但抗噪声干扰能力最弱</td></tr><tr><td><code>FSK</code>（频移键控）</td><td>载波频率</td><td>抗干扰较强，占用频带较宽，常用于低速调制解调</td></tr><tr><td><code>PSK / DPSK</code>（相移键控）</td><td>载波相位</td><td>抗噪强且频谱效率高；如 BPSK（2 相位 = 1 bit）、<strong>QPSK（4 相位 = 2 bit）</strong>、8-PSK（3 bit）</td></tr><tr><td><code>QAM</code>（正交振幅调制）</td><td><strong>振幅 + 相位</strong>联合调制</td><td>在同相 I / 正交 Q 平面形成 M 点星座：16-QAM（4 bit）、64-QAM（6 bit）、256-QAM（8 bit）、1024-QAM（10 bit）；广泛用于 Wi-Fi 与 4G/5G</td></tr></tbody></table><p><strong>码元与比特换算</strong>：若码元速率（波特率）为 <code>B</code> Baud，每个码元有 <code>M</code> 种可区分状态，则数据比特率 <code>R = B × log₂ M</code>（bit/s）。</p><h4>模拟信号数字化：PCM（脉码调制）三步骤</h4><ol><li><strong>采样（Sampling）</strong>：按等时间间隔抽取模拟信号幅值。依据<strong>奈奎斯特采样定理</strong>，采样频率必须满足 <code>f_s ≥ 2 × f_max</code> 才能无失真恢复原信号。电话话音频率上限按 <code>4 kHz</code> 计，故采样频率 <code>f_s = 8000 Hz</code>（采样周期 <code>125 μs</code>）。</li><li><strong>量化（Quantization）</strong>：将连续幅值归入离散等级（存在不可消除的量化噪声），若有 <code>L</code> 个量化级，每个样本需 <code>log₂ L</code> 位表示（电话语音分 256 级 → 8 bit）。</li><li><strong>编码（Encoding）</strong>：将量化后的整数转为二进制码流。由此得出<strong>国际标准一路 PCM 数字话音速率 = 8000 次/s × 8 bit = 64 kb/s</strong>（也是 E1/T1 复用的基础通道速率）。</li></ol><h4>差分曼彻斯特逐位读图</h4><p>约定每位中点必跳变，位开始跳变表示 0，位开始不跳变表示 1。初始为高电平时，比特串 1、0、1、0 的每位前半段与后半段分别为高低、高低、低高、低高。</p><p>解码时先标位边界，再查相邻两位之间是否跳变。只把前后电平整体反相，跳变位置仍然相同。具体题目采用其他映射约定时，按题给约定判读。</p><h4>从 QAM 星座读取每码元信息量</h4><p>图中 I 和 Q 各有四档，两轴组合成 16 个可区分状态。每码元承载 log₂16 = 4 bit。若实际码元率为 6000 Baud，原始比特率为 24 kb/s，其中还可能包含编码或帧开销。</p>"
     },
     {
       "id": "capacity",
@@ -45,7 +45,7 @@
       "keyTakeaway": "理想无噪看奈奎斯特（2W log₂ M），有噪高斯信道看香农（W log₂(1 + S/N)）；分贝先换线性比 S/N = 10^(γ/10)，双条件同时给出时取两者较小值。",
       "example": "W = 3 kHz、M = 4，理想极限 12 kb/s。若 S/N = 15，香农极限也是 12 kb/s。",
       "pitfall": "无限增加调制状态无法突破固定带宽、固定信噪比下的香农容量。",
-      "bodyHtml": "<h4>信道容量核心公式速查表</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">公式名称</th><th scope=\"col\">数学表达式</th><th scope=\"col\">符号单位与适用条件</th></tr></thead><tbody><tr><td>模拟信道带宽</td><td class=\"nowrap\"><code>W = f₂ − f₁</code></td><td>单位 <strong>Hz</strong>（最高频率减最低频率）</td></tr><tr><td>码元速率（波特率）</td><td class=\"nowrap\"><code>B = 1 / T</code></td><td>单位 <strong>Baud</strong>（码元/秒），T 为单个码元宽度（秒）</td></tr><tr><td><strong>奈奎斯特定理</strong>（无噪极限）</td><td>最大波特率：<code>B_max = 2W</code><br>最大比特率：<code>R_max = 2W log₂ M</code></td><td>约束<strong>码间干扰</strong>；M 为每个码元的离散状态数（与噪声无关）</td></tr><tr><td><strong>香农定理</strong>（有噪极限）</td><td class=\"nowrap\"><code>C = W log₂(1 + S/N)</code></td><td>高斯白噪声信道下的<strong>绝对信息论上限</strong>；<code>S/N</code> 必须为<strong>无量纲线性功率比</strong></td></tr><tr><td>分贝（dB）换算</td><td><code>γ (dB) = 10 lg(S/N)</code><br><code>S/N = 10^(γ / 10)</code></td><td>常考速记值：<code>3 dB ≈ 2</code>、<code>10 dB = 10</code>、<code>20 dB = 100</code>、<strong><code>30 dB = 1000</code></strong></td></tr></tbody></table><h4>双约束综合计算完整步骤</h4><p><strong>例题</strong>：某电话信道带宽 <code>W = 3 kHz</code>，信噪比 <code>γ = 30 dB</code>，采用 16 种相位/振幅组合（<code>M = 16</code>）的调制方式，求该信道可达到的最大数据传输速率。</p><ol><li><strong>先算奈奎斯特上限</strong>：每个码元携带 <code>log₂ 16 = 4 bit</code>，故 <code>R_nyq = 2 × 3000 × 4 = 24000 bit/s = 24 kb/s</code>。</li><li><strong>再换算分贝并算香农上限</strong>：<code>S/N = 10^(30/10) = 1000</code>，故 <code>C_shan = 3000 × log₂(1 + 1000) ≈ 3000 × 9.97 ≈ 29.9 kb/s</code>。</li><li><strong>两项约束取较小值</strong>：虽然噪声允许跑接近 29.9 kb/s，但当前 16 进制调制在 3 kHz 带宽内最多仅能送出 24 kb/s，因此答案为 <strong><code>min(24, 29.9) = 24 kb/s</code></strong>。反之，若把调制提高到 256-QAM（奈奎斯特 48 kb/s），仍受香农上限卡死在约 29.9 kb/s，无法靠无限加密星座点突破香农极限。</li></ol>"
+      "bodyHtml": "<h4>信道容量核心公式速查表</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">公式名称</th><th scope=\"col\">数学表达式</th><th scope=\"col\">符号单位与适用条件</th></tr></thead><tbody><tr><td>模拟信道带宽</td><td class=\"nowrap\"><code>W = f₂ − f₁</code></td><td>单位 <strong>Hz</strong>（最高频率减最低频率）</td></tr><tr><td>码元速率（波特率）</td><td class=\"nowrap\"><code>B = 1 / T</code></td><td>单位 <strong>Baud</strong>（码元/秒），T 为单个码元宽度（秒）</td></tr><tr><td><strong>奈奎斯特定理</strong>（无噪极限）</td><td>最大波特率：<code>B_max = 2W</code><br>最大比特率：<code>R_max = 2W log₂ M</code></td><td>约束<strong>码间干扰</strong>；M 为每个码元的离散状态数（与噪声无关）</td></tr><tr><td><strong>香农定理</strong>（有噪极限）</td><td class=\"nowrap\"><code>C = W log₂(1 + S/N)</code></td><td>高斯白噪声信道下的<strong>绝对信息论上限</strong>；<code>S/N</code> 必须为<strong>无量纲线性功率比</strong></td></tr><tr><td>分贝（dB）换算</td><td><code>γ (dB) = 10 lg(S/N)</code><br><code>S/N = 10^(γ / 10)</code></td><td>常考速记值：<code>3 dB ≈ 2</code>、<code>10 dB = 10</code>、<code>20 dB = 100</code>、<strong><code>30 dB = 1000</code></strong></td></tr></tbody></table><h4>双约束综合计算完整步骤</h4><p><strong>例题</strong>：某电话信道带宽 <code>W = 3 kHz</code>，信噪比 <code>γ = 30 dB</code>，采用 16 种相位/振幅组合（<code>M = 16</code>）的调制方式，求该信道可达到的最大数据传输速率。</p><ol><li><strong>先算奈奎斯特上限</strong>：每个码元携带 <code>log₂ 16 = 4 bit</code>，故 <code>R_nyq = 2 × 3000 × 4 = 24000 bit/s = 24 kb/s</code>。</li><li><strong>再换算分贝并算香农上限</strong>：<code>S/N = 10^(30/10) = 1000</code>，故 <code>C_shan = 3000 × log₂(1 + 1000) ≈ 3000 × 9.97 ≈ 29.9 kb/s</code>。</li><li><strong>两项约束取较小值</strong>：虽然噪声允许跑接近 29.9 kb/s，但当前 16 进制调制在 3 kHz 带宽内最多仅能送出 24 kb/s，因此答案为 <strong><code>min(24, 29.9) = 24 kb/s</code></strong>。反之，若把调制提高到 256-QAM（奈奎斯特 48 kb/s），仍受香农上限卡死在约 29.9 kb/s，无法靠无限加密星座点突破香农极限。</li></ol><h4>把载波状态、带宽和噪声放到同一道题</h4><p>假设低通带宽 3 kHz、使用 16-QAM，且线性信噪比为 63。码元限制给出 2 × 3000 × 4 = 24 kb/s，噪声限制给出 3000 × log₂64 = 18 kb/s。两个条件同时成立时，理论上限为 18 kb/s。若还规定实际码元率为 4000 Baud，调制映射上限进一步降到 16 kb/s。</p><p>题目把信噪比写成 dB 时，先用 <code>S/N = 10^(dB/10)</code> 换成线性比；带宽用 Hz，码元率用 Baud。</p>"
     },
     {
       "id": "cabling-optics",
@@ -54,7 +54,7 @@
       "keyTakeaway": "铜缆典型通道 100 m 包含 90 m 永久链路和跳线总量 10 m。光纤需核对两端速率、波长、纤型、连接器和功率范围。",
       "example": "发端最低 −6 dBm，收端灵敏度 −17 dBm，可用预算 11 dB。光纤、接头、熔接和余量共 9 dB，还剩 2 dB。",
       "pitfall": "光功率的单位是 dBm，功率差和损耗的单位是 dB。链路很短时还要校验最大接收功率，避免过载。",
-      "bodyHtml": "<table class=\"reference-table\"><thead><tr><th scope=\"col\">场景</th><th scope=\"col\">检查项</th><th scope=\"col\">常用验证</th></tr></thead><tbody><tr><td>楼层水平链路</td><td>信息插座至楼层配线架，核对永久链路类别和长度</td><td>线序、长度、插入损耗、近端串扰 NEXT</td></tr><tr><td>楼宇或园区主干</td><td>多模/单模介质、Tx 与 Rx 的极性及两个方向的链路预算</td><td>光功率计、OTDR 定位高损耗或反射点</td></tr><tr><td>光模块对接</td><td>速率、波长、介质和接口组合。双纤将 Tx 对接 Rx，单纤 BiDi 使用互补波长模块</td><td>光模块诊断 DOM 与物理口状态</td></tr></tbody></table><h4>先算损耗，再查物理口</h4><p>总损耗 = 光纤长度 × 每公里衰减 + 各连接点损耗 + 熔接损耗 + 设计余量。比如 10 km × 0.35 dB/km + 2 dB + 0.5 dB + 3 dB = 9 dB。先和发端最低值及收端灵敏度计算的预算比较，再按发端最高值与实际最小衰减核算是否过载。</p><h4>区分光传输技术</h4><p>光以太网标准说明接口和介质。WDM 在同一根光纤上承载多个波长。SDH 通过同步帧装载和复用业务，STM-1 为 155.520 Mb/s、STM-4 为 622.080 Mb/s。部署时对照当前模块数据表，不能按光纤颜色推定速率或距离。</p>",
+      "bodyHtml": "<h4>布线场景、光模块对接与检验项</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">场景</th><th scope=\"col\">检查项</th><th scope=\"col\">常用验证</th></tr></thead><tbody><tr><td>楼层水平链路</td><td>信息插座至楼层配线架，核对永久链路类别和长度</td><td>线序、长度、插入损耗、近端串扰 NEXT</td></tr><tr><td>楼宇或园区主干</td><td>多模/单模介质、Tx 与 Rx 的极性及两个方向的链路预算</td><td>光功率计、OTDR 定位高损耗或反射点</td></tr><tr><td>光模块对接</td><td>速率、波长、介质和接口组合。双纤将 Tx 对接 Rx，单纤 BiDi 使用互补波长模块</td><td>光模块诊断 DOM 与物理口状态</td></tr></tbody></table><h4>先算损耗，再查物理口</h4><p>总损耗 = 光纤长度 × 每公里衰减 + 各连接点损耗 + 熔接损耗 + 设计余量。比如 10 km × 0.35 dB/km + 2 dB + 0.5 dB + 3 dB = 9 dB。先和发端最低值及收端灵敏度计算的预算比较，再按发端最高值与实际最小衰减核算是否过载。</p><h4>区分光传输技术</h4><p>光以太网标准说明接口和介质。WDM 在同一根光纤上承载多个波长。SDH 通过同步帧装载和复用业务，STM-1 为 155.520 Mb/s、STM-4 为 622.080 Mb/s。部署时对照当前模块数据表，不能按光纤颜色推定速率或距离。</p>",
       "supplement": true
     }
   ],
@@ -146,6 +146,14 @@
             {
               "label": "PCM 数字化三步（采样 f_s ≥ 2f_max、量化、编码 → 64 kb/s）",
               "target": "encoding"
+            },
+            {
+              "label": "差分曼彻斯特看位首与位中跳变",
+              "target": "encoding"
+            },
+            {
+              "label": "16-QAM 由 I/Q 组合得 16 点，每码元 4 bit",
+              "target": "encoding"
             }
           ]
         },
@@ -165,6 +173,10 @@
             {
               "label": "同时给定 M 与 SNR 时取两者较小值",
               "target": "capacity"
+            },
+            {
+              "label": "码元、噪声和实际码元率依次代入并取约束最小值",
+              "target": "capacity"
             }
           ]
         }
@@ -179,7 +191,16 @@
           "target": "cabling-optics",
           "children": [
             {
-              "label": "铜缆典型通道 100 m 包含 90 m 永久链路和跳线总量 10 m。光纤需核对两端速率、波长、纤型、连接器和功率范围。",
+              "label": "光链路功率预算：总损耗 = 长度×每公里衰减 + 连接点 + 熔接 + 设计余量｜收端光功率须落在灵敏度与过载点之间",
+              "target": "cabling-optics",
+              "highlight": true
+            },
+            {
+              "label": "水平铜缆与光模块配对：100 m 通道含 90 m 永久链路 + 10 m 跳线｜核对速率、波长、纤型及双纤 Tx↔Rx 或单纤 BiDi",
+              "target": "cabling-optics"
+            },
+            {
+              "label": "现场测试与光传输技术：铜缆查 NEXT 串扰，光纤用光功率计与 OTDR｜区分光以太网、WDM 与 SDH（STM-1 155.52 Mb/s）",
               "target": "cabling-optics"
             }
           ]
@@ -441,7 +462,13 @@
         "maxX": 4,
         "xLabel": "位时间",
         "maxY": 4,
-        "yLabel": "信号电平"
+        "yLabel": "信号电平",
+        "gridX": [
+          1,
+          2,
+          3,
+          4
+        ]
       }
     },
     {
@@ -727,6 +754,308 @@
           ]
         }
       ]
+    },
+    {
+      "type": "net-differential-manchester",
+      "title": "差分曼彻斯特波形",
+      "caption": "位首跳变记为 0。虚线为位边界，所有位中点都跳变。",
+      "wide": true,
+      "diagram": {
+        "kind": "plot",
+        "xLabel": "位时间",
+        "yLabel": "高低电平",
+        "maxX": 4,
+        "maxY": 2,
+        "ticks": [
+          [
+            "x",
+            0,
+            "0"
+          ],
+          [
+            "x",
+            1,
+            "1"
+          ],
+          [
+            "x",
+            2,
+            "2"
+          ],
+          [
+            "x",
+            3,
+            "3"
+          ],
+          [
+            "x",
+            4,
+            "4"
+          ]
+        ],
+        "series": [
+          {
+            "label": "1、0、1、0",
+            "points": [
+              [
+                0,
+                1.5
+              ],
+              [
+                0.5,
+                1.5
+              ],
+              [
+                0.5,
+                0.5
+              ],
+              [
+                1,
+                0.5
+              ],
+              [
+                1,
+                1.5
+              ],
+              [
+                1.5,
+                1.5
+              ],
+              [
+                1.5,
+                0.5
+              ],
+              [
+                2.5,
+                0.5
+              ],
+              [
+                2.5,
+                1.5
+              ],
+              [
+                3,
+                1.5
+              ],
+              [
+                3,
+                0.5
+              ],
+              [
+                3.5,
+                0.5
+              ],
+              [
+                3.5,
+                1.5
+              ],
+              [
+                4,
+                1.5
+              ]
+            ]
+          }
+        ]
+      },
+      "sectionId": "encoding"
+    },
+    {
+      "type": "net-qam-constellation",
+      "title": "16-QAM 星座图",
+      "caption": "每个点对应一个码元。横纵中线分别对应 Q=0 与 I=0。",
+      "wide": true,
+      "diagram": {
+        "kind": "plot",
+        "xLabel": "同相 I",
+        "yLabel": "正交 Q",
+        "maxX": 8,
+        "maxY": 8,
+        "ticks": [
+          [
+            "x",
+            4,
+            "0"
+          ],
+          [
+            "y",
+            4,
+            "0"
+          ],
+          [
+            "x",
+            1,
+            "-3"
+          ],
+          [
+            "x",
+            3,
+            "-1"
+          ],
+          [
+            "x",
+            5,
+            "1"
+          ],
+          [
+            "x",
+            7,
+            "3"
+          ],
+          [
+            "y",
+            1,
+            "-3"
+          ],
+          [
+            "y",
+            3,
+            "-1"
+          ],
+          [
+            "y",
+            5,
+            "1"
+          ],
+          [
+            "y",
+            7,
+            "3"
+          ]
+        ],
+        "series": [
+          {
+            "label": "16 个状态",
+            "points": [
+              [
+                1,
+                1
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                1,
+                5
+              ],
+              [
+                1,
+                7
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                3,
+                3
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                3,
+                7
+              ],
+              [
+                5,
+                1
+              ],
+              [
+                5,
+                3
+              ],
+              [
+                5,
+                5
+              ],
+              [
+                5,
+                7
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                7,
+                3
+              ],
+              [
+                7,
+                5
+              ],
+              [
+                7,
+                7
+              ]
+            ],
+            "scatter": true
+          }
+        ]
+      },
+      "sectionId": "encoding"
+    },
+    {
+      "type": "net-capacity-comparison",
+      "title": "速率上限的三重约束",
+      "caption": "沿用同一个 16-QAM 算例。固定码元率约束可能进一步降低上限。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "调制/带宽",
+            "fields": [
+              {
+                "label": "2 × 3000 × 4",
+                "weight": 4,
+                "emphasis": false,
+                "note": "奈奎斯特"
+              },
+              {
+                "label": "24 kb/s",
+                "weight": 2,
+                "emphasis": false
+              }
+            ]
+          },
+          {
+            "name": "噪声",
+            "fields": [
+              {
+                "label": "3000 × log₂64",
+                "weight": 4,
+                "emphasis": false,
+                "note": "香农"
+              },
+              {
+                "label": "18 kb/s",
+                "weight": 2,
+                "emphasis": true
+              }
+            ]
+          },
+          {
+            "name": "实际设置",
+            "fields": [
+              {
+                "label": "4000 × 4",
+                "weight": 4,
+                "emphasis": false,
+                "note": "固定码元率"
+              },
+              {
+                "label": "16 kb/s",
+                "weight": 2,
+                "emphasis": true
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "capacity"
     }
   ]
 }

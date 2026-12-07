@@ -27,7 +27,7 @@
       "keyTakeaway": "UDP 无连接、固定 8 B 首部、面向报文、支持组播/广播、无流控拥塞控制；TCP 面向连接、首部 ≥ 20 B、面向字节流、仅支持一对一单播。",
       "example": "实时语音可容忍少量迟到或丢失，常由应用控制实时性；文件传送通常要完整有序接收，适合可靠流。",
       "pitfall": "使用 UDP 不代表一个应用必然不可靠，应用或 QUIC 等上层协议可自行提供相应机制。",
-      "bodyHtml": "<h4>TCP 与 UDP 全方位对比表（高频必考）</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">对比维度</th><th scope=\"col\">TCP（传输控制协议）</th><th scope=\"col\">UDP（用户数据报协议）</th></tr></thead><tbody><tr><td>是否面向连接</td><td><strong>面向连接</strong>（传输前三次握手，结束后四次挥手）</td><td><strong>无连接</strong>（发包前无需握手，即发即走）</td></tr><tr><td>传输单位</td><td><strong>面向字节流</strong>（无消息边界，可能粘包/拆包）</td><td><strong>面向报文</strong>（一次发送对应一个完整数据报，保留边界）</td></tr><tr><td>首部开销</td><td>固定 <strong>20 B</strong>（含选项最长 60 B）</td><td>固定仅 <strong>8 B</strong>，开销极小</td></tr><tr><td>可靠性保障</td><td><strong>可靠交付</strong>（校验和、序号、确认、重传、去重排序）</td><td><strong>尽力而为</strong>（不保证到达、不保证顺序，由上层自行决定是否重传）</td></tr><tr><td>流量与拥塞控制</td><td>均具备（<code>rwnd</code> 流控 + <code>cwnd</code> 拥塞控制）</td><td>均不具备（发包速率不受网络拥塞自动退让）</td></tr><tr><td>通信模式</td><td>仅支持<strong>一对一单播</strong></td><td>支持<strong>一对一、一对多（组播/广播）</strong>与多对多</td></tr><tr><td>典型应用协议</td><td>HTTP/HTTPS、FTP、SSH、SMTP、POP3/IMAP、BGP</td><td>DNS 查询、DHCP、SNMP、TFTP、NTP、RIP、实时音视频、QUIC</td></tr></tbody></table><h4>UDP 8 字节首部结构与伪首部校验</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">UDP 首部字段</th><th scope=\"col\">长度</th><th scope=\"col\">作用说明</th></tr></thead><tbody><tr><td><code>源端口号</code></td><td class=\"nowrap\">16 bit (2 B)</td><td>发送进程端口；若不需要对方回包可填 0</td></tr><tr><td><code>目的端口号</code></td><td class=\"nowrap\">16 bit (2 B)</td><td>接收主机的目标进程端口（分用核心依据）</td></tr><tr><td><code>UDP 长度</code></td><td class=\"nowrap\">16 bit (2 B)</td><td><strong>UDP 首部（8 B）+ 数据载荷</strong>的总字节数，最小值为 8</td></tr><tr><td><code>UDP 校验和</code></td><td class=\"nowrap\">16 bit (2 B)</td><td>覆盖 <strong>12 B IP 伪首部 + UDP 首部 + UDP 数据</strong>（防错投至错误 IP）；IPv4 中可选全 0 禁用，IPv6 中强制计算</td></tr></tbody></table>"
+      "bodyHtml": "<h4>TCP 与 UDP 全方位对比表（高频必考）</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">对比维度</th><th scope=\"col\">TCP（传输控制协议）</th><th scope=\"col\">UDP（用户数据报协议）</th></tr></thead><tbody><tr><td>是否面向连接</td><td><strong>面向连接</strong>（传输前三次握手，结束后四次挥手）</td><td><strong>无连接</strong>（发包前无需握手，即发即走）</td></tr><tr><td>传输单位</td><td><strong>面向字节流</strong>（无消息边界，可能粘包/拆包）</td><td><strong>面向报文</strong>（一次发送对应一个完整数据报，保留边界）</td></tr><tr><td>首部开销</td><td>固定 <strong>20 B</strong>（含选项最长 60 B）</td><td>固定仅 <strong>8 B</strong>，开销极小</td></tr><tr><td>可靠性保障</td><td><strong>可靠交付</strong>（校验和、序号、确认、重传、去重排序）</td><td><strong>尽力而为</strong>（不保证到达、不保证顺序，由上层自行决定是否重传）</td></tr><tr><td>流量与拥塞控制</td><td>均具备（<code>rwnd</code> 流控 + <code>cwnd</code> 拥塞控制）</td><td>均不具备（发包速率不受网络拥塞自动退让）</td></tr><tr><td>通信模式</td><td>仅支持<strong>一对一单播</strong></td><td>支持<strong>一对一、一对多（组播/广播）</strong>与多对多</td></tr><tr><td>典型应用协议</td><td>HTTP/HTTPS、FTP、SSH、SMTP、POP3/IMAP、BGP</td><td>DNS 查询、DHCP、SNMP、TFTP、NTP、RIP、实时音视频、QUIC</td></tr></tbody></table><h4>UDP 8 字节首部结构与伪首部校验</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">UDP 首部字段</th><th scope=\"col\">长度</th><th scope=\"col\">作用说明</th></tr></thead><tbody><tr><td><code>源端口号</code></td><td class=\"nowrap\">16 bit (2 B)</td><td>发送进程端口；若不需要对方回包可填 0</td></tr><tr><td><code>目的端口号</code></td><td class=\"nowrap\">16 bit (2 B)</td><td>接收主机的目标进程端口（分用核心依据）</td></tr><tr><td><code>UDP 长度</code></td><td class=\"nowrap\">16 bit (2 B)</td><td><strong>UDP 首部（8 B）+ 数据载荷</strong>的总字节数，最小值为 8</td></tr><tr><td><code>UDP 校验和</code></td><td class=\"nowrap\">16 bit (2 B)</td><td>覆盖 <strong>12 B IP 伪首部 + UDP 首部 + UDP 数据</strong>（防错投至错误 IP）；IPv4 中可选全 0 禁用，IPv6 中强制计算</td></tr></tbody></table><h4>UDP 校验和的反码加法</h4><p>按网络字节序，将 IP 伪首部、校验和字段暂置零的 UDP 首部和数据按 16 位分组参与求和。末尾有单字节时为计算补零，补零字节不发送。每次溢出的进位折回最低位，最后把 16 位和按位取反。</p><p>设演算取三组示例字 FFFE、0005、0011。前两组之和为 10003₁₆，折回得 0004₁₆，再加 0011₁₆ 得 0015₁₆，取反得到 FFEA₁₆。接收端连同校验和求反码和，应得 FFFF₁₆。如实算得校验和 0000₁₆，UDP 将其编码为 FFFF₁₆，IPv4 的线上全零校验和有单独含义。</p>"
     },
     {
       "id": "flow-control",
@@ -36,7 +36,7 @@
       "keyTakeaway": "rwnd（接收窗口）保护接收端缓存，cwnd（拥塞窗口）反映网络拥塞约束，实际发送窗口取 min(rwnd, cwnd)。",
       "example": "接收端 ACK=1001、rwnd=800 表示允许接收 1001 至 1800 字节序号范围内的数据，发送端仍需考虑 cwnd。",
       "pitfall": "数据确认使已确认字节离开在途集合，接收窗口大小由接收端另行通告。",
-      "bodyHtml": "<h4>接收通告和在途数据</h4><p>接收端在 TCP 首部 Window 字段通告自己当前剩余的缓存空间，称为<strong>接收窗口 rwnd（Receiver Window）</strong>。发送端把已发出但尚未收到确认（ACK）的数据计入在途量，同时还要结合本地维护的<strong>拥塞窗口 cwnd（Congestion Window）</strong>：发送端能继续发送的数据量受 <code>min(rwnd, cwnd)</code> 约束，再扣除尚未确认的在途字节。</p><h4>零窗口探测</h4><p>接收缓冲区满时可通告 <code>rwnd = 0</code>（零窗口），让发送端暂停发送。若随后应用读走数据、窗口重新打开，但更新报文在途中丢失，双方可能陷入死等。为此发送端启用持续计时器并定期发送<strong>窗口探测报文</strong>，促使接收端重新通告当前窗口。协商启用窗口扩大选项（Window Scale）时，首部窗口值需按约定比例左移换算。</p>"
+      "bodyHtml": "<h4>接收通告和在途数据</h4><p>接收端在 TCP 首部 Window 字段通告自己当前剩余的缓存空间，称为<strong>接收窗口 rwnd（Receiver Window）</strong>。发送端把已发出但尚未收到确认（ACK）的数据计入在途量，同时还要结合本地维护的<strong>拥塞窗口 cwnd（Congestion Window）</strong>：发送端能继续发送的数据量受 <code>min(rwnd, cwnd)</code> 约束，再扣除尚未确认的在途字节。</p><h4>零窗口探测</h4><p>接收缓冲区满时可通告 <code>rwnd = 0</code>（零窗口），让发送端暂停发送。若随后应用读走数据、窗口重新打开，但更新报文在途中丢失，双方可能陷入死等。为此发送端启用持续计时器并定期发送<strong>窗口探测报文</strong>，促使接收端重新通告当前窗口。协商启用窗口扩大选项（Window Scale）时，首部窗口值需按约定比例左移换算。</p><h4>从两个窗口计算还可发送多少</h4><p>接收窗口 rwnd 由对端通告；拥塞窗口 cwnd 在发送端维护。若当前未确认的在途量为 F，教学模型中可新增发送量为 <code>max(0,min(rwnd,cwnd)−F)</code>，计算前统一为字节。</p><p>例：rwnd=6400 B，cwnd=4800 B，MSS=1200 B，在途数据 3600 B，此刻还可以发送 1200 B。随后若累计确认 2400 B 且两个窗口保持不变，在途剩 1200 B，新增额度成为 3600 B。</p>"
     },
     {
       "id": "congestion",
@@ -99,7 +99,7 @@
       "keyTakeaway": "DSCP 表示预期的逐跳行为。监管对超额流量丢弃或重标记，整形通过缓存延后发送。",
       "example": "出口 20 Mb/s，语音与备份共享队列时，先划分流量类别，给语音有限优先队列，剩余带宽由其他队列使用。",
       "pitfall": "标记 DSCP 不会自动预留带宽。每个瓶颈设备都需要合理的队列映射和调度策略。",
-      "bodyHtml": "<table class=\"reference-table\"><thead><tr><th scope=\"col\">阶段</th><th scope=\"col\">目的</th><th scope=\"col\">常见机制</th></tr></thead><tbody><tr><td>分类与标记</td><td>用业务条件区分流，设定可识别的等级</td><td>IP DSCP 为 DS 字段高 6 位，低 2 位用于 ECN；802.1Q 标签的 PCP 为 3 位</td></tr><tr><td>流量合规</td><td>用令牌增长速率和桶深控制长期速率与突发</td><td>Policing 超额后丢弃或重标记，Shaping 超额短时排队</td></tr><tr><td>排队与调度</td><td>争用出口时决定先发谁</td><td>FIFO、按权重调度、为低时延业务设有界优先队列</td></tr><tr><td>拥塞管理</td><td>持续观察队列长度或丢包</td><td>在缓冲区接近满载时丢弃，或用主动队列管理提前丢弃/标记</td></tr></tbody></table><h4>量化一次整形</h4><p>令牌率 10 Mb/s，桶深 125 kB，忽略额外封装时可积累约 1 Mb 突发额度。桶有额度时短时发送能高于长期承诺速率，耗尽后整形等待令牌。缓存有限，等待过久或队列满时仍可能丢包。</p><h4>结合传输层读指标</h4><p>TCP 和 QUIC 会根据路径反馈调整发送，出口队列仍决定时延和丢包。评估语音等实时流观察抖动与丢包，批量传输关注吞吐。先压满实验出口，再比较分类命中、排队时延和不同队列的丢弃计数。</p><h4>参考资料</h4><ul><li><a href=\"https://www.rfc-editor.org/rfc/rfc2475\">DiffServ 架构，RFC 2475</a></li><li><a href=\"https://www.rfc-editor.org/rfc/rfc2474\">DS 字段，RFC 2474</a></li><li><a href=\"https://www.rfc-editor.org/rfc/rfc3168\">ECN，RFC 3168</a></li></ul><h4>端到端预约与逐跳处理</h4><p>IntServ 可使用 RSVP 为流请求资源，接收端沿返回路径发起预约。DiffServ 在入口分类和标记，域内节点按码点聚合处理。两者的状态粒度不同。</p>",
+      "bodyHtml": "<h4>QoS 流量处理的四个阶段</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">阶段</th><th scope=\"col\">目的</th><th scope=\"col\">常见机制</th></tr></thead><tbody><tr><td>分类与标记</td><td>用业务条件区分流，设定可识别的等级</td><td>IP DSCP 为 DS 字段高 6 位，低 2 位用于 ECN；802.1Q 标签的 PCP 为 3 位</td></tr><tr><td>流量合规</td><td>用令牌增长速率和桶深控制长期速率与突发</td><td>Policing 超额后丢弃或重标记，Shaping 超额短时排队</td></tr><tr><td>排队与调度</td><td>争用出口时决定先发谁</td><td>FIFO、按权重调度、为低时延业务设有界优先队列</td></tr><tr><td>拥塞管理</td><td>持续观察队列长度或丢包</td><td>在缓冲区接近满载时丢弃，或用主动队列管理提前丢弃/标记</td></tr></tbody></table><h4>量化一次整形</h4><p>令牌率 10 Mb/s，桶深 125 kB，忽略额外封装时可积累约 1 Mb 突发额度。桶有额度时短时发送能高于长期承诺速率，耗尽后整形等待令牌。缓存有限，等待过久或队列满时仍可能丢包。</p><h4>结合传输层读指标</h4><p>TCP 和 QUIC 会根据路径反馈调整发送，出口队列仍决定时延和丢包。评估语音等实时流观察抖动与丢包，批量传输关注吞吐。先压满实验出口，再比较分类命中、排队时延和不同队列的丢弃计数。</p><h4>端到端预约与逐跳处理</h4><p>IntServ 可使用 RSVP 为流请求资源，接收端沿返回路径发起预约。DiffServ 在入口分类和标记，域内节点按码点聚合处理。两者的状态粒度不同。</p><h4>参考资料</h4><ul><li><a href=\"https://www.rfc-editor.org/rfc/rfc2475\" target=\"_blank\" rel=\"noreferrer\">DiffServ 架构，RFC 2475</a></li><li><a href=\"https://www.rfc-editor.org/rfc/rfc2474\" target=\"_blank\" rel=\"noreferrer\">DS 字段，RFC 2474</a></li><li><a href=\"https://www.rfc-editor.org/rfc/rfc3168\" target=\"_blank\" rel=\"noreferrer\">ECN，RFC 3168</a></li></ul>",
       "supplement": true
     }
   ],
@@ -162,6 +162,10 @@
             {
               "label": "应用层可基于 UDP 自行构建可靠性（如 QUIC / TFTP）",
               "target": "udp-tcp"
+            },
+            {
+              "label": "UDP 校验和按 16 位反码加法回卷，再按位取反",
+              "target": "udp-tcp"
             }
           ]
         }
@@ -186,6 +190,10 @@
             },
             {
               "label": "持续计时和窗口探测",
+              "target": "flow-control"
+            },
+            {
+              "label": "可新增量取两个窗口较小值再扣除在途字节",
               "target": "flow-control"
             }
           ]
@@ -321,7 +329,16 @@
           "target": "qos",
           "children": [
             {
-              "label": "DSCP 表示预期的逐跳行为。监管对超额流量丢弃或重标记，整形通过缓存延后发送。",
+              "label": "分类标记与流量合规：IP DSCP（高 6 位）与 802.1Q PCP（3 位）标等级｜监管 Policing 超额丢弃/重标，整形 Shaping 缓存延后发送",
+              "target": "qos",
+              "highlight": true
+            },
+            {
+              "label": "令牌桶与队列调度：令牌率限长期承诺带宽、桶深定突发额度｜出口结合有界严格优先队列（语音低抖动）与按权重调度",
+              "target": "qos"
+            },
+            {
+              "label": "拥塞管理与服务模型：缓冲区满载尾丢弃或 AQM/ECN 提前标记｜区分端到端预约 IntServ(RSVP) 与逐跳聚合 DiffServ",
               "target": "qos"
             }
           ]
@@ -1250,6 +1267,139 @@
           ]
         }
       ]
+    },
+    {
+      "type": "net-tcp-dual-window",
+      "title": "接收窗口、拥塞窗口和在途量",
+      "caption": "各行共享同一条 0–6400 B 的比例尺，超过较小窗口的容量不能用来新增发送。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "接收窗口",
+            "fields": [
+              {
+                "label": "rwnd = 6400 B",
+                "weight": 6400,
+                "emphasis": true
+              }
+            ]
+          },
+          {
+            "name": "拥塞窗口",
+            "fields": [
+              {
+                "label": "cwnd = 4800 B",
+                "weight": 4800,
+                "emphasis": true
+              },
+              {
+                "label": "差额",
+                "weight": 1600,
+                "emphasis": false
+              }
+            ]
+          },
+          {
+            "name": "发送额度",
+            "fields": [
+              {
+                "label": "在途 3600 B",
+                "weight": 3600,
+                "emphasis": false
+              },
+              {
+                "label": "可发 1200 B",
+                "weight": 1200,
+                "emphasis": true
+              },
+              {
+                "label": "窗口外",
+                "weight": 1600,
+                "emphasis": false
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "flow-control"
+    },
+    {
+      "type": "net-udp-checksum",
+      "title": "UDP 校验和的回卷进位",
+      "caption": "这里只展示逐字求和。真实计算还包含伪首部、UDP 首部和载荷。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "求和",
+            "fields": [
+              {
+                "label": "FFFE + 0005",
+                "weight": 1,
+                "emphasis": false
+              },
+              {
+                "label": "1 0003",
+                "weight": 1,
+                "emphasis": true,
+                "note": "最高位溢出"
+              },
+              {
+                "label": "0004",
+                "weight": 1,
+                "emphasis": true,
+                "note": "回卷加 1"
+              }
+            ]
+          },
+          {
+            "name": "取反",
+            "fields": [
+              {
+                "label": "0004 + 0011",
+                "weight": 1,
+                "emphasis": false
+              },
+              {
+                "label": "0015",
+                "weight": 1,
+                "emphasis": false,
+                "note": "16 位和"
+              },
+              {
+                "label": "FFEA",
+                "weight": 1,
+                "emphasis": true,
+                "note": "反码取反"
+              }
+            ]
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "回卷",
+          "detail": "把最高位溢出的 1 加回低 16 位。",
+          "parts": [
+            "1-1",
+            "1-2",
+            "1-3"
+          ]
+        },
+        {
+          "label": "取反",
+          "detail": "加上余下的字后按位取反，接收端含校验和相加应得 FFFF。",
+          "parts": [
+            "2-1",
+            "2-2",
+            "2-3"
+          ]
+        }
+      ],
+      "sectionId": "udp-tcp"
     }
   ]
 }

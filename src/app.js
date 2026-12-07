@@ -428,7 +428,7 @@
      setTimeout(()=>{copyBtn.textContent='复制代码';},1600);
     }).catch(()=>toast('复制失败，请手动选择复制'));
    });
-   const label={ALGEBRA:'关系代数',LOGIC:'关系演算',SCHEDULE:'事务调度',LOG:'恢复日志','SQL-STANDARD':'SQL 标准语法'}[lang]||lang;
+   const label={ALGEBRA:'关系代数',LOGIC:'关系演算',SCHEDULE:'事务调度',LOG:'恢复日志','SQL-STANDARD':'SQL 标准语法',VRP:'华为 VRP',IOS:'思科 IOS',CATOS:'思科 CatOS',USG:'华为 USG',BASH:'Linux Shell',POWERSHELL:'PowerShell'}[lang]||lang;
    head.append(el('span','',label), copyBtn);
    pre.replaceWith(wrap);
    wrap.append(head, pre);
