@@ -16,7 +16,7 @@ const chapterData = () => course.chapters.map(({ id }) => payload(read(`${route}
 const figureMarkup = /<figure\b(?=[^>]*\bclass="lesson-figure")(?=[^>]*\bdata-os-(compact|wide|fit)\b)[^>]*>(.*?)<\/figure>/gs;
 
 test('the OS catalog and five chapters offer anchored detailed maps and offline-safe illustrations', () => {
-  const expected = ['计算机系统概述','进程与线程','内存管理','文件管理','I/O 管理'];
+  const expected = ['计算机系统概述','进程与线程','内存管理','文件管理','输入输出管理'];
   assert.deepEqual(payload(read(`${route}/index.html`)).course.chapters.map(ch => ch.title), expected);
   assert.ok(payload(read('index.html')).site.courses.some(entry => entry.route === route));
   assert.ok(payload(read('computer/index.html')).domain.courses.includes(route));
@@ -27,9 +27,12 @@ test('the OS catalog and five chapters offer anchored detailed maps and offline-
   for (const { chapter, lessons } of chapterData()) {
     assert.equal(chapter.title, expected[chapter.number - 1]);
     assert.match(lessons.introduction, /编辑器/);
+    assert.ok([...lessons.introduction.matchAll(/href="#([^"]+)"/g)].length >= 3);
     assert.deepEqual(lessons.mindmap.map(node => node.target), lessons.sections.map(section => section.id));
     diagrams.push(...chapter.visuals.map(visual => visual.type));
     for (const [index, section] of lessons.sections.entries()) {
+      const entry = section.id === 'disk-scheduling' ? `${section.id}-basics` : `${section.id}-beginner`;
+      assert.ok(section.bodyHtml.startsWith(`<h4 id="${entry}" class="lesson-detail os-lesson-entry">`), entry);
       const figures = [...section.bodyHtml.matchAll(figureMarkup)];
       assert.ok(figures.length, section.id);
       figureCount += figures.length;
@@ -50,6 +53,7 @@ test('the OS catalog and five chapters offer anchored detailed maps and offline-
       assert.ok(section.bodyHtml.includes(`id="${section.id}-example"`));
       const anchors = new Set([...section.bodyHtml.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]));
       const branch = lessons.mindmap[index];
+      assert.equal(branch.children[0].lessonAnchor, entry);
       assert.ok(branch.children.length >= 3);
       for (const topic of branch.children) {
         assert.ok(anchors.has(topic.lessonAnchor), topic.lessonAnchor);
@@ -62,14 +66,36 @@ test('the OS catalog and five chapters offer anchored detailed maps and offline-
     }
     if (chapter.visuals.length) {
       const html = read(`${route}/${chapter.id}.html`);
-      assert.match(html, /assets\/visuals\/os-visuals\.js\?v=os-4/);
+      assert.match(html, /assets\/visuals\/os-visuals\.js\?v=os-8/);
       for (const visual of chapter.visuals) {
         assert.ok(lessons.sections.some(section => section.id === visual.sectionId));
       }
     }
   }
-  assert.equal(figureCount, 155);
+  assert.equal(figureCount, 159);
   assert.deepEqual(diagrams.sort(), ['os-disk-schedule','os-producer-consumer','os-replacement','os-round-robin']);
+});
+
+test('OS explains key abbreviations in Chinese before figure and map reading', () => {
+  const chapters = chapterData();
+  for (const [chapter, section, id, name, abbreviation, figure] of [
+    [1, 'os-role', 'cpu', '中央处理器', 'CPU', 'os-fig-machine'],
+    [2, 'process-states', 'pcb', '进程控制块', 'PCB', 'os02-fig-pcb-fields'],
+    [2, 'threads-ipc', 'tcb', '线程控制块', 'TCB', 'os02-fig-pcb-tcb'],
+    [3, 'paging', 'tlb', '快表', 'TLB', 'os-memory-translation-cache'],
+    [4, 'file-system', 'vfs', '虚拟文件系统', 'VFS', 'file-system-vfs-dispatch'],
+    [5, 'io-stack', 'dma', '直接存储器访问', 'DMA', 'os-fig-io-stack'],
+  ]) {
+    const { sections, mindmap } = chapters[chapter - 1].lessons;
+    const lesson = sections.find(item => item.id === section);
+    const firstDefinition = lesson.bodyHtml.indexOf(`<dfn id="os-term-${id}">${name}（${abbreviation}）</dfn>`);
+    const illustration = [...lesson.bodyHtml.matchAll(figureMarkup)].find(([html]) => html.includes(`id="${figure}"`));
+    assert.ok(illustration && firstDefinition >= 0 && firstDefinition < illustration.index, abbreviation);
+    assert.ok(!lesson.bodyHtml.slice(0, firstDefinition).includes(abbreviation), abbreviation);
+    assert.ok(!illustration[0].includes(abbreviation), illustration[0].match(/<title>(.*?)<\/title>/)?.[1]);
+    const labels = ({ label, children = [] }) => [label, ...children.flatMap(labels)];
+    assert.ok(labels(mindmap.find(node => node.target === section)).every(label => !label.includes(abbreviation)));
+  }
 });
 
 test('all reference course pages and selected OS graph topics have live local coverage', () => {
@@ -243,6 +269,31 @@ test('OS demos reproduce scheduling, Belady anomaly and charged disk endpoints',
     assert.equal(events.reduce((total, event) => total + event.movement, 0), expected);
   }
   assert.deepEqual(diskRoute([90, 20, 75], 50, 0, 99, 'SCAN', false).map(e => e.cylinder), [50, 20, 0, 75, 90]);
+});
+
+test('the six disk algorithms agree with the Chinese walkthrough and count empty return trips', () => {
+  const lesson = chapterData().at(-1).lessons.sections.find(section => section.id === 'disk-scheduling');
+  for (const [policy, title, positions, distance] of [
+    ['FCFS', '先来先服务', [50, 90, 20, 75, 35], 205],
+    ['SSTF', '最短寻道时间优先', [50, 35, 20, 75, 90], 100],
+    ['SCAN', '电梯算法', [50, 75, 90, 99, 35, 20], 128],
+    ['C-SCAN', '循环扫描', [50, 75, 90, 99, 0, 20, 35], 183],
+    ['LOOK', '按请求折返', [50, 75, 90, 35, 20], 110],
+    ['C-LOOK', '按请求循环', [50, 75, 90, 20, 35], 125],
+  ]) {
+    const events = diskRoute([90, 20, 75, 35], 50, 0, 99, policy, true);
+    assert.deepEqual(events.map(event => event.cylinder), positions);
+    assert.equal(events.reduce((sum, event) => sum + event.movement, 0), distance);
+    assert.ok(lesson.bodyHtml.includes(`${title}（${policy}）`));
+    assert.ok(lesson.bodyHtml.includes(`<td>${title}</td><td>${positions.join(' → ')}</td>`));
+  }
+  const downward = diskRoute([90, 20, 75, 35], 50, 0, 99, 'C-LOOK', false);
+  assert.deepEqual(downward.map(event => event.cylinder), [50, 35, 20, 90, 75]);
+  assert.deepEqual(downward.filter(event => event.wrap), [
+    { cylinder: 90, kind: '服务', wrap: true, movement: 70 },
+  ]);
+  assert.deepEqual(diskRoute([75, 90], 50, 0, 99, 'LOOK', false).map(event => event.cylinder), [50, 75, 90]);
+  assert.deepEqual(diskRoute([75, 90], 50, 0, 99, 'C-LOOK', true).map(event => event.cylinder), [50, 75, 90]);
 });
 
 test('Clock grants a second chance and modified Clock chooses a clean frame before writing dirty pages', () => {

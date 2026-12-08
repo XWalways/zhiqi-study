@@ -57,12 +57,15 @@ test('computer organization preserves the pinned chapter order and links all les
     assert.equal(data.chapter.title, titles[index]);
     assert.equal(data.chapter.number, index + 1);
     assert.equal(sectionIds.size, sectionCounts[index]);
+    const entryLinks = [...data.lessons.introduction.matchAll(/href="#([^"]+)"/g)].map(([, anchor]) => anchor);
+    assert.ok(entryLinks.length >= 2 && entryLinks.every(anchor => bodyIds.includes(anchor)), id);
     assert.deepEqual(data.lessons.sections.map(section => section.id), sections.map(section => section.anchor));
     assert.deepEqual(data.lessons.sections.map(section => section.title), sections.map(section => section.title));
     assert.deepEqual(sections.map(section => section.number),
       Array.from({ length: sectionCounts[index] }, (_, sectionIndex) => `${index + 1}.${sectionIndex + 1}`));
 
     for (const [i, section] of data.lessons.sections.entries()) {
+      assert.ok(section.bodyHtml.startsWith(`<h4 class="lesson-detail organization-entry" id="beginner-${section.id}">`));
       assert.match(section.bodyHtml, /<figure class="organization-figure">.*<svg /);
       assert.doesNotMatch(section.bodyHtml, /&lt;a\s/);
       assert.doesNotMatch(section.example, /(?:见|参见)\s*[。，]/);
@@ -109,8 +112,9 @@ test('computer organization preserves the pinned chapter order and links all les
       assert.ok(leaves.some(leaf => leaf.highlight));
       assert.ok(leaves.every(leaf => leaf.target === branch.target && leaf.label.trim() && !leaf.children));
       const newLeaves = leaves.filter(leaf => leaf.lessonAnchor);
-      const expectedAnchors = [...workedExamples.entries()]
-        .filter(([, example]) => example.section === branch.target).map(([anchor]) => anchor);
+      const expectedAnchors = [`beginner-${branch.target}`];
+      expectedAnchors.push(...[...workedExamples.entries()]
+        .filter(([, example]) => example.section === branch.target).map(([anchor]) => anchor));
       expectedAnchors.push(...reviewedFigures.filter(figure => figure.section === branch.target).map(figure => figure.anchor));
       expectedAnchors.push(...reviewedSections.filter(item => item.section === branch.target).map(item => item.anchor));
       expectedAnchors.push(...detailedSections.find(item => item.section === branch.target).explanations.map(item => item.anchor));

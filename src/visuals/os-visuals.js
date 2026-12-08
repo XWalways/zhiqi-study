@@ -150,17 +150,21 @@
       const behind = pending.filter(cylinder => direction * (cylinder - initial) < 0);
       ahead.forEach(service);
       if (behind.length) {
-        const edge = upward ? max : min;
-        if (route.at(-1).cylinder !== edge) transit(edge);
-        if (policy === 'C-SCAN') transit(upward ? min : max);
-        else behind.reverse();
+        if (policy === 'SCAN' || policy === 'C-SCAN') {
+          const edge = upward ? max : min;
+          if (route.at(-1).cylinder !== edge) transit(edge);
+        }
+        if (policy === 'C-SCAN') {
+          route.push({ cylinder: upward ? min : max, kind: '途经', wrap: true });
+        } else if (policy === 'C-LOOK') {
+          route.push({ cylinder: behind.shift(), kind: '服务', wrap: true });
+        } else behind.reverse();
         behind.forEach(service);
       }
     }
-    return route.map(({ cylinder, kind }, i) => ({
-      cylinder,
-      kind,
-      movement: i === 0 ? 0 : Math.abs(cylinder - route[i - 1].cylinder),
+    return route.map((event, i) => ({
+      ...event,
+      movement: i === 0 ? 0 : Math.abs(event.cylinder - route[i - 1].cylinder),
     }));
   }
 
@@ -171,7 +175,7 @@
   ];
   const pages = [1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5];
   const clockReferences = pages.map((page, index) => ({ page, write: [0, 1, 4, 9].includes(index) }));
-  const diskRequests = [90, 20, 75];
+  const diskRequests = [90, 20, 75, 35];
   const bufferTraces = {
     correct: [
       ['开始', 'X、Y', '0', '2', '空闲', '缓冲满，生产者准备提交 Z。'],
@@ -248,7 +252,7 @@
     const track = isThree
       ? `<circle cx="${cx}" cy="${cy}" r="92" fill="none" stroke="var(--accent-line)" stroke-width="1.8" stroke-dasharray="4 5"/>`
       : `<ellipse cx="${cx}" cy="${cy}" rx="112" ry="92" fill="none" stroke="var(--accent-line)" stroke-width="1.8" stroke-dasharray="4 5"/>`;
-    const label = 'Clock 页框与指针';
+    const label = '时钟置换的页框与指针';
     const graphic = chart(label, 264, `
       ${track}
       ${arrow}
@@ -294,11 +298,15 @@
     const guides = `<line x1="${x(0)}" y1="26" x2="${x(99)}" y2="26" stroke="var(--control-line)" stroke-width="1.2"/>` +
       ticks.map(t => `<line x1="${x(t)}" y1="22" x2="${x(t)}" y2="${height - 10}" stroke="var(--line)" stroke-width="1" stroke-dasharray="3 4"/>
         <text x="${x(t)}" y="16" text-anchor="middle" fill="var(--muted)" font-size="12">${t}</text>`).join('');
-    const points = route.map(({ cylinder }, i) => `${x(cylinder)},${y(i)}`);
+    const segments = route.slice(1).map((event, step) => {
+      const dash = event.wrap ? ' stroke-dasharray="5 4"' : '';
+      return `<path d="M${x(route[step].cylinder)} ${y(step)}L${x(event.cylinder)} ${y(step + 1)}"
+        fill="none" stroke="var(--accent)" stroke-width="2"${dash}/>`;
+    }).join('');
     return chart('磁头移动轨迹', height, `
        ${guides}
-       <polyline points="${points.join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2"/>
-       ${route.map(({ cylinder, kind }, i) => {
+       ${segments}
+       ${route.map(({ cylinder, kind, wrap }, i) => {
          const cx = x(cylinder);
          const cy = y(i);
          const isCurrent = i === route.length - 1;
@@ -306,7 +314,7 @@
          return `${isCurrent ? `<circle cx="${cx}" cy="${cy}" r="8" fill="var(--accent-soft)"/>` : ''}
            <circle cx="${cx}" cy="${cy}" r="4.2" fill="${isService ? 'var(--accent)' : 'var(--surface)'}" stroke="var(--accent)" stroke-width="2"/>
            <text x="${cx > 510 ? cx - 12 : cx + 12}" y="${cy + 4}"
-             text-anchor="${cx > 510 ? 'end' : 'start'}" fill="var(--heading)" font-size="13" font-weight="${isCurrent ? '650' : '400'}">${cylinder} ${kind}</text>`;
+             text-anchor="${cx > 510 ? 'end' : 'start'}" fill="var(--heading)" font-size="13" font-weight="${isCurrent ? '650' : '400'}">${cylinder} ${wrap ? (isService ? '空走后服务' : '空走到端点') : kind}</text>`;
        }).join('')}`);
   }
 
@@ -334,8 +342,8 @@
 
   const diagrams = {
     'round-robin': {
-      title: '时间片用尽后，谁在队首？',
-      setup: 'A(到达 0，服务 5)，B(到达 1，服务 2)，C(到达 2，服务 1)。边界时刻新到达的任务排在刚用完时间片的任务之前。',
+      title: '时间片轮转中，下一个轮到谁？',
+      setup: '时间片是任务每次最多可连续使用处理器的时长。任务 A 在时刻 0 到达，共需运行 5 个时间单位。B 在时刻 1 到达，需运行 2。C 在时刻 2 到达，需运行 1。新任务恰好在时间片耗尽时到达，就排在刚用完时间片的任务之前。',
       readingSteps: [
         '先选时间片 2。上方的数字是时刻，方块的长度是任务这次占用 CPU 的时长。第一块 A 从 0 运行到 2。',
         '看当前步的就绪队列。B 已到达，C 在时刻 2 到达，A 用完时间片且还有 3 个单位要做，所以顺序是 B、C、A。',
@@ -367,20 +375,26 @@
       create([mode]) {
         return bufferTraces[mode].map(([event, buffer, empty, full, lock, explanation]) => ({
           text: `${event}。${explanation}`,
-          detail: dataTable(['缓冲内容', 'empty', 'full', 'mutex 持有者'], [[buffer, empty, full, lock]]),
+          detail: dataTable(['缓冲内容', '空位许可（empty）', '物品许可（full）', '互斥锁持有者（mutex）'], [[buffer, empty, full, lock]]),
         }));
       },
     },
     replacement: {
       title: '逐次跟踪页框与缺页次数',
-      setup: '访问顺序为 1、2、3、4、1、2、5、1、2、3、4、5。对比 FIFO 的缺页次数，或观察 Clock 的扫描。Clock 模式中第 1、2、5、10 次访问为写，其余为读。',
+      setup: '访问顺序为 1、2、3、4、1、2、5、1、2、3、4、5。用先进先出比较缺页次数，或看时钟置换怎样沿一圈页框挑出要换走的页。时钟置换示例中，第 1、2、5、10 次访问为写，其余为读。引用位 R 记近期是否访问，修改位 M 记改过的内容是否需要写回。',
       readingSteps: [
-        '从 FIFO 和 3 个页框开始。每点一次下一步就读一个页号。先在当前页框中寻找这个页，找不到才累计一次缺页。',
+        '从先进先出和 3 个页框开始。每点一次下一步就读一个页号。先在当前页框中寻找这个页，找不到才累计一次缺页。',
         '当访问页 4 且三格已满，先猜哪一页最早进入，再看下一步的换出页。最后用相同的访问顺序和 4 个页框重算。',
-        '改选 Clock 后，先找指针所指的页框，再读引用位 R。改进型还显示修改位 M。按步骤观察哪次是清位、哪次才真正换出。',
+        '改选时钟置换后，先找指针所指的页框，再读引用位 R。改进型还显示修改位 M。按步骤观察哪次是清位、哪次才真正换出。',
       ],
       fields: [
-        ['算法', [['FIFO','FIFO'], ['LRU','LRU'], ['OPT','OPT'], ['Clock','Clock'], ['Enhanced Clock','改进型 Clock']], 'FIFO'],
+        ['算法', [
+          ['FIFO','先进先出（FIFO）'],
+          ['LRU','最近最少使用（LRU）'],
+          ['OPT','最优置换（OPT）'],
+          ['Clock','时钟置换（Clock）'],
+          ['Enhanced Clock','改进型时钟置换'],
+        ], 'FIFO'],
         ['页框数', [['3','3'], ['4','4']], '3'],
       ],
       create([policy, frameCount]) {
@@ -398,24 +412,34 @@
       },
     },
     'disk-schedule': {
-      title: '磁头在哪一站折返？',
-      setup: '磁道 0–99，初始磁头 50，队列 90、20、75。计入 C-SCAN 的回卷移动。',
+      title: '选一种寻道算法，看看磁头怎么走',
+      setup: '磁道编号 0～99。磁头从 50 出发，请求依次排为 90、20、75、35。所有实际移动都计入总数。',
       readingSteps: [
-        '用默认的 SCAN 和递增方向。先在横轴找 50，点下一步后沿横轴量到 75，得到第一段移动 25。',
-        '从上往下按事件顺序读轨迹。实心点是服务请求，空心点可能是起点或经过端点，具体看点旁文字。',
-        '一直走到磁道 20，核对累计 128。再选 C-SCAN，找出从 99 回到 0 的一段如何计入总移动。',
+        '先用默认的电梯算法，朝编号增大的方向走。第一步从 50 到 75，移动 25 个磁道。',
+        '继续看到 99。那里没有请求，所以是空心点。改选按请求折返，比较哪一种走到 99 才回头，哪一种在 90 就回头。',
+        '再选按请求循环。观察从 90 空走到 20 的虚线。路上经过 35 时先不停，到 20 后再朝编号增大的方向服务 35。',
       ],
       fields: [
-        ['算法', [['FCFS','FCFS'], ['SSTF','SSTF'], ['SCAN','SCAN'], ['C-SCAN','C-SCAN']], 'SCAN'],
-        ['扫描方向', [['up','递增'], ['down','递减']], 'up'],
+        ['算法', [
+          ['FCFS', '先来先服务（FCFS）'],
+          ['SSTF', '最短寻道时间优先（SSTF）'],
+          ['SCAN', '电梯算法（SCAN）'],
+          ['C-SCAN', '循环扫描（C-SCAN）'],
+          ['LOOK', '按请求折返（LOOK）'],
+          ['C-LOOK', '按请求循环（C-LOOK）'],
+        ], 'SCAN'],
+        ['初始方向', [['up','朝编号增大方向'], ['down','朝编号减小方向']], 'up'],
       ],
       create([policy, direction]) {
         const route = diskRoute(diskRequests, 50, 0, 99, policy, direction === 'up');
         let distance = 0;
         return route.map((event, i) => {
           distance += event.movement;
+          const action = event.wrap
+            ? (event.kind === '服务' ? '一路空走，抵达后服务' : '一路空走到')
+            : event.kind === '起点' ? '从' : event.kind === '服务' ? '到达并处理' : '只经过';
           return {
-            text: `${event.kind}磁道 ${event.cylinder}。本段移动 ${event.movement}，累计 ${distance} 个磁道。`,
+            text: `${action} ${event.cylinder} 号磁道${i === 0 ? '出发' : ''}。本段移动 ${event.movement}，累计 ${distance} 个磁道。`,
             detail: diskChart(route.slice(0, i + 1)),
           };
         });

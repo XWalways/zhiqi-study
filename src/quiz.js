@@ -173,17 +173,36 @@
         (q.type === 'multiple' || unique(record.selected).length === 1) && record.correct === grade(q, record.selected) && Number.isInteger(record.attempts) && record.attempts > 0;
     });
   }
+
+  function groupTestQuestions(questions, sections) {
+    const groups = new Map(sections.map(({ id, title }) => [id, { id, title, items: [] }]));
+    const other = { id: '__other__', title: '其他知识点', items: [] };
+    for (const question of questions) {
+      if (question.type === 'discussion') continue;
+      const group = groups.get(question.conceptId) || other;
+      group.items.push(question);
+    }
+    return [...groups.values(), other].filter(group => group.items.length);
+  }
+
   function mount(root, config) {
     if (!root) throw new Error('Quiz root is required');
-    const { questions, store, onConceptJump } = config;
+    const { questions, sections = global.STUDY_CONTENT?.lessons?.sections || [], store, onConceptJump } = config;
     const graded = questions.filter(isScored);
-    const testQuestions = questions.filter(q => q.type !== 'discussion');
+    const testGroups = groupTestQuestions(questions, sections);
+    const testQuestions = testGroups.flatMap(group => group.items);
+    const testEntries = new Map();
+    for (const group of testGroups) {
+      for (const question of group.items) {
+        testEntries.set(question.id, { number: testEntries.size + 1, topic: group.title });
+      }
+    }
     const openDiscussions = new Set();
     let mode = 'practice';
     let currentId = questions[0] && questions[0].id;
     let statusText = '';
     let sheetOverride = null;
-    let activeSheetGroup = '__all__';
+    let activeSheetGroup = '';
     let destroyed = false;
     const button = (text, action, cls) => {
       const node = el('button', cls || 'button button-secondary', text);
@@ -205,6 +224,9 @@
       if (mode === 'wrong') return graded.filter(q => s.answers[q.id]?.everWrong);
       return questions;
     }
+    function activeTestGroup() {
+      return mode === 'test' ? testGroups.find(group => group.id === activeSheetGroup) : undefined;
+    }
     function chosen(q, s) {
       if (mode === 'test') return s.test.drafts[q.id] || [];
       if (Object.hasOwn(s.drafts, q.id)) return s.drafts[q.id];
@@ -219,6 +241,7 @@
       const list = filtered(s);
       if (!list.some((q) => q.id === currentId)) currentId = list[0] && list[0].id;
       const q = list.find((item) => item.id === currentId);
+      const indexScroll = root.querySelector('.quiz-index')?.scrollTop || 0;
       root.replaceChildren();
       const toolbar = el('div', 'quiz-toolbar');
       const tabs = el('div', 'quiz-tabs'); tabs.setAttribute('aria-label', '答题方式');
@@ -239,9 +262,10 @@
         root.append(el('div', 'quiz-empty', emptyText));
         return;
       }
-      const groups = [];
-      list.forEach((item) => { if (item.group && !groups.includes(item.group)) groups.push(item.group); });
-      if (activeSheetGroup !== '__all__' && !groups.includes(activeSheetGroup)) activeSheetGroup = '__all__';
+      const groups = mode === 'test' ? testGroups : [...new Set(list.map(item => item.group).filter(Boolean))]
+        .map(title => ({ id: title, title, items: list.filter(item => item.group === title) }));
+      const activeGroup = groups.find(group => group.id === activeSheetGroup);
+      if (!activeGroup) activeSheetGroup = '';
       const sheetOpen = sheetOverride !== null ? sheetOverride : list.length <= 16;
       const itemState = (item) => {
         const rec = s.answers[item.id];
@@ -284,45 +308,67 @@
         const body = el('div', 'quiz-sheet-body');
         if (groups.length > 1) {
           const gTabs = el('div', 'quiz-group-tabs');
-          gTabs.setAttribute('role', 'tablist');
-          gTabs.setAttribute('aria-label', '按分组筛选题号');
-          const allBtn = button(`全部 (${list.length})`, 'sheet-group', 'filter-pill' + (activeSheetGroup === '__all__' ? ' active' : ''));
-          allBtn.dataset.group = '__all__';
-          allBtn.setAttribute('aria-pressed', String(activeSheetGroup === '__all__'));
-          gTabs.append(allBtn);
-          groups.forEach((gName) => {
-            const cnt = list.filter((it) => it.group === gName).length;
-            const gBtn = button(`${gName} (${cnt})`, 'sheet-group', 'filter-pill' + (activeSheetGroup === gName ? ' active' : ''));
-            gBtn.dataset.group = gName;
-            gBtn.setAttribute('aria-pressed', String(activeSheetGroup === gName));
-            gTabs.append(gBtn);
-          });
+          gTabs.setAttribute('role', 'group');
+          gTabs.setAttribute('aria-label', mode === 'test' ? '按知识点筛选题号' : '按分组筛选题号');
+          function addFilter(id, label, count) {
+            const active = activeSheetGroup === id;
+            const filter = button(`${label} (${count})`, 'sheet-group', 'filter-pill' + (active ? ' active' : ''));
+            filter.dataset.group = id;
+            filter.setAttribute('aria-pressed', String(active));
+            gTabs.append(filter);
+          }
+          addFilter('', mode === 'test' ? '全部知识点' : '全部', list.length);
+          groups.forEach(group => addFilter(group.id, group.title, group.items.length));
           body.append(gTabs);
         }
         const index = el('nav', 'quiz-index');
         index.setAttribute('aria-label', '题号列表');
-        const visibleItems = activeSheetGroup === '__all__' ? list : list.filter((it) => it.group === activeSheetGroup);
-        const grid = el('div', 'quiz-grid');
-        visibleItems.forEach((item) => {
-          const n = button(String(item.number), 'question', 'quiz-number'); n.dataset.qid = item.id;
-          const result = itemState(item);
-          n.dataset.state = result;
-          if (result === 'correct' || result === 'wrong') n.classList.add(result);
-          if (result === 'draft') n.classList.add('answered');
-          if (item.id === q.id) { n.classList.add('active'); n.setAttribute('aria-current', 'true'); }
-          const label = !isScored(item) ? `，${typeLabels[item.type]}` : result === 'correct' ? '，已答对' : result === 'wrong' ? '，答错' : result === 'draft' ? '，已选择待提交' : '，未作答';
-          n.setAttribute('aria-label', `第 ${item.number} 题${label}`);
-          grid.append(n);
-        });
-        index.append(grid);
+        function numberGrid(items) {
+          const grid = el('div', 'quiz-grid');
+          for (const item of items) {
+            const number = mode === 'test' ? testEntries.get(item.id).number : item.number;
+            const n = button(String(number), 'question', 'quiz-number'); n.dataset.qid = item.id;
+            const result = itemState(item);
+            n.dataset.state = result;
+            if (result === 'correct' || result === 'wrong') n.classList.add(result);
+            if (result === 'draft') n.classList.add('answered');
+            if (item.id === q.id) { n.classList.add('active'); n.setAttribute('aria-current', 'true'); }
+            const label = !isScored(item) ? `，${typeLabels[item.type]}` : result === 'correct' ? '，已答对' : result === 'wrong' ? '，答错' : result === 'draft' ? '，已选择待提交' : '，未作答';
+            n.setAttribute('aria-label', `第 ${number} 题${label}`);
+            grid.append(n);
+          }
+          return grid;
+        }
+        if (mode === 'test') {
+          for (const group of activeGroup ? [activeGroup] : groups) {
+            const topic = el('section', 'quiz-topic');
+            const heading = el('h3', 'quiz-group-label', `${group.title}（${group.items.length} 题）`);
+            heading.id = `quiz-topic-${group.id}`;
+            topic.setAttribute('aria-labelledby', heading.id);
+            topic.append(heading, numberGrid(group.items));
+            index.append(topic);
+          }
+        } else index.append(numberGrid(activeGroup?.items || list));
         body.append(index);
         sheet.append(body);
       }
       root.append(sheet);
+      if (sheetOpen && mode === 'test') {
+        const index = sheet.querySelector('.quiz-index');
+        index.scrollTop = indexScroll;
+        const selectedNumber = index.querySelector('[aria-current="true"]');
+        if (selectedNumber) {
+          const bounds = index.getBoundingClientRect();
+          const number = selectedNumber.getBoundingClientRect();
+          if (number.top < bounds.top) index.scrollTop += number.top - bounds.top - 2;
+          if (number.bottom > bounds.bottom) index.scrollTop += number.bottom - bounds.bottom + 2;
+        }
+      }
       const card = el('article', 'quiz-card');
       const head = el('div', 'quiz-card-header');
-      const position = mode === 'test' ? `测试第 ${list.indexOf(q) + 1} / ${list.length} 题` : `第 ${q.number} / ${questions.length} 题`;
-      head.append(el('span', '', [q.group, position, typeLabels[q.type]].filter(Boolean).join(' · ')));
+      const testEntry = mode === 'test' ? testEntries.get(q.id) : null;
+      const position = testEntry ? `测试第 ${testEntry.number} / ${list.length} 题` : `第 ${q.number} / ${questions.length} 题`;
+      head.append(el('span', '', [testEntry ? testEntry.topic : q.group, position, typeLabels[q.type]].filter(Boolean).join(' · ')));
       const favorite = button(s.favorites.includes(q.id) ? '★ 已收藏' : '☆ 收藏此题', 'favorite', 'button button-secondary quiz-favorite');
       favorite.setAttribute('aria-pressed', String(s.favorites.includes(q.id))); head.append(favorite); card.append(head);
       const stem = el('h3', 'quiz-stem', q.stem); stem.id = 'quiz-current-stem'; card.append(stem);
@@ -336,9 +382,10 @@
       if (mode === 'wrong' && s.answers[q.id] && s.answers[q.id].correct) card.append(el('p', 'quiz-status quiz-correct', '最近一次已答对 · 已掌握，历史错题仍保留'));
       const actions = el('div', 'quiz-actions');
       const nav = el('div', 'quiz-nav');
-      const questionIndex = list.findIndex((item) => item.id === q.id);
+      const navigation = activeTestGroup()?.items || list;
+      const questionIndex = navigation.findIndex((item) => item.id === q.id);
       const prev = button('上一题', 'previous'); prev.disabled = questionIndex <= 0;
-      const next = button('下一题', 'next'); next.disabled = questionIndex >= list.length - 1;
+      const next = button('下一题', 'next'); next.disabled = questionIndex >= navigation.length - 1;
       nav.append(prev, next); actions.append(nav);
       if (mode !== 'test' && (q.type === 'discussion' || q.type === 'case')) {
         const open = openDiscussions.has(q.id);
@@ -404,26 +451,39 @@
       const action = target.dataset.action;
       const s = state(); const list = filtered(s); const q = list.find((item) => item.id === currentId);
       statusText = '';
-      if (action === 'mode') { mode = target.dataset.mode; sheetOverride = null; activeSheetGroup = '__all__'; }
+      if (action === 'mode') {
+        if (target.dataset.mode === 'test' && mode !== 'test') currentId = testQuestions[0]?.id;
+        mode = target.dataset.mode;
+        sheetOverride = null;
+        activeSheetGroup = '';
+      }
       else if (action === 'toggle-sheet') { const curOpen = sheetOverride !== null ? sheetOverride : list.length <= 16; sheetOverride = !curOpen; }
-      else if (action === 'sheet-group') { activeSheetGroup = target.dataset.group || '__all__'; }
+      else if (action === 'sheet-group') {
+        activeSheetGroup = target.dataset.group;
+        const group = activeTestGroup();
+        if (group && !group.items.some(item => item.id === currentId)) currentId = group.items[0].id;
+      }
       else if (action === 'question') currentId = target.dataset.qid;
       else if (action === 'discussion' && mode !== 'test' && (q?.type === 'discussion' || q?.type === 'case')) {
         if (openDiscussions.has(q.id)) openDiscussions.delete(q.id);
         else openDiscussions.add(q.id);
       }
       else if (action === 'previous' || action === 'next') {
-        const index = list.findIndex((item) => item.id === currentId); const item = list[index + (action === 'next' ? 1 : -1)]; if (item) currentId = item.id;
+        const navigation = activeTestGroup()?.items || list;
+        const index = navigation.findIndex(item => item.id === currentId);
+        const item = navigation[index + (action === 'next' ? 1 : -1)];
+        if (item) currentId = item.id;
       } else if (action === 'favorite' && q) update((draft) => { const i = draft.favorites.indexOf(q.id); if (i >= 0) draft.favorites.splice(i, 1); else draft.favorites.push(q.id); });
       else if (action === 'retry' && q) { update((draft) => { draft.drafts[q.id] = []; }); statusText = '已开始重新作答，历史记录保留。'; }
       else if (action === 'submit' && q) {
         const selected = chosen(q, s); if (!selected.length) { statusText = '请先选择答案。'; }
         else { update((draft) => { recordAttempt(draft, q, selected); delete draft.drafts[q.id]; }); statusText = grade(q, selected) ? '答案已保存，回答正确。' : '答案已保存，已加入错题本。'; }
       } else if (action === 'finish-test') { update((draft) => submitTest(draft, questions)); statusText = '测试已交卷，答题记录已保存。'; }
-      else if (action === 'restart-test') { update((draft) => { Object.assign(draft.test, { drafts: {}, caseDrafts: {}, submitted: false }); }); currentId = testQuestions[0]?.id; statusText = '新一轮测试已开始，历史答题记录保留。'; }
+      else if (action === 'restart-test') { update((draft) => { Object.assign(draft.test, { drafts: {}, caseDrafts: {}, submitted: false }); }); currentId = testQuestions[0]?.id; activeSheetGroup = ''; statusText = '新一轮测试已开始，历史答题记录保留。'; }
       else if (action === 'concept') { event.stopPropagation(); onConceptJump?.(target.dataset.concept); return; }
       render();
       if (action === 'discussion') root.querySelector('[data-action="discussion"]')?.focus();
+      if (action === 'sheet-group') root.querySelector('[data-action="sheet-group"][aria-pressed="true"]')?.focus({ preventScroll: true });
     }
     function handleChange(event) {
       const input = event.target;
@@ -671,7 +731,7 @@
       cleanup() { destroyed = true; root.removeEventListener('click', handleClick); root.removeEventListener('change', handleChange); root.removeEventListener('input', handleInput); },
     };
   }
-  const api = { mount, mountInline, isScored, hasChoices, grade, recordAttempt, testSummary, submitTest, validateImport, openQuestion(id) { return activeController ? activeController.openQuestion(id) : false; } };
+  const api = { mount, mountInline, isScored, hasChoices, grade, recordAttempt, testSummary, submitTest, validateImport, groupTestQuestions, openQuestion(id) { return activeController ? activeController.openQuestion(id) : false; } };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (global) global.StudyQuiz = api;
 })(typeof window !== 'undefined' ? window : typeof globalThis !== 'undefined' ? globalThis : this);

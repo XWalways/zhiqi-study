@@ -10,6 +10,29 @@ const root = path.resolve(__dirname, '..');
 const dist = path.join(root, 'dist');
 const quiz = require('../src/quiz.js');
 
+test('chapter tests put every test question under its lesson topic in teaching order', () => {
+  const readChapter = file => JSON.parse(
+    fs.readFileSync(path.join(dist, file), 'utf8')
+      .match(/<script>window\.STUDY_CONTENT=(.*);<\/script>/)[1]
+  );
+  const { site } = readChapter('index.html');
+  for (const course of site.courses) {
+    for (const chapter of course.chapters.filter(chapter => chapter.ready)) {
+      const file = `${course.route}/${chapter.id}.html`;
+      const { lessons, questions } = readChapter(file);
+      const testQuestions = questions.filter(question => question.type !== 'discussion');
+      const expected = lessons.sections.map(({ id, title }) => ({
+        id,
+        title,
+        items: testQuestions.filter(question => question.conceptId === id),
+      })).filter(group => group.items.length);
+      const actual = quiz.groupTestQuestions(questions, lessons.sections);
+      assert.deepEqual(actual, expected, file);
+      assert.equal(actual.flatMap(group => group.items).length, testQuestions.length, file);
+    }
+  }
+});
+
 test('dist contains multi-discipline structure, PWA files, and zero duplicate offline HTML', () => {
   for (const required of [
     'index.html',

@@ -469,7 +469,7 @@
   });
  }
 
- function mountQuiz(){if(quizCleanup)quizCleanup();quizCleanup=window.StudyQuiz.mount($('#quiz'),{questions:C.questions,store,onConceptJump:jumpConcept});}
+ function mountQuiz(){if(quizCleanup)quizCleanup();quizCleanup=window.StudyQuiz.mount($('#quiz'),{questions:C.questions,sections:C.lessons.sections,store,onConceptJump:jumpConcept});}
 
  function applyLessonFilter(){
   if(!chapter)return;
@@ -501,22 +501,30 @@
  }
  function toggleFavorite(id){store.update(s=>{const i=s.favorites.indexOf(id);if(i===-1)s.favorites.push(id);else s.favorites.splice(i,1);});}
 
- function addOsDiagramControls(region, caption) {
+ function addDiagramControls(region, caption, mobileOverview) {
   const title = region.getAttribute('aria-label');
   const tools = el('div', 'os-figure-tools');
-  tools.append(el('span', 'os-figure-hint', '左右滑动查看完整图解。'));
-  const enlarge = button('放大图解', 'text-button', () => {
+  if (!mobileOverview) tools.append(el('span', 'os-figure-hint', '左右滑动查看完整图解。'));
+  const action = mobileOverview ? '查看完整图解' : '放大图解';
+  const enlarge = button(action, 'text-button', () => {
    const expanded = el('div', 'os-figure-expanded');
-   expanded.append(el('p', '', '可左右滑动查看图解细节。'), region.cloneNode(true));
+   const diagram = region.cloneNode(true);
+   if (mobileOverview) {
+    const svg = $('svg', diagram);
+    svg.removeAttribute('aria-labelledby');
+    svg.setAttribute('aria-label', title);
+    $('title', svg)?.removeAttribute('id');
+   }
+   expanded.append(el('p', '', '可左右滑动查看图解细节。'), diagram);
    if (caption) expanded.append(el('p', 'muted', caption));
    openModal(title, expanded);
   });
-  enlarge.setAttribute('aria-label', `放大图解：${title}`);
+  enlarge.setAttribute('aria-label', `${action}：${title}`);
   tools.append(enlarge);
-  region.after(tools);
+  (mobileOverview || region).after(tools);
  }
 
- document.addEventListener('study:os-wide-diagram', event => addOsDiagramControls(event.target));
+ document.addEventListener('study:os-wide-diagram', event => addDiagramControls(event.target));
 
  function renderLessons() {
   if (C.lessons.introduction) {
@@ -566,10 +574,13 @@
 
    const body = el('div', 'lesson-body');
    body.innerHTML = section.bodyHtml;
-   card.dataset.searchText += ' ' + $$('.organization-worked-example, .lesson-detail, .network-lesson-heading', body)
+   card.dataset.searchText += ' ' + $$('.organization-worked-example, .organization-detail, .lesson-detail, .network-lesson-heading, dfn', body)
     .map(heading => heading.textContent.toLowerCase()).join(' ');
-   for (const figure of $$('.lesson-figure[data-os-wide]', body)) {
-    addOsDiagramControls($('.scan-diagram', figure), $('figcaption', figure)?.textContent);
+   for (const figure of $$('[data-os-wide], [data-org-overview]', body)) {
+    const overview = $('.organization-overview-mobile', figure);
+    const caption = $('figcaption', figure);
+    const text = overview ? caption?.firstChild?.textContent.trim() : caption?.textContent;
+    addDiagramControls($('.scan-diagram', figure), text, overview);
    }
    $$('table', body).forEach(table => {
     const wrap = el('div', 'table-wrap');

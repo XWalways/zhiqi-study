@@ -225,8 +225,8 @@ function renderPage(relHtmlPath, pageType, payload, visuals = []) {
     'computer/security': '?v=security-26-14',
     'computer/network': '?v=network-9',
     'computer/database': '?v=database-5',
-    'computer/organization': '?v=organization-8',
-    'computer/os': '?v=os-4',
+    'computer/organization': '?v=organization-9',
+    'computer/os': '?v=os-8',
   };
   const chapterVersion = pageType === 'chapter' ? chapterVersions[payload.course.route] : '';
   const inlineTemplates = visuals
@@ -254,9 +254,9 @@ function renderPage(relHtmlPath, pageType, payload, visuals = []) {
     .replaceAll('<', '\\u003c')
     .replaceAll('\u2028', '\\u2028')
     .replaceAll('\u2029', '\\u2029');
-  // Give updated chapter HTML and its quiz runtime matching cache keys.
-  const template = chapterVersion
-    ? templateHtml.replace(/assets\/(styles\.css|quiz\.js|app\.js)"/g, `assets/$1${chapterVersion}"`)
+  // Version the shared chapter runtime even for courses without a visual bundle version.
+  const template = pageType === 'chapter'
+    ? templateHtml.replace(/assets\/(styles\.css|quiz\.js|app\.js)"/g, `assets/$1${chapterVersion || '?v=chapter'}-test-topics"`)
     : templateHtml;
   return template
     .replace('assets/styles.css"', 'assets/styles.css?v=network-8"')
