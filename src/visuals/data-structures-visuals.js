@@ -93,7 +93,7 @@
   }
 
   const traversalGraph = {
-    vertices: [['A', 70, 49], ['B', 213, 43], ['C', 213, 134], ['D', 347, 44], ['E', 431, 134]],
+    vertices: [['A', 72, 102], ['B', 200, 46], ['C', 200, 158], ['D', 328, 102], ['E', 432, 102]],
     edges: [['A', 'B'], ['A', 'C'], ['B', 'D'], ['C', 'D']],
   };
 
@@ -292,7 +292,7 @@
   }
 
   const shortestGraph = {
-    vertices: [['A', 65, 45], ['B', 205, 43], ['C', 340, 46], ['D', 408, 144], ['E', 105, 146]],
+    vertices: [['A', 66, 102], ['B', 206, 40], ['C', 206, 164], ['D', 352, 102], ['E', 444, 154]],
     edges: [['A', 'B', 1], ['B', 'C', 2], ['A', 'C', 6], ['C', 'D', 3], ['B', 'D', 8]],
     directed: true,
   };
@@ -364,37 +364,91 @@
       'aria-label': vertices.map(([name]) => name).join('、') + ' 的连接状态',
     });
     const point = new Map(vertices.map(([name, x, y]) => [name, [x, y]]));
+    const r = 20;
     for (const [u, v, weight] of edges) {
       const [x1, y1] = point.get(u);
       const [x2, y2] = point.get(v);
-      const length = Math.hypot(x2 - x1, y2 - y1);
+      const length = Math.hypot(x2 - x1, y2 - y1) || 1;
       const dx = (x2 - x1) / length;
       const dy = (y2 - y1) / length;
-      const tipX = x2 - dx * 22;
-      const tipY = y2 - dy * 22;
-      const line = directed
-        ? `M${x1} ${y1}L${tipX} ${tipY}m${-8 * dx + 4 * dy} ${-8 * dy - 4 * dx}L${tipX} ${tipY}l${-8 * dx - 4 * dy} ${-8 * dy + 4 * dx}`
-        : `M${x1} ${y1}L${x2} ${y2}`;
-      frame.append(svg('path', {d: line, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2}));
+      const startX = x1 + dx * r;
+      const startY = y1 + dy * r;
+      const tipX = x2 - dx * (directed ? r + 2 : r);
+      const tipY = y2 - dy * (directed ? r + 2 : r);
+      const active = step.current === u || step.current === v;
+      const stroke = active ? 'var(--accent)' : 'var(--control-line)';
+      frame.append(svg('line', {
+        x1: startX.toFixed(1),
+        y1: startY.toFixed(1),
+        x2: tipX.toFixed(1),
+        y2: tipY.toFixed(1),
+        stroke,
+        'stroke-width': active ? 2.4 : 1.8,
+        'stroke-linecap': 'round',
+      }));
+      if (directed) {
+        const bx = tipX - 9 * dx;
+        const by = tipY - 9 * dy;
+        const p1 = `${(bx + 4.2 * dy).toFixed(1)},${(by - 4.2 * dx).toFixed(1)}`;
+        const p2 = `${tipX.toFixed(1)},${tipY.toFixed(1)}`;
+        const p3 = `${(bx - 4.2 * dy).toFixed(1)},${(by + 4.2 * dx).toFixed(1)}`;
+        frame.append(svg('polygon', { points: `${p1} ${p2} ${p3}`, fill: stroke }));
+      }
       if (weight !== undefined) {
+        const mx = (x1 + x2) / 2;
+        const my = (y1 + y2) / 2;
+        const nx = -dy;
+        const ny = dx;
+        // Push weight label gently away from the center of the graph so it never crowds chords
+        const side = (mx - 206) * nx + (my - 102) * ny >= 0 ? 1 : -1;
+        const wx = mx + nx * 16 * side;
+        const wy = my + ny * 16 * side;
+        frame.append(svg('rect', {
+          x: (wx - 11).toFixed(1),
+          y: (wy - 10).toFixed(1),
+          width: 22,
+          height: 20,
+          rx: 6,
+          fill: 'var(--surface)',
+          stroke: 'var(--line)',
+          'stroke-width': 1,
+        }));
         frame.append(svg('text', {
-          x: (x1 + x2) / 2 - dy * 14,
-          y: (y1 + y2) / 2 + dx * 14,
-          fill: 'var(--heading)',
+          x: wx.toFixed(1),
+          y: (wy + 4.5).toFixed(1),
+          fill: active ? 'var(--accent)' : 'var(--heading)',
           'text-anchor': 'middle',
+          'font-size': 13,
+          'font-weight': 650,
         }, weight));
       }
     }
     for (const [name, x, y] of vertices) {
       const current = step.current === name;
       const visited = step.visited?.includes(name);
+      if (current) {
+        frame.append(svg('circle', {
+          cx: x, cy: y, r: r + 5,
+          fill: 'none',
+          stroke: 'var(--accent-line)',
+          'stroke-width': 2,
+          opacity: 0.75,
+        }));
+      }
       frame.append(svg('circle', {
-        cx: x, cy: y, r: 20,
-        fill: current ? 'var(--accent-soft)' : 'var(--surface)',
-        stroke: 'var(--accent)', 'stroke-width': current ? 3 : visited ? 2 : 1,
-        'stroke-dasharray': visited && !current ? '4 3' : 'none',
+        cx: x, cy: y, r,
+        fill: current ? 'var(--accent-soft)' : visited ? 'var(--surface-subtle)' : 'var(--surface)',
+        stroke: current || visited ? 'var(--accent)' : 'var(--control-line)',
+        'stroke-width': current ? 2.6 : visited ? 1.8 : 1.4,
+        'stroke-dasharray': visited && !current ? '4 2.5' : 'none',
       }));
-      frame.append(svg('text', {x, y: y + 5, 'text-anchor': 'middle', fill: 'var(--heading)'}, name));
+      frame.append(svg('text', {
+        x,
+        y: y + 5.5,
+        'text-anchor': 'middle',
+        fill: current ? 'var(--accent)' : 'var(--heading)',
+        'font-weight': current ? 700 : 620,
+      }, name));
     }
     return frame;
   }
@@ -407,7 +461,22 @@
       const row = html('tr');
       const head = html('th', label);
       head.scope = 'row';
-      row.append(head, ...values.map(value => html('td', value)));
+      row.append(head, ...values.map(value => {
+        const text = String(value);
+        const cell = html('td', text);
+        if (
+          text.includes('→') ||
+          text.includes('front') ||
+          text.includes('rear') ||
+          text === '枢轴' ||
+          (label === '已确定' && text === '是')
+        ) {
+          cell.className = 'ds-highlight';
+        } else if (text === '本轮区间') {
+          cell.className = 'ds-range-cell';
+        }
+        return cell;
+      }));
       body.append(row);
     }
     table.append(body);
@@ -417,8 +486,16 @@
   function mount(container, demo) {
     const panel = html('section');
     panel.className = 'micro-visual ds-visual';
+    const header = html('div');
+    header.className = 'inline-visual-header';
+    const badge = html('span', '交互演示');
+    badge.className = 'inline-visual-badge';
     const heading = html('h4', demo.title);
-    panel.append(heading);
+    header.append(badge, heading);
+    panel.append(header);
+
+    const toolbar = html('div');
+    toolbar.className = 'ds-demo-toolbar';
 
     let selector;
     if (demo.choices) {
@@ -430,7 +507,7 @@
         selector.append(option);
       }
       label.append(selector);
-      panel.append(label);
+      toolbar.append(label);
     }
 
     const navigation = html('div');
@@ -443,8 +520,16 @@
       button.className = 'button button-secondary';
       navigation.append(button);
     }
+    toolbar.append(navigation);
+
     const status = html('p');
+    status.className = 'ds-demo-status';
     status.setAttribute('role', 'status');
+    const stepBadge = html('span');
+    stepBadge.className = 'ds-step-badge';
+    const stepText = html('span');
+    status.append(stepBadge, stepText);
+
     const picture = html('div');
     picture.className = 'scan-diagram ds-demo-picture';
     picture.tabIndex = 0;
@@ -452,13 +537,14 @@
     picture.setAttribute('aria-label', demo.title);
     const hint = html('p', '左右滑动查看完整图表。');
     hint.className = 'diagram-scroll-hint';
-    panel.append(navigation, status, picture, hint);
+    panel.append(toolbar, status, picture, hint);
     container.append(panel);
 
     let steps, index;
     function render() {
       const step = steps[index];
-      status.textContent = `第 ${index + 1} / ${steps.length} 步。 ${step.text}`;
+      stepBadge.textContent = `第 ${index + 1} / ${steps.length} 步`;
+      stepText.textContent = step.text;
       back.disabled = index === 0;
       next.disabled = index === steps.length - 1;
       picture.replaceChildren();

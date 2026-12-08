@@ -495,8 +495,18 @@
         Object.entries(q.optionExplanations).forEach(([key, text]) => reasons.append(el('li', '', `${key}　${text}`))); feedback.append(reasons);
       }
       renderBasis(feedback, q);
-      const links = el('div', 'quiz-actions'); const jump = button('回看对应知识点', 'concept'); jump.dataset.concept = q.lessonAnchor || q.conceptId;
-      links.append(jump); feedback.append(links); card.append(feedback);
+      const links = el('div', 'quiz-actions');
+      if (q.lessonHref) {
+        const jump = el('a', 'button button-secondary', '回看对应知识点');
+        jump.href = q.lessonHref;
+        links.append(jump);
+      } else {
+        const jump = button('回看对应知识点', 'concept');
+        jump.dataset.concept = q.lessonAnchor || q.conceptId;
+        links.append(jump);
+      }
+      feedback.append(links);
+      card.append(feedback);
     }
     function handleClick(event) {
       const target = event.target.closest('button[data-action]');

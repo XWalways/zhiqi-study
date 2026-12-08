@@ -403,80 +403,6 @@
     "number": 15
   },
   {
-    "id": "ds-classic-merge-two-sorted-lists",
-    "conceptId": "ds-linked-list",
-    "group": "经典算法题",
-    "type": "case",
-    "catalogTitle": "合并两个有序链表",
-    "difficulty": "简单",
-    "stem": "将两个非降序单链表 1 → 3 → 5 和 1 → 2 → 4 合并，复用原来的节点，返回结果链表的头指针。",
-    "prompts": [
-      "手推前四次接上的节点。",
-      "解释为何有一个链表被取空后可以接上另一个链表的整段余项。"
-    ],
-    "explanationSupplement": "用一个哨兵节点消除“第一次接节点”这个特例。每条链表中最小的未处理项都在头部，取两个头里更小的接到尾巴，有序性就会一直保持。遇到相等值时示例优先接第一条链。任一条先空，另一条剩余段本来就有序，且其表头不小于最后一个已接元素。两条都空时返回空头。\n时间 O(m+n)，除哨兵和几个指针外额外空间 O(1)。",
-    "source": {
-      "basis": "LeetCode 21 · 热题 100",
-      "basisUrl": "https://leetcode.cn/problems/merge-two-sorted-lists/",
-      "alternate": [
-        {
-          "label": "牛客 TOP101 · BM4 合并两个排序的链表",
-          "url": "https://www.nowcoder.com/practice/d8b6b4358f774294a89de2a6ac4d9337"
-        }
-      ]
-    },
-    "number": 16
-  },
-  {
-    "id": "ds-classic-remove-nth-node-from-end-of-list",
-    "conceptId": "ds-linked-list",
-    "group": "经典算法题",
-    "type": "case",
-    "catalogTitle": "删除链表的倒数第 N 个节点",
-    "difficulty": "中等",
-    "stem": "链表为 1 → 2 → 3 → 4 → 5，删除倒数第 2 个节点。假设 1 ≤ n ≤ 表长，要求用一次向后移动的双指针定位，返回新表头。",
-    "prompts": [
-      "让快指针先走多少步？",
-      "尝试删除首节点，说明哨兵的作用。"
-    ],
-    "explanationSupplement": "快慢指针都从哨兵出发。快指针先走 n 步，两者保持 n 条边的间隔。一起走到快指针落在表尾时，慢指针离末尾还有 n 条边，因此下一节点就是倒数第 n 个。跳过它的链接即可。n 等于表长时慢指针留在哨兵，删首节点也用同一行。\n时间 O(L)，额外空间 O(1)。",
-    "source": {
-      "basis": "LeetCode 19 · 热题 100",
-      "basisUrl": "https://leetcode.cn/problems/remove-nth-node-from-end-of-list/"
-    },
-    "solutionTable": {
-      "caption": "从哨兵数边",
-      "headers": [
-        "阶段",
-        "slow",
-        "fast"
-      ],
-      "rows": [
-        [
-          "出发",
-          "哨兵",
-          "哨兵"
-        ],
-        [
-          "快指针先走 2 步",
-          "哨兵",
-          "2"
-        ],
-        [
-          "同步再走 3 步",
-          "3",
-          "5"
-        ],
-        [
-          "修改 slow.next",
-          "3 指向 5",
-          "5"
-        ]
-      ]
-    },
-    "number": 17
-  },
-  {
     "id": "ds-topic-linked-list-2",
     "conceptId": "ds-linked-list",
     "group": "经典练习",
@@ -504,7 +430,7 @@
         }
       ]
     },
-    "number": 18
+    "number": 16
   },
   {
     "id": "ds-topic-linked-list-8",
@@ -533,7 +459,7 @@
         }
       ]
     },
-    "number": 19
+    "number": 17
   },
   {
     "id": "ds-topic-linked-list-11",
@@ -562,7 +488,7 @@
         }
       ]
     },
-    "number": 20
+    "number": 18
   },
   {
     "id": "ds-topic-linked-list-14",
@@ -591,7 +517,7 @@
         }
       ]
     },
-    "number": 21
+    "number": 19
   },
   {
     "id": "ds-topic-linked-list-16",
@@ -620,7 +546,7 @@
         }
       ]
     },
-    "number": 22
+    "number": 20
   },
   {
     "id": "ds-topic-linked-list-17",
@@ -649,7 +575,7 @@
         }
       ]
     },
-    "number": 23
+    "number": 21
   },
   {
     "id": "ds-topic-linked-list-20",
@@ -678,7 +604,7 @@
         }
       ]
     },
-    "number": 24
+    "number": 22
   },
   {
     "id": "ds-topic-linked-list-21",
@@ -707,7 +633,7 @@
         }
       ]
     },
-    "number": 25
+    "number": 23
   },
   {
     "id": "ds-topic-linked-list-25",
@@ -736,7 +662,7 @@
         }
       ]
     },
-    "number": 26
+    "number": 24
   },
   {
     "id": "ds-topic-linked-list-28",
@@ -765,7 +691,7 @@
         }
       ]
     },
-    "number": 27
+    "number": 25
   },
   {
     "id": "ds-topic-linked-list-30",
@@ -794,7 +720,7 @@
         }
       ]
     },
-    "number": 28
+    "number": 26
   },
   {
     "id": "ds-year-2024-1",
@@ -823,7 +749,7 @@
         }
       ]
     },
-    "number": 29
+    "number": 27
   },
   {
     "id": "ds-year-2026-2",
@@ -852,7 +778,7 @@
         }
       ]
     },
-    "number": 30
+    "number": 28
   },
   {
     "id": "ds-topic-linked-list-1",
@@ -882,7 +808,7 @@
         }
       ]
     },
-    "number": 31
+    "number": 29
   },
   {
     "id": "ds-topic-linked-list-4",
@@ -912,7 +838,7 @@
         }
       ]
     },
-    "number": 32
+    "number": 30
   },
   {
     "id": "ds-topic-linked-list-5",
@@ -942,7 +868,7 @@
         }
       ]
     },
-    "number": 33
+    "number": 31
   },
   {
     "id": "ds-topic-linked-list-6",
@@ -972,7 +898,7 @@
         }
       ]
     },
-    "number": 34
+    "number": 32
   },
   {
     "id": "ds-topic-linked-list-7",
@@ -1002,7 +928,7 @@
         }
       ]
     },
-    "number": 35
+    "number": 33
   },
   {
     "id": "ds-topic-linked-list-9",
@@ -1032,7 +958,7 @@
         }
       ]
     },
-    "number": 36
+    "number": 34
   },
   {
     "id": "ds-topic-linked-list-13",
@@ -1061,7 +987,7 @@
         }
       ]
     },
-    "number": 37
+    "number": 35
   },
   {
     "id": "ds-topic-linked-list-18",
@@ -1090,7 +1016,7 @@
         }
       ]
     },
-    "number": 38
+    "number": 36
   },
   {
     "id": "ds-topic-linked-list-22",
@@ -1120,7 +1046,7 @@
         }
       ]
     },
-    "number": 39
+    "number": 37
   },
   {
     "id": "ds-topic-linked-list-23",
@@ -1149,7 +1075,7 @@
         }
       ]
     },
-    "number": 40
+    "number": 38
   },
   {
     "id": "ds-topic-linked-list-29",
@@ -1178,7 +1104,7 @@
         }
       ]
     },
-    "number": 41
+    "number": 39
   },
   {
     "id": "ds-topic-linked-list-31",
@@ -1211,7 +1137,7 @@
         }
       ]
     },
-    "number": 42
+    "number": 40
   },
   {
     "id": "ds-year-2016-1",
@@ -1244,7 +1170,7 @@
         }
       ]
     },
-    "number": 43
+    "number": 41
   },
   {
     "id": "ds-year-2016-2",
@@ -1273,7 +1199,7 @@
         }
       ]
     },
-    "number": 44
+    "number": 42
   },
   {
     "id": "ds-year-2021-1",
@@ -1306,7 +1232,7 @@
         }
       ]
     },
-    "number": 45
+    "number": 43
   },
   {
     "id": "ds-year-2023-2",
@@ -1339,7 +1265,7 @@
         }
       ]
     },
-    "number": 46
+    "number": 44
   },
   {
     "id": "ds-year-2009-42",
@@ -1364,7 +1290,7 @@
         }
       ]
     },
-    "number": 47
+    "number": 45
   },
   {
     "id": "ds-year-2015-41",
@@ -1394,7 +1320,7 @@
         }
       ]
     },
-    "number": 48
+    "number": 46
   },
   {
     "id": "ds-year-2019-41",
@@ -1415,7 +1341,7 @@
         }
       ]
     },
-    "number": 49
+    "number": 47
   },
   {
     "id": "ds-entry-list-variants",
@@ -1433,7 +1359,7 @@
       "B"
     ],
     "explanationSupplement": "共享后缀必须是同一个结点对象。两个人可以分别新建一个值为 15、next 为空的结点，它们的数据域相同但地址不同。",
-    "number": 50
+    "number": 48
   },
   {
     "id": "ds-topic-linked-list-10",
@@ -1462,7 +1388,7 @@
         }
       ]
     },
-    "number": 51
+    "number": 49
   },
   {
     "id": "ds-topic-linked-list-12",
@@ -1491,7 +1417,7 @@
         }
       ]
     },
-    "number": 52
+    "number": 50
   },
   {
     "id": "ds-topic-linked-list-24",
@@ -1520,7 +1446,7 @@
         }
       ]
     },
-    "number": 53
+    "number": 51
   },
   {
     "id": "ds-topic-linked-list-26",
@@ -1549,7 +1475,7 @@
         }
       ]
     },
-    "number": 54
+    "number": 52
   },
   {
     "id": "ds-topic-linked-list-3",
@@ -1579,7 +1505,7 @@
         }
       ]
     },
-    "number": 55
+    "number": 53
   },
   {
     "id": "ds-topic-linked-list-15",
@@ -1608,7 +1534,7 @@
         }
       ]
     },
-    "number": 56
+    "number": 54
   },
   {
     "id": "ds-topic-linked-list-19",
@@ -1637,7 +1563,7 @@
         }
       ]
     },
-    "number": 57
+    "number": 55
   },
   {
     "id": "ds-topic-linked-list-27",
@@ -1667,7 +1593,7 @@
         }
       ]
     },
-    "number": 58
+    "number": 56
   },
   {
     "id": "ds-year-2012-42",
@@ -1691,7 +1617,7 @@
         }
       ]
     },
-    "number": 59
+    "number": 57
   },
   {
     "id": "ds-sim-8-42",
@@ -1716,6 +1642,6 @@
         }
       ]
     },
-    "number": 60
+    "number": 58
   }
 ]

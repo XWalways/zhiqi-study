@@ -229,7 +229,7 @@ function renderPage(relHtmlPath, pageType, payload, visuals = []) {
     'computer/database': '?v=database-5',
     'computer/organization': '?v=organization-10',
     'computer/os': '?v=os-9',
-    'computer/data-structures': '?v=data-structures-2',
+    'computer/data-structures': '?v=data-structures-3',
   };
   const chapterVersion = pageType === 'chapter' ? chapterVersions[payload.course.route] : '';
   const inlineTemplates = visuals
@@ -262,11 +262,11 @@ function renderPage(relHtmlPath, pageType, payload, visuals = []) {
     .replaceAll('\u2029', '\\u2029');
   // Version the shared chapter runtime even for courses without a visual bundle version.
   const template = pageType === 'chapter'
-    ? templateHtml.replace(/assets\/(styles\.css|quiz\.js|app\.js)"/g, `assets/$1${chapterVersion || '?v=chapter'}-test-topics"`)
+    ? templateHtml.replace(/assets\/(styles\.css|quiz\.js|app\.js)"/g, `assets/$1${chapterVersion || '?v=chapter'}-chapter-layout"`)
     : templateHtml;
   return template
-    .replace('assets/styles.css"', 'assets/styles.css?v=site-9"')
-    .replace('assets/app.js"', 'assets/app.js?v=site-9"')
+    .replace('assets/styles.css"', 'assets/styles.css?v=site-10"')
+    .replace('assets/app.js"', 'assets/app.js?v=site-10"')
     .replaceAll('<!--ROOT-->', rootPrefix)
     .replaceAll('<!--REPO_URL-->', siteConfig.repoUrl)
     .replace('</head>', () => `${questionImages.map(asset => `<link rel="preload" as="image" href="${rootPrefix}${asset}">`).join('')}</head>`)
@@ -310,7 +310,10 @@ for (const domain of siteConfig.domains) {
 let builtChapters = 0;
 let totalVisuals = 0;
 for (const course of courses) {
-  const classicProblems = course.route === 'computer/data-structures' ? [] : undefined;
+  const classicGroups = [];
+  const classicQuestions = course.classicChapter
+    ? readJson(`courses/${course.route}/chapters/${course.classicChapter}-questions.json`)
+    : [];
   for (const ch of course.chapters) {
     if (!ch.ready) continue;
     const { visuals: lessonVisuals, ...lessons } = readJson(`courses/${course.route}/chapters/${ch.id}-lessons.json`);
@@ -320,15 +323,35 @@ for (const course of courses) {
         bodyHtml: section.bodyHtml + renderNetworkLabs(networkLabs[section.id]),
       }));
     }
-    const questions = publishQuestions(readJson(`courses/${course.route}/chapters/${ch.id}-questions.json`));
-    if (classicProblems) {
-      const file = `courses/${course.route}/examples/${ch.id}.md`;
-      attachExamples(lessons, questions, readExamples(read(file), file), escapeHtml);
+    const isClassicChapter = ch.id === course.classicChapter;
+    const questions = publishQuestions(isClassicChapter ? classicQuestions : readJson(`courses/${course.route}/chapters/${ch.id}-questions.json`));
+    let movedProblems;
+    if (isClassicChapter) {
+      const topics = new Map();
+      for (const group of classicGroups) {
+        for (const { conceptId, topic } of group.problems) {
+          topics.set(conceptId, { id: conceptId, title: topic, chapterId: group.id });
+        }
+      }
+      lessons.sections = [...topics.values()];
+      for (const question of questions) {
+        const topic = topics.get(question.conceptId);
+        if (!topic) throw new Error(`Missing source lesson for classic problem ${question.id}`);
+        question.lessonHref = `${topic.chapterId}.html#${question.lessonAnchor || topic.id}`;
+      }
+    } else if (course.classicChapter) {
       const topics = new Map(lessons.sections.map(({ id, title }) => [id, title]));
-      const problems = questions.filter(question => question.catalogTitle).map(({ id, catalogTitle, conceptId, difficulty }) => ({
-        id, title: catalogTitle, topic: topics.get(conceptId), difficulty,
-      }));
-      if (problems.length) classicProblems.push({ id: ch.id, title: ch.title, problems });
+      const problems = classicQuestions.filter(({ conceptId }) => topics.has(conceptId))
+        .map(({ id, catalogTitle, conceptId, difficulty }) => ({ id, title: catalogTitle, conceptId, topic: topics.get(conceptId), difficulty }));
+      if (problems.length) {
+        classicGroups.push({ id: ch.id, title: ch.title, questionCount: questions.length, problems });
+        movedProblems = problems.map(({ id, conceptId }) => ({ id, conceptId }));
+      }
+    }
+    if (course.route === 'computer/data-structures') {
+      const file = `courses/${course.route}/examples/${ch.id}.md`;
+      const examples = fs.existsSync(path.join(root, file)) ? readExamples(read(file), file) : new Map();
+      attachExamples(lessons, questions, examples, escapeHtml);
     }
     for (const { figure } of questions) {
       if (!figure) continue;
@@ -343,13 +366,16 @@ for (const course of courses) {
     totalVisuals += visuals.length;
     const rel = `${course.route}/${ch.id}.html`;
     const chapterData = { ...ch, visuals };
-    writeOut(rel, renderPage(rel, 'chapter', { site: siteData, course, chapter: chapterData, lessons, questions }, visuals));
+    writeOut(rel, renderPage(rel, 'chapter', {
+      site: siteData, course, chapter: chapterData, lessons, questions, movedProblems,
+      classicProblems: isClassicChapter ? classicGroups : undefined,
+    }, visuals));
     builtChapters++;
     if (ch.legacyId) {
       writeOut(`${ch.legacyId}.html`, redirectPage(`${course.route}/${ch.id}.html`));
     }
   }
-  writeOut(`${course.route}/index.html`, renderPage(`${course.route}/index.html`, 'course', { site: siteData, course, classicProblems }));
+  writeOut(`${course.route}/index.html`, renderPage(`${course.route}/index.html`, 'course', { site: siteData, course }));
 }
 
 console.log(`Built ${courses.length} courses, ${builtChapters} chapters, ${totalVisuals} visuals into dist/.`);

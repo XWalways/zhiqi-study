@@ -15,13 +15,25 @@ export function readExamples(markdown, file) {
 
 export function attachExamples(lessons, questions, examples, escapeHtml) {
   for (const section of lessons.sections) {
-    if (!examples.has(section.id)) continue;
-    const example = examples.get(section.id);
-    section.bodyHtml += `<section class="ds-code-example" aria-label="双语言代码演示"><h4>代码演示</h4>
-<details open><summary>Python</summary><pre><code class="language-python">${escapeHtml(example.python)}</code></pre></details>
+    const lessonExamples = section.codeExamples || (examples.has(section.id) ? [{ id: section.id }] : []);
+    for (const { id, title, time, space } of lessonExamples) {
+      const example = examples.get(id);
+      if (!example) throw new Error(`Missing Python and C++ for ${id}`);
+      const heading = title
+        ? `<h4 id="${escapeHtml(id)}" class="lesson-detail">${escapeHtml(title)}</h4>`
+        : '<h4>代码演示</h4>';
+      const complexity = time && space
+        ? `<p><strong>时间复杂度</strong>。 ${escapeHtml(time)}</p>
+<p><strong>辅助空间</strong>。 ${escapeHtml(space)}</p>`
+        : '';
+      section.bodyHtml += `<section class="ds-code-example" aria-label="${escapeHtml(title || '双语言代码演示')}">${heading}
+${complexity}
+<details${title ? '' : ' open'}><summary>Python</summary><pre><code class="language-python">${escapeHtml(example.python)}</code></pre></details>
 <details><summary>C++</summary><pre><code class="language-cpp">${escapeHtml(example.cpp)}</code></pre></details>
 <h5>运行结果</h5><pre>${escapeHtml(example.output)}</pre></section>`;
-    examples.delete(section.id);
+      examples.delete(id);
+    }
+    delete section.codeExamples;
   }
   for (const question of questions) {
     if (question.type !== 'case') continue;

@@ -6,8 +6,8 @@ self.addEventListener('install', event => {
     caches.open(CACHE_NAME).then(cache => cache.addAll([
       './',
       './index.html',
-      './assets/styles.css?v=site-9',
-      './assets/app.js?v=site-9',
+      './assets/styles.css?v=site-10',
+      './assets/app.js?v=site-10',
       './assets/quiz.js',
       './manifest.webmanifest',
     ]).catch(() => {}))

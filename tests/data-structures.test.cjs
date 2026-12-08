@@ -17,29 +17,36 @@ const payload = html => JSON.parse(html.match(/<script>window\.STUDY_CONTENT=(.*
 const route = course.route;
 const chapters = () => course.chapters.map(({ id }) => payload(read(`${route}/${id}.html`)));
 
-test('data structures is registered with nine built chapters, anchored outlines and local diagrams', () => {
+test('data structures is registered with ten built chapters, anchored outlines and local diagrams', () => {
   assert.ok(payload(read('index.html')).site.courses.some(entry => entry.route === route));
   assert.ok(payload(read('computer/index.html')).domain.courses.includes(route));
   assert.deepEqual(payload(read(`${route}/index.html`)).course.chapters.map(entry => entry.title), [
     '绪论与算法基础', '线性表', '栈、队列与数组', '字符串', '树与二叉树', '图', '查找', '排序',
-    '动态规划、贪心与回溯',
+    '动态规划、贪心与回溯', '经典算法题',
   ]);
 
   const ids = new Set();
   const demos = [];
   let bilingualLessons = 0;
   for (const { chapter, lessons, questions } of chapters()) {
+    if (chapter.id === course.classicChapter) continue;
     assert.match(lessons.introduction, /<p>.+<\/p>/);
     assert.deepEqual(lessons.mindmap.map(branch => branch.target), lessons.sections.map(section => section.id));
     for (const [index, section] of lessons.sections.entries()) {
       assert.ok(section.summary && section.keyTakeaway && section.example && section.pitfall, section.id);
       assert.match(section.bodyHtml, /<figure class="lesson-figure ds-figure"[^>]+>/);
       assert.doesNotMatch(section.bodyHtml, /<(?:img|script|iframe|image)\b/i);
+      assert.doesNotMatch(section.bodyHtml, /ds-reference-panels|补充图解/);
+      assert.doesNotMatch(section.bodyHtml, /viewBox="0 0 20 20"|viewBox="0 0 667 (?:6600|7200)"/);
+      assert.doesNotMatch(section.bodyHtml, /(?:fill|stroke)="(?:wheat|lightgrey|light-dark\()/);
       if (section.bodyHtml.includes('class="ds-code-example"')) {
-        bilingualLessons++;
-        assert.equal((section.bodyHtml.match(/class="language-python"/g) || []).length, 1, section.id);
-        assert.equal((section.bodyHtml.match(/class="language-cpp"/g) || []).length, 1, section.id);
-        assert.match(section.bodyHtml, /<h5>运行结果<\/h5>/);
+        const examples = [...section.bodyHtml.matchAll(/<section class="ds-code-example"[^>]*>([\s\S]*?)<\/section>/g)];
+        bilingualLessons += examples.length;
+        for (const [, example] of examples) {
+          assert.equal((example.match(/class="language-python"/g) || []).length, 1, section.id);
+          assert.equal((example.match(/class="language-cpp"/g) || []).length, 1, section.id);
+          assert.match(example, /<h5>运行结果<\/h5>/);
+        }
       }
       const anchors = new Set();
       for (const [, id] of section.bodyHtml.matchAll(/\sid="([^"]+)"/g)) {
@@ -53,26 +60,47 @@ test('data structures is registered with nine built chapters, anchored outlines 
         assert.ok(branch.children.every(leaf => anchors.has(leaf.lessonAnchor) && leaf.label.length >= 8));
       }
       const firstQuestion = questions.find(item => item.conceptId === section.id);
-      if (chapter.id === '09') assert.ok(firstQuestion?.catalogTitle, section.id);
+      if (chapter.id === '09') assert.equal(firstQuestion, undefined, section.id);
       else assert.equal(firstQuestion?.id, `ds-entry-${section.id.slice(3)}`);
     }
     for (const { sectionId, type } of chapter.visuals) {
       demos.push(type);
       assert.ok(lessons.sections.find(section => section.id === sectionId)?.bodyHtml.includes(`data-lesson-visual="${type}"`));
-      assert.match(read(`${route}/${chapter.id}.html`), /assets\/visuals\/data-structures-visuals\.js\?v=data-structures-2/);
+      assert.match(read(`${route}/${chapter.id}.html`), /assets\/visuals\/data-structures-visuals\.js\?v=data-structures-3/);
     }
   }
   assert.equal(demos.length, 7);
-  assert.equal(bilingualLessons, 8);
+  assert.equal(bilingualLessons, 25);
 
   assert.equal(lessonsReview.pages.length, 31);
   assert.ok(lessonsReview.pages.reduce((count, page) => count + page.headingTargets.length, 0) >= 250);
-  assert.ok(lessonsReview.pages.reduce((count, page) => count + page.figures.length, 0) >= 225);
+  assert.ok(lessonsReview.pages.reduce((count, page) => count + page.figures.length, 0) >= 188);
   for (const page of lessonsReview.pages) {
     for (const target of page.headingTargets) assert.ok(ids.has(target.lessonAnchor), target.heading);
     for (const target of page.figures) assert.ok(ids.has(target.figureId), target.context);
   }
   assert.ok(!fs.existsSync(path.join(dist, route, 'lesson-coverage.json')));
+});
+
+test('sorting complexity table links all complete, annotated bilingual implementations', () => {
+  const { lessons } = payload(read(`${route}/08.html`));
+  const body = lessons.sections.map(section => section.bodyHtml).join('\n');
+  const table = body.match(/<table class="ds-diagram-table ds-sort-complexity-table">([\s\S]*?)<\/table>/)[1];
+  for (const column of ['最好时间', '平均或期望时间', '最坏时间', '辅助空间', '稳定性']) assert.ok(table.includes(column));
+  const anchors = [...table.matchAll(/href="#(ds-sort-[a-z-]+)"/g)].map(([, id]) => id);
+  assert.equal(anchors.length, 18);
+  assert.equal(new Set(anchors).size, 18);
+  for (const id of anchors) {
+    const example = body.match(new RegExp(`<h4 id="${id}"[^>]*>[\\s\\S]*?(?=</section>)`))?.[0];
+    assert.ok(example, id);
+    assert.match(example, /时间复杂度.+\n<.*辅助空间/);
+    assert.match(example, /<h5>运行结果<\/h5><pre>[^<]+<\/pre>/);
+    for (const [language, marker] of [['python', '#'], ['cpp', '//']]) {
+      const program = example.match(new RegExp(`<code class="language-${language}">([\\s\\S]*?)</code>`))?.[1];
+      assert.ok(program, id);
+      assert.ok(program.split('\n').filter(line => line.trim()).every(line => line.includes(marker)), `${id} ${language}`);
+    }
+  }
 });
 
 test('all annual, classic and simulated source questions are reconciled against the built bank', () => {
@@ -127,23 +155,34 @@ test('all annual, classic and simulated source questions are reconciled against 
   assert.equal([...references].filter(ref => ref.startsWith('year-')).length, 235);
   assert.equal([...references].filter(ref => ref.startsWith('topic-')).length, 299);
   assert.equal([...references].filter(ref => ref.startsWith('sim-')).length, 104);
+  assert.equal(questions.size, 708);
   assert.equal(bilingualCases, 86);
   assert.ok(!fs.existsSync(path.join(dist, route, 'question-coverage.json')));
 });
 
-test('classic catalogue links each bilingual problem to its topic and published source', () => {
-  const catalog = payload(read(`${route}/index.html`)).classicProblems;
+test('chapter ten alone publishes the classic problems with links back to their original lessons', () => {
+  const allChapters = chapters();
+  const classic = allChapters.find(({ chapter }) => chapter.id === '10');
+  const { classicProblems: catalog, questions: published, lessons: topics } = classic;
+  const byId = new Map(published.map(question => [question.id, question]));
+  const earlier = allChapters.filter(data => data !== classic);
   const sourceUrls = new Set();
   const diagramIds = new Set();
-  let problemCount = 0;
-  for (const { chapter, lessons, questions } of chapters()) {
+  assert.equal(payload(read(`${route}/index.html`)).classicProblems, undefined);
+  assert.equal(catalog.length, 9);
+  assert.deepEqual(catalog.flatMap(group => group.problems.map(problem => problem.id)), [...byId.keys()]);
+  for (const { chapter, lessons, questions, movedProblems, classicProblems } of earlier) {
+    assert.ok(questions.every(item => !item.catalogTitle));
+    assert.equal(classicProblems, undefined);
     const problems = catalog.find(entry => entry.id === chapter.id).problems;
-    const published = questions.filter(item => item.group === '经典算法题');
-    assert.deepEqual(problems.map(problem => problem.id), published.map(item => item.id));
-    for (const [index, problem] of problems.entries()) {
-      const question = published[index];
+    assert.deepEqual(movedProblems, problems.map(({ id, conceptId }) => ({ id, conceptId })));
+    for (const problem of problems) {
+      const question = byId.get(problem.id);
+      assert.equal(question.group, '经典算法题');
       assert.equal(problem.title, question.catalogTitle);
       assert.equal(problem.topic, lessons.sections.find(topic => topic.id === question.conceptId).title);
+      assert.equal(problem.topic, topics.sections.find(topic => topic.id === question.conceptId).title);
+      assert.equal(question.lessonHref, `${chapter.id}.html#${question.lessonAnchor || question.conceptId}`);
       assert.match(problem.difficulty, /^(简单|中等|困难)$/);
       assert.equal(question.type, 'case');
       assert.ok(question.prompts.length >= 2, problem.id);
@@ -160,10 +199,9 @@ test('classic catalogue links each bilingual problem to its topic and published 
       if (problem.id === 'ds-classic-number-of-islands') {
         assert.match(question.solutionExamples.output, /^DFS: 4\nBFS: 4$/);
       }
-      problemCount++;
     }
   }
-  assert.equal(problemCount, 30);
+  assert.equal(published.length, 30);
   assert.equal(sourceUrls.size, 30);
   assert.equal([...sourceUrls].filter(url => url.includes('nowcoder')).length, 2);
   for (const id of ['number-of-islands', 'rotting-oranges', '0-1-knapsack', 'complete-knapsack', 'edit-distance']) {

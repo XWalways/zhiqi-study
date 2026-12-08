@@ -1179,114 +1179,6 @@
     "number": 41
   },
   {
-    "id": "ds-classic-number-of-islands",
-    "conceptId": "ds-graph-traverse",
-    "group": "经典算法题",
-    "type": "case",
-    "catalogTitle": "岛屿数量（DFS / BFS）",
-    "difficulty": "中等",
-    "stem": "地图按行给出 [\"11000\",\"11010\",\"00100\",\"00011\"]，1 是陆地，0 是水。上下左右接壤的陆地属于同一座岛，求一共有几座岛。分别使用深度优先和广度优先搜索。",
-    "prompts": [
-      "把原网格里的陆地按所属岛屿分别标为 A、B、C、D。",
-      "为什么属于同一座岛的陆地只让答案加一次？"
-    ],
-    "explanationSupplement": "把每个陆地格当作一个顶点，把上下左右相邻的两块陆地连边，岛屿就变成连通分量。二维扫描遇到未访问的陆地时，计数加一，再用 DFS 或 BFS 搜完它所在的岛。用栈取最新发现的格子就沿分支深入，用队列取最早发现的格子就逐层扩展。示例代码先查下邻再查右邻。对 A 岛，DFS 依次取出 (0,0)、(0,1)、(1,1)、(1,0)，BFS 依次取出 (0,0)、(1,0)、(0,1)、(1,1)。两种方法都在加入容器时标记，因此同一格只入容器一次。只看四邻且先做边界检查，斜着碰到的 B、C、D 仍分属三座岛。空网格返回 0，全水也返回 0。本例为保留输入，对两次搜索分别创建副本。显式栈也没有递归深度限制。\n网格大小 m×n 时，两种方法时间均为 O(mn)，包含副本和容器的额外空间为 O(mn)。",
-    "source": {
-      "basis": "LeetCode 200 · 热题 100",
-      "basisUrl": "https://leetcode.cn/problems/number-of-islands/"
-    },
-    "solutionTable": {
-      "caption": "陆地四邻分组 · 字母表示所属岛屿，· 表示水",
-      "headers": [
-        "行＼列",
-        "0",
-        "1",
-        "2",
-        "3",
-        "4"
-      ],
-      "rows": [
-        [
-          "0",
-          "A",
-          "A",
-          "·",
-          "·",
-          "·"
-        ],
-        [
-          "1",
-          "A",
-          "A",
-          "·",
-          "B",
-          "·"
-        ],
-        [
-          "2",
-          "·",
-          "·",
-          "C",
-          "·",
-          "·"
-        ],
-        [
-          "3",
-          "·",
-          "·",
-          "·",
-          "D",
-          "D"
-        ]
-      ]
-    },
-    "number": 42
-  },
-  {
-    "id": "ds-classic-rotting-oranges",
-    "conceptId": "ds-graph-traverse",
-    "group": "经典算法题",
-    "type": "case",
-    "catalogTitle": "腐烂的橘子（多源 BFS）",
-    "difficulty": "中等",
-    "stem": "网格 [[2,1,1],[1,1,0],[0,1,2]] 中，2 是坏橘子，1 是新鲜橘子，0 是空格。每分钟起初已坏的橘子使四邻的新鲜橘子变坏。求全部橘子变坏的最少分钟数，如果有新鲜橘子永远接触不到腐烂源则返回 −1。",
-    "prompts": [
-      "标出第一分钟变坏的全部位置。",
-      "为什么要把两颗最初就坏的橘子都加入初始队列？"
-    ],
-    "explanationSupplement": "初始坏橘子共同组成时间 0 的队列，多源 BFS 第一层就同时传播。每个新鲜橘子第一次入队的时间是离所有腐烂源最近的传播步数。入队时改成 2 并让剩余新鲜计数减一，避免两个坏橘子重复感染同一格。初始没有新鲜橘子返回 0。队列耗尽但仍有新鲜项返回 −1。样例在第 2 分钟完成。\n时间 O(mn)，额外空间 O(mn)（队列与网格副本）。",
-    "source": {
-      "basis": "LeetCode 994 · 热题 100",
-      "basisUrl": "https://leetcode.cn/problems/rotting-oranges/"
-    },
-    "solutionTable": {
-      "caption": "传播轮次",
-      "headers": [
-        "分钟",
-        "这一轮变坏的坐标",
-        "剩余新鲜数"
-      ],
-      "rows": [
-        [
-          "0",
-          "(0,0)、(2,2)",
-          "5"
-        ],
-        [
-          "1",
-          "(0,1)、(1,0)、(2,1)",
-          "2"
-        ],
-        [
-          "2",
-          "(0,2)、(1,1)",
-          "0"
-        ]
-      ]
-    },
-    "number": 43
-  },
-  {
     "id": "ds-topic-graph-13",
     "conceptId": "ds-graph-traverse",
     "group": "经典练习",
@@ -1324,7 +1216,7 @@
         }
       ]
     },
-    "number": 44
+    "number": 42
   },
   {
     "id": "ds-topic-graph-14",
@@ -1353,7 +1245,7 @@
         }
       ]
     },
-    "number": 45
+    "number": 43
   },
   {
     "id": "ds-topic-graph-42",
@@ -1382,7 +1274,7 @@
         }
       ]
     },
-    "number": 46
+    "number": 44
   },
   {
     "id": "ds-topic-graph-44",
@@ -1409,7 +1301,7 @@
         }
       ]
     },
-    "number": 47
+    "number": 45
   },
   {
     "id": "ds-topic-graph-46",
@@ -1438,7 +1330,7 @@
         }
       ]
     },
-    "number": 48
+    "number": 46
   },
   {
     "id": "ds-topic-graph-47",
@@ -1465,7 +1357,7 @@
         }
       ]
     },
-    "number": 49
+    "number": 47
   },
   {
     "id": "ds-topic-graph-48",
@@ -1492,7 +1384,7 @@
         }
       ]
     },
-    "number": 50
+    "number": 48
   },
   {
     "id": "ds-topic-graph-52",
@@ -1521,7 +1413,7 @@
         }
       ]
     },
-    "number": 51
+    "number": 49
   },
   {
     "id": "ds-topic-graph-53",
@@ -1550,7 +1442,7 @@
         }
       ]
     },
-    "number": 52
+    "number": 50
   },
   {
     "id": "ds-topic-graph-57",
@@ -1579,7 +1471,7 @@
         }
       ]
     },
-    "number": 53
+    "number": 51
   },
   {
     "id": "ds-year-2012-5",
@@ -1608,7 +1500,7 @@
         }
       ]
     },
-    "number": 54
+    "number": 52
   },
   {
     "id": "ds-topic-graph-31",
@@ -1637,7 +1529,7 @@
         }
       ]
     },
-    "number": 55
+    "number": 53
   },
   {
     "id": "ds-topic-graph-41",
@@ -1670,7 +1562,7 @@
         }
       ]
     },
-    "number": 56
+    "number": 54
   },
   {
     "id": "ds-topic-graph-50",
@@ -1699,7 +1591,7 @@
         }
       ]
     },
-    "number": 57
+    "number": 55
   },
   {
     "id": "ds-topic-graph-51",
@@ -1732,7 +1624,7 @@
         }
       ]
     },
-    "number": 58
+    "number": 56
   },
   {
     "id": "ds-topic-graph-56",
@@ -1761,7 +1653,7 @@
         }
       ]
     },
-    "number": 59
+    "number": 57
   },
   {
     "id": "ds-year-2013-8",
@@ -1794,7 +1686,7 @@
         }
       ]
     },
-    "number": 60
+    "number": 58
   },
   {
     "id": "ds-year-2015-5",
@@ -1823,7 +1715,7 @@
         }
       ]
     },
-    "number": 61
+    "number": 59
   },
   {
     "id": "ds-year-2016-6",
@@ -1856,7 +1748,7 @@
         }
       ]
     },
-    "number": 62
+    "number": 60
   },
   {
     "id": "ds-year-2020-6",
@@ -1885,7 +1777,7 @@
         }
       ]
     },
-    "number": 63
+    "number": 61
   },
   {
     "id": "ds-sim-3-8",
@@ -1915,7 +1807,7 @@
         }
       ]
     },
-    "number": 64
+    "number": 62
   },
   {
     "id": "ds-sim-6-8",
@@ -1948,7 +1840,7 @@
         }
       ]
     },
-    "number": 65
+    "number": 63
   },
   {
     "id": "ds-sim-5-41",
@@ -2007,7 +1899,7 @@
         }
       ]
     },
-    "number": 66
+    "number": 64
   },
   {
     "id": "ds-entry-mst",
@@ -2025,7 +1917,7 @@
       "A"
     ],
     "explanationSupplement": "按权从小到大先取 BC，再取 AB，然后 CD 把 D 接进来。四个顶点已连接，三边权和 6。",
-    "number": 67
+    "number": 65
   },
   {
     "id": "ds-topic-graph-9",
@@ -2054,7 +1946,7 @@
         }
       ]
     },
-    "number": 68
+    "number": 66
   },
   {
     "id": "ds-topic-graph-40",
@@ -2083,7 +1975,7 @@
         }
       ]
     },
-    "number": 69
+    "number": 67
   },
   {
     "id": "ds-topic-graph-55",
@@ -2112,7 +2004,7 @@
         }
       ]
     },
-    "number": 70
+    "number": 68
   },
   {
     "id": "ds-year-2012-8",
@@ -2141,7 +2033,7 @@
         }
       ]
     },
-    "number": 71
+    "number": 69
   },
   {
     "id": "ds-year-2023-6",
@@ -2170,7 +2062,7 @@
         }
       ]
     },
-    "number": 72
+    "number": 70
   },
   {
     "id": "ds-sim-1-6",
@@ -2199,7 +2091,7 @@
         }
       ]
     },
-    "number": 73
+    "number": 71
   },
   {
     "id": "ds-sim-4-6",
@@ -2228,7 +2120,7 @@
         }
       ]
     },
-    "number": 74
+    "number": 72
   },
   {
     "id": "ds-sim-5-7",
@@ -2257,7 +2149,7 @@
         }
       ]
     },
-    "number": 75
+    "number": 73
   },
   {
     "id": "ds-topic-graph-8",
@@ -2290,7 +2182,7 @@
         }
       ]
     },
-    "number": 76
+    "number": 74
   },
   {
     "id": "ds-year-2015-6",
@@ -2323,7 +2215,7 @@
         }
       ]
     },
-    "number": 77
+    "number": 75
   },
   {
     "id": "ds-year-2020-7",
@@ -2356,7 +2248,7 @@
         }
       ]
     },
-    "number": 78
+    "number": 76
   },
   {
     "id": "ds-topic-graph-12",
@@ -2376,7 +2268,7 @@
         }
       ]
     },
-    "number": 79
+    "number": 77
   },
   {
     "id": "ds-year-2017-42",
@@ -2405,7 +2297,7 @@
         }
       ]
     },
-    "number": 80
+    "number": 78
   },
   {
     "id": "ds-year-2018-42",
@@ -2429,7 +2321,7 @@
         }
       ]
     },
-    "number": 81
+    "number": 79
   },
   {
     "id": "ds-sim-1-41",
@@ -2449,7 +2341,7 @@
         }
       ]
     },
-    "number": 82
+    "number": 80
   },
   {
     "id": "ds-sim-4-41",
@@ -2473,7 +2365,7 @@
         }
       ]
     },
-    "number": 83
+    "number": 81
   },
   {
     "id": "ds-entry-shortest",
@@ -2491,7 +2383,7 @@
       "C"
     ],
     "explanationSupplement": "A 更新 d[C] 为 6。B 先确定为 1，再经 B→C 放松成 1+2=3。比较的是完整路线的累计权重。",
-    "number": 84
+    "number": 82
   },
   {
     "id": "ds-topic-graph-2",
@@ -2520,7 +2412,7 @@
         }
       ]
     },
-    "number": 85
+    "number": 83
   },
   {
     "id": "ds-topic-graph-17",
@@ -2549,7 +2441,7 @@
         }
       ]
     },
-    "number": 86
+    "number": 84
   },
   {
     "id": "ds-topic-graph-19",
@@ -2578,7 +2470,7 @@
         }
       ]
     },
-    "number": 87
+    "number": 85
   },
   {
     "id": "ds-topic-graph-21",
@@ -2607,7 +2499,7 @@
         }
       ]
     },
-    "number": 88
+    "number": 86
   },
   {
     "id": "ds-topic-graph-26",
@@ -2634,7 +2526,7 @@
         }
       ]
     },
-    "number": 89
+    "number": 87
   },
   {
     "id": "ds-topic-graph-27",
@@ -2661,7 +2553,7 @@
         }
       ]
     },
-    "number": 90
+    "number": 88
   },
   {
     "id": "ds-topic-graph-28",
@@ -2690,7 +2582,7 @@
         }
       ]
     },
-    "number": 91
+    "number": 89
   },
   {
     "id": "ds-topic-graph-29",
@@ -2719,7 +2611,7 @@
         }
       ]
     },
-    "number": 92
+    "number": 90
   },
   {
     "id": "ds-topic-graph-33",
@@ -2748,7 +2640,7 @@
         }
       ]
     },
-    "number": 93
+    "number": 91
   },
   {
     "id": "ds-topic-graph-34",
@@ -2777,7 +2669,7 @@
         }
       ]
     },
-    "number": 94
+    "number": 92
   },
   {
     "id": "ds-topic-graph-35",
@@ -2806,7 +2698,7 @@
         }
       ]
     },
-    "number": 95
+    "number": 93
   },
   {
     "id": "ds-topic-graph-37",
@@ -2835,7 +2727,7 @@
         }
       ]
     },
-    "number": 96
+    "number": 94
   },
   {
     "id": "ds-topic-graph-38",
@@ -2864,7 +2756,7 @@
         }
       ]
     },
-    "number": 97
+    "number": 95
   },
   {
     "id": "ds-topic-graph-16",
@@ -2897,7 +2789,7 @@
         }
       ]
     },
-    "number": 98
+    "number": 96
   },
   {
     "id": "ds-topic-graph-18",
@@ -2930,7 +2822,7 @@
         }
       ]
     },
-    "number": 99
+    "number": 97
   },
   {
     "id": "ds-topic-graph-20",
@@ -2963,7 +2855,7 @@
         }
       ]
     },
-    "number": 100
+    "number": 98
   },
   {
     "id": "ds-topic-graph-22",
@@ -2990,7 +2882,7 @@
         }
       ]
     },
-    "number": 101
+    "number": 99
   },
   {
     "id": "ds-topic-graph-23",
@@ -3019,7 +2911,7 @@
         }
       ]
     },
-    "number": 102
+    "number": 100
   },
   {
     "id": "ds-year-2012-7",
@@ -3052,7 +2944,7 @@
         }
       ]
     },
-    "number": 103
+    "number": 101
   },
   {
     "id": "ds-year-2016-8",
@@ -3085,7 +2977,7 @@
         }
       ]
     },
-    "number": 104
+    "number": 102
   },
   {
     "id": "ds-year-2021-8",
@@ -3118,7 +3010,7 @@
         }
       ]
     },
-    "number": 105
+    "number": 103
   },
   {
     "id": "ds-topic-graph-24",
@@ -3138,7 +3030,7 @@
         }
       ]
     },
-    "number": 106
+    "number": 104
   },
   {
     "id": "ds-year-2009-41",
@@ -3158,7 +3050,7 @@
         }
       ]
     },
-    "number": 107
+    "number": 105
   },
   {
     "id": "ds-year-2014-42",
@@ -3182,7 +3074,7 @@
         }
       ]
     },
-    "number": 108
+    "number": 106
   },
   {
     "id": "ds-entry-topology",
@@ -3200,49 +3092,7 @@
       "B"
     ],
     "explanationSupplement": "开始只有 A、B 可选，可以互换。C 必须等两者都删除，D 随后。合法结果为 A B C D 与 B A C D。",
-    "number": 109
-  },
-  {
-    "id": "ds-classic-course-schedule",
-    "conceptId": "ds-topology",
-    "group": "经典算法题",
-    "type": "case",
-    "catalogTitle": "课程表（拓扑排序）",
-    "difficulty": "中等",
-    "stem": "课程编号 0 到 numCourses−1。关系 [after,before] 意味着要先学 before 才能学 after。分别判断 0→1→2 的先修关系和 0↔1 的先修关系是否允许修完所有课程。",
-    "prompts": [
-      "为每个课程计算当前有多少未满足的先修要求。",
-      "如果队伍空了还有课程没学，图里一定存在什么？"
-    ],
-    "explanationSupplement": "为每条关系建边 before→after，入度代表尚未完成的先修数量。起初把入度为零的所有课程入队，每完成一门就扣减后继的入度。后继由 1 变为 0 时恰好满足全部先修，可以入队。若还有残留节点，它们各至少有一个残留前驱，沿前驱反复找一定遇到重复节点，从而出现有向环。自环也无法完成。没有边时所有课程立即可学。\n时间 O(V+E)，额外空间 O(V+E)。",
-    "source": {
-      "basis": "LeetCode 207 · 热题 100",
-      "basisUrl": "https://leetcode.cn/problems/course-schedule/"
-    },
-    "solutionTable": {
-      "caption": "队列排空时分别发生了什么",
-      "headers": [
-        "关系",
-        "初始入度",
-        "出队顺序",
-        "结论"
-      ],
-      "rows": [
-        [
-          "0→1→2",
-          "[0,1,1]",
-          "0、1、2",
-          "都能完成"
-        ],
-        [
-          "0↔1",
-          "[1,1]",
-          "无",
-          "有环，两门都无法开始"
-        ]
-      ]
-    },
-    "number": 110
+    "number": 107
   },
   {
     "id": "ds-topic-graph-49",
@@ -3275,7 +3125,7 @@
         }
       ]
     },
-    "number": 111
+    "number": 108
   },
   {
     "id": "ds-topic-graph-54",
@@ -3308,7 +3158,7 @@
         }
       ]
     },
-    "number": 112
+    "number": 109
   },
   {
     "id": "ds-year-2010-8",
@@ -3341,7 +3191,7 @@
         }
       ]
     },
-    "number": 113
+    "number": 110
   },
   {
     "id": "ds-year-2012-6",
@@ -3370,7 +3220,7 @@
         }
       ]
     },
-    "number": 114
+    "number": 111
   },
   {
     "id": "ds-year-2014-7",
@@ -3403,7 +3253,7 @@
         }
       ]
     },
-    "number": 115
+    "number": 112
   },
   {
     "id": "ds-year-2018-7",
@@ -3436,7 +3286,7 @@
         }
       ]
     },
-    "number": 116
+    "number": 113
   },
   {
     "id": "ds-year-2021-7",
@@ -3469,7 +3319,7 @@
         }
       ]
     },
-    "number": 117
+    "number": 114
   },
   {
     "id": "ds-sim-1-8",
@@ -3498,7 +3348,7 @@
         }
       ]
     },
-    "number": 118
+    "number": 115
   },
   {
     "id": "ds-sim-8-7",
@@ -3527,7 +3377,7 @@
         }
       ]
     },
-    "number": 119
+    "number": 116
   },
   {
     "id": "ds-year-2024-41",
@@ -3548,7 +3398,7 @@
         }
       ]
     },
-    "number": 120
+    "number": 117
   },
   {
     "id": "ds-entry-critical",
@@ -3566,7 +3416,7 @@
       "B"
     ],
     "explanationSupplement": "两个前置分支分别在 7 和 5 完成。D 要等两个分支，故 ve[D]=max(7,5)=7。",
-    "number": 121
+    "number": 118
   },
   {
     "id": "ds-year-2020-8",
@@ -3595,7 +3445,7 @@
         }
       ]
     },
-    "number": 122
+    "number": 119
   },
   {
     "id": "ds-sim-7-8",
@@ -3624,7 +3474,7 @@
         }
       ]
     },
-    "number": 123
+    "number": 120
   },
   {
     "id": "ds-year-2013-9",
@@ -3657,7 +3507,7 @@
         }
       ]
     },
-    "number": 124
+    "number": 121
   },
   {
     "id": "ds-year-2019-5",
@@ -3690,7 +3540,7 @@
         }
       ]
     },
-    "number": 125
+    "number": 122
   },
   {
     "id": "ds-year-2022-7",
@@ -3723,7 +3573,7 @@
         }
       ]
     },
-    "number": 126
+    "number": 123
   },
   {
     "id": "ds-year-2011-41",
@@ -3747,7 +3597,7 @@
         }
       ]
     },
-    "number": 127
+    "number": 124
   },
   {
     "id": "ds-year-2025-42",
@@ -3777,7 +3627,7 @@
         }
       ]
     },
-    "number": 128
+    "number": 125
   },
   {
     "id": "ds-sim-2-41",
@@ -3807,6 +3657,6 @@
         }
       ]
     },
-    "number": 129
+    "number": 126
   }
 ]

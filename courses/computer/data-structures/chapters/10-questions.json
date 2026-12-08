@@ -1,0 +1,1283 @@
+[
+  {
+    "id": "ds-classic-container-with-most-water",
+    "conceptId": "ds-design",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "盛最多水的容器",
+    "difficulty": "中等",
+    "stem": "竖线等距排列，高度为 [1,8,6,2,5,4,8,3,7]。任选两条作为容器的左右壁，底宽是两条线的下标差，装水高度取两壁中较短的高度。求最大面积。",
+    "prompts": [
+      "写出一对能得到最大面积的下标，从下标 0 开始。",
+      "从两端开始比较时，为什么可以丢掉较短的那端？"
+    ],
+    "explanationSupplement": "初始取最左和最右两端。若左壁较短，保留左壁并把右壁移到区间里面，宽度变小且高度最多仍是左壁，面积不会超过刚算过的值。所以左壁同区间内任何其他右壁配对都无需再算。右壁较短时同理。两壁一样高可任选一端移动。样例最大值在下标 1 和 8，面积 7 × 7 = 49。只有两条线时只比较一对。\n时间 O(n)，额外空间 O(1)。",
+    "source": {
+      "basis": "LeetCode 11 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/container-with-most-water/"
+    },
+    "solutionTable": {
+      "caption": "短板和宽度如何变化",
+      "headers": [
+        "左下标",
+        "右下标",
+        "短板高度",
+        "面积",
+        "下一步"
+      ],
+      "rows": [
+        [
+          "0",
+          "8",
+          "1",
+          "8",
+          "左指针右移"
+        ],
+        [
+          "1",
+          "8",
+          "7",
+          "49",
+          "右指针左移"
+        ],
+        [
+          "1",
+          "7",
+          "3",
+          "18",
+          "右指针左移"
+        ],
+        [
+          "1",
+          "6",
+          "8",
+          "40",
+          "任意移走一端"
+        ]
+      ]
+    },
+    "number": 1
+  },
+  {
+    "id": "ds-classic-merge-two-sorted-lists",
+    "conceptId": "ds-linked-list",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "合并两个有序链表",
+    "difficulty": "简单",
+    "stem": "将两个非降序单链表 1 → 3 → 5 和 1 → 2 → 4 合并，复用原来的节点，返回结果链表的头指针。",
+    "prompts": [
+      "手推前四次接上的节点。",
+      "解释为何有一个链表被取空后可以接上另一个链表的整段余项。"
+    ],
+    "explanationSupplement": "用一个哨兵节点消除“第一次接节点”这个特例。每条链表中最小的未处理项都在头部，取两个头里更小的接到尾巴，有序性就会一直保持。遇到相等值时示例优先接第一条链。任一条先空，另一条剩余段本来就有序，且其表头不小于最后一个已接元素。两条都空时返回空头。\n时间 O(m+n)，除哨兵和几个指针外额外空间 O(1)。",
+    "source": {
+      "basis": "LeetCode 21 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/merge-two-sorted-lists/",
+      "alternate": [
+        {
+          "label": "牛客 TOP101 · BM4 合并两个排序的链表",
+          "url": "https://www.nowcoder.com/practice/d8b6b4358f774294a89de2a6ac4d9337"
+        }
+      ]
+    },
+    "number": 2
+  },
+  {
+    "id": "ds-classic-remove-nth-node-from-end-of-list",
+    "conceptId": "ds-linked-list",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "删除链表的倒数第 N 个节点",
+    "difficulty": "中等",
+    "stem": "链表为 1 → 2 → 3 → 4 → 5，删除倒数第 2 个节点。假设 1 ≤ n ≤ 表长，要求用一次向后移动的双指针定位，返回新表头。",
+    "prompts": [
+      "让快指针先走多少步？",
+      "尝试删除首节点，说明哨兵的作用。"
+    ],
+    "explanationSupplement": "快慢指针都从哨兵出发。快指针先走 n 步，两者保持 n 条边的间隔。一起走到快指针落在表尾时，慢指针离末尾还有 n 条边，因此下一节点就是倒数第 n 个。跳过它的链接即可。n 等于表长时慢指针留在哨兵，删首节点也用同一行。\n时间 O(L)，额外空间 O(1)。",
+    "source": {
+      "basis": "LeetCode 19 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/remove-nth-node-from-end-of-list/"
+    },
+    "solutionTable": {
+      "caption": "从哨兵数边",
+      "headers": [
+        "阶段",
+        "slow",
+        "fast"
+      ],
+      "rows": [
+        [
+          "出发",
+          "哨兵",
+          "哨兵"
+        ],
+        [
+          "快指针先走 2 步",
+          "哨兵",
+          "2"
+        ],
+        [
+          "同步再走 3 步",
+          "3",
+          "5"
+        ],
+        [
+          "修改 slow.next",
+          "3 指向 5",
+          "5"
+        ]
+      ]
+    },
+    "number": 3
+  },
+  {
+    "id": "ds-classic-daily-temperatures",
+    "conceptId": "ds-stack",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "每日温度",
+    "difficulty": "中等",
+    "stem": "给定连续八天的温度 [73,74,75,71,69,72,76,73]。求每一天距离下一次严格更暖的天数。以后没有更暖的一天时记 0。",
+    "prompts": [
+      "为什么保存下标就够了？",
+      "温度相等时是否要弹栈？"
+    ],
+    "explanationSupplement": "栈里的下标按时间递增，温度从栈底到栈顶非递增，代表一直没等到更暖天的那些天。新温度超过栈顶就兑现一个答案 i−旧下标。被弹出的日子在此前从未遇到更暖天，故今天是第一次。等温应留在栈中。降温序列全部返回 0。\n每个下标入栈、出栈各至多一次。时间 O(n)，额外空间 O(n)。",
+    "source": {
+      "basis": "LeetCode 739 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/daily-temperatures/"
+    },
+    "solutionTable": {
+      "caption": "69 和 71 在哪一天等到更暖",
+      "headers": [
+        "第 i 天（0 基）",
+        "温度",
+        "本步兑现"
+      ],
+      "rows": [
+        [
+          "4",
+          "69",
+          "无，新下标 4 入栈"
+        ],
+        [
+          "5",
+          "72",
+          "第 4 天等 1 天，第 3 天等 2 天"
+        ],
+        [
+          "6",
+          "76",
+          "第 5 天等 1 天，第 2 天等 4 天"
+        ]
+      ]
+    },
+    "number": 4
+  },
+  {
+    "id": "ds-classic-sliding-window-maximum",
+    "conceptId": "ds-queue",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "滑动窗口最大值",
+    "difficulty": "困难",
+    "stem": "在数组 [1,3,-1,-3,5,3,6,7] 上移动长度为 3 的连续窗口。每次右移一格，按窗口出现的顺序输出最大值。设 1 ≤ k ≤ 数组长度。",
+    "prompts": [
+      "说明为什么用双端队列保存下标。",
+      "如果较晚的元素不小于队尾对应的值，为什么可以丢掉那个较早的元素？"
+    ],
+    "explanationSupplement": "队首对应窗口最大值。右端推进时，先从队首删掉所有已出窗口的下标，再从队尾删掉值不大于当前值的下标。当前元素更晚离开窗口，且在二者同时在窗内时足以代替被删元素。新下标进队尾后，队列仍按下标递增、对应值递减。窗口满 k 项才输出。\n每个下标进出队至多各一次，时间 O(n)，额外空间 O(k)，不计结果。",
+    "source": {
+      "basis": "LeetCode 239 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/sliding-window-maximum/"
+    },
+    "solutionTable": {
+      "caption": "队列只保留仍有用的候选",
+      "headers": [
+        "右端 i",
+        "窗口",
+        "候选下标",
+        "最大值"
+      ],
+      "rows": [
+        [
+          "2",
+          "[1,3,−1]",
+          "[1,2]",
+          "3"
+        ],
+        [
+          "3",
+          "[3,−1,−3]",
+          "[1,2,3]",
+          "3"
+        ],
+        [
+          "4",
+          "[−1,−3,5]",
+          "[4]",
+          "5"
+        ],
+        [
+          "5",
+          "[−3,5,3]",
+          "[4,5]",
+          "5"
+        ]
+      ]
+    },
+    "number": 5
+  },
+  {
+    "id": "ds-classic-valid-parentheses",
+    "conceptId": "ds-expressions",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "有效的括号",
+    "difficulty": "简单",
+    "stem": "字符串只由圆、方、花括号组成。检查 \"[{()}]\" 和 \"([)]\" 的括号能否正确嵌套和闭合。",
+    "prompts": [
+      "为第二个字符串找出第一次无法配对的位置。",
+      "说出一开始遇到右括号、读完仍有左括号时的结果。"
+    ],
+    "explanationSupplement": "每次读到左括号就记下它所期待的右括号。读到右括号，只能让最后打开的区间先关闭，因此检查栈顶。栈空却来右括号、类型冲突、最终仍有待配对项，三种情况均无效。空串符合配对规则。\n时间 O(n)，最坏额外空间 O(n)。",
+    "source": {
+      "basis": "LeetCode 20 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/valid-parentheses/"
+    },
+    "number": 6
+  },
+  {
+    "id": "ds-classic-longest-substring-without-repeating-characters",
+    "conceptId": "ds-strings",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "无重复字符的最长子串",
+    "difficulty": "中等",
+    "stem": "对字符串 \"abba\" 求最长无重复连续区间的长度。子串里的字符在原字符串中必须相邻。",
+    "prompts": [
+      "看到第二个 b 时，左边界要跳到哪里？",
+      "最后读到 a 时，为什么左边界保持原位？"
+    ],
+    "explanationSupplement": "用 last 记录每个字符的最近下标。向右纳入字符时，如果其旧下标在当前窗口里，就将左边界移到该位置之后。更新时取 max，保证窗口左边界只前进，旧 a 在窗口外就无需处理。每个右端对应的当前窗口是以它结尾的最长合法窗口，取长度最大值。空串结果为 0。\n哈希表操作按均摊计，时间 O(n)，额外空间 O(min(n, 字符集大小))。样例字符为 ASCII。",
+    "source": {
+      "basis": "LeetCode 3 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/longest-substring-without-repeating-characters/"
+    },
+    "solutionTable": {
+      "caption": "用 abba 检查窗口左界是否前进",
+      "headers": [
+        "右下标",
+        "字符",
+        "更新后左下标",
+        "合法窗口"
+      ],
+      "rows": [
+        [
+          "0",
+          "a",
+          "0",
+          "a"
+        ],
+        [
+          "1",
+          "b",
+          "0",
+          "ab"
+        ],
+        [
+          "2",
+          "b",
+          "2",
+          "b"
+        ],
+        [
+          "3",
+          "a",
+          "2",
+          "ba"
+        ]
+      ]
+    },
+    "number": 7
+  },
+  {
+    "id": "ds-classic-minimum-window-substring",
+    "conceptId": "ds-strings",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "最小覆盖子串",
+    "difficulty": "困难",
+    "stem": "源串是 \"ADOBECODEBANC\"，目标串是 \"ABC\"。找源串中同时包含目标串全部字符的最短连续子串。目标字符重复时，覆盖窗口也要达到相应次数。无法覆盖时返回空串。",
+    "prompts": [
+      "怎样用一个计数跟踪尚缺的字符个数，包括重复项？",
+      "找到合法窗口以后，应该什么时候停止缩左端？"
+    ],
+    "explanationSupplement": "need 记“目标次数减窗口次数”，负值表示有富余。右端加入一个仍需要的字符时 missing 减一。missing 为零时先记录窗口，再试着去掉左端。若去掉后对应 need 变正，窗口重新缺一项。每步合法都检查长度，因此不会跳过该右端的一次最优选择。最终 \"BANC\" 长 4。当目标为空，立即返回空串。C++ 例子按字节处理英文题目输入。\n两个指针各走至多 |s| 步，哈希表按均摊计，时间 O(|s|+|t|)，额外空间 O(字符集大小)，不计返回值。",
+    "source": {
+      "basis": "LeetCode 76 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/minimum-window-substring/"
+    },
+    "solutionTable": {
+      "caption": "每次缩到刚好还能覆盖 ABC",
+      "headers": [
+        "右端字符及下标",
+        "缩到的最后一个合法窗口",
+        "再移掉谁就会短缺"
+      ],
+      "rows": [
+        [
+          "C / 5",
+          "ADOBEC",
+          "A"
+        ],
+        [
+          "A / 10",
+          "CODEBA",
+          "C"
+        ],
+        [
+          "C / 12",
+          "BANC",
+          "B"
+        ]
+      ]
+    },
+    "number": 8
+  },
+  {
+    "id": "ds-classic-lowest-common-ancestor-of-a-binary-tree",
+    "conceptId": "ds-trees",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "二叉树的最近公共祖先",
+    "difficulty": "中等",
+    "stem": "树根为 3，左右孩子为 5 和 1，节点 5 的两个孩子为 6 和 2。求节点 6 与 2 的最近公共祖先，再求节点 5 与 2 的最近公共祖先。允许节点成为自己的祖先，假设两个目标节点均在树中。",
+    "prompts": [
+      "画出两条从根到目标的路径，找最后一个交点。",
+      "为什么递归遇到目标节点可以直接返回？"
+    ],
+    "explanationSupplement": "对每棵子树做后序查询。空树返回空，根就是目标时直接返回根：另一个目标若在下面，当前根就是两者的最近公共祖先。若在上面或另一棵子树，上层能继续判断。左右都返回节点，说明两边都有目标，当前根就是分岔点。一边返回节点，就将它向上传递。用节点引用判断身份，避免一般树中同值节点被误认。\n时间 O(n)，递归额外空间 O(h)，h 是树高。很深的退化树可改成显式栈和父节点表。",
+    "source": {
+      "basis": "LeetCode 236 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/lowest-common-ancestor-of-a-binary-tree/"
+    },
+    "number": 9
+  },
+  {
+    "id": "ds-classic-binary-tree-maximum-path-sum",
+    "conceptId": "ds-traversal",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "二叉树中的最大路径和",
+    "difficulty": "困难",
+    "stem": "一棵非空二叉树的根为 −10，两个孩子为 9 和 20，节点 20 的孩子为 15 和 7。一条路径可从任意节点开始、在任意节点结束，每个节点最多经过一次。求最大路径和。",
+    "prompts": [
+      "写出样例中权重最大的路径。",
+      "为什么在节点上更新答案时可以取两边，返回给父节点时只能取一边？"
+    ],
+    "explanationSupplement": "先按后序算左右孩子能向本节点提供的最大单臂贡献。若孩子贡献为负，本节点可选择跳过它，计作 0。以当前节点为最高点的路径可以拼两条臂，候选和为左臂＋当前值＋右臂。向父节点报告时只返回当前值加较好的单侧贡献，才能保证父节点的路径仍没有分叉。全负树中答案仍必须包含一个节点，所以全局最大值初始不能为 0。\n时间 O(n)，递归额外空间 O(h)。",
+    "source": {
+      "basis": "LeetCode 124 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/binary-tree-maximum-path-sum/"
+    },
+    "solutionTable": {
+      "caption": "两臂候选与向上传值",
+      "headers": [
+        "节点",
+        "左臂",
+        "右臂",
+        "两侧拼接候选",
+        "向父节点返回"
+      ],
+      "rows": [
+        [
+          "20",
+          "15",
+          "7",
+          "42",
+          "35"
+        ],
+        [
+          "−10",
+          "9",
+          "35",
+          "34",
+          "25"
+        ]
+      ]
+    },
+    "number": 10
+  },
+  {
+    "id": "ds-classic-number-of-islands",
+    "conceptId": "ds-graph-traverse",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "岛屿数量（DFS / BFS）",
+    "difficulty": "中等",
+    "stem": "地图按行给出 [\"11000\",\"11010\",\"00100\",\"00011\"]，1 是陆地，0 是水。上下左右接壤的陆地属于同一座岛，求一共有几座岛。分别使用深度优先和广度优先搜索。",
+    "prompts": [
+      "把原网格里的陆地按所属岛屿分别标为 A、B、C、D。",
+      "为什么属于同一座岛的陆地只让答案加一次？"
+    ],
+    "explanationSupplement": "把每个陆地格当作一个顶点，把上下左右相邻的两块陆地连边，岛屿就变成连通分量。二维扫描遇到未访问的陆地时，计数加一，再用 DFS 或 BFS 搜完它所在的岛。用栈取最新发现的格子就沿分支深入，用队列取最早发现的格子就逐层扩展。示例代码先查下邻再查右邻。对 A 岛，DFS 依次取出 (0,0)、(0,1)、(1,1)、(1,0)，BFS 依次取出 (0,0)、(1,0)、(0,1)、(1,1)。两种方法都在加入容器时标记，因此同一格只入容器一次。只看四邻且先做边界检查，斜着碰到的 B、C、D 仍分属三座岛。空网格返回 0，全水也返回 0。本例为保留输入，对两次搜索分别创建副本。显式栈也没有递归深度限制。\n网格大小 m×n 时，两种方法时间均为 O(mn)，包含副本和容器的额外空间为 O(mn)。",
+    "source": {
+      "basis": "LeetCode 200 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/number-of-islands/"
+    },
+    "solutionTable": {
+      "caption": "陆地四邻分组 · 字母表示所属岛屿，· 表示水",
+      "headers": [
+        "行＼列",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "rows": [
+        [
+          "0",
+          "A",
+          "A",
+          "·",
+          "·",
+          "·"
+        ],
+        [
+          "1",
+          "A",
+          "A",
+          "·",
+          "B",
+          "·"
+        ],
+        [
+          "2",
+          "·",
+          "·",
+          "C",
+          "·",
+          "·"
+        ],
+        [
+          "3",
+          "·",
+          "·",
+          "·",
+          "D",
+          "D"
+        ]
+      ]
+    },
+    "number": 11
+  },
+  {
+    "id": "ds-classic-rotting-oranges",
+    "conceptId": "ds-graph-traverse",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "腐烂的橘子（多源 BFS）",
+    "difficulty": "中等",
+    "stem": "网格 [[2,1,1],[1,1,0],[0,1,2]] 中，2 是坏橘子，1 是新鲜橘子，0 是空格。每分钟起初已坏的橘子使四邻的新鲜橘子变坏。求全部橘子变坏的最少分钟数，如果有新鲜橘子永远接触不到腐烂源则返回 −1。",
+    "prompts": [
+      "标出第一分钟变坏的全部位置。",
+      "为什么要把两颗最初就坏的橘子都加入初始队列？"
+    ],
+    "explanationSupplement": "初始坏橘子共同组成时间 0 的队列，多源 BFS 第一层就同时传播。每个新鲜橘子第一次入队的时间是离所有腐烂源最近的传播步数。入队时改成 2 并让剩余新鲜计数减一，避免两个坏橘子重复感染同一格。初始没有新鲜橘子返回 0。队列耗尽但仍有新鲜项返回 −1。样例在第 2 分钟完成。\n时间 O(mn)，额外空间 O(mn)（队列与网格副本）。",
+    "source": {
+      "basis": "LeetCode 994 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/rotting-oranges/"
+    },
+    "solutionTable": {
+      "caption": "传播轮次",
+      "headers": [
+        "分钟",
+        "这一轮变坏的坐标",
+        "剩余新鲜数"
+      ],
+      "rows": [
+        [
+          "0",
+          "(0,0)、(2,2)",
+          "5"
+        ],
+        [
+          "1",
+          "(0,1)、(1,0)、(2,1)",
+          "2"
+        ],
+        [
+          "2",
+          "(0,2)、(1,1)",
+          "0"
+        ]
+      ]
+    },
+    "number": 12
+  },
+  {
+    "id": "ds-classic-course-schedule",
+    "conceptId": "ds-topology",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "课程表（拓扑排序）",
+    "difficulty": "中等",
+    "stem": "课程编号 0 到 numCourses−1。关系 [after,before] 意味着要先学 before 才能学 after。分别判断 0→1→2 的先修关系和 0↔1 的先修关系是否允许修完所有课程。",
+    "prompts": [
+      "为每个课程计算当前有多少未满足的先修要求。",
+      "如果队伍空了还有课程没学，图里一定存在什么？"
+    ],
+    "explanationSupplement": "为每条关系建边 before→after，入度代表尚未完成的先修数量。起初把入度为零的所有课程入队，每完成一门就扣减后继的入度。后继由 1 变为 0 时恰好满足全部先修，可以入队。若还有残留节点，它们各至少有一个残留前驱，沿前驱反复找一定遇到重复节点，从而出现有向环。自环也无法完成。没有边时所有课程立即可学。\n时间 O(V+E)，额外空间 O(V+E)。",
+    "source": {
+      "basis": "LeetCode 207 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/course-schedule/"
+    },
+    "solutionTable": {
+      "caption": "队列排空时分别发生了什么",
+      "headers": [
+        "关系",
+        "初始入度",
+        "出队顺序",
+        "结论"
+      ],
+      "rows": [
+        [
+          "0→1→2",
+          "[0,1,1]",
+          "0、1、2",
+          "都能完成"
+        ],
+        [
+          "0↔1",
+          "[1,1]",
+          "无",
+          "有环，两门都无法开始"
+        ]
+      ]
+    },
+    "number": 13
+  },
+  {
+    "id": "ds-classic-find-first-and-last-position-of-element-in-sorted-array",
+    "conceptId": "ds-array-search",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "在排序数组中查找元素的第一个和最后一个位置",
+    "difficulty": "中等",
+    "stem": "非降序数组 [5,7,7,8,8,10] 中，分别查找 8 和 6 首次及末次出现的位置。下标从 0 开始，缺失时返回 [−1,−1]；要求对数时间。",
+    "prompts": [
+      "用半开区间找第一个 ≥ 8 和第一个 > 8 的位置。",
+      "搜索边界落在末尾之后时该如何判定？"
+    ],
+    "explanationSupplement": "用同一套二分边界查找两次：第一次找到第一个 ≥ target，作为左边界。第二次找到第一个 > target，减一得末次位置。半开区间 [lo,hi) 里保留可能的位置，若 mid 已满足边界条件就让 hi=mid，否则 lo=mid+1。首次边界等于数组长度或值不等于目标，说明目标缺失。空数组同样返回 [−1,−1]。将两个条件分开，不用计算 target+1，整个整数范围均可处理。\n时间 O(log n)，额外空间 O(1)。",
+    "source": {
+      "basis": "LeetCode 34 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/find-first-and-last-position-of-element-in-sorted-array/"
+    },
+    "solutionTable": {
+      "caption": "目标 8 的两次边界搜索",
+      "headers": [
+        "条件",
+        "第一个满足条件的下标",
+        "该位置的值",
+        "用途"
+      ],
+      "rows": [
+        [
+          "≥ 8",
+          "3",
+          "8",
+          "第一次出现"
+        ],
+        [
+          "> 8",
+          "5",
+          "10",
+          "减 1 得最后一次出现"
+        ]
+      ]
+    },
+    "number": 14
+  },
+  {
+    "id": "ds-classic-two-sum",
+    "conceptId": "ds-hashing",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "两数之和",
+    "difficulty": "简单",
+    "stem": "在数组 [3,2,4,3] 中找两个不同元素下标，使两项之和为 7。若有多对，可返回扫描时最先找到的一对。下标从 0 开始，找不到时返回空结果。",
+    "prompts": [
+      "逐个写出扫描前两项后哈希表里有哪些值。",
+      "先查询 x 的互补值再把 x 存入表，能避免什么错误？"
+    ],
+    "explanationSupplement": "扫描到 x 时，任何能与它形成答案的旧项都等于 target−x。哈希表用元素值作键、旧下标作值，命中即可。先查再插保证不会用同一位置两次。如果 x 与自身相加恰好够且此前出现过同值，仍可组成合法答案。没有配对时扫描到最后返回空。\n哈希操作按均摊计，时间 O(n)，额外空间 O(n)。",
+    "source": {
+      "basis": "LeetCode 1 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/two-sum/"
+    },
+    "number": 15
+  },
+  {
+    "id": "ds-classic-lru-cache",
+    "conceptId": "ds-hashing",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "LRU 缓存",
+    "difficulty": "中等",
+    "stem": "设计一个容量为 2 的最近最少使用缓存。get 未命中返回 −1，命中以及 put 更新/插入都会把该键标为最近使用。依次执行 put(1,10)、put(2,20)、get(1)、put(3,30)、get(2)、get(3)，输出 get 的结果。要求单次操作平均 O(1)。",
+    "prompts": [
+      "写出每步从最旧到最新的键顺序。",
+      "为什么同时需要快速定位键和快速移动条目位置？"
+    ],
+    "explanationSupplement": "哈希表负责通过键定位节点，双向链表负责维护访问顺序。命中后把节点移动到尾端，淘汰时取首端，并从哈希表一并删除。更新旧键时覆盖值并移到尾端，容量不变。Python 的 OrderedDict 提供这两类操作。C++ 的 unordered_map 保存 list 迭代器，splice 移动节点后该迭代器仍有效。容量为 0 时 put 无效果。\n平均每次 get/put 为 O(1)，额外空间 O(容量)。",
+    "source": {
+      "basis": "LeetCode 146 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/lru-cache/"
+    },
+    "solutionTable": {
+      "caption": "缓存访问顺序",
+      "headers": [
+        "操作",
+        "最旧 → 最新",
+        "结果"
+      ],
+      "rows": [
+        [
+          "put(1,10)",
+          "1",
+          "加入 1"
+        ],
+        [
+          "put(2,20)",
+          "1 → 2",
+          "加入 2"
+        ],
+        [
+          "get(1)",
+          "2 → 1",
+          "10"
+        ],
+        [
+          "put(3,30)",
+          "1 → 3",
+          "逐出 2"
+        ],
+        [
+          "get(2)",
+          "1 → 3",
+          "−1"
+        ],
+        [
+          "get(3)",
+          "1 → 3",
+          "30"
+        ]
+      ]
+    },
+    "number": 16
+  },
+  {
+    "id": "ds-classic-merge-intervals",
+    "conceptId": "ds-sort-metrics",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "合并区间",
+    "difficulty": "中等",
+    "stem": "给出若干闭区间 [[8,10],[2,6],[1,3],[10,12],[15,18]]。合并能重叠的区间，按起点升序输出互不重叠的结果。两个区间共用端点也算重叠。",
+    "prompts": [
+      "给样例区间按起点排序。",
+      "当前区间被前一个区间完全包含时，如何保留正确的右端点？"
+    ],
+    "explanationSupplement": "起点排序后，只需与结果中的最后一段比。新起点大于上一段终点时，那一段与以后所有区间都不会重叠，可以新开一段。否则两段相交，把终点更新为两者的最大值，经此仍得到一段连续区间。等于上一终点时也合并。空输入直接得到空列表。\n排序时间 O(n log n)，扫描 O(n)，输出用 O(n) 项。示例保留原输入并另外开辟排序数据，辅助空间 O(n)。",
+    "source": {
+      "basis": "LeetCode 56 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/merge-intervals/"
+    },
+    "number": 17
+  },
+  {
+    "id": "ds-classic-kth-largest-element-in-an-array",
+    "conceptId": "ds-heap",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "数组中的第 K 个最大元素",
+    "difficulty": "中等",
+    "stem": "在 [3,2,3,1,2,4,5,5,6] 中找降序排列的第 4 项。重复值按出现次数计数。设 k 在 1 至数组长度之间。",
+    "prompts": [
+      "为什么要保留一个最多装 k 项的小根堆？",
+      "堆顶为 4 时，新值 2 能否改变最终答案？"
+    ],
+    "explanationSupplement": "扫描维护当前最大 k 个值。堆不满先加，满了以后新值大于堆顶才用它替换堆顶。更小或相等的值不会改变前 k 项的值集合（相等的实例可互换）。小根堆的堆顶在这 k 项中最小，正好是第 k 大。k=1 时它退化为维护全局最大值。\n时间 O(n·log(k+1))，额外空间 O(k)。",
+    "source": {
+      "basis": "LeetCode 215 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/kth-largest-element-in-an-array/"
+    },
+    "solutionTable": {
+      "caption": "k=4 时堆中保留项（用升序展示集合）",
+      "headers": [
+        "读到新值",
+        "处理后的前四大",
+        "堆顶"
+      ],
+      "rows": [
+        [
+          "1（下标 3）",
+          "[1,2,3,3]",
+          "1"
+        ],
+        [
+          "4",
+          "[2,3,3,4]",
+          "2"
+        ],
+        [
+          "第二个 5",
+          "[3,4,5,5]",
+          "3"
+        ],
+        [
+          "6",
+          "[4,5,5,6]",
+          "4"
+        ]
+      ]
+    },
+    "number": 18
+  },
+  {
+    "id": "ds-classic-climbing-stairs",
+    "conceptId": "ds-dp-linear",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "爬楼梯",
+    "difficulty": "简单",
+    "stem": "有 5 阶楼梯，每次可以走 1 阶或 2 阶。从第 0 阶出发恰好到第 5 阶，有多少种不同走法？按迈步的先后区分方案。",
+    "prompts": [
+      "试写出前 3 阶的方案数。",
+      "说明为什么爬 0 阶初始化为 1。"
+    ],
+    "explanationSupplement": "按最后一步分组：来自 i−1 的每种走法可以加一步，来自 i−2 的每种走法可以加两步。两组不会重复也覆盖全部走法。dp[0]=1 表示不走已经站在起点，dp[1]=1。递推得到 [1,1,2,3,5,8]，只要求最后一值时保留最近两项即可。\n时间 O(n)，额外空间 O(1)。",
+    "source": {
+      "basis": "LeetCode 70 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/climbing-stairs/"
+    },
+    "number": 19
+  },
+  {
+    "id": "ds-classic-house-robber",
+    "conceptId": "ds-dp-linear",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "打家劫舍",
+    "difficulty": "中等",
+    "stem": "同一条街上五间房的金额依次为 [2,7,9,3,1]。相邻房屋不能同时选择。求可拿到的最大总金额。",
+    "prompts": [
+      "把前 i 间房的方案分成“选第 i 间”和“跳过第 i 间”两类。",
+      "给出达到最大金额的一组房屋。"
+    ],
+    "explanationSupplement": "跳过第 i 间，沿用前 i−1 间最优金额。拿第 i 间，就不能拿第 i−1 间，剩余来自前 i−2 间的最优金额。取两者中的较大值，这两类覆盖全部合法方案。只保留前两项即可算下一项。样例选择第 1、3、5 间，金额 2+9+1=12。空数组返回 0，只有一间房时按题目的非负金额直接得到其金额。\n时间 O(n)，额外空间 O(1)。",
+    "source": {
+      "basis": "LeetCode 198 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/house-robber/"
+    },
+    "solutionTable": {
+      "caption": "拿当前房和跳过当前房分别能拿多少",
+      "headers": [
+        "房号",
+        "金额",
+        "拿这间",
+        "跳过这间",
+        "前缀最优"
+      ],
+      "rows": [
+        [
+          "1",
+          "2",
+          "2",
+          "0",
+          "2"
+        ],
+        [
+          "2",
+          "7",
+          "7",
+          "2",
+          "7"
+        ],
+        [
+          "3",
+          "9",
+          "11",
+          "7",
+          "11"
+        ],
+        [
+          "4",
+          "3",
+          "10",
+          "11",
+          "11"
+        ],
+        [
+          "5",
+          "1",
+          "12",
+          "11",
+          "12"
+        ]
+      ]
+    },
+    "number": 20
+  },
+  {
+    "id": "ds-classic-0-1-knapsack",
+    "conceptId": "ds-dp-knapsack",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "01 背包（小偷选物品）",
+    "difficulty": "中等",
+    "stem": "小偷只有容量 6 的背包，每件物品只有一份。物品的 (重量,价值) 分别是 (1,2)、(2,4)、(3,4)、(4,7)。分别求重量不超过 6、重量恰好等于 6 时的最大价值。恰好装满无解时按题源约定输出 0。重量、价值和容量均为正整数。",
+    "prompts": [
+      "用二维表手算每选到一件物品时容量 0 至 6 的最优值。",
+      "为什么一维写法的容量要倒序？请用一件重量为 2 的物品和容量 4 试验。"
+    ],
+    "explanationSupplement": "两个状态分别代表“容量至多 c”和“重量必须恰好 c”。前者允许一直空手，所有初值为 0。后者只有 c=0 初始可达，可用 −1 标不可达。拿当前件时从上一轮的 c−w 转移，压缩后必须倒序，保证这个小下标还没有被当前件更新。样例两问都是 11，取第 2、4 件。再用只含 (2,4)、容量 3 的样例验证“最大可取 4”和“无法恰好装满”会产生不同结果。\n转移时间 O(nW)，一维额外空间 O(W)，W 为容量数值。",
+    "source": {
+      "basis": "牛客 DP41 · 01 背包（小偷选物品）",
+      "basisUrl": "https://www.nowcoder.com/practice/fd55637d3f24484e96dad9e992d3f62e"
+    },
+    "solutionTable": {
+      "caption": "按容量上限填表并回推第 2、4 件",
+      "headers": [
+        "已处理物品",
+        "容量 0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "rows": [
+        [
+          "无",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "(1,2)",
+          "0",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2"
+        ],
+        [
+          "加 (2,4)",
+          "0",
+          "2",
+          "4",
+          "6",
+          "6",
+          "6",
+          "6"
+        ],
+        [
+          "加 (3,4)",
+          "0",
+          "2",
+          "4",
+          "6",
+          "6",
+          "8",
+          "10"
+        ],
+        [
+          "加 (4,7)",
+          "0",
+          "2",
+          "4",
+          "6",
+          "7",
+          "9",
+          "11"
+        ]
+      ]
+    },
+    "number": 21
+  },
+  {
+    "id": "ds-classic-partition-equal-subset-sum",
+    "conceptId": "ds-dp-knapsack",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "分割等和子集",
+    "difficulty": "中等",
+    "stem": "判断 [1,5,11,5] 能否分成两组总和相等的整数，再判断 [1,2,3,5]。输入为正整数，每个下标只能分配到一个子集。",
+    "prompts": [
+      "为什么只要找到一个和为总和一半的子集？",
+      "试着解释总和为奇数的情形，以及更新时容量方向。"
+    ],
+    "explanationSupplement": "若总和为奇数，两组整数不可能各取得一半。总和为偶数时，找到一个子集和为 total/2，余下元素自然是另一半。布尔 dp[c] 表示已处理的元素能否恰好凑出 c。dp[0] 为真，对每个值从目标到当前值倒序更新，使相同下标只能用一次，值相同的不同下标可以分别用。\n时间 O(n·target)，额外空间 O(target)，target 是总和的一半。",
+    "source": {
+      "basis": "LeetCode 416 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/partition-equal-subset-sum/"
+    },
+    "number": 22
+  },
+  {
+    "id": "ds-classic-complete-knapsack",
+    "conceptId": "ds-dp-complete",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "完全背包（每种物品不限件数）",
+    "difficulty": "中等",
+    "stem": "背包容量 7，有两种物品，(重量,价值) 分别为 (2,4) 和 (3,5)，每种可拿任意多件。求重量至多 7 与恰好 7 时的最大价值。恰好装满无解时按题源约定输出 0。重量、价值和容量均为正整数。",
+    "prompts": [
+      "写出容量 7 的最优物品组合。",
+      "解释为何容量从小到大遍历会让同一类物品可选多次。"
+    ],
+    "explanationSupplement": "处理当前种时，从 c−w 转移允许来源已经拿过当前种。容量正序就能读到本轮更新的较小容量。精确模型依旧要跳过不可达的来源。本例取两件重量 2、价值 4 和一件重量 3、价值 5，总重量 7、价值 13。再用 (2,5)、(4,8) 和容量 5 验证：最多可取 10，奇数重量无法恰好装满。\n时间 O(nW)，额外空间 O(W)，n 是物品种数，W 是容量数值。",
+    "source": {
+      "basis": "牛客 DP42 · 完全背包（每种物品不限件数）",
+      "basisUrl": "https://www.nowcoder.com/practice/237ae40ea1e84d8980c1d5666d1c53bc"
+    },
+    "solutionTable": {
+      "caption": "正序复用本轮的较小容量",
+      "headers": [
+        "物品种类",
+        "容量 0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ],
+      "rows": [
+        [
+          "上限，只有 (2,4)",
+          "0",
+          "0",
+          "4",
+          "4",
+          "8",
+          "8",
+          "12",
+          "12"
+        ],
+        [
+          "上限，再加 (3,5)",
+          "0",
+          "0",
+          "4",
+          "5",
+          "8",
+          "9",
+          "12",
+          "13"
+        ],
+        [
+          "恰好，再加 (3,5)",
+          "0",
+          "不可达",
+          "4",
+          "5",
+          "8",
+          "9",
+          "12",
+          "13"
+        ]
+      ]
+    },
+    "number": 23
+  },
+  {
+    "id": "ds-classic-coin-change",
+    "conceptId": "ds-dp-complete",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "零钱兑换",
+    "difficulty": "中等",
+    "stem": "面额为 [1,3,4] 的硬币每种有无限枚，恰好凑出 6，最少需要多少枚？若给不出该金额返回 −1。假设硬币面额为正整数，目标金额非负。",
+    "prompts": [
+      "填写金额 0 到 6 的最少枚数。",
+      "求出先拿最大面额时的枚数，检查是否和最优相同。"
+    ],
+    "explanationSupplement": "定义 dp[a] 为恰好凑出 a 的最少硬币数。初始化 dp[0]=0，其他不可达。对每个币值 c，若 a≥c 且 a−c 可达，就尝试把该币当作最后一枚，用 dp[a−c]+1 参与比较。金额逐渐变大时，所有依赖的较小金额都准备好了。面值 [1,3,4] 凑 6 时，先拿 4 会用 3 枚，实际最少是 3+3 两枚。最大可能枚数不超过目标金额，可用“目标+1”当不可达哨兵。\n时间 O(金额×面值种数)，额外空间 O(金额)。",
+    "source": {
+      "basis": "LeetCode 322 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/coin-change/"
+    },
+    "solutionTable": {
+      "caption": "金额 6 时，最后一枚硬币的三种选择",
+      "headers": [
+        "最后面值",
+        "先凑出的金额",
+        "其最少枚数",
+        "加上最后一枚以后"
+      ],
+      "rows": [
+        [
+          "1",
+          "5",
+          "2",
+          "3"
+        ],
+        [
+          "3",
+          "3",
+          "1",
+          "2（最优）"
+        ],
+        [
+          "4",
+          "2",
+          "2",
+          "3"
+        ]
+      ]
+    },
+    "number": 24
+  },
+  {
+    "id": "ds-classic-longest-common-subsequence",
+    "conceptId": "ds-dp-sequence",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "最长公共子序列",
+    "difficulty": "中等",
+    "stem": "字符串为 \"abcde\" 和 \"ace\"。求同时是两者子序列的最大长度。子序列允许删除字符，留下的字符保持原顺序。",
+    "prompts": [
+      "把两个串排成二维前缀表，写出空前缀的初值。",
+      "列出一条实际的最长公共子序列。"
+    ],
+    "explanationSupplement": "比较两个前缀的尾字符。相等时可将它接在两段更短前缀的公共子序列后面，得到 dp[i−1][j−1]+1。公共长度也最多比两段都缩短后的最优多 1。尾字符不同，任何公共子序列至少跳过一个尾字符，所以取上方、左方的较大值。空前缀的公共长度为 0。向右下填好表后，样例长度为 3，子序列可取 ace。\n时间 O(mn)，此示例用整张表，额外空间 O(mn)。只求长度还可压缩到 O(min(m,n))。",
+    "source": {
+      "basis": "LeetCode 1143 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/longest-common-subsequence/"
+    },
+    "solutionTable": {
+      "caption": "只看三个匹配尾部",
+      "headers": [
+        "A 的前缀",
+        "B 的前缀",
+        "匹配尾部",
+        "公共长度"
+      ],
+      "rows": [
+        [
+          "a",
+          "a",
+          "a",
+          "1"
+        ],
+        [
+          "abc",
+          "ac",
+          "c",
+          "2"
+        ],
+        [
+          "abcde",
+          "ace",
+          "e",
+          "3"
+        ]
+      ]
+    },
+    "number": 25
+  },
+  {
+    "id": "ds-classic-longest-increasing-subsequence",
+    "conceptId": "ds-dp-sequence",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "最长递增子序列",
+    "difficulty": "中等",
+    "stem": "数组为 [3,1,2,2,4]。在保持原下标顺序的条件下，选出尽可能多的数，保证每个数严格大于上一个选中的数。返回最长长度。",
+    "prompts": [
+      "为什么两个值为 2 的元素都可以延长值 1 所在的序列，却不能彼此延长？",
+      "为什么最终要在所有结尾位置取最大值？"
+    ],
+    "explanationSupplement": "令 dp[i] 为必须以 nums[i] 结尾的最长长度，只有 nums[i] 的序列长 1。枚举 j<i，满足 nums[j]<nums[i] 时，尝试用 dp[j]+1 更新。任何长度大于一的合法序列都有某个这样的倒数第二个位置，转移覆盖所有情况。整体的最优结尾可能在任意位置，所以对所有 dp[i] 取最大。空数组结果为 0。\n时间 O(n²)，额外空间 O(n)。",
+    "source": {
+      "basis": "LeetCode 300 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/longest-increasing-subsequence/"
+    },
+    "number": 26
+  },
+  {
+    "id": "ds-classic-edit-distance",
+    "conceptId": "ds-dp-grid",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "编辑距离",
+    "difficulty": "中等",
+    "stem": "将英文单词 \"kitten\" 变成 \"sitting\"。一次可插入、删除或替换一个字符，求最少操作次数。",
+    "prompts": [
+      "写出一条只用三步的转换过程。",
+      "用前缀表示状态，说明删除操作和插入操作分别读取哪一格。"
+    ],
+    "explanationSupplement": "dp[i][j] 表示把 A 的前 i 个字符变成 B 的前 j 个字符所需的最少操作。上方加 1 表示删除 A 的尾字符，左方加 1 表示插入 B 的尾字符，左上加“是否不同”表示匹配或替换。三种都是合法的对齐步骤，也覆盖了尾部可能的处理方式。空串到长 j 的串要插 j 次，反向要删 i 次。样例可 kitten → sitten → sittin → sitting，表格证明最少是 3。\n时间 O(mn)，整张表额外空间 O(mn)。",
+    "source": {
+      "basis": "LeetCode 72 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/edit-distance/"
+    },
+    "solutionTable": {
+      "caption": "三类操作从哪里来",
+      "headers": [
+        "操作",
+        "来源",
+        "付出的代价"
+      ],
+      "rows": [
+        [
+          "删除 A 的尾部",
+          "上方 dp[i−1][j]",
+          "1"
+        ],
+        [
+          "插入 B 的尾部",
+          "左方 dp[i][j−1]",
+          "1"
+        ],
+        [
+          "匹配或替换尾部",
+          "左上 dp[i−1][j−1]",
+          "字符相同为 0，否则 1"
+        ]
+      ]
+    },
+    "number": 27
+  },
+  {
+    "id": "ds-classic-minimum-path-sum",
+    "conceptId": "ds-dp-grid",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "最小路径和",
+    "difficulty": "中等",
+    "stem": "网格为 [[1,3,1],[1,5,1],[4,2,1]]。每步只能往右或往下，求从左上走到右下时所有经过格子（含起终点）的最小权值总和。",
+    "prompts": [
+      "填出走到中心点和终点的最小权值。",
+      "写出样例中可以达到最小权值的一串移动。"
+    ],
+    "explanationSupplement": "到格子只能从上或左抵达，比较抵达这两个位置的最小代价，并加当前格的权。第一行、第一列各只有一种到法，需分别累加。行压缩后，在更新 dp[c] 前它表示上方，dp[c−1] 已更新表示左方。因此列需要从左到右扫描。样例路线右、右、下、下，权值 1+3+1+1+1=7。即使正下方的 1 比右边的 3 小，先往下也不能保证全程最优。\n时间 O(mn)，额外空间 O(n)，n 为列数。",
+    "source": {
+      "basis": "LeetCode 64 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/minimum-path-sum/"
+    },
+    "solutionTable": {
+      "caption": "累计最小权值",
+      "headers": [
+        "行",
+        "第 0 列",
+        "第 1 列",
+        "第 2 列"
+      ],
+      "rows": [
+        [
+          "0",
+          "1",
+          "4",
+          "5"
+        ],
+        [
+          "1",
+          "2",
+          "7",
+          "6"
+        ],
+        [
+          "2",
+          "6",
+          "8",
+          "7（终点）"
+        ]
+      ]
+    },
+    "number": 28
+  },
+  {
+    "id": "ds-classic-jump-game",
+    "conceptId": "ds-greedy",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "跳跃游戏",
+    "difficulty": "中等",
+    "stem": "每个数组值表示从当前位置能向右跳的最大步数，可以跳得更短。分别判断数组 [2,3,1,1,4] 和 [3,2,1,0,4] 能否从下标 0 到达最后一个下标。输入非空且元素非负。",
+    "prompts": [
+      "每检查一个可达位置，就记下边界能扩到哪里。",
+      "找出无法到达时最先超出边界的下标。"
+    ],
+    "explanationSupplement": "farthest 是已检查的可达起跳点所能覆盖的最右下标。初值为 0。只有 i≤farthest 才能从 i 起跳，由于从 i 可以选 1 到 nums[i] 中任意距离，扩展后仍覆盖连续位置。一旦 i>farthest，前面的可达位置全都无法跨到这个位置，后面的值也无法被用作跳板。第一组从下标 1 可扩张到 4。第二组边界停留在 3。单元素输入已经站在终点。\n时间 O(n)，额外空间 O(1)。",
+    "source": {
+      "basis": "LeetCode 55 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/jump-game/"
+    },
+    "number": 29
+  },
+  {
+    "id": "ds-classic-permutations",
+    "conceptId": "ds-backtracking",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "全排列",
+    "difficulty": "中等",
+    "stem": "输入由互不相同的整数构成。枚举 [1,2,3] 的所有排列，每个排列都必须使用这三个元素各一次。",
+    "prompts": [
+      "画出以 1 打头的两条完整分支。",
+      "保存答案后，如果只撤销 path 而忘记恢复 used，会漏掉什么？"
+    ],
+    "explanationSupplement": "递归的每一层决定排列的一项。循环中只试未用下标，将其标记后放入当前路径，递归返回时再同时撤销标记和压入。路径长度达到 n 就复制并保存。这样每个排列沿唯一的一串下标选择产生。样例中收集完 [1,2,3]，一路退回到 [1] 后才能用上之前的 3，产生 [1,3,2]。如果 n=0，空排列是唯一结果。\n输出 n! 个长度为 n 的排列，时间 O(n·n!)，递归栈、当前路径和使用标记共 O(n)，结果另占 O(n·n!)。",
+    "source": {
+      "basis": "LeetCode 46 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/permutations/"
+    },
+    "solutionTable": {
+      "caption": "以 1 打头的两个排列",
+      "headers": [
+        "步骤",
+        "path",
+        "说明"
+      ],
+      "rows": [
+        [
+          "选择 1、2",
+          "[1,2]",
+          "候选仅剩 3"
+        ],
+        [
+          "选择 3",
+          "[1,2,3]",
+          "复制完整排列"
+        ],
+        [
+          "撤销 3，再撤销 2",
+          "[1]",
+          "2、3 皆恢复为可用"
+        ],
+        [
+          "选择 3、2",
+          "[1,3,2]",
+          "复制另一完整排列"
+        ]
+      ]
+    },
+    "number": 30
+  }
+]
