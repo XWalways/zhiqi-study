@@ -1,0 +1,4403 @@
+[
+  {
+    "id": "ds-entry-trees",
+    "conceptId": "ds-trees",
+    "group": "随堂练习",
+    "type": "single",
+    "stem": "一棵树有 3 个度为 2 的结点和 1 个度为 1 的结点，其余是叶。共有多少个叶？",
+    "options": {
+      "A": "3",
+      "B": "4",
+      "C": "5",
+      "D": "7"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "边数按孩子数求和为 3×2+1=7。树有 8 个结点，减去四个非叶后剩 4 个叶。",
+    "number": 1
+  },
+  {
+    "id": "ds-classic-lowest-common-ancestor-of-a-binary-tree",
+    "conceptId": "ds-trees",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "二叉树的最近公共祖先",
+    "difficulty": "中等",
+    "stem": "树根为 3，左右孩子为 5 和 1，节点 5 的两个孩子为 6 和 2。求节点 6 与 2 的最近公共祖先，再求节点 5 与 2 的最近公共祖先。允许节点成为自己的祖先，假设两个目标节点均在树中。",
+    "prompts": [
+      "画出两条从根到目标的路径，找最后一个交点。",
+      "为什么递归遇到目标节点可以直接返回？"
+    ],
+    "explanationSupplement": "对每棵子树做后序查询。空树返回空，根就是目标时直接返回根：另一个目标若在下面，当前根就是两者的最近公共祖先。若在上面或另一棵子树，上层能继续判断。左右都返回节点，说明两边都有目标，当前根就是分岔点。一边返回节点，就将它向上传递。用节点引用判断身份，避免一般树中同值节点被误认。\n时间 O(n)，递归额外空间 O(h)，h 是树高。很深的退化树可改成显式栈和父节点表。",
+    "source": {
+      "basis": "LeetCode 236 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/lowest-common-ancestor-of-a-binary-tree/"
+    },
+    "number": 2
+  },
+  {
+    "id": "ds-topic-binary-tree-4",
+    "conceptId": "ds-trees",
+    "group": "经典练习",
+    "stem": "在完全 k 叉树中，每个内部节点恰好有 k 个子节点或没有子节点。当该树包含 n 个内部节点时，其叶子节点的数量为 ____：",
+    "type": "single",
+    "options": {
+      "A": "nk",
+      "B": "(n−1)k+1",
+      "C": "n(k−1)+1",
+      "D": "n(k−1)"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "把总边数写成结点总数减一，再按每个结点的孩子数求和。如果涉及森林，先把左孩子视为首孩子、右孩子视为兄弟。\n这道题对应「n(k−1)+1」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#4",
+      "references": [
+        {
+          "ref": "topic-binary_tree/4",
+          "label": "经典练习 · 二叉树 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#4"
+        }
+      ]
+    },
+    "number": 3
+  },
+  {
+    "id": "ds-year-2009-6",
+    "conceptId": "ds-trees",
+    "group": "年度题",
+    "stem": "将森林转换为对应的二叉树，若在二叉树中，结点 u 是结点 v 的父结点的父结点，则在原来的森林中，u 和 v 可能具有的关系是 ____。\nI. 父子关系\nII. 兄弟关系\nIII. u 的父结点与 v 的父结点是兄弟关系",
+    "type": "single",
+    "options": {
+      "A": "只有 II",
+      "B": "I 和 II",
+      "C": "I 和 III",
+      "D": "I、II 和 III"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "把总边数写成结点总数减一，再按每个结点的孩子数求和。如果涉及森林，先把左孩子视为首孩子、右孩子视为兄弟。\n这道题对应「I 和 II」。",
+    "source": {
+      "basis": "2009 年卷 · 第 6 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2009/#6",
+      "references": [
+        {
+          "ref": "year-2009/6",
+          "label": "2009 年卷 · 第 6 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2009/#6"
+        }
+      ]
+    },
+    "number": 4
+  },
+  {
+    "id": "ds-year-2010-5",
+    "conceptId": "ds-trees",
+    "group": "年度题",
+    "stem": "在一棵度数为 4 的树 T 中，若有 20 个度为 4 的结点，10 个度为 3 的结点，1 个度为 2 的结点，10 个度为 1 的结点，则树 T 的叶结点数目为 ____。",
+    "type": "single",
+    "options": {
+      "A": "41",
+      "B": "82",
+      "C": "113",
+      "D": "122"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "把总边数写成结点总数减一，再按每个结点的孩子数求和。如果涉及森林，先把左孩子视为首孩子、右孩子视为兄弟。\n这道题对应「82」。",
+    "source": {
+      "basis": "2010 年卷 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2010/#5",
+      "references": [
+        {
+          "ref": "year-2010/5",
+          "label": "2010 年卷 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2010/#5"
+        }
+      ]
+    },
+    "number": 5
+  },
+  {
+    "id": "ds-year-2013-4",
+    "conceptId": "ds-trees",
+    "group": "年度题",
+    "stem": "给定三叉树 T 中 6 个叶结点的权分别是 2，3，4，5，6，7，T 的带权（外部）路径长度最小是 ____。",
+    "type": "single",
+    "options": {
+      "A": "27",
+      "B": "46",
+      "C": "54",
+      "D": "56"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "把总边数写成结点总数减一，再按每个结点的孩子数求和。如果涉及森林，先把左孩子视为首孩子、右孩子视为兄弟。\n这道题对应「46」。",
+    "source": {
+      "basis": "2013 年卷 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2013/#4",
+      "references": [
+        {
+          "ref": "year-2013/4",
+          "label": "2013 年卷 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2013/#4"
+        }
+      ]
+    },
+    "number": 6
+  },
+  {
+    "id": "ds-year-2016-5",
+    "conceptId": "ds-trees",
+    "group": "年度题",
+    "stem": "若森林 F 有 15 条边、25 个结点，则 F 包含树的数目为 ____。",
+    "type": "single",
+    "options": {
+      "A": "8",
+      "B": "9",
+      "C": "10",
+      "D": "11"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "把总边数写成结点总数减一，再按每个结点的孩子数求和。如果涉及森林，先把左孩子视为首孩子、右孩子视为兄弟。\n这道题对应「10」。",
+    "source": {
+      "basis": "2016 年卷 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2016/#5",
+      "references": [
+        {
+          "ref": "year-2016/5",
+          "label": "2016 年卷 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2016/#5"
+        }
+      ]
+    },
+    "number": 7
+  },
+  {
+    "id": "ds-year-2022-4",
+    "conceptId": "ds-trees",
+    "group": "年度题",
+    "stem": "若三叉树 T 中有 244 个结点（叶结点的高度为 1），则 T 的高度至少是 ____。",
+    "type": "single",
+    "options": {
+      "A": "8",
+      "B": "7",
+      "C": "6",
+      "D": "5"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "把总边数写成结点总数减一，再按每个结点的孩子数求和。如果涉及森林，先把左孩子视为首孩子、右孩子视为兄弟。\n这道题对应「6」。",
+    "source": {
+      "basis": "2022 年卷 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2022/#4",
+      "references": [
+        {
+          "ref": "year-2022/4",
+          "label": "2022 年卷 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2022/#4"
+        }
+      ]
+    },
+    "number": 8
+  },
+  {
+    "id": "ds-year-2025-4",
+    "conceptId": "ds-trees",
+    "group": "年度题",
+    "stem": "关于二叉树及森林的说法中，正确的是？",
+    "type": "single",
+    "options": {
+      "A": "完全二叉树不存在度为 1 的结点",
+      "B": "任意一个森林可以转换为一棵二叉树。",
+      "C": "二叉树的分支结点个数比叶结点个数少",
+      "D": "链式树的根中保存的是最先计算的运算符"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "把总边数写成结点总数减一，再按每个结点的孩子数求和。如果涉及森林，先把左孩子视为首孩子、右孩子视为兄弟。\n这道题对应「任意一个森林可以转换为一棵二叉树。」。",
+    "source": {
+      "basis": "2025 年卷 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2025/#4",
+      "references": [
+        {
+          "ref": "year-2025/4",
+          "label": "2025 年卷 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2025/#4"
+        }
+      ]
+    },
+    "number": 9
+  },
+  {
+    "id": "ds-sim-5-6",
+    "conceptId": "ds-trees",
+    "group": "模拟题",
+    "stem": "由 4 棵树组成的森林中，第一、第二、第三和第四棵树中的结点数分别为 30、10、20、5，当把森林转换成二叉树后，对应二叉树中根结点的右子树的左子树的结点数为 ____。",
+    "type": "single",
+    "options": {
+      "A": "29",
+      "B": "9",
+      "C": "25",
+      "D": "19"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "把总边数写成结点总数减一，再按每个结点的孩子数求和。如果涉及森林，先把左孩子视为首孩子、右孩子视为兄弟。\n这道题对应「9」。",
+    "source": {
+      "basis": "模拟卷 5 · 第 6 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/5/#6",
+      "references": [
+        {
+          "ref": "sim-5/6",
+          "label": "模拟卷 5 · 第 6 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/5/#6"
+        }
+      ]
+    },
+    "number": 10
+  },
+  {
+    "id": "ds-sim-6-6",
+    "conceptId": "ds-trees",
+    "group": "模拟题",
+    "stem": "下列说法中，正确的是哪项？",
+    "type": "single",
+    "options": {
+      "A": "对于有 n 个结点的二叉树，其高度为 ⌈log₂n⌉",
+      "B": "完全二叉树中，若一个结点没有左孩子，则它必是叶结点",
+      "C": "高度为 h（h>0）的完全二叉树对应的森林所含的树的个数一定是 h",
+      "D": "一棵树中的叶子数一定等于其对应的二叉树的叶子数"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "把总边数写成结点总数减一，再按每个结点的孩子数求和。如果涉及森林，先把左孩子视为首孩子、右孩子视为兄弟。\n这道题对应「完全二叉树中，若一个结点没有左孩子，则它必是叶结点」。",
+    "source": {
+      "basis": "模拟卷 6 · 第 6 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/6/#6",
+      "references": [
+        {
+          "ref": "sim-6/6",
+          "label": "模拟卷 6 · 第 6 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/6/#6"
+        }
+      ]
+    },
+    "number": 11
+  },
+  {
+    "id": "ds-year-2011-6",
+    "conceptId": "ds-trees",
+    "group": "年度题",
+    "stem": "给定一棵有 2011 个结点的树，其叶结点个数为 116，该树对应的二叉树中无右孩子的结点数目为 ____。",
+    "type": "single",
+    "options": {
+      "A": "115",
+      "B": "116",
+      "C": "1895",
+      "D": "1896"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "把总边数写成结点总数减一，再按每个结点的孩子数求和。如果涉及森林，先把左孩子视为首孩子、右孩子视为兄弟。\n这道题对应「1896」。",
+    "source": {
+      "basis": "2011 年卷 · 第 6 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2011/#6",
+      "references": [
+        {
+          "ref": "year-2011/6",
+          "label": "2011 年卷 · 第 6 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2011/#6"
+        }
+      ]
+    },
+    "number": 12
+  },
+  {
+    "id": "ds-year-2014-5",
+    "conceptId": "ds-trees",
+    "group": "年度题",
+    "stem": "将森林 F 转换为对应的二叉树 T，F 中叶子的个数等于 ____。",
+    "type": "single",
+    "options": {
+      "A": "T 中叶结点的个数",
+      "B": "T 中度为 1 的结点个数",
+      "C": "T 中左孩子指针为空的结点个数",
+      "D": "T 中右孩子指针为空的结点个数"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "把总边数写成结点总数减一，再按每个结点的孩子数求和。如果涉及森林，先把左孩子视为首孩子、右孩子视为兄弟。\n这道题对应「T 中左孩子指针为空的结点个数」。",
+    "source": {
+      "basis": "2014 年卷 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2014/#5",
+      "references": [
+        {
+          "ref": "year-2014/5",
+          "label": "2014 年卷 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2014/#5"
+        }
+      ]
+    },
+    "number": 13
+  },
+  {
+    "id": "ds-year-2019-2",
+    "conceptId": "ds-trees",
+    "group": "年度题",
+    "stem": "若将一棵树 T 转化为对应的二又树 BT，则下列对 BT 的遍历中，其遍历序列与 T 的后根遍历序列相同的是哪项？",
+    "type": "single",
+    "options": {
+      "A": "先序遍历",
+      "B": "中序遍历",
+      "C": "后序遍历",
+      "D": "按层遍历"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "把总边数写成结点总数减一，再按每个结点的孩子数求和。如果涉及森林，先把左孩子视为首孩子、右孩子视为兄弟。\n这道题对应「中序遍历」。",
+    "source": {
+      "basis": "2019 年卷 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2019/#2",
+      "references": [
+        {
+          "ref": "year-2019/2",
+          "label": "2019 年卷 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2019/#2"
+        }
+      ]
+    },
+    "number": 14
+  },
+  {
+    "id": "ds-year-2021-9",
+    "conceptId": "ds-trees",
+    "group": "年度题",
+    "stem": "在一棵高度为 3 的 3 阶 B 树中，根为第 1 层，若第 2 层中有 4 个关键字，则该树的结点个数最大为 ____。",
+    "type": "single",
+    "options": {
+      "A": "11",
+      "B": "10",
+      "C": "9",
+      "D": "8"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "把总边数写成结点总数减一，再按每个结点的孩子数求和。如果涉及森林，先把左孩子视为首孩子、右孩子视为兄弟。\n这道题对应「11」。",
+    "source": {
+      "basis": "2021 年卷 · 第 9 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2021/#9",
+      "references": [
+        {
+          "ref": "year-2021/9",
+          "label": "2021 年卷 · 第 9 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2021/#9"
+        }
+      ]
+    },
+    "number": 15
+  },
+  {
+    "id": "ds-year-2026-4",
+    "conceptId": "ds-trees",
+    "group": "年度题",
+    "stem": "森林 F 中有 5 颗树，其节点个数分别为 2、3、4、5、7，森林中树的次序可以任意，问 F 对应的二叉树最小高度为多少？",
+    "type": "single",
+    "options": {
+      "A": "5",
+      "B": "6",
+      "C": "8",
+      "D": "10"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "把总边数写成结点总数减一，再按每个结点的孩子数求和。如果涉及森林，先把左孩子视为首孩子、右孩子视为兄弟。\n这道题对应「6」。",
+    "source": {
+      "basis": "2026 年卷 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2026/#4",
+      "references": [
+        {
+          "ref": "year-2026/4",
+          "label": "2026 年卷 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2026/#4"
+        }
+      ]
+    },
+    "number": 16
+  },
+  {
+    "id": "ds-year-2016-42",
+    "conceptId": "ds-trees",
+    "group": "年度题",
+    "stem": "如果一棵非空 k （ k≥2 ） 叉树 T 中每个非叶结点都有 k 个孩子，则称 T 为正则 k 叉树。并给出推导过程。",
+    "type": "case",
+    "explanationSupplement": "每个内部点提供 k 条父子边。m 个内部点共有 km 条边，总点数 km+1，叶数 (k−1)m+1。层数为 h 的树最多让每一层填满，结点数为 1+k+…+k^(h−1)=(k^h−1)/(k−1)。最少时只需一条从根到最深层的内部结点链，链上的 h−1 个内部点各附带 k 条边，总点数 1+(h−1)k。",
+    "prompts": [
+      "若 T 有 m 个非叶结点，则 T 中的叶结点有多少个？",
+      "若 T 的高度为 h （单结点的树 h=1 ），则 T 的结点数最多为多少个？最少为多少个？"
+    ],
+    "source": {
+      "basis": "2016 年卷 · 第 42 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2016/#42",
+      "references": [
+        {
+          "ref": "year-2016/42",
+          "label": "2016 年卷 · 第 42 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2016/#42"
+        }
+      ]
+    },
+    "number": 17
+  },
+  {
+    "id": "ds-sim-6-42",
+    "conceptId": "ds-trees",
+    "group": "模拟题",
+    "stem": "判断题图中文件目录的逻辑结构。画出从根到 A、B 及其后代的链式存储并写出字段类型。图中目录包括根、A、B、C、D、H、I、L、P、U，其他带字母的点表示文件。另证明所有哈夫曼树的总结点数为奇数。",
+    "figure": {
+      "asset": "assets/data-structures/ds-sim-6-42.svg",
+      "alt": "题设配图。按题干所列顺序读取结点、边、权值或选项标号。"
+    },
+    "type": "case",
+    "explanationSupplement": "目录关系是树。每个结点可存名称、是否目录、第一孩子与下一兄弟。根.first=A，A.next=B，A.first=D，D.next=E，D.first=J、J.next=K，B.first=F、F.next=G。哈夫曼树每个内部点两个孩子，若有 l 个叶就有 l−1 个内部点，总数 2l−1 为奇数。",
+    "source": {
+      "basis": "模拟卷 6 · 第 42 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/6/#42",
+      "references": [
+        {
+          "ref": "sim-6/42",
+          "label": "模拟卷 6 · 第 42 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/6/#42"
+        }
+      ]
+    },
+    "number": 18
+  },
+  {
+    "id": "ds-entry-binary-tree",
+    "conceptId": "ds-binary-tree",
+    "group": "随堂练习",
+    "type": "single",
+    "stem": "完全二叉树用 1 基顺序表保存。下标 3 的右孩子如果存在，它的下标是多少？",
+    "options": {
+      "A": "5",
+      "B": "6",
+      "C": "7",
+      "D": "8"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "1 基时左孩子为 2i，右孩子为 2i+1。代入 i=3 得 7，若 7 大于树的结点数则该孩子不存在。",
+    "number": 19
+  },
+  {
+    "id": "ds-topic-binary-tree-1",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "以下关于二叉树的说法中，哪项是正确的 ____？",
+    "type": "single",
+    "options": {
+      "A": "每棵二叉树要么是完全二叉树，要么是满二叉树。",
+      "B": "每棵完全二叉树同时也是满二叉树。",
+      "C": "每棵满二叉树同时也是完全二叉树。",
+      "D": "没有任何二叉树同时是完全二叉树和满二叉树。"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「每棵满二叉树同时也是完全二叉树。」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 1 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#1",
+      "references": [
+        {
+          "ref": "topic-binary_tree/1",
+          "label": "经典练习 · 二叉树 · 第 1 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#1"
+        }
+      ]
+    },
+    "number": 20
+  },
+  {
+    "id": "ds-topic-binary-tree-3",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "节点的层级是从根节点到该节点的距离。例如，根节点的层级为 1，根节点的左右子节点层级为 2。二叉树第 i 层上最多可能包含的节点数是 ____。",
+    "type": "single",
+    "options": {
+      "A": "2^(i−1)",
+      "B": "2^i",
+      "C": "2^(i+1)",
+      "D": "2^((i+1)/2)"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「2^(i−1)」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#3",
+      "references": [
+        {
+          "ref": "topic-binary_tree/3",
+          "label": "经典练习 · 二叉树 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#3"
+        }
+      ]
+    },
+    "number": 21
+  },
+  {
+    "id": "ds-topic-binary-tree-5",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "使用三个无标签的节点最多可以形成多少棵二叉树 ____？",
+    "type": "single",
+    "options": {
+      "A": "1",
+      "B": "5",
+      "C": "4",
+      "D": "3"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「5」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#5",
+      "references": [
+        {
+          "ref": "topic-binary_tree/5",
+          "label": "经典练习 · 二叉树 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#5"
+        }
+      ]
+    },
+    "number": 22
+  },
+  {
+    "id": "ds-topic-binary-tree-6",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "一棵有 n 个节点的根树中，每个节点有 0 或 3 个子节点。该树的叶节点数量为 ____：",
+    "type": "single",
+    "options": {
+      "A": "n/2",
+      "B": "(n−1)/3",
+      "C": "(n−1)/2",
+      "D": "(2n+1)/3"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「(2n+1)/3」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 6 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#6",
+      "references": [
+        {
+          "ref": "topic-binary_tree/6",
+          "label": "经典练习 · 二叉树 · 第 6 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#6"
+        }
+      ]
+    },
+    "number": 23
+  },
+  {
+    "id": "ds-topic-binary-tree-7",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "一个权重平衡树是一棵二叉树，其中每个节点的左子树中的节点数至少是右子树的一半，并且最大为右子树的两倍。对于包含 n 个节点的此类树，其最大可能的高度（从根到最远叶子路径上的节点数）最好用哪项描述？",
+    "type": "single",
+    "options": {
+      "A": "log_2n",
+      "B": "log_(4/3)n",
+      "C": "log_3n",
+      "D": "log_(3/2)n"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「log_(3/2)n」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 7 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#7",
+      "references": [
+        {
+          "ref": "topic-binary_tree/7",
+          "label": "经典练习 · 二叉树 · 第 7 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#7"
+        }
+      ]
+    },
+    "number": 24
+  },
+  {
+    "id": "ds-topic-binary-tree-8",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "在完全 n 叉树中，每个节点要么有 n 个子节点，要么没有子节点。设 I 为内部节点数， L 为叶子节点数。若 L=41 且 I=10 ，求 n 的值 ____。",
+    "type": "single",
+    "options": {
+      "A": "6",
+      "B": "3",
+      "C": "4",
+      "D": "5"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「5」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 8 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#8",
+      "references": [
+        {
+          "ref": "topic-binary_tree/8",
+          "label": "经典练习 · 二叉树 · 第 8 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#8"
+        }
+      ]
+    },
+    "number": 25
+  },
+  {
+    "id": "ds-topic-binary-tree-9",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "二叉树的高度是从根到任意叶子路径中的最大边数。高度为 h 的二叉树中节点的最大数量是 ____：",
+    "type": "single",
+    "options": {
+      "A": "2^h−1",
+      "B": "2^(h−1)−1",
+      "C": "2^(h+1)−1",
+      "D": "2×(h+1)"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「2^(h+1)−1」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 9 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#9",
+      "references": [
+        {
+          "ref": "topic-binary_tree/9",
+          "label": "经典练习 · 二叉树 · 第 9 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#9"
+        }
+      ]
+    },
+    "number": 26
+  },
+  {
+    "id": "ds-topic-binary-tree-10",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "将二叉树存储到数组 X 中的方案如下：X 的索引从 1 开始而非 0。根节点存储在 X[1]中。对于存储在 X[i]处的节点，其左子节点（如果存在）存储在 X[2i]中，右子节点（如果存在）存储在 X[2i+1]中。为了能够存储任意 n 个顶点的二叉树，X 的最小大小应为多少？",
+    "type": "single",
+    "options": {
+      "A": "log_2n",
+      "B": "n",
+      "C": "2n+1",
+      "D": "2^n−1"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「2^n−1」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 10 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#10",
+      "references": [
+        {
+          "ref": "topic-binary_tree/10",
+          "label": "经典练习 · 二叉树 · 第 10 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#10"
+        }
+      ]
+    },
+    "number": 27
+  },
+  {
+    "id": "ds-topic-binary-tree-12",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "考虑以下二叉树的嵌套表示法：(X Y Z) 表示节点 X 的左右子树分别为 Y 和 Z。注意 Y 和 Z 可能为 NULL，或进一步嵌套。哪项表示一个有效的二叉树？",
+    "type": "single",
+    "options": {
+      "A": "(1 2 (4 5 6 7))",
+      "B": "(1 (2 3 4) 5 6) 7)",
+      "C": "(1 (2 3 4)(5 6 7))",
+      "D": "(1 (2 3 NULL) (4 5))"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「(1 (2 3 4)(5 6 7))」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 12 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#12",
+      "references": [
+        {
+          "ref": "topic-binary_tree/12",
+          "label": "经典练习 · 二叉树 · 第 12 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#12"
+        }
+      ]
+    },
+    "number": 28
+  },
+  {
+    "id": "ds-topic-binary-tree-14",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "树的高度是指从根节点到叶节点的最长路径上的边数。高度为 5 的二叉树中，节点的最大数和最小数分别是 ____",
+    "type": "single",
+    "options": {
+      "A": "分别为 63 和 6",
+      "B": "分别为 64 和 5",
+      "C": "分别为 32 和 6",
+      "D": "分别为 31 和 5"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「分别为 63 和 6」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 14 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#14",
+      "references": [
+        {
+          "ref": "topic-binary_tree/14",
+          "label": "经典练习 · 二叉树 · 第 14 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#14"
+        }
+      ]
+    },
+    "number": 29
+  },
+  {
+    "id": "ds-topic-binary-tree-15",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "一棵二叉树 T 有 20 个叶子节点。该树中具有两个子节点的节点数量是 ____。",
+    "type": "single",
+    "options": {
+      "A": "18",
+      "B": "19",
+      "C": "17",
+      "D": "10 到 20 之间的任意数"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「19」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 15 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#15",
+      "references": [
+        {
+          "ref": "topic-binary_tree/15",
+          "label": "经典练习 · 二叉树 · 第 15 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#15"
+        }
+      ]
+    },
+    "number": 30
+  },
+  {
+    "id": "ds-topic-binary-tree-16",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "大小为 n 的整数数组可以通过从完全二叉树中索引为 ⌊(n - 1)/2⌋ 的节点开始，依次向上调整每个内部节点的堆结构（直到根节点 0）来转换为堆。这种构造方式所需的时间复杂度是： ____",
+    "type": "single",
+    "options": {
+      "A": "O(log_2n)",
+      "B": "O(n)",
+      "C": "O(n⋅log_2(log_2n))",
+      "D": "O(nlog_2n)"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「O(n)」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 16 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#16",
+      "references": [
+        {
+          "ref": "topic-binary_tree/16",
+          "label": "经典练习 · 二叉树 · 第 16 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#16"
+        }
+      ]
+    },
+    "number": 31
+  },
+  {
+    "id": "ds-topic-binary-tree-17",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "在一棵二叉树中，每个节点的左子树和右子树中的节点数之差最多为 2。如果树的高度为 h > 0，则该树的最小节点数是 ____。",
+    "type": "single",
+    "options": {
+      "A": "2^(h−1)",
+      "B": "2^(h−1)+1",
+      "C": "2h−1",
+      "D": "2h"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「2^(h−1)+1」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 17 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#17",
+      "references": [
+        {
+          "ref": "topic-binary_tree/17",
+          "label": "经典练习 · 二叉树 · 第 17 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#17"
+        }
+      ]
+    },
+    "number": 32
+  },
+  {
+    "id": "ds-topic-binary-tree-18",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "从根节点开始对二叉树执行广度优先搜索（BFS）。存在一个顶点 t，其距离根节点为 4。如果 t 是该 BFS 遍历中的第 n 个顶点，则 n 的最大可能值是多少？",
+    "type": "single",
+    "options": {
+      "A": "15",
+      "B": "16",
+      "C": "31",
+      "D": "32"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「31」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 18 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#18",
+      "references": [
+        {
+          "ref": "topic-binary_tree/18",
+          "label": "经典练习 · 二叉树 · 第 18 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#18"
+        }
+      ]
+    },
+    "number": 33
+  },
+  {
+    "id": "ds-topic-binary-tree-19",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "在一棵二叉树中，度为 1 的内部节点数为 5，度为 2 的内部节点数为 10。该二叉树中的叶子节点数是 ____：",
+    "type": "single",
+    "options": {
+      "A": "10",
+      "B": "11",
+      "C": "12",
+      "D": "15"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「11」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 19 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#19",
+      "references": [
+        {
+          "ref": "topic-binary_tree/19",
+          "label": "经典练习 · 二叉树 · 第 19 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#19"
+        }
+      ]
+    },
+    "number": 34
+  },
+  {
+    "id": "ds-topic-binary-tree-21",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "一棵包含 n>1 个节点的二叉树中，分别有 n_1 、 n_2 和 n_3 个度数为一、二和三的节点。节点的度数定义为其相邻节点的数量。 n_3 可以表示为 ____。",
+    "type": "single",
+    "options": {
+      "A": "n_1+n_2−1",
+      "B": "n_1−2",
+      "C": "(n_1+n_2)/(2)",
+      "D": "n_2−1"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「n_1−2」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 21 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#21",
+      "references": [
+        {
+          "ref": "topic-binary_tree/21",
+          "label": "经典练习 · 二叉树 · 第 21 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#21"
+        }
+      ]
+    },
+    "number": 35
+  },
+  {
+    "id": "ds-topic-binary-tree-22",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "一棵具有 n>1 个节点的二叉树中，分别有 n_1 、 n_2 和 n_3 个度为一、二和三的节点。节点的度定义为其相邻节点的数量。从上述树开始，在树中仍存在度为二的节点时，添加一条边连接该节点的两个相邻节点，然后移除该节点。最终将剩下多少条边？",
+    "type": "single",
+    "options": {
+      "A": "2×n_1−3",
+      "B": "n_2+2×n_1−2",
+      "C": "n_3−n_2",
+      "D": "n_2+n_1−2"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「2×n_1−3」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 22 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#22",
+      "references": [
+        {
+          "ref": "topic-binary_tree/22",
+          "label": "经典练习 · 二叉树 · 第 22 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#22"
+        }
+      ]
+    },
+    "number": 36
+  },
+  {
+    "id": "ds-topic-binary-tree-24",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "由 4 个节点组成的结构不同的二叉树可能有多少种？",
+    "type": "single",
+    "options": {
+      "A": "14",
+      "B": "12",
+      "C": "336",
+      "D": "168"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「14」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 24 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#24",
+      "references": [
+        {
+          "ref": "topic-binary_tree/24",
+          "label": "经典练习 · 二叉树 · 第 24 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#24"
+        }
+      ]
+    },
+    "number": 37
+  },
+  {
+    "id": "ds-topic-binary-tree-25",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "一个具有 10 个叶子节点的严格二叉树 ____",
+    "type": "single",
+    "options": {
+      "A": "不可能有超过 19 个节点",
+      "B": "正好有 19 个节点",
+      "C": "正好有 17 个节点",
+      "D": "正好有 20 个节点"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「正好有 19 个节点」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 25 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#25",
+      "references": [
+        {
+          "ref": "topic-binary_tree/25",
+          "label": "经典练习 · 二叉树 · 第 25 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#25"
+        }
+      ]
+    },
+    "number": 38
+  },
+  {
+    "id": "ds-topic-binary-tree-28",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "一个包含 n 个非叶子节点的完全二叉树共有多少个节点 ____？",
+    "type": "single",
+    "options": {
+      "A": "log_2n 个节点",
+      "B": "n+1 个节点",
+      "C": "2n 个节点",
+      "D": "2n+1 个节点"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 28 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#28",
+      "references": [
+        {
+          "ref": "topic-binary_tree/28",
+          "label": "经典练习 · 二叉树 · 第 28 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#28"
+        }
+      ]
+    },
+    "number": 39
+  },
+  {
+    "id": "ds-topic-binary-tree-29",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "假设你被给定一个包含 n 个节点的二叉树，其中每个节点恰好有零个或两个子节点。该树的最大高度将是 ____",
+    "type": "single",
+    "options": {
+      "A": "n/2−1",
+      "B": "n/2+1",
+      "C": "(n – 1)/2",
+      "D": "(n+1)/2"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 29 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#29",
+      "references": [
+        {
+          "ref": "topic-binary_tree/29",
+          "label": "经典练习 · 二叉树 · 第 29 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#29"
+        }
+      ]
+    },
+    "number": 40
+  },
+  {
+    "id": "ds-topic-binary-tree-30",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "包含 6 个节点的不同二叉树的数量是 ____。",
+    "type": "single",
+    "options": {
+      "A": "6",
+      "B": "42",
+      "C": "132",
+      "D": "256"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「132」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 30 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#30",
+      "references": [
+        {
+          "ref": "topic-binary_tree/30",
+          "label": "经典练习 · 二叉树 · 第 30 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#30"
+        }
+      ]
+    },
+    "number": 41
+  },
+  {
+    "id": "ds-topic-binary-tree-31",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "以下哪个节点数量可以构成一棵完全二叉树？",
+    "type": "single",
+    "options": {
+      "A": "8",
+      "B": "15",
+      "C": "14",
+      "D": "13"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「15」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 31 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#31",
+      "references": [
+        {
+          "ref": "topic-binary_tree/31",
+          "label": "经典练习 · 二叉树 · 第 31 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#31"
+        }
+      ]
+    },
+    "number": 42
+  },
+  {
+    "id": "ds-topic-binary-tree-32",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "具有以下性质的完全二叉树：每个节点的值至少不小于其子节点的值，这种数据结构被称为 ____",
+    "type": "single",
+    "options": {
+      "A": "二叉搜索树",
+      "B": "AVL 树",
+      "C": "完全平衡树",
+      "D": "堆"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「堆」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 32 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#32",
+      "references": [
+        {
+          "ref": "topic-binary_tree/32",
+          "label": "经典练习 · 二叉树 · 第 32 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#32"
+        }
+      ]
+    },
+    "number": 43
+  },
+  {
+    "id": "ds-topic-binary-tree-33",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "具有 n 个叶子节点的满二叉树包含 ____",
+    "type": "single",
+    "options": {
+      "A": "n 个节点",
+      "B": "log_2n 个节点",
+      "C": "2n−1 个节点",
+      "D": "2n 个节点"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 33 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#33",
+      "references": [
+        {
+          "ref": "topic-binary_tree/33",
+          "label": "经典练习 · 二叉树 · 第 33 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#33"
+        }
+      ]
+    },
+    "number": 44
+  },
+  {
+    "id": "ds-topic-binary-tree-35",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "考虑一个包含 7 个节点的完全二叉树。设 A 表示从根节点开始进行广度优先搜索（BFS）时前 3 个元素的集合，B 表示从根节点开始进行深度优先搜索（DFS）时前 3 个元素的集合。|A−B|的值是 ____。",
+    "type": "single",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「1」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 35 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#35",
+      "references": [
+        {
+          "ref": "topic-binary_tree/35",
+          "label": "经典练习 · 二叉树 · 第 35 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#35"
+        }
+      ]
+    },
+    "number": 45
+  },
+  {
+    "id": "ds-topic-binary-tree-38",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "考虑一个 n 元素二叉堆的数组表示形式，其中元素存储在数组的索引 1 到索引 n 之间。对于存储在数组索引 i 处的元素（ i≤n ），其父节点的索引是 ____：",
+    "type": "single",
+    "options": {
+      "A": "⌈i/2⌉",
+      "B": "⌊i/2⌋",
+      "C": "⌈(i+1)/2⌉",
+      "D": "⌊(i+1)/2⌋"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「⌊i/2⌋」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 38 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#38",
+      "references": [
+        {
+          "ref": "topic-binary_tree/38",
+          "label": "经典练习 · 二叉树 · 第 38 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#38"
+        }
+      ]
+    },
+    "number": 46
+  },
+  {
+    "id": "ds-topic-binary-tree-39",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "在对大小为 n 的已排序数组进行递归二分查找时，最坏情况下执行的算术运算次数是多少？",
+    "type": "single",
+    "options": {
+      "A": "Θ(√n)",
+      "B": "Θ(log₂(n))",
+      "C": "Θ(n²)",
+      "D": "Θ(n)"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「Θ(log₂(n))」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 39 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#39",
+      "references": [
+        {
+          "ref": "topic-binary_tree/39",
+          "label": "经典练习 · 二叉树 · 第 39 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#39"
+        }
+      ]
+    },
+    "number": 47
+  },
+  {
+    "id": "ds-topic-binary-tree-40",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "考虑一个包含 n 个节点的二叉树，其中每个节点最多有两个子节点。树的高度定义为从根节点到任意叶节点的最大边数。关于该二叉树的高度 h ，哪项陈述是正确的？",
+    "type": "single",
+    "options": {
+      "A": "树的高度总是等于 n−1 。",
+      "B": "树的高度可以大于或等于 n−1 。",
+      "C": "树的高度总是等于 log_2n 。",
+      "D": "树的高度可以大于或等于 log_2n 。"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 40 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#40",
+      "references": [
+        {
+          "ref": "topic-binary_tree/40",
+          "label": "经典练习 · 二叉树 · 第 40 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#40"
+        }
+      ]
+    },
+    "number": 48
+  },
+  {
+    "id": "ds-topic-binary-tree-46",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "哪项是正确的？",
+    "type": "single",
+    "options": {
+      "A": "AVL 树比红黑树更平衡，但在插入和删除时可能需要更多的旋转。",
+      "B": "AVL 树和红黑树的高度通常相同，但 AVL 树在插入和删除时可能需要更多的旋转。",
+      "C": "红黑树比 AVL 树更平衡，但在插入和删除时可能需要更多的旋转。",
+      "D": "AVL 树和红黑树的高度通常相同，但红黑树在插入和删除时可能需要更多的旋转。"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「AVL 树比红黑树更平衡，但在插入和删除时可能需要更多的旋转。」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 46 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#46",
+      "references": [
+        {
+          "ref": "topic-binary_tree/46",
+          "label": "经典练习 · 二叉树 · 第 46 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#46"
+        }
+      ]
+    },
+    "number": 49
+  },
+  {
+    "id": "ds-topic-binary-tree-51",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "哪项是正确的？",
+    "type": "single",
+    "options": {
+      "A": "AVL 树的搜索成本是 O(logn) ，但二叉搜索树的是 O(n)",
+      "B": "AVL 树的搜索成本是 O(logn) ，但完全二叉树的是 O(nlogn)",
+      "C": "二叉搜索树的搜索成本是 O(logn) ，但 AVL 树的是 O(n)",
+      "D": "AVL 树的搜索成本是 O(nlogn) ，但二叉搜索树的是 O(n)"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 51 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#51",
+      "references": [
+        {
+          "ref": "topic-binary_tree/51",
+          "label": "经典练习 · 二叉树 · 第 51 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#51"
+        }
+      ]
+    },
+    "number": 50
+  },
+  {
+    "id": "ds-year-2011-4",
+    "conceptId": "ds-binary-tree",
+    "group": "年度题",
+    "stem": "若一棵完全二叉树有 768 个结点，则该二叉树中叶结点的数目为 ____",
+    "type": "single",
+    "options": {
+      "A": "257",
+      "B": "258",
+      "C": "384",
+      "D": "385"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「384」。",
+    "source": {
+      "basis": "2011 年卷 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2011/#4",
+      "references": [
+        {
+          "ref": "year-2011/4",
+          "label": "2011 年卷 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2011/#4"
+        }
+      ]
+    },
+    "number": 51
+  },
+  {
+    "id": "ds-year-2018-4",
+    "conceptId": "ds-binary-tree",
+    "group": "年度题",
+    "stem": "设一棵非空完全二叉树 T 的所有叶结点均位于同一层，且每个非叶结点都有 2 个子结点。若 T 有 k 个叶结点，则 T 的结点总数是 ____。",
+    "type": "single",
+    "options": {
+      "A": "2k−1",
+      "B": "2k",
+      "C": "k^2",
+      "D": "2^k−1"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「2k−1」。",
+    "source": {
+      "basis": "2018 年卷 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2018/#4",
+      "references": [
+        {
+          "ref": "year-2018/4",
+          "label": "2018 年卷 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2018/#4"
+        }
+      ]
+    },
+    "number": 52
+  },
+  {
+    "id": "ds-year-2020-3",
+    "conceptId": "ds-binary-tree",
+    "group": "年度题",
+    "stem": "对于任意一棵高度为 5 且有 10 个节点的二叉树，若使用顺序存储结构保存，每个结点占 1 个存储单元（仅存放结点的数据信息），则存放该二叉树需要的存储单元数量至少是 ____。",
+    "type": "single",
+    "options": {
+      "A": "31",
+      "B": "16",
+      "C": "15",
+      "D": "10"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「31」。",
+    "source": {
+      "basis": "2020 年卷 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2020/#3",
+      "references": [
+        {
+          "ref": "year-2020/3",
+          "label": "2020 年卷 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2020/#3"
+        }
+      ]
+    },
+    "number": 53
+  },
+  {
+    "id": "ds-year-2025-3",
+    "conceptId": "ds-binary-tree",
+    "group": "年度题",
+    "stem": "若二叉树的节点值均为正整数，使用顺序存储方式保存在数组 R 中，用 -1 表示节点不存在，则下列数组中，不能表示一棵二叉树的是哪项？",
+    "type": "single",
+    "options": {
+      "A": "R[] = {20, 15, 40, -1, -1, 35}",
+      "B": "R[] = {15, 40, 10, 18, 35, -1, -1}",
+      "C": "R[] = {15, 40, 10, -1, -1, -1, 12}",
+      "D": "R[] = {17, 20, 35, -1, 18, 45, -1, -1, 19, 27}"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「R[] = {17, 20, 35, -1, 18, 45, -1, -1, 19, 27}」。",
+    "source": {
+      "basis": "2025 年卷 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2025/#3",
+      "references": [
+        {
+          "ref": "year-2025/3",
+          "label": "2025 年卷 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2025/#3"
+        }
+      ]
+    },
+    "number": 54
+  },
+  {
+    "id": "ds-sim-1-3",
+    "conceptId": "ds-binary-tree",
+    "group": "模拟题",
+    "stem": "给定 A[1..N] 是一棵顺序存储的完全二叉树，9 号结点和 11 号结点共同的祖先是 ____。",
+    "type": "single",
+    "options": {
+      "A": "4",
+      "B": "6",
+      "C": "2",
+      "D": "8"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「2」。",
+    "source": {
+      "basis": "模拟卷 1 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/1/#3",
+      "references": [
+        {
+          "ref": "sim-1/3",
+          "label": "模拟卷 1 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/1/#3"
+        }
+      ]
+    },
+    "number": 55
+  },
+  {
+    "id": "ds-sim-2-4",
+    "conceptId": "ds-binary-tree",
+    "group": "模拟题",
+    "stem": "设高度为 100 的二叉树上只有度为 0 和度为 2 的结点，则此类二叉树中所包含的结点数最少为 ____。",
+    "type": "single",
+    "options": {
+      "A": "100",
+      "B": "201",
+      "C": "199",
+      "D": "200"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「199」。",
+    "source": {
+      "basis": "模拟卷 2 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/2/#4",
+      "references": [
+        {
+          "ref": "sim-2/4",
+          "label": "模拟卷 2 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/2/#4"
+        }
+      ]
+    },
+    "number": 56
+  },
+  {
+    "id": "ds-sim-3-4",
+    "conceptId": "ds-binary-tree",
+    "group": "模拟题",
+    "stem": "有关二叉树下列说法正确的是哪项？",
+    "type": "single",
+    "options": {
+      "A": "二叉树的度为 2",
+      "B": "一棵二叉树的度可以小于 2",
+      "C": "二叉树中至少有一个结点的度为 2",
+      "D": "二叉树就是度为 2 的有序树"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「一棵二叉树的度可以小于 2」。",
+    "source": {
+      "basis": "模拟卷 3 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/3/#4",
+      "references": [
+        {
+          "ref": "sim-3/4",
+          "label": "模拟卷 3 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/3/#4"
+        }
+      ]
+    },
+    "number": 57
+  },
+  {
+    "id": "ds-sim-4-3",
+    "conceptId": "ds-binary-tree",
+    "group": "模拟题",
+    "stem": "若一棵深度为 6 的完全二叉树的第 6 层有 3 个叶子结点，则该二叉树共有 ____ 个叶子结点。",
+    "type": "single",
+    "options": {
+      "A": "17",
+      "B": "18",
+      "C": "19",
+      "D": "20"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「17」。",
+    "source": {
+      "basis": "模拟卷 4 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/4/#3",
+      "references": [
+        {
+          "ref": "sim-4/3",
+          "label": "模拟卷 4 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/4/#3"
+        }
+      ]
+    },
+    "number": 58
+  },
+  {
+    "id": "ds-sim-5-4",
+    "conceptId": "ds-binary-tree",
+    "group": "模拟题",
+    "stem": "一般说来，若深度为 k 的 n 个结点的二叉树具有最小路径长度时，第 k 层（根为第 1 层）上的结点数为 ____。",
+    "type": "single",
+    "options": {
+      "A": "n−2^(k−2)+1",
+      "B": "n−2^(k−1)+1",
+      "C": "n−2^k+n",
+      "D": "n−2^(k−1)"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「n−2^(k−1)+1」。",
+    "source": {
+      "basis": "模拟卷 5 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/5/#4",
+      "references": [
+        {
+          "ref": "sim-5/4",
+          "label": "模拟卷 5 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/5/#4"
+        }
+      ]
+    },
+    "number": 59
+  },
+  {
+    "id": "ds-sim-6-4",
+    "conceptId": "ds-binary-tree",
+    "group": "模拟题",
+    "stem": "若一棵二叉树中有 24 个叶结点，有 28 个仅有一个孩子的结点，则该二叉树的总结点数为 ____。",
+    "type": "single",
+    "options": {
+      "A": "70",
+      "B": "73",
+      "C": "75",
+      "D": "77"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「75」。",
+    "source": {
+      "basis": "模拟卷 6 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/6/#4",
+      "references": [
+        {
+          "ref": "sim-6/4",
+          "label": "模拟卷 6 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/6/#4"
+        }
+      ]
+    },
+    "number": 60
+  },
+  {
+    "id": "ds-topic-binary-tree-49",
+    "conceptId": "ds-binary-tree",
+    "group": "经典练习",
+    "stem": "需要一种数据结构来存储一组整数，使得以下每种操作都可以在 O(log n) 时间内完成（其中 n 是集合中元素的数量）： I. 删除最小元素 II. 如果元素不在集合中则插入该元素\n以下哪种数据结构可以用于此目的？",
+    "type": "single",
+    "options": {
+      "A": "可以使用堆但不能使用平衡二叉搜索树",
+      "B": "可以使用平衡二叉搜索树但不能使用堆",
+      "C": "堆和平衡二叉搜索树都可以使用",
+      "D": "堆和平衡二叉搜索树都不能使用"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「可以使用平衡二叉搜索树但不能使用堆」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 49 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#49",
+      "references": [
+        {
+          "ref": "topic-binary_tree/49",
+          "label": "经典练习 · 二叉树 · 第 49 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#49"
+        }
+      ]
+    },
+    "number": 61
+  },
+  {
+    "id": "ds-year-2009-5",
+    "conceptId": "ds-binary-tree",
+    "group": "年度题",
+    "stem": "给定一棵完全二叉树的第 6 层（设根为第 1 层）有 8 个叶结点，则该完全二叉树的结点个数最大为 ____。",
+    "type": "single",
+    "options": {
+      "A": "39",
+      "B": "52",
+      "C": "111",
+      "D": "119"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「111」。",
+    "source": {
+      "basis": "2009 年卷 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2009/#5",
+      "references": [
+        {
+          "ref": "year-2009/5",
+          "label": "2009 年卷 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2009/#5"
+        }
+      ]
+    },
+    "number": 62
+  },
+  {
+    "id": "ds-sim-2-5",
+    "conceptId": "ds-binary-tree",
+    "group": "模拟题",
+    "stem": "由某种序列可以唯一地确定一棵二叉树，不能唯一地确定一棵二叉树是 ____。",
+    "type": "single",
+    "options": {
+      "A": "先序序列和中序序列",
+      "B": "后序序列和中序序列",
+      "C": "中序序列和层序序列",
+      "D": "先序序列和层序序列"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「先序序列和层序序列」。",
+    "source": {
+      "basis": "模拟卷 2 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/2/#5",
+      "references": [
+        {
+          "ref": "sim-2/5",
+          "label": "模拟卷 2 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/2/#5"
+        }
+      ]
+    },
+    "number": 63
+  },
+  {
+    "id": "ds-sim-4-10",
+    "conceptId": "ds-binary-tree",
+    "group": "模拟题",
+    "stem": "从二叉树的任一结点出发到根的路径上，所经过的结点序列必按其关键字降序排列的是哪项？",
+    "type": "single",
+    "options": {
+      "A": "二叉排序树",
+      "B": "大顶堆",
+      "C": "小顶堆",
+      "D": "平衡二叉树"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「小顶堆」。",
+    "source": {
+      "basis": "模拟卷 4 · 第 10 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/4/#10",
+      "references": [
+        {
+          "ref": "sim-4/10",
+          "label": "模拟卷 4 · 第 10 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/4/#10"
+        }
+      ]
+    },
+    "number": 64
+  },
+  {
+    "id": "ds-sim-5-3",
+    "conceptId": "ds-binary-tree",
+    "group": "模拟题",
+    "stem": "在下列遍历算法中，在遍历序列中叶结点之间的次序可能与其他算法不同的算法是 ____。",
+    "type": "single",
+    "options": {
+      "A": "先序遍历算法",
+      "B": "中序遍历算法",
+      "C": "后序遍历算法",
+      "D": "层次遍历算法"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「层次遍历算法」。",
+    "source": {
+      "basis": "模拟卷 5 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/5/#3",
+      "references": [
+        {
+          "ref": "sim-5/3",
+          "label": "模拟卷 5 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/5/#3"
+        }
+      ]
+    },
+    "number": 65
+  },
+  {
+    "id": "ds-sim-6-7",
+    "conceptId": "ds-binary-tree",
+    "group": "模拟题",
+    "stem": "给定结点个数 n，在下面二叉树中，叶结点个数不能确定的是哪项？",
+    "type": "single",
+    "options": {
+      "A": "满二叉树",
+      "B": "完全二叉树",
+      "C": "哈夫曼树",
+      "D": "二叉排序树"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「二叉排序树」。",
+    "source": {
+      "basis": "模拟卷 6 · 第 7 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/6/#7",
+      "references": [
+        {
+          "ref": "sim-6/7",
+          "label": "模拟卷 6 · 第 7 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/6/#7"
+        }
+      ]
+    },
+    "number": 66
+  },
+  {
+    "id": "ds-sim-8-4",
+    "conceptId": "ds-binary-tree",
+    "group": "模拟题",
+    "stem": "题图中的的二叉树是 ____。",
+    "figure": {
+      "asset": "assets/data-structures/ds-sim-8-4.svg",
+      "alt": "题设配图。按题干所列顺序读取结点、边、权值或选项标号。"
+    },
+    "type": "single",
+    "options": {
+      "A": "二叉判定树",
+      "B": "二叉排序树",
+      "C": "二叉平衡树",
+      "D": "堆"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先声明根按第几层计。按层给每点编号，分清满树、完全树和任意二叉树。计数时可同时用总边数与度数和。\n这道题对应「二叉排序树」。",
+    "source": {
+      "basis": "模拟卷 8 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/8/#4",
+      "references": [
+        {
+          "ref": "sim-8/4",
+          "label": "模拟卷 8 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/8/#4"
+        }
+      ]
+    },
+    "number": 67
+  },
+  {
+    "id": "ds-entry-traversal",
+    "conceptId": "ds-traversal",
+    "group": "随堂练习",
+    "type": "single",
+    "stem": "二叉树 A 的左右孩子为 B、C，D 是 B 的右孩子。按中序访问的序列是什么？",
+    "options": {
+      "A": "A B D C",
+      "B": "B D A C",
+      "C": "D B C A",
+      "D": "A B C D"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先完整处理中序左子树 B：左空、访问 B、右访问 D。然后访问根 A，最后访问右子树 C。",
+    "number": 68
+  },
+  {
+    "id": "ds-classic-binary-tree-maximum-path-sum",
+    "conceptId": "ds-traversal",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "二叉树中的最大路径和",
+    "difficulty": "困难",
+    "stem": "一棵非空二叉树的根为 −10，两个孩子为 9 和 20，节点 20 的孩子为 15 和 7。一条路径可从任意节点开始、在任意节点结束，每个节点最多经过一次。求最大路径和。",
+    "prompts": [
+      "写出样例中权重最大的路径。",
+      "为什么在节点上更新答案时可以取两边，返回给父节点时只能取一边？"
+    ],
+    "explanationSupplement": "先按后序算左右孩子能向本节点提供的最大单臂贡献。若孩子贡献为负，本节点可选择跳过它，计作 0。以当前节点为最高点的路径可以拼两条臂，候选和为左臂＋当前值＋右臂。向父节点报告时只返回当前值加较好的单侧贡献，才能保证父节点的路径仍没有分叉。全负树中答案仍必须包含一个节点，所以全局最大值初始不能为 0。\n时间 O(n)，递归额外空间 O(h)。",
+    "source": {
+      "basis": "LeetCode 124 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/binary-tree-maximum-path-sum/"
+    },
+    "solutionTable": {
+      "caption": "两臂候选与向上传值",
+      "headers": [
+        "节点",
+        "左臂",
+        "右臂",
+        "两侧拼接候选",
+        "向父节点返回"
+      ],
+      "rows": [
+        [
+          "20",
+          "15",
+          "7",
+          "42",
+          "35"
+        ],
+        [
+          "−10",
+          "9",
+          "35",
+          "34",
+          "25"
+        ]
+      ]
+    },
+    "number": 69
+  },
+  {
+    "id": "ds-topic-binary-tree-13",
+    "conceptId": "ds-traversal",
+    "group": "经典练习",
+    "stem": "考虑一棵二叉树中的一个节点 X。给定 X 有两个子节点，设 Y 为 X 的中序后继。以下关于 Y 的说法正确的是哪项？ ？",
+    "type": "single",
+    "options": {
+      "A": "Y 没有右子节点",
+      "B": "Y 没有左子节点",
+      "C": "Y 有两个子节点",
+      "D": "以上都不对"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先圈出根、左树和右树，再标出访问根的相对时机。层序把同层顶点放到队列中，递归遍历则要先完成一侧子树。\n这道题对应「Y 没有左子节点」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 13 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#13",
+      "references": [
+        {
+          "ref": "topic-binary_tree/13",
+          "label": "经典练习 · 二叉树 · 第 13 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#13"
+        }
+      ]
+    },
+    "number": 70
+  },
+  {
+    "id": "ds-topic-binary-tree-37",
+    "conceptId": "ds-traversal",
+    "group": "经典练习",
+    "stem": "某二叉树的中序遍历和先序遍历结果分别为 d b e a f c g 和 a b d e c f g。该二叉树的后序遍历结果为 ____：",
+    "type": "single",
+    "options": {
+      "A": "e d b g f c a",
+      "B": "e d b f g c a",
+      "C": "d e b f g c a",
+      "D": "d e f g b c a"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先圈出根、左树和右树，再标出访问根的相对时机。层序把同层顶点放到队列中，递归遍历则要先完成一侧子树。\n这道题对应「d e b f g c a」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 37 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#37",
+      "references": [
+        {
+          "ref": "topic-binary_tree/37",
+          "label": "经典练习 · 二叉树 · 第 37 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#37"
+        }
+      ]
+    },
+    "number": 71
+  },
+  {
+    "id": "ds-year-2024-3",
+    "conceptId": "ds-traversal",
+    "group": "年度题",
+    "stem": "p、q、v 都是二叉树 T 中的结点，二叉树 T 的中序遍历为 ···, p，v，q，··· ，其中 v 有两个孩子结点，则下列说法正确的是哪项？",
+    "type": "single",
+    "options": {
+      "A": "p 没右孩子，q 没左孩子",
+      "B": "p 没右孩子，q 有左孩子",
+      "C": "p 有右孩子，q 没左孩子",
+      "D": "p 有右孩子，q 有左孩子"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "先圈出根、左树和右树，再标出访问根的相对时机。层序把同层顶点放到队列中，递归遍历则要先完成一侧子树。\n这道题对应「p 没右孩子，q 没左孩子」。",
+    "source": {
+      "basis": "2024 年卷 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2024/#3",
+      "references": [
+        {
+          "ref": "year-2024/3",
+          "label": "2024 年卷 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2024/#3"
+        }
+      ]
+    },
+    "number": 72
+  },
+  {
+    "id": "ds-sim-3-5",
+    "conceptId": "ds-traversal",
+    "group": "模拟题",
+    "stem": "前序遍历和中序遍历结果相同的二叉树为 ____。 I. 只有根结点的二叉树 II. 根结点无右孩子的二叉树 III. 所有结点只有左子树的二叉树 IV. 所有结点只有右子树的二叉树",
+    "type": "single",
+    "options": {
+      "A": "仅有 I",
+      "B": "I、II 和 IV",
+      "C": "I 和 III",
+      "D": "I 和 IV"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "先圈出根、左树和右树，再标出访问根的相对时机。层序把同层顶点放到队列中，递归遍历则要先完成一侧子树。\n这道题对应「I 和 IV」。",
+    "source": {
+      "basis": "模拟卷 3 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/3/#5",
+      "references": [
+        {
+          "ref": "sim-3/5",
+          "label": "模拟卷 3 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/3/#5"
+        }
+      ]
+    },
+    "number": 73
+  },
+  {
+    "id": "ds-topic-binary-tree-20",
+    "conceptId": "ds-traversal",
+    "group": "经典练习",
+    "stem": "给定以下三个序列分别是某二叉树的先序、中序和后序遍历结果，但顺序未知。请从下列选项中选出正确的陈述 ____。\nI. MBCAFHPYK II. KAMCBYPFH III. MABCKYFPH",
+    "type": "single",
+    "options": {
+      "A": "I 和 II 分别是先序和中序遍历序列",
+      "B": "I 和 III 分别是先序和后序遍历序列",
+      "C": "II 是中序遍历序列，但无法确定其余两个序列的类型",
+      "D": "II 和 III 分别是先序和中序遍历序列"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "先圈出根、左树和右树，再标出访问根的相对时机。层序把同层顶点放到队列中，递归遍历则要先完成一侧子树。\n这道题对应「II 和 III 分别是先序和中序遍历序列」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 20 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#20",
+      "references": [
+        {
+          "ref": "topic-binary_tree/20",
+          "label": "经典练习 · 二叉树 · 第 20 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#20"
+        }
+      ]
+    },
+    "number": 74
+  },
+  {
+    "id": "ds-topic-binary-tree-36",
+    "conceptId": "ds-traversal",
+    "group": "经典练习",
+    "stem": "哪项序列表示给定树的后序遍历序列？ a 是根节点，左子节点是 b，右子节点是 e； b 的左子节点是 c，右子节点是 d； e 的左子节点是 f； c 的左子节点是 g。",
+    "type": "single",
+    "options": {
+      "A": "f e g c d b a",
+      "B": "g c b d a f e",
+      "C": "g c d b f e a",
+      "D": "f e d g c b a"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先圈出根、左树和右树，再标出访问根的相对时机。层序把同层顶点放到队列中，递归遍历则要先完成一侧子树。\n这道题对应「g c d b f e a」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 36 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#36",
+      "references": [
+        {
+          "ref": "topic-binary_tree/36",
+          "label": "经典练习 · 二叉树 · 第 36 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#36"
+        }
+      ]
+    },
+    "number": 75
+  },
+  {
+    "id": "ds-year-2009-3",
+    "conceptId": "ds-traversal",
+    "group": "年度题",
+    "stem": "给定二叉树见题图。设 N 代表二叉树的根，L 代表根结点的左子树，R 代表根结点的右子树。若遍历后的结点序列是 3，1，7，5，6，2，4，则其遍历方式是 ____。",
+    "figure": {
+      "asset": "assets/data-structures/ds-year-2009-3.svg",
+      "alt": "题设配图。按题干所列顺序读取结点、边、权值或选项标号。"
+    },
+    "type": "single",
+    "options": {
+      "A": "LRN",
+      "B": "NRL",
+      "C": "RLN",
+      "D": "RNL"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "先圈出根、左树和右树，再标出访问根的相对时机。层序把同层顶点放到队列中，递归遍历则要先完成一侧子树。\n这道题对应「RNL」。",
+    "source": {
+      "basis": "2009 年卷 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2009/#3",
+      "references": [
+        {
+          "ref": "year-2009/3",
+          "label": "2009 年卷 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2009/#3"
+        }
+      ]
+    },
+    "number": 76
+  },
+  {
+    "id": "ds-year-2011-5",
+    "conceptId": "ds-traversal",
+    "group": "年度题",
+    "stem": "若一棵二叉树的前序遍历序列和后序遍历序列分别为 1,2,3,4 和 4,3,2,1，则该二叉树的中序遍历序列不会是 ____",
+    "type": "single",
+    "options": {
+      "A": "1,2,3,4",
+      "B": "2,3,4,1",
+      "C": "3,2,4,1",
+      "D": "4,3,2,1"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先圈出根、左树和右树，再标出访问根的相对时机。层序把同层顶点放到队列中，递归遍历则要先完成一侧子树。\n这道题对应「3,2,4,1」。",
+    "source": {
+      "basis": "2011 年卷 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2011/#5",
+      "references": [
+        {
+          "ref": "year-2011/5",
+          "label": "2011 年卷 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2011/#5"
+        }
+      ]
+    },
+    "number": 77
+  },
+  {
+    "id": "ds-year-2012-3",
+    "conceptId": "ds-traversal",
+    "group": "年度题",
+    "stem": "若一棵二叉树的前序遍历序列为 a, e, b, d, c，后序遍历序列为 b, c, d, e, a，则根结点的孩子结点 ____。",
+    "type": "single",
+    "options": {
+      "A": "只有 e",
+      "B": "有 e、b",
+      "C": "有 e、c",
+      "D": "无法确定"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "先圈出根、左树和右树，再标出访问根的相对时机。层序把同层顶点放到队列中，递归遍历则要先完成一侧子树。\n这道题对应「只有 e」。",
+    "source": {
+      "basis": "2012 年卷 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2012/#3",
+      "references": [
+        {
+          "ref": "year-2012/3",
+          "label": "2012 年卷 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2012/#3"
+        }
+      ]
+    },
+    "number": 78
+  },
+  {
+    "id": "ds-year-2017-4",
+    "conceptId": "ds-traversal",
+    "group": "年度题",
+    "stem": "要使一颗非空二叉树的先序序列与中序序列相同，其所有非叶节点须满足的条件是 ____",
+    "type": "single",
+    "options": {
+      "A": "只有左子树",
+      "B": "只有右子树",
+      "C": "结点的度均为 1",
+      "D": "结点的度均为 2"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先圈出根、左树和右树，再标出访问根的相对时机。层序把同层顶点放到队列中，递归遍历则要先完成一侧子树。\n这道题对应「只有右子树」。",
+    "source": {
+      "basis": "2017 年卷 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2017/#4",
+      "references": [
+        {
+          "ref": "year-2017/4",
+          "label": "2017 年卷 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2017/#4"
+        }
+      ]
+    },
+    "number": 79
+  },
+  {
+    "id": "ds-year-2017-5",
+    "conceptId": "ds-traversal",
+    "group": "年度题",
+    "stem": "给定一颗二叉树的树形见题图，其后序序列为 e，a，c，b，d，g，f，树中与结点 a 同层的结点是 ____",
+    "figure": {
+      "asset": "assets/data-structures/ds-year-2017-5.svg",
+      "alt": "题设配图。按题干所列顺序读取结点、边、权值或选项标号。"
+    },
+    "type": "single",
+    "options": {
+      "A": "c",
+      "B": "d",
+      "C": "f",
+      "D": "g"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先圈出根、左树和右树，再标出访问根的相对时机。层序把同层顶点放到队列中，递归遍历则要先完成一侧子树。\n这道题对应「d」。",
+    "source": {
+      "basis": "2017 年卷 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2017/#5",
+      "references": [
+        {
+          "ref": "year-2017/5",
+          "label": "2017 年卷 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2017/#5"
+        }
+      ]
+    },
+    "number": 80
+  },
+  {
+    "id": "ds-year-2020-4",
+    "conceptId": "ds-traversal",
+    "group": "年度题",
+    "stem": "给定森林 F 及与之对应的二叉树 T，若 F 的先根遍历序列是 a,b,c,d,e,f，中根遍历序列是 b,a,d,f,e,c，则 T 的后根遍历序列是 ____。",
+    "type": "single",
+    "options": {
+      "A": "b,a,d,f,e,c",
+      "B": "b,d,f,e,c,a",
+      "C": "b,f,e,d,c,a",
+      "D": "f,e,d,c,b,a"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先圈出根、左树和右树，再标出访问根的相对时机。层序把同层顶点放到队列中，递归遍历则要先完成一侧子树。\n这道题对应「b,f,e,d,c,a」。",
+    "source": {
+      "basis": "2020 年卷 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2020/#4",
+      "references": [
+        {
+          "ref": "year-2020/4",
+          "label": "2020 年卷 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2020/#4"
+        }
+      ]
+    },
+    "number": 81
+  },
+  {
+    "id": "ds-year-2022-3",
+    "conceptId": "ds-traversal",
+    "group": "年度题",
+    "stem": "若结点 p 与 q 在二叉树 T 的中序遍历序列中相邻，且 p 在 q 之前，则下列 p 与 q 的关系中，不可能的是哪项？\nI. q 是 p 的双亲\nII. q 是 p 的右孩子\nIII. q 是 p 的右兄弟\nIV. q 是 p 的双亲的双亲",
+    "type": "single",
+    "options": {
+      "A": "仅 I",
+      "B": "仅 III",
+      "C": "仅 II、III",
+      "D": "仅 II、IV"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先圈出根、左树和右树，再标出访问根的相对时机。层序把同层顶点放到队列中，递归遍历则要先完成一侧子树。\n这道题对应「仅 III」。",
+    "source": {
+      "basis": "2022 年卷 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2022/#3",
+      "references": [
+        {
+          "ref": "year-2022/3",
+          "label": "2022 年卷 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2022/#3"
+        }
+      ]
+    },
+    "number": 82
+  },
+  {
+    "id": "ds-year-2023-5",
+    "conceptId": "ds-traversal",
+    "group": "年度题",
+    "stem": "给定一棵二叉树的树形如图，若其后序遍历为 f,d,b,e,c,a，则其先序序列为 ____。",
+    "figure": {
+      "asset": "assets/data-structures/ds-year-2023-5.svg",
+      "alt": "题设配图。按题干所列顺序读取结点、边、权值或选项标号。"
+    },
+    "type": "single",
+    "options": {
+      "A": "aedfbc",
+      "B": "acebdf",
+      "C": "cabefd",
+      "D": "dfebac"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "先圈出根、左树和右树，再标出访问根的相对时机。层序把同层顶点放到队列中，递归遍历则要先完成一侧子树。\n这道题对应「aedfbc」。",
+    "source": {
+      "basis": "2023 年卷 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2023/#5",
+      "references": [
+        {
+          "ref": "year-2023/5",
+          "label": "2023 年卷 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2023/#5"
+        }
+      ]
+    },
+    "number": 83
+  },
+  {
+    "id": "ds-year-2026-3",
+    "conceptId": "ds-traversal",
+    "group": "年度题",
+    "stem": "给定二叉树 T 的中序遍历为 b, e, d, f, c, a, g。层序遍历为 a, b, g, c, d, e, f。则其后序遍历序列为多少？",
+    "type": "single",
+    "options": {
+      "A": "c, e, d, f, b, g, a",
+      "B": "c, e, f, d, b, g, a",
+      "C": "e, f, d, c, b, g, a",
+      "D": "e, g, f, d, b, c, a"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先圈出根、左树和右树，再标出访问根的相对时机。层序把同层顶点放到队列中，递归遍历则要先完成一侧子树。\n这道题对应「e, f, d, c, b, g, a」。",
+    "source": {
+      "basis": "2026 年卷 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2026/#3",
+      "references": [
+        {
+          "ref": "year-2026/3",
+          "label": "2026 年卷 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2026/#3"
+        }
+      ]
+    },
+    "number": 84
+  },
+  {
+    "id": "ds-sim-4-4",
+    "conceptId": "ds-traversal",
+    "group": "模拟题",
+    "stem": "在一棵非空二叉树的中序遍历序列中，根结点的右边 ____。",
+    "type": "single",
+    "options": {
+      "A": "只有右子树上的所有结点",
+      "B": "只有右子树上的部分结点",
+      "C": "只有左子树上的部分结点",
+      "D": "只有左子树上的所有结点"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "先圈出根、左树和右树，再标出访问根的相对时机。层序把同层顶点放到队列中，递归遍历则要先完成一侧子树。\n这道题对应「只有右子树上的所有结点」。",
+    "source": {
+      "basis": "模拟卷 4 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/4/#4",
+      "references": [
+        {
+          "ref": "sim-4/4",
+          "label": "模拟卷 4 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/4/#4"
+        }
+      ]
+    },
+    "number": 85
+  },
+  {
+    "id": "ds-sim-4-5",
+    "conceptId": "ds-traversal",
+    "group": "模拟题",
+    "stem": "某二叉树结点的中序序列为 BDAECF，后序序列为 DBEFCA，则该二叉树对应的森林包括 ____ 棵树。",
+    "type": "single",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先圈出根、左树和右树，再标出访问根的相对时机。层序把同层顶点放到队列中，递归遍历则要先完成一侧子树。\n这道题对应「3」。",
+    "source": {
+      "basis": "模拟卷 4 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/4/#5",
+      "references": [
+        {
+          "ref": "sim-4/5",
+          "label": "模拟卷 4 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/4/#5"
+        }
+      ]
+    },
+    "number": 86
+  },
+  {
+    "id": "ds-sim-8-3",
+    "conceptId": "ds-traversal",
+    "group": "模拟题",
+    "stem": "一棵二叉树的前序遍历序列为 1234567，它的中序遍历序列可能是 ____。",
+    "type": "single",
+    "options": {
+      "A": "3124567",
+      "B": "1234567",
+      "C": "4135627",
+      "D": "2153647"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先圈出根、左树和右树，再标出访问根的相对时机。层序把同层顶点放到队列中，递归遍历则要先完成一侧子树。\n这道题对应「1234567」。",
+    "source": {
+      "basis": "模拟卷 8 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/8/#3",
+      "references": [
+        {
+          "ref": "sim-8/3",
+          "label": "模拟卷 8 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/8/#3"
+        }
+      ]
+    },
+    "number": 87
+  },
+  {
+    "id": "ds-sim-1-42",
+    "conceptId": "ds-traversal",
+    "group": "模拟题",
+    "stem": "假设二叉树使用二叉链存储结构存储，设计一个算法，求出根结点到给定某结点之间的路径，要求：",
+    "type": "case",
+    "explanationSupplement": "以向量保存当前根到访问点的路径。访问结点先压入；命中就返回成功并保留向量；两个孩子都未找到则弹出并向上返回失败。空树或目标不存在时返回失败。时间 O(n)，路径和递归栈均 O(h)。",
+    "prompts": [
+      "说明算法思路和关键状态。",
+      "写出二叉树使用的存储结构代码。",
+      "根据设计思想，使用 C 或 C++语言描述算法，为关键步骤添加注释。"
+    ],
+    "source": {
+      "basis": "模拟卷 1 · 第 42 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/1/#42",
+      "references": [
+        {
+          "ref": "sim-1/42",
+          "label": "模拟卷 1 · 第 42 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/1/#42"
+        }
+      ]
+    },
+    "number": 88
+  },
+  {
+    "id": "ds-sim-3-42",
+    "conceptId": "ds-traversal",
+    "group": "模拟题",
+    "stem": "假设二叉树使用二叉链表存储结构存储，设计一个算法，求先序遍历序列中第 k（1≤k≤二叉树中结点个数）个结点的值，要求：",
+    "type": "case",
+    "explanationSupplement": "按根、左、右顺序访问，使用全局或引用计数 k。每遇一个结点把 k 减一，减到零立刻返回该键并终止其他递归。默认空结点跳过。最坏时间 O(n)，额外递归空间 O(h)。",
+    "prompts": [
+      "说明算法思路和关键状态。",
+      "写出二叉树使用的存储结构代码。",
+      "根据设计思想，使用 C 或 C++ 语言描述算法，为关键步骤添加注释。"
+    ],
+    "source": {
+      "basis": "模拟卷 3 · 第 42 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/3/#42",
+      "references": [
+        {
+          "ref": "sim-3/42",
+          "label": "模拟卷 3 · 第 42 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/3/#42"
+        }
+      ]
+    },
+    "number": 89
+  },
+  {
+    "id": "ds-sim-5-42",
+    "conceptId": "ds-traversal",
+    "group": "模拟题",
+    "stem": "假设二叉树使用二叉链表存储结构，设计一个算法求其指定的某一层 k （ k>1 ）的叶子结点个数，要求：",
+    "type": "case",
+    "explanationSupplement": "从根开始可将深度 1 与题目层号对齐。到达 k 层时只检查左右孩子均为空的点；在 k 层之前，递归累计两个孩子的结果；空指针返回 0。时间与访问结点数成正比，栈空间 O(min(h,k))。",
+    "prompts": [
+      "说明算法思路和关键状态。",
+      "写出二叉树使用的存储结构代码。",
+      "根据设计思想，使用 C 或 C++ 语言描述算法，为关键步骤添加注释。"
+    ],
+    "source": {
+      "basis": "模拟卷 5 · 第 42 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/5/#42",
+      "references": [
+        {
+          "ref": "sim-5/42",
+          "label": "模拟卷 5 · 第 42 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/5/#42"
+        }
+      ]
+    },
+    "number": 90
+  },
+  {
+    "id": "ds-entry-tree-rebuild",
+    "conceptId": "ds-tree-rebuild",
+    "group": "随堂练习",
+    "type": "single",
+    "stem": "键互异的二叉树，前序为 A B C，中序为 B A C。可确定什么？",
+    "options": {
+      "A": "A 为根，左 B 右 C",
+      "B": "B 为根，左 A 右 C",
+      "C": "C 为根，左 A 右 B",
+      "D": "A 为根，B 和 C 都在左侧"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "前序首项 A 确定根。中序 A 前只有 B，其后只有 C，故左右子树各含一个结点。",
+    "number": 91
+  },
+  {
+    "id": "ds-year-2013-5",
+    "conceptId": "ds-tree-rebuild",
+    "group": "年度题",
+    "stem": "若 X 是后序线索二叉树中的叶结点，且 X 存在左兄弟结点 Y 。则 X 的右线索指的是哪项？",
+    "type": "single",
+    "options": {
+      "A": "X 的父结点",
+      "B": "以 Y 为根的子树的最左下结点",
+      "C": "X 的左兄弟结点 Y",
+      "D": "以 Y 为根的子树的最右下结点"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "用前序首项或后序末项定位根。若给了中序，则由根所在位置切出左右子树。线索化先求遍历序列，再给空域添相邻点。\n这道题对应「X 的父结点」。",
+    "source": {
+      "basis": "2013 年卷 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2013/#5",
+      "references": [
+        {
+          "ref": "year-2013/5",
+          "label": "2013 年卷 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2013/#5"
+        }
+      ]
+    },
+    "number": 92
+  },
+  {
+    "id": "ds-year-2010-3",
+    "conceptId": "ds-tree-rebuild",
+    "group": "年度题",
+    "stem": "下列线索二叉树中（用虚线表示线索），符合后序线索树定义的是哪项？",
+    "figure": {
+      "asset": "assets/data-structures/ds-year-2010-3.svg",
+      "alt": "题设配图。按题干所列顺序读取结点、边、权值或选项标号。"
+    },
+    "type": "single",
+    "options": {
+      "A": "图中方案 A",
+      "B": "图中方案 B",
+      "C": "图中方案 C",
+      "D": "图中方案 D"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "用前序首项或后序末项定位根。若给了中序，则由根所在位置切出左右子树。线索化先求遍历序列，再给空域添相邻点。",
+    "source": {
+      "basis": "2010 年卷 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2010/#3",
+      "references": [
+        {
+          "ref": "year-2010/3",
+          "label": "2010 年卷 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2010/#3"
+        }
+      ]
+    },
+    "number": 93
+  },
+  {
+    "id": "ds-year-2014-4",
+    "conceptId": "ds-tree-rebuild",
+    "group": "年度题",
+    "stem": "若对如下的二叉树进行中序线索化，则结点 x 的左、右线索指向的结点分别是 ____。",
+    "figure": {
+      "asset": "assets/data-structures/ds-year-2014-4.svg",
+      "alt": "题设配图。按题干所列顺序读取结点、边、权值或选项标号。"
+    },
+    "type": "single",
+    "options": {
+      "A": "e、c",
+      "B": "e、a",
+      "C": "d、c",
+      "D": "b、a"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "用前序首项或后序末项定位根。若给了中序，则由根所在位置切出左右子树。线索化先求遍历序列，再给空域添相邻点。\n这道题对应「b、a」。",
+    "source": {
+      "basis": "2014 年卷 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2014/#4",
+      "references": [
+        {
+          "ref": "year-2014/4",
+          "label": "2014 年卷 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2014/#4"
+        }
+      ]
+    },
+    "number": 94
+  },
+  {
+    "id": "ds-year-2021-4",
+    "conceptId": "ds-tree-rebuild",
+    "group": "年度题",
+    "stem": "某森林 F 对应的二叉树为 T , 若 T 的先序遍历序列是 a, b, d, c, e, g, f , 中序遍历序列是 b, d, a, e, g, c, f , 则 F 中树的棵数是 ____。",
+    "type": "single",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "用前序首项或后序末项定位根。若给了中序，则由根所在位置切出左右子树。线索化先求遍历序列，再给空域添相邻点。\n这道题对应「3」。",
+    "source": {
+      "basis": "2021 年卷 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2021/#4",
+      "references": [
+        {
+          "ref": "year-2021/4",
+          "label": "2021 年卷 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2021/#4"
+        }
+      ]
+    },
+    "number": 95
+  },
+  {
+    "id": "ds-entry-bst",
+    "conceptId": "ds-bst",
+    "group": "随堂练习",
+    "type": "single",
+    "stem": "一棵 BST 的根键 30，右孩子 42，且 42 左孩子为 38。用右侧最小键替换根时，选择谁？",
+    "options": {
+      "A": "30",
+      "B": "38",
+      "C": "42",
+      "D": "不存在"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "根的中序后继是右子树内最小的键。从 42 开始向左到 38，38 没有更小的子结点。",
+    "number": 96
+  },
+  {
+    "id": "ds-topic-binary-tree-34",
+    "conceptId": "ds-bst",
+    "group": "经典练习",
+    "stem": "一个严格二叉树是指每个非叶子节点的左右子树都不为空的二叉搜索树。具有 19 个叶子节点的此类树 ____：",
+    "type": "single",
+    "options": {
+      "A": "不可能有超过 37 个节点",
+      "B": "恰好有 37 个节点",
+      "C": "恰好有 35 个节点",
+      "D": "不可能有超过 35 个节点"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "利用左小右大的区间约束逐层缩小搜索。全树的中序应递增。删除有两个孩子的根可用左侧最大值或右侧最小值接替。\n这道题对应「恰好有 37 个节点」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 34 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#34",
+      "references": [
+        {
+          "ref": "topic-binary_tree/34",
+          "label": "经典练习 · 二叉树 · 第 34 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#34"
+        }
+      ]
+    },
+    "number": 97
+  },
+  {
+    "id": "ds-topic-binary-tree-43",
+    "conceptId": "ds-bst",
+    "group": "经典练习",
+    "stem": "在包含 n⋅2^n 个元素的平衡二叉搜索树中，最坏情况下查找一个元素的时间复杂度是 ____",
+    "type": "single",
+    "options": {
+      "A": "Θ(nlogn)",
+      "B": "Θ(n⋅2^n)",
+      "C": "Θ(n)",
+      "D": "Θ(logn)"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "利用左小右大的区间约束逐层缩小搜索。全树的中序应递增。删除有两个孩子的根可用左侧最大值或右侧最小值接替。\n这道题对应「Θ(n)」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 43 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#43",
+      "references": [
+        {
+          "ref": "topic-binary_tree/43",
+          "label": "经典练习 · 二叉树 · 第 43 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#43"
+        }
+      ]
+    },
+    "number": 98
+  },
+  {
+    "id": "ds-sim-1-4",
+    "conceptId": "ds-bst",
+    "group": "模拟题",
+    "stem": "在常用的描述二叉排序树的存储结构中，关键字值最大的结点是 ____。",
+    "type": "single",
+    "options": {
+      "A": "左指针一定为空",
+      "B": "右指针一定为空",
+      "C": "左、右指针均为空",
+      "D": "左、右指针均不为空"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "利用左小右大的区间约束逐层缩小搜索。全树的中序应递增。删除有两个孩子的根可用左侧最大值或右侧最小值接替。\n这道题对应「右指针一定为空」。",
+    "source": {
+      "basis": "模拟卷 1 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/1/#4",
+      "references": [
+        {
+          "ref": "sim-1/4",
+          "label": "模拟卷 1 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/1/#4"
+        }
+      ]
+    },
+    "number": 99
+  },
+  {
+    "id": "ds-sim-7-4",
+    "conceptId": "ds-bst",
+    "group": "模拟题",
+    "stem": "含有 4 个元素值均不相同的结点的二叉排序树有 ____ 种。",
+    "type": "single",
+    "options": {
+      "A": "4",
+      "B": "6",
+      "C": "10",
+      "D": "14"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "利用左小右大的区间约束逐层缩小搜索。全树的中序应递增。删除有两个孩子的根可用左侧最大值或右侧最小值接替。\n这道题对应「14」。",
+    "source": {
+      "basis": "模拟卷 7 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/7/#4",
+      "references": [
+        {
+          "ref": "sim-7/4",
+          "label": "模拟卷 7 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/7/#4"
+        }
+      ]
+    },
+    "number": 100
+  },
+  {
+    "id": "ds-topic-binary-tree-11",
+    "conceptId": "ds-bst",
+    "group": "经典练习",
+    "stem": "对给定的二叉搜索树 T 进行后序遍历，得到以下键值序列：\n10, 9, 23, 22, 27, 25, 15, 50, 95, 60, 40, 29\n以下哪一组键值序列可能是该树 T 的中序遍历结果？",
+    "type": "single",
+    "options": {
+      "A": "9, 10, 15, 22, 23, 25, 27, 29, 40, 50, 60, 95",
+      "B": "9, 10, 15, 22, 40, 50, 60, 95, 23, 25, 27, 29",
+      "C": "29, 15, 9, 10, 25, 22, 23, 27, 40, 60, 50, 95",
+      "D": "95, 50, 60, 40, 27, 23, 22, 25, 10, 9, 15, 29"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "利用左小右大的区间约束逐层缩小搜索。全树的中序应递增。删除有两个孩子的根可用左侧最大值或右侧最小值接替。\n这道题对应「9, 10, 15, 22, 23, 25, 27, 29, 40, 50, 60, 95」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 11 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#11",
+      "references": [
+        {
+          "ref": "topic-binary_tree/11",
+          "label": "经典练习 · 二叉树 · 第 11 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#11"
+        }
+      ]
+    },
+    "number": 101
+  },
+  {
+    "id": "ds-topic-binary-tree-23",
+    "conceptId": "ds-bst",
+    "group": "经典练习",
+    "stem": "一个二叉搜索树包含值 1、2、3、4、5、6、7、8。对该树进行前序遍历并输出值。哪项序列是有效的输出？",
+    "type": "single",
+    "options": {
+      "A": "53124786",
+      "B": "53126487",
+      "C": "53241678",
+      "D": "53124768"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "利用左小右大的区间约束逐层缩小搜索。全树的中序应递增。删除有两个孩子的根可用左侧最大值或右侧最小值接替。\n这道题对应「53124768」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 23 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#23",
+      "references": [
+        {
+          "ref": "topic-binary_tree/23",
+          "label": "经典练习 · 二叉树 · 第 23 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#23"
+        }
+      ]
+    },
+    "number": 102
+  },
+  {
+    "id": "ds-topic-binary-tree-50",
+    "conceptId": "ds-bst",
+    "group": "经典练习",
+    "stem": "假设数字序列 7, 5, 1, 8, 3, 6, 0, 9, 4, 2 按此顺序插入一个初始为空的二叉搜索树中。该二叉搜索树使用自然数的逆序比较规则（即 9 被视为最小值，0 被视为最大值）。最终生成的二叉搜索树的中序遍历结果是 ____：",
+    "type": "single",
+    "options": {
+      "A": "9, 8, 6, 4, 2, 3, 0, 1, 5, 7",
+      "B": "0, 1, 2, 3, 4, 5, 6, 7, 8, 9",
+      "C": "0, 2, 4, 3, 1, 6, 5, 9, 8, 7",
+      "D": "9, 8, 7, 6, 5, 4, 3, 2, 1, 0"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "利用左小右大的区间约束逐层缩小搜索。全树的中序应递增。删除有两个孩子的根可用左侧最大值或右侧最小值接替。\n这道题对应「9, 8, 7, 6, 5, 4, 3, 2, 1, 0」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 50 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#50",
+      "references": [
+        {
+          "ref": "topic-binary_tree/50",
+          "label": "经典练习 · 二叉树 · 第 50 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#50"
+        }
+      ]
+    },
+    "number": 103
+  },
+  {
+    "id": "ds-year-2011-7",
+    "conceptId": "ds-bst",
+    "group": "年度题",
+    "stem": "对于下列关键字序列，不可能构成某二叉排序树中一条查找路径的序列是 ____。",
+    "type": "single",
+    "options": {
+      "A": "95，22，91，24，94，71",
+      "B": "92，20，91，34，88，35",
+      "C": "21，89，77，29，36，38",
+      "D": "12，25，71，68，33，34"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "利用左小右大的区间约束逐层缩小搜索。全树的中序应递增。删除有两个孩子的根可用左侧最大值或右侧最小值接替。\n这道题对应「95，22，91，24，94，71」。",
+    "source": {
+      "basis": "2011 年卷 · 第 7 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2011/#7",
+      "references": [
+        {
+          "ref": "year-2011/7",
+          "label": "2011 年卷 · 第 7 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2011/#7"
+        }
+      ]
+    },
+    "number": 104
+  },
+  {
+    "id": "ds-year-2013-6",
+    "conceptId": "ds-bst",
+    "group": "年度题",
+    "stem": "在任意一棵非空二叉排序树 T1 中，删除某结点 v 之后形成二叉排序树 T2 ，再将 v 插入 T2 形成二叉排序树 T3 。关于 T1 与 T3 的说法中，正确的是哪项？\nI. 若 v 是 T1 的叶结点，则 T1 与 T3 不同\nII. 若 v 是 T1 的叶结点，则 T1 与 T3 相同\nIII. 若 v 不是 T1 的叶结点，则 T1 与 T3 不同\nIV. 若 v 不是 T1 的叶结点，则 T1 与 T3 相同",
+    "type": "single",
+    "options": {
+      "A": "仅 I、III",
+      "B": "仅 I、IV",
+      "C": "仅 II、III",
+      "D": "仅 II、IV"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "利用左小右大的区间约束逐层缩小搜索。全树的中序应递增。删除有两个孩子的根可用左侧最大值或右侧最小值接替。\n这道题对应「仅 II、III」。",
+    "source": {
+      "basis": "2013 年卷 · 第 6 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2013/#6",
+      "references": [
+        {
+          "ref": "year-2013/6",
+          "label": "2013 年卷 · 第 6 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2013/#6"
+        }
+      ]
+    },
+    "number": 105
+  },
+  {
+    "id": "ds-year-2017-8",
+    "conceptId": "ds-bst",
+    "group": "年度题",
+    "stem": "下列二叉树中，可能成为折半查找判定树（不含外部结点）的是哪项？",
+    "figure": {
+      "asset": "assets/data-structures/ds-year-2017-8.svg",
+      "alt": "题设配图。按题干所列顺序读取结点、边、权值或选项标号。"
+    },
+    "type": "single",
+    "options": {
+      "A": "图中方案 A",
+      "B": "图中方案 B",
+      "C": "图中方案 C",
+      "D": "图中方案 D"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "利用左小右大的区间约束逐层缩小搜索。全树的中序应递增。删除有两个孩子的根可用左侧最大值或右侧最小值接替。",
+    "source": {
+      "basis": "2017 年卷 · 第 8 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2017/#8",
+      "references": [
+        {
+          "ref": "year-2017/8",
+          "label": "2017 年卷 · 第 8 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2017/#8"
+        }
+      ]
+    },
+    "number": 106
+  },
+  {
+    "id": "ds-year-2018-6",
+    "conceptId": "ds-bst",
+    "group": "年度题",
+    "stem": "给定二叉排序树见题图，元素之间应满足的大小关系是 ____。",
+    "figure": {
+      "asset": "assets/data-structures/ds-year-2018-6.svg",
+      "alt": "题设配图。按题干所列顺序读取结点、边、权值或选项标号。"
+    },
+    "type": "single",
+    "options": {
+      "A": "x_1<x_2<x_3",
+      "B": "x_1<x_4<x_5",
+      "C": "x_3<x_5<x_4",
+      "D": "x_4<x_3<x_5"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "利用左小右大的区间约束逐层缩小搜索。全树的中序应递增。删除有两个孩子的根可用左侧最大值或右侧最小值接替。\n这道题对应「x_3<x_5<x_4」。",
+    "source": {
+      "basis": "2018 年卷 · 第 6 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2018/#6",
+      "references": [
+        {
+          "ref": "year-2018/6",
+          "label": "2018 年卷 · 第 6 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2018/#6"
+        }
+      ]
+    },
+    "number": 107
+  },
+  {
+    "id": "ds-year-2020-5",
+    "conceptId": "ds-bst",
+    "group": "年度题",
+    "stem": "下列给定的关键字输入序列中，不能生成如下二叉排序树的是哪项？",
+    "figure": {
+      "asset": "assets/data-structures/ds-year-2020-5.svg",
+      "alt": "题设配图。按题干所列顺序读取结点、边、权值或选项标号。"
+    },
+    "type": "single",
+    "options": {
+      "A": "4，5，2，1，3",
+      "B": "4，5，1，2，3",
+      "C": "4，2，5，3，1",
+      "D": "4，2，1，3，5"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "利用左小右大的区间约束逐层缩小搜索。全树的中序应递增。删除有两个孩子的根可用左侧最大值或右侧最小值接替。\n这道题对应「4，5，1，2，3」。",
+    "source": {
+      "basis": "2020 年卷 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2020/#5",
+      "references": [
+        {
+          "ref": "year-2020/5",
+          "label": "2020 年卷 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2020/#5"
+        }
+      ]
+    },
+    "number": 108
+  },
+  {
+    "id": "ds-year-2024-7",
+    "conceptId": "ds-bst",
+    "group": "年度题",
+    "stem": "一棵二叉搜索树见题图，K1、K2、K3 分别是对应结点中保存的关键字、三角形表示子树。则子树 T 中任一结点中保存的关键字 X 满足的是哪项？",
+    "figure": {
+      "asset": "assets/data-structures/ds-year-2024-7.svg",
+      "alt": "题设配图。按题干所列顺序读取结点、边、权值或选项标号。"
+    },
+    "type": "single",
+    "options": {
+      "A": "X<K_1",
+      "B": "X>K_2",
+      "C": "K_1<X<K_3",
+      "D": "K_3<X<K_2"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "利用左小右大的区间约束逐层缩小搜索。全树的中序应递增。删除有两个孩子的根可用左侧最大值或右侧最小值接替。\n这道题对应「K_3<X<K_2」。",
+    "source": {
+      "basis": "2024 年卷 · 第 7 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2024/#7",
+      "references": [
+        {
+          "ref": "year-2024/7",
+          "label": "2024 年卷 · 第 7 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2024/#7"
+        }
+      ]
+    },
+    "number": 109
+  },
+  {
+    "id": "ds-sim-1-5",
+    "conceptId": "ds-bst",
+    "group": "模拟题",
+    "stem": "分别以下列序列构造二叉排序树，与用其他三个序列所构造的结果不同的是哪项？",
+    "type": "single",
+    "options": {
+      "A": "（100,80,90,60,120,110,130）",
+      "B": "（100,120,110,130,80,60,90）",
+      "C": "（100,60,80,90,120,110,130）",
+      "D": "（100,80,60,90,120,130,110）"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "利用左小右大的区间约束逐层缩小搜索。全树的中序应递增。删除有两个孩子的根可用左侧最大值或右侧最小值接替。\n这道题对应「（100,60,80,90,120,110,130）」。",
+    "source": {
+      "basis": "模拟卷 1 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/1/#5",
+      "references": [
+        {
+          "ref": "sim-1/5",
+          "label": "模拟卷 1 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/1/#5"
+        }
+      ]
+    },
+    "number": 110
+  },
+  {
+    "id": "ds-sim-3-6",
+    "conceptId": "ds-bst",
+    "group": "模拟题",
+    "stem": "以下关于二叉排序树的说法中，错误的有 ____ 个。\nI. 对一棵二叉排序树按前序遍历得出的结点序列是从大到小的序列 II. 每个结点的值都比它左孩子的值大、比它右孩子结点的值小，则这样的一棵树就是二叉排序树 III. 在二叉排序树中，新插入的关键字总是处于最底层 IV. 删除二叉排序树中的一个结点再重新插入，得到的二叉排序树和原来的相同",
+    "type": "single",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "利用左小右大的区间约束逐层缩小搜索。全树的中序应递增。删除有两个孩子的根可用左侧最大值或右侧最小值接替。\n这道题对应「4」。",
+    "source": {
+      "basis": "模拟卷 3 · 第 6 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/3/#6",
+      "references": [
+        {
+          "ref": "sim-3/6",
+          "label": "模拟卷 3 · 第 6 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/3/#6"
+        }
+      ]
+    },
+    "number": 111
+  },
+  {
+    "id": "ds-sim-5-5",
+    "conceptId": "ds-bst",
+    "group": "模拟题",
+    "stem": "利用逐个插入建立序列 (50,72,43,85,75,20,35,45,65,30) 对应的二叉排序树后，要查找元素 30 要进行的元素间比较次数是 ____。",
+    "type": "single",
+    "options": {
+      "A": "4",
+      "B": "5",
+      "C": "6",
+      "D": "7"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "利用左小右大的区间约束逐层缩小搜索。全树的中序应递增。删除有两个孩子的根可用左侧最大值或右侧最小值接替。\n这道题对应「5」。",
+    "source": {
+      "basis": "模拟卷 5 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/5/#5",
+      "references": [
+        {
+          "ref": "sim-5/5",
+          "label": "模拟卷 5 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/5/#5"
+        }
+      ]
+    },
+    "number": 112
+  },
+  {
+    "id": "ds-year-2022-41",
+    "conceptId": "ds-bst",
+    "group": "年度题",
+    "stem": "给定非空二叉树 T 的结点值均为正整数，使用顺序存储方式保存，数据结构定义如下：\nT 中不存在的结点在数组 SqBiTNode 中用 -1 表示。例如，对于题图中的的两棵非空二叉树 T1 和 T2：\nT1 的存储结果如下：\nT2 的存储结果如下：\n请设计一个尽可能高效的算法，判定一棵使用这种方式存储的二叉树是否为二叉搜索树，若是，则返回 true，否则，返回 false，要求：",
+    "figure": {
+      "asset": "assets/data-structures/ds-year-2022-41.svg",
+      "alt": "题设配图。按题干所列顺序读取结点、边、权值或选项标号。"
+    },
+    "problemCode": "typedef struct {                    // MAX_SIZE 为已定义常量\n    Elemtype SqBiTNode[MAX_SIZE];   // 保存二叉树结点值的数组\n    int ElemNum;                    // 实际占用的数组元素个数\n}SqBiTree;",
+    "type": "case",
+    "explanationSupplement": "把数组槽位视为二叉树结点。递归传下开区间下界和上界，根键必须在区间内；去左侧缩小上界，去右侧抬高下界。按题设跳过未使用槽，注意 0 基/1 基和数组边界。也可中序比较相邻访问值，要求严格递增。时间 O(n)，栈空间 O(h)。",
+    "prompts": [
+      "说明算法思路和关键状态。",
+      "根据设计思想，使用 C 或 C++ 语言描述算法，为关键步骤添加注释。"
+    ],
+    "source": {
+      "basis": "2022 年卷 · 第 41 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2022/#41",
+      "references": [
+        {
+          "ref": "year-2022/41",
+          "label": "2022 年卷 · 第 41 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2022/#41"
+        }
+      ]
+    },
+    "number": 113
+  },
+  {
+    "id": "ds-year-2026-41",
+    "conceptId": "ds-bst",
+    "group": "年度题",
+    "stem": "二叉搜索树的结点存整数键。给定整数 K，输出与 K 的绝对差最小的全部结点的键和该最小差，说明思路并用 C 或 C++ 描述。",
+    "problemCode": "typedef struct BSTNode{\n    int data;\n    struct BSTNode *left,*right;\n} BSTNode;\ntypedef BSTNode BTNode;",
+    "type": "case",
+    "explanationSupplement": "键互异时只有紧邻 K 的前驱和后继可能达到最小绝对差。沿搜索路径保留小于 K 的最大键和大于 K 的最小键。命中 K 时距离为 0；否则比较两候选的差，等差时都输出，候选缺失时用另一项。时间 O(h)，额外 O(1)。若题设容许重复键且要求输出所有结点，应保留相同键的全部出现，按约定查区间或用遍历。",
+    "source": {
+      "basis": "2026 年卷 · 第 41 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2026/#41",
+      "references": [
+        {
+          "ref": "year-2026/41",
+          "label": "2026 年卷 · 第 41 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2026/#41"
+        }
+      ]
+    },
+    "number": 114
+  },
+  {
+    "id": "ds-sim-3-41",
+    "conceptId": "ds-bst",
+    "group": "模拟题",
+    "stem": "设记录的关键字（key）集合：K={24, 15, 39, 26, 18, 31, 05, 22}，请回答：",
+    "type": "case",
+    "explanationSupplement": "按键依次插入得前序 24,15,5,18,22,39,26,31，中序 5,15,18,22,24,26,31,39，后序 5,22,18,15,31,26,39,24。平方探测按 +1、−1、+4、−4 约定，非空槽为 0:39、1:26、2:15、4:5、5:18、6:31、9:22、11:24。成功探测总次数 12，ASL=1.5。从下标 3 倒序下滤，建堆结果为 [39,26,31,22,18,24,5,15]。",
+    "prompts": [
+      "依次取 K 中各值，构造一棵二叉排序树（不要求平衡），并写出该树的前序、中序和后序遍历序列。",
+      "设 Hash 表表长 m=16，Hash 函数 H(key)=(key)%13，处理冲突方法为“二次探测法”，请依次取 K 中各值，构造出满足所给条件的 Hash 表；并求出等概率条件下查找成功时的平均查找长度。",
+      "将给定的 K 调整成一个堆顶元素取最大值的堆（即大根堆）。"
+    ],
+    "source": {
+      "basis": "模拟卷 3 · 第 41 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/3/#41",
+      "references": [
+        {
+          "ref": "sim-3/41",
+          "label": "模拟卷 3 · 第 41 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/3/#41"
+        }
+      ]
+    },
+    "number": 115
+  },
+  {
+    "id": "ds-entry-balanced",
+    "conceptId": "ds-balanced",
+    "group": "随堂练习",
+    "type": "single",
+    "stem": "向空 AVL 依次插入 30、10、20，怎样修复第一次失衡？",
+    "options": {
+      "A": "仅左旋 30",
+      "B": "仅右旋 30",
+      "C": "先左旋 10，再右旋 30",
+      "D": "先右旋 10，再左旋 30"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "从失衡结点 30 走向新键 20，第一段向左到 10，第二段向右，故 LR。先把折线调直，再让 20 接替原根。",
+    "number": 116
+  },
+  {
+    "id": "ds-topic-binary-tree-26",
+    "conceptId": "ds-balanced",
+    "group": "经典练习",
+    "stem": "具有 7 个节点的 AVL 树的最大高度是多少？（假设单个节点的树的高度为 0。）",
+    "type": "single",
+    "options": {
+      "A": "2",
+      "B": "3",
+      "C": "4",
+      "D": "5"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "自下而上重算高度和平衡因子。找最低失衡祖先并辨别路径是 LL、RR、LR 还是 RL，旋转后复查中序顺序是否保留。\n这道题对应「3」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 26 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#26",
+      "references": [
+        {
+          "ref": "topic-binary_tree/26",
+          "label": "经典练习 · 二叉树 · 第 26 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#26"
+        },
+        {
+          "ref": "topic-binary_tree/44",
+          "label": "经典练习 · 二叉树 · 第 44 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#44"
+        }
+      ],
+      "alternate": [
+        {
+          "label": "经典练习 · 二叉树 · 第 44 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#44"
+        }
+      ]
+    },
+    "number": 117
+  },
+  {
+    "id": "ds-topic-binary-tree-27",
+    "conceptId": "ds-balanced",
+    "group": "经典练习",
+    "stem": "以下哪项是红黑树的正确性质？",
+    "type": "single",
+    "options": {
+      "A": "从任一节点到其子孙叶子节点的每条简单路径包含相同数量的黑色节点",
+      "B": "若一个节点为红色，则其一个子节点为红色，另一个为黑色",
+      "C": "若一个节点为红色，则其两个子节点均为红色",
+      "D": "所有叶节点（哨兵节点）都是红色"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "自下而上重算高度和平衡因子。找最低失衡祖先并辨别路径是 LL、RR、LR 还是 RL，旋转后复查中序顺序是否保留。\n这道题对应「从任一节点到其子孙叶子节点的每条简单路径包含相同数量的黑色节点」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 27 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#27",
+      "references": [
+        {
+          "ref": "topic-binary_tree/27",
+          "label": "经典练习 · 二叉树 · 第 27 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#27"
+        }
+      ]
+    },
+    "number": 118
+  },
+  {
+    "id": "ds-topic-binary-tree-47",
+    "conceptId": "ds-balanced",
+    "group": "经典练习",
+    "stem": "以下关于 AVL 树和红黑树的说法中，哪项是正确的？",
+    "type": "single",
+    "options": {
+      "A": "在 AVL 树的插入操作中，我们首先从根节点遍历到新插入的节点，然后再从新插入的节点返回根节点。而在红黑树的插入操作中，我们仅需要一次从根节点到新插入节点的遍历。",
+      "B": "在 AVL 树和红黑树的插入操作中，我们都只进行一次从根节点到新插入节点的遍历。",
+      "C": "在 AVL 树和红黑树的插入操作中，都需要两次遍历：第一次从根节点到新插入的节点，第二次从新插入的节点返回根节点。",
+      "D": "以上都不正确"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "自下而上重算高度和平衡因子。找最低失衡祖先并辨别路径是 LL、RR、LR 还是 RL，旋转后复查中序顺序是否保留。\n这道题对应「在 AVL 树的插入操作中，我们首先从根节点遍历到新插入的节点，然后再从新插入的节点返回根节点。而在红黑树的插入操作中，我们仅需要一次从根节点到新插入节点的遍历。」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 47 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#47",
+      "references": [
+        {
+          "ref": "topic-binary_tree/47",
+          "label": "经典练习 · 二叉树 · 第 47 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#47"
+        }
+      ]
+    },
+    "number": 119
+  },
+  {
+    "id": "ds-topic-binary-tree-48",
+    "conceptId": "ds-balanced",
+    "group": "经典练习",
+    "stem": "给定两个平衡二叉搜索树 B1（包含 n 个元素）和 B2（包含 m 个元素），将它们合并为另一个包含 m+n 个元素的平衡二叉树，给定最佳算法的时间复杂度是多少？",
+    "type": "single",
+    "options": {
+      "A": "O(m+n)",
+      "B": "O(mlogn)",
+      "C": "O(nlogm)",
+      "D": "O(m^2+n^2)"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "自下而上重算高度和平衡因子。找最低失衡祖先并辨别路径是 LL、RR、LR 还是 RL，旋转后复查中序顺序是否保留。\n这道题对应「O(m+n)」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 48 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#48",
+      "references": [
+        {
+          "ref": "topic-binary_tree/48",
+          "label": "经典练习 · 二叉树 · 第 48 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#48"
+        }
+      ]
+    },
+    "number": 120
+  },
+  {
+    "id": "ds-topic-binary-tree-52",
+    "conceptId": "ds-balanced",
+    "group": "经典练习",
+    "stem": "以下哪一个是 AVL 树？",
+    "type": "single",
+    "options": {
+      "A": "仅 A",
+      "B": "A 和 C",
+      "C": "A、B 和 C",
+      "D": "仅 B"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "自下而上重算高度和平衡因子。找最低失衡祖先并辨别路径是 LL、RR、LR 还是 RL，旋转后复查中序顺序是否保留。\n这道题对应「A 和 C」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 52 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#52",
+      "references": [
+        {
+          "ref": "topic-binary_tree/52",
+          "label": "经典练习 · 二叉树 · 第 52 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#52"
+        }
+      ]
+    },
+    "number": 121
+  },
+  {
+    "id": "ds-year-2012-4",
+    "conceptId": "ds-balanced",
+    "group": "年度题",
+    "stem": "若平衡二叉树的高度为 6 ，且所有非叶结点的平衡因子均为 1 ，则该平衡二叉树的结点总数为 ____。",
+    "type": "single",
+    "options": {
+      "A": "10",
+      "B": "20",
+      "C": "32",
+      "D": "33"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "自下而上重算高度和平衡因子。找最低失衡祖先并辨别路径是 LL、RR、LR 还是 RL，旋转后复查中序顺序是否保留。\n这道题对应「20」。",
+    "source": {
+      "basis": "2012 年卷 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2012/#4",
+      "references": [
+        {
+          "ref": "year-2012/4",
+          "label": "2012 年卷 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2012/#4"
+        }
+      ]
+    },
+    "number": 122
+  },
+  {
+    "id": "ds-year-2026-8",
+    "conceptId": "ds-balanced",
+    "group": "年度题",
+    "stem": "给定平衡二叉树（AVL 树）的定义为：树中任意一个节点的左右子树的高度差的绝对值不超过 1，且左右子树均为平衡二叉树。若某平衡二叉树的高度为 4（根节点的高度记为 1），则其根节点的左右子树的节点数之差最多为 ____",
+    "type": "single",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "5"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "自下而上重算高度和平衡因子。找最低失衡祖先并辨别路径是 LL、RR、LR 还是 RL，旋转后复查中序顺序是否保留。\n这道题对应「5」。",
+    "source": {
+      "basis": "2026 年卷 · 第 8 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2026/#8",
+      "references": [
+        {
+          "ref": "year-2026/8",
+          "label": "2026 年卷 · 第 8 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2026/#8"
+        }
+      ]
+    },
+    "number": 123
+  },
+  {
+    "id": "ds-sim-2-6",
+    "conceptId": "ds-balanced",
+    "group": "模拟题",
+    "stem": "在含有 15 个结点的平衡二叉树上，查找关键字为 28（存在该结点）的结点，则依次比较的关键字有可能是 ____。",
+    "type": "single",
+    "options": {
+      "A": "30,36",
+      "B": "38,48,28",
+      "C": "48,18,38,28",
+      "D": "60,20,50,40,38,28"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "自下而上重算高度和平衡因子。找最低失衡祖先并辨别路径是 LL、RR、LR 还是 RL，旋转后复查中序顺序是否保留。\n这道题对应「48,18,38,28」。",
+    "source": {
+      "basis": "模拟卷 2 · 第 6 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/2/#6",
+      "references": [
+        {
+          "ref": "sim-2/6",
+          "label": "模拟卷 2 · 第 6 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/2/#6"
+        }
+      ]
+    },
+    "number": 124
+  },
+  {
+    "id": "ds-sim-7-6",
+    "conceptId": "ds-balanced",
+    "group": "模拟题",
+    "stem": "在下列二叉树中， ____ 的所有非叶结点的度均为 2。 Ⅰ. 完全二叉树 Ⅱ. 满二叉树 Ⅲ. 平衡二叉树 Ⅳ. 哈夫曼树 Ⅴ. 二叉排序树",
+    "type": "single",
+    "options": {
+      "A": "Ⅱ和Ⅳ",
+      "B": "Ⅰ和Ⅲ",
+      "C": "Ⅱ、Ⅳ和Ⅴ",
+      "D": "Ⅱ、Ⅲ和Ⅳ"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "自下而上重算高度和平衡因子。找最低失衡祖先并辨别路径是 LL、RR、LR 还是 RL，旋转后复查中序顺序是否保留。\n这道题对应「Ⅱ和Ⅳ」。",
+    "source": {
+      "basis": "模拟卷 7 · 第 6 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/7/#6",
+      "references": [
+        {
+          "ref": "sim-7/6",
+          "label": "模拟卷 7 · 第 6 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/7/#6"
+        }
+      ]
+    },
+    "number": 125
+  },
+  {
+    "id": "ds-sim-8-5",
+    "conceptId": "ds-balanced",
+    "group": "模拟题",
+    "stem": "含有 20 个结点的平衡二叉树的最大深度为 ____。",
+    "type": "single",
+    "options": {
+      "A": "4",
+      "B": "5",
+      "C": "6",
+      "D": "7"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "自下而上重算高度和平衡因子。找最低失衡祖先并辨别路径是 LL、RR、LR 还是 RL，旋转后复查中序顺序是否保留。\n这道题对应「6」。",
+    "source": {
+      "basis": "模拟卷 8 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/8/#5",
+      "references": [
+        {
+          "ref": "sim-8/5",
+          "label": "模拟卷 8 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/8/#5"
+        }
+      ]
+    },
+    "number": 126
+  },
+  {
+    "id": "ds-topic-binary-tree-42",
+    "conceptId": "ds-balanced",
+    "group": "经典练习",
+    "stem": "初始包含 n 个元素的 AVL 树中插入 n^2 个元素时，最坏情况下的时间复杂度是多少？",
+    "type": "single",
+    "options": {
+      "A": "O(n^4)",
+      "B": "O(n^2)",
+      "C": "O(n^2logn)",
+      "D": "O(n^3)"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "自下而上重算高度和平衡因子。找最低失衡祖先并辨别路径是 LL、RR、LR 还是 RL，旋转后复查中序顺序是否保留。\n这道题对应「O(n^2logn)」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 42 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#42",
+      "references": [
+        {
+          "ref": "topic-binary_tree/42",
+          "label": "经典练习 · 二叉树 · 第 42 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#42"
+        }
+      ]
+    },
+    "number": 127
+  },
+  {
+    "id": "ds-topic-binary-tree-45",
+    "conceptId": "ds-balanced",
+    "group": "经典练习",
+    "stem": "AVL 的根为 60，左孩子 20，右孩子 100。100 的左右孩子分别为 80、120。插入键 70 后应选哪棵树？",
+    "problemCode": "60\n  /   \\\n20    100\n     /   \\\n    80   120",
+    "type": "single",
+    "options": {
+      "A": "根 70。60 左接 20。100 左接 80、右接 120。",
+      "B": "根 100。60 左接 20、右接 70。120 左接 80。",
+      "C": "根 80。60 左接 20、右接 70。100 右接 120。",
+      "D": "根 80。60 左接 20。100 左接 70、右接 120。"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "70 接为 80 的左孩子，60 首先出现右左失衡。对 100 右旋，再对 60 左旋，80 为根；60 的左、右为 20、70，100 的右为 120。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 45 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#45",
+      "references": [
+        {
+          "ref": "topic-binary_tree/45",
+          "label": "经典练习 · 二叉树 · 第 45 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#45"
+        }
+      ]
+    },
+    "number": 128
+  },
+  {
+    "id": "ds-year-2009-4",
+    "conceptId": "ds-balanced",
+    "group": "年度题",
+    "stem": "下列二叉排序树中，满足平衡二叉树定义的是哪项？",
+    "figure": {
+      "asset": "assets/data-structures/ds-year-2009-4.svg",
+      "alt": "题设配图。按题干所列顺序读取结点、边、权值或选项标号。"
+    },
+    "type": "single",
+    "options": {
+      "A": "图中方案 A",
+      "B": "图中方案 B",
+      "C": "图中方案 C",
+      "D": "图中方案 D"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "自下而上重算高度和平衡因子。找最低失衡祖先并辨别路径是 LL、RR、LR 还是 RL，旋转后复查中序顺序是否保留。",
+    "source": {
+      "basis": "2009 年卷 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2009/#4",
+      "references": [
+        {
+          "ref": "year-2009/4",
+          "label": "2009 年卷 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2009/#4"
+        }
+      ]
+    },
+    "number": 129
+  },
+  {
+    "id": "ds-year-2010-4",
+    "conceptId": "ds-balanced",
+    "group": "年度题",
+    "stem": "在题图中的的平衡二叉树中，插入关键字 48 后得到一棵新平衡二叉树。在新平衡二叉树中，关键字 37 所在结点的左、右子结点中保存的关键字分别是 ____。",
+    "figure": {
+      "asset": "assets/data-structures/ds-year-2010-4.svg",
+      "alt": "题设配图。按题干所列顺序读取结点、边、权值或选项标号。"
+    },
+    "type": "single",
+    "options": {
+      "A": "13, 48",
+      "B": "24, 48",
+      "C": "24, 53",
+      "D": "24, 90"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "自下而上重算高度和平衡因子。找最低失衡祖先并辨别路径是 LL、RR、LR 还是 RL，旋转后复查中序顺序是否保留。\n这道题对应「24, 53」。",
+    "source": {
+      "basis": "2010 年卷 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2010/#4",
+      "references": [
+        {
+          "ref": "year-2010/4",
+          "label": "2010 年卷 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2010/#4"
+        }
+      ]
+    },
+    "number": 130
+  },
+  {
+    "id": "ds-year-2013-3",
+    "conceptId": "ds-balanced",
+    "group": "年度题",
+    "stem": "若将关键字 1,2,3,4,5,6,7 依次插入到初始为空的平衡二叉树 T 中，则 T 中平衡因子为 0 的分支结点的数目为 ____。",
+    "type": "single",
+    "options": {
+      "A": "0",
+      "B": "1",
+      "C": "2",
+      "D": "3"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "自下而上重算高度和平衡因子。找最低失衡祖先并辨别路径是 LL、RR、LR 还是 RL，旋转后复查中序顺序是否保留。\n这道题对应「3」。",
+    "source": {
+      "basis": "2013 年卷 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2013/#3",
+      "references": [
+        {
+          "ref": "year-2013/3",
+          "label": "2013 年卷 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2013/#3"
+        }
+      ]
+    },
+    "number": 131
+  },
+  {
+    "id": "ds-year-2015-4",
+    "conceptId": "ds-balanced",
+    "group": "年度题",
+    "stem": "现有一棵无重复关键字的平衡二叉树（AVL 树），对其进行中序遍历可得到一个降序序列。关于该平衡二叉树的说法中，正确的是哪项？",
+    "type": "single",
+    "options": {
+      "A": "根结点的度一定为 2",
+      "B": "树中最小元素一定是叶结点",
+      "C": "最后插入的元素一定是叶结点",
+      "D": "树中最大元素一定是无左子树"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "自下而上重算高度和平衡因子。找最低失衡祖先并辨别路径是 LL、RR、LR 还是 RL，旋转后复查中序顺序是否保留。\n这道题对应「树中最大元素一定是无左子树」。",
+    "source": {
+      "basis": "2015 年卷 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2015/#4",
+      "references": [
+        {
+          "ref": "year-2015/4",
+          "label": "2015 年卷 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2015/#4"
+        }
+      ]
+    },
+    "number": 132
+  },
+  {
+    "id": "ds-year-2019-4",
+    "conceptId": "ds-balanced",
+    "group": "年度题",
+    "stem": "在任意一棵非空平衡二叉树（AVL 树）T1 中，删除某结点 v 之后形成平衡二叉树 T2 ，再将 v 插入 T2 形成平衡二叉树 T3 。关于 T1 与 T3 的说法中，正确的是哪项？\nI.若 v 是 T1 的叶结点，则 T1 与 T3 可能不相同\nII.若 v 不是 T1 的叶结点，则 T1 与 T3 一定不相同\nIII.若 v 不是 T1 的叶结点，则 T1 与 T3 一定相同",
+    "type": "single",
+    "options": {
+      "A": "仅 I",
+      "B": "仅 II",
+      "C": "仅 I、II",
+      "D": "仅 I、III"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "自下而上重算高度和平衡因子。找最低失衡祖先并辨别路径是 LL、RR、LR 还是 RL，旋转后复查中序顺序是否保留。\n这道题对应「仅 I」。",
+    "source": {
+      "basis": "2019 年卷 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2019/#4",
+      "references": [
+        {
+          "ref": "year-2019/4",
+          "label": "2019 年卷 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2019/#4"
+        }
+      ]
+    },
+    "number": 133
+  },
+  {
+    "id": "ds-year-2021-6",
+    "conceptId": "ds-balanced",
+    "group": "年度题",
+    "stem": "给定平衡二叉树见题图，插入关键字 23 后，根中的关键字是 ____。",
+    "figure": {
+      "asset": "assets/data-structures/ds-year-2021-6.svg",
+      "alt": "题设配图。按题干所列顺序读取结点、边、权值或选项标号。"
+    },
+    "type": "single",
+    "options": {
+      "A": "16",
+      "B": "20",
+      "C": "23",
+      "D": "25"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "自下而上重算高度和平衡因子。找最低失衡祖先并辨别路径是 LL、RR、LR 还是 RL，旋转后复查中序顺序是否保留。\n这道题对应「25」。",
+    "source": {
+      "basis": "2021 年卷 · 第 6 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2021/#6",
+      "references": [
+        {
+          "ref": "year-2021/6",
+          "label": "2021 年卷 · 第 6 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2021/#6"
+        }
+      ]
+    },
+    "number": 134
+  },
+  {
+    "id": "ds-sim-6-5",
+    "conceptId": "ds-balanced",
+    "group": "模拟题",
+    "stem": "如图所示为一棵平衡二叉树（字母不是关键字），在结点 D 的右子树上插入结点 F 后，会导致该平衡二叉树失去平衡，则调整后的平衡二叉树中平衡因子的绝对值为 1 的分支结点数为 ____。",
+    "figure": {
+      "asset": "assets/data-structures/ds-sim-6-5.svg",
+      "alt": "题设配图。按题干所列顺序读取结点、边、权值或选项标号。"
+    },
+    "type": "single",
+    "options": {
+      "A": "0",
+      "B": "1",
+      "C": "2",
+      "D": "3"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "自下而上重算高度和平衡因子。找最低失衡祖先并辨别路径是 LL、RR、LR 还是 RL，旋转后复查中序顺序是否保留。\n这道题对应「1」。",
+    "source": {
+      "basis": "模拟卷 6 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/6/#5",
+      "references": [
+        {
+          "ref": "sim-6/5",
+          "label": "模拟卷 6 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/6/#5"
+        }
+      ]
+    },
+    "number": 135
+  },
+  {
+    "id": "ds-sim-7-5",
+    "conceptId": "ds-balanced",
+    "group": "模拟题",
+    "stem": "由元素序列（27,16,75,38,51）构造平衡二叉树，则首次出现的最小不平衡子树的根（即离插入结点最近且平衡因子的绝对值为 2 的结点）是 ____。",
+    "type": "single",
+    "options": {
+      "A": "27",
+      "B": "38",
+      "C": "51",
+      "D": "75"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "自下而上重算高度和平衡因子。找最低失衡祖先并辨别路径是 LL、RR、LR 还是 RL，旋转后复查中序顺序是否保留。\n这道题对应「75」。",
+    "source": {
+      "basis": "模拟卷 7 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/7/#5",
+      "references": [
+        {
+          "ref": "sim-7/5",
+          "label": "模拟卷 7 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/7/#5"
+        }
+      ]
+    },
+    "number": 136
+  },
+  {
+    "id": "ds-topic-binary-tree-41",
+    "conceptId": "ds-balanced",
+    "group": "经典练习",
+    "stem": "大小平衡二叉树是一种二叉树，其中每个节点的左右子树的节点数之差最多为 1。一个节点到根节点的距离是从根节点到该节点的路径长度。二叉树的高度是任意叶子节点到根节点的最大距离。\na. 使用对 h 的归纳法证明：高度为 h 的大小平衡二叉树至少包含 2^h 个节点。 b. 在高度 h≤1 的大小平衡二叉树中，距离根节点 h−1 的节点有多少个？ 仅写出答案，无需任何解释。",
+    "type": "case",
+    "explanationSupplement": "设根的较高子树为 T，树高为 h 时 T 高 h−1，按归纳假设至少 2^(h−1) 个点。兄弟树至多比 T 少一个点，因此全树最少 1+2^(h−1)+(2^(h−1)−1)=2^h。h=0 时不存在距根 −1 的点；h=1 时距根 0 的点只有根。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 41 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#41",
+      "references": [
+        {
+          "ref": "topic-binary_tree/41",
+          "label": "经典练习 · 二叉树 · 第 41 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#41"
+        }
+      ]
+    },
+    "number": 137
+  },
+  {
+    "id": "ds-sim-7-42",
+    "conceptId": "ds-balanced",
+    "group": "模拟题",
+    "stem": "给定一棵二叉树使用二叉链表存储，结点结构为：\nroot 指向根结点。请编写算法判断该二叉树是否是平衡二叉树，即二叉树中任意结点的左右子树的深度相差不超过 1。例见题图的二叉树就是一棵平衡二叉树。",
+    "figure": {
+      "asset": "assets/data-structures/ds-sim-7-42.svg",
+      "alt": "题设配图。按题干所列顺序读取结点、边、权值或选项标号。"
+    },
+    "problemCode": "struct Node {\n    struct Node *lchild;\n    int data;\n    struct Node *rchild;\n};",
+    "type": "case",
+    "explanationSupplement": "后序一边求高度一边检查平衡。空结点返回 0；若任一孩子返回 −1，或两孩子高度差大于 1，就返回 −1，否则返回两高度最大值加 1。根返回非负才表示平衡。每点最多访问一次，O(n) 时间、O(h) 递归空间。",
+    "prompts": [
+      "说明算法思路和关键状态。",
+      "根据设计思想，使用 C 或 C++ 语言描述算法，为关键步骤添加注释。"
+    ],
+    "source": {
+      "basis": "模拟卷 7 · 第 42 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/7/#42",
+      "references": [
+        {
+          "ref": "sim-7/42",
+          "label": "模拟卷 7 · 第 42 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/7/#42"
+        }
+      ]
+    },
+    "number": 138
+  },
+  {
+    "id": "ds-entry-huffman",
+    "conceptId": "ds-huffman",
+    "group": "随堂练习",
+    "type": "single",
+    "stem": "频数 2、3、7、8 的四个符号建立哈夫曼树。WPL 是多少？",
+    "options": {
+      "A": "20",
+      "B": "28",
+      "C": "36",
+      "D": "37"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "合并顺序 2+3=5、5+7=12、8+12=20。每次产生的权重就是这些叶再增加一层的代价，合计 5+12+20=37。",
+    "number": 139
+  },
+  {
+    "id": "ds-year-2010-6",
+    "conceptId": "ds-huffman",
+    "group": "年度题",
+    "stem": "对 n (n≥2) 个权值均不相同的字符构成哈夫曼树。关于该哈夫曼树的说法中，错误的是哪项？",
+    "type": "single",
+    "options": {
+      "A": "该树一定是一棵完全二叉树",
+      "B": "树中一定没有度为 1 的结点",
+      "C": "树中两个权值最小的结点一定是兄弟结点",
+      "D": "树中任一非叶结点的权值一定不小于下一层任一结点的权值"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "每轮拿两个最小权合并，同时把新结点放回候选。最后用叶权乘其边深累加，或直接把每次合并生成的权相加。\n这道题对应「该树一定是一棵完全二叉树」。",
+    "source": {
+      "basis": "2010 年卷 · 第 6 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2010/#6",
+      "references": [
+        {
+          "ref": "year-2010/6",
+          "label": "2010 年卷 · 第 6 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2010/#6"
+        }
+      ]
+    },
+    "number": 140
+  },
+  {
+    "id": "ds-year-2014-6",
+    "conceptId": "ds-huffman",
+    "group": "年度题",
+    "stem": "5 个字符有如下 4 种编码方案，不是前缀编码的是哪项？",
+    "type": "single",
+    "options": {
+      "A": "01, 0000, 0001, 001, 1",
+      "B": "011, 000, 001, 010, 1",
+      "C": "000, 001, 010, 011, 100",
+      "D": "0, 100, 110, 1110, 1100"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "每轮拿两个最小权合并，同时把新结点放回候选。最后用叶权乘其边深累加，或直接把每次合并生成的权相加。\n这道题对应「0, 100, 110, 1110, 1100」。",
+    "source": {
+      "basis": "2014 年卷 · 第 6 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2014/#6",
+      "references": [
+        {
+          "ref": "year-2014/6",
+          "label": "2014 年卷 · 第 6 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2014/#6"
+        }
+      ]
+    },
+    "number": 141
+  },
+  {
+    "id": "ds-year-2018-5",
+    "conceptId": "ds-huffman",
+    "group": "年度题",
+    "stem": "给定字符集{a, b, c, d, e, f}，若各字符出现的次数分别为 6, 3, 8, 2, 10, 4，则对应字符集中各字符的哈夫曼编码可能是 ____。",
+    "type": "single",
+    "options": {
+      "A": "00, 1011, 01, 1010, 11, 100",
+      "B": "00, 100, 110, 000, 0010, 01",
+      "C": "10, 1011, 11, 0011, 00, 010",
+      "D": "0011, 10, 11, 0010, 01, 000"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "每轮拿两个最小权合并，同时把新结点放回候选。最后用叶权乘其边深累加，或直接把每次合并生成的权相加。\n这道题对应「00, 1011, 01, 1010, 11, 100」。",
+    "source": {
+      "basis": "2018 年卷 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2018/#5",
+      "references": [
+        {
+          "ref": "year-2018/5",
+          "label": "2018 年卷 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2018/#5"
+        }
+      ]
+    },
+    "number": 142
+  },
+  {
+    "id": "ds-year-2019-3",
+    "conceptId": "ds-huffman",
+    "group": "年度题",
+    "stem": "对 n 个互不相同的符号进行哈夫曼编码。若生成的哈夫曼树共有 115 个结点，则 n 的值是 ____。",
+    "type": "single",
+    "options": {
+      "A": "56",
+      "B": "57",
+      "C": "58",
+      "D": "60"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "每轮拿两个最小权合并，同时把新结点放回候选。最后用叶权乘其边深累加，或直接把每次合并生成的权相加。\n这道题对应「58」。",
+    "source": {
+      "basis": "2019 年卷 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2019/#3",
+      "references": [
+        {
+          "ref": "year-2019/3",
+          "label": "2019 年卷 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2019/#3"
+        }
+      ]
+    },
+    "number": 143
+  },
+  {
+    "id": "ds-year-2021-5",
+    "conceptId": "ds-huffman",
+    "group": "年度题",
+    "stem": "若某二叉树有 5 个叶结点，其权值分别为 10、12、16、21、30，则其最小的带权路径长度（WPL）是 ____。",
+    "type": "single",
+    "options": {
+      "A": "89",
+      "B": "200",
+      "C": "208",
+      "D": "289"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "每轮拿两个最小权合并，同时把新结点放回候选。最后用叶权乘其边深累加，或直接把每次合并生成的权相加。\n这道题对应「200」。",
+    "source": {
+      "basis": "2021 年卷 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2021/#5",
+      "references": [
+        {
+          "ref": "year-2021/5",
+          "label": "2021 年卷 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2021/#5"
+        }
+      ]
+    },
+    "number": 144
+  },
+  {
+    "id": "ds-year-2022-5",
+    "conceptId": "ds-huffman",
+    "group": "年度题",
+    "stem": "对任意给定的含 n (n > 2) 个字符的有限集 S, 用二叉树表示 S 的哈夫曼编码集和定长编码集，分别得到二叉树 T1 和 T2。这些说法里，正确的是哪项？",
+    "type": "single",
+    "options": {
+      "A": "T1 与 T2 的结点数相同",
+      "B": "T1 的高度大于 T2 的高度",
+      "C": "出现频次不同的字符在 T1 中处于不同的层",
+      "D": "出现频次不同的字符在 T2 中处于相同的层"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "每轮拿两个最小权合并，同时把新结点放回候选。最后用叶权乘其边深累加，或直接把每次合并生成的权相加。\n这道题对应「出现频次不同的字符在 T2 中处于相同的层」。",
+    "source": {
+      "basis": "2022 年卷 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2022/#5",
+      "references": [
+        {
+          "ref": "year-2022/5",
+          "label": "2022 年卷 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2022/#5"
+        }
+      ]
+    },
+    "number": 145
+  },
+  {
+    "id": "ds-year-2023-4",
+    "conceptId": "ds-huffman",
+    "group": "年度题",
+    "stem": "在有 6 个字符组成的字符集 S 中，各个字符出现的频次分别为 3, 4, 5, 6, 8, 10，为 S 构造的哈夫曼树的加权平均长度为 ____",
+    "type": "single",
+    "options": {
+      "A": "2.4",
+      "B": "2.5",
+      "C": "2.67",
+      "D": "2.75"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "每轮拿两个最小权合并，同时把新结点放回候选。最后用叶权乘其边深累加，或直接把每次合并生成的权相加。\n这道题对应「2.5」。",
+    "source": {
+      "basis": "2023 年卷 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2023/#4",
+      "references": [
+        {
+          "ref": "year-2023/4",
+          "label": "2023 年卷 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2023/#4"
+        }
+      ]
+    },
+    "number": 146
+  },
+  {
+    "id": "ds-year-2025-5",
+    "conceptId": "ds-huffman",
+    "group": "年度题",
+    "stem": "设字符集 S 包含 7 个字符，各字符出现的频次分别是 2, 3, 4, 6, 8, 10, 11。 为 S 中的各字符构造哈夫曼编码，编码长度不小于 3 的字符数目为 ____。",
+    "type": "single",
+    "options": {
+      "A": "2",
+      "B": "3",
+      "C": "4",
+      "D": "5"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "每轮拿两个最小权合并，同时把新结点放回候选。最后用叶权乘其边深累加，或直接把每次合并生成的权相加。\n这道题对应「5」。",
+    "source": {
+      "basis": "2025 年卷 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2025/#5",
+      "references": [
+        {
+          "ref": "year-2025/5",
+          "label": "2025 年卷 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2025/#5"
+        }
+      ]
+    },
+    "number": 147
+  },
+  {
+    "id": "ds-year-2026-5",
+    "conceptId": "ds-huffman",
+    "group": "年度题",
+    "stem": "假设二叉树中节点权值为 a=1 , b=2 , c=4 , d=5 , e=8 , f=10 , g=12 。当带权路径长度（WPL）最小时，与节点 e （权值 8）处于相同深度的节点是哪些？",
+    "type": "single",
+    "options": {
+      "A": "d",
+      "B": "g",
+      "C": "d,f",
+      "D": "f,g"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "最小权合并依次得到 3、7、12、18、24、42。e=8 与 f=10 同在权 18 的子树，g=12 是权 24 的直接叶子，三者到根的距离都为 2。",
+    "source": {
+      "basis": "2026 年卷 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2026/#5",
+      "references": [
+        {
+          "ref": "year-2026/5",
+          "label": "2026 年卷 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2026/#5"
+        }
+      ]
+    },
+    "number": 148
+  },
+  {
+    "id": "ds-sim-2-7",
+    "conceptId": "ds-huffman",
+    "group": "模拟题",
+    "stem": "对于一组权值都相等的 16 个字母，构造相应的哈夫曼树，这棵哈夫曼树是一棵 ____。",
+    "type": "single",
+    "options": {
+      "A": "完全二元树",
+      "B": "一般二元树",
+      "C": "满二元树",
+      "D": "以上都不正确"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "每轮拿两个最小权合并，同时把新结点放回候选。最后用叶权乘其边深累加，或直接把每次合并生成的权相加。\n这道题对应「满二元树」。",
+    "source": {
+      "basis": "模拟卷 2 · 第 7 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/2/#7",
+      "references": [
+        {
+          "ref": "sim-2/7",
+          "label": "模拟卷 2 · 第 7 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/2/#7"
+        }
+      ]
+    },
+    "number": 149
+  },
+  {
+    "id": "ds-year-2015-3",
+    "conceptId": "ds-huffman",
+    "group": "年度题",
+    "stem": "下列选项给出的是从根分别到达两个叶结点路径上的权值序列，能属于同一棵哈夫曼树的是哪项？",
+    "type": "single",
+    "options": {
+      "A": "24, 10, 5 和 24, 10, 7",
+      "B": "24, 10, 5 和 24, 12, 7",
+      "C": "24, 10, 10 和 24, 14, 11",
+      "D": "24, 10, 5 和 24, 14, 6"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "每轮拿两个最小权合并，同时把新结点放回候选。最后用叶权乘其边深累加，或直接把每次合并生成的权相加。\n这道题对应「24, 10, 5 和 24, 14, 6」。",
+    "source": {
+      "basis": "2015 年卷 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2015/#3",
+      "references": [
+        {
+          "ref": "year-2015/3",
+          "label": "2015 年卷 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2015/#3"
+        }
+      ]
+    },
+    "number": 150
+  },
+  {
+    "id": "ds-year-2017-6",
+    "conceptId": "ds-huffman",
+    "group": "年度题",
+    "stem": "给定字符集 {a, b, c, d, e, f, g, h}，若各字符的哈夫曼编码依次是 0100, 10, 0000, 0101, 001, 011, 11, 0001，则编码序列 0100011001001011110101 的译码结果是 ____。",
+    "type": "single",
+    "options": {
+      "A": "a c g a b f h",
+      "B": "a d b a g b b",
+      "C": "a f b e a g d",
+      "D": "a f e e f g d"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "每轮拿两个最小权合并，同时把新结点放回候选。最后用叶权乘其边深累加，或直接把每次合并生成的权相加。\n这道题对应「a f e e f g d」。",
+    "source": {
+      "basis": "2017 年卷 · 第 6 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2017/#6",
+      "references": [
+        {
+          "ref": "year-2017/6",
+          "label": "2017 年卷 · 第 6 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2017/#6"
+        }
+      ]
+    },
+    "number": 151
+  },
+  {
+    "id": "ds-year-2014-41",
+    "conceptId": "ds-huffman",
+    "group": "年度题",
+    "stem": "二叉树的带权路径长度（WPL）是二叉树中所有叶结点的带权路径长度之和。给定一棵二叉树 T，使用二叉链表存储，结点结构为：\n其中叶结点的 weight 域保存该结点的非负权值。设 root 为指向 T 的根结点的指针，请设计求 T 的 WPL 的算法，要求：",
+    "type": "case",
+    "explanationSupplement": "递归函数接收结点和根到当前点的边数 depth。空点贡献 0；叶贡献 weight×depth；内部点返回两子树贡献之和，两次递归都令 depth+1。根调用 depth=0，访问每点一次，时间 O(n)，栈空间 O(h)。也可层序记录深度。",
+    "prompts": [
+      "说明算法思路和关键状态；",
+      "使用 C 或 C++ 语言，给出二叉树结点的数据类型定义；",
+      "根据设计思想，使用 C 或 C++ 语言描述算法，为关键步骤添加注释。"
+    ],
+    "source": {
+      "basis": "2014 年卷 · 第 41 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2014/#41",
+      "references": [
+        {
+          "ref": "year-2014/41",
+          "label": "2014 年卷 · 第 41 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2014/#41"
+        }
+      ]
+    },
+    "number": 152
+  },
+  {
+    "id": "ds-year-2020-42",
+    "conceptId": "ds-huffman",
+    "group": "年度题",
+    "stem": "任一个字符的编码都不是其它字符编码的前缀，则称这种编码具有前缀特性。现有某字符集（字符个数≥2）的不等长编码，每个字符的编码均为二进制的 0、1 序列，最长为 L 位，且具有前缀特性。",
+    "type": "case",
+    "explanationSupplement": "用二叉树表示前缀码，每个符号只放在叶。按位从根移动，见 0 去左、见 1 去右；到叶输出符号后回根继续。读完若尚停在内部或走到了不存在的分支，输入有问题。查询单符号至多沿 L 条边，整体与输入比特数同阶。 验证前缀特性时，将所有编码依次插入二叉前缀树。尚未读完新码却经过已有叶，说明旧码是新码的前缀。读完时若目标位置已有字符或仍有孩子，则出现重码或新码是已有长码的前缀。",
+    "prompts": [
+      "哪种数据结构适宜保存上述具有前缀特性的不等长编码？",
+      "基于你所设计的数据结构，简述从 0/1 串到字符串的译码过程。",
+      "简述判定某字符集的不等长编码是否具有前缀特性的过程。"
+    ],
+    "source": {
+      "basis": "2020 年卷 · 第 42 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2020/#42",
+      "references": [
+        {
+          "ref": "year-2020/42",
+          "label": "2020 年卷 · 第 42 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2020/#42"
+        }
+      ]
+    },
+    "number": 153
+  },
+  {
+    "id": "ds-entry-disjoint",
+    "conceptId": "ds-disjoint",
+    "group": "随堂练习",
+    "type": "single",
+    "stem": "并查集父链接为 0→1→3，2→3，3 为根。对 0 做路径压缩后什么是正确的？",
+    "options": {
+      "A": "0 改成一个独立的根",
+      "B": "1 和 2 被拆成两个集合",
+      "C": "0 的父链接可以直接改到 3",
+      "D": "2 的集合代表变成 0"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "找到代表 3 后，把查询途中的 0 和 1 直接连向 3 可以缩短后续搜索。集合成员没有改变。",
+    "number": 154
+  }
+]

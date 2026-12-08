@@ -1,0 +1,479 @@
+{
+  "title": "动态规划、贪心与回溯",
+  "subtitle": "从一格状态开始填表，再练习判断什么时候能贪心、什么时候要枚举选择。",
+  "introduction": "<p>先用爬楼梯理解状态、转移和初始化。接着把资源选择变成两类背包，从一维表扩展到两个序列或一张网格。最后用跳跃游戏学习怎样证明只保留一个最远边界就够，并用全排列练习做选择、递归、撤销。只需要会读数组和循环，回溯会用到第一章的递归。</p><p>阅读顺序建议是先按图手算一遍，再打开每节经典题的解析。题目附双语言完整程序和示例运行结果。想做同类题时，可以从 <a href=\"https://leetcode.cn/studyplan/top-100-liked/\" target=\"_blank\" rel=\"noopener noreferrer\">LeetCode 热题 100</a> 和 <a href=\"https://www.nowcoder.com/exam/oj\" target=\"_blank\" rel=\"noopener noreferrer\">牛客 TOP101</a> 继续练习。</p>",
+  "sections": [
+    {
+      "id": "ds-dp-linear",
+      "title": "线性动态规划：爬楼梯与打家劫舍",
+      "summary": "用 i 表示前 i 项，把大问题分解为更短的前缀。",
+      "keyTakeaway": "固定 dp[i] 的含义。初始格直接从定义得到，新的格子再从已知前缀转移。",
+      "pitfall": "爬楼梯数方案时，0 阶有一种不迈步的方案。打家劫舍的 dp[i] 要允许跳过第 i 间房。",
+      "example": "爬到第 4 阶有 5 种方法。房屋金额 [2,7,9,3,1] 最多可取 12。",
+      "bodyHtml": "<h4 id=\"ds-dp-linear-1\" class=\"lesson-detail\">用最后一步拆开爬楼梯</h4>\n<p>把连续两次走 1 阶，和一次走 2 阶，看成两种不同方案。要停在第 i 阶，最后一步只能从 i−1 或 i−2 阶迈过来。加总两边的方案数就得到 <code>dp[i]=dp[i−1]+dp[i−2]</code>。</p>\n<p>先填能直接判断的最小规模。走完 0 阶只有空方案。走完 1 阶只有迈一步。重复递归会反复求同一个小问题，表格中的每个 i 只算一次。转移只看过去两格，新一格算完后很旧的格子可以丢掉。</p>\n<figure class=\"lesson-figure ds-figure\" id=\"ds-dp-linear-fig-1\" data-ds-wide><div class=\"scan-diagram table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"逐阶统计走法\"><table class=\"ds-diagram-table\"><thead><tr><th scope=\"col\">到达阶数 i</th><th scope=\"col\">0</th><th scope=\"col\">1</th><th scope=\"col\">2</th><th scope=\"col\">3</th><th scope=\"col\">4</th><th scope=\"col\">5</th></tr></thead><tbody><tr><th scope=\"row\">总走法 dp[i]</th><td>1</td><td>1</td><td class=\"ds-highlight\">2</td><td class=\"ds-highlight\">3</td><td class=\"ds-highlight\">5</td><td>8</td></tr><tr><th scope=\"row\">依赖位置</th><td>起点</td><td>走一步</td><td>1、0</td><td>2、1</td><td>3、2</td><td>4、3</td></tr></tbody></table></div><figcaption><strong>逐阶统计走法</strong>。第 4 阶从第 3 阶迈 1 步的有 3 种，从第 2 阶迈 2 步的有 2 种，共 5 种。</figcaption></figure>\n<h4 id=\"ds-dp-linear-2\" class=\"lesson-detail\">用取或不取拆开打家劫舍</h4>\n<p>把房子按街道顺序排开，限制是不能选择相邻两间。前 i 间房的任何合法最优方案一定是两种情况之一：跳过第 i 间，或者选它并留空第 i−1 间。两种都可构造合法方案，因此取 <code>max(dp[i−1], dp[i−2]+value[i])</code>。这里只用 1 基公式描述房子，程序按数组下标读取。</p>\n<p>空前缀金额为 0。在金额非负的条件下，前一间房的金额就是第一个非空状态。滚动变量可以直接返回最大值。若要回头找选了哪些房子，可以保留整张表，从末尾根据等式逐步向前核对。</p>\n<figure class=\"lesson-figure ds-figure\" id=\"ds-dp-linear-fig-2\" data-ds-wide><div class=\"scan-diagram table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"前缀金额随房屋数增长\"><table class=\"ds-diagram-table\"><thead><tr><th scope=\"col\">处理到</th><th scope=\"col\">0 间</th><th scope=\"col\">第 1 间</th><th scope=\"col\">第 2 间</th><th scope=\"col\">第 3 间</th><th scope=\"col\">第 4 间</th><th scope=\"col\">第 5 间</th></tr></thead><tbody><tr><th scope=\"row\">房屋金额</th><td>—</td><td>2</td><td>7</td><td>9</td><td>3</td><td>1</td></tr><tr><th scope=\"row\">最大金额 dp</th><td>0</td><td>2</td><td class=\"ds-highlight\">7</td><td>11</td><td class=\"ds-highlight\">11</td><td class=\"ds-highlight\">12</td></tr></tbody></table></div><figcaption><strong>前缀金额随房屋数增长</strong>。最后一格取 max(11,11+1)=12。一组对应选择是第 1、3、5 间。</figcaption></figure>"
+    },
+    {
+      "id": "ds-dp-knapsack",
+      "title": "0/1 背包：每件物品只有一份",
+      "summary": "把可考虑的物品和剩余的容量摆成表，比较放入当前件或跳过当前件。",
+      "keyTakeaway": "计算当前物品时，两种选择都依赖上一行。把表压缩到一行后，按容量从大到小更新。",
+      "pitfall": "“最多装 W”每格初始都可以空手，为 0。“恰好装 W”只有容量 0 一开始可达。",
+      "example": "容量 6 时，选重量 2 价值 4 和重量 4 价值 7 的两件物品，恰好装满且总价值为 11。",
+      "bodyHtml": "<h4 id=\"ds-dp-knapsack-1\" class=\"lesson-detail\">从小偷选物品到二维状态</h4>\n<p>想象小偷只有一个容量固定的袋子。第 i 件重 w、值 v。在容量 c 下若跳过它，结果来自上一行同列 <code>dp[i−1][c]</code>。若拿它，必须有 <code>c≥w</code>，给它留出位置后其余物品来自 <code>dp[i−1][c−w]</code>。比较两种价值才确定当前格。</p>\n<p>例子按顺序提供 (重量,价值) = (1,2)、(2,4)、(3,4)、(4,7)。第 4 件的容量 6 这一格依赖上一行的容量 6 和容量 2。若要找一组物品，可逐行逆查：选第 4 件以后回到上一行容量 2，再往上找能解释价值为 4 的选择。</p>\n<figure class=\"lesson-figure ds-figure\" id=\"ds-dp-knapsack-fig-1\" data-ds-wide><div class=\"scan-diagram table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"容量上限模型的二维价值表\"><table class=\"ds-diagram-table ds-capacity-table\"><thead><tr><th scope=\"col\">可选到第几件</th><th scope=\"col\">0</th><th scope=\"col\">1</th><th scope=\"col\">2</th><th scope=\"col\">3</th><th scope=\"col\">4</th><th scope=\"col\">5</th><th scope=\"col\">6</th></tr></thead><tbody><tr><th scope=\"row\">未处理物品</th><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope=\"row\">第 1 件 (1,2)</th><td>0</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><th scope=\"row\">第 2 件 (2,4)</th><td>0</td><td>2</td><td>4</td><td>6</td><td>6</td><td>6</td><td>6</td></tr><tr><th scope=\"row\">第 3 件 (3,4)</th><td>0</td><td>2</td><td class=\"ds-highlight\">4</td><td>6</td><td>6</td><td>8</td><td class=\"ds-highlight\">10</td></tr><tr><th scope=\"row\">第 4 件 (4,7)</th><td>0</td><td>2</td><td>4</td><td>6</td><td>7</td><td>9</td><td class=\"ds-highlight\">11</td></tr></tbody></table></div><figcaption><strong>容量上限模型的二维价值表</strong>。最后一格的 11 来自上一行容量 2 的价值 4 加上第 4 件价值 7。不拿第 4 件只能得到 10。</figcaption></figure>\n<h4 id=\"ds-dp-knapsack-2\" class=\"lesson-detail\">压成一行：倒序和恰好装满</h4>\n<p>二维表每次只看上一行，可在一维数组就地更新。目标 c 从大到小写时，来源 c−w 尚未在本轮修改。对同一轮而言，它仍然表示没用过当前物品的结果。</p>\n<p>如果要求恰好装满，可把格子的含义改成“总重量正好等于 c 的最佳价值”。这时只有容量 0 可以在开始时实现。若只关心能否到目标和，可以把每格换成布尔值：从可达的 c−w 加上当前件来标记 c 可达。时间都是 O(nW)，压缩后的额外空间是 O(W)。</p>\n<figure class=\"lesson-figure ds-figure\" id=\"ds-dp-knapsack-fig-2\" data-ds-wide><div class=\"scan-diagram table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"只给一件重量 2、价值 4 的物品，背包容量 4\"><table class=\"ds-diagram-table\"><thead><tr><th scope=\"col\">一维更新方式</th><th scope=\"col\">dp[2]</th><th scope=\"col\">dp[4]</th><th scope=\"col\">说明</th></tr></thead><tbody><tr><th scope=\"row\">初始状态</th><td>0</td><td>0</td><td>允许空手</td></tr><tr><th scope=\"row\">容量先算 4，再算 2</th><td>4</td><td class=\"ds-highlight\">4</td><td>容量 4 读取旧的 dp[2]=0</td></tr><tr><th scope=\"row\">容量先算 2，再算 4</th><td>4</td><td class=\"ds-highlight\">8</td><td>容量 4 错读已使用这一件的 dp[2]=4</td></tr></tbody></table></div><figcaption><strong>只给一件重量 2、价值 4 的物品，背包容量 4</strong>。同一件只有一份，合法最大值为 4。</figcaption></figure>"
+    },
+    {
+      "id": "ds-dp-complete",
+      "title": "完全背包：每种物品可反复选",
+      "summary": "允许每种物品重复选择，用正序更新利用同一轮已得到的小容量状态。",
+      "keyTakeaway": "拿一种物品以后还可以继续考虑该种，因此从同一行或本轮已更新的小容量转移。",
+      "pitfall": "“凑金额的最少硬币数”需要用不可达的初值。金额 0 可用 0 枚，其他金额还没找到解。",
+      "example": "硬币 [1,3,4] 凑金额 6，3+3 只要 2 枚。",
+      "bodyHtml": "<h4 id=\"ds-dp-complete-1\" class=\"lesson-detail\">同一排容量从小到大读</h4>\n<p>同一种物品允许反复拿。对于容量 c，拿一件后剩余容量 c−w，可以再用当前种。二维表示的拿法从本行较左的位置转移。一维表示按从左向右的顺序走，等到 c 时来源已经处理。</p>\n<p>将容量看成做减法的步数，每次减去一个正重量，因此转移一定来自严格更小的容量。若题目仍要求恰好容量，沿用只有容量 0 可达的初始化。</p>\n<figure class=\"lesson-figure ds-figure\" id=\"ds-dp-complete-fig-1\" data-ds-wide><div class=\"scan-diagram table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"只有重量 2、价值 4 的物品时如何重复拿\"><table class=\"ds-diagram-table ds-capacity-table\"><thead><tr><th scope=\"col\">容量 c</th><th scope=\"col\">0</th><th scope=\"col\">1</th><th scope=\"col\">2</th><th scope=\"col\">3</th><th scope=\"col\">4</th><th scope=\"col\">5</th><th scope=\"col\">6</th></tr></thead><tbody><tr><th scope=\"row\">最多装到 c 的最大价值</th><td>0</td><td>0</td><td>4</td><td>4</td><td class=\"ds-highlight\">8</td><td>8</td><td class=\"ds-highlight\">12</td></tr><tr><th scope=\"row\">恰好装到 c 的最大价值</th><td>0</td><td>不可达</td><td>4</td><td>不可达</td><td class=\"ds-highlight\">8</td><td>不可达</td><td class=\"ds-highlight\">12</td></tr></tbody></table></div><figcaption><strong>只有重量 2、价值 4 的物品时如何重复拿</strong>。容量 6 可以从同一轮容量 4 加一件得到价值 12。容量 5 最多装到 5 时可有价值 8，恰好装到 5 则不可行。</figcaption></figure>\n<h4 id=\"ds-dp-complete-2\" class=\"lesson-detail\">换成凑硬币的最少数量</h4>\n<p>把最后一枚面值 c 拿掉，问题变成凑出更小金额 a−c。对每种可用硬币试一次，取 <code>min(dp[a−c]+1)</code>。由于硬币都为正整数，可按金额从小到大填表。每放进一枚硬币，枚数就增加 1。</p>\n<p>以 [1,3,4] 凑 6 为例，先拿最大面值 4 后还要取两个 1，需要 3 枚。试完所有可能的最后一枚以后，发现 3+3 只需 2 枚。枚举硬币转移要 O(A·种类数)，保存 A+1 个状态。</p>\n<figure class=\"lesson-figure ds-figure\" id=\"ds-dp-complete-fig-2\" data-ds-wide><div class=\"scan-diagram table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"逐金额填硬币数\"><table class=\"ds-diagram-table\"><thead><tr><th scope=\"col\">目标金额</th><th scope=\"col\">0</th><th scope=\"col\">1</th><th scope=\"col\">2</th><th scope=\"col\">3</th><th scope=\"col\">4</th><th scope=\"col\">5</th><th scope=\"col\">6</th></tr></thead><tbody><tr><th scope=\"row\">最少硬币数</th><td>0</td><td>1</td><td>2</td><td class=\"ds-highlight\">1</td><td>1</td><td>2</td><td class=\"ds-highlight\">2</td></tr><tr><th scope=\"row\">一种凑法</th><td>空</td><td>1</td><td>1+1</td><td>3</td><td>4</td><td>4+1</td><td class=\"ds-highlight\">3+3</td></tr></tbody></table></div><figcaption><strong>逐金额填硬币数</strong>。对金额 6，可从金额 3 的最优 1 枚再用一枚 3 得到。</figcaption></figure>"
+    },
+    {
+      "id": "ds-dp-sequence",
+      "title": "序列动态规划：最长公共子序列与最长递增子序列",
+      "summary": "一个问题比较两段前缀，另一个问题以最后一个元素的位置为状态。",
+      "keyTakeaway": "公共子序列允许跳过字符。递增子序列的状态若要求以 i 结尾，转移就必须能把元素 i 接上去。",
+      "pitfall": "子序列需要保留原有次序，可以不相邻。严格递增时使用 <，相等值不能接成一段。",
+      "example": "abcde 与 ace 的公共子序列可取 ace。[3,1,2,2,4] 的严格递增长度是 3。",
+      "bodyHtml": "<h4 id=\"ds-dp-sequence-1\" class=\"lesson-detail\">最长公共子序列 LCS 的两段前缀矩阵</h4>\n<p>把两个字符串分别沿行、列放置。若两段前缀的尾字符相同，就能在它们之前的最优解后同时接上这一个字符。若尾字符不同，公共子序列无法同时以两者结尾，因此至少略过一个尾部：比掉 A 的最后一格和掉 B 的最后一格。</p>\n<p>这样每格只读取上方、左方和左上，按行从上到下、每行从左到右即可。读右下角得到结果。若想找出具体字符，再从右下逆向走。带整张表时间和空间都是 O(mn)。</p>\n<figure class=\"lesson-figure ds-figure\" id=\"ds-dp-sequence-fig-1\" data-ds-wide><div class=\"scan-diagram table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"A=abcde、B=ace 的前缀矩阵\"><table class=\"ds-diagram-table\"><thead><tr><th scope=\"col\">A＼B</th><th scope=\"col\">空</th><th scope=\"col\">a</th><th scope=\"col\">ac</th><th scope=\"col\">ace</th></tr></thead><tbody><tr><th scope=\"row\">空</th><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope=\"row\">a</th><td class=\"ds-highlight\">0</td><td>1</td><td>1</td><td>1</td></tr><tr><th scope=\"row\">ab</th><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><th scope=\"row\">abc</th><td>0</td><td class=\"ds-highlight\">1</td><td>2</td><td>2</td></tr><tr><th scope=\"row\">abcd</th><td>0</td><td>1</td><td>2</td><td>2</td></tr><tr><th scope=\"row\">abcde</th><td>0</td><td>1</td><td class=\"ds-highlight\">2</td><td>3</td></tr></tbody></table></div><figcaption><strong>A=abcde、B=ace 的前缀矩阵</strong>。右下到左上逆推时，尾字符 e、c、a 分别贡献 1。倒过来得到 ace。</figcaption></figure>\n<h4 id=\"ds-dp-sequence-2\" class=\"lesson-detail\">最长严格递增子序列 LIS 的尾元素状态</h4>\n<p>如果要让 nums[i] 当最长序列的结尾，它前面的一个选中元素一定来自 j<i，且严格更小。对每一个这样的 j，将以 j 结束的最优长度加 1，然后选最长。有时最优结束在中间，必须比较所有 i，而非只读最后一格。</p>\n<p>这个写法先学清状态，枚举了成对下标，时间 O(n²)，额外空间 O(n)。数据很长时可学习维护各长度最小尾值并二分的 O(n log n) 方法。</p>\n<figure class=\"lesson-figure ds-figure\" id=\"ds-dp-sequence-fig-2\" data-ds-wide><div class=\"scan-diagram table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"相等值无法互相延长\"><table class=\"ds-diagram-table\"><thead><tr><th scope=\"col\">下标 i</th><th scope=\"col\">0</th><th scope=\"col\">1</th><th scope=\"col\">2</th><th scope=\"col\">3</th><th scope=\"col\">4</th></tr></thead><tbody><tr><th scope=\"row\">数组值</th><td>3</td><td>1</td><td>2</td><td>2</td><td>4</td></tr><tr><th scope=\"row\">以该项结尾的长度</th><td>1</td><td>1</td><td class=\"ds-highlight\">2</td><td class=\"ds-highlight\">2</td><td class=\"ds-highlight\">3</td></tr></tbody></table></div><figcaption><strong>相等值无法互相延长</strong>。第 3 项与第 2 项同为 2，只能分别接在值 1 后面。末尾的 4 接任意一个长度 2 的前缀，都得到长度 3。</figcaption></figure>"
+    },
+    {
+      "id": "ds-dp-grid",
+      "title": "二维状态：编辑距离与最小路径和",
+      "summary": "按状态依赖的方向填表，先处理空前缀、第一行或第一列。",
+      "keyTakeaway": "编辑距离的左、上、左上对应不同操作。最小路径和按移动规则只接上方和左方。",
+      "pitfall": "路径和要包括起点格。编辑距离的初始行和列需要用若干次插入或删除。",
+      "example": "kitten 变成 sitting 至少 3 步。经典 3×3 网格样例的最小路径和是 7。",
+      "bodyHtml": "<h4 id=\"ds-dp-grid-1\" class=\"lesson-detail\">编辑距离：匹配、替换、插入与删除</h4>\n<p>把左串变成右串时按两个前缀对齐。当前尾字符可以被删除后再和更短的 A 对齐，也可把 B 的最后字符当成一次新插入。若两边尾字符对应同一位置，匹配代价为 0，替换代价为 1。把三个途径连同其先前的最优代价取最小值。</p>\n<p>当 A 为空，要插入 B 的全部字符。当 B 为空，要删除 A 的全部字符。从空前缀开始铺表，依赖格之上一步取最小，每格常数时间。整表时间 O(mn)，空间 O(mn)。</p>\n<figure class=\"lesson-figure ds-figure\" id=\"ds-dp-grid-fig-1\" data-ds-wide><div class=\"scan-diagram table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"将 ab 变为 ac 的最少编辑次数\"><table class=\"ds-diagram-table\"><thead><tr><th scope=\"col\">A＼B</th><th scope=\"col\">空</th><th scope=\"col\">a</th><th scope=\"col\">ac</th></tr></thead><tbody><tr><th scope=\"row\">空</th><td>0</td><td>1</td><td>2</td></tr><tr><th scope=\"row\">a</th><td>1</td><td class=\"ds-highlight\">0</td><td>1</td></tr><tr><th scope=\"row\">ab</th><td>2</td><td>1</td><td class=\"ds-highlight\">1</td></tr></tbody></table></div><figcaption><strong>将 ab 变为 ac 的最少编辑次数</strong>。右下格对应把 b 换成 c，等于匹配完前缀 a 时的代价 0 加 1。</figcaption></figure>\n<h4 id=\"ds-dp-grid-2\" class=\"lesson-detail\">最小路径和：从网格上方或左方来</h4>\n<p>每次只允许向右或向下，因此到一个内部格要么从上方来，要么从左边来。无论选谁，最后都要支付当前格的代价。局部挑权值小的下一步可能把你带进昂贵的后续路线，需要比较此前累积的最小花费。</p>\n<p>起点 = 自身代价。第一列一路向下累加，第一行一路向右累加。示例中可用完整表找路径，也可使用一行表只求最小花费。时间 O(mn)，一行表示额外空间 O(n)。</p>\n<figure class=\"lesson-figure ds-figure\" id=\"ds-dp-grid-fig-2\" data-ds-wide><div class=\"scan-diagram table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"每个位置填写从起点到此的最小和\"><table class=\"ds-diagram-table\"><thead><tr><th scope=\"col\">行（原格权）</th><th scope=\"col\">第 0 列</th><th scope=\"col\">第 1 列</th><th scope=\"col\">第 2 列</th></tr></thead><tbody><tr><th scope=\"row\">0 · [1,3,1]</th><td class=\"ds-highlight\">1</td><td class=\"ds-highlight\">4</td><td class=\"ds-highlight\">5</td></tr><tr><th scope=\"row\">1 · [1,5,1]</th><td>2</td><td>7</td><td class=\"ds-highlight\">6</td></tr><tr><th scope=\"row\">2 · [4,2,1]</th><td>6</td><td>8</td><td class=\"ds-highlight\">7</td></tr></tbody></table></div><figcaption><strong>每个位置填写从起点到此的最小和</strong>。右下最小值来自上方 6 加自身 1。把沿途代价倒查，可得到向右、向右、向下、向下的一条最优路线。</figcaption></figure>"
+    },
+    {
+      "id": "ds-greedy",
+      "title": "贪心：跳跃游戏",
+      "summary": "用一个最右可达边界代替逐条枚举跳跃路径。",
+      "keyTakeaway": "只扩展已可达的位置。处理完这些位置后，当前最远边界以内的位置都有某种方式到达。",
+      "pitfall": "如果 i 已经超出最远边界，不能借 nums[i] 把范围拉回来。",
+      "example": "[2,3,1,1,4] 可到终点。[3,2,1,0,4] 会卡在下标 3。",
+      "bodyHtml": "<h4 id=\"ds-greedy-1\" class=\"lesson-detail\">已可达区间怎样扩大</h4>\n<p>从下标 0 开始，跳的距离可以小于给定上限。如果目前已能覆盖从 0 到 F 的每个位置，检查 i≤F 时，从 i 能到达一段和之前范围相连的区间，最右端变成 F 与 i+nums[i] 中较大的那一个。</p>\n<p>这是可以证明的贪心：所有候选路径的可达位置都由这些连续区间并起来，只保留它们向右能延伸到的位置就足够。循环每轮的 F 都代表实际可达范围。</p>\n<figure class=\"lesson-figure ds-figure\" id=\"ds-greedy-fig-1\" data-ds-wide><div class=\"scan-diagram table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"可达样例 [2,3,1,1,4]\"><table class=\"ds-diagram-table\"><thead><tr><th scope=\"col\">已检查下标</th><th scope=\"col\">原有最远界</th><th scope=\"col\">当前可跳终点</th><th scope=\"col\">更新后最远界</th></tr></thead><tbody><tr><th scope=\"row\">0</th><td>0</td><td>2</td><td>2</td></tr><tr><th scope=\"row\">1</th><td>2</td><td>4</td><td class=\"ds-highlight\">4</td></tr></tbody></table></div><figcaption><strong>可达样例 [2,3,1,1,4]</strong>。更新到 4 已覆盖终点，直接成功。</figcaption></figure>\n<h4 id=\"ds-greedy-2\" class=\"lesson-detail\">证明什么时候失败</h4>\n<p>若扫描到了一个大于 F 的下标，所有已检查的可达位置都没有覆盖它。由于更右的点也都要经过某次来自已可达区域的跳跃，不能从未达到的地方开始跳。因此可立刻返回失败。</p>\n<p>样例 [3,2,1,0,4] 前四个位置最多都能跳到 3。数组值 4 看起来能跳很远，但它位于下标 4，自身就不可达。只扫一遍数组，时间 O(n)，额外空间 O(1)。</p>\n<figure class=\"lesson-figure ds-figure\" id=\"ds-greedy-fig-2\" data-ds-wide><div class=\"scan-diagram table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"卡点样例 [3,2,1,0,4]\"><table class=\"ds-diagram-table\"><thead><tr><th scope=\"col\">检查的位置</th><th scope=\"col\">可达吗</th><th scope=\"col\">检查后的边界</th></tr></thead><tbody><tr><th scope=\"row\">0</th><td>是</td><td>3</td></tr><tr><th scope=\"row\">1</th><td>是</td><td>3</td></tr><tr><th scope=\"row\">2</th><td>是</td><td>3</td></tr><tr><th scope=\"row\">3</th><td>是</td><td>3</td></tr><tr><th scope=\"row\">4</th><td>否</td><td class=\"ds-highlight\">结束</td></tr></tbody></table></div><figcaption><strong>卡点样例 [3,2,1,0,4]</strong>。第一个超出边界的位置是 4。</figcaption></figure>"
+    },
+    {
+      "id": "ds-backtracking",
+      "title": "回溯：全排列",
+      "summary": "沿选择树走到叶子，用撤销操作让同一份状态可以服务其他分支。",
+      "keyTakeaway": "路径保存已选顺序，used 记录已经使用的位置。每次递归结束后撤销本轮追加和标记。",
+      "pitfall": "保存答案要复制当前路径。若只保存可变列表引用，撤销会把已收集的答案也清空。",
+      "example": "[1,2,3] 有 6 个排列，所有分支从三个不同首元素开始。",
+      "bodyHtml": "<h4 id=\"ds-backtracking-1\" class=\"lesson-detail\">从递归树读出选、递归和撤销</h4>\n<p>排列要求每个下标用一次。用 path 保存当前这条从根走过的选择，用 used 记录已经选择的位置。当前还差一格时，将未使用元素加进去并递归。满长就是一个合法排列。</p>\n<p>递归返回时，马上恢复追加之前的状态。下一位候选才能从同一个前缀出发。从 [1,2] 回来先移除 2，下一个分支才能走 [1,3]。</p>\n<figure class=\"lesson-figure ds-figure\" id=\"ds-backtracking-fig-1\" data-ds-wide><div class=\"scan-diagram table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"三层选择树的两个分支\"><table class=\"ds-diagram-table\"><thead><tr><th scope=\"col\">阶段</th><th scope=\"col\">当前路径</th><th scope=\"col\">使用过的下标</th><th scope=\"col\">下一步</th></tr></thead><tbody><tr><th scope=\"row\">起点</th><td>[]</td><td>无</td><td>选 1</td></tr><tr><th scope=\"row\">第一层</th><td>[1]</td><td>{0}</td><td>选 2</td></tr><tr><th scope=\"row\">第二层</th><td>[1,2]</td><td>{0,1}</td><td>选 3</td></tr><tr><th scope=\"row\">叶子</th><td class=\"ds-highlight\">[1,2,3]</td><td>{0,1,2}</td><td>保存副本后逐层返回</td></tr><tr><th scope=\"row\">回到第一层</th><td class=\"ds-highlight\">[1]</td><td>{0}</td><td>试同层的 3</td></tr></tbody></table></div><figcaption><strong>三层选择树的两个分支</strong>。在表中沿 1→2→3 到叶子后，撤销恢复到 [1]，后续将收集 [1,3,2]。</figcaption></figure>\n<h4 id=\"ds-backtracking-2\" class=\"lesson-detail\">计数、重复元素与复制</h4>\n<p>这些位置的先后会影响结果，所以所有不同的完整选择序列都应该展示。不同元素的完整排列有 n! 个，逐个输出的成本至少 O(n·n!)。当前例子的互异输入约定可以让每条分支直接产生不同答案。</p>\n<p>如果遇到重复值，先排序，在同一层里只让每组相同且未使用的值中的第一个开启一条同值分支。当前专题的示例沿用原题互异的输入规则，所有下标都可按定义尝试。</p>"
+    }
+  ],
+  "mindmap": [
+    {
+      "label": "线性动态规划：爬楼梯与打家劫舍",
+      "target": "ds-dp-linear",
+      "children": [
+        {
+          "label": "用最后一步拆开爬楼梯",
+          "lessonAnchor": "ds-dp-linear-1",
+          "children": [
+            {
+              "label": "dp[i] 表示走完 i 阶的不同走法数量",
+              "lessonAnchor": "ds-dp-linear-1",
+              "highlight": true
+            },
+            {
+              "label": "dp[0]=1 表示空计划，dp[1]=1",
+              "lessonAnchor": "ds-dp-linear-1",
+              "highlight": false
+            },
+            {
+              "label": "最后一步跨 1 或 2 阶，两组方案相互独立",
+              "lessonAnchor": "ds-dp-linear-1",
+              "highlight": false
+            },
+            {
+              "label": "从小到大填表，滚动保留前两项",
+              "lessonAnchor": "ds-dp-linear-1",
+              "highlight": false
+            }
+          ]
+        },
+        {
+          "label": "用取或不取拆开打家劫舍",
+          "lessonAnchor": "ds-dp-linear-2",
+          "children": [
+            {
+              "label": "dp[i] 表示前 i 间房可拿的最大金额",
+              "lessonAnchor": "ds-dp-linear-2",
+              "highlight": true
+            },
+            {
+              "label": "跳过第 i 间继承 dp[i−1]",
+              "lessonAnchor": "ds-dp-linear-2",
+              "highlight": false
+            },
+            {
+              "label": "拿第 i 间则加上截至第 i−2 间的最优值",
+              "lessonAnchor": "ds-dp-linear-2",
+              "highlight": false
+            },
+            {
+              "label": "用两格滚动只求收入，用整表才能回推选择",
+              "lessonAnchor": "ds-dp-linear-2",
+              "highlight": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "0/1 背包：每件物品只有一份",
+      "target": "ds-dp-knapsack",
+      "children": [
+        {
+          "label": "从小偷选物品到二维状态",
+          "lessonAnchor": "ds-dp-knapsack-1",
+          "children": [
+            {
+              "label": "物品 i 有重量 w 和价值 v，每件最多一次",
+              "lessonAnchor": "ds-dp-knapsack-1",
+              "highlight": true
+            },
+            {
+              "label": "dp[i][c] 表示前 i 件且容量上限为 c 的最大价值",
+              "lessonAnchor": "ds-dp-knapsack-1",
+              "highlight": false
+            },
+            {
+              "label": "c<w 时只能跳过，否则比较不拿与拿",
+              "lessonAnchor": "ds-dp-knapsack-1",
+              "highlight": false
+            },
+            {
+              "label": "拿当前件只读 dp[i−1][c−w]，再加 v",
+              "lessonAnchor": "ds-dp-knapsack-1",
+              "highlight": false
+            }
+          ]
+        },
+        {
+          "label": "压成一行：倒序和恰好装满",
+          "lessonAnchor": "ds-dp-knapsack-2",
+          "children": [
+            {
+              "label": "倒序走 c=W,W−1,…,w，保证小容量尚未被当前件修改",
+              "lessonAnchor": "ds-dp-knapsack-2",
+              "highlight": true
+            },
+            {
+              "label": "恰好模型只有 exact[0]=0，其余从不可达开始",
+              "lessonAnchor": "ds-dp-knapsack-2",
+              "highlight": false
+            },
+            {
+              "label": "从不可达状态转移前先检查来源是否可用",
+              "lessonAnchor": "ds-dp-knapsack-2",
+              "highlight": false
+            },
+            {
+              "label": "分割等和子集把每个数字当作一件不重复使用的物品",
+              "lessonAnchor": "ds-dp-knapsack-2",
+              "highlight": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "完全背包：每种物品可反复选",
+      "target": "ds-dp-complete",
+      "children": [
+        {
+          "label": "同一排容量从小到大读",
+          "lessonAnchor": "ds-dp-complete-1",
+          "children": [
+            {
+              "label": "每种有无限件，选择当前种后仍可继续选当前种",
+              "lessonAnchor": "ds-dp-complete-1",
+              "highlight": true
+            },
+            {
+              "label": "二维转移读取同一行 dp[i][c−w]",
+              "lessonAnchor": "ds-dp-complete-1",
+              "highlight": false
+            },
+            {
+              "label": "一维由容量 w 递增至 W，来源已在本轮计算",
+              "lessonAnchor": "ds-dp-complete-1",
+              "highlight": false
+            },
+            {
+              "label": "最大价值常用 max，恰好模型要处理不可达",
+              "lessonAnchor": "ds-dp-complete-1",
+              "highlight": false
+            }
+          ]
+        },
+        {
+          "label": "换成凑硬币的最少数量",
+          "lessonAnchor": "ds-dp-complete-2",
+          "children": [
+            {
+              "label": "dp[a] 表示恰好凑出金额 a 的最少硬币数",
+              "lessonAnchor": "ds-dp-complete-2",
+              "highlight": true
+            },
+            {
+              "label": "dp[0]=0，其余先填无法到达",
+              "lessonAnchor": "ds-dp-complete-2",
+              "highlight": false
+            },
+            {
+              "label": "对每种硬币 c 检查 dp[a−c]+1",
+              "lessonAnchor": "ds-dp-complete-2",
+              "highlight": false
+            },
+            {
+              "label": "最大面额优先需要证明，硬币 1、3、4 构成反例",
+              "lessonAnchor": "ds-dp-complete-2",
+              "highlight": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "序列动态规划：最长公共子序列与最长递增子序列",
+      "target": "ds-dp-sequence",
+      "children": [
+        {
+          "label": "最长公共子序列 LCS 的两段前缀矩阵",
+          "lessonAnchor": "ds-dp-sequence-1",
+          "children": [
+            {
+              "label": "dp[i][j] 比较 A 前 i 字符与 B 前 j 字符",
+              "lessonAnchor": "ds-dp-sequence-1",
+              "highlight": true
+            },
+            {
+              "label": "任一前缀为空时公共长度为零",
+              "lessonAnchor": "ds-dp-sequence-1",
+              "highlight": false
+            },
+            {
+              "label": "尾部相同取左上加一，不同则从上与左取较大值",
+              "lessonAnchor": "ds-dp-sequence-1",
+              "highlight": false
+            },
+            {
+              "label": "回溯矩阵可得到一条实际子序列",
+              "lessonAnchor": "ds-dp-sequence-1",
+              "highlight": false
+            }
+          ]
+        },
+        {
+          "label": "最长严格递增子序列 LIS 的尾元素状态",
+          "lessonAnchor": "ds-dp-sequence-2",
+          "children": [
+            {
+              "label": "dp[i] 的末尾必须使用第 i 项，单项长为 1",
+              "lessonAnchor": "ds-dp-sequence-2",
+              "highlight": true
+            },
+            {
+              "label": "只枚举 j<i 且 nums[j]<nums[i] 的旧结尾",
+              "lessonAnchor": "ds-dp-sequence-2",
+              "highlight": false
+            },
+            {
+              "label": "用 dp[j]+1 更新以 i 结尾的方案",
+              "lessonAnchor": "ds-dp-sequence-2",
+              "highlight": false
+            },
+            {
+              "label": "最终在所有 dp[i] 中取最大值",
+              "lessonAnchor": "ds-dp-sequence-2",
+              "highlight": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "二维状态：编辑距离与最小路径和",
+      "target": "ds-dp-grid",
+      "children": [
+        {
+          "label": "编辑距离：匹配、替换、插入与删除",
+          "lessonAnchor": "ds-dp-grid-1",
+          "children": [
+            {
+              "label": "dp[i][j] 表示把 A 前 i 项变成 B 前 j 项的最少操作数",
+              "lessonAnchor": "ds-dp-grid-1",
+              "highlight": true
+            },
+            {
+              "label": "由上方删除，左方插入，左上匹配或替换",
+              "lessonAnchor": "ds-dp-grid-1",
+              "highlight": false
+            },
+            {
+              "label": "dp[i][0]=i 且 dp[0][j]=j",
+              "lessonAnchor": "ds-dp-grid-1",
+              "highlight": false
+            },
+            {
+              "label": "相同字符匹配代价 0，不同字符替换代价 1",
+              "lessonAnchor": "ds-dp-grid-1",
+              "highlight": false
+            }
+          ]
+        },
+        {
+          "label": "最小路径和：从网格上方或左方来",
+          "lessonAnchor": "ds-dp-grid-2",
+          "children": [
+            {
+              "label": "dp[r][c] 记录起点到格子 (r,c) 的最小权和",
+              "lessonAnchor": "ds-dp-grid-2",
+              "highlight": true
+            },
+            {
+              "label": "起点直接取原格的权，顶行只从左来，首列只从上来",
+              "lessonAnchor": "ds-dp-grid-2",
+              "highlight": false
+            },
+            {
+              "label": "内部格取上和左中较小的累计值，再加当前格权",
+              "lessonAnchor": "ds-dp-grid-2",
+              "highlight": false
+            },
+            {
+              "label": "同一行压缩时，旧 dp[c] 为上方，新 dp[c−1] 为左方",
+              "lessonAnchor": "ds-dp-grid-2",
+              "highlight": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "贪心：跳跃游戏",
+      "target": "ds-greedy",
+      "children": [
+        {
+          "label": "已可达区间怎样扩大",
+          "lessonAnchor": "ds-greedy-1",
+          "children": [
+            {
+              "label": "nums[i] 表示从 i 最多向右跳多远",
+              "lessonAnchor": "ds-greedy-1",
+              "highlight": true
+            },
+            {
+              "label": "从可达点 i 能到达 i+1 至 i+nums[i] 的每个位置",
+              "lessonAnchor": "ds-greedy-1",
+              "highlight": false
+            },
+            {
+              "label": "仅在 i≤farthest 时执行 farthest=max(farthest,i+nums[i])",
+              "lessonAnchor": "ds-greedy-1",
+              "highlight": false
+            },
+            {
+              "label": "扫描到最后一个下标或边界已覆盖终点时成功",
+              "lessonAnchor": "ds-greedy-1",
+              "highlight": false
+            }
+          ]
+        },
+        {
+          "label": "证明什么时候失败",
+          "lessonAnchor": "ds-greedy-2",
+          "children": [
+            {
+              "label": "首个 i>farthest 表示中间有无法跨过的空档",
+              "lessonAnchor": "ds-greedy-2",
+              "highlight": true
+            },
+            {
+              "label": "未到达的位置不能当作下一跳起点",
+              "lessonAnchor": "ds-greedy-2",
+              "highlight": false
+            },
+            {
+              "label": "长度为 1 时起点就是终点",
+              "lessonAnchor": "ds-greedy-2",
+              "highlight": false
+            },
+            {
+              "label": "本题只判可达性，最少跳数需要额外记录分层边界",
+              "lessonAnchor": "ds-greedy-2",
+              "highlight": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "回溯：全排列",
+      "target": "ds-backtracking",
+      "children": [
+        {
+          "label": "从递归树读出选、递归和撤销",
+          "lessonAnchor": "ds-backtracking-1",
+          "children": [
+            {
+              "label": "树的一层对应排列的一个位置",
+              "lessonAnchor": "ds-backtracking-1",
+              "highlight": true
+            },
+            {
+              "label": "每层只试尚未使用的数组下标",
+              "lessonAnchor": "ds-backtracking-1",
+              "highlight": false
+            },
+            {
+              "label": "path 长度等于输入长度时保存一份副本",
+              "lessonAnchor": "ds-backtracking-1",
+              "highlight": false
+            },
+            {
+              "label": "返回上一层后撤销选择，再尝试同层下一候选",
+              "lessonAnchor": "ds-backtracking-1",
+              "highlight": false
+            }
+          ]
+        },
+        {
+          "label": "计数、重复元素与复制",
+          "lessonAnchor": "ds-backtracking-2",
+          "children": [
+            {
+              "label": "不同元素的排列共有 n! 个",
+              "lessonAnchor": "ds-backtracking-2",
+              "highlight": true
+            },
+            {
+              "label": "保存每个结果需要复制 n 个值",
+              "lessonAnchor": "ds-backtracking-2",
+              "highlight": false
+            },
+            {
+              "label": "布尔标记模板每个内部节点都扫描 n 个位置",
+              "lessonAnchor": "ds-backtracking-2",
+              "highlight": false
+            },
+            {
+              "label": "遇到含重复元素的变体，需在同层跳过重复候选",
+              "lessonAnchor": "ds-backtracking-2",
+              "highlight": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "visuals": []
+}

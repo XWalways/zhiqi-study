@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { attachExamples, readExamples } from './data-structures-examples.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -215,7 +216,8 @@ function publishQuestions(questions) {
       const host = new URL(basisUrl).hostname.replace(/\.$/, '');
       if (host === 'ruankaoba.com' || host.endsWith('.ruankaoba.com')) basisUrl = undefined;
     }
-    return { ...published, source: { basis, basisUrl } };
+    const alternate = question.source.alternate;
+    return { ...published, source: { basis, basisUrl, ...(alternate?.length ? { alternate } : {}) } };
   });
 }
 
@@ -227,6 +229,7 @@ function renderPage(relHtmlPath, pageType, payload, visuals = []) {
     'computer/database': '?v=database-5',
     'computer/organization': '?v=organization-10',
     'computer/os': '?v=os-9',
+    'computer/data-structures': '?v=data-structures-2',
   };
   const chapterVersion = pageType === 'chapter' ? chapterVersions[payload.course.route] : '';
   const inlineTemplates = visuals
@@ -249,6 +252,9 @@ function renderPage(relHtmlPath, pageType, payload, visuals = []) {
   if (visuals.some(visual => visual.type.startsWith('os-'))) {
     visualScriptTags.push(`<script src="${rootPrefix}assets/visuals/os-visuals.js${chapterVersion}"></script>`);
   }
+  if (visuals.some(visual => visual.type.startsWith('ds-'))) {
+    visualScriptTags.push(`<script src="${rootPrefix}assets/visuals/data-structures-visuals.js${chapterVersion}"></script>`);
+  }
   const questionImages = [...new Set(payload.questions?.flatMap(question => question.figure ? [question.figure.asset] : []))];
   const inlineData = JSON.stringify(payload)
     .replaceAll('<', '\\u003c')
@@ -259,8 +265,8 @@ function renderPage(relHtmlPath, pageType, payload, visuals = []) {
     ? templateHtml.replace(/assets\/(styles\.css|quiz\.js|app\.js)"/g, `assets/$1${chapterVersion || '?v=chapter'}-test-topics"`)
     : templateHtml;
   return template
-    .replace('assets/styles.css"', 'assets/styles.css?v=network-8"')
-    .replace('assets/app.js"', 'assets/app.js?v=network-8"')
+    .replace('assets/styles.css"', 'assets/styles.css?v=site-9"')
+    .replace('assets/app.js"', 'assets/app.js?v=site-9"')
     .replaceAll('<!--ROOT-->', rootPrefix)
     .replaceAll('<!--REPO_URL-->', siteConfig.repoUrl)
     .replace('</head>', () => `${questionImages.map(asset => `<link rel="preload" as="image" href="${rootPrefix}${asset}">`).join('')}</head>`)
@@ -282,7 +288,7 @@ fs.mkdirSync(dist, { recursive: true });
 writeOut('assets/styles.css', read('src/styles.css'));
 writeOut('assets/quiz.js', read('src/quiz.js'));
 writeOut('assets/app.js', read('src/app.js'));
-for (const fname of ['market.js', 'micro-visuals.js', 'macro-fin-visuals.js', 'static-visuals.js', 'extra-visuals.js', 'security-visuals.js', 'network-visuals.js', 'database-visuals.js', 'organization-visuals.js', 'os-visuals.js']) {
+for (const fname of ['market.js', 'micro-visuals.js', 'macro-fin-visuals.js', 'static-visuals.js', 'extra-visuals.js', 'security-visuals.js', 'network-visuals.js', 'database-visuals.js', 'organization-visuals.js', 'os-visuals.js', 'data-structures-visuals.js']) {
   writeOut(`assets/visuals/${fname}`, read(`src/visuals/${fname}`));
 }
 writeOut('manifest.webmanifest', read('src/manifest.webmanifest'));
@@ -304,7 +310,7 @@ for (const domain of siteConfig.domains) {
 let builtChapters = 0;
 let totalVisuals = 0;
 for (const course of courses) {
-  writeOut(`${course.route}/index.html`, renderPage(`${course.route}/index.html`, 'course', { site: siteData, course }));
+  const classicProblems = course.route === 'computer/data-structures' ? [] : undefined;
   for (const ch of course.chapters) {
     if (!ch.ready) continue;
     const { visuals: lessonVisuals, ...lessons } = readJson(`courses/${course.route}/chapters/${ch.id}-lessons.json`);
@@ -315,9 +321,18 @@ for (const course of courses) {
       }));
     }
     const questions = publishQuestions(readJson(`courses/${course.route}/chapters/${ch.id}-questions.json`));
+    if (classicProblems) {
+      const file = `courses/${course.route}/examples/${ch.id}.md`;
+      attachExamples(lessons, questions, readExamples(read(file), file), escapeHtml);
+      const topics = new Map(lessons.sections.map(({ id, title }) => [id, title]));
+      const problems = questions.filter(question => question.catalogTitle).map(({ id, catalogTitle, conceptId, difficulty }) => ({
+        id, title: catalogTitle, topic: topics.get(conceptId), difficulty,
+      }));
+      if (problems.length) classicProblems.push({ id: ch.id, title: ch.title, problems });
+    }
     for (const { figure } of questions) {
       if (!figure) continue;
-      const asset = /^assets\/(network|database|organization)\/([a-z\d-]+\.(?:svg|png))$/.exec(figure.asset);
+      const asset = /^assets\/(network|database|organization|data-structures)\/([a-z\d-]+\.(?:svg|png))$/.exec(figure.asset);
       if (!asset || course.route !== `computer/${asset[1]}`) {
         throw new Error(`Invalid question figure asset: ${figure.asset}`);
       }
@@ -334,6 +349,7 @@ for (const course of courses) {
       writeOut(`${ch.legacyId}.html`, redirectPage(`${course.route}/${ch.id}.html`));
     }
   }
+  writeOut(`${course.route}/index.html`, renderPage(`${course.route}/index.html`, 'course', { site: siteData, course, classicProblems }));
 }
 
 console.log(`Built ${courses.length} courses, ${builtChapters} chapters, ${totalVisuals} visuals into dist/.`);

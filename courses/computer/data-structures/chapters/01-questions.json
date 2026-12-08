@@ -1,0 +1,1637 @@
+[
+  {
+    "id": "ds-entry-structures",
+    "conceptId": "ds-structures",
+    "group": "随堂练习",
+    "type": "single",
+    "stem": "同一串报名记录能用数组保存，也能把结点按顺序链接起来。两种实现保持相同的是什么？",
+    "options": {
+      "A": "各记录的逻辑先后次序",
+      "B": "每条记录的实际地址",
+      "C": "访问第 k 项的成本",
+      "D": "每个元素的额外指针数"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "在两种实现里，记录的前驱与后继一致。数组的连续地址和链表的 next 分别说明如何存储；二者在随机访问的成本上也不同。",
+    "number": 1
+  },
+  {
+    "id": "ds-entry-algorithm-basics",
+    "conceptId": "ds-algorithm-basics",
+    "group": "随堂练习",
+    "type": "single",
+    "stem": "运行一次循环，把 best 初始化为数组首项，再依次遍历 [-7,-2,-9]，遇到更大的值才替换 best。结束时 best 为何值？",
+    "options": {
+      "A": "−9",
+      "B": "−7",
+      "C": "−2",
+      "D": "0"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "初值 −7。第二项 −2 更大，进行一次更新。第三项 −9 小于 −2，保留 −2。按首项初始化也避免误把未出现的 0 当最大值。",
+    "number": 2
+  },
+  {
+    "id": "ds-sim-7-3",
+    "conceptId": "ds-algorithm-basics",
+    "group": "模拟题",
+    "stem": "执行完下列语句段后，i 值为 ____。",
+    "problemCode": "int f(int x)\n{\n    return ((x > 0) ? x * f(x - 1) : 2);\n}\nint i;\ni = f(f(1));",
+    "type": "single",
+    "options": {
+      "A": "2",
+      "B": "4",
+      "C": "8",
+      "D": "无限递归"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先写变量初值与循环范围，再对每次检查做一行状态记录。越界前必须判断元素数，不能假定空表有最大值。\n这道题对应「4」。",
+    "source": {
+      "basis": "模拟卷 7 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/7/#3",
+      "references": [
+        {
+          "ref": "sim-7/3",
+          "label": "模拟卷 7 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/7/#3"
+        }
+      ]
+    },
+    "number": 3
+  },
+  {
+    "id": "ds-entry-complexity",
+    "conceptId": "ds-complexity",
+    "group": "随堂练习",
+    "type": "single",
+    "stem": "外层 i 从 0 到 n−1。第 i 轮内层执行 i 次加一。这两个循环的总时间紧确阶是什么？",
+    "options": {
+      "A": "Θ(log n)",
+      "B": "Θ(n)",
+      "C": "Θ(n²)",
+      "D": "Θ(2ⁿ)"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "内层次数依次是 0,1,…,n−1，求和 n(n−1)/2，因此紧确阶 Θ(n²)。",
+    "number": 4
+  },
+  {
+    "id": "ds-topic-array-3",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "考虑一个包含正数和负数的数组。将相同符号的数字分组（即所有正数在一边，所有负数在另一边）的算法最坏情况下的时间复杂度是多少？",
+    "type": "single",
+    "options": {
+      "A": "O(N)",
+      "B": "O(NlogN)",
+      "C": "O(N×N)",
+      "D": "O(NloglogN)"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「O(N)」。",
+    "source": {
+      "basis": "经典练习 · 数组 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/array/#3",
+      "references": [
+        {
+          "ref": "topic-array/3",
+          "label": "经典练习 · 数组 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/array/#3"
+        }
+      ]
+    },
+    "number": 5
+  },
+  {
+    "id": "ds-topic-array-4",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "设 A[1...n] 是一个包含 n 个互不相同数字的数组。若 i < j 且 A[i] > A[j]，则称 (i, j) 为 A 的一个逆序对。在任意 n 个元素的排列中，逆序对的期望数量是多少？",
+    "type": "single",
+    "options": {
+      "A": "n(n−1)/2",
+      "B": "n(n−1)/4",
+      "C": "n(n+1)/4",
+      "D": "2n[logn]"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「n(n−1)/4」。",
+    "source": {
+      "basis": "经典练习 · 数组 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/array/#4",
+      "references": [
+        {
+          "ref": "topic-array/4",
+          "label": "经典练习 · 数组 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/array/#4"
+        }
+      ]
+    },
+    "number": 6
+  },
+  {
+    "id": "ds-topic-complexity-3",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "汉诺塔问题中，n 个圆盘的最优时间递推关系式是 ____",
+    "type": "single",
+    "options": {
+      "A": "T(n)=2T(n−2)+2",
+      "B": "T(n)=2T(n−1)+n",
+      "C": "T(n)=2T(n/2)+1",
+      "D": "T(n)=2T(n−1)+1"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「T(n)=2T(n−1)+1」。",
+    "source": {
+      "basis": "经典练习 · 复杂度分析 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#3",
+      "references": [
+        {
+          "ref": "topic-complexity/3",
+          "label": "经典练习 · 复杂度分析 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#3"
+        }
+      ]
+    },
+    "number": 7
+  },
+  {
+    "id": "ds-topic-complexity-5",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "n 为正整数。以下循环每次执行相同语句，哪种写法在 n 增大时迭代次数最少且能结束？",
+    "type": "single",
+    "options": {
+      "A": "for (i=0; i<n; ++i)",
+      "B": "for (i=0; i<n; i+=2)",
+      "C": "for (i=1; i<n; i*=2)",
+      "D": "for (i=n; i<=n; i/=2)"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "步长 1 与步长 2 都线性增长。乘 2 的控制变量从 1 出发，只需取对数数量的轮次。最后一个循环缩小 i 后仍满足 i≤n，归零后也不会退出。",
+    "source": {
+      "basis": "经典练习 · 复杂度分析 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#5",
+      "references": [
+        {
+          "ref": "topic-complexity/5",
+          "label": "经典练习 · 复杂度分析 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#5"
+        }
+      ]
+    },
+    "number": 8
+  },
+  {
+    "id": "ds-topic-complexity-6",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "当说算法 X 比 Y 渐近更高效时，其含义是什么？",
+    "type": "single",
+    "options": {
+      "A": "X 将是所有输入情况下的更好选择",
+      "B": "X 将是除可能的小输入外所有输入情况下的更好选择",
+      "C": "X 将是除可能的大输入外所有输入情况下的更好选择",
+      "D": "Y 将是小输入情况下的更好选择"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「X 将是除可能的小输入外所有输入情况下的更好选择」。",
+    "source": {
+      "basis": "经典练习 · 复杂度分析 · 第 6 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#6",
+      "references": [
+        {
+          "ref": "topic-complexity/6",
+          "label": "经典练习 · 复杂度分析 · 第 6 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#6"
+        }
+      ]
+    },
+    "number": 9
+  },
+  {
+    "id": "ds-topic-complexity-18",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "将下列函数按渐近增长顺序从小到大排列：\nA. n^(1/3) B. e^n C. n^(7/4) D. nlogn E. 1.0000001^n",
+    "type": "single",
+    "options": {
+      "A": "A, D, C, E, B",
+      "B": "D, A, C, E, B",
+      "C": "A, C, D, E, B",
+      "D": "A, C, D, B, E"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「A, D, C, E, B」。",
+    "source": {
+      "basis": "经典练习 · 复杂度分析 · 第 18 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#18",
+      "references": [
+        {
+          "ref": "topic-complexity/18",
+          "label": "经典练习 · 复杂度分析 · 第 18 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#18"
+        }
+      ]
+    },
+    "number": 10
+  },
+  {
+    "id": "ds-topic-complexity-19",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "合并五个文件（A 有 10 条记录，B 有 20 条记录，C 有 15 条记录，D 有 5 条记录，E 有 25 条记录）所需的最小记录移动次数是： ____",
+    "type": "single",
+    "options": {
+      "A": "165",
+      "B": "90",
+      "C": "75",
+      "D": "65"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「165」。",
+    "source": {
+      "basis": "经典练习 · 复杂度分析 · 第 19 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#19",
+      "references": [
+        {
+          "ref": "topic-complexity/19",
+          "label": "经典练习 · 复杂度分析 · 第 19 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#19"
+        }
+      ]
+    },
+    "number": 11
+  },
+  {
+    "id": "ds-topic-complexity-22",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "考虑递归方程\nT(n)=⎩⎨⎧1,2T(n−1),当 n=0当 n>0\n则 T(n) 的大 O 阶是 ____",
+    "type": "single",
+    "options": {
+      "A": "O(n)",
+      "B": "O(2^n)",
+      "C": "O(1)",
+      "D": "O(logn)"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「O(2^n)」。",
+    "source": {
+      "basis": "经典练习 · 复杂度分析 · 第 22 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#22",
+      "references": [
+        {
+          "ref": "topic-complexity/22",
+          "label": "经典练习 · 复杂度分析 · 第 22 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#22"
+        }
+      ]
+    },
+    "number": 12
+  },
+  {
+    "id": "ds-topic-complexity-24",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "如果 b 是分支因子， m 是搜索树的最大深度，那么贪婪搜索的空间复杂度是多少？",
+    "type": "single",
+    "options": {
+      "A": "O(b+m)",
+      "B": "O(b^m)",
+      "C": "O(bm)",
+      "D": "O(mm)"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「O(bm)」。",
+    "source": {
+      "basis": "经典练习 · 复杂度分析 · 第 24 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#24",
+      "references": [
+        {
+          "ref": "topic-complexity/24",
+          "label": "经典练习 · 复杂度分析 · 第 24 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#24"
+        }
+      ]
+    },
+    "number": 13
+  },
+  {
+    "id": "ds-topic-complexity-25",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "一个递归函数 h 定义如下：\nh(m)=⎩⎨⎧k,1,2h(m−1)+4h(m−2),当 m=0当 m=1当 m≥2\n若 h(4)=88 ，则 k 的值是 ____。",
+    "type": "single",
+    "options": {
+      "A": "0",
+      "B": "1",
+      "C": "2",
+      "D": "-1"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「2」。",
+    "source": {
+      "basis": "经典练习 · 复杂度分析 · 第 25 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#25",
+      "references": [
+        {
+          "ref": "topic-complexity/25",
+          "label": "经典练习 · 复杂度分析 · 第 25 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#25"
+        }
+      ]
+    },
+    "number": 14
+  },
+  {
+    "id": "ds-topic-complexity-27",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "确定算法效率时，时间因素是通过以下哪种方式衡量的？",
+    "type": "single",
+    "options": {
+      "A": "计算微秒数",
+      "B": "计算关键操作的数量",
+      "C": "计算语句数量",
+      "D": "计算算法的千字节数"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「计算关键操作的数量」。",
+    "source": {
+      "basis": "经典练习 · 复杂度分析 · 第 27 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#27",
+      "references": [
+        {
+          "ref": "topic-complexity/27",
+          "label": "经典练习 · 复杂度分析 · 第 27 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#27"
+        }
+      ]
+    },
+    "number": 15
+  },
+  {
+    "id": "ds-topic-complexity-28",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "设 T(n) 由 T(1)=10 和 T(n+1)=2n+T(n) 定义，其中 n≥1 为整数。哪项表示 T(n) 作为函数的增长阶数？",
+    "type": "single",
+    "options": {
+      "A": "O(n)",
+      "B": "O(nlogn)",
+      "C": "O(n^2)",
+      "D": "O(n^3)"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「O(n^2)」。",
+    "source": {
+      "basis": "经典练习 · 复杂度分析 · 第 28 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#28",
+      "references": [
+        {
+          "ref": "topic-complexity/28",
+          "label": "经典练习 · 复杂度分析 · 第 28 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#28"
+        }
+      ]
+    },
+    "number": 16
+  },
+  {
+    "id": "ds-year-2013-1",
+    "conceptId": "ds-complexity",
+    "group": "年度题",
+    "stem": "给定两个长度分别为 m 和 n 的升序链表，若将它们合并为一个长度为 m+n 的降序链表，则最坏情况下的时间复杂度是 ____。",
+    "type": "single",
+    "options": {
+      "A": "O(n)",
+      "B": "O(m×n)",
+      "C": "O(min(m,n))",
+      "D": "O(max(m,n))"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「O(max(m,n))」。",
+    "source": {
+      "basis": "2013 年卷 · 第 1 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2013/#1",
+      "references": [
+        {
+          "ref": "year-2013/1",
+          "label": "2013 年卷 · 第 1 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2013/#1"
+        }
+      ]
+    },
+    "number": 17
+  },
+  {
+    "id": "ds-year-2016-7",
+    "conceptId": "ds-complexity",
+    "group": "年度题",
+    "stem": "若将 n 个顶点 e 条弧的有向图使用邻接表存储，则拓扑排序算法的时间复杂度是 ____",
+    "type": "single",
+    "options": {
+      "A": "O(n)",
+      "B": "O(n+e)",
+      "C": "O(n2)",
+      "D": "O(n∗e)"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「O(n+e)」。",
+    "source": {
+      "basis": "2016 年卷 · 第 7 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2016/#7",
+      "references": [
+        {
+          "ref": "year-2016/7",
+          "label": "2016 年卷 · 第 7 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2016/#7"
+        }
+      ]
+    },
+    "number": 18
+  },
+  {
+    "id": "ds-topic-array-2",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "一个算法对一组键值来自线性有序集合的数据项执行 (logN)^(1/2) 次查找操作、 N 次插入操作、 (logN)^(1/2) 次删除操作和 (logN)^(1/2) 次减键操作。对于删除操作，会提供指向必须删除记录的指针；对于减键操作，也会提供指向其键值被减少的记录的指针。如果目标是通过考虑所有操作实现最佳的总渐近时间复杂度，那么以下哪种数据结构最适合该算法使用？",
+    "type": "single",
+    "options": {
+      "A": "无序数组",
+      "B": "最小堆",
+      "C": "有序数组",
+      "D": "有序双向链表"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「无序数组」。",
+    "source": {
+      "basis": "经典练习 · 数组 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/array/#2",
+      "references": [
+        {
+          "ref": "topic-array/2",
+          "label": "经典练习 · 数组 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/array/#2"
+        }
+      ]
+    },
+    "number": 19
+  },
+  {
+    "id": "ds-topic-complexity-1",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "函数 fun ____ 的时间复杂度是多少？",
+    "problemCode": "int fun(int n) {\n    int count = 0;\n    for (int i = n; i > 0; i /= 2)\n        for (int j = 0; j < i; j++)\n            count += 1;\n    return count;\n}",
+    "type": "single",
+    "options": {
+      "A": "O(n^2)",
+      "B": "O(n×log(n))",
+      "C": "O(n)",
+      "D": "O(n×log(n×log_2n))"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「O(n)」。",
+    "source": {
+      "basis": "经典练习 · 复杂度分析 · 第 1 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#1",
+      "references": [
+        {
+          "ref": "topic-complexity/1",
+          "label": "经典练习 · 复杂度分析 · 第 1 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#1"
+        }
+      ]
+    },
+    "number": 20
+  },
+  {
+    "id": "ds-topic-complexity-2",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "函数 fun ____ 的时间复杂度是多少？",
+    "problemCode": "int fun(int n) {\n    int count = 0;\n    for (int i = 0; i < n; i++)\n        for (int j = i; j > 0; j--)\n            count = count + 1;\n    return count;\n}",
+    "type": "single",
+    "options": {
+      "A": "O(n)",
+      "B": "O(n^2)",
+      "C": "O(n×log(n))",
+      "D": "O(n×(log(n×log_2(n))))"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「O(n^2)」。",
+    "source": {
+      "basis": "经典练习 · 复杂度分析 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#2",
+      "references": [
+        {
+          "ref": "topic-complexity/2",
+          "label": "经典练习 · 复杂度分析 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#2"
+        }
+      ]
+    },
+    "number": 21
+  },
+  {
+    "id": "ds-topic-complexity-4",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "下面函数的时间复杂度是多少？",
+    "problemCode": "void fun(int n, int arr[]) {\n    int i = 0, j = 0;\n    for (; i < n; ++i)\n        while (j < n && arr[i] < arr[j])\n            j++;\n}",
+    "type": "single",
+    "options": {
+      "A": "O(n)",
+      "B": "O(n²)",
+      "C": "O(n*log(n))",
+      "D": "O(n*log(n)²)"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「O(n)」。",
+    "source": {
+      "basis": "经典练习 · 复杂度分析 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#4",
+      "references": [
+        {
+          "ref": "topic-complexity/4",
+          "label": "经典练习 · 复杂度分析 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#4"
+        }
+      ]
+    },
+    "number": 22
+  },
+  {
+    "id": "ds-topic-complexity-7",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "在以下 C 函数中，假设 n≥m 。\n该函数会进行多少次递归调用？",
+    "problemCode": "int gcd(n, m) {\n    if (n % m == 0)\n        return m;\n    n = n % m;\n    return gcd(m, n);\n}",
+    "type": "single",
+    "options": {
+      "A": "O(log(n))",
+      "B": "O(n)",
+      "C": "O(log(log(n)))",
+      "D": "O(sqrt(n))"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「O(log(n))」。",
+    "source": {
+      "basis": "经典练习 · 复杂度分析 · 第 7 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#7",
+      "references": [
+        {
+          "ref": "topic-complexity/7",
+          "label": "经典练习 · 复杂度分析 · 第 7 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#7"
+        }
+      ]
+    },
+    "number": 23
+  },
+  {
+    "id": "ds-topic-complexity-8",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "考虑以下函数：\n该函数的时间复杂度是多少？",
+    "problemCode": "int unknown(int n) {\n    int i, j, k = 0;\n    for (i  = n/2; i <= n; i++)\n        for (j = 2; j <= n; j = j * 2)\n            k = k + n/2;\n    return k;\n}",
+    "type": "single",
+    "options": {
+      "A": "O(n^2)",
+      "B": "O(nlogn)",
+      "C": "O(n^3)",
+      "D": "O(n^3logn)"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「O(nlogn)」。",
+    "source": {
+      "basis": "经典练习 · 复杂度分析 · 第 8 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#8",
+      "references": [
+        {
+          "ref": "topic-complexity/8",
+          "label": "经典练习 · 复杂度分析 · 第 8 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#8"
+        }
+      ]
+    },
+    "number": 24
+  },
+  {
+    "id": "ds-topic-complexity-9",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "考虑以下两个函数。它们的时间复杂度是多少？",
+    "problemCode": "int fun1(int n) {\n    if (n <= 1)\n        return n;\n    return 2 * fun1(n - 1);\n}\n\nint fun2(int n) {\n    if (n <= 1)\n        return n;\n    return fun2(n - 1) + fun2(n - 1);\n}",
+    "type": "single",
+    "options": {
+      "A": "fun1() 和 fun2() 都是 O(2^n)",
+      "B": "fun1() 是 O(n) ，fun2() 是 O(2^n)",
+      "C": "fun1() 是 O(2^n) ，fun2() 是 O(n)",
+      "D": "fun1() 和 fun2() 都是 O(n)"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。",
+    "source": {
+      "basis": "经典练习 · 复杂度分析 · 第 9 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#9",
+      "references": [
+        {
+          "ref": "topic-complexity/9",
+          "label": "经典练习 · 复杂度分析 · 第 9 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#9"
+        }
+      ]
+    },
+    "number": 25
+  },
+  {
+    "id": "ds-topic-complexity-10",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "当使用二分查找计算待插入数据的位置时，插入排序的最坏情况时间复杂度是多少？",
+    "type": "single",
+    "options": {
+      "A": "O(N)",
+      "B": "O(N log N)",
+      "C": "O(N²)",
+      "D": "O((N log N)²)"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「O(N²)」。",
+    "source": {
+      "basis": "经典练习 · 复杂度分析 · 第 10 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#10",
+      "references": [
+        {
+          "ref": "topic-complexity/10",
+          "label": "经典练习 · 复杂度分析 · 第 10 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#10"
+        }
+      ]
+    },
+    "number": 26
+  },
+  {
+    "id": "ds-topic-complexity-11",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "考虑以下 C 语言程序片段，其中 i、j 和 n 是整型变量。\n设 val(j) 表示 for 循环终止后变量 j 中存储的值。以下哪项是正确的？",
+    "problemCode": "for(i = n, j = 0; i > 0; i /= 2, j += i);",
+    "type": "single",
+    "options": {
+      "A": "Θ(log n)",
+      "B": "Θ(√n)",
+      "C": "Θ(n)",
+      "D": "Θ(n log n)"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "更新式先让 i 整除 2，再加给 j，故 j=⌊n/2⌋+⌊n/4⌋+…+1。第一项已经是 Θ(n)，整个等比和小于 n，故 Θ(n)。次数只有 Θ(log n)，题问的是累加值。",
+    "source": {
+      "basis": "经典练习 · 复杂度分析 · 第 11 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#11",
+      "references": [
+        {
+          "ref": "topic-complexity/11",
+          "label": "经典练习 · 复杂度分析 · 第 11 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#11"
+        }
+      ]
+    },
+    "number": 27
+  },
+  {
+    "id": "ds-topic-complexity-12",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "要找出 100 个数中的最小值和最大值所需的最少比较次数是 ____。",
+    "type": "single",
+    "options": {
+      "A": "148",
+      "B": "147",
+      "C": "146",
+      "D": "140"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「148」。",
+    "source": {
+      "basis": "经典练习 · 复杂度分析 · 第 12 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#12",
+      "references": [
+        {
+          "ref": "topic-complexity/12",
+          "label": "经典练习 · 复杂度分析 · 第 12 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#12"
+        }
+      ]
+    },
+    "number": 28
+  },
+  {
+    "id": "ds-topic-complexity-13",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "考虑以下 C 函数：\n上述函数的空间复杂度是 ____：",
+    "problemCode": "double foo(int n) {\n    int i;\n    double sum;\n    if (n == 0)\n        return 1.0;\n    else {\n        sum = 0.0;\n        for (i = 0; i < n; i++)\n            sum += foo(i);\n        return sum;\n    }\n}",
+    "type": "single",
+    "options": {
+      "A": "O(1)",
+      "B": "O(n)",
+      "C": "O(n!)",
+      "D": "O(n^n)"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「O(n)」。",
+    "source": {
+      "basis": "经典练习 · 复杂度分析 · 第 13 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#13",
+      "references": [
+        {
+          "ref": "topic-complexity/13",
+          "label": "经典练习 · 复杂度分析 · 第 13 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#13"
+        }
+      ]
+    },
+    "number": 29
+  },
+  {
+    "id": "ds-topic-complexity-14",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "两个矩阵 M1 和 M2 分别存储在数组 A 和 B 中。每个数组可以按行优先或列优先的顺序连续存储在内存中。计算 M1 × M2 的算法的时间复杂度将如何 ____？",
+    "type": "single",
+    "options": {
+      "A": "当 A 按行优先存储，B 按列优先存储时效果最佳",
+      "B": "当两者均按行优先存储时效果最佳",
+      "C": "当两者均按列优先存储时效果最佳",
+      "D": "与存储方式无关"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「与存储方式无关」。",
+    "source": {
+      "basis": "经典练习 · 复杂度分析 · 第 14 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#14",
+      "references": [
+        {
+          "ref": "topic-complexity/14",
+          "label": "经典练习 · 复杂度分析 · 第 14 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#14"
+        }
+      ]
+    },
+    "number": 30
+  },
+  {
+    "id": "ds-topic-complexity-15",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "考虑以下 C 函数。\n下列哪项是函数 fun1 的时间复杂度？",
+    "problemCode": "int fun1(int n)\n{\n   int i, j, k, p, q = 0;\n\n   for (i = 1; i < n; ++i)\n   {\n      p = 0;\n\n      for (j=n; j > 1; j=j/2)\n         ++p;\n\n      for (k=1; k < p; k=k*2)\n         ++q;\n\n   }\n   return q;\n}",
+    "type": "single",
+    "options": {
+      "A": "Θ(n^3)",
+      "B": "Θ(n(logn)^2)",
+      "C": "Θ(nlogn)",
+      "D": "Θ(nlog(logn))"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「Θ(nlogn)」。",
+    "source": {
+      "basis": "经典练习 · 复杂度分析 · 第 15 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#15",
+      "references": [
+        {
+          "ref": "topic-complexity/15",
+          "label": "经典练习 · 复杂度分析 · 第 15 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#15"
+        }
+      ]
+    },
+    "number": 31
+  },
+  {
+    "id": "ds-topic-complexity-16",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "一个无序列表包含 n 个不同的元素。在该列表中找到一个既不是最大值也不是最小值的元素所需的比较次数是 ____：",
+    "type": "single",
+    "options": {
+      "A": "Θ(nlogn)",
+      "B": "Θ(n)",
+      "C": "Θ(logn)",
+      "D": "Θ(1)"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「Θ(1)」。",
+    "source": {
+      "basis": "经典练习 · 复杂度分析 · 第 16 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#16",
+      "references": [
+        {
+          "ref": "topic-complexity/16",
+          "label": "经典练习 · 复杂度分析 · 第 16 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#16"
+        }
+      ]
+    },
+    "number": 32
+  },
+  {
+    "id": "ds-topic-complexity-17",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "假设我们想将存储在数组中的 i 个数重新排列，使得所有负值都出现在正值之前。在最坏情况下所需的最少交换次数是 ____：",
+    "type": "single",
+    "options": {
+      "A": "n−1",
+      "B": "n",
+      "C": "n+1",
+      "D": "以上都不对"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「以上都不对」。",
+    "source": {
+      "basis": "经典练习 · 复杂度分析 · 第 17 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#17",
+      "references": [
+        {
+          "ref": "topic-complexity/17",
+          "label": "经典练习 · 复杂度分析 · 第 17 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#17"
+        }
+      ]
+    },
+    "number": 33
+  },
+  {
+    "id": "ds-topic-complexity-20",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "考虑以下 C 函数定义：\n该函数 Trial 的作用是 ____：",
+    "problemCode": "int Trial(int a, int b, int c)\n{\n    if ((a >= b) && (c < b)) return b;\n    else if (a >= b) return Trial(a, c, b);\n    else return Trial(b, a, c);\n}",
+    "type": "single",
+    "options": {
+      "A": "找出 a、b 和 c 中的最大值",
+      "B": "找出 a、b 和 c 中的最小值",
+      "C": "找出 a、b 和 c 中的中间数",
+      "D": "以上都不正确"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「以上都不正确」。",
+    "source": {
+      "basis": "经典练习 · 复杂度分析 · 第 20 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#20",
+      "references": [
+        {
+          "ref": "topic-complexity/20",
+          "label": "经典练习 · 复杂度分析 · 第 20 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#20"
+        }
+      ]
+    },
+    "number": 34
+  },
+  {
+    "id": "ds-topic-complexity-21",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "给定一个大小为 n 的数组 A，其由一个递增序列后紧接一个递减序列组成。使用最优算法判断给定数字 x 是否存在于该数组中， ____？",
+    "type": "single",
+    "options": {
+      "A": "Θ(logn)",
+      "B": "Θ(n)",
+      "C": "Θ(n^2)",
+      "D": "Θ(logn)^2"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「Θ(logn)」。",
+    "source": {
+      "basis": "经典练习 · 复杂度分析 · 第 21 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#21",
+      "references": [
+        {
+          "ref": "topic-complexity/21",
+          "label": "经典练习 · 复杂度分析 · 第 21 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#21"
+        }
+      ]
+    },
+    "number": 35
+  },
+  {
+    "id": "ds-topic-complexity-23",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "考虑以下程序：\n该程序的时间复杂度是 ____",
+    "problemCode": "void function(int n) {\n    int i, j, count = 0;\n    for (i = n / 2; i <= n; i++)\n        for (j = 1; j <= n; j = j * 2)\n            count++;\n}",
+    "type": "single",
+    "options": {
+      "A": "O(logn)",
+      "B": "O(n^2)",
+      "C": "O(n^2logn)",
+      "D": "O(nlogn)"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「O(nlogn)」。",
+    "source": {
+      "basis": "经典练习 · 复杂度分析 · 第 23 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#23",
+      "references": [
+        {
+          "ref": "topic-complexity/23",
+          "label": "经典练习 · 复杂度分析 · 第 23 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#23"
+        }
+      ]
+    },
+    "number": 36
+  },
+  {
+    "id": "ds-topic-complexity-26",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "下面 C 函数的时间复杂度是（假设 n>0 ） ____",
+    "problemCode": "int recursive(int n) {\n     if(n == 1)\n         return (1);\n     else\n         return (recursive(n-1) + recursive(n-1));\n}",
+    "type": "single",
+    "options": {
+      "A": "O(n)",
+      "B": "O(nlogn)",
+      "C": "O(n^2)",
+      "D": "O(2^n)"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「O(2^n)」。",
+    "source": {
+      "basis": "经典练习 · 复杂度分析 · 第 26 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#26",
+      "references": [
+        {
+          "ref": "topic-complexity/26",
+          "label": "经典练习 · 复杂度分析 · 第 26 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#26"
+        }
+      ]
+    },
+    "number": 37
+  },
+  {
+    "id": "ds-topic-complexity-29",
+    "conceptId": "ds-complexity",
+    "group": "经典练习",
+    "stem": "当以下递归函数被调用时，n=5 的输出是什么？",
+    "problemCode": "int foo(int n) {\n    if (n == 0)\n        return 1;\n    else\n        return n * foo(n - 1);\n}",
+    "type": "single",
+    "options": {
+      "A": "1",
+      "B": "5",
+      "C": "120",
+      "D": "720"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「120」。",
+    "source": {
+      "basis": "经典练习 · 复杂度分析 · 第 29 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#29",
+      "references": [
+        {
+          "ref": "topic-complexity/29",
+          "label": "经典练习 · 复杂度分析 · 第 29 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/complexity/#29"
+        }
+      ]
+    },
+    "number": 38
+  },
+  {
+    "id": "ds-year-2011-1",
+    "conceptId": "ds-complexity",
+    "group": "年度题",
+    "stem": "设 n 是描述问题规模的非负整数，下面程序片段的时间复杂度是 ____。",
+    "problemCode": "x = 2;\nwhile (x < n / 2)\n    x = 2 * x;",
+    "type": "single",
+    "options": {
+      "A": "O(logn)",
+      "B": "O(n)",
+      "C": "O(nlog_2n)",
+      "D": "O(n^2)"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「O(logn)」。",
+    "source": {
+      "basis": "2011 年卷 · 第 1 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2011/#1",
+      "references": [
+        {
+          "ref": "year-2011/1",
+          "label": "2011 年卷 · 第 1 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2011/#1"
+        }
+      ]
+    },
+    "number": 39
+  },
+  {
+    "id": "ds-year-2012-1",
+    "conceptId": "ds-complexity",
+    "group": "年度题",
+    "stem": "求整数 n(n≥0) 阶乘的算法如下，其时间复杂度是 ____。",
+    "problemCode": "int fact(int n) {\n    if (n <= 1) return 1;\n    return n * fact(n - 1);\n}",
+    "type": "single",
+    "options": {
+      "A": "O(log_2n))",
+      "B": "O(n)",
+      "C": "O(nlog_2n))",
+      "D": "O(n^2)"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「O(n)」。",
+    "source": {
+      "basis": "2012 年卷 · 第 1 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2012/#1",
+      "references": [
+        {
+          "ref": "year-2012/1",
+          "label": "2012 年卷 · 第 1 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2012/#1"
+        }
+      ]
+    },
+    "number": 40
+  },
+  {
+    "id": "ds-year-2014-1",
+    "conceptId": "ds-complexity",
+    "group": "年度题",
+    "stem": "下列程序段的时间复杂度是 ____。",
+    "problemCode": "count = 0;\nfor (k = 1; k <= n; k *= 2)\n    for (j = 1; j <= n; j++)\n        count++;",
+    "type": "single",
+    "options": {
+      "A": "O(log_2n)",
+      "B": "O(n)",
+      "C": "O(nlog_2n)",
+      "D": "O(n^2)"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「O(nlog_2n)」。",
+    "source": {
+      "basis": "2014 年卷 · 第 1 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2014/#1",
+      "references": [
+        {
+          "ref": "year-2014/1",
+          "label": "2014 年卷 · 第 1 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2014/#1"
+        }
+      ]
+    },
+    "number": 41
+  },
+  {
+    "id": "ds-year-2017-1",
+    "conceptId": "ds-complexity",
+    "group": "年度题",
+    "stem": "下列函数的时间复杂度是 ____。",
+    "problemCode": "int func(int n) {\n    int i = 0, sum = 0;\n    while(sum < n)\n        sum += ++i;\n    return i;\n}",
+    "type": "single",
+    "options": {
+      "A": "O(log_2n)",
+      "B": "O(n^(1/2))",
+      "C": "O(n)",
+      "D": "O(nlog_2n)"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「O(n^(1/2))」。",
+    "source": {
+      "basis": "2017 年卷 · 第 1 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2017/#1",
+      "references": [
+        {
+          "ref": "year-2017/1",
+          "label": "2017 年卷 · 第 1 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2017/#1"
+        }
+      ]
+    },
+    "number": 42
+  },
+  {
+    "id": "ds-year-2019-1",
+    "conceptId": "ds-complexity",
+    "group": "年度题",
+    "stem": "设 n 是描述问题规模的非负整数，下列程序段的时间复杂度是 ____。",
+    "problemCode": "x = 0;\nwhile (n >= (x + 1) * (x + 1))\n    x = x + 1;",
+    "type": "single",
+    "options": {
+      "A": "O(logn)",
+      "B": "O(n^(1/2))",
+      "C": "O(n)",
+      "D": "O(n^2)"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「O(n^(1/2))」。",
+    "source": {
+      "basis": "2019 年卷 · 第 1 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2019/#1",
+      "references": [
+        {
+          "ref": "year-2019/1",
+          "label": "2019 年卷 · 第 1 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2019/#1"
+        }
+      ]
+    },
+    "number": 43
+  },
+  {
+    "id": "ds-year-2022-1",
+    "conceptId": "ds-complexity",
+    "group": "年度题",
+    "stem": "下列程序段的时间复杂度是 ____。",
+    "problemCode": "int sum = 0;\nfor (int i = 1; i < n; i *= 2)\n    for (int j = 0; j < i; j++)\n        sum++;",
+    "type": "single",
+    "options": {
+      "A": "O(log_2n)",
+      "B": "O(n)",
+      "C": "O(nlog_2n)",
+      "D": "O(n^2)"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「O(n)」。",
+    "source": {
+      "basis": "2022 年卷 · 第 1 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2022/#1",
+      "references": [
+        {
+          "ref": "year-2022/1",
+          "label": "2022 年卷 · 第 1 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2022/#1"
+        }
+      ]
+    },
+    "number": 44
+  },
+  {
+    "id": "ds-year-2025-1",
+    "conceptId": "ds-complexity",
+    "group": "年度题",
+    "stem": "以下 C 代码的时间复杂度是 ____。",
+    "problemCode": "int count = 0;\nfor (int i=0; i*i<n; i++)\n    for (int j=0; j<i; j++)\n        count++;",
+    "type": "single",
+    "options": {
+      "A": "O(log_2n)",
+      "B": "O(n)",
+      "C": "O(nlog_2n)",
+      "D": "O(n^2)"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「O(n)」。",
+    "source": {
+      "basis": "2025 年卷 · 第 1 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2025/#1",
+      "references": [
+        {
+          "ref": "year-2025/1",
+          "label": "2025 年卷 · 第 1 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2025/#1"
+        }
+      ]
+    },
+    "number": 45
+  },
+  {
+    "id": "ds-sim-2-1",
+    "conceptId": "ds-complexity",
+    "group": "模拟题",
+    "stem": "设 n 是描述问题规模的正整数，下列程序片段的时间复杂度是 ____。",
+    "problemCode": "y = 0;\nwhile (n >= (y+1) * (y+1))\n    y++;",
+    "type": "single",
+    "options": {
+      "A": "Θ(log n)",
+      "B": "Θ(n)",
+      "C": "Θ(n log n)",
+      "D": "Θ(√n)"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "y 从 0 到 ⌊√n⌋，恰在每个整数步使 y 增一。执行次数为 ⌊√n⌋，紧确阶 Θ(√n)。",
+    "source": {
+      "basis": "模拟卷 2 · 第 1 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/2/#1",
+      "references": [
+        {
+          "ref": "sim-2/1",
+          "label": "模拟卷 2 · 第 1 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/2/#1"
+        }
+      ]
+    },
+    "number": 46
+  },
+  {
+    "id": "ds-sim-3-1",
+    "conceptId": "ds-complexity",
+    "group": "模拟题",
+    "stem": "设 n 是描述问题规模的正整数，下面程序片段的时间复杂度是 ____。",
+    "problemCode": "i=2;\nwhile(i<n/3)\n    i=i*3;",
+    "type": "single",
+    "options": {
+      "A": "Θ(log n)",
+      "B": "Θ(n)",
+      "C": "Θ(√n)",
+      "D": "Θ(n³)"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。",
+    "source": {
+      "basis": "模拟卷 3 · 第 1 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/3/#1",
+      "references": [
+        {
+          "ref": "sim-3/1",
+          "label": "模拟卷 3 · 第 1 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/3/#1"
+        }
+      ]
+    },
+    "number": 47
+  },
+  {
+    "id": "ds-sim-6-1",
+    "conceptId": "ds-complexity",
+    "group": "模拟题",
+    "stem": "设有一个递归算法如下：\n试问计算 X(5) 时需要调用 ____ 次 X 函数。",
+    "problemCode": "int X(int n) {\n    if(n<=3) return 1;\n    else return X(n-2)+X(n-4)+1;\n}",
+    "type": "single",
+    "options": {
+      "A": "2",
+      "B": "3",
+      "C": "4",
+      "D": "5"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。\n这道题对应「3」。",
+    "source": {
+      "basis": "模拟卷 6 · 第 1 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/6/#1",
+      "references": [
+        {
+          "ref": "sim-6/1",
+          "label": "模拟卷 6 · 第 1 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/6/#1"
+        }
+      ]
+    },
+    "number": 48
+  },
+  {
+    "id": "ds-sim-7-1",
+    "conceptId": "ds-complexity",
+    "group": "模拟题",
+    "stem": "设 n 是描述问题规模的正整数，下列程序片段的时间复杂度是 ____。",
+    "problemCode": "i = n * n;\nwhile (i != 1)\n    i = i / 2;",
+    "type": "single",
+    "options": {
+      "A": "Θ(log n)",
+      "B": "Θ(n)",
+      "C": "Θ(√n)",
+      "D": "Θ(n²)"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "把重复执行的关键语句按外层轮次相加。固定因子在渐近阶中省略，倍增和减半对应对数。递归时区分调用总数与最大栈深。",
+    "source": {
+      "basis": "模拟卷 7 · 第 1 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/7/#1",
+      "references": [
+        {
+          "ref": "sim-7/1",
+          "label": "模拟卷 7 · 第 1 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/7/#1"
+        }
+      ]
+    },
+    "number": 49
+  },
+  {
+    "id": "ds-entry-design",
+    "conceptId": "ds-design",
+    "group": "随堂练习",
+    "type": "single",
+    "stem": "给你一个只读的升序数组，目标是找出和等于 X 的两个不同位置，只允许常量辅助空间。下列哪种方案能线性时间完成？",
+    "options": {
+      "A": "先建散列表再检查补数",
+      "B": "左右各放一个指针，按和的大小单向推进",
+      "C": "复制并排序，再从头枚举",
+      "D": "每一项和其右侧全部配对"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "左右值之和偏小时，固定左值、把右端进一步收缩只会让和更小，所以可以抛弃当前左端。偏大时同理抛弃当前右端。两个端点合计至多移动 n 次。",
+    "number": 50
+  },
+  {
+    "id": "ds-classic-container-with-most-water",
+    "conceptId": "ds-design",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "盛最多水的容器",
+    "difficulty": "中等",
+    "stem": "竖线等距排列，高度为 [1,8,6,2,5,4,8,3,7]。任选两条作为容器的左右壁，底宽是两条线的下标差，装水高度取两壁中较短的高度。求最大面积。",
+    "prompts": [
+      "写出一对能得到最大面积的下标，从下标 0 开始。",
+      "从两端开始比较时，为什么可以丢掉较短的那端？"
+    ],
+    "explanationSupplement": "初始取最左和最右两端。若左壁较短，保留左壁并把右壁移到区间里面，宽度变小且高度最多仍是左壁，面积不会超过刚算过的值。所以左壁同区间内任何其他右壁配对都无需再算。右壁较短时同理。两壁一样高可任选一端移动。样例最大值在下标 1 和 8，面积 7 × 7 = 49。只有两条线时只比较一对。\n时间 O(n)，额外空间 O(1)。",
+    "source": {
+      "basis": "LeetCode 11 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/container-with-most-water/"
+    },
+    "solutionTable": {
+      "caption": "短板和宽度如何变化",
+      "headers": [
+        "左下标",
+        "右下标",
+        "短板高度",
+        "面积",
+        "下一步"
+      ],
+      "rows": [
+        [
+          "0",
+          "8",
+          "1",
+          "8",
+          "左指针右移"
+        ],
+        [
+          "1",
+          "8",
+          "7",
+          "49",
+          "右指针左移"
+        ],
+        [
+          "1",
+          "7",
+          "3",
+          "18",
+          "右指针左移"
+        ],
+        [
+          "1",
+          "6",
+          "8",
+          "40",
+          "任意移走一端"
+        ]
+      ]
+    },
+    "number": 51
+  },
+  {
+    "id": "ds-year-2013-41",
+    "conceptId": "ds-design",
+    "group": "年度题",
+    "stem": "给定一个整数序列 A=(a_0,a_1,…,a_(n−1)) ，其中 0≤a_i<n (0≤i<n) 。\n若存在 a_(p_1)=a_(p_2)=⋯=a_(p_m)=x 且 m>n/2 (0≤p_k<n,1≤k≤m) ，则称 x 为 A 的主元素。\n例如 A=(0,5,5,3,5,7,5,5) ，则 5 为主元素；又如 A=(0,5,5,3,5,1,5,7) ，则 A 中没有主元素。\n假设 A 中的 n 个元素保存在一个一维数组中，请设计一个尽可能高效的算法，找出 A 的主元素。若存在主元素，则输出该元素；否则输出 −1 。要求：",
+    "type": "case",
+    "explanationSupplement": "令候选票数初始为 0。遇零票时换成本次值，遇候选增票，遇不同值减票。抵消一对不同值不会消除超过半数的元素。扫描后再数候选次数，超过 floor(n/2) 才返回该候选，否则返回失败。时间 O(n)，辅助空间 O(1)。",
+    "prompts": [
+      "说明算法思路和关键状态。",
+      "根据设计思想，使用 C、C++ 或 Java 语言描述算法，为关键步骤添加注释。",
+      "分别分析所用时间和辅助空间。"
+    ],
+    "source": {
+      "basis": "2013 年卷 · 第 41 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2013/#41",
+      "references": [
+        {
+          "ref": "year-2013/41",
+          "label": "2013 年卷 · 第 41 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2013/#41"
+        }
+      ]
+    },
+    "number": 52
+  },
+  {
+    "id": "ds-year-2018-41",
+    "conceptId": "ds-design",
+    "group": "年度题",
+    "stem": "给定一个含 n(n≥1) 个整数的数组，请设计一个在时间上尽可能高效的算法，找出数组中未出现的最小正整数。例如，数组{-5, 3, 2, 3}中未出现的最小正整数是 1；数组{1, 2, 3}中未出现的最小正整数是 4。要求：",
+    "type": "case",
+    "explanationSupplement": "答案在 1..n+1。建立 n+1 个标记位置，只记录落在 1..n 的值，从 1 找第一个未标记处。全标记则返回 n+1。时间 O(n)，空间 O(n)。允许改数组时可交换每个合法正数 v 至 v−1，目标格已为 v 就停止，额外空间降为 O(1)。",
+    "prompts": [
+      "说明算法思路和关键状态。",
+      "根据设计思想，使用 C 或 C++ 语言描述算法，为关键步骤添加注释。",
+      "分别分析所用时间和辅助空间。"
+    ],
+    "source": {
+      "basis": "2018 年卷 · 第 41 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2018/#41",
+      "references": [
+        {
+          "ref": "year-2018/41",
+          "label": "2018 年卷 · 第 41 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2018/#41"
+        }
+      ]
+    },
+    "number": 53
+  },
+  {
+    "id": "ds-year-2020-41",
+    "conceptId": "ds-design",
+    "group": "年度题",
+    "stem": "定义三元组 (a,b,c) （ a,b,c 均为正数）的距离 D=∣a−b∣+∣b−c∣+∣c−a∣ 。给定 3 个非空整数集合 S_1,S_2,S_3 ，按升序分别存储在 3 个数组中。请设计一个尽可能高效的算法，计算并输出所有可能的三元组 (a,b,c) （ a∈S_1,b∈S_2,c∈S_3 ）中的最小距离。例如 S_1={−1,0,9},S_2={−25,−10,10,11},S_3={2,9,17,30,41} 。则最小距离为 2 ，相应的三元组为 (9,10,9) 。",
+    "type": "case",
+    "explanationSupplement": "三值的两两绝对差和是 2×(max−min)。三个下标初始都为 0，每轮更新答案，0 时可直接结束。只有移动当前最小值所在序列的指针才可能抬高最小边界；移其他指针不能缩小当前区间。任一指针到尾即停，耗时 O(n₁+n₂+n₃)，额外 O(1)。",
+    "prompts": [
+      "说明算法思路和关键状态；",
+      "根据设计思想，使用 C 或 C++ 语言描述算法，为关键步骤添加注释；",
+      "分别分析所用时间和辅助空间"
+    ],
+    "source": {
+      "basis": "2020 年卷 · 第 41 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2020/#41",
+      "references": [
+        {
+          "ref": "year-2020/41",
+          "label": "2020 年卷 · 第 41 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2020/#41"
+        }
+      ]
+    },
+    "number": 54
+  },
+  {
+    "id": "ds-year-2025-41",
+    "conceptId": "ds-design",
+    "group": "年度题",
+    "stem": "对每个下标 i，令 res[i] 等于所有 j≥i 时 A[i]×A[j] 的最大值。输入可含正数、负数和零。请给出高效算法、实现和时间空间复杂度。",
+    "type": "case",
+    "explanationSupplement": "从右向左扫描并维护已经扫过后缀中的最大值和最小值，先把当前 A[i] 纳入极值。若 A[i]≥0，取它乘后缀最大；若 A[i]<0，取后缀最小。极值两项之外不占额外空间，时间 O(n)。乘积类型要能容纳两个输入的乘积。",
+    "source": {
+      "basis": "2025 年卷 · 第 41 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2025/#41",
+      "references": [
+        {
+          "ref": "year-2025/41",
+          "label": "2025 年卷 · 第 41 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2025/#41"
+        }
+      ]
+    },
+    "number": 55
+  },
+  {
+    "id": "ds-sim-4-42",
+    "conceptId": "ds-design",
+    "group": "模拟题",
+    "stem": "在数组中，某个数字减去它右边的数字得到一个数对之差。求所有数对之差的最大值。例如，在数组 [2, 4, 1, 16, 7, 5, 11, 9] 中，数对之差的最大值是 11，是 16 减去 5 的结果。",
+    "type": "case",
+    "explanationSupplement": "从右往左维护后缀的最小值。先计算当前项减严格右侧的最小值，再把当前项加入后缀。样例最大是 16−5=11。至少需要两个数，无解应明示。最坏时间 O(n)，空间 O(1)。",
+    "prompts": [
+      "说明算法思路和关键状态。",
+      "根据设计思想，使用 C 或 C++ 语言描述算法，为关键步骤添加注释。",
+      "说明你所设计算法的时间复杂度。"
+    ],
+    "source": {
+      "basis": "模拟卷 4 · 第 42 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/4/#42",
+      "references": [
+        {
+          "ref": "sim-4/42",
+          "label": "模拟卷 4 · 第 42 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/4/#42"
+        }
+      ]
+    },
+    "number": 56
+  },
+  {
+    "id": "ds-sim-6-41",
+    "conceptId": "ds-design",
+    "group": "模拟题",
+    "stem": "设有 n 个不全为负的整型元素存储在一维数组 A[p] 中，它包含很多连续的子数组，例如数组 A = {1, -2, 3, 10, -4, 7, 2, -5}，请设计一个时间上尽可能高效的算法，求出数组 A 的子数组之和的最大值（例如数组 A 的最大的子数组为 {3, 10, -4, 7, 2}，因此输出为该子数组的和 18）。要求：",
+    "type": "case",
+    "explanationSupplement": "令 ending 是以当前下标结尾的最大连续和，更新为 max(A[i], ending+A[i])。另用 best 记录所有 ending 的最大值。用第一项初始化而非 0 可以涵盖全负数组。样例最优子段 [3,10,−4,7,2]，和为 18。时间线性，额外空间常数。",
+    "prompts": [
+      "说明算法思路和关键状态。",
+      "根据设计思想，使用 C 或 C++ 语言描述算法，为关键步骤添加注释。",
+      "分别分析所用时间和辅助空间。"
+    ],
+    "source": {
+      "basis": "模拟卷 6 · 第 41 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/6/#41",
+      "references": [
+        {
+          "ref": "sim-6/41",
+          "label": "模拟卷 6 · 第 41 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/6/#41"
+        }
+      ]
+    },
+    "number": 57
+  }
+]

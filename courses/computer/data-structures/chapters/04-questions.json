@@ -1,0 +1,241 @@
+[
+  {
+    "id": "ds-entry-strings",
+    "conceptId": "ds-strings",
+    "group": "随堂练习",
+    "type": "single",
+    "stem": "对串 banana，下列哪个是长度为 3 的连续子串？",
+    "options": {
+      "A": "bnn",
+      "B": "baa",
+      "C": "nan",
+      "D": "bna"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "下标 2、3、4 的字符是 n、a、n，三个位置连续。其他几个若出现，都需要跳过至少一个字符。",
+    "number": 1
+  },
+  {
+    "id": "ds-classic-longest-substring-without-repeating-characters",
+    "conceptId": "ds-strings",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "无重复字符的最长子串",
+    "difficulty": "中等",
+    "stem": "对字符串 \"abba\" 求最长无重复连续区间的长度。子串里的字符在原字符串中必须相邻。",
+    "prompts": [
+      "看到第二个 b 时，左边界要跳到哪里？",
+      "最后读到 a 时，为什么左边界保持原位？"
+    ],
+    "explanationSupplement": "用 last 记录每个字符的最近下标。向右纳入字符时，如果其旧下标在当前窗口里，就将左边界移到该位置之后。更新时取 max，保证窗口左边界只前进，旧 a 在窗口外就无需处理。每个右端对应的当前窗口是以它结尾的最长合法窗口，取长度最大值。空串结果为 0。\n哈希表操作按均摊计，时间 O(n)，额外空间 O(min(n, 字符集大小))。样例字符为 ASCII。",
+    "source": {
+      "basis": "LeetCode 3 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/longest-substring-without-repeating-characters/"
+    },
+    "solutionTable": {
+      "caption": "用 abba 检查窗口左界是否前进",
+      "headers": [
+        "右下标",
+        "字符",
+        "更新后左下标",
+        "合法窗口"
+      ],
+      "rows": [
+        [
+          "0",
+          "a",
+          "0",
+          "a"
+        ],
+        [
+          "1",
+          "b",
+          "0",
+          "ab"
+        ],
+        [
+          "2",
+          "b",
+          "2",
+          "b"
+        ],
+        [
+          "3",
+          "a",
+          "2",
+          "ba"
+        ]
+      ]
+    },
+    "number": 2
+  },
+  {
+    "id": "ds-classic-minimum-window-substring",
+    "conceptId": "ds-strings",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "最小覆盖子串",
+    "difficulty": "困难",
+    "stem": "源串是 \"ADOBECODEBANC\"，目标串是 \"ABC\"。找源串中同时包含目标串全部字符的最短连续子串。目标字符重复时，覆盖窗口也要达到相应次数。无法覆盖时返回空串。",
+    "prompts": [
+      "怎样用一个计数跟踪尚缺的字符个数，包括重复项？",
+      "找到合法窗口以后，应该什么时候停止缩左端？"
+    ],
+    "explanationSupplement": "need 记“目标次数减窗口次数”，负值表示有富余。右端加入一个仍需要的字符时 missing 减一。missing 为零时先记录窗口，再试着去掉左端。若去掉后对应 need 变正，窗口重新缺一项。每步合法都检查长度，因此不会跳过该右端的一次最优选择。最终 \"BANC\" 长 4。当目标为空，立即返回空串。C++ 例子按字节处理英文题目输入。\n两个指针各走至多 |s| 步，哈希表按均摊计，时间 O(|s|+|t|)，额外空间 O(字符集大小)，不计返回值。",
+    "source": {
+      "basis": "LeetCode 76 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/minimum-window-substring/"
+    },
+    "solutionTable": {
+      "caption": "每次缩到刚好还能覆盖 ABC",
+      "headers": [
+        "右端字符及下标",
+        "缩到的最后一个合法窗口",
+        "再移掉谁就会短缺"
+      ],
+      "rows": [
+        [
+          "C / 5",
+          "ADOBEC",
+          "A"
+        ],
+        [
+          "A / 10",
+          "CODEBA",
+          "C"
+        ],
+        [
+          "C / 12",
+          "BANC",
+          "B"
+        ]
+      ]
+    },
+    "number": 3
+  },
+  {
+    "id": "ds-entry-naive-match",
+    "conceptId": "ds-naive-match",
+    "group": "随堂练习",
+    "type": "single",
+    "stem": "寻找 AABABA 中的全部 ABA。朴素法在起点 1 首次匹配后，下一次命中的起点为多少？",
+    "options": {
+      "A": "2",
+      "B": "3",
+      "C": "4",
+      "D": "没有下一次"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "按 0 基下标在 2 处，三格是 BAB，于首字符就失败。在 3 处三格是 ABA，再次命中。这两个命中位置共享下标 3。",
+    "number": 4
+  },
+  {
+    "id": "ds-entry-kmp",
+    "conceptId": "ds-kmp",
+    "group": "随堂练习",
+    "type": "single",
+    "stem": "已知模式 ABABAC，当前已匹配前 5 个字符 ABABA。下一个字符失配时，第一次回退后的已匹配长度是什么？",
+    "options": {
+      "A": "0",
+      "B": "1",
+      "C": "3",
+      "D": "4"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "ABABA 的最长相等真前后缀为 ABA，长度 3，所以令 j=π[4]=3。主串仍停在导致失配的同一格。",
+    "number": 5
+  },
+  {
+    "id": "ds-year-2015-8",
+    "conceptId": "ds-kmp",
+    "group": "年度题",
+    "stem": "给定字符串 s 为 “abaabaabacacaabaabcc”，模式串 t 为 “abaabc”。使用 KMP 算法进行匹配，第一次出现“失配”（s[i] ≠ t[j]）时，i = j = 5，则下次开始匹配时，i 和 j 的值分别是 ____。",
+    "type": "single",
+    "options": {
+      "A": "i = 1, j = 0",
+      "B": "i = 5, j = 0",
+      "C": "i = 5, j = 2",
+      "D": "i = 6, j = 2"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先写清题目 next 的下标约定。维护已匹配长度 j，失配沿 j 的真前后缀长度回退，主串检查位置不退。\n这道题对应「i = 5, j = 2」。",
+    "source": {
+      "basis": "2015 年卷 · 第 8 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2015/#8",
+      "references": [
+        {
+          "ref": "year-2015/8",
+          "label": "2015 年卷 · 第 8 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2015/#8"
+        }
+      ]
+    },
+    "number": 6
+  },
+  {
+    "id": "ds-year-2019-9",
+    "conceptId": "ds-kmp",
+    "group": "年度题",
+    "stem": "设主串 T=“abaabaabcabaabc”，模式串 S=“abaabc”，使用 KMP 算法进行模式匹配，到匹配成功时为止，在匹配过程中进行的单个字符间的比较次数是 ____。",
+    "type": "single",
+    "options": {
+      "A": "9",
+      "B": "10",
+      "C": "12",
+      "D": "15"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先写清题目 next 的下标约定。维护已匹配长度 j，失配沿 j 的真前后缀长度回退，主串检查位置不退。\n这道题对应「10」。",
+    "source": {
+      "basis": "2019 年卷 · 第 9 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2019/#9",
+      "references": [
+        {
+          "ref": "year-2019/9",
+          "label": "2019 年卷 · 第 9 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2019/#9"
+        }
+      ]
+    },
+    "number": 7
+  },
+  {
+    "id": "ds-year-2024-6",
+    "conceptId": "ds-kmp",
+    "group": "年度题",
+    "stem": "KMP 算法使用修正后的 next 数组进行模式匹配，模式串 S = “aabaab”，当主串中某字符与 S 中某字符失去配对时，S 将向右滑动的最长距离是 ____",
+    "type": "single",
+    "options": {
+      "A": "5",
+      "B": "4",
+      "C": "3",
+      "D": "2"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "先写清题目 next 的下标约定。维护已匹配长度 j，失配沿 j 的真前后缀长度回退，主串检查位置不退。\n这道题对应「5」。",
+    "source": {
+      "basis": "2024 年卷 · 第 6 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2024/#6",
+      "references": [
+        {
+          "ref": "year-2024/6",
+          "label": "2024 年卷 · 第 6 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2024/#6"
+        }
+      ]
+    },
+    "number": 8
+  }
+]

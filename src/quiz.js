@@ -19,6 +19,11 @@
   };
 
   function renderMaterial(card, question) {
+    if (question.problemCode) {
+      const code = el('pre', 'quiz-code');
+      code.append(el('code', '', question.problemCode));
+      card.append(code);
+    }
     if (question.figure) {
       const figure = el('figure', 'quiz-figure');
       const media = el('div', 'quiz-figure-media');
@@ -33,27 +38,43 @@
       if (question.figure.caption) figure.append(el('figcaption', '', question.figure.caption));
       card.append(figure);
     }
-    if (question.material) {
-      const wrap = el('div', 'table-wrap lesson-body');
-      const table = el('table');
-      const head = el('thead');
-      const heading = el('tr');
-      question.material.headers.forEach(text => {
-        const cell = el('th', '', text);
-        cell.scope = 'col';
-        heading.append(cell);
-      });
-      head.append(heading);
-      const body = el('tbody');
-      question.material.rows.forEach(values => {
-        const row = el('tr');
-        values.forEach(text => row.append(el('td', '', text)));
-        body.append(row);
-      });
-      table.append(head, body);
-      wrap.append(table);
-      card.append(wrap);
+    if (question.material) renderTable(card, question.material);
+  }
+
+  function renderTable(container, material) {
+    const wrap = el('div', 'table-wrap lesson-body');
+    if (material.caption) {
+      wrap.tabIndex = 0;
+      wrap.setAttribute('role', 'region');
+      wrap.setAttribute('aria-label', material.caption);
     }
+    const table = el('table');
+    if (material.caption) table.append(el('caption', '', material.caption));
+    const head = el('thead');
+    const heading = el('tr');
+    material.headers.forEach(text => {
+      const cell = el('th', '', text);
+      cell.scope = 'col';
+      heading.append(cell);
+    });
+    head.append(heading);
+    const body = el('tbody');
+    material.rows.forEach(values => {
+      const row = el('tr');
+      values.forEach(text => row.append(el('td', '', text)));
+      body.append(row);
+    });
+    table.append(head, body);
+    wrap.append(table);
+    container.append(wrap);
+  }
+
+  function renderStem(card, question, headingTag, id, className) {
+    if (question.catalogTitle) card.append(el(headingTag, 'quiz-problem-title', question.catalogTitle));
+    const stem = el(question.catalogTitle ? 'p' : headingTag, className, question.stem);
+    stem.id = id;
+    card.append(stem);
+    return stem;
   }
 
   function renderCase(card, q, stem, value, readOnly) {
@@ -78,6 +99,21 @@
     feedback.append(el(headingTag, '', '解题思路'));
     const paragraphs = (question.explanationSupplement || fallback).split(/\n+/);
     paragraphs.forEach(paragraph => feedback.append(el('p', '', paragraph)));
+    if (question.solutionTable) renderTable(feedback, question.solutionTable);
+    if (question.solutionExamples) {
+      const examples = el('section', 'ds-code-example');
+      examples.append(el('p', 'muted', '双语言演示'));
+      for (const [language, name] of [['python', 'Python'], ['cpp', 'C++']]) {
+        const group = el('details');
+        const code = el('pre', 'quiz-code');
+        code.append(el('code', `language-${language}`, question.solutionExamples[language]));
+        group.append(el('summary', '', name), code);
+        group.open = language === 'python';
+        examples.append(group);
+      }
+      examples.append(el('p', 'muted', '运行结果'), el('pre', 'quiz-code', question.solutionExamples.output));
+      feedback.append(examples);
+    }
   }
 
   function updateCaseDraft(drafts, id, value) {
@@ -88,7 +124,7 @@
   function renderBasis(feedback, question) {
     const source = question.source;
     if (!source?.basis) return;
-    const row = el('p', 'muted', '解析依据：');
+    const row = el('p', 'muted', question.catalogTitle ? '原题来源：' : '解析依据：');
     if (source.basisUrl) {
       const link = el('a', '', source.basis);
       link.href = source.basisUrl;
@@ -96,6 +132,13 @@
       link.rel = 'noopener noreferrer';
       row.append(link);
     } else row.append(document.createTextNode(source.basis));
+    for (const { label, url } of source.alternate || []) {
+      const link = el('a', '', label);
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      row.append(document.createTextNode(' · '), link);
+    }
     feedback.append(row);
   }
 
@@ -187,7 +230,7 @@
 
   function mount(root, config) {
     if (!root) throw new Error('Quiz root is required');
-    const { questions, sections = global.STUDY_CONTENT?.lessons?.sections || [], store, onConceptJump } = config;
+    const { questions, sections = global.STUDY_CONTENT?.lessons?.sections || [], store, onConceptJump, initialQuestionId } = config;
     const graded = questions.filter(isScored);
     const testGroups = groupTestQuestions(questions, sections);
     const testQuestions = testGroups.flatMap(group => group.items);
@@ -199,7 +242,7 @@
     }
     const openDiscussions = new Set();
     let mode = 'practice';
-    let currentId = questions[0] && questions[0].id;
+    let currentId = questions.find(question => question.id === initialQuestionId)?.id ?? questions[0]?.id;
     let statusText = '';
     let sheetOverride = null;
     let activeSheetGroup = '';
@@ -251,7 +294,9 @@
       });
       toolbar.append(tabs);
       const unscoredCount = testQuestions.length - graded.length;
-      const testCount = `${graded.length} 道计分题` + (unscoredCount ? ` · ${unscoredCount} 道不计分题` : '');
+      const testCount = graded.length
+        ? `${graded.length} 道计分题` + (unscoredCount ? ` · ${unscoredCount} 道不计分题` : '')
+        : `${unscoredCount} 道自评题`;
       const stats = el('span', 'muted', !questions.length ? '综合案例精讲章 · 无客观选择题' : mode === 'wrong' ? `历史错题 ${list.length} 道 · 答对后保留记录` : mode === 'test' ? testCount : `${questions.length} 道练习题 · 答题记录保存在当前浏览器`);
       toolbar.append(stats); root.append(toolbar);
       if (mode === 'test' && testQuestions.length) renderTestSummary(s);
@@ -371,7 +416,7 @@
       head.append(el('span', '', [testEntry ? testEntry.topic : q.group, position, typeLabels[q.type]].filter(Boolean).join(' · ')));
       const favorite = button(s.favorites.includes(q.id) ? '★ 已收藏' : '☆ 收藏此题', 'favorite', 'button button-secondary quiz-favorite');
       favorite.setAttribute('aria-pressed', String(s.favorites.includes(q.id))); head.append(favorite); card.append(head);
-      const stem = el('h3', 'quiz-stem', q.stem); stem.id = 'quiz-current-stem'; card.append(stem);
+      const stem = renderStem(card, q, 'h3', 'quiz-current-stem', 'quiz-stem');
       renderMaterial(card, q);
       const selected = chosen(q, s);
       const show = revealed(q, s);
@@ -404,14 +449,22 @@
       root.append(card);
       if (mode === 'test' && !s.test.submitted) {
         const foot = el('div', 'quiz-actions');
-        foot.append(el('p', 'muted', '未答题交卷后记为未作答，不加入错题本。'), button('交卷并查看解析', 'finish-test', 'button button-primary'));
+        if (graded.length) foot.append(el('p', 'muted', '未答题交卷后记为未作答，不加入错题本。'));
+        foot.append(button('交卷并查看解析', 'finish-test', 'button button-primary'));
         root.append(foot);
       }
     }
     function renderTestSummary(s) {
       const summary = testSummary(questions, s.test.drafts);
       const box = el('div', 'quiz-summary');
-      if (s.test.submitted) {
+      if (!summary.total) {
+        if (s.test.submitted) {
+          box.setAttribute('role', 'status');
+          box.append(el('p', '', '已交卷。点击题号查看解析，并对照草稿自评。'), button('重新测试', 'restart-test'));
+        } else {
+          box.append(el('p', '', '为每道题记录思路或代码，交卷后可查看双语言解析。'));
+        }
+      } else if (s.test.submitted) {
         box.setAttribute('role', 'status');
         box.append(el('strong', '', `${summary.correct} / ${summary.total}`), el('span', '', `  答对 · 答错 ${summary.wrong} 道 · 未答 ${summary.unanswered} 道`));
         box.append(el('p', '', `正确率 ${summary.total ? Math.round(summary.correct / summary.total * 100) : 0}% · 点击题号查看各题解析。`), button('重新测试', 'restart-test'));
@@ -596,9 +649,7 @@
       cardHead.append(favorite);
       card.append(cardHead);
 
-      const stem = el('h4', 'quiz-stem inline-quiz-stem', q.stem);
-      stem.id = `inline-stem-${sectionId}-${q.id}`;
-      card.append(stem);
+      const stem = renderStem(card, q, 'h4', `inline-stem-${sectionId}-${q.id}`, 'quiz-stem inline-quiz-stem');
       renderMaterial(card, q);
 
       const selected = chosen(q, s);

@@ -1,0 +1,2929 @@
+[
+  {
+    "id": "ds-entry-stack",
+    "conceptId": "ds-stack",
+    "group": "随堂练习",
+    "type": "single",
+    "stem": "依次执行 push(2)、push(5)、top()、pop()。最后还能从栈顶读到什么？",
+    "options": {
+      "A": "2",
+      "B": "5",
+      "C": "7",
+      "D": "空栈"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "top() 读取 5 并保留它，pop() 才移走 5。2 仍在栈顶。",
+    "number": 1
+  },
+  {
+    "id": "ds-classic-daily-temperatures",
+    "conceptId": "ds-stack",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "每日温度",
+    "difficulty": "中等",
+    "stem": "给定连续八天的温度 [73,74,75,71,69,72,76,73]。求每一天距离下一次严格更暖的天数。以后没有更暖的一天时记 0。",
+    "prompts": [
+      "为什么保存下标就够了？",
+      "温度相等时是否要弹栈？"
+    ],
+    "explanationSupplement": "栈里的下标按时间递增，温度从栈底到栈顶非递增，代表一直没等到更暖天的那些天。新温度超过栈顶就兑现一个答案 i−旧下标。被弹出的日子在此前从未遇到更暖天，故今天是第一次。等温应留在栈中。降温序列全部返回 0。\n每个下标入栈、出栈各至多一次。时间 O(n)，额外空间 O(n)。",
+    "source": {
+      "basis": "LeetCode 739 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/daily-temperatures/"
+    },
+    "solutionTable": {
+      "caption": "69 和 71 在哪一天等到更暖",
+      "headers": [
+        "第 i 天（0 基）",
+        "温度",
+        "本步兑现"
+      ],
+      "rows": [
+        [
+          "4",
+          "69",
+          "无，新下标 4 入栈"
+        ],
+        [
+          "5",
+          "72",
+          "第 4 天等 1 天，第 3 天等 2 天"
+        ],
+        [
+          "6",
+          "76",
+          "第 5 天等 1 天，第 2 天等 4 天"
+        ]
+      ]
+    },
+    "number": 2
+  },
+  {
+    "id": "ds-topic-queue-8",
+    "conceptId": "ds-stack",
+    "group": "经典练习",
+    "stem": "假设一个栈的实现支持额外的 REVERSE 指令（用于反转栈内元素顺序），除了基本的 PUSH 和 POP 操作。关于这种修改后的栈，哪项陈述是正确的？",
+    "type": "single",
+    "options": {
+      "A": "队列无法通过此栈实现。",
+      "B": "可以实现队列，其中 ENQUEUE 操作只需一条指令，而 DEQUEUE 需要两条指令序列。",
+      "C": "可以实现队列，其中 ENQUEUE 操作需要三条指令序列，而 DEQUEUE 只需一条指令。",
+      "D": "可以实现队列，其中 ENQUEUE 和 DEQUEUE 各自仅需一条指令。"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "栈顶是唯一可取出的位置。把每次压入写在末端，把弹出理解为删除尾项；在计算地址前说明栈顶下标究竟指什么。\n这道题对应「可以实现队列，其中 ENQUEUE 操作需要三条指令序列，而 DEQUEUE 只需一条指令。」。",
+    "source": {
+      "basis": "经典练习 · 队列 · 第 8 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#8",
+      "references": [
+        {
+          "ref": "topic-queue/8",
+          "label": "经典练习 · 队列 · 第 8 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#8"
+        }
+      ]
+    },
+    "number": 3
+  },
+  {
+    "id": "ds-topic-stack-2",
+    "conceptId": "ds-stack",
+    "group": "经典练习",
+    "stem": "使用一个单数组 A[1..MAXSIZE] 实现两个栈。这两个栈从数组的两端向中间增长。变量 top1 和 top2（top1 < top2）分别指向每个栈的栈顶元素位置。若要高效利用空间，则“栈满”的条件是 ____：",
+    "type": "single",
+    "options": {
+      "A": "(top1 = MAXSIZE/2) 且 (top2 = MAXSIZE/2+1)",
+      "B": "top1 + top2 + 1 = MAXSIZE",
+      "C": "(top1 = MAXSIZE/2) 或 (top2 = MAXSIZE)",
+      "D": "top1 = top2 -1"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "栈顶是唯一可取出的位置。把每次压入写在末端，把弹出理解为删除尾项；在计算地址前说明栈顶下标究竟指什么。\n这道题对应「top1 = top2 -1」。",
+    "source": {
+      "basis": "经典练习 · 栈 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#2",
+      "references": [
+        {
+          "ref": "topic-stack/2",
+          "label": "经典练习 · 栈 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#2"
+        }
+      ]
+    },
+    "number": 4
+  },
+  {
+    "id": "ds-topic-stack-3",
+    "conceptId": "ds-stack",
+    "group": "经典练习",
+    "stem": "评估一个没有嵌套函数调用的表达式时 ____：",
+    "type": "single",
+    "options": {
+      "A": "需要与表达式树高度相同数量的栈",
+      "B": "一个栈就足够了",
+      "C": "需要两个栈",
+      "D": "一般情况下需要图灵机"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "栈顶是唯一可取出的位置。把每次压入写在末端，把弹出理解为删除尾项；在计算地址前说明栈顶下标究竟指什么。\n这道题对应「一个栈就足够了」。",
+    "source": {
+      "basis": "经典练习 · 栈 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#3",
+      "references": [
+        {
+          "ref": "topic-stack/3",
+          "label": "经典练习 · 栈 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#3"
+        }
+      ]
+    },
+    "number": 5
+  },
+  {
+    "id": "ds-topic-stack-5",
+    "conceptId": "ds-stack",
+    "group": "经典练习",
+    "stem": "假设使用链表而非数组实现一个栈。对于使用链表实现的栈（假设实现方式高效），其入栈和出栈操作的时间复杂度会受到什么影响？",
+    "type": "single",
+    "options": {
+      "A": "插入操作为 O(1)，删除操作为 O(n)",
+      "B": "插入操作为 O(1)，删除操作为 O(1)",
+      "C": "插入操作为 O(n)，删除操作为 O(1)",
+      "D": "插入操作为 O(n)，删除操作为 O(n)"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "栈顶是唯一可取出的位置。把每次压入写在末端，把弹出理解为删除尾项；在计算地址前说明栈顶下标究竟指什么。\n这道题对应「插入操作为 O(1)，删除操作为 O(1)」。",
+    "source": {
+      "basis": "经典练习 · 栈 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#5",
+      "references": [
+        {
+          "ref": "topic-stack/5",
+          "label": "经典练习 · 栈 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#5"
+        }
+      ]
+    },
+    "number": 6
+  },
+  {
+    "id": "ds-topic-stack-6",
+    "conceptId": "ds-stack",
+    "group": "经典练习",
+    "stem": "考虑有 n 个元素均匀分布在 k 个栈中。每个栈中的元素按升序排列（每个栈的顶部是最小值，向下依次递增）。\n现有一个容量为 n 的队列，需要将所有 n 个元素按升序放入其中。给定最优算法的时间复杂度是多少？",
+    "type": "single",
+    "options": {
+      "A": "O(nlogk)",
+      "B": "O(nk)",
+      "C": "O(n^2)",
+      "D": "O(k^2)"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "栈顶是唯一可取出的位置。把每次压入写在末端，把弹出理解为删除尾项；在计算地址前说明栈顶下标究竟指什么。\n这道题对应「O(nlogk)」。",
+    "source": {
+      "basis": "经典练习 · 栈 · 第 6 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#6",
+      "references": [
+        {
+          "ref": "topic-stack/6",
+          "label": "经典练习 · 栈 · 第 6 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#6"
+        }
+      ]
+    },
+    "number": 7
+  },
+  {
+    "id": "ds-topic-stack-8",
+    "conceptId": "ds-stack",
+    "group": "经典练习",
+    "stem": "检查算术表达式中括号是否匹配的最佳数据结构是 ____",
+    "type": "single",
+    "options": {
+      "A": "队列",
+      "B": "栈",
+      "C": "树",
+      "D": "列表"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "栈顶是唯一可取出的位置。把每次压入写在末端，把弹出理解为删除尾项；在计算地址前说明栈顶下标究竟指什么。\n这道题对应「栈」。",
+    "source": {
+      "basis": "经典练习 · 栈 · 第 8 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#8",
+      "references": [
+        {
+          "ref": "topic-stack/8",
+          "label": "经典练习 · 栈 · 第 8 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#8"
+        }
+      ]
+    },
+    "number": 8
+  },
+  {
+    "id": "ds-topic-stack-10",
+    "conceptId": "ds-stack",
+    "group": "经典练习",
+    "stem": "考虑以下对一个大小为 5 的栈执行的操作：Push(a)；Pop ____ ；Push(b)；Push(c)；Pop ____ ；Push(d)；Pop ____ ；Pop ____ ；Push(e)。哪项陈述是正确的？",
+    "type": "single",
+    "options": {
+      "A": "发生下溢",
+      "B": "栈操作顺利执行",
+      "C": "发生上溢",
+      "D": "以上都不正确"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "栈顶是唯一可取出的位置。把每次压入写在末端，把弹出理解为删除尾项；在计算地址前说明栈顶下标究竟指什么。\n这道题对应「栈操作顺利执行」。",
+    "source": {
+      "basis": "经典练习 · 栈 · 第 10 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#10",
+      "references": [
+        {
+          "ref": "topic-stack/10",
+          "label": "经典练习 · 栈 · 第 10 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#10"
+        }
+      ]
+    },
+    "number": 9
+  },
+  {
+    "id": "ds-topic-stack-11",
+    "conceptId": "ds-stack",
+    "group": "经典练习",
+    "stem": "哪项不是栈的固有应用？",
+    "type": "single",
+    "options": {
+      "A": "递归的实现",
+      "B": "后缀表达式求值",
+      "C": "作业调度",
+      "D": "反转字符串"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "栈顶是唯一可取出的位置。把每次压入写在末端，把弹出理解为删除尾项；在计算地址前说明栈顶下标究竟指什么。\n这道题对应「作业调度」。",
+    "source": {
+      "basis": "经典练习 · 栈 · 第 11 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#11",
+      "references": [
+        {
+          "ref": "topic-stack/11",
+          "label": "经典练习 · 栈 · 第 11 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#11"
+        }
+      ]
+    },
+    "number": 10
+  },
+  {
+    "id": "ds-topic-stack-13",
+    "conceptId": "ds-stack",
+    "group": "经典练习",
+    "stem": "以下关于使用链表实现栈的说法中，哪项是正确的？",
+    "type": "single",
+    "options": {
+      "A": "在 push 操作中，如果新节点插入到链表的开头，则在 pop 操作中必须从链表末尾删除节点。",
+      "B": "在 push 操作中，如果新节点插入到链表的末尾，则在 pop 操作中必须从链表开头删除节点。",
+      "C": "以上两者都正确",
+      "D": "以上都不正确"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "栈顶是唯一可取出的位置。把每次压入写在末端，把弹出理解为删除尾项；在计算地址前说明栈顶下标究竟指什么。\n这道题对应「以上都不正确」。",
+    "source": {
+      "basis": "经典练习 · 栈 · 第 13 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#13",
+      "references": [
+        {
+          "ref": "topic-stack/13",
+          "label": "经典练习 · 栈 · 第 13 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#13"
+        }
+      ]
+    },
+    "number": 11
+  },
+  {
+    "id": "ds-topic-stack-14",
+    "conceptId": "ds-stack",
+    "group": "经典练习",
+    "stem": "堆栈 A 中包含元素 a、b、c（a 在顶部），堆栈 B 为空。从堆栈 A 弹出的元素可以立即打印或压入堆栈 B，而从堆栈 B 弹出的元素只能被打印。在这种安排下，以下哪个排列顺序不可能实现？",
+    "type": "single",
+    "options": {
+      "A": "b a c",
+      "B": "b c a",
+      "C": "c a b",
+      "D": "a b c"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "栈顶是唯一可取出的位置。把每次压入写在末端，把弹出理解为删除尾项；在计算地址前说明栈顶下标究竟指什么。\n这道题对应「c a b」。",
+    "source": {
+      "basis": "经典练习 · 栈 · 第 14 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#14",
+      "references": [
+        {
+          "ref": "topic-stack/14",
+          "label": "经典练习 · 栈 · 第 14 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#14"
+        }
+      ]
+    },
+    "number": 12
+  },
+  {
+    "id": "ds-topic-stack-17",
+    "conceptId": "ds-stack",
+    "group": "经典练习",
+    "stem": "实现一个队列所需的最小栈数量是 ____",
+    "type": "single",
+    "options": {
+      "A": "3",
+      "B": "1",
+      "C": "2",
+      "D": "4"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "栈顶是唯一可取出的位置。把每次压入写在末端，把弹出理解为删除尾项；在计算地址前说明栈顶下标究竟指什么。\n这道题对应「2」。",
+    "source": {
+      "basis": "经典练习 · 栈 · 第 17 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#17",
+      "references": [
+        {
+          "ref": "topic-stack/17",
+          "label": "经典练习 · 栈 · 第 17 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#17"
+        }
+      ]
+    },
+    "number": 13
+  },
+  {
+    "id": "ds-year-2017-2",
+    "conceptId": "ds-stack",
+    "group": "年度题",
+    "stem": "关于栈的说法中，错误的是哪项？\nI. 使用非递归方式重写递归程序时必须使用栈\nII. 函数调用时，系统要用栈保存必要信息\nIII. 只要确定了入栈次序，即可确定出栈次序\nIV. 栈是一种受限的线性表，允许在其两端进行操作",
+    "type": "single",
+    "options": {
+      "A": "仅 I",
+      "B": "仅 I、II、III",
+      "C": "仅 I、III、IV",
+      "D": "仅 II、III、IV"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "栈顶是唯一可取出的位置。把每次压入写在末端，把弹出理解为删除尾项；在计算地址前说明栈顶下标究竟指什么。\n这道题对应「仅 I、III、IV」。",
+    "source": {
+      "basis": "2017 年卷 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2017/#2",
+      "references": [
+        {
+          "ref": "year-2017/2",
+          "label": "2017 年卷 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2017/#2"
+        }
+      ]
+    },
+    "number": 14
+  },
+  {
+    "id": "ds-year-2025-2",
+    "conceptId": "ds-stack",
+    "group": "年度题",
+    "stem": "对于括号匹配问题，符号栈初始为空，容量为 3，下列表达式不能实现的是哪项？",
+    "type": "single",
+    "options": {
+      "A": "(a+[b+(c+d)e]+f)+g-h",
+      "B": "[a*((b+c)/(d-e)+f/g)]-h",
+      "C": "[a*(b-(c-d)*e/(f+g))-h]",
+      "D": "[a-(b+[c*(d+e)-f]+g+h)]"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "栈顶是唯一可取出的位置。把每次压入写在末端，把弹出理解为删除尾项；在计算地址前说明栈顶下标究竟指什么。\n这道题对应「[a-(b+[c*(d+e)-f]+g+h)]」。",
+    "source": {
+      "basis": "2025 年卷 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2025/#2",
+      "references": [
+        {
+          "ref": "year-2025/2",
+          "label": "2025 年卷 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2025/#2"
+        }
+      ]
+    },
+    "number": 15
+  },
+  {
+    "id": "ds-sim-4-2",
+    "conceptId": "ds-stack",
+    "group": "模拟题",
+    "stem": "若一个栈以向量 V[1..n] 存储，初始栈顶指针 top 为 n+1，则 x 进栈的正确操作是 ____。",
+    "type": "single",
+    "options": {
+      "A": "top=top+1; V[top]=x",
+      "B": "V[top]=x; top=top+1",
+      "C": "top=top-1; V[top]=x",
+      "D": "V[top]=x; top=top-1"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "栈顶是唯一可取出的位置。把每次压入写在末端，把弹出理解为删除尾项；在计算地址前说明栈顶下标究竟指什么。\n这道题对应「top=top-1; V[top]=x」。",
+    "source": {
+      "basis": "模拟卷 4 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/4/#2",
+      "references": [
+        {
+          "ref": "sim-4/2",
+          "label": "模拟卷 4 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/4/#2"
+        }
+      ]
+    },
+    "number": 16
+  },
+  {
+    "id": "ds-topic-stack-1",
+    "conceptId": "ds-stack",
+    "group": "经典练习",
+    "stem": "以下是一个错误的伪代码，该算法本应判断括号序列是否平衡：\n上述代码会将下列哪个不平衡序列误判为平衡？",
+    "problemCode": "创建一个字符栈\nwhile(还有输入可用) {\n    读取一个字符\n    if(该字符是 '(')\n        将其压入栈中\n    else if(该字符是 ')' 且栈不为空)\n        弹出栈顶字符\n    else\n        打印 \"unbalanced\" 并退出\n}\n打印 \"balanced\"",
+    "type": "single",
+    "options": {
+      "A": "((())",
+      "B": "())(()",
+      "C": "(()()))",
+      "D": "(()))()"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "栈顶是唯一可取出的位置。把每次压入写在末端，把弹出理解为删除尾项；在计算地址前说明栈顶下标究竟指什么。\n这道题对应「((())」。",
+    "source": {
+      "basis": "经典练习 · 栈 · 第 1 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#1",
+      "references": [
+        {
+          "ref": "topic-stack/1",
+          "label": "经典练习 · 栈 · 第 1 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#1"
+        }
+      ]
+    },
+    "number": 17
+  },
+  {
+    "id": "ds-topic-stack-7",
+    "conceptId": "ds-stack",
+    "group": "经典练习",
+    "stem": "假设输入序列是 5, 6, 7, 8, 9（按此顺序），以下哪种排列可以通过栈操作得到相同的顺序？",
+    "type": "single",
+    "options": {
+      "A": "7, 8, 9, 5, 6",
+      "B": "5, 9, 6, 7, 8",
+      "C": "7, 8, 9, 6, 5",
+      "D": "9, 8, 7, 5, 6"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "栈顶是唯一可取出的位置。把每次压入写在末端，把弹出理解为删除尾项；在计算地址前说明栈顶下标究竟指什么。\n这道题对应「7, 8, 9, 6, 5」。",
+    "source": {
+      "basis": "经典练习 · 栈 · 第 7 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#7",
+      "references": [
+        {
+          "ref": "topic-stack/7",
+          "label": "经典练习 · 栈 · 第 7 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#7"
+        }
+      ]
+    },
+    "number": 18
+  },
+  {
+    "id": "ds-topic-stack-9",
+    "conceptId": "ds-stack",
+    "group": "经典练习",
+    "stem": "如果在栈上执行以下操作序列：push(1)、push(2)、pop、push(1)、push(2)、pop、pop、pop、push(2)、pop，那么弹出值的顺序是 ____：",
+    "type": "single",
+    "options": {
+      "A": "2,2,1,1,2",
+      "B": "2,2,1,2,2",
+      "C": "2,1,2,2,1",
+      "D": "2,1,2,2,2"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "栈顶是唯一可取出的位置。把每次压入写在末端，把弹出理解为删除尾项；在计算地址前说明栈顶下标究竟指什么。\n这道题对应「2,2,1,1,2」。",
+    "source": {
+      "basis": "经典练习 · 栈 · 第 9 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#9",
+      "references": [
+        {
+          "ref": "topic-stack/9",
+          "label": "经典练习 · 栈 · 第 9 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#9"
+        }
+      ]
+    },
+    "number": 19
+  },
+  {
+    "id": "ds-topic-stack-12",
+    "conceptId": "ds-stack",
+    "group": "经典练习",
+    "stem": "考虑以下在空栈上的操作序列：\nPush(54); Push(52); Pop ____ ; Push(55); Push(62); s = Pop ____ ;\n考虑以下在空队列上的操作序列：\nEnqueue(21); Enqueue(24); Dequeue ____ ; Enqueue(28); Enqueue(32); q = Dequeue ____ ;\ns + q 的值是 ____。",
+    "type": "single",
+    "options": {
+      "A": "86",
+      "B": "68",
+      "C": "24",
+      "D": "94"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "栈顶是唯一可取出的位置。把每次压入写在末端，把弹出理解为删除尾项；在计算地址前说明栈顶下标究竟指什么。\n这道题对应「86」。",
+    "source": {
+      "basis": "经典练习 · 栈 · 第 12 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#12",
+      "references": [
+        {
+          "ref": "topic-stack/12",
+          "label": "经典练习 · 栈 · 第 12 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#12"
+        }
+      ]
+    },
+    "number": 20
+  },
+  {
+    "id": "ds-topic-stack-15",
+    "conceptId": "ds-stack",
+    "group": "经典练习",
+    "stem": "将五个元素 A、B、C、D 和 E 依次入栈（从 A 开始）。随后将栈中弹出四个元素并依次插入队列。接着从队列中删除两个元素并重新压入栈。此时从栈中弹出一个元素，该元素是 ____：",
+    "type": "single",
+    "options": {
+      "A": "A",
+      "B": "B",
+      "C": "C",
+      "D": "D"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "栈顶是唯一可取出的位置。把每次压入写在末端，把弹出理解为删除尾项；在计算地址前说明栈顶下标究竟指什么。\n这道题对应「D」。",
+    "source": {
+      "basis": "经典练习 · 栈 · 第 15 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#15",
+      "references": [
+        {
+          "ref": "topic-stack/15",
+          "label": "经典练习 · 栈 · 第 15 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#15"
+        }
+      ]
+    },
+    "number": 21
+  },
+  {
+    "id": "ds-topic-stack-16",
+    "conceptId": "ds-stack",
+    "group": "经典练习",
+    "stem": "考虑以下陈述：\ni. 先进先出（FIFO）类型的计算通过栈（STACKS）可以高效支持。 ii. 在链表上实现列表（LISTS）比在数组上实现列表对于几乎所有基本列表操作都更高效。 iii. 在循环数组上实现队列（QUEUES）比在使用两个索引的线性数组上实现队列更高效。 iv. 后进先出（LIFO）类型的计算通过队列（QUEUES）可以高效支持。\n哪项是正确的？",
+    "type": "single",
+    "options": {
+      "A": "(ii) 是正确的",
+      "B": "(i) 和 (ii) 是正确的",
+      "C": "(iii) 是正确的",
+      "D": "(ii) 和 (iv) 是正确的"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "栈顶是唯一可取出的位置。把每次压入写在末端，把弹出理解为删除尾项；在计算地址前说明栈顶下标究竟指什么。\n这道题对应「(iii) 是正确的」。",
+    "source": {
+      "basis": "经典练习 · 栈 · 第 16 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#16",
+      "references": [
+        {
+          "ref": "topic-stack/16",
+          "label": "经典练习 · 栈 · 第 16 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#16"
+        }
+      ]
+    },
+    "number": 22
+  },
+  {
+    "id": "ds-year-2015-1",
+    "conceptId": "ds-stack",
+    "group": "年度题",
+    "stem": "给定程序如下：\n程序运行时使用栈来保存调用过程的信息，自栈底到栈顶保存的信息依次对应的是哪项？",
+    "problemCode": "int S(int n) {\n    return (n <= 0) ? 0 : S(n - 1) + n;\n}\n\nvoid main() {\n    cout << S(1);\n}",
+    "type": "single",
+    "options": {
+      "A": "main() → S(1) → S(0)",
+      "B": "S(0) → S(1) → main()",
+      "C": "main() → S(0) → S(1)",
+      "D": "S(1) → S(0) → main()"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "栈顶是唯一可取出的位置。把每次压入写在末端，把弹出理解为删除尾项；在计算地址前说明栈顶下标究竟指什么。\n这道题对应「main() → S(1) → S(0)」。",
+    "source": {
+      "basis": "2015 年卷 · 第 1 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2015/#1",
+      "references": [
+        {
+          "ref": "year-2015/1",
+          "label": "2015 年卷 · 第 1 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2015/#1"
+        }
+      ]
+    },
+    "number": 23
+  },
+  {
+    "id": "ds-sim-1-1",
+    "conceptId": "ds-stack",
+    "group": "模拟题",
+    "stem": "给定一个栈的进栈序列是 1、2、3、…、n，其输出序列为 p₁、p₂、p₃、…、pₙ，若 p₁=3，则 p₂ 为 ____。",
+    "type": "single",
+    "options": {
+      "A": "2 或 4、5、…、n 都有可能",
+      "B": "可能是 1",
+      "C": "一定是 2",
+      "D": "只可能是 2 或 4"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "栈顶是唯一可取出的位置。把每次压入写在末端，把弹出理解为删除尾项；在计算地址前说明栈顶下标究竟指什么。\n这道题对应「2 或 4、5、…、n 都有可能」。",
+    "source": {
+      "basis": "模拟卷 1 · 第 1 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/1/#1",
+      "references": [
+        {
+          "ref": "sim-1/1",
+          "label": "模拟卷 1 · 第 1 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/1/#1"
+        }
+      ]
+    },
+    "number": 24
+  },
+  {
+    "id": "ds-sim-5-1",
+    "conceptId": "ds-stack",
+    "group": "模拟题",
+    "stem": "假设栈的容量为 3，入栈的序列为 1,2,3,4,5，则出栈的序列可能为 ____。",
+    "type": "single",
+    "options": {
+      "A": "3,2,1,5,4",
+      "B": "1,5,4,3,2",
+      "C": "5,4,3,2,1",
+      "D": "4,3,2,1,5"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "栈顶是唯一可取出的位置。把每次压入写在末端，把弹出理解为删除尾项；在计算地址前说明栈顶下标究竟指什么。\n这道题对应「3,2,1,5,4」。",
+    "source": {
+      "basis": "模拟卷 5 · 第 1 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/5/#1",
+      "references": [
+        {
+          "ref": "sim-5/1",
+          "label": "模拟卷 5 · 第 1 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/5/#1"
+        }
+      ]
+    },
+    "number": 25
+  },
+  {
+    "id": "ds-entry-queue",
+    "conceptId": "ds-queue",
+    "group": "随堂练习",
+    "type": "single",
+    "stem": "循环队列数组长为 5，front=4，rear=2，rear 指下一可写位置且预留一个数组格。当前有几个元素？",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "从 front 沿环走到 rear 之前经过 4、0、1，共 3 格。用公式 (rear−front+5)%5=(2−4+5)%5=3。",
+    "number": 26
+  },
+  {
+    "id": "ds-classic-sliding-window-maximum",
+    "conceptId": "ds-queue",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "滑动窗口最大值",
+    "difficulty": "困难",
+    "stem": "在数组 [1,3,-1,-3,5,3,6,7] 上移动长度为 3 的连续窗口。每次右移一格，按窗口出现的顺序输出最大值。设 1 ≤ k ≤ 数组长度。",
+    "prompts": [
+      "说明为什么用双端队列保存下标。",
+      "如果较晚的元素不小于队尾对应的值，为什么可以丢掉那个较早的元素？"
+    ],
+    "explanationSupplement": "队首对应窗口最大值。右端推进时，先从队首删掉所有已出窗口的下标，再从队尾删掉值不大于当前值的下标。当前元素更晚离开窗口，且在二者同时在窗内时足以代替被删元素。新下标进队尾后，队列仍按下标递增、对应值递减。窗口满 k 项才输出。\n每个下标进出队至多各一次，时间 O(n)，额外空间 O(k)，不计结果。",
+    "source": {
+      "basis": "LeetCode 239 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/sliding-window-maximum/"
+    },
+    "solutionTable": {
+      "caption": "队列只保留仍有用的候选",
+      "headers": [
+        "右端 i",
+        "窗口",
+        "候选下标",
+        "最大值"
+      ],
+      "rows": [
+        [
+          "2",
+          "[1,3,−1]",
+          "[1,2]",
+          "3"
+        ],
+        [
+          "3",
+          "[3,−1,−3]",
+          "[1,2,3]",
+          "3"
+        ],
+        [
+          "4",
+          "[−1,−3,5]",
+          "[4]",
+          "5"
+        ],
+        [
+          "5",
+          "[−3,5,3]",
+          "[4,5]",
+          "5"
+        ]
+      ]
+    },
+    "number": 27
+  },
+  {
+    "id": "ds-topic-queue-2",
+    "conceptId": "ds-queue",
+    "group": "经典练习",
+    "stem": "需要多少个栈来实现一个队列？假设你无法使用数组、链表等其他数据结构。 ____",
+    "type": "single",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「2」。",
+    "source": {
+      "basis": "经典练习 · 队列 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#2",
+      "references": [
+        {
+          "ref": "topic-queue/2",
+          "label": "经典练习 · 队列 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#2"
+        }
+      ]
+    },
+    "number": 28
+  },
+  {
+    "id": "ds-topic-queue-7",
+    "conceptId": "ds-queue",
+    "group": "经典练习",
+    "stem": "在队列（queue）数据结构中，哪项不是常见的操作？",
+    "type": "single",
+    "options": {
+      "A": "入队（Enqueue）",
+      "B": "出队（Dequeue）",
+      "C": "查看（Peek）",
+      "D": "洗牌操作（Shuffle）"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「洗牌操作（Shuffle）」。",
+    "source": {
+      "basis": "经典练习 · 队列 · 第 7 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#7",
+      "references": [
+        {
+          "ref": "topic-queue/7",
+          "label": "经典练习 · 队列 · 第 7 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#7"
+        }
+      ]
+    },
+    "number": 29
+  },
+  {
+    "id": "ds-topic-queue-9",
+    "conceptId": "ds-queue",
+    "group": "经典练习",
+    "stem": "一个队列使用数组实现，使得 ENQUEUE 和 DEQUEUE 操作能够高效执行。哪项陈述是正确的（n 表示队列中的元素数量） ____？",
+    "type": "single",
+    "options": {
+      "A": "两种操作都可以在 O(1) 时间内完成",
+      "B": "至多有一种操作可以在 O(1) 时间内完成，而另一种操作的最坏情况时间复杂度为 Ω(n)",
+      "C": "两种操作的最坏情况时间复杂度均为 Ω(n)",
+      "D": "两种操作的最坏情况时间复杂度均为 Ω(log n)"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「两种操作都可以在 O(1) 时间内完成」。",
+    "source": {
+      "basis": "经典练习 · 队列 · 第 9 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#9",
+      "references": [
+        {
+          "ref": "topic-queue/9",
+          "label": "经典练习 · 队列 · 第 9 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#9"
+        }
+      ]
+    },
+    "number": 30
+  },
+  {
+    "id": "ds-topic-queue-12",
+    "conceptId": "ds-queue",
+    "group": "经典练习",
+    "stem": "考虑一个标准的循环队列 q 实现（其队满和队空条件相同），该队列总容量为 11，元素依次为 q[0], q[1], q[2], ..., q[10]。 初始时，队头指针和队尾指针均指向 q[2]。第九个元素将被添加到哪个位置？",
+    "type": "single",
+    "options": {
+      "A": "q[0]",
+      "B": "q[1]",
+      "C": "q[9]",
+      "D": "q[10]"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「q[0]」。",
+    "source": {
+      "basis": "经典练习 · 队列 · 第 12 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#12",
+      "references": [
+        {
+          "ref": "topic-queue/12",
+          "label": "经典练习 · 队列 · 第 12 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#12"
+        }
+      ]
+    },
+    "number": 31
+  },
+  {
+    "id": "ds-topic-queue-13",
+    "conceptId": "ds-queue",
+    "group": "经典练习",
+    "stem": "循环队列也称为 ____。",
+    "type": "single",
+    "options": {
+      "A": "环形缓冲区",
+      "B": "矩形缓冲区",
+      "C": "方形缓冲区",
+      "D": "无"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「环形缓冲区」。",
+    "source": {
+      "basis": "经典练习 · 队列 · 第 13 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#13",
+      "references": [
+        {
+          "ref": "topic-queue/13",
+          "label": "经典练习 · 队列 · 第 13 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#13"
+        }
+      ]
+    },
+    "number": 32
+  },
+  {
+    "id": "ds-topic-queue-15",
+    "conceptId": "ds-queue",
+    "group": "经典练习",
+    "stem": "以下哪项是队列数据结构的应用？",
+    "type": "single",
+    "options": {
+      "A": "当资源在多个消费者之间共享时",
+      "B": "当两个进程之间异步传输数据（接收速率不一定与发送速率相同）时",
+      "C": "负载均衡",
+      "D": "以上所有选项"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「以上所有选项」。",
+    "source": {
+      "basis": "经典练习 · 队列 · 第 15 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#15",
+      "references": [
+        {
+          "ref": "topic-queue/15",
+          "label": "经典练习 · 队列 · 第 15 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#15"
+        }
+      ]
+    },
+    "number": 33
+  },
+  {
+    "id": "ds-topic-queue-20",
+    "conceptId": "ds-queue",
+    "group": "经典练习",
+    "stem": "存储元素严格递增或严格递减的双端队列称为 ____。",
+    "type": "single",
+    "options": {
+      "A": "优先队列",
+      "B": "双端队列",
+      "C": "单调双端队列",
+      "D": "以上都不是"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「单调双端队列」。",
+    "source": {
+      "basis": "经典练习 · 队列 · 第 20 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#20",
+      "references": [
+        {
+          "ref": "topic-queue/20",
+          "label": "经典练习 · 队列 · 第 20 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#20"
+        }
+      ]
+    },
+    "number": 34
+  },
+  {
+    "id": "ds-topic-queue-22",
+    "conceptId": "ds-queue",
+    "group": "经典练习",
+    "stem": "哪项是循环队列的优势 ____？",
+    "type": "single",
+    "options": {
+      "A": "内存管理",
+      "B": "交通系统",
+      "C": "CPU 调度",
+      "D": "以上所有选项"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「以上所有选项」。",
+    "source": {
+      "basis": "经典练习 · 队列 · 第 22 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#22",
+      "references": [
+        {
+          "ref": "topic-queue/22",
+          "label": "经典练习 · 队列 · 第 22 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#22"
+        }
+      ]
+    },
+    "number": 35
+  },
+  {
+    "id": "ds-topic-queue-23",
+    "conceptId": "ds-queue",
+    "group": "经典练习",
+    "stem": "实现双端队列（deque）通常使用哪种数据结构？",
+    "type": "single",
+    "options": {
+      "A": "栈",
+      "B": "双向链表",
+      "C": "循环数组",
+      "D": "以上 B 和 C"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「以上 B 和 C」。",
+    "source": {
+      "basis": "经典练习 · 队列 · 第 23 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#23",
+      "references": [
+        {
+          "ref": "topic-queue/23",
+          "label": "经典练习 · 队列 · 第 23 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#23"
+        }
+      ]
+    },
+    "number": 36
+  },
+  {
+    "id": "ds-topic-queue-24",
+    "conceptId": "ds-queue",
+    "group": "经典练习",
+    "stem": "哪项是优先队列的类型？",
+    "type": "single",
+    "options": {
+      "A": "升序优先队列",
+      "B": "降序优先队列",
+      "C": "双端队列",
+      "D": "A 和 B 都对"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「A 和 B 都对」。",
+    "source": {
+      "basis": "经典练习 · 队列 · 第 24 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#24",
+      "references": [
+        {
+          "ref": "topic-queue/24",
+          "label": "经典练习 · 队列 · 第 24 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#24"
+        }
+      ]
+    },
+    "number": 37
+  },
+  {
+    "id": "ds-topic-queue-25",
+    "conceptId": "ds-queue",
+    "group": "经典练习",
+    "stem": "给定一个使用单向链表实现的队列，Rear 指针指向队列的尾节点，front 指针指向队列的头节点。哪项操作无法在 O(1) 时间内完成？",
+    "type": "single",
+    "options": {
+      "A": "删除列表中的前端元素。",
+      "B": "删除列表中的尾部元素。",
+      "C": "在列表的前端插入元素。",
+      "D": "无"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「删除列表中的尾部元素。」。",
+    "source": {
+      "basis": "经典练习 · 队列 · 第 25 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#25",
+      "references": [
+        {
+          "ref": "topic-queue/25",
+          "label": "经典练习 · 队列 · 第 25 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#25"
+        }
+      ]
+    },
+    "number": 38
+  },
+  {
+    "id": "ds-year-2011-3",
+    "conceptId": "ds-queue",
+    "group": "年度题",
+    "stem": "给定循环队列存储在一维数组 A[0..n-1]中，且队列非空时 front 和 rear 分别指向队头元素和队尾元素。若初始时队列空，且要求第一个进入队列的元素存储在 A[0]处，则初始时 front 和 rear 的值分别是 ____。",
+    "type": "single",
+    "options": {
+      "A": "0，0",
+      "B": "0，n-1",
+      "C": "n-1，0",
+      "D": "n-1，n-1"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「0，n-1」。",
+    "source": {
+      "basis": "2011 年卷 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2011/#3",
+      "references": [
+        {
+          "ref": "year-2011/3",
+          "label": "2011 年卷 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2011/#3"
+        }
+      ]
+    },
+    "number": 39
+  },
+  {
+    "id": "ds-year-2014-3",
+    "conceptId": "ds-queue",
+    "group": "年度题",
+    "stem": "循环队列放在一维数组 A[0..M-1] 中，end1 指向队头元素，end2 指向队尾元素的后一个位置。假设队列两端均可进行入队和出队操作，队列中最多能容纳 M-1 个元素。初始时为空。下列判断队空和队满的条件中，正确的是哪项？",
+    "type": "single",
+    "options": {
+      "A": "队空：end1 == end2；队满：end1 == (end2 + 1) mod M",
+      "B": "队空：end1 == end2；队满：end2 == (end1 + 1) mod (M - 1)",
+      "C": "队空：end1 == (end1 + 1) mod M；队满：end1 == (end2 + 1) mod M",
+      "D": "队空：end1 == (end2 + 1) mod M；队满：end2 == (end1 + 1) mod (M - 1)"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「队空：end1 == end2；队满：end1 == (end2 + 1) mod M」。",
+    "source": {
+      "basis": "2014 年卷 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2014/#3",
+      "references": [
+        {
+          "ref": "year-2014/3",
+          "label": "2014 年卷 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2014/#3"
+        }
+      ]
+    },
+    "number": 40
+  },
+  {
+    "id": "ds-sim-2-2",
+    "conceptId": "ds-queue",
+    "group": "模拟题",
+    "stem": "循环队列用数组 A[0...m-1] 存放其元素值，头尾指针分别为 front 和 rear，front 指向队头元素，rear 指向队尾元素的下一个元素，其移动按数组下标增大的方向进行（rear != m-1 时），则当前队列中的元素数目为 ____。",
+    "type": "single",
+    "options": {
+      "A": "(rear - front + m) % m",
+      "B": "(rear - front + 1) % m",
+      "C": "rear - front - 1",
+      "D": "rear - front"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「(rear - front + m) % m」。",
+    "source": {
+      "basis": "模拟卷 2 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/2/#2",
+      "references": [
+        {
+          "ref": "sim-2/2",
+          "label": "模拟卷 2 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/2/#2"
+        }
+      ]
+    },
+    "number": 41
+  },
+  {
+    "id": "ds-topic-queue-1",
+    "conceptId": "ds-queue",
+    "group": "经典练习",
+    "stem": "以下是一个函数的伪代码，该函数以队列（Queue）作为参数，并使用栈 S 进行处理。\n上述函数总体上执行什么操作？",
+    "problemCode": "void fun(Queue* Q) {\n    Stack S; // 假设创建一个空栈 S\n    // 当 Q 不为空时循环\n    while (!isEmpty(Q)) {\n        // 从 Q 中出队一个元素并将其压入栈 S\n        push(&S, deQueue(Q));\n    }\n    // 当栈 S 不为空时循环\n    while (!isEmpty(&S)) {\n        // 弹出栈 S 的一个元素并将其重新入队到 Q\n        enQueue(Q, pop(&S));\n    }\n}",
+    "type": "single",
+    "options": {
+      "A": "从队列 Q 中移除最后一个元素",
+      "B": "保持调用前队列 Q 的状态不变",
+      "C": "使队列 Q 变为空",
+      "D": "反转队列 Q"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「反转队列 Q」。",
+    "source": {
+      "basis": "经典练习 · 队列 · 第 1 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#1",
+      "references": [
+        {
+          "ref": "topic-queue/1",
+          "label": "经典练习 · 队列 · 第 1 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#1"
+        }
+      ]
+    },
+    "number": 42
+  },
+  {
+    "id": "ds-topic-queue-3",
+    "conceptId": "ds-queue",
+    "group": "经典练习",
+    "stem": "以下哪种数据结构可以高效实现优先队列？ 假设插入操作、查看当前最高优先级元素的 peek 操作以及移除最高优先级元素的提取操作的数量大致相同。",
+    "type": "single",
+    "options": {
+      "A": "数组",
+      "B": "链表",
+      "C": "堆数据结构（如二叉堆、斐波那契堆）",
+      "D": "以上都不是"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「堆数据结构（如二叉堆、斐波那契堆）」。",
+    "source": {
+      "basis": "经典练习 · 队列 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#3",
+      "references": [
+        {
+          "ref": "topic-queue/3",
+          "label": "经典练习 · 队列 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#3"
+        }
+      ]
+    },
+    "number": 43
+  },
+  {
+    "id": "ds-topic-queue-4",
+    "conceptId": "ds-queue",
+    "group": "经典练习",
+    "stem": "使用两个栈 S1 和 S2 实现队列 Q 的代码如下：\n对空队列 Q 执行 n 次插入操作和 m（m ≤ n）次删除操作，且操作顺序任意。设整个过程中执行的压入操作次数为 x，弹出操作次数为 y。以下哪项对所有 m 和 n 都成立？",
+    "problemCode": "Function Insert(Q, x):\n    Push x onto stack S1\n\nFunction Delete(Q):\n    If stack S2 is empty:\n        If stack S1 is also empty:\n            Print \"Q is empty\"\n            Return\n        Else:\n            While stack S1 is not empty:\n                Pop element from stack S1 and store it in x\n                Push x onto stack S2\n    Pop element from stack S2 and store it in x\n    Return x  // Or process the popped element (if needed)",
+    "type": "single",
+    "options": {
+      "A": "n + m ≤ x < 2n 且 2m ≤ y ≤ n + m",
+      "B": "n + m ≤ x < 2n 且 2m ≤ y ≤ 2n",
+      "C": "2m ≤ x < 2n 且 2m ≤ y ≤ n + m",
+      "D": "2m ≤ x < 2n 且 2m ≤ y ≤ 2n"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「n + m ≤ x < 2n 且 2m ≤ y ≤ n + m」。",
+    "source": {
+      "basis": "经典练习 · 队列 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#4",
+      "references": [
+        {
+          "ref": "topic-queue/4",
+          "label": "经典练习 · 队列 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#4"
+        }
+      ]
+    },
+    "number": 44
+  },
+  {
+    "id": "ds-topic-queue-5",
+    "conceptId": "ds-queue",
+    "group": "经典练习",
+    "stem": "考虑以下操作以及队列的入队（Enqueue）和出队（Dequeue）操作，其中 k 是一个全局参数：\n在一个初始为空的队列上执行 n 次 MultiDequeue ____ 操作的最坏时间复杂度是多少？",
+    "problemCode": "MultiDequeue(Q){\n   m = k\n   while (Q is not empty and m > 0) {\n      Dequeue(Q)\n      m = m - 1\n   }\n}",
+    "type": "single",
+    "options": {
+      "A": "Θ(n)",
+      "B": "Θ(n+k)",
+      "C": "Θ(nk)",
+      "D": "Θ(n²)"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「Θ(n)」。",
+    "source": {
+      "basis": "经典练习 · 队列 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#5",
+      "references": [
+        {
+          "ref": "topic-queue/5",
+          "label": "经典练习 · 队列 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#5"
+        }
+      ]
+    },
+    "number": 45
+  },
+  {
+    "id": "ds-topic-queue-6",
+    "conceptId": "ds-queue",
+    "group": "经典练习",
+    "stem": "考虑以下伪代码。假设 IntQueue 是整型队列，函数 fun 的作用是什么？",
+    "problemCode": "fun(int n)\n{\n    IntQueue q = new IntQueue();\n    q.enqueue(0);\n    q.enqueue(1);\n    for (int i = 0; i < n; i++)\n    {\n        int a = q.dequeue();\n        int b = q.dequeue();\n        q.enqueue(b);\n        q.enqueue(a + b);\n        print(a);\n    }\n}",
+    "type": "single",
+    "options": {
+      "A": "打印从 0 到 n-1 的数字",
+      "B": "打印从 n-1 到 0 的数字",
+      "C": "打印前 n 个斐波那契数",
+      "D": "反向打印前 n 个斐波那契数"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「打印前 n 个斐波那契数」。",
+    "source": {
+      "basis": "经典练习 · 队列 · 第 6 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#6",
+      "references": [
+        {
+          "ref": "topic-queue/6",
+          "label": "经典练习 · 队列 · 第 6 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#6"
+        }
+      ]
+    },
+    "number": 46
+  },
+  {
+    "id": "ds-topic-queue-10",
+    "conceptId": "ds-queue",
+    "group": "经典练习",
+    "stem": "设 Q 是一个包含十六个数字的队列，S 是一个空栈。Head(Q) 返回队列 Q 的头部元素但不将其从 Q 中移除。类似地，Top(S) 返回栈 S 的顶部元素但不将其从 S 中移除。考虑以下算法。该算法中 while 循环的最大可能迭代次数是 ____。",
+    "type": "single",
+    "options": {
+      "A": "16",
+      "B": "32",
+      "C": "256",
+      "D": "64"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「256」。",
+    "source": {
+      "basis": "经典练习 · 队列 · 第 10 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#10",
+      "references": [
+        {
+          "ref": "topic-queue/10",
+          "label": "经典练习 · 队列 · 第 10 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#10"
+        }
+      ]
+    },
+    "number": 47
+  },
+  {
+    "id": "ds-topic-queue-11",
+    "conceptId": "ds-queue",
+    "group": "经典练习",
+    "stem": "假设你被给定一个整数队列的实现。考虑以下函数：\n上述函数 f 执行了什么操作？",
+    "problemCode": "void f(queue Q) {\n    int i;\n    if (!isEmpty(Q)) {\n        i = delete(Q);\n        f(Q);\n        insert(Q, i);\n    }\n}",
+    "type": "single",
+    "options": {
+      "A": "不改变队列 Q 的内容",
+      "B": "将队列 Q 中的元素顺序反转",
+      "C": "删除队列 Q 的前端元素并将其插入到队尾，保持其他元素顺序不变",
+      "D": "清空队列 Q"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「将队列 Q 中的元素顺序反转」。",
+    "source": {
+      "basis": "经典练习 · 队列 · 第 11 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#11",
+      "references": [
+        {
+          "ref": "topic-queue/11",
+          "label": "经典练习 · 队列 · 第 11 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#11"
+        }
+      ]
+    },
+    "number": 48
+  },
+  {
+    "id": "ds-topic-queue-14",
+    "conceptId": "ds-queue",
+    "group": "经典练习",
+    "stem": "一个队列使用非循环单链表实现。该队列具有头指针和尾指针（如图所示）。设队列中节点数量为 n 。若将“入队”操作定义为在头部插入新节点，“出队”操作定义为从尾部删除节点，则此数据结构中最高效实现的“入队”和“出队”操作的时间复杂度分别为？",
+    "figure": {
+      "asset": "assets/data-structures/ds-topic-queue-14.svg",
+      "alt": "题设配图。按题干所列顺序读取结点、边、权值或选项标号。"
+    },
+    "type": "single",
+    "options": {
+      "A": "Θ(1), Θ(1)",
+      "B": "Θ(1), Θ(n)",
+      "C": "Θ(n), Θ(1)",
+      "D": "Θ(n), Θ(n)"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「Θ(1), Θ(n)」。",
+    "source": {
+      "basis": "经典练习 · 队列 · 第 14 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#14",
+      "references": [
+        {
+          "ref": "topic-queue/14",
+          "label": "经典练习 · 队列 · 第 14 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#14"
+        }
+      ]
+    },
+    "number": 49
+  },
+  {
+    "id": "ds-topic-queue-16",
+    "conceptId": "ds-queue",
+    "group": "经典练习",
+    "stem": "考虑以下陈述：\ni. 先进先出（FIFO）类型的计算通过 栈（STACKS）高效支持。 ii. 使用链表实现 列表（LISTS）比使用数组实现列表在几乎所有基本操作中更高效。 iii. 使用 环形数组 实现队列（QUEUES）比使用带有两个索引的线性数组实现队列更高效。 iv. 后进先出（LIFO）类型的计算通过 队列（QUEUES）高效支持。\n哪项是正确的？",
+    "type": "single",
+    "options": {
+      "A": "(ii) 是正确的",
+      "B": "(i) 和 (ii) 是正确的",
+      "C": "(iii) 是正确的",
+      "D": "(ii) 和 (iv) 是正确的"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「(iii) 是正确的」。",
+    "source": {
+      "basis": "经典练习 · 队列 · 第 16 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#16",
+      "references": [
+        {
+          "ref": "topic-queue/16",
+          "label": "经典练习 · 队列 · 第 16 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#16"
+        }
+      ]
+    },
+    "number": 50
+  },
+  {
+    "id": "ds-topic-queue-18",
+    "conceptId": "ds-queue",
+    "group": "经典练习",
+    "stem": "假设一个容量为 (n-1) 的循环队列使用大小为 n 的数组实现。插入和删除操作分别通过 REAR 和 FRONT 作为数组索引变量完成。初始时，REAR = FRONT = 0。检测队列满和队列空的条件是 ____：",
+    "type": "single",
+    "options": {
+      "A": "满：(REAR+1) mod n == FRONT，空：REAR == FRONT",
+      "B": "满：(REAR+1) mod n == FRONT，空：(FRONT+1) mod n == REAR",
+      "C": "满：REAR == FRONT，空：(REAR+1) mod n == FRONT",
+      "D": "满：(FRONT+1) mod n == REAR，空：REAR == FRONT"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「满：(REAR+1) mod n == FRONT，空：REAR == FRONT」。",
+    "source": {
+      "basis": "经典练习 · 队列 · 第 18 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#18",
+      "references": [
+        {
+          "ref": "topic-queue/18",
+          "label": "经典练习 · 队列 · 第 18 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#18"
+        }
+      ]
+    },
+    "number": 51
+  },
+  {
+    "id": "ds-topic-queue-19",
+    "conceptId": "ds-queue",
+    "group": "经典练习",
+    "stem": "在实现复杂系统的事件驱动模拟（如计算机网络模拟或交通模拟）时，通常使用哪种数据结构？",
+    "type": "single",
+    "options": {
+      "A": "栈",
+      "B": "树",
+      "C": "数组",
+      "D": "队列"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「队列」。",
+    "source": {
+      "basis": "经典练习 · 队列 · 第 19 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#19",
+      "references": [
+        {
+          "ref": "topic-queue/19",
+          "label": "经典练习 · 队列 · 第 19 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#19"
+        }
+      ]
+    },
+    "number": 52
+  },
+  {
+    "id": "ds-topic-queue-21",
+    "conceptId": "ds-queue",
+    "group": "经典练习",
+    "stem": "考虑以下程序，确定该函数的作用。 ____",
+    "problemCode": "#include<stdio.h>\n#include<stdlib.h>\nstruct Node {\n    int data;\n    struct Node* left;\n    struct Node* right;\n};\nstruct Node* newNode(int item) {\n    struct Node* node = (struct Node*)malloc(sizeof(struct Node));\n    node->data = item;\n    node->left = node->right = NULL;\n    return node;\n}\nvoid function(struct Node* root) {\n    if (root == NULL)\n        return;\n    struct Node** q = (struct Node**)malloc(100 * sizeof(struct Node*));\n    int front = 0, rear = 0;\n    q[rear++] = root;\n    while (front < rear) {\n        struct Node* node = q[front++];\n        printf(\"%d \", node->data);\n        if (node->left != NULL)\n            q[rear++] = node->left;\n        if (node->right != NULL)\n            q[rear++] = node->right;\n    }\n    free(q);\n}",
+    "type": "single",
+    "options": {
+      "A": "树的中序遍历",
+      "B": "树的普通遍历",
+      "C": "树的层序遍历",
+      "D": "无"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「树的层序遍历」。",
+    "source": {
+      "basis": "经典练习 · 队列 · 第 21 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#21",
+      "references": [
+        {
+          "ref": "topic-queue/21",
+          "label": "经典练习 · 队列 · 第 21 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#21"
+        }
+      ]
+    },
+    "number": 53
+  },
+  {
+    "id": "ds-year-2009-1",
+    "conceptId": "ds-queue",
+    "group": "年度题",
+    "stem": "为解决计算机与打印机之间速度不匹配的问题，通常设置一个打印数据缓冲区，主机将要输出的数据依次写入该缓冲区，而打印机则依次从该缓冲区中取出数据。该缓冲区的逻辑结构应该是 ____。",
+    "type": "single",
+    "options": {
+      "A": "栈",
+      "B": "队列",
+      "C": "树",
+      "D": "图"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「队列」。",
+    "source": {
+      "basis": "2009 年卷 · 第 1 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2009/#1",
+      "references": [
+        {
+          "ref": "year-2009/1",
+          "label": "2009 年卷 · 第 1 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2009/#1"
+        }
+      ]
+    },
+    "number": 54
+  },
+  {
+    "id": "ds-year-2010-2",
+    "conceptId": "ds-queue",
+    "group": "年度题",
+    "stem": "某队列允许在其两端进行入队操作，但仅允许在一端进行出队操作，若元素 a, b, c, d, e 依次入此队列后再进行出队操作，则不可能得到的出队序列是 ____。",
+    "type": "single",
+    "options": {
+      "A": "b, a, c, d, e",
+      "B": "d, b, a, c, e",
+      "C": "d, b, c, a, e",
+      "D": "e, c, b, a, d"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「d, b, c, a, e」。",
+    "source": {
+      "basis": "2010 年卷 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2010/#2",
+      "references": [
+        {
+          "ref": "year-2010/2",
+          "label": "2010 年卷 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2010/#2"
+        }
+      ]
+    },
+    "number": 55
+  },
+  {
+    "id": "ds-year-2016-3",
+    "conceptId": "ds-queue",
+    "group": "年度题",
+    "stem": "设有题图中的的火车车轨，入口到出口之间有 n 条轨道，列车的行进方向均为从左至右，列车可驶入任意一条轨道。现有编号为 1-9 的 9 列列车，驶入的次序依次是 8, 4, 2, 5, 3, 9, 1, 6, 7。若期望驶出的次序依次为 1~9，则 n 至少是 ____。",
+    "figure": {
+      "asset": "assets/data-structures/ds-year-2016-3.svg",
+      "alt": "题设配图。按题干所列顺序读取结点、边、权值或选项标号。"
+    },
+    "type": "single",
+    "options": {
+      "A": "2",
+      "B": "3",
+      "C": "4",
+      "D": "5"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「4」。",
+    "source": {
+      "basis": "2016 年卷 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2016/#3",
+      "references": [
+        {
+          "ref": "year-2016/3",
+          "label": "2016 年卷 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2016/#3"
+        }
+      ]
+    },
+    "number": 56
+  },
+  {
+    "id": "ds-year-2021-2",
+    "conceptId": "ds-queue",
+    "group": "年度题",
+    "stem": "给定初始为空的队列 Q 的一端仅能进行入队操作，另外一端既能进行入队操作又能进行出队操作。若 Q 的入队序列是 1, 2, 3, 4, 5 , 则不能得到的出队序列是 ____。",
+    "type": "single",
+    "options": {
+      "A": "5,4,3,1,2",
+      "B": "5,3,1,2,4",
+      "C": "4,2,1,3,5",
+      "D": "4,1,3,2,5"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「4,1,3,2,5」。",
+    "source": {
+      "basis": "2021 年卷 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2021/#2",
+      "references": [
+        {
+          "ref": "year-2021/2",
+          "label": "2021 年卷 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2021/#2"
+        }
+      ]
+    },
+    "number": 57
+  },
+  {
+    "id": "ds-sim-4-1",
+    "conceptId": "ds-queue",
+    "group": "模拟题",
+    "stem": "若循环队列以数组 Q[0..m-1] 为其存储结构，变量 rear 表示循环队列中的队尾元素的实际位置，其移动按 rear=(rear+1) MOD m 进行，变量 length 表示当前循环队列中的元素个数，则循环队列的队首元素的实际位置是 ____。",
+    "type": "single",
+    "options": {
+      "A": "rear-length",
+      "B": "(rear-length+m) MOD m",
+      "C": "(1+rear-m-length) MOD m",
+      "D": "(rear-length-1) MOD m"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「(1+rear-m-length) MOD m」。",
+    "source": {
+      "basis": "模拟卷 4 · 第 1 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/4/#1",
+      "references": [
+        {
+          "ref": "sim-4/1",
+          "label": "模拟卷 4 · 第 1 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/4/#1"
+        }
+      ]
+    },
+    "number": 58
+  },
+  {
+    "id": "ds-sim-5-2",
+    "conceptId": "ds-queue",
+    "group": "模拟题",
+    "stem": "若以 1234 作为双端队列的输入序列，则既不能由输入受限的双端队列得到，也不能由输出受限的双端队列得到的输出序列是 ____。",
+    "type": "single",
+    "options": {
+      "A": "1234",
+      "B": "4132",
+      "C": "4231",
+      "D": "4213"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「4231」。",
+    "source": {
+      "basis": "模拟卷 5 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/5/#2",
+      "references": [
+        {
+          "ref": "sim-5/2",
+          "label": "模拟卷 5 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/5/#2"
+        }
+      ]
+    },
+    "number": 59
+  },
+  {
+    "id": "ds-sim-6-3",
+    "conceptId": "ds-queue",
+    "group": "模拟题",
+    "stem": "若用一个大小为 6 的数组来实现循环队列，且当前 rear 和 front 的值分别为 0 和 3，其移动按数组下标增大的方向进行（当下标不等于 m-1 时）。当从队列中删除一个元素，再加入两个元素后，rear 和 front 的值分别为 ____。",
+    "type": "single",
+    "options": {
+      "A": "1 和 5",
+      "B": "2 和 4",
+      "C": "4 和 2",
+      "D": "5 和 1"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「2 和 4」。",
+    "source": {
+      "basis": "模拟卷 6 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/6/#3",
+      "references": [
+        {
+          "ref": "sim-6/3",
+          "label": "模拟卷 6 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/6/#3"
+        }
+      ]
+    },
+    "number": 60
+  },
+  {
+    "id": "ds-sim-8-2",
+    "conceptId": "ds-queue",
+    "group": "模拟题",
+    "stem": "用链表方式存储的队列（有头尾指针非循环），在进行删除运算时 ____。",
+    "type": "single",
+    "options": {
+      "A": "仅修改头指针",
+      "B": "仅修改尾指针",
+      "C": "头、尾指针都要修改",
+      "D": "头、尾指针可能都要修改"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "按先入先出逐项记录队首和队尾。如果是数组循环队列，先按题意确定两个指针的含义，再做取模、判空或判满。\n这道题对应「头、尾指针可能都要修改」。",
+    "source": {
+      "basis": "模拟卷 8 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/8/#2",
+      "references": [
+        {
+          "ref": "sim-8/2",
+          "label": "模拟卷 8 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/8/#2"
+        }
+      ]
+    },
+    "number": 61
+  },
+  {
+    "id": "ds-topic-queue-17",
+    "conceptId": "ds-queue",
+    "group": "经典练习",
+    "stem": "讨论单链队列非空时入队会修改什么。仅支持队首出队、队尾入队的 FIFO 队列，能否独立实现精确的 LRU？解释原因。",
+    "type": "case",
+    "explanationSupplement": "对于严格 FIFO 队列，已有页再次访问时不能把它从队列中部直接调到尾部，无法独立维护 LRU 的重用次序。加上结点索引和支持任意位置移除的链表后才可以高效完成。",
+    "source": {
+      "basis": "经典练习 · 队列 · 第 17 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#17",
+      "references": [
+        {
+          "ref": "topic-queue/17",
+          "label": "经典练习 · 队列 · 第 17 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/queue/#17"
+        }
+      ]
+    },
+    "number": 62
+  },
+  {
+    "id": "ds-year-2019-42",
+    "conceptId": "ds-queue",
+    "group": "年度题",
+    "stem": "请设计一个队列，要求满足：\n① 初始时队列为空；\n② 入队时，允许增加队列占用空间；\n③ 出队后，出队元素所占用的空间可重复使用，即整个队列所占用的空间只增不减；\n④ 入队操作和出队操作的时间复杂度始终保持为 O(1) 。",
+    "type": "case",
+    "explanationSupplement": "使用链成一圈的槽位，front 指队首，rear 指下一处可写位置。取走后只推进 front，不释放槽。入队将占尽空槽时，在 rear 邻近链接一个新结点，然后执行写入和推进。初始保留一个空槽，使 front=rear 表示空。修改指针的次数固定，两种操作 O(1)。",
+    "prompts": [
+      "该队列是应选择链式存储结构，还是应选择顺序存储结构？",
+      "画出队列的初始状态，并给出判断队空和队满的条件。",
+      "画出第一个元素入队后的队列状态。",
+      "给出入队操作和出队操作的基本过程。"
+    ],
+    "source": {
+      "basis": "2019 年卷 · 第 42 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2019/#42",
+      "references": [
+        {
+          "ref": "year-2019/42",
+          "label": "2019 年卷 · 第 42 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2019/#42"
+        }
+      ]
+    },
+    "number": 63
+  },
+  {
+    "id": "ds-entry-expressions",
+    "conceptId": "ds-expressions",
+    "group": "随堂练习",
+    "type": "single",
+    "stem": "计算后缀式 9 2 3 + −。读到最后一个减号时，先弹出的值和最终结果分别是什么？",
+    "options": {
+      "A": "9 和 4",
+      "B": "5 和 −4",
+      "C": "5 和 4",
+      "D": "3 和 6"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "加号把 2、3 合成 5。此时从底到顶是 9、5。先取到的 5 作右操作数，再取 9 作左操作数，结果为 9−5=4。",
+    "number": 64
+  },
+  {
+    "id": "ds-classic-valid-parentheses",
+    "conceptId": "ds-expressions",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "有效的括号",
+    "difficulty": "简单",
+    "stem": "字符串只由圆、方、花括号组成。检查 \"[{()}]\" 和 \"([)]\" 的括号能否正确嵌套和闭合。",
+    "prompts": [
+      "为第二个字符串找出第一次无法配对的位置。",
+      "说出一开始遇到右括号、读完仍有左括号时的结果。"
+    ],
+    "explanationSupplement": "每次读到左括号就记下它所期待的右括号。读到右括号，只能让最后打开的区间先关闭，因此检查栈顶。栈空却来右括号、类型冲突、最终仍有待配对项，三种情况均无效。空串符合配对规则。\n时间 O(n)，最坏额外空间 O(n)。",
+    "source": {
+      "basis": "LeetCode 20 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/valid-parentheses/"
+    },
+    "number": 65
+  },
+  {
+    "id": "ds-topic-binary-tree-2",
+    "conceptId": "ds-expressions",
+    "group": "经典练习",
+    "stem": "如果运算符的元数是固定的，那么以下哪种表示法可以用于无需括号解析表达式？ a) 中缀表示法（表达式树的中序遍历） b) 后缀表示法（表达式树的后序遍历） c) 前缀表示法（表达式树的先序遍历）",
+    "type": "single",
+    "options": {
+      "A": "b 和 c",
+      "B": "仅 b",
+      "C": "a、b 和 c",
+      "D": "以上都不是"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "将符号分成操作数、运算符与括号。后缀求值先弹右数再弹左数；中缀转换还需检查优先级和结合方向。\n这道题对应「b 和 c」。",
+    "source": {
+      "basis": "经典练习 · 二叉树 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#2",
+      "references": [
+        {
+          "ref": "topic-binary_tree/2",
+          "label": "经典练习 · 二叉树 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/binary_tree/#2"
+        }
+      ]
+    },
+    "number": 66
+  },
+  {
+    "id": "ds-year-2012-2",
+    "conceptId": "ds-expressions",
+    "group": "年度题",
+    "stem": "给定操作符包括 +、−、∗、/、( 和 )。将中缀表达式 a+b−a∗((c+d)/e−f)+g 转换为等价的后缀表达式 ab+acd+e/f−∗−g+ 时，用栈来存放暂时还不能确定运算次序的操作符，若栈初始为空，则转换过程中同时保存在栈中的操作符的最大数目为 ____。",
+    "type": "single",
+    "options": {
+      "A": "5",
+      "B": "7",
+      "C": "8",
+      "D": "11"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "将符号分成操作数、运算符与括号。后缀求值先弹右数再弹左数；中缀转换还需检查优先级和结合方向。\n这道题对应「5」。",
+    "source": {
+      "basis": "2012 年卷 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2012/#2",
+      "references": [
+        {
+          "ref": "year-2012/2",
+          "label": "2012 年卷 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2012/#2"
+        }
+      ]
+    },
+    "number": 67
+  },
+  {
+    "id": "ds-year-2014-2",
+    "conceptId": "ds-expressions",
+    "group": "年度题",
+    "stem": "假设栈初始为空，将中缀表达式 a/b+(c*d-e*f)/g 转换为等价的后缀表达式的过程中，当扫描到 f 时，栈中的元素依次是 ____。",
+    "type": "single",
+    "options": {
+      "A": "+(*-",
+      "B": "+(-*",
+      "C": "/+(*−*",
+      "D": "/+-*"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "将符号分成操作数、运算符与括号。后缀求值先弹右数再弹左数；中缀转换还需检查优先级和结合方向。\n这道题对应「+(-*」。",
+    "source": {
+      "basis": "2014 年卷 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2014/#2",
+      "references": [
+        {
+          "ref": "year-2014/2",
+          "label": "2014 年卷 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2014/#2"
+        }
+      ]
+    },
+    "number": 68
+  },
+  {
+    "id": "ds-year-2018-1",
+    "conceptId": "ds-expressions",
+    "group": "年度题",
+    "stem": "若栈 S1 中保存整数，栈 S2 中保存运算符，函数 F ____ 依次执行下述各步操作：\n从 S1 中依次弹出两个操作数 a 和 b; 从 S2 中弹出一个运算符 op; 执行相应的运算 b op a; 将运算结果压入 S1 。\n假设 S1 中的操作数依次是 5,8,3,2（2 在栈顶），S2 中的运算符依次是 ×,−,+ （ + 在栈顶）。调用 3 次 F ____ 后，S1 栈顶保存的值是 ____。",
+    "type": "single",
+    "options": {
+      "A": "-15",
+      "B": "15",
+      "C": "-20",
+      "D": "20"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "将符号分成操作数、运算符与括号。后缀求值先弹右数再弹左数；中缀转换还需检查优先级和结合方向。\n这道题对应「15」。",
+    "source": {
+      "basis": "2018 年卷 · 第 1 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2018/#1",
+      "references": [
+        {
+          "ref": "year-2018/1",
+          "label": "2018 年卷 · 第 1 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2018/#1"
+        }
+      ]
+    },
+    "number": 69
+  },
+  {
+    "id": "ds-year-2024-2",
+    "conceptId": "ds-expressions",
+    "group": "年度题",
+    "stem": "表达式 x+y*(z-u)/v 的等价后缀是 ____",
+    "type": "single",
+    "options": {
+      "A": "xyzu-*v/+",
+      "B": "xyzu-v/*+",
+      "C": "+x/*y-zuv",
+      "D": "+x*y/-zuv"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "将符号分成操作数、运算符与括号。后缀求值先弹右数再弹左数；中缀转换还需检查优先级和结合方向。\n这道题对应「xyzu-*v/+」。",
+    "source": {
+      "basis": "2024 年卷 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2024/#2",
+      "references": [
+        {
+          "ref": "year-2024/2",
+          "label": "2024 年卷 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2024/#2"
+        }
+      ]
+    },
+    "number": 70
+  },
+  {
+    "id": "ds-sim-1-2",
+    "conceptId": "ds-expressions",
+    "group": "模拟题",
+    "stem": "利用栈求表达式的值时，设立运算数栈 OPEN。假设 OPEN 只有两个存储单元，则在下列表达式中，不会发生溢出的是哪项？",
+    "type": "single",
+    "options": {
+      "A": "A-B*(C-D)",
+      "B": "(A-B)*C-D",
+      "C": "(A-B*C)-D",
+      "D": "(A-B)*(C-D)"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "将符号分成操作数、运算符与括号。后缀求值先弹右数再弹左数；中缀转换还需检查优先级和结合方向。\n这道题对应「(A-B)*C-D」。",
+    "source": {
+      "basis": "模拟卷 1 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/1/#2",
+      "references": [
+        {
+          "ref": "sim-1/2",
+          "label": "模拟卷 1 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/1/#2"
+        }
+      ]
+    },
+    "number": 71
+  },
+  {
+    "id": "ds-sim-3-3",
+    "conceptId": "ds-expressions",
+    "group": "模拟题",
+    "stem": "将中缀表达式转换为等价的后缀表达式的过程中要利用堆栈保存运算符。对于中缀表达式 A−(B+C)×E ，当扫描到操作数 E 时，堆栈中保存的运算符依次是 ____。",
+    "type": "single",
+    "options": {
+      "A": "-×",
+      "B": "-(×",
+      "C": "-+",
+      "D": "-(+"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "将符号分成操作数、运算符与括号。后缀求值先弹右数再弹左数；中缀转换还需检查优先级和结合方向。\n这道题对应「-×」。",
+    "source": {
+      "basis": "模拟卷 3 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/3/#3",
+      "references": [
+        {
+          "ref": "sim-3/3",
+          "label": "模拟卷 3 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/3/#3"
+        }
+      ]
+    },
+    "number": 72
+  },
+  {
+    "id": "ds-topic-stack-4",
+    "conceptId": "ds-expressions",
+    "group": "经典练习",
+    "stem": "计算后缀表达式 10 5 + 60 6 / * 8 - 的结果是 ____：",
+    "type": "single",
+    "options": {
+      "A": "284",
+      "B": "213",
+      "C": "142",
+      "D": "71"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "将符号分成操作数、运算符与括号。后缀求值先弹右数再弹左数；中缀转换还需检查优先级和结合方向。\n这道题对应「142」。",
+    "source": {
+      "basis": "经典练习 · 栈 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#4",
+      "references": [
+        {
+          "ref": "topic-stack/4",
+          "label": "经典练习 · 栈 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#4"
+        }
+      ]
+    },
+    "number": 73
+  },
+  {
+    "id": "ds-topic-stack-18",
+    "conceptId": "ds-expressions",
+    "group": "经典练习",
+    "stem": "使用逆波兰表示法在栈机器上计算表达式 (A * B) + (C * D / E) 需要多少次 PUSH 和 POP 操作？",
+    "type": "single",
+    "options": {
+      "A": "4 次 PUSH 和 3 次 POP 指令",
+      "B": "5 次 PUSH 和 4 次 POP 指令",
+      "C": "6 次 PUSH 和 2 次 POP 指令",
+      "D": "5 次 PUSH 和 3 次 POP 指令"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "将符号分成操作数、运算符与括号。后缀求值先弹右数再弹左数；中缀转换还需检查优先级和结合方向。\n这道题对应「5 次 PUSH 和 4 次 POP 指令」。",
+    "source": {
+      "basis": "经典练习 · 栈 · 第 18 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#18",
+      "references": [
+        {
+          "ref": "topic-stack/18",
+          "label": "经典练习 · 栈 · 第 18 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/stack/#18"
+        }
+      ]
+    },
+    "number": 74
+  },
+  {
+    "id": "ds-year-2017-41",
+    "conceptId": "ds-expressions",
+    "group": "年度题",
+    "stem": "请设计一个算法，将给定的表达式树（二叉树）转换为等价的中缀表达式（通过括号反映操作符的计算次序）并输出。例如，当下列两棵表达式树作为算法输入时：\n输出的中缀表达式分别为 (a+b)*(c*(−d)) 和 (a*b)+(−(c−d)) 。\n二叉树结点的定义如下：",
+    "figure": {
+      "asset": "assets/data-structures/ds-year-2017-41.svg",
+      "alt": "题设配图。按题干所列顺序读取结点、边、权值或选项标号。"
+    },
+    "problemCode": "typedef struct node{\n    char data[10];   // 存储操作数或操作符\n    struct node *left, *right;\n} BTree;",
+    "type": "case",
+    "explanationSupplement": "递归打印中缀：叶直接写操作数，内部结点按左侧、运算符、右侧输出。为除根外的内部结点加括号可保留原树的分组；根不必再加一对。空子树直接返回。时间 O(n)，递归空间 O(h)。注意负号等一元结点应遵循题设存储约定。",
+    "prompts": [
+      "说明算法思路和关键状态。",
+      "根据设计思想，使用 C 或 C++ 语言描述算法，为关键步骤添加注释。"
+    ],
+    "source": {
+      "basis": "2017 年卷 · 第 41 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2017/#41",
+      "references": [
+        {
+          "ref": "year-2017/41",
+          "label": "2017 年卷 · 第 41 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2017/#41"
+        }
+      ]
+    },
+    "number": 75
+  },
+  {
+    "id": "ds-entry-stack-orders",
+    "conceptId": "ds-stack-orders",
+    "group": "随堂练习",
+    "type": "single",
+    "stem": "固定入栈顺序 1,2,3。想得到弹出次序 3,1,2，在哪一步被阻塞？",
+    "options": {
+      "A": "压入 1",
+      "B": "弹出 3",
+      "C": "想弹出 1",
+      "D": "想弹出 2"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "为了弹出 3，需要先把 1 和 2 压入栈。弹 3 后栈顶是 2，此时无法取下面的 1。",
+    "number": 76
+  },
+  {
+    "id": "ds-year-2009-2",
+    "conceptId": "ds-stack-orders",
+    "group": "年度题",
+    "stem": "设栈 S 和队列 Q 的初始状态均为空，元素 a, b, c, d, e, f, g 依次进入栈 S 。若每个元素出栈后立即进入队列 Q，且 7 个元素出队的顺序是 b, d, c, f, e, a, g，则栈 S 的容量至少是 ____。",
+    "type": "single",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "按给定入栈顺序压入，当前期望值必须到达栈顶才允许取。若遇到被另一个待弹值压住的较早元素，就能排除对应序列。\n这道题对应「3」。",
+    "source": {
+      "basis": "2009 年卷 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2009/#2",
+      "references": [
+        {
+          "ref": "year-2009/2",
+          "label": "2009 年卷 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2009/#2"
+        }
+      ]
+    },
+    "number": 77
+  },
+  {
+    "id": "ds-year-2022-2",
+    "conceptId": "ds-stack-orders",
+    "group": "年度题",
+    "stem": "给定有限符号集 S, in 和 out 均为 S 中所有元素的任意排列。对于初始为空的栈 ST, 这些说法里，正确的是哪项？",
+    "type": "single",
+    "options": {
+      "A": "若 in 是 ST 的入栈序列，则不能判断 out 是否为其可能的出栈序列",
+      "B": "若 out 是 ST 的出栈序列，则不能判断 in 是否为其可能的入栈序列",
+      "C": "若 in 是 ST 的入栈序列，out 是对应 in 的出栈序列，则 in 与 out 一定不同",
+      "D": "若 in 是 ST 的入栈序列，out 是对应 in 的出栈序列，则 in 与 out 可能互为倒序"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "按给定入栈顺序压入，当前期望值必须到达栈顶才允许取。若遇到被另一个待弹值压住的较早元素，就能排除对应序列。\n这道题对应「若 in 是 ST 的入栈序列，out 是对应 in 的出栈序列，则 in 与 out 可能互为倒序」。",
+    "source": {
+      "basis": "2022 年卷 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2022/#2",
+      "references": [
+        {
+          "ref": "year-2022/2",
+          "label": "2022 年卷 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2022/#2"
+        }
+      ]
+    },
+    "number": 78
+  },
+  {
+    "id": "ds-sim-2-3",
+    "conceptId": "ds-stack-orders",
+    "group": "模拟题",
+    "stem": "将 5 个字母 “ooops” 按此顺序进栈，则有 ____ 种不同的出栈顺序可以仍然得到 “ooops”。",
+    "type": "single",
+    "options": {
+      "A": "1",
+      "B": "3",
+      "C": "5",
+      "D": "6"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "按给定入栈顺序压入，当前期望值必须到达栈顶才允许取。若遇到被另一个待弹值压住的较早元素，就能排除对应序列。\n这道题对应「5」。",
+    "source": {
+      "basis": "模拟卷 2 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/2/#3",
+      "references": [
+        {
+          "ref": "sim-2/3",
+          "label": "模拟卷 2 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/2/#3"
+        }
+      ]
+    },
+    "number": 79
+  },
+  {
+    "id": "ds-year-2010-1",
+    "conceptId": "ds-stack-orders",
+    "group": "年度题",
+    "stem": "若元素 a, b, c, d, e, f 依次进栈，允许进栈、退栈操作交替进行，但不允许连续三次进行退栈操作，则不可能得到的出栈序列是 ____。",
+    "type": "single",
+    "options": {
+      "A": "d, c, e, b, f, a",
+      "B": "c, b, d, a, e, f",
+      "C": "b, c, a, e, f, d",
+      "D": "a, f, e, d, c, b"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "按给定入栈顺序压入，当前期望值必须到达栈顶才允许取。若遇到被另一个待弹值压住的较早元素，就能排除对应序列。\n这道题对应「a, f, e, d, c, b」。",
+    "source": {
+      "basis": "2010 年卷 · 第 1 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2010/#1",
+      "references": [
+        {
+          "ref": "year-2010/1",
+          "label": "2010 年卷 · 第 1 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2010/#1"
+        }
+      ]
+    },
+    "number": 80
+  },
+  {
+    "id": "ds-year-2011-2",
+    "conceptId": "ds-stack-orders",
+    "group": "年度题",
+    "stem": "元素 a，b，c，d，e 依次进入初始为空的栈中，若元素进栈后可停留、可出栈，知道所有元素都出栈，则在所有可能的出现序列中，以元素 d 开头的序列数目为 ____。",
+    "type": "single",
+    "options": {
+      "A": "3",
+      "B": "4",
+      "C": "5",
+      "D": "6"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "按给定入栈顺序压入，当前期望值必须到达栈顶才允许取。若遇到被另一个待弹值压住的较早元素，就能排除对应序列。\n这道题对应「4」。",
+    "source": {
+      "basis": "2011 年卷 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2011/#2",
+      "references": [
+        {
+          "ref": "year-2011/2",
+          "label": "2011 年卷 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2011/#2"
+        }
+      ]
+    },
+    "number": 81
+  },
+  {
+    "id": "ds-year-2013-2",
+    "conceptId": "ds-stack-orders",
+    "group": "年度题",
+    "stem": "一个栈的入栈序列为 1,2,3,⋯,n ，其出栈序列是 p_1,p_2,p_3,⋯,p_n ，若 p_2=3 ，则 p_3 可能取值的数目为 ____。",
+    "type": "single",
+    "options": {
+      "A": "n−3",
+      "B": "n−2",
+      "C": "n−1",
+      "D": "无法确定"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "按给定入栈顺序压入，当前期望值必须到达栈顶才允许取。若遇到被另一个待弹值压住的较早元素，就能排除对应序列。\n这道题对应「n−1」。",
+    "source": {
+      "basis": "2013 年卷 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2013/#2",
+      "references": [
+        {
+          "ref": "year-2013/2",
+          "label": "2013 年卷 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2013/#2"
+        }
+      ]
+    },
+    "number": 82
+  },
+  {
+    "id": "ds-year-2015-2",
+    "conceptId": "ds-stack-orders",
+    "group": "年度题",
+    "stem": "先序序列为 a,b,c,d 的不同二叉树的数目为 ____。",
+    "type": "single",
+    "options": {
+      "A": "13",
+      "B": "14",
+      "C": "15",
+      "D": "16"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "按给定入栈顺序压入，当前期望值必须到达栈顶才允许取。若遇到被另一个待弹值压住的较早元素，就能排除对应序列。\n这道题对应「14」。",
+    "source": {
+      "basis": "2015 年卷 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2015/#2",
+      "references": [
+        {
+          "ref": "year-2015/2",
+          "label": "2015 年卷 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2015/#2"
+        }
+      ]
+    },
+    "number": 83
+  },
+  {
+    "id": "ds-year-2018-2",
+    "conceptId": "ds-stack-orders",
+    "group": "年度题",
+    "stem": "现有队列 Q 与栈 S，初始时 Q 中的元素依次是 1,2,3,4,5,6（1 在队头），S 为空。若仅允许下列 3 种操作：\n① 出队并输出出队元素\n② 出队并将出队元素入栈\n③ 出栈并输出出栈元素\n则不可能得到的输出序列是 ____。",
+    "type": "single",
+    "options": {
+      "A": "1，2，5，6，4，3",
+      "B": "2，3，4，5，6，1",
+      "C": "3，4，5，6，1，2",
+      "D": "6，5，4，3，2，1"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "按给定入栈顺序压入，当前期望值必须到达栈顶才允许取。若遇到被另一个待弹值压住的较早元素，就能排除对应序列。\n这道题对应「3，4，5，6，1，2」。",
+    "source": {
+      "basis": "2018 年卷 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2018/#2",
+      "references": [
+        {
+          "ref": "year-2018/2",
+          "label": "2018 年卷 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2018/#2"
+        }
+      ]
+    },
+    "number": 84
+  },
+  {
+    "id": "ds-year-2020-2",
+    "conceptId": "ds-stack-orders",
+    "group": "年度题",
+    "stem": "对空栈 S 进行 Push 和 Pop 操作入栈序列 a,b,c,d,e 经过 Push,Push,Pop,Push,Pop,Push,Push,Pop 操作后得到的出栈序列是 ____。",
+    "type": "single",
+    "options": {
+      "A": "b,a,c",
+      "B": "b,a,e",
+      "C": "b,c,a",
+      "D": "b,c,e"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "按给定入栈顺序压入，当前期望值必须到达栈顶才允许取。若遇到被另一个待弹值压住的较早元素，就能排除对应序列。\n这道题对应「b,c,e」。",
+    "source": {
+      "basis": "2020 年卷 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2020/#2",
+      "references": [
+        {
+          "ref": "year-2020/2",
+          "label": "2020 年卷 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2020/#2"
+        }
+      ]
+    },
+    "number": 85
+  },
+  {
+    "id": "ds-sim-3-2",
+    "conceptId": "ds-stack-orders",
+    "group": "模拟题",
+    "stem": "当字符序列 t3_ 作为栈的输入时，则输出长度为 3，且可用 C 语言标识符的序列有 ____ 个。",
+    "type": "single",
+    "options": {
+      "A": "4",
+      "B": "5",
+      "C": "3",
+      "D": "6"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "按给定入栈顺序压入，当前期望值必须到达栈顶才允许取。若遇到被另一个待弹值压住的较早元素，就能排除对应序列。\n这道题对应「3」。",
+    "source": {
+      "basis": "模拟卷 3 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/3/#2",
+      "references": [
+        {
+          "ref": "sim-3/2",
+          "label": "模拟卷 3 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/3/#2"
+        }
+      ]
+    },
+    "number": 86
+  },
+  {
+    "id": "ds-sim-7-2",
+    "conceptId": "ds-stack-orders",
+    "group": "模拟题",
+    "stem": "若给定一个栈的入栈序列是 1,2,3,4。其出栈序列为 p1,p2,p3,p4，则 p2,p4 不可能是 ____。",
+    "type": "single",
+    "options": {
+      "A": "2、4",
+      "B": "2、1",
+      "C": "4、3",
+      "D": "3、4"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "按给定入栈顺序压入，当前期望值必须到达栈顶才允许取。若遇到被另一个待弹值压住的较早元素，就能排除对应序列。\n这道题对应「4、3」。",
+    "source": {
+      "basis": "模拟卷 7 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/7/#2",
+      "references": [
+        {
+          "ref": "sim-7/2",
+          "label": "模拟卷 7 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/7/#2"
+        }
+      ]
+    },
+    "number": 87
+  },
+  {
+    "id": "ds-sim-8-1",
+    "conceptId": "ds-stack-orders",
+    "group": "模拟题",
+    "stem": "6 个元素以 6、5、4、3、2、1 的顺序进栈，下列不合法的出栈序列是 ____。",
+    "type": "single",
+    "options": {
+      "A": "5, 4, 3, 6, 1, 2",
+      "B": "4, 5, 3, 1, 2, 6",
+      "C": "3, 4, 6, 5, 2, 1",
+      "D": "2, 3, 4, 1, 5, 6"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "按给定入栈顺序压入，当前期望值必须到达栈顶才允许取。若遇到被另一个待弹值压住的较早元素，就能排除对应序列。\n这道题对应「3, 4, 6, 5, 2, 1」。",
+    "source": {
+      "basis": "模拟卷 8 · 第 1 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/8/#1",
+      "references": [
+        {
+          "ref": "sim-8/1",
+          "label": "模拟卷 8 · 第 1 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/8/#1"
+        }
+      ]
+    },
+    "number": 88
+  },
+  {
+    "id": "ds-year-2026-42",
+    "conceptId": "ds-stack-orders",
+    "group": "年度题",
+    "stem": "依次将 1 至 n 入栈，可以在任意时刻弹出栈顶。",
+    "type": "case",
+    "explanationSupplement": "完整列为 1..9 时给两串各补尾项 9，或将已列部分理解为前缀。第一串弹 6 后 5 挡在 4 上，失败；第二串能逐项模拟。不可行模式为 i<j<k 且 Pⱼ<Pₖ<Pᵢ。n=4 以 2 开头的有 [2,1,3,4]、[2,1,4,3]、[2,3,1,4]、[2,3,4,1]、[2,4,3,1] 共 5 个。n=k 时，以 1 开头是 Cₖ₋₁=M；以 2 开头也是 Cₖ₋₁=M，可将 2 最先出栈后把剩余栈中 1 和待入的 3..k 映射成 n=k−1 的问题。总数 Cₖ=(4k−2)M/(k+1)。",
+    "prompts": [
+      "n=9 时，下列两段能否作为出栈前缀：2,3,1,6,4,7,5,8 和 2,3,1,4,6,5,7,8？",
+      "用三个下标 i<j<k 说明不可行出栈序列的禁用相对次序。",
+      "n=4 时，以 2 开头的有几种？",
+      "已知 n=k−1 时总数为 M，写出 n=k 时以 1 开头、以 2 开头的计数及总数。"
+    ],
+    "source": {
+      "basis": "2026 年卷 · 第 42 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2026/#42",
+      "references": [
+        {
+          "ref": "year-2026/42",
+          "label": "2026 年卷 · 第 42 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2026/#42"
+        }
+      ]
+    },
+    "number": 89
+  },
+  {
+    "id": "ds-sim-7-41",
+    "conceptId": "ds-stack-orders",
+    "group": "模拟题",
+    "stem": "对于一个堆栈，若其入栈序列为 1,2,3,⋯,n ，不同的出入栈操作将产生不同的出栈序列。其出栈序列的个数正好等于结点个数为 n 的二叉树的个数，且与不同形态的二叉树一一对应。请简要论述一种从堆栈输入（固定为 1,2,3,⋯,n ）输出序列对应一种二叉树形态的方法，并以入栈序列 1,2,3 （即 n=3 ）为例加以说明。",
+    "type": "case",
+    "explanationSupplement": "把固定输入 1..n 当作二叉树的前序，弹出序列当作中序。一对序列在键互异时唯一决定树。前序访问可以模拟压入，读到中序时弹出，因此这种映射双向成立。n=3 的合法中序为 123、132、213、231、321，对应右链、右后左、左右各一、左后右、左链。",
+    "source": {
+      "basis": "模拟卷 7 · 第 41 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/7/#41",
+      "references": [
+        {
+          "ref": "sim-7/41",
+          "label": "模拟卷 7 · 第 41 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/7/#41"
+        }
+      ]
+    },
+    "number": 90
+  },
+  {
+    "id": "ds-entry-array-matrix",
+    "conceptId": "ds-array-matrix",
+    "group": "随堂练习",
+    "type": "single",
+    "stem": "A 是 3×4 的行主序数组，下标从 0 开始，每项 4 字节，首地址为 100。A[1][2] 地址是多少？",
+    "options": {
+      "A": "106",
+      "B": "112",
+      "C": "124",
+      "D": "128"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "第 1 行之前跳过了 4 项，再跳过本行 2 项。字节偏移 (4+2)×4=24，起址加 24 得 124。",
+    "number": 91
+  },
+  {
+    "id": "ds-topic-array-5",
+    "conceptId": "ds-array-matrix",
+    "group": "经典练习",
+    "stem": "考虑一个二维数组 A[20][10]。假设每个内存单元存储 4 个字，数组 A 的基地址为 100，元素按行优先顺序存储且第一个元素是 A[0][0]。A[11][5] 的地址是多少？",
+    "type": "single",
+    "options": {
+      "A": "560",
+      "B": "460",
+      "C": "570",
+      "D": "575"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "确定维数、起始下标、字长及主序。先算跳过的整行或整列，再算组内偏移；压缩存储要先进入题目规定的保存区域。\n这道题对应「560」。",
+    "source": {
+      "basis": "经典练习 · 数组 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/array/#5",
+      "references": [
+        {
+          "ref": "topic-array/5",
+          "label": "经典练习 · 数组 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/array/#5"
+        }
+      ]
+    },
+    "number": 92
+  },
+  {
+    "id": "ds-year-2016-4",
+    "conceptId": "ds-array-matrix",
+    "group": "年度题",
+    "stem": "有一个 100 阶的三对角矩阵 M ，其元素 m_(i,j)(1≤i≤100,1≤j≤100) 按行优先依次压缩存入下标从 0 开始的一维数组 N 中。元素 m_(30,30) 在数组 N 中的下标是 ____。",
+    "type": "single",
+    "options": {
+      "A": "86",
+      "B": "87",
+      "C": "88",
+      "D": "89"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "确定维数、起始下标、字长及主序。先算跳过的整行或整列，再算组内偏移；压缩存储要先进入题目规定的保存区域。\n这道题对应「87」。",
+    "source": {
+      "basis": "2016 年卷 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2016/#4",
+      "references": [
+        {
+          "ref": "year-2016/4",
+          "label": "2016 年卷 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2016/#4"
+        }
+      ]
+    },
+    "number": 93
+  },
+  {
+    "id": "ds-year-2017-3",
+    "conceptId": "ds-array-matrix",
+    "group": "年度题",
+    "stem": "适用于压缩存储稀疏矩阵的两种存储结构是 ____",
+    "type": "single",
+    "options": {
+      "A": "三元组表和十字链表",
+      "B": "三元组表和邻接矩阵",
+      "C": "十字链表和二叉链表",
+      "D": "邻接矩阵和十字链表"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "确定维数、起始下标、字长及主序。先算跳过的整行或整列，再算组内偏移；压缩存储要先进入题目规定的保存区域。\n这道题对应「三元组表和十字链表」。",
+    "source": {
+      "basis": "2017 年卷 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2017/#3",
+      "references": [
+        {
+          "ref": "year-2017/3",
+          "label": "2017 年卷 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2017/#3"
+        }
+      ]
+    },
+    "number": 94
+  },
+  {
+    "id": "ds-year-2018-3",
+    "conceptId": "ds-array-matrix",
+    "group": "年度题",
+    "stem": "设有一个 12×12 的对称矩阵 M ，将其上三角部分的元素 m_(i,j)(1≤i≤j≤12) 按行优先存入 C 语言的一维数组 N 中，元素 m_(6,6) 在 N 中的下标是 ____。",
+    "type": "single",
+    "options": {
+      "A": "50",
+      "B": "51",
+      "C": "55",
+      "D": "66"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "确定维数、起始下标、字长及主序。先算跳过的整行或整列，再算组内偏移；压缩存储要先进入题目规定的保存区域。\n这道题对应「50」。",
+    "source": {
+      "basis": "2018 年卷 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2018/#3",
+      "references": [
+        {
+          "ref": "year-2018/3",
+          "label": "2018 年卷 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2018/#3"
+        }
+      ]
+    },
+    "number": 95
+  },
+  {
+    "id": "ds-year-2020-1",
+    "conceptId": "ds-array-matrix",
+    "group": "年度题",
+    "stem": "将一个 10*10 对称矩阵 M 的上三角部分的元素 m_(i,j)(1≤i≤j≤10) ，按列优先存入 C 语言的一维数组 N 中，元素 m_(7,2) 在 N 中的下标是 ____",
+    "type": "single",
+    "options": {
+      "A": "15",
+      "B": "16",
+      "C": "22",
+      "D": "23"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "确定维数、起始下标、字长及主序。先算跳过的整行或整列，再算组内偏移；压缩存储要先进入题目规定的保存区域。\n这道题对应「22」。",
+    "source": {
+      "basis": "2020 年卷 · 第 1 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2020/#1",
+      "references": [
+        {
+          "ref": "year-2020/1",
+          "label": "2020 年卷 · 第 1 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2020/#1"
+        }
+      ]
+    },
+    "number": 96
+  },
+  {
+    "id": "ds-year-2021-3",
+    "conceptId": "ds-array-matrix",
+    "group": "年度题",
+    "stem": "给定二维数组 A 按行优先方式存储，每个元素占用 1 个存储单元。若元素 A[0][0] 的存储地址是 100, A[3][3] 的存储地址是 220 , 则元素 A[5][5] 的存储地址是 ____。",
+    "type": "single",
+    "options": {
+      "A": "295",
+      "B": "300",
+      "C": "301",
+      "D": "306"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "确定维数、起始下标、字长及主序。先算跳过的整行或整列，再算组内偏移；压缩存储要先进入题目规定的保存区域。\n这道题对应「300」。",
+    "source": {
+      "basis": "2021 年卷 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2021/#3",
+      "references": [
+        {
+          "ref": "year-2021/3",
+          "label": "2021 年卷 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2021/#3"
+        }
+      ]
+    },
+    "number": 97
+  },
+  {
+    "id": "ds-year-2023-3",
+    "conceptId": "ds-array-matrix",
+    "group": "年度题",
+    "stem": "若使用三元组表存储结构存储系数矩阵 M。则除三元组外，下列数据中还需要保存的是哪项？\nI. M 的行数\nII. M 中包含非零元素的行数\nIII. M 的列数\nIV. M 中包含非零元素的列数",
+    "type": "single",
+    "options": {
+      "A": "仅 I 和 III",
+      "B": "仅 I 和 IV",
+      "C": "仅 II 和 IV",
+      "D": "I, II, III, IV"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "确定维数、起始下标、字长及主序。先算跳过的整行或整列，再算组内偏移；压缩存储要先进入题目规定的保存区域。\n这道题对应「仅 I 和 III」。",
+    "source": {
+      "basis": "2023 年卷 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2023/#3",
+      "references": [
+        {
+          "ref": "year-2023/3",
+          "label": "2023 年卷 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2023/#3"
+        }
+      ]
+    },
+    "number": 98
+  },
+  {
+    "id": "ds-sim-6-2",
+    "conceptId": "ds-array-matrix",
+    "group": "模拟题",
+    "stem": "设有一个 10 阶对称矩阵 A，使用压缩存储方式，以行序为主存储，a₁₁为第一个元素，其存储地址为 1，每个元素占一个地址空间，则 a₆₅ 的地址可能是 ____。",
+    "type": "single",
+    "options": {
+      "A": "13",
+      "B": "33",
+      "C": "18",
+      "D": "40"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "确定维数、起始下标、字长及主序。先算跳过的整行或整列，再算组内偏移；压缩存储要先进入题目规定的保存区域。\n这道题对应「33」。",
+    "source": {
+      "basis": "模拟卷 6 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/6/#2",
+      "references": [
+        {
+          "ref": "sim-6/2",
+          "label": "模拟卷 6 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/6/#2"
+        }
+      ]
+    },
+    "number": 99
+  },
+  {
+    "id": "ds-topic-array-8",
+    "conceptId": "ds-array-matrix",
+    "group": "经典练习",
+    "stem": "在 C++ 中，一个三维数组声明为 int A[x][y][z]。假设数组元素按行优先顺序存储且索引从 0 开始。那么，位置 A[p][q][r] 的地址可以计算如下（其中 w 是整数的字长）： ____",
+    "type": "single",
+    "options": {
+      "A": "&A[0][0][0] + w(y × z × q + z × p + r)",
+      "B": "&A[0][0][0] + w(y × z × p + z × q + r)",
+      "C": "&A[0][0][0] + w(x × y × p + z × q + r)",
+      "D": "&A[0][0][0] + w(x × y × q + z × p + r)"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "确定维数、起始下标、字长及主序。先算跳过的整行或整列，再算组内偏移；压缩存储要先进入题目规定的保存区域。\n这道题对应「&A[0][0][0] + w(y × z × p + z × q + r)」。",
+    "source": {
+      "basis": "经典练习 · 数组 · 第 8 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/array/#8",
+      "references": [
+        {
+          "ref": "topic-array/8",
+          "label": "经典练习 · 数组 · 第 8 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/array/#8"
+        }
+      ]
+    },
+    "number": 100
+  },
+  {
+    "id": "ds-topic-array-9",
+    "conceptId": "ds-array-matrix",
+    "group": "经典练习",
+    "stem": "设 A 是一个 n×n 的方阵。考虑以下程序。预期输出是什么？",
+    "problemCode": "C = 100\nfor i = 1 to n do\n    for j = 1 to n do\n        {\n            Temp = A[i][j] + C\n            A[i][j] = A[j][i]\n            A[j][i] = Temp - C\n        }\nfor i = 1 to n do\n    for j = 1 to n do\n        Output(A[i][j])",
+    "type": "single",
+    "options": {
+      "A": "矩阵 A 本身",
+      "B": "矩阵 A 的转置",
+      "C": "将 A 的上三角元素加 100，对角线元素减 100",
+      "D": "矩阵 A 的逆"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "确定维数、起始下标、字长及主序。先算跳过的整行或整列，再算组内偏移；压缩存储要先进入题目规定的保存区域。\n这道题对应「矩阵 A 本身」。",
+    "source": {
+      "basis": "经典练习 · 数组 · 第 9 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/array/#9",
+      "references": [
+        {
+          "ref": "topic-array/9",
+          "label": "经典练习 · 数组 · 第 9 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/array/#9"
+        }
+      ]
+    },
+    "number": 101
+  },
+  {
+    "id": "ds-topic-array-12",
+    "conceptId": "ds-array-matrix",
+    "group": "经典练习",
+    "stem": "设 A 是一个 n x n 的矩阵。考虑以下程序。预期输出是什么？",
+    "problemCode": "void fun(int A[][N]) {\n    for (int i = 0; i < N; i++)\n        for (int j = i + 1; j < N; j++)\n            swap(A[i][j], A[j][i]);\n}",
+    "type": "single",
+    "options": {
+      "A": "矩阵 A",
+      "B": "矩阵 A 的对角线",
+      "C": "矩阵 A 的转置",
+      "D": "以上都不是"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "确定维数、起始下标、字长及主序。先算跳过的整行或整列，再算组内偏移；压缩存储要先进入题目规定的保存区域。\n这道题对应「矩阵 A 的转置」。",
+    "source": {
+      "basis": "经典练习 · 数组 · 第 12 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/array/#12",
+      "references": [
+        {
+          "ref": "topic-array/12",
+          "label": "经典练习 · 数组 · 第 12 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/array/#12"
+        }
+      ]
+    },
+    "number": 102
+  }
+]

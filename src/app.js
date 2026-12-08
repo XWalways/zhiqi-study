@@ -15,7 +15,7 @@
  const KEY=chapter?chapterKey(course,chapter.id):null;
  const recordKeys=new Set(site.courses.flatMap(entry=>entry.chapters
   .filter(ch=>ch.ready).map(ch=>chapterKey(entry,ch.id))));
- const bankSize=['computer/security','computer/network','computer/database','computer/organization','computer/os'].includes(course?.route)?C.questions?.length:undefined;
+ const bankSize=['computer/security','computer/network','computer/database','computer/organization','computer/os','computer/data-structures'].includes(course?.route)?C.questions?.length:undefined;
  const scoredBankSize=bankSize===undefined?undefined:C.questions.filter(window.StudyQuiz.isScored).length;
  const empty=()=>({version:1,answers:{},drafts:{},caseDrafts:{},favorites:[],reading:{seen:[],lastConcept:'',scrollY:0},test:{drafts:{},caseDrafts:{},submitted:false,bankSize,scoredBankSize}});
  let storageAvailable=true,state=empty(),quizCleanup=null,view='learn',toastTimer,ppfTimer=null;
@@ -351,10 +351,11 @@
   const hero=el('div','home-hero');
   hero.append(bc, el('h1','',course.title), el('p','',course.subtitle));
   if(course.chapters.length){
+   const searchLabel = C.classicProblems?.length ? '搜索章节或经典算法题' : '搜索本课程章节';
    const searchRow=el('div','home-search-row');
    searchRow.innerHTML=`<div class="search-box">
      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-     <input type="search" id="home-search" placeholder="搜索本课程章节…" aria-label="搜索本课程章节">
+     <input type="search" id="home-search" placeholder="${searchLabel}…" aria-label="${searchLabel}">
      <span class="search-kbd" aria-hidden="true">/</span>
    </div>`;
    hero.append(searchRow);
@@ -391,6 +392,7 @@
    return row;
   }
   const chaptersById=new Map(course.chapters.map(entry=>[entry.id,entry]));
+  const problemCatalog = C.classicProblems?.length ? renderClassicProblems(root, C.classicProblems) : null;
   const groups=course.chapterGroups || [{title:'全部章节',chapters:[...chaptersById.keys()]}];
   const sections=groups.map(group=>{
    const sec=el('section','catalog-section');
@@ -410,7 +412,43 @@
     cards.forEach(card=>{card.hidden=Boolean(q && !card.dataset.searchText.includes(q));});
     sec.hidden=cards.every(card=>card.hidden);
    });
+   if (problemCatalog) {
+    let found = false;
+    for (const group of problemCatalog.groups) {
+     group.items.forEach(item=>{item.hidden=Boolean(q && !item.dataset.searchText.includes(q));});
+     group.section.hidden = group.items.every(item=>item.hidden);
+     found ||= !group.section.hidden;
+    }
+    problemCatalog.details.hidden = !found;
+    if (found && q) problemCatalog.details.open = true;
+   }
   });
+ }
+
+ function renderClassicProblems(root, chapters) {
+  const details = el('details', 'catalog-section ds-classic-catalog');
+  const total = chapters.reduce((count, entry) => count + entry.problems.length, 0);
+  details.append(el('summary', '', `经典算法题 · ${total} 道`));
+  const groups = chapters.map(entry => {
+   const section = el('section', 'ds-classic-group');
+   section.append(el('h3', '', entry.title));
+   const list = el('ul', 'ds-classic-list');
+   const items = entry.problems.map(problem => {
+    const item = el('li');
+    item.dataset.searchText = `${entry.title} ${problem.title} ${problem.topic} ${problem.difficulty}`.toLowerCase();
+    const link = el('a');
+    link.href = `${rootPrefix}${course.route}/${entry.id}.html#problem-${problem.id}`;
+    link.append(el('strong', '', problem.title), el('span', '', `${problem.topic} · ${problem.difficulty}`));
+    item.append(link);
+    return item;
+   });
+   list.append(...items);
+   section.append(list);
+   details.append(section);
+   return { section, items };
+  });
+  root.append(details);
+  return { details, groups };
  }
 
  function enhanceCodeBlocks(container){
@@ -470,7 +508,7 @@
   });
  }
 
- function mountQuiz(){if(quizCleanup)quizCleanup();quizCleanup=window.StudyQuiz.mount($('#quiz'),{questions:C.questions,sections:C.lessons.sections,store,onConceptJump:jumpConcept});}
+ function mountQuiz(initialQuestionId){if(quizCleanup)quizCleanup();quizCleanup=window.StudyQuiz.mount($('#quiz'),{questions:C.questions,sections:C.lessons.sections,store,onConceptJump:jumpConcept,initialQuestionId});}
 
  function applyLessonFilter(){
   if(!chapter)return;
@@ -564,7 +602,6 @@
    readBadge.dataset.readBadge = section.id;
    badges.append(readBadge);
    if (sectionQuestions.length) badges.append(el('span', 'status-pill', `配套 ${sectionQuestions.length} 题`));
-   if (sectionVisuals.length) badges.append(el('span', 'status-pill is-visual', '含图解'));
    heading.append(badges);
 
    const favorite = button('☆', 'icon-button', () => toggleFavorite('concept:' + section.id));
@@ -575,15 +612,17 @@
 
    const body = el('div', 'lesson-body');
    body.innerHTML = section.bodyHtml;
+   if (sectionVisuals.length || $('[data-ds-wide]', body)) badges.append(el('span', 'status-pill is-visual', '含图解'));
    card.dataset.searchText += ' ' + $$('.organization-worked-example, .organization-detail, .lesson-detail, .network-lesson-heading, dfn', body)
     .map(heading => heading.textContent.toLowerCase()).join(' ');
-   for (const figure of $$('[data-os-wide], [data-org-overview]', body)) {
+   for (const figure of $$('[data-os-wide], [data-org-overview], [data-ds-wide]', body)) {
     const overview = $('.organization-overview-mobile', figure);
     const caption = $('figcaption', figure);
     const text = overview ? caption?.firstChild?.textContent.trim() : caption?.textContent;
     addDiagramControls($('.scan-diagram', figure), text, overview);
    }
    $$('table', body).forEach(table => {
+    if (table.closest('.ds-figure')) return;
     const wrap = el('div', 'table-wrap');
     if (table.classList.contains('reference-table')) {
      wrap.tabIndex = 0;
@@ -794,6 +833,9 @@
  function switchView(next, scroll=true) {
   if(!chapter)return;
   const requested = next;
+  const linkedQuestion = requested.startsWith('problem-') ? requested.slice(8) : null;
+  const initialQuestionId = questionIds.has(linkedQuestion) ? linkedQuestion : undefined;
+  if (initialQuestionId) next = 'practice';
   if (!chapterViews.includes(next)) next='learn';
   saveReadingPosition();
   pausePPF();
@@ -805,7 +847,7 @@
    if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
   });
   if(next==='learn') { fitMapOnFirstOpen(); syncInlineQuizzes(); }
-  if(next==='practice') mountQuiz();
+  if(next==='practice') mountQuiz(initialQuestionId);
   if(requested==='map') {
    readingTracking=false;
    requestAnimationFrame(()=>{ $('#chapter-mindmap')?.scrollIntoView({behavior:'instant',block:'start'}); requestAnimationFrame(()=>{readingTracking=true;}); });
@@ -817,7 +859,7 @@
    $('.view-tabs').scrollIntoView({behavior:'instant',block:'start'});
    requestAnimationFrame(()=>requestAnimationFrame(()=>{readingTracking=true;}));
   }
-  history.replaceState(null,'','#'+(requested==='map'||requested==='visual'?requested:next));
+  history.replaceState(null,'','#'+(requested==='map'||requested==='visual'||initialQuestionId?requested:next));
  }
 
  function saveBlob(blob,name){const url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}

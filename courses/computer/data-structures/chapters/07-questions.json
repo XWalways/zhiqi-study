@@ -1,0 +1,2546 @@
+[
+  {
+    "id": "ds-entry-array-search",
+    "conceptId": "ds-array-search",
+    "group": "随堂练习",
+    "type": "single",
+    "stem": "在升序序列 [2,4,7,9,13,18,25] 中折半查 13，闭区间中点向下取整。实际比较顺序是什么？",
+    "options": {
+      "A": "9、13",
+      "B": "2、4、7、9、13",
+      "C": "9、18、13",
+      "D": "13、18、9"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "初始 [0,6] 中点为 9。向右到 [4,6] 中点 18。向左到只含下标 4 的区间，找到 13。",
+    "number": 1
+  },
+  {
+    "id": "ds-classic-find-first-and-last-position-of-element-in-sorted-array",
+    "conceptId": "ds-array-search",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "在排序数组中查找元素的第一个和最后一个位置",
+    "difficulty": "中等",
+    "stem": "非降序数组 [5,7,7,8,8,10] 中，分别查找 8 和 6 首次及末次出现的位置。下标从 0 开始，缺失时返回 [−1,−1]；要求对数时间。",
+    "prompts": [
+      "用半开区间找第一个 ≥ 8 和第一个 > 8 的位置。",
+      "搜索边界落在末尾之后时该如何判定？"
+    ],
+    "explanationSupplement": "用同一套二分边界查找两次：第一次找到第一个 ≥ target，作为左边界。第二次找到第一个 > target，减一得末次位置。半开区间 [lo,hi) 里保留可能的位置，若 mid 已满足边界条件就让 hi=mid，否则 lo=mid+1。首次边界等于数组长度或值不等于目标，说明目标缺失。空数组同样返回 [−1,−1]。将两个条件分开，不用计算 target+1，整个整数范围均可处理。\n时间 O(log n)，额外空间 O(1)。",
+    "source": {
+      "basis": "LeetCode 34 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/find-first-and-last-position-of-element-in-sorted-array/"
+    },
+    "solutionTable": {
+      "caption": "目标 8 的两次边界搜索",
+      "headers": [
+        "条件",
+        "第一个满足条件的下标",
+        "该位置的值",
+        "用途"
+      ],
+      "rows": [
+        [
+          "≥ 8",
+          "3",
+          "8",
+          "第一次出现"
+        ],
+        [
+          "> 8",
+          "5",
+          "10",
+          "减 1 得最后一次出现"
+        ]
+      ]
+    },
+    "number": 2
+  },
+  {
+    "id": "ds-topic-array-1",
+    "conceptId": "ds-array-search",
+    "group": "经典练习",
+    "stem": "在包含 n 个整数的已排序数组中，确定某个整数是否出现超过 n/2 次所需的最小比较次数是 ____：",
+    "type": "single",
+    "options": {
+      "A": "Θ(n)",
+      "B": "Θ(logn)",
+      "C": "Θ(n*logn)",
+      "D": "Θ(1)"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "从题设确定是否有序及区间左右端。折半每轮先计算中点再更新区间；查找次数用判定树按层或逐步实际比较来数。\n这道题对应「Θ(logn)」。",
+    "source": {
+      "basis": "经典练习 · 数组 · 第 1 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/array/#1",
+      "references": [
+        {
+          "ref": "topic-array/1",
+          "label": "经典练习 · 数组 · 第 1 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/array/#1"
+        }
+      ]
+    },
+    "number": 3
+  },
+  {
+    "id": "ds-year-2010-9",
+    "conceptId": "ds-array-search",
+    "group": "年度题",
+    "stem": "给定一个长度为 16 的顺序表 L，其元素按关键字有序排列。若使用折半查找法查找一个 L 中不存在的元素，则关键字的比较次数最大为 ____。",
+    "type": "single",
+    "options": {
+      "A": "4",
+      "B": "5",
+      "C": "6",
+      "D": "7"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "从题设确定是否有序及区间左右端。折半每轮先计算中点再更新区间；查找次数用判定树按层或逐步实际比较来数。\n这道题对应「5」。",
+    "source": {
+      "basis": "2010 年卷 · 第 9 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2010/#9",
+      "references": [
+        {
+          "ref": "year-2010/9",
+          "label": "2010 年卷 · 第 9 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2010/#9"
+        }
+      ]
+    },
+    "number": 4
+  },
+  {
+    "id": "ds-year-2023-8",
+    "conceptId": "ds-array-search",
+    "group": "年度题",
+    "stem": "对含有 600 个元素的有序顺序表进行折半查找，关键字之间的比较次数最大为 ____。",
+    "type": "single",
+    "options": {
+      "A": "9",
+      "B": "10",
+      "C": "30",
+      "D": "300"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "从题设确定是否有序及区间左右端。折半每轮先计算中点再更新区间；查找次数用判定树按层或逐步实际比较来数。\n这道题对应「10」。",
+    "source": {
+      "basis": "2023 年卷 · 第 8 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2023/#8",
+      "references": [
+        {
+          "ref": "year-2023/8",
+          "label": "2023 年卷 · 第 8 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2023/#8"
+        }
+      ]
+    },
+    "number": 5
+  },
+  {
+    "id": "ds-year-2024-5",
+    "conceptId": "ds-array-search",
+    "group": "年度题",
+    "stem": "下列数据结构中，不适合直接使用折半查找的是哪项？ I 有序链表 II 无序数组 III 有序静态链表 IV 无序静态链表",
+    "type": "single",
+    "options": {
+      "A": "仅 I、II",
+      "B": "仅 II、IV",
+      "C": "仅 I、II、IV",
+      "D": "I、II、III、IV"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "从题设确定是否有序及区间左右端。折半每轮先计算中点再更新区间；查找次数用判定树按层或逐步实际比较来数。\n这道题对应「I、II、III、IV」。",
+    "source": {
+      "basis": "2024 年卷 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2024/#5",
+      "references": [
+        {
+          "ref": "year-2024/5",
+          "label": "2024 年卷 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2024/#5"
+        }
+      ]
+    },
+    "number": 6
+  },
+  {
+    "id": "ds-year-2025-7",
+    "conceptId": "ds-array-search",
+    "group": "年度题",
+    "stem": "给定查找表中有 400 个元素，查找元素概率相同。使用分块查找法且均匀分块。若使用顺序查找法确定元素所在块，且块内也使用顺序查找法，为效率最高，每块包含元素应为 ____。",
+    "type": "single",
+    "options": {
+      "A": "8",
+      "B": "10",
+      "C": "20",
+      "D": "25"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "从题设确定是否有序及区间左右端。折半每轮先计算中点再更新区间；查找次数用判定树按层或逐步实际比较来数。\n这道题对应「20」。",
+    "source": {
+      "basis": "2025 年卷 · 第 7 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2025/#7",
+      "references": [
+        {
+          "ref": "year-2025/7",
+          "label": "2025 年卷 · 第 7 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2025/#7"
+        }
+      ]
+    },
+    "number": 7
+  },
+  {
+    "id": "ds-sim-5-9",
+    "conceptId": "ds-array-search",
+    "group": "模拟题",
+    "stem": "折半查找有序表 (2,10,25,35,40,65,70,75,81,82,88,100)，若查找元素 75，需依次与表中元素 ____ 进行比较。",
+    "type": "single",
+    "options": {
+      "A": "65,82,75",
+      "B": "70,82,75",
+      "C": "65,81,75",
+      "D": "65,81,70,75"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "从题设确定是否有序及区间左右端。折半每轮先计算中点再更新区间；查找次数用判定树按层或逐步实际比较来数。\n这道题对应「65,81,70,75」。",
+    "source": {
+      "basis": "模拟卷 5 · 第 9 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/5/#9",
+      "references": [
+        {
+          "ref": "sim-5/9",
+          "label": "模拟卷 5 · 第 9 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/5/#9"
+        }
+      ]
+    },
+    "number": 8
+  },
+  {
+    "id": "ds-year-2015-7",
+    "conceptId": "ds-array-search",
+    "group": "年度题",
+    "stem": "下列选项中，不能构成折半查找中关键字比较序列的是哪项？",
+    "type": "single",
+    "options": {
+      "A": "500,200,450,180",
+      "B": "500,450,200,180",
+      "C": "180,500,200,450",
+      "D": "180,200,500,450"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "从题设确定是否有序及区间左右端。折半每轮先计算中点再更新区间；查找次数用判定树按层或逐步实际比较来数。\n这道题对应「500,200,450,180」。",
+    "source": {
+      "basis": "2015 年卷 · 第 7 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2015/#7",
+      "references": [
+        {
+          "ref": "year-2015/7",
+          "label": "2015 年卷 · 第 7 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2015/#7"
+        }
+      ]
+    },
+    "number": 9
+  },
+  {
+    "id": "ds-year-2016-9",
+    "conceptId": "ds-array-search",
+    "group": "年度题",
+    "stem": "在有 n(n>1000) 个元素的升序数组 A 中查找关键字 x。查找算法的伪代码见下面。\n本算法与折半查找算法相比，有可能具有更少比较次数的情形是 ____",
+    "problemCode": "k = 0;\nwhile (k < n 且 A[k] < x) k = k + 3;\nif (k < n 且 A[k] == x) 查找成功；\nelse if (k - 1 < n 且 A[k - 1] == x) 查找成功；\nelse if (k - 2 < n 且 A[k - 2] == x) 查找成功；\nelse 查找失败；",
+    "type": "single",
+    "options": {
+      "A": "当 x 不在数组中",
+      "B": "当 x 接近数组开头处",
+      "C": "当 x 接近数组结尾处",
+      "D": "当 x 位于数组中间位置"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "从题设确定是否有序及区间左右端。折半每轮先计算中点再更新区间；查找次数用判定树按层或逐步实际比较来数。\n这道题对应「当 x 接近数组开头处」。",
+    "source": {
+      "basis": "2016 年卷 · 第 9 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2016/#9",
+      "references": [
+        {
+          "ref": "year-2016/9",
+          "label": "2016 年卷 · 第 9 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2016/#9"
+        }
+      ]
+    },
+    "number": 10
+  },
+  {
+    "id": "ds-year-2011-42",
+    "conceptId": "ds-array-search",
+    "group": "年度题",
+    "stem": "一个长度为 L（L ≥ 1） 的升序序列 S ，处在第 ⌈L/2⌉ 个位置的数称为 S 的中位数。例如，若序列 S1 = (11,13,15,17,19)，则 S1 的中位数是 15 。两个序列的中位数是含它们所有元素的升序序列的中位数。例如，若序列 S2 = (2,4,6,8,20)，则 S1 和 S2 的中位数是 11 。现有两个等长的升序序列 A 和 B ，试设计一个在时间和空间两方面都尽可能高效的算法，找出两个序列 A 和 B 的中位数。要求：",
+    "type": "case",
+    "explanationSupplement": "两表各用一个活动区间，比较当前两中位值。若相等可返回；不等时淘汰较低一侧的前部与较高一侧的尾部，淘汰数量相等，并保留可能成为中位数的边界。也可以二分左表的分割点 i，令右表取 n−i 项，检查两侧的最大值是否都不超过右半的最小值。分割合法时，左半最大键是合并序列的第 n 小，时间 O(log n)，额外 O(1)。",
+    "prompts": [
+      "说明算法思路和关键状态。",
+      "根据设计思想，使用 C 或 C++ 或 Java 语言描述，为关键步骤添加注释。",
+      "分别分析所用时间和辅助空间。"
+    ],
+    "source": {
+      "basis": "2011 年卷 · 第 42 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2011/#42",
+      "references": [
+        {
+          "ref": "year-2011/42",
+          "label": "2011 年卷 · 第 42 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2011/#42"
+        }
+      ]
+    },
+    "number": 11
+  },
+  {
+    "id": "ds-sim-2-42",
+    "conceptId": "ds-array-search",
+    "group": "模拟题",
+    "stem": "将一个数组最开始的若干个元素搬到数组的末尾，称之为数组的旋转。输入一个已排好序数组的一个旋转，求该旋转数组的最小元素。如，数组 {3, 4, 5, 1, 2} 为有序数组 {1, 2, 3, 4, 5} 的一个旋转数组，该数组的最小值为 1。",
+    "type": "case",
+    "explanationSupplement": "以 mid 与区间末值比较。较大则最小值在 mid 后，较小则在左半或 mid；二者相等时可让 hi 缩一格并保留另一个候选。循环至 lo=hi。键互异时 O(log n)，允许重复时最坏 O(n)，辅助空间 O(1)。",
+    "prompts": [
+      "说明算法思路和关键状态。",
+      "根据设计思想，使用 C 或 C++ 语言描述算法，为关键步骤添加注释。",
+      "分别分析所用时间和辅助空间。"
+    ],
+    "source": {
+      "basis": "模拟卷 2 · 第 42 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/2/#42",
+      "references": [
+        {
+          "ref": "sim-2/42",
+          "label": "模拟卷 2 · 第 42 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/2/#42"
+        }
+      ]
+    },
+    "number": 12
+  },
+  {
+    "id": "ds-entry-btree",
+    "conceptId": "ds-btree",
+    "group": "随堂练习",
+    "type": "single",
+    "stem": "3 阶 B 树的根页当前是 [10,30] 且没有孩子。插入 20 后哪一个键将成为新根？",
+    "options": {
+      "A": "10",
+      "B": "20",
+      "C": "30",
+      "D": "三个键都在新根"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "根原本已经达到两个键上限。三个键需分裂，20 上移为根，10 和 30 分别放在左右叶页。",
+    "number": 13
+  },
+  {
+    "id": "ds-topic-btree-13",
+    "conceptId": "ds-btree",
+    "group": "经典练习",
+    "stem": "哪项是正确的？",
+    "type": "single",
+    "options": {
+      "A": "B 树用于磁盘存储数据，B+ 树用于主存。",
+      "B": "范围查询在 B+ 树上更快。",
+      "C": "B 树用于主索引，B+ 树用于次级索引。",
+      "D": "B+ 树的高度与记录数量无关。"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先从阶求结点的键数上下界，按关键字区间选孩子。插入超上界要分裂，删除低于下界先检查是否可由父分隔键借位。\n这道题对应「范围查询在 B+ 树上更快。」。",
+    "source": {
+      "basis": "经典练习 · B 树 · 第 13 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/btree/#13",
+      "references": [
+        {
+          "ref": "topic-btree/13",
+          "label": "经典练习 · B 树 · 第 13 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/btree/#13"
+        }
+      ]
+    },
+    "number": 14
+  },
+  {
+    "id": "ds-year-2009-8",
+    "conceptId": "ds-btree",
+    "group": "年度题",
+    "stem": "这些说法里，不符合 m 阶 B 树定义要求的是哪项？",
+    "type": "single",
+    "options": {
+      "A": "根节点最多有 m 棵子树",
+      "B": "所有叶结点都在同一层上",
+      "C": "各结点内关键字均升序或降序排列",
+      "D": "叶结点之间通过指针链接"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "先从阶求结点的键数上下界，按关键字区间选孩子。插入超上界要分裂，删除低于下界先检查是否可由父分隔键借位。\n这道题对应「叶结点之间通过指针链接」。",
+    "source": {
+      "basis": "2009 年卷 · 第 8 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2009/#8",
+      "references": [
+        {
+          "ref": "year-2009/8",
+          "label": "2009 年卷 · 第 8 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2009/#8"
+        }
+      ]
+    },
+    "number": 15
+  },
+  {
+    "id": "ds-year-2016-10",
+    "conceptId": "ds-btree",
+    "group": "年度题",
+    "stem": "B+ 树不同于 B 树的特点之一是 ____",
+    "type": "single",
+    "options": {
+      "A": "能支持顺序查找",
+      "B": "结点中含有关键字",
+      "C": "根结点至少有两个分支",
+      "D": "所有叶结点都在同一层上"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "先从阶求结点的键数上下界，按关键字区间选孩子。插入超上界要分裂，删除低于下界先检查是否可由父分隔键借位。\n这道题对应「能支持顺序查找」。",
+    "source": {
+      "basis": "2016 年卷 · 第 10 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2016/#10",
+      "references": [
+        {
+          "ref": "year-2016/10",
+          "label": "2016 年卷 · 第 10 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2016/#10"
+        }
+      ]
+    },
+    "number": 16
+  },
+  {
+    "id": "ds-topic-btree-3",
+    "conceptId": "ds-btree",
+    "group": "经典练习",
+    "stem": "从空的 4 阶 B 树开始，通过连续插入 10 个元素，最多可能发生多少次节点分裂操作？",
+    "type": "single",
+    "options": {
+      "A": "3",
+      "B": "4",
+      "C": "5",
+      "D": "6"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先从阶求结点的键数上下界，按关键字区间选孩子。插入超上界要分裂，删除低于下界先检查是否可由父分隔键借位。\n这道题对应「5」。",
+    "source": {
+      "basis": "经典练习 · B 树 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/btree/#3",
+      "references": [
+        {
+          "ref": "topic-btree/3",
+          "label": "经典练习 · B 树 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/btree/#3"
+        }
+      ]
+    },
+    "number": 17
+  },
+  {
+    "id": "ds-topic-btree-7",
+    "conceptId": "ds-btree",
+    "group": "经典练习",
+    "stem": "用于大型数据库表索引的 B 树共有四层（包括根节点）。如果在此索引中插入一个新键，则在此过程中最多可能创建的新节点数为 ____：",
+    "type": "single",
+    "options": {
+      "A": "5",
+      "B": "4",
+      "C": "3",
+      "D": "2"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "先从阶求结点的键数上下界，按关键字区间选孩子。插入超上界要分裂，删除低于下界先检查是否可由父分隔键借位。\n这道题对应「5」。",
+    "source": {
+      "basis": "经典练习 · B 树 · 第 7 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/btree/#7",
+      "references": [
+        {
+          "ref": "topic-btree/7",
+          "label": "经典练习 · B 树 · 第 7 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/btree/#7"
+        }
+      ]
+    },
+    "number": 18
+  },
+  {
+    "id": "ds-topic-btree-10",
+    "conceptId": "ds-btree",
+    "group": "经典练习",
+    "stem": "用于大型数据库表索引的 B 树包含根节点在内共有四个层级。若在此索引中插入一个新的键，则在此过程中最多可能新创建的节点数为 ____",
+    "type": "single",
+    "options": {
+      "A": "5",
+      "B": "4",
+      "C": "1",
+      "D": "2"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "先从阶求结点的键数上下界，按关键字区间选孩子。插入超上界要分裂，删除低于下界先检查是否可由父分隔键借位。\n这道题对应「5」。",
+    "source": {
+      "basis": "经典练习 · B 树 · 第 10 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/btree/#10",
+      "references": [
+        {
+          "ref": "topic-btree/10",
+          "label": "经典练习 · B 树 · 第 10 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/btree/#10"
+        }
+      ]
+    },
+    "number": 19
+  },
+  {
+    "id": "ds-year-2012-9",
+    "conceptId": "ds-btree",
+    "group": "年度题",
+    "stem": "给定一棵 3 阶 B 树，见题图。删除关键字 78 得到一棵新 B 树，其最右叶结点中的关键字是 ____。",
+    "figure": {
+      "asset": "assets/data-structures/ds-year-2012-9.svg",
+      "alt": "题设配图。按题干所列顺序读取结点、边、权值或选项标号。"
+    },
+    "type": "single",
+    "options": {
+      "A": "60",
+      "B": "60, 62",
+      "C": "62, 65",
+      "D": "65"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "先从阶求结点的键数上下界，按关键字区间选孩子。插入超上界要分裂，删除低于下界先检查是否可由父分隔键借位。\n这道题对应「65」。",
+    "source": {
+      "basis": "2012 年卷 · 第 9 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2012/#9",
+      "references": [
+        {
+          "ref": "year-2012/9",
+          "label": "2012 年卷 · 第 9 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2012/#9"
+        }
+      ]
+    },
+    "number": 20
+  },
+  {
+    "id": "ds-year-2013-10",
+    "conceptId": "ds-btree",
+    "group": "年度题",
+    "stem": "在一株高度为 2 的 5 阶 B 树中，所含关键字的个数最少是 ____",
+    "type": "single",
+    "options": {
+      "A": "5",
+      "B": "7",
+      "C": "8",
+      "D": "14"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "先从阶求结点的键数上下界，按关键字区间选孩子。插入超上界要分裂，删除低于下界先检查是否可由父分隔键借位。\n这道题对应「5」。",
+    "source": {
+      "basis": "2013 年卷 · 第 10 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2013/#10",
+      "references": [
+        {
+          "ref": "year-2013/10",
+          "label": "2013 年卷 · 第 10 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2013/#10"
+        }
+      ]
+    },
+    "number": 21
+  },
+  {
+    "id": "ds-year-2014-9",
+    "conceptId": "ds-btree",
+    "group": "年度题",
+    "stem": "在一棵具有 15 个关键字的 4 阶 B 树中，含关键字的结点个数最大为 ____",
+    "type": "single",
+    "options": {
+      "A": "5",
+      "B": "6",
+      "C": "10",
+      "D": "15"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "先从阶求结点的键数上下界，按关键字区间选孩子。插入超上界要分裂，删除低于下界先检查是否可由父分隔键借位。\n这道题对应「15」。",
+    "source": {
+      "basis": "2014 年卷 · 第 9 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2014/#9",
+      "references": [
+        {
+          "ref": "year-2014/9",
+          "label": "2014 年卷 · 第 9 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2014/#9"
+        }
+      ]
+    },
+    "number": 22
+  },
+  {
+    "id": "ds-year-2018-8",
+    "conceptId": "ds-btree",
+    "group": "年度题",
+    "stem": "高度为 5 的 3 阶 B 树含有的关键字个数至少是 ____",
+    "type": "single",
+    "options": {
+      "A": "15",
+      "B": "31",
+      "C": "62",
+      "D": "242"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先从阶求结点的键数上下界，按关键字区间选孩子。插入超上界要分裂，删除低于下界先检查是否可由父分隔键借位。\n这道题对应「31」。",
+    "source": {
+      "basis": "2018 年卷 · 第 8 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2018/#8",
+      "references": [
+        {
+          "ref": "year-2018/8",
+          "label": "2018 年卷 · 第 8 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2018/#8"
+        }
+      ]
+    },
+    "number": 23
+  },
+  {
+    "id": "ds-year-2020-10",
+    "conceptId": "ds-btree",
+    "group": "年度题",
+    "stem": "依次将关键字 5, 6, 9, 13, 8, 2, 12, 15 插入初始为空的 4 阶 B 树后, 根节点中包含的关键字是 ____。",
+    "type": "single",
+    "options": {
+      "A": "8",
+      "B": "6, 9",
+      "C": "8, 13",
+      "D": "9, 12"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先从阶求结点的键数上下界，按关键字区间选孩子。插入超上界要分裂，删除低于下界先检查是否可由父分隔键借位。\n这道题对应「6, 9」。",
+    "source": {
+      "basis": "2020 年卷 · 第 10 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2020/#10",
+      "references": [
+        {
+          "ref": "year-2020/10",
+          "label": "2020 年卷 · 第 10 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2020/#10"
+        }
+      ]
+    },
+    "number": 24
+  },
+  {
+    "id": "ds-year-2022-8",
+    "conceptId": "ds-btree",
+    "group": "年度题",
+    "stem": "在题图中的的 5 阶 B 树 T 中，删除关键字 260 之后需要进行必要的调整，得到新的 B 树 T1。下列选项中，不可能是 T1 根结点中关键字序列的是哪项？",
+    "figure": {
+      "asset": "assets/data-structures/ds-year-2022-8.svg",
+      "alt": "题设配图。按题干所列顺序读取结点、边、权值或选项标号。"
+    },
+    "type": "single",
+    "options": {
+      "A": "60，90，280",
+      "B": "60，90，350",
+      "C": "60，85，110，350",
+      "D": "60，90，110，350"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "先从阶求结点的键数上下界，按关键字区间选孩子。插入超上界要分裂，删除低于下界先检查是否可由父分隔键借位。\n这道题对应「60，90，110，350」。",
+    "source": {
+      "basis": "2022 年卷 · 第 8 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2022/#8",
+      "references": [
+        {
+          "ref": "year-2022/8",
+          "label": "2022 年卷 · 第 8 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2022/#8"
+        }
+      ]
+    },
+    "number": 25
+  },
+  {
+    "id": "ds-year-2023-7",
+    "conceptId": "ds-btree",
+    "group": "年度题",
+    "stem": "关于非空 B 树的说法中，正确的是哪项？ I. 插入操作可能增加树的高度\nII. 删除操作一定会导致叶结点的变化\nIII. 查找某关键字一定是要查找到叶结点\nIV. 插入的新关键字最终位于叶结点中",
+    "type": "single",
+    "options": {
+      "A": "仅 I",
+      "B": "仅 I、II",
+      "C": "仅 III、IV",
+      "D": "仅 I、II、IV"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先从阶求结点的键数上下界，按关键字区间选孩子。插入超上界要分裂，删除低于下界先检查是否可由父分隔键借位。\n这道题对应「仅 I、II」。",
+    "source": {
+      "basis": "2023 年卷 · 第 7 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2023/#7",
+      "references": [
+        {
+          "ref": "year-2023/7",
+          "label": "2023 年卷 · 第 7 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2023/#7"
+        }
+      ]
+    },
+    "number": 26
+  },
+  {
+    "id": "ds-year-2025-8",
+    "conceptId": "ds-btree",
+    "group": "年度题",
+    "stem": "给 7 个不同的关键字，能够构成不同 4 阶 B 树的个数为 ____。",
+    "type": "single",
+    "options": {
+      "A": "7",
+      "B": "8",
+      "C": "9",
+      "D": "10"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先从阶求结点的键数上下界，按关键字区间选孩子。插入超上界要分裂，删除低于下界先检查是否可由父分隔键借位。\n这道题对应「9」。",
+    "source": {
+      "basis": "2025 年卷 · 第 8 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2025/#8",
+      "references": [
+        {
+          "ref": "year-2025/8",
+          "label": "2025 年卷 · 第 8 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2025/#8"
+        }
+      ]
+    },
+    "number": 27
+  },
+  {
+    "id": "ds-sim-3-9",
+    "conceptId": "ds-btree",
+    "group": "模拟题",
+    "stem": "关于 m 阶 B-树的说法中，正确的有 ____。 I. 每个结点至少有两棵非空子树 II. 非叶结点仅起索引作用，每次查找一定会查找到某个叶结点 III. 所有叶子在同一层上 IV. 插入一个数据项引起 B-树结点分裂后，树长高一层",
+    "type": "single",
+    "options": {
+      "A": "I、II",
+      "B": "II、III",
+      "C": "III、IV",
+      "D": "III"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "先从阶求结点的键数上下界，按关键字区间选孩子。插入超上界要分裂，删除低于下界先检查是否可由父分隔键借位。\n这道题对应「III」。",
+    "source": {
+      "basis": "模拟卷 3 · 第 9 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/3/#9",
+      "references": [
+        {
+          "ref": "sim-3/9",
+          "label": "模拟卷 3 · 第 9 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/3/#9"
+        }
+      ]
+    },
+    "number": 28
+  },
+  {
+    "id": "ds-entry-bplus",
+    "conceptId": "ds-bplus",
+    "group": "随堂练习",
+    "type": "single",
+    "stem": "要枚举 B+ 树中键值 24 至 52 的记录，找到 24 后一般怎样继续？",
+    "options": {
+      "A": "每项都返回根重新定位",
+      "B": "在内部层相邻点之间走",
+      "C": "沿有序叶链走到超过 52",
+      "D": "扫描所有小于 24 的键"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "唯一需要的随机查找是确定区间起点。真实数据在叶，链上后续记录按键有序，读到上界以外即可停止。",
+    "number": 29
+  },
+  {
+    "id": "ds-topic-btree-1",
+    "conceptId": "ds-bplus",
+    "group": "经典练习",
+    "stem": "考虑一个 B+ 树，其中每个节点的最大键数为 5。任何非根节点中最小的键数是多少？",
+    "type": "single",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "内部键为子树提供导航界限，真实数据记录从叶层取出。范围查询定位下界后沿叶链向后顺读。\n这道题对应「2」。",
+    "source": {
+      "basis": "经典练习 · B 树 · 第 1 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/btree/#1",
+      "references": [
+        {
+          "ref": "topic-btree/1",
+          "label": "经典练习 · B 树 · 第 1 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/btree/#1"
+        }
+      ]
+    },
+    "number": 30
+  },
+  {
+    "id": "ds-topic-btree-2",
+    "conceptId": "ds-bplus",
+    "group": "经典练习",
+    "stem": "数据库中更倾向于使用 B+ 树而不是二叉树，因为 ____",
+    "type": "single",
+    "options": {
+      "A": "磁盘容量大于内存容量",
+      "B": "磁盘访问速度远慢于内存访问",
+      "C": "磁盘数据传输速率远小于内存数据传输速率",
+      "D": "磁盘比内存更可靠"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "内部键为子树提供导航界限，真实数据记录从叶层取出。范围查询定位下界后沿叶链向后顺读。\n这道题对应「磁盘访问速度远慢于内存访问」。",
+    "source": {
+      "basis": "经典练习 · B 树 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/btree/#2",
+      "references": [
+        {
+          "ref": "topic-btree/2",
+          "label": "经典练习 · B 树 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/btree/#2"
+        }
+      ]
+    },
+    "number": 31
+  },
+  {
+    "id": "ds-topic-btree-4",
+    "conceptId": "ds-bplus",
+    "group": "经典练习",
+    "stem": "B+ 树中叶节点的阶数是指其最多能容纳的 (value, 数据记录指针) 对的数量。给定磁盘块大小为 1K 字节，数据记录指针长度为 7 字节，值域长度为 9 字节，磁盘块指针长度为 6 字节，问该叶节点的阶数是多少？",
+    "type": "single",
+    "options": {
+      "A": "63",
+      "B": "64",
+      "C": "67",
+      "D": "68"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "内部键为子树提供导航界限，真实数据记录从叶层取出。范围查询定位下界后沿叶链向后顺读。\n这道题对应「63」。",
+    "source": {
+      "basis": "经典练习 · B 树 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/btree/#4",
+      "references": [
+        {
+          "ref": "topic-btree/4",
+          "label": "经典练习 · B 树 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/btree/#4"
+        }
+      ]
+    },
+    "number": 32
+  },
+  {
+    "id": "ds-topic-btree-5",
+    "conceptId": "ds-bplus",
+    "group": "经典练习",
+    "stem": "要在关系 STUDENT 的 Name 属性上建立一个 B+ 树索引。假设所有学生姓名长度为 8 字节，磁盘块大小为 512 字节，索引指针大小为 4 字节。在这种情况下，B+ 树的最佳阶数（即每个节点的指针数量）应选择什么？",
+    "type": "single",
+    "options": {
+      "A": "16",
+      "B": "42",
+      "C": "43",
+      "D": "44"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "内部键为子树提供导航界限，真实数据记录从叶层取出。范围查询定位下界后沿叶链向后顺读。\n这道题对应「43」。",
+    "source": {
+      "basis": "经典练习 · B 树 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/btree/#5",
+      "references": [
+        {
+          "ref": "topic-btree/5",
+          "label": "经典练习 · B 树 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/btree/#5"
+        }
+      ]
+    },
+    "number": 33
+  },
+  {
+    "id": "ds-topic-btree-6",
+    "conceptId": "ds-bplus",
+    "group": "经典练习",
+    "stem": "考虑一个 B+ 树，其中搜索键长度为 12 字节，块大小为 1024 字节，记录指针长度为 10 字节，块指针长度为 8 字节。该树中每个非叶节点最多可容纳的键数量是 ____：",
+    "type": "single",
+    "options": {
+      "A": "49",
+      "B": "50",
+      "C": "51",
+      "D": "52"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "内部键为子树提供导航界限，真实数据记录从叶层取出。范围查询定位下界后沿叶链向后顺读。\n这道题对应「50」。",
+    "source": {
+      "basis": "经典练习 · B 树 · 第 6 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/btree/#6",
+      "references": [
+        {
+          "ref": "topic-btree/6",
+          "label": "经典练习 · B 树 · 第 6 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/btree/#6"
+        }
+      ]
+    },
+    "number": 34
+  },
+  {
+    "id": "ds-topic-btree-8",
+    "conceptId": "ds-bplus",
+    "group": "经典练习",
+    "stem": "以下关于 B/B+ 树的说法中，哪项是错误的？",
+    "type": "single",
+    "options": {
+      "A": "B/B+ 树向上增长，而二叉搜索树向下增长。",
+      "B": "B/B+ 树的查找操作时间复杂度通常优于红黑树。",
+      "C": "B/B+ 树节点中的子指针数量始终等于其键的数量加一。",
+      "D": "B/B+ 树由一个称为最小度数的参数定义。该最小度数取决于硬盘块大小、键和地址的大小。"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "内部键为子树提供导航界限，真实数据记录从叶层取出。范围查询定位下界后沿叶链向后顺读。\n这道题对应「B/B+ 树的查找操作时间复杂度通常优于红黑树。」。",
+    "source": {
+      "basis": "经典练习 · B 树 · 第 8 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/btree/#8",
+      "references": [
+        {
+          "ref": "topic-btree/8",
+          "label": "经典练习 · B 树 · 第 8 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/btree/#8"
+        }
+      ]
+    },
+    "number": 35
+  },
+  {
+    "id": "ds-topic-btree-9",
+    "conceptId": "ds-bplus",
+    "group": "经典练习",
+    "stem": "在 B+ 树索引中，内部节点的阶数是指其最多可以拥有的子节点数量。给定每个子指针占用 6 字节，搜索字段值占用 14 字节，块大小为 512 字节。问：该内部节点的阶数是多少？",
+    "type": "single",
+    "options": {
+      "A": "24",
+      "B": "25",
+      "C": "26",
+      "D": "27"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "内部键为子树提供导航界限，真实数据记录从叶层取出。范围查询定位下界后沿叶链向后顺读。\n这道题对应「26」。",
+    "source": {
+      "basis": "经典练习 · B 树 · 第 9 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/btree/#9",
+      "references": [
+        {
+          "ref": "topic-btree/9",
+          "label": "经典练习 · B 树 · 第 9 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/btree/#9"
+        }
+      ]
+    },
+    "number": 36
+  },
+  {
+    "id": "ds-topic-btree-11",
+    "conceptId": "ds-bplus",
+    "group": "经典练习",
+    "stem": "在一个包含 100 万条记录的文件中，若使用 B+ 树索引且树的阶数为 100，则最多需要访问多少个节点？",
+    "type": "single",
+    "options": {
+      "A": "5",
+      "B": "4",
+      "C": "3",
+      "D": "10"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "内部键为子树提供导航界限，真实数据记录从叶层取出。范围查询定位下界后沿叶链向后顺读。\n这道题对应「4」。",
+    "source": {
+      "basis": "经典练习 · B 树 · 第 11 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/btree/#11",
+      "references": [
+        {
+          "ref": "topic-btree/11",
+          "label": "经典练习 · B 树 · 第 11 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/btree/#11"
+        }
+      ]
+    },
+    "number": 37
+  },
+  {
+    "id": "ds-topic-btree-12",
+    "conceptId": "ds-bplus",
+    "group": "经典练习",
+    "stem": "B+ 树被认为是平衡的，因为 ____",
+    "type": "single",
+    "options": {
+      "A": "从根节点到所有叶节点的路径长度都相等。",
+      "B": "从根节点到所有叶节点的路径长度最多相差 1。",
+      "C": "任意两个非叶兄弟节点的子节点数量最多相差 1。",
+      "D": "任意两个叶节点中记录的数量最多相差 1。"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "内部键为子树提供导航界限，真实数据记录从叶层取出。范围查询定位下界后沿叶链向后顺读。\n这道题对应「从根节点到所有叶节点的路径长度都相等。」。",
+    "source": {
+      "basis": "经典练习 · B 树 · 第 12 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/btree/#12",
+      "references": [
+        {
+          "ref": "topic-btree/12",
+          "label": "经典练习 · B 树 · 第 12 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/btree/#12"
+        }
+      ]
+    },
+    "number": 38
+  },
+  {
+    "id": "ds-year-2017-9",
+    "conceptId": "ds-bplus",
+    "group": "年度题",
+    "stem": "下列应用中，适合使用 B+ 树的是哪项？",
+    "type": "single",
+    "options": {
+      "A": "编译器中的词法分析",
+      "B": "关系数据库系统中的索引",
+      "C": "网络中的路由表快速查找",
+      "D": "操作系统的磁盘空闲块管理"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "内部键为子树提供导航界限，真实数据记录从叶层取出。范围查询定位下界后沿叶链向后顺读。\n这道题对应「关系数据库系统中的索引」。",
+    "source": {
+      "basis": "2017 年卷 · 第 9 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2017/#9",
+      "references": [
+        {
+          "ref": "year-2017/9",
+          "label": "2017 年卷 · 第 9 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2017/#9"
+        }
+      ]
+    },
+    "number": 39
+  },
+  {
+    "id": "ds-sim-2-8",
+    "conceptId": "ds-bplus",
+    "group": "模拟题",
+    "stem": "关于 B-树和 B+树的说法中，不正确的是哪项？",
+    "type": "single",
+    "options": {
+      "A": "B-树和 B+树都能有效地支持顺序查找",
+      "B": "B-树和 B+树都是平衡的多叉树",
+      "C": "B-树和 B+树都能有效地支持随机查找",
+      "D": "B-树和 B+树都可以用于文件索引结构"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "内部键为子树提供导航界限，真实数据记录从叶层取出。范围查询定位下界后沿叶链向后顺读。\n这道题对应「B-树和 B+树都能有效地支持顺序查找」。",
+    "source": {
+      "basis": "模拟卷 2 · 第 8 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/2/#8",
+      "references": [
+        {
+          "ref": "sim-2/8",
+          "label": "模拟卷 2 · 第 8 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/2/#8"
+        }
+      ]
+    },
+    "number": 40
+  },
+  {
+    "id": "ds-entry-hashing",
+    "conceptId": "ds-hashing",
+    "group": "随堂练习",
+    "type": "single",
+    "stem": "表长 7，散列函数是 key mod 7，线性探测。按 10、17、24 插入，24 最终放在哪里？",
+    "options": {
+      "A": "0",
+      "B": "3",
+      "C": "4",
+      "D": "5"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "三个键的初址都是 3。10 占槽 3，17 试 3 后去 4，24 先试 3、4 后写入空槽 5。",
+    "number": 41
+  },
+  {
+    "id": "ds-classic-two-sum",
+    "conceptId": "ds-hashing",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "两数之和",
+    "difficulty": "简单",
+    "stem": "在数组 [3,2,4,3] 中找两个不同元素下标，使两项之和为 7。若有多对，可返回扫描时最先找到的一对。下标从 0 开始，找不到时返回空结果。",
+    "prompts": [
+      "逐个写出扫描前两项后哈希表里有哪些值。",
+      "先查询 x 的互补值再把 x 存入表，能避免什么错误？"
+    ],
+    "explanationSupplement": "扫描到 x 时，任何能与它形成答案的旧项都等于 target−x。哈希表用元素值作键、旧下标作值，命中即可。先查再插保证不会用同一位置两次。如果 x 与自身相加恰好够且此前出现过同值，仍可组成合法答案。没有配对时扫描到最后返回空。\n哈希操作按均摊计，时间 O(n)，额外空间 O(n)。",
+    "source": {
+      "basis": "LeetCode 1 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/two-sum/"
+    },
+    "number": 42
+  },
+  {
+    "id": "ds-classic-lru-cache",
+    "conceptId": "ds-hashing",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "LRU 缓存",
+    "difficulty": "中等",
+    "stem": "设计一个容量为 2 的最近最少使用缓存。get 未命中返回 −1，命中以及 put 更新/插入都会把该键标为最近使用。依次执行 put(1,10)、put(2,20)、get(1)、put(3,30)、get(2)、get(3)，输出 get 的结果。要求单次操作平均 O(1)。",
+    "prompts": [
+      "写出每步从最旧到最新的键顺序。",
+      "为什么同时需要快速定位键和快速移动条目位置？"
+    ],
+    "explanationSupplement": "哈希表负责通过键定位节点，双向链表负责维护访问顺序。命中后把节点移动到尾端，淘汰时取首端，并从哈希表一并删除。更新旧键时覆盖值并移到尾端，容量不变。Python 的 OrderedDict 提供这两类操作。C++ 的 unordered_map 保存 list 迭代器，splice 移动节点后该迭代器仍有效。容量为 0 时 put 无效果。\n平均每次 get/put 为 O(1)，额外空间 O(容量)。",
+    "source": {
+      "basis": "LeetCode 146 · 热题 100",
+      "basisUrl": "https://leetcode.cn/problems/lru-cache/"
+    },
+    "solutionTable": {
+      "caption": "缓存访问顺序",
+      "headers": [
+        "操作",
+        "最旧 → 最新",
+        "结果"
+      ],
+      "rows": [
+        [
+          "put(1,10)",
+          "1",
+          "加入 1"
+        ],
+        [
+          "put(2,20)",
+          "1 → 2",
+          "加入 2"
+        ],
+        [
+          "get(1)",
+          "2 → 1",
+          "10"
+        ],
+        [
+          "put(3,30)",
+          "1 → 3",
+          "逐出 2"
+        ],
+        [
+          "get(2)",
+          "1 → 3",
+          "−1"
+        ],
+        [
+          "get(3)",
+          "1 → 3",
+          "30"
+        ]
+      ]
+    },
+    "number": 43
+  },
+  {
+    "id": "ds-topic-hash-3",
+    "conceptId": "ds-hashing",
+    "group": "经典练习",
+    "stem": "以下哪种整数哈希函数在将键值分布到编号为 0 到 9 的 10 个桶中时，对于 i 从 0 到 2020 的情况，能实现最均匀的分布？",
+    "type": "single",
+    "options": {
+      "A": "h(i) = (12 ∗ i) mod 10",
+      "B": "h(i) = (11 ∗ i²) mod 10",
+      "C": "h(i) =i³ mod 10",
+      "D": "h(i) =i² mod 10"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「h(i) =i³ mod 10」。",
+    "source": {
+      "basis": "经典练习 · 哈希表 · 第 3 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#3",
+      "references": [
+        {
+          "ref": "topic-hash/3",
+          "label": "经典练习 · 哈希表 · 第 3 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#3"
+        }
+      ]
+    },
+    "number": 44
+  },
+  {
+    "id": "ds-topic-hash-4",
+    "conceptId": "ds-hashing",
+    "group": "经典练习",
+    "stem": "哪项陈述是正确的？ 哈希函数将任意长度的消息转换为固定长度的代码。 哈希函数将固定长度的消息转换为可变长度的代码。 不同的消息可能通过哈希函数得到相同的哈希值。",
+    "type": "single",
+    "options": {
+      "A": "仅 I",
+      "B": "仅 II 和 III",
+      "C": "仅 I 和 III",
+      "D": "仅 II"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「仅 I 和 III」。",
+    "source": {
+      "basis": "经典练习 · 哈希表 · 第 4 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#4",
+      "references": [
+        {
+          "ref": "topic-hash/4",
+          "label": "经典练习 · 哈希表 · 第 4 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#4"
+        }
+      ]
+    },
+    "number": 45
+  },
+  {
+    "id": "ds-topic-hash-6",
+    "conceptId": "ds-hashing",
+    "group": "经典练习",
+    "stem": "当将 n 个键哈希到大小为 m 的哈希表中时，发生冲突的概率是多少？假设哈希函数产生均匀随机分布。 ____",
+    "type": "single",
+    "options": {
+      "A": "O(1/n)",
+      "B": "O(n/m)",
+      "C": "O(logn)",
+      "D": "O(m/n)"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「O(n/m)」。",
+    "source": {
+      "basis": "经典练习 · 哈希表 · 第 6 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#6",
+      "references": [
+        {
+          "ref": "topic-hash/6",
+          "label": "经典练习 · 哈希表 · 第 6 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#6"
+        }
+      ]
+    },
+    "number": 46
+  },
+  {
+    "id": "ds-topic-hash-8",
+    "conceptId": "ds-hashing",
+    "group": "经典练习",
+    "stem": "哪种搜索技术在数据查找时的时间复杂度为 O(1)？",
+    "type": "single",
+    "options": {
+      "A": "二分查找",
+      "B": "线性查找",
+      "C": "AVL 树查找",
+      "D": "哈希"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「哈希」。",
+    "source": {
+      "basis": "经典练习 · 哈希表 · 第 8 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#8",
+      "references": [
+        {
+          "ref": "topic-hash/8",
+          "label": "经典练习 · 哈希表 · 第 8 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#8"
+        }
+      ]
+    },
+    "number": 47
+  },
+  {
+    "id": "ds-topic-hash-9",
+    "conceptId": "ds-hashing",
+    "group": "经典练习",
+    "stem": "考虑一个大小为 m=10000 的哈希表，其哈希函数为 h(K)=⌊m(K⋅Amod1)⌋ ，其中 A=(√(5)−1)/(2) 。键值 123456 被映射到位置 ____。",
+    "type": "single",
+    "options": {
+      "A": "46",
+      "B": "41",
+      "C": "43",
+      "D": "48"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "常数 A=(√5−1)/2≈0.61803398875。取 123456×A 的小数部分，乘 10000 后向下取整，得到槽 41。",
+    "source": {
+      "basis": "经典练习 · 哈希表 · 第 9 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#9",
+      "references": [
+        {
+          "ref": "topic-hash/9",
+          "label": "经典练习 · 哈希表 · 第 9 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#9"
+        }
+      ]
+    },
+    "number": 48
+  },
+  {
+    "id": "ds-topic-hash-11",
+    "conceptId": "ds-hashing",
+    "group": "经典练习",
+    "stem": "使用以下密码函数对明文 ISRO 进行加密时，当密钥 k=7 时会生成什么密文？[假设 ‘A’ = 0, ‘B’ = 1, …, ‘Z’ = 25]。\nC_k(M)=(kM+13)mod26",
+    "type": "single",
+    "options": {
+      "A": "RJCH",
+      "B": "QIBG",
+      "C": "GQPM",
+      "D": "XPIN"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「RJCH」。",
+    "source": {
+      "basis": "经典练习 · 哈希表 · 第 11 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#11",
+      "references": [
+        {
+          "ref": "topic-hash/11",
+          "label": "经典练习 · 哈希表 · 第 11 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#11"
+        }
+      ]
+    },
+    "number": 49
+  },
+  {
+    "id": "ds-topic-hash-17",
+    "conceptId": "ds-hashing",
+    "group": "经典练习",
+    "stem": "考虑形式为\nh(k,i)=(h_1(k)+i⋅h_2(k))modm\n的双重哈希，其中\nh_1(k)=kmodm\nh_2(k)=1+(kmodn)\n且 n=m−1 ， m=701 。当 k=123456 时，第一次和第二次探测在槽位上的差值是多少？",
+    "type": "single",
+    "options": {
+      "A": "255",
+      "B": "256",
+      "C": "257",
+      "D": "258"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「257」。",
+    "source": {
+      "basis": "经典练习 · 哈希表 · 第 17 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#17",
+      "references": [
+        {
+          "ref": "topic-hash/17",
+          "label": "经典练习 · 哈希表 · 第 17 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#17"
+        }
+      ]
+    },
+    "number": 50
+  },
+  {
+    "id": "ds-topic-hash-18",
+    "conceptId": "ds-hashing",
+    "group": "经典练习",
+    "stem": "链式哈希表（外部哈希）相较于开放寻址方案的优势是 ____",
+    "type": "single",
+    "options": {
+      "A": "搜索操作的最坏情况复杂度更低",
+      "B": "占用空间更少",
+      "C": "删除操作更容易",
+      "D": "以上都不是"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「删除操作更容易」。",
+    "source": {
+      "basis": "经典练习 · 哈希表 · 第 18 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#18",
+      "references": [
+        {
+          "ref": "topic-hash/18",
+          "label": "经典练习 · 哈希表 · 第 18 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#18"
+        }
+      ]
+    },
+    "number": 51
+  },
+  {
+    "id": "ds-topic-hash-19",
+    "conceptId": "ds-hashing",
+    "group": "经典练习",
+    "stem": "给定一个哈希表 T，其包含 25 个槽位并存储了 2000 个元素，则 T 的负载因子 α 为 ____",
+    "type": "single",
+    "options": {
+      "A": "80",
+      "B": "0.0125",
+      "C": "8000",
+      "D": "1.25"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「80」。",
+    "source": {
+      "basis": "经典练习 · 哈希表 · 第 19 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#19",
+      "references": [
+        {
+          "ref": "topic-hash/19",
+          "label": "经典练习 · 哈希表 · 第 19 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#19"
+        }
+      ]
+    },
+    "number": 52
+  },
+  {
+    "id": "ds-topic-hash-23",
+    "conceptId": "ds-hashing",
+    "group": "经典练习",
+    "stem": "假设我们有 n 个关键字、 m 个哈希表槽位，以及两个简单且均匀的哈希函数 h_1 和 h_2 。进一步假设我们的哈希方案对奇数关键字使用 h_1 ，对偶数关键字使用 h_2 。那么每个槽位中关键字的期望数量是多少？",
+    "type": "single",
+    "options": {
+      "A": "(n)/(2m)",
+      "B": "(n)/(m)",
+      "C": "(m)/(n)",
+      "D": "(2n)/(m)"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「(n)/(m)」。",
+    "source": {
+      "basis": "经典练习 · 哈希表 · 第 23 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#23",
+      "references": [
+        {
+          "ref": "topic-hash/23",
+          "label": "经典练习 · 哈希表 · 第 23 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#23"
+        }
+      ]
+    },
+    "number": 53
+  },
+  {
+    "id": "ds-topic-hash-24",
+    "conceptId": "ds-hashing",
+    "group": "经典练习",
+    "stem": "哪项是哈希的组成部分？",
+    "type": "single",
+    "options": {
+      "A": "键",
+      "B": "哈希函数",
+      "C": "哈希表",
+      "D": "以上所有选项"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「以上所有选项」。",
+    "source": {
+      "basis": "经典练习 · 哈希表 · 第 24 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#24",
+      "references": [
+        {
+          "ref": "topic-hash/24",
+          "label": "经典练习 · 哈希表 · 第 24 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#24"
+        }
+      ]
+    },
+    "number": 54
+  },
+  {
+    "id": "ds-topic-hash-25",
+    "conceptId": "ds-hashing",
+    "group": "经典练习",
+    "stem": "哪项是一种简单的哈希方法，其中数据直接映射到哈希表中的索引 ____。",
+    "type": "single",
+    "options": {
+      "A": "碰撞",
+      "B": "索引映射",
+      "C": "函数映射",
+      "D": "哈希函数"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「索引映射」。",
+    "source": {
+      "basis": "经典练习 · 哈希表 · 第 25 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#25",
+      "references": [
+        {
+          "ref": "topic-hash/25",
+          "label": "经典练习 · 哈希表 · 第 25 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#25"
+        }
+      ]
+    },
+    "number": 55
+  },
+  {
+    "id": "ds-topic-hash-26",
+    "conceptId": "ds-hashing",
+    "group": "经典练习",
+    "stem": "线性探测法的应用包括 ____：",
+    "type": "single",
+    "options": {
+      "A": "数据库",
+      "B": "缓存",
+      "C": "编译器设计",
+      "D": "以上所有"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「以上所有」。",
+    "source": {
+      "basis": "经典练习 · 哈希表 · 第 26 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#26",
+      "references": [
+        {
+          "ref": "topic-hash/26",
+          "label": "经典练习 · 哈希表 · 第 26 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#26"
+        }
+      ]
+    },
+    "number": 56
+  },
+  {
+    "id": "ds-topic-hash-27",
+    "conceptId": "ds-hashing",
+    "group": "经典练习",
+    "stem": "处理冲突的方法有哪些？",
+    "type": "single",
+    "options": {
+      "A": "独立链接法",
+      "B": "开放链接法",
+      "C": "上述两者",
+      "D": "以上都不是"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「上述两者」。",
+    "source": {
+      "basis": "经典练习 · 哈希表 · 第 27 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#27",
+      "references": [
+        {
+          "ref": "topic-hash/27",
+          "label": "经典练习 · 哈希表 · 第 27 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#27"
+        }
+      ]
+    },
+    "number": 57
+  },
+  {
+    "id": "ds-year-2011-9",
+    "conceptId": "ds-hashing",
+    "group": "年度题",
+    "stem": "为提高哈希（Hash）表的查找效率，可以采取的正确措施是 ____。\nI. 增大装填因子\nII. 设计冲突少的哈希函数\nIII. 处理冲突时避免产生堆积现象",
+    "type": "single",
+    "options": {
+      "A": "仅 I",
+      "B": "仅 II",
+      "C": "仅 I、II",
+      "D": "仅 II、III"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「仅 II、III」。",
+    "source": {
+      "basis": "2011 年卷 · 第 9 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2011/#9",
+      "references": [
+        {
+          "ref": "year-2011/9",
+          "label": "2011 年卷 · 第 9 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2011/#9"
+        }
+      ]
+    },
+    "number": 58
+  },
+  {
+    "id": "ds-year-2014-8",
+    "conceptId": "ds-hashing",
+    "group": "年度题",
+    "stem": "用哈希（散列）方法处理冲突（碰撞）时可能出现堆积（聚集）现象，下列选项中，会受堆积现象直接影响的是哪项？",
+    "type": "single",
+    "options": {
+      "A": "存储效率",
+      "B": "散列函数",
+      "C": "装填（装载）因子",
+      "D": "平均查找长度"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「平均查找长度」。",
+    "source": {
+      "basis": "2014 年卷 · 第 8 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2014/#8",
+      "references": [
+        {
+          "ref": "year-2014/8",
+          "label": "2014 年卷 · 第 8 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2014/#8"
+        }
+      ]
+    },
+    "number": 59
+  },
+  {
+    "id": "ds-year-2018-9",
+    "conceptId": "ds-hashing",
+    "group": "年度题",
+    "stem": "现有长度为 7、初始为空的散列表 HT，散列函数 H(k) = k % 7，用线性探测再散列法解决冲突。将关键字 22, 43, 15 依次插人到 HT 后，查找成功的平均查找长度是 ____",
+    "type": "single",
+    "options": {
+      "A": "1.5",
+      "B": "1.6",
+      "C": "2",
+      "D": "3"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「2」。",
+    "source": {
+      "basis": "2018 年卷 · 第 9 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2018/#9",
+      "references": [
+        {
+          "ref": "year-2018/9",
+          "label": "2018 年卷 · 第 9 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2018/#9"
+        }
+      ]
+    },
+    "number": 60
+  },
+  {
+    "id": "ds-year-2022-9",
+    "conceptId": "ds-hashing",
+    "group": "年度题",
+    "stem": "下列因素中，影响散列（哈希）方法平均查找长度的是哪项？\nI. 装填因子\nII. 散列函数\nIII. 冲突解决策略",
+    "type": "single",
+    "options": {
+      "A": "仅 I、II",
+      "B": "仅 I、III",
+      "C": "仅 II、III",
+      "D": "I、 II、 III"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「I、 II、 III」。",
+    "source": {
+      "basis": "2022 年卷 · 第 9 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2022/#9",
+      "references": [
+        {
+          "ref": "year-2022/9",
+          "label": "2022 年卷 · 第 9 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2022/#9"
+        }
+      ]
+    },
+    "number": 61
+  },
+  {
+    "id": "ds-year-2025-9",
+    "conceptId": "ds-hashing",
+    "group": "年度题",
+    "stem": "关于散列法处理冲突的说法中，正确的是哪项？",
+    "type": "single",
+    "options": {
+      "A": "只要散列表不满，线性探查再散列一定能找到一个空闲位置",
+      "B": "只要散列表不满，二次探查再散列一定能找到一个空闲位置",
+      "C": "线性探查再散列处理的冲突，一定是发生在同义词之间",
+      "D": "二次探查再散列处理的冲突，一定是发生在非同义词之间"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「只要散列表不满，线性探查再散列一定能找到一个空闲位置」。",
+    "source": {
+      "basis": "2025 年卷 · 第 9 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2025/#9",
+      "references": [
+        {
+          "ref": "year-2025/9",
+          "label": "2025 年卷 · 第 9 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2025/#9"
+        }
+      ]
+    },
+    "number": 62
+  },
+  {
+    "id": "ds-topic-hash-1",
+    "conceptId": "ds-hashing",
+    "group": "经典练习",
+    "stem": "使用哈希函数 h(k)=kmod10 和线性探测法，有多少种不同的关键字值插入顺序会导致题图中的的哈希表？",
+    "material": {
+      "headers": [
+        "position",
+        "value"
+      ],
+      "rows": [
+        [
+          "0",
+          ""
+        ],
+        [
+          "1",
+          ""
+        ],
+        [
+          "2",
+          "42"
+        ],
+        [
+          "3",
+          "23"
+        ],
+        [
+          "4",
+          "34"
+        ],
+        [
+          "5",
+          "52"
+        ],
+        [
+          "6",
+          "46"
+        ],
+        [
+          "7",
+          "33"
+        ],
+        [
+          "8",
+          ""
+        ],
+        [
+          "9",
+          ""
+        ]
+      ]
+    },
+    "type": "single",
+    "options": {
+      "A": "10",
+      "B": "20",
+      "C": "30",
+      "D": "40"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「30」。",
+    "source": {
+      "basis": "经典练习 · 哈希表 · 第 1 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#1",
+      "references": [
+        {
+          "ref": "topic-hash/1",
+          "label": "经典练习 · 哈希表 · 第 1 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#1"
+        }
+      ]
+    },
+    "number": 63
+  },
+  {
+    "id": "ds-topic-hash-2",
+    "conceptId": "ds-hashing",
+    "group": "经典练习",
+    "stem": "考虑一个有 100 个槽位的哈希表，冲突通过链地址法解决。假设使用简单均匀哈希，那么在前 3 次插入操作后，第一个 3 个槽位都未被填充的概率是多少？",
+    "type": "single",
+    "options": {
+      "A": "(97 × 97 × 97)/100³",
+      "B": "(99 × 98 × 97)/100³",
+      "C": "(97 × 96 × 95)/100³",
+      "D": "(97 × 96 × 95)/(3! × 100³)"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「(97 × 97 × 97)/100³」。",
+    "source": {
+      "basis": "经典练习 · 哈希表 · 第 2 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#2",
+      "references": [
+        {
+          "ref": "topic-hash/2",
+          "label": "经典练习 · 哈希表 · 第 2 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#2"
+        }
+      ]
+    },
+    "number": 64
+  },
+  {
+    "id": "ds-topic-hash-5",
+    "conceptId": "ds-hashing",
+    "group": "经典练习",
+    "stem": "考虑一个均匀分布键值的哈希函数。哈希表大小为 20。在插入多少个键后，新键发生冲突的概率将超过 0.5？",
+    "type": "single",
+    "options": {
+      "A": "5",
+      "B": "6",
+      "C": "7",
+      "D": "10"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「10」。",
+    "source": {
+      "basis": "经典练习 · 哈希表 · 第 5 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#5",
+      "references": [
+        {
+          "ref": "topic-hash/5",
+          "label": "经典练习 · 哈希表 · 第 5 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#5"
+        }
+      ]
+    },
+    "number": 65
+  },
+  {
+    "id": "ds-topic-hash-7",
+    "conceptId": "ds-hashing",
+    "group": "经典练习",
+    "stem": "将字符串 K R P C S N Y T J M 的字符插入大小为 10 的哈希表中。使用哈希函数 h(x) = (ord(x) – ord(\"A\") + 1) mod 10。如果使用线性探测解决冲突，则以下插入会导致冲突 ____：",
+    "type": "single",
+    "options": {
+      "A": "Y",
+      "B": "C",
+      "C": "M",
+      "D": "P"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「M」。",
+    "source": {
+      "basis": "经典练习 · 哈希表 · 第 7 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#7",
+      "references": [
+        {
+          "ref": "topic-hash/7",
+          "label": "经典练习 · 哈希表 · 第 7 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#7"
+        }
+      ]
+    },
+    "number": 66
+  },
+  {
+    "id": "ds-topic-hash-10",
+    "conceptId": "ds-hashing",
+    "group": "经典练习",
+    "stem": "考虑一个包含 13 个元素的哈希表，其整数键使用哈希函数 f(key) = key mod 13。假设使用线性探测法（linear probing）解决冲突，当按顺序插入键值 661、182、24 和 103 时，键值 103 最终会被插入到哪个位置？",
+    "type": "single",
+    "options": {
+      "A": "0",
+      "B": "1",
+      "C": "11",
+      "D": "12"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「1」。",
+    "source": {
+      "basis": "经典练习 · 哈希表 · 第 10 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#10",
+      "references": [
+        {
+          "ref": "topic-hash/10",
+          "label": "经典练习 · 哈希表 · 第 10 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#10"
+        }
+      ]
+    },
+    "number": 67
+  },
+  {
+    "id": "ds-topic-hash-12",
+    "conceptId": "ds-hashing",
+    "group": "经典练习",
+    "stem": "考虑一个大小为 m=100 的哈希表，其哈希函数为 h(k)=⌊m(kAmod1)⌋ 。计算键 k=123456 在哈希表中的存储位置 ____。",
+    "type": "single",
+    "options": {
+      "A": "77",
+      "B": "82",
+      "C": "88",
+      "D": "89"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「88」。",
+    "source": {
+      "basis": "经典练习 · 哈希表 · 第 12 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#12",
+      "references": [
+        {
+          "ref": "topic-hash/12",
+          "label": "经典练习 · 哈希表 · 第 12 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#12"
+        }
+      ]
+    },
+    "number": 68
+  },
+  {
+    "id": "ds-topic-hash-13",
+    "conceptId": "ds-hashing",
+    "group": "经典练习",
+    "stem": "一个包含 10 个桶的哈希表，每个桶仅有一个槽位，见题图。符号 S1 到 S7 最初通过哈希函数和线性探测法插入。在搜索一个不存在的项时，最多需要进行多少次比较？",
+    "type": "single",
+    "options": {
+      "A": "4",
+      "B": "5",
+      "C": "6",
+      "D": "3"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「5」。",
+    "source": {
+      "basis": "经典练习 · 哈希表 · 第 13 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#13",
+      "references": [
+        {
+          "ref": "topic-hash/13",
+          "label": "经典练习 · 哈希表 · 第 13 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#13"
+        }
+      ]
+    },
+    "number": 69
+  },
+  {
+    "id": "ds-topic-hash-14",
+    "conceptId": "ds-hashing",
+    "group": "经典练习",
+    "stem": "一个哈希函数 h 定义为 h(key)=keymod7 ，并使用线性探测法解决冲突。将键值 44、45、79、55、91、18、63 插入索引范围为 0 到 6 的哈希表中。键值 18 最终会存储在哪个位置？",
+    "type": "single",
+    "options": {
+      "A": "3",
+      "B": "4",
+      "C": "5",
+      "D": "6"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「5」。",
+    "source": {
+      "basis": "经典练习 · 哈希表 · 第 14 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#14",
+      "references": [
+        {
+          "ref": "topic-hash/14",
+          "label": "经典练习 · 哈希表 · 第 14 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#14"
+        }
+      ]
+    },
+    "number": 70
+  },
+  {
+    "id": "ds-topic-hash-15",
+    "conceptId": "ds-hashing",
+    "group": "经典练习",
+    "stem": "考虑一个双重哈希方案，其中主哈希函数为 h_1(k)=k%23 ，次哈希函数为 h_2(k)=1+(k%19) 。假设表的大小为 23 。那么对于键值 k=90 ，在探测序列中第 1 次探测（假设探测序列从第 0 次探测开始）返回的地址是 ____。",
+    "type": "single",
+    "options": {
+      "A": "13",
+      "B": "15",
+      "C": "21",
+      "D": "23"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「13」。",
+    "source": {
+      "basis": "经典练习 · 哈希表 · 第 15 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#15",
+      "references": [
+        {
+          "ref": "topic-hash/15",
+          "label": "经典练习 · 哈希表 · 第 15 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#15"
+        }
+      ]
+    },
+    "number": 71
+  },
+  {
+    "id": "ds-topic-hash-16",
+    "conceptId": "ds-hashing",
+    "group": "经典练习",
+    "stem": "考虑一种针对 4 位整数键的动态哈希方法：\n(A) 主哈希表大小为 4。 (B) 使用键的 2 个最低有效位来索引主哈希表。 (C) 初始时，主哈希表条目为空。 (D) 随后，当更多键被哈希到表中时，通过将对应于主哈希表条目的所有键组织成按需增长的二叉树来解决冲突。 (E) 首先，使用第 3 个最低有效位将键划分为左子树和右子树。 (F) 为了进一步解决冲突，每个二叉树节点根据第 4 个最低有效位再细分为左子树和右子树。 (G) 只有在需要时（即发生冲突时）才进行拆分。\n考虑以下哈希表状态。\n下列哪个键插入序列可能导致上述哈希表状态（假设键以十进制表示）？",
+    "figure": {
+      "asset": "assets/data-structures/ds-topic-hash-16.svg",
+      "alt": "题设配图。按题干所列顺序读取结点、边、权值或选项标号。"
+    },
+    "type": "single",
+    "options": {
+      "A": "5,9,4,13,10,7",
+      "B": "9,5,10,6,7,1",
+      "C": "10,9,6,7,5,13",
+      "D": "9,5,13,6,10,14"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「10,9,6,7,5,13」。",
+    "source": {
+      "basis": "经典练习 · 哈希表 · 第 16 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#16",
+      "references": [
+        {
+          "ref": "topic-hash/16",
+          "label": "经典练习 · 哈希表 · 第 16 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#16"
+        }
+      ]
+    },
+    "number": 72
+  },
+  {
+    "id": "ds-topic-hash-20",
+    "conceptId": "ds-hashing",
+    "group": "经典练习",
+    "stem": "考虑一个大小为 7 的哈希表，起始索引为 0，哈希函数为 (7x + 3) mod 4。假设哈希表初始为空，使用闭散列法将序列 1, 3, 8, 10 插入表中后，下列哪项是表中的内容？（此处“**”表示表中的空位置）",
+    "type": "single",
+    "options": {
+      "A": "3, 10, 1, 8, ** , ** , **",
+      "B": "1, 3, 8, 10, ** , ** , **",
+      "C": "1, ** , 3, ** , 8, ** , 10",
+      "D": "3, 10, ** , ** , 8, ** , **"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「3, 10, 1, 8, ** , ** , **」。",
+    "source": {
+      "basis": "经典练习 · 哈希表 · 第 20 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#20",
+      "references": [
+        {
+          "ref": "topic-hash/20",
+          "label": "经典练习 · 哈希表 · 第 20 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#20"
+        }
+      ]
+    },
+    "number": 73
+  },
+  {
+    "id": "ds-topic-hash-21",
+    "conceptId": "ds-hashing",
+    "group": "经典练习",
+    "stem": "将键值 12、18、13、2、3、23、5 和 15 按顺序插入一个初始为空的长度为 10 的哈希表中。该哈希表使用开放寻址法（Open Addressing）进行冲突处理，哈希函数为 h(k) = k mod 10，且使用线性探测（Linear Probing）。最终得到的哈希表是哪一个？",
+    "figure": {
+      "asset": "assets/data-structures/ds-topic-hash-21.svg",
+      "alt": "题设配图。按题干所列顺序读取结点、边、权值或选项标号。"
+    },
+    "type": "single",
+    "options": {
+      "A": "图中方案 A",
+      "B": "图中方案 B",
+      "C": "图中方案 C",
+      "D": "图中方案 D"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "在线性探测下，12、18、13 先落在 2、8、3。键 2 从槽 2 向右找至 4；3 到 5；23 到 6；5 到 7；15 到 9。逐格检查最终数组。",
+    "source": {
+      "basis": "经典练习 · 哈希表 · 第 21 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#21",
+      "references": [
+        {
+          "ref": "topic-hash/21",
+          "label": "经典练习 · 哈希表 · 第 21 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#21"
+        }
+      ]
+    },
+    "number": 74
+  },
+  {
+    "id": "ds-topic-hash-22",
+    "conceptId": "ds-hashing",
+    "group": "经典练习",
+    "stem": "一个长度为 10 的哈希表使用开放寻址法，其哈希函数为 h(k) = k mod 10，并使用线性探测。在向空表中插入 6 个值后，表的状态见下面。以下哪个选项给出了可能的键值插入顺序？",
+    "figure": {
+      "asset": "assets/data-structures/ds-topic-hash-22.svg",
+      "alt": "题设配图。按题干所列顺序读取结点、边、权值或选项标号。"
+    },
+    "type": "single",
+    "options": {
+      "A": "46, 42, 34, 52, 23, 33",
+      "B": "34, 42, 23, 52, 33, 46",
+      "C": "46, 34, 42, 23, 52, 33",
+      "D": "42, 46, 33, 23, 34, 52"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「46, 34, 42, 23, 52, 33」。",
+    "source": {
+      "basis": "经典练习 · 哈希表 · 第 22 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#22",
+      "references": [
+        {
+          "ref": "topic-hash/22",
+          "label": "经典练习 · 哈希表 · 第 22 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#22"
+        }
+      ]
+    },
+    "number": 75
+  },
+  {
+    "id": "ds-topic-hash-28",
+    "conceptId": "ds-hashing",
+    "group": "经典练习",
+    "stem": "考虑一个大小为七、起始索引为零的哈希表，其哈希函数为 (3x + 4) mod 7。假设哈希表初始为空，使用闭散列（closed hashing）插入序列 1, 3, 8, 10 后，表中内容是以下哪项？注意 _ 表示表中的空位置。 ____",
+    "type": "single",
+    "options": {
+      "A": "8, _, _, _, _, _, 10",
+      "B": "1, 8, 10, _, _, _, 3",
+      "C": "1, _, _, _, _, _,3",
+      "D": "1, 10, 8, _, _, _, 3"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「1, 8, 10, _, _, _, 3」。",
+    "source": {
+      "basis": "经典练习 · 哈希表 · 第 28 题",
+      "basisUrl": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#28",
+      "references": [
+        {
+          "ref": "topic-hash/28",
+          "label": "经典练习 · 哈希表 · 第 28 题",
+          "url": "https://csgraduates.com/study_methods/exercise/data_structure/hash/#28"
+        }
+      ]
+    },
+    "number": 76
+  },
+  {
+    "id": "ds-year-2019-8",
+    "conceptId": "ds-hashing",
+    "group": "年度题",
+    "stem": "现有长度为 11 且初始为空的散列表 HT，散列函数是 H(key)=key%7，使用线性探查（线性探测再散列）法解决冲突将关键字序列 87，40，30，6，11，22，98，20 依次插入到 HT 后，HT 查找失败的平均查找长度是 ____。",
+    "type": "single",
+    "options": {
+      "A": "4",
+      "B": "5.25",
+      "C": "6",
+      "D": "6.29"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「6」。",
+    "source": {
+      "basis": "2019 年卷 · 第 8 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2019/#8",
+      "references": [
+        {
+          "ref": "year-2019/8",
+          "label": "2019 年卷 · 第 8 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2019/#8"
+        }
+      ]
+    },
+    "number": 77
+  },
+  {
+    "id": "ds-year-2023-9",
+    "conceptId": "ds-hashing",
+    "group": "年度题",
+    "stem": "现有长度为 5，初始为空的散列表 HT，散列表函数 H(k) = (k+4) % 5 用线性探查再散列法解决冲突。若将关键字序列 2022,12,25 依次插入 HT 中，然后删除关键字 25，则 HT 中查找失败的平均查找长度 ____。",
+    "type": "single",
+    "options": {
+      "A": "1",
+      "B": "1.6",
+      "C": "1.8",
+      "D": "2.2"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「1.8」。",
+    "source": {
+      "basis": "2023 年卷 · 第 9 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2023/#9",
+      "references": [
+        {
+          "ref": "year-2023/9",
+          "label": "2023 年卷 · 第 9 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2023/#9"
+        }
+      ]
+    },
+    "number": 78
+  },
+  {
+    "id": "ds-sim-8-8",
+    "conceptId": "ds-hashing",
+    "group": "模拟题",
+    "stem": "散列表的地址范围为 0-17，散列函数为 H(k)=k mod 17。使用线性探测法处理冲突，将关键字序列 26,25,72,38,8,18,59 依次存储到散列表中。元素 59 存放在散列表中的地址是 ____。",
+    "type": "single",
+    "options": {
+      "A": "8",
+      "B": "9",
+      "C": "10",
+      "D": "11"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "先算键的初始位置，再严格按题设顺序探测；把冲突步骤都写进表中。开放定址遇真正空位才可以提前判定失败。\n这道题对应「11」。",
+    "source": {
+      "basis": "模拟卷 8 · 第 8 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/8/#8",
+      "references": [
+        {
+          "ref": "sim-8/8",
+          "label": "模拟卷 8 · 第 8 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/8/#8"
+        }
+      ]
+    },
+    "number": 79
+  },
+  {
+    "id": "ds-year-2010-41",
+    "conceptId": "ds-hashing",
+    "group": "年度题",
+    "stem": "将关键字序列 ⟨7,8,30,11,18,9,14⟩ 散列存储到散列表中。散列表的存储空间是一个下标从 0 开始的一维数组，散列函数为 H(key)=(key×3)mod7 ，处理冲突使用线性探测再散列法，要求装填（载）因子为 0.7 。",
+    "type": "case",
+    "explanationSupplement": "容量是 7/0.7=10。依插入顺序计算初址 0、3、6、5、5、6、0。碰撞后以表长 10 线性探测。表从 0 到 9 为 [7,14,空,8,空,11,30,18,9,空]。成功代价是 1、1、1、1、3、3、2，均值 12/7。失败初址只有 0..6，按含终止空槽计为 3、2、1、2、1、5、4，均值 18/7。",
+    "prompts": [
+      "请画出所构造的散列表。",
+      "分别计算等概率情况下查找成功和查找失败的平均查找长度。"
+    ],
+    "source": {
+      "basis": "2010 年卷 · 第 41 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2010/#41",
+      "references": [
+        {
+          "ref": "year-2010/41",
+          "label": "2010 年卷 · 第 41 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2010/#41"
+        }
+      ]
+    },
+    "number": 80
+  },
+  {
+    "id": "ds-year-2024-42",
+    "conceptId": "ds-hashing",
+    "group": "年度题",
+    "stem": "将关键字 20,3,11,18,9,14,7 依次存储到长度为 11 的散列表 HT 中，散列函数为 H(key)=(key×3)%11 ， H_0 为初始散列地址， H_1 、 H_2 、 H_3 、 ⋯ 、 H_k 分别为第 1 次冲突、第 2 次冲突、第 3 次冲突、 ⋯ 、第 k 次冲突时探测的地址。 H_k=(H_0+k^2)%11 。",
+    "type": "case",
+    "explanationSupplement": "初始地址按 3×key mod 11 计算，冲突按 H₀+k² 取模。从槽 0 到 10 的结果为 [11,空,14,7,空,20,9,空,空,3,18]，α=7/11。查 14 依次探测 9→10→2，比较 3、18、14；查 8 依次探测 2→3→6→0→7，在空槽 7 确认失败。",
+    "prompts": [
+      "画出所构造的 HT 。并计算 HT 的域装因子",
+      "给出在 HT 中查找关键字 14 的关键字比较序列",
+      "在 HT 中查找关键字 8，确认查找失败时的散列地址是多少？"
+    ],
+    "source": {
+      "basis": "2024 年卷 · 第 42 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2024/#42",
+      "references": [
+        {
+          "ref": "year-2024/42",
+          "label": "2024 年卷 · 第 42 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2024/#42"
+        }
+      ]
+    },
+    "number": 81
+  },
+  {
+    "id": "ds-entry-asl",
+    "conceptId": "ds-asl",
+    "group": "随堂练习",
+    "type": "single",
+    "stem": "表长 7，只有槽 3、4、5 非空。用线性探测找一个不存在的键，从初址 3 出发并计最后访问的空槽，要探测几次？",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+    },
+    "answer": [
+      "D"
+    ],
+    "explanationSupplement": "顺序读 3、4、5 后不能判失败，因为这些格都被占用。接着读 6 得到真正空槽，总计四次。",
+    "number": 82
+  },
+  {
+    "id": "ds-sim-1-9",
+    "conceptId": "ds-asl",
+    "group": "模拟题",
+    "stem": "具有 12 个关键字的有序表中，对每个关键字的查找概率相同，折半查找查找成功和查找失败的平均查找长度依次为 ____。",
+    "type": "single",
+    "options": {
+      "A": "37/12,49/13",
+      "B": "35/12,39/13",
+      "C": "37/13,49/13",
+      "D": "37/12,49/12"
+    },
+    "answer": [
+      "A"
+    ],
+    "explanationSupplement": "成功按现存关键字统计访问长度；失败按可能初址重放探测。先说明是否把最后读取的空格或空指针计入。\n这道题对应「37/12,49/13」。",
+    "source": {
+      "basis": "模拟卷 1 · 第 9 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/1/#9",
+      "references": [
+        {
+          "ref": "sim-1/9",
+          "label": "模拟卷 1 · 第 9 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/1/#9"
+        }
+      ]
+    },
+    "number": 83
+  },
+  {
+    "id": "ds-sim-4-8",
+    "conceptId": "ds-asl",
+    "group": "模拟题",
+    "stem": "在关键字随机分布的情况下，用二分查找树的方法进行查找，其平均查找长度与 ____ 量级相当。",
+    "type": "single",
+    "options": {
+      "A": "顺序查找",
+      "B": "折半查找",
+      "C": "分块查找",
+      "D": "散列查找"
+    },
+    "answer": [
+      "B"
+    ],
+    "explanationSupplement": "成功按现存关键字统计访问长度；失败按可能初址重放探测。先说明是否把最后读取的空格或空指针计入。\n这道题对应「折半查找」。",
+    "source": {
+      "basis": "模拟卷 4 · 第 8 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/4/#8",
+      "references": [
+        {
+          "ref": "sim-4/8",
+          "label": "模拟卷 4 · 第 8 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/4/#8"
+        }
+      ]
+    },
+    "number": 84
+  },
+  {
+    "id": "ds-sim-7-9",
+    "conceptId": "ds-asl",
+    "group": "模拟题",
+    "stem": "关于散列表的说法中，不正确的是哪项？ 个。 Ⅰ. 散列表的平均查找长度与处理冲突方法无关 Ⅱ. 在散列表中，“比较”操作一般也是不可避免的 Ⅲ. 散列表在查找成功时的平均查找长度与表长有关 Ⅳ. 若在散列表中删除一个元素，只需简单地将该元素删除即可",
+    "type": "single",
+    "options": {
+      "A": "1",
+      "B": "2",
+      "C": "3",
+      "D": "4"
+    },
+    "answer": [
+      "C"
+    ],
+    "explanationSupplement": "成功按现存关键字统计访问长度；失败按可能初址重放探测。先说明是否把最后读取的空格或空指针计入。\n这道题对应「3」。",
+    "source": {
+      "basis": "模拟卷 7 · 第 9 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/7/#9",
+      "references": [
+        {
+          "ref": "sim-7/9",
+          "label": "模拟卷 7 · 第 9 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/7/#9"
+        }
+      ]
+    },
+    "number": 85
+  },
+  {
+    "id": "ds-year-2013-42",
+    "conceptId": "ds-asl",
+    "group": "年度题",
+    "stem": "设包含 4 个数据元素的集合 S = { “do”, “for”, “repeat”, “while” }，各元素的查找概率依次为： p_1=0.35 ， p_2=0.15 ， p_3=0.15 ， p_4=0.35 。将 S 保存在一个长度为 4 的顺序表中，使用折半查找法，查找成功时的平均查找长度为 2.2 。请回答：",
+    "type": "case",
+    "explanationSupplement": "把两条概率为 0.35 的记录放在顺序表前两位，线性扫描。ASL 是 0.35×1+0.35×2+0.15×3+0.15×4=2.1。单链表用相同排列也为 2.1。可用二叉链 BST：以 for 为根，do 在左，while 在右，repeat 为 while 左孩子。ASL 为 0.15×1+0.35×2+0.35×2+0.15×3=2.0。",
+    "prompts": [
+      "若使用顺序存储结构保存 S ，且要求平均查找长度更短，则元素应如何排列？应使用何种查找方法？查找成功时的平均查找长度是多少？",
+      "若使用链式存储结构保存 S ，且要求平均查找长度更短，则元素应如何排列？应使用何种查找方法？查找成功时的平均查找长度是多少？"
+    ],
+    "source": {
+      "basis": "2013 年卷 · 第 42 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408quiz/2013/#42",
+      "references": [
+        {
+          "ref": "year-2013/42",
+          "label": "2013 年卷 · 第 42 题",
+          "url": "https://csgraduates.com/study_methods/408quiz/2013/#42"
+        }
+      ]
+    },
+    "number": 86
+  },
+  {
+    "id": "ds-sim-8-41",
+    "conceptId": "ds-asl",
+    "group": "模拟题",
+    "stem": "使用散列函数 hash(x)=x mod 11，把一个整数值转换成散列表下标，现要把数据：1,13,12,34,38,33,27,22 插入到散列表中。",
+    "type": "case",
+    "explanationSupplement": "按尾插保存同桶相对顺序。桶 0 为 33→22，1 为 1→12→34，2 为 13，5 为 38→27。成功探测和 13，ASL=13/8。失败计空终止时，11 个桶的代价为各链长加一，总和 8+11=19，ASL=19/11。查 34 比较 1、12、34。",
+    "prompts": [
+      "使用链地址的冲突处理方法来构造散列表。",
+      "分别计算等概率情况下，查找成功和查找失败的平均探查长度。（假设探查到空结点也算一次探查）",
+      "若查找关键字 34，则需要依次与哪些关键字比较。"
+    ],
+    "source": {
+      "basis": "模拟卷 8 · 第 41 题",
+      "basisUrl": "https://csgraduates.com/study_methods/408simulate/8/#41",
+      "references": [
+        {
+          "ref": "sim-8/41",
+          "label": "模拟卷 8 · 第 41 题",
+          "url": "https://csgraduates.com/study_methods/408simulate/8/#41"
+        }
+      ]
+    },
+    "number": 87
+  }
+]
