@@ -54,11 +54,11 @@
       "target": "isa-overview",
       "children": [
         {
-          "label": "一条机器指令像什么？",
+          "label": "机器指令的动作与对象",
           "target": "isa-overview",
           "children": [
             {
-              "label": "先读懂一条指令的动作和对象，再认识整套规则",
+              "label": "一条机器指令规定处理器要执行的动作，以及操作数的来源或去向",
               "target": "isa-overview",
               "lessonAnchor": "beginner-isa-overview",
               "highlight": true
@@ -81,7 +81,7 @@
           ]
         },
         {
-          "label": "一条机器指令把哪些行为约定给程序",
+          "label": "指令集对程序可见的规则",
           "target": "isa-overview",
           "children": [
             {
@@ -93,7 +93,7 @@
           ]
         },
         {
-          "label": "同一条机器指令的编码、语义与实现",
+          "label": "机器指令的编码、语义与实现",
           "target": "isa-overview",
           "children": [
             {
@@ -111,11 +111,11 @@
       "target": "instruction-format",
       "children": [
         {
-          "label": "一条指令的哪些格子在说“做什么”？",
+          "label": "操作码与操作数说明",
           "target": "instruction-format",
           "children": [
             {
-              "label": "用一条加法拆动作、两个来源和结果位置",
+              "label": "加法指令的操作码表示相加，操作数字段表示两个来源与结果位置",
               "target": "instruction-format",
               "lessonAnchor": "beginner-instruction-format",
               "highlight": true
@@ -160,7 +160,7 @@
           ]
         },
         {
-          "label": "连续机器码如何划分成定长和变长指令",
+          "label": "定长与变长指令的边界",
           "target": "instruction-format",
           "children": [
             {
@@ -184,7 +184,7 @@
           ]
         },
         {
-          "label": "指令占几字节与操作数有多宽",
+          "label": "指令字长与操作数宽度",
           "target": "instruction-format",
           "children": [
             {
@@ -202,11 +202,11 @@
       "target": "addressing",
       "children": [
         {
-          "label": "写在指令里的数字，是值还是位置？",
+          "label": "立即数、地址和有效地址",
           "target": "addressing",
           "children": [
             {
-              "label": "区分数字本身、地址和地址里存的值",
+              "label": "立即数直接给值，有效地址指出操作数的位置，间接寻址先从给定位置取出有效地址",
               "target": "addressing",
               "lessonAnchor": "beginner-addressing",
               "highlight": true
@@ -214,7 +214,7 @@
           ]
         },
         {
-          "label": "概述",
+          "label": "寻址的对象与流程",
           "target": "addressing",
           "children": [
             {
@@ -255,7 +255,7 @@
           ]
         },
         {
-          "label": "数组循环中的有效地址和 PC",
+          "label": "数组有效地址与程序计数器",
           "target": "addressing",
           "children": [
             {
@@ -267,7 +267,7 @@
           ]
         },
         {
-          "label": "同一内存快照下比较有效地址和访存次数",
+          "label": "有效地址与访存次数",
           "target": "addressing",
           "children": [
             {
@@ -279,7 +279,7 @@
           ]
         },
         {
-          "label": "值、地址和存放地址的单元",
+          "label": "立即、直接与间接寻址",
           "target": "addressing",
           "children": [
             {
@@ -291,7 +291,7 @@
           ]
         },
         {
-          "label": "循环分支怎样改 PC，栈顶怎样改 SP",
+          "label": "分支地址与栈顶指针",
           "target": "addressing",
           "children": [
             {
@@ -309,11 +309,11 @@
       "target": "instruction-types",
       "children": [
         {
-          "label": "怎样把一次小计算拆成几种指令？",
+          "label": "读数、运算、写回与跳转",
           "target": "instruction-types",
           "children": [
             {
-              "label": "先读入再计算再存回，跳转另外决定下一条",
+              "label": "数据传送指令读取或写回操作数，运算指令产生结果，转移指令改变下一条指令的位置",
               "target": "instruction-types",
               "lessonAnchor": "beginner-instruction-types",
               "highlight": true
@@ -347,7 +347,7 @@
           ]
         },
         {
-          "label": "CALL 与 RET 如何使用栈",
+          "label": "子程序调用和返回的栈操作",
           "target": "instruction-types",
           "children": [
             {
@@ -359,7 +359,7 @@
           ]
         },
         {
-          "label": "从条件比较到调用者恢复的逐条跟踪",
+          "label": "条件分支、参数传递与调用现场",
           "target": "instruction-types",
           "children": [
             {
@@ -371,7 +371,7 @@
           ]
         },
         {
-          "label": "追踪数据传送、自增和逻辑操作",
+          "label": "数据传送、自增与逻辑指令的状态变化",
           "target": "instruction-types",
           "children": [
             {
@@ -383,7 +383,7 @@
           ]
         },
         {
-          "label": "条件分支和函数返回的控制轨迹",
+          "label": "条件分支与子程序返回地址",
           "target": "instruction-types",
           "children": [
             {
@@ -399,7 +399,7 @@
           "target": "instruction-types",
           "children": [
             {
-              "label": "读指令要识别隐含参数，特别是指针、计数和特权状态",
+              "label": "有些指令隐含使用寄存器，例如串操作使用起始指针和计数，陷阱或端口访问受权限控制",
               "target": "instruction-types",
               "lessonAnchor": "learn-isa-special-ops",
               "highlight": true
@@ -413,11 +413,11 @@
       "target": "cisc-risc",
       "children": [
         {
-          "label": "一条指令做很多事，还是用几条简单指令做？",
+          "label": "复杂指令与简单指令序列",
           "target": "cisc-risc",
           "children": [
             {
-              "label": "用同一任务比较一条复杂指令和多条简单指令",
+              "label": "复杂指令集可用一条指令操作内存中的数，典型精简指令集用装入、运算和存储等指令完成",
               "target": "cisc-risc",
               "lessonAnchor": "beginner-cisc-risc",
               "highlight": true
@@ -447,7 +447,7 @@
           ]
         },
         {
-          "label": "同一内存加法及两种汇编语法",
+          "label": "内存加法与两种汇编语法",
           "target": "cisc-risc",
           "children": [
             {
@@ -459,7 +459,7 @@
           ]
         },
         {
-          "label": "一次内存加法的两种指令组织",
+          "label": "内存加法的两种指令组织",
           "target": "cisc-risc",
           "children": [
             {

@@ -73,7 +73,7 @@
       "target": "memory-allocation",
       "children": [
         {
-          "label": "编辑器说“我要一块内存”，系统怎么给它一块？",
+          "label": "字节地址、偏移与连续分配",
           "lessonAnchor": "memory-allocation-beginner",
           "children": [
             {
@@ -81,13 +81,13 @@
               "lessonAnchor": "memory-allocation-beginner"
             },
             {
-              "label": "从起点 100 数三个字节，先懂连续放置再比较分配规则",
+              "label": "从地址 100 连续放置 3 个字节，占用地址 100、101 和 102",
               "lessonAnchor": "memory-allocation-beginner"
             }
           ]
         },
         {
-          "label": "从编辑器读取第 3 个字节开始",
+          "label": "字节编址与地址区间",
           "lessonAnchor": "memory-byte-address",
           "children": [
             {
@@ -105,7 +105,7 @@
           ]
         },
         {
-          "label": "逻辑地址、物理地址与保护",
+          "label": "逻辑地址、物理地址与重定位",
           "lessonAnchor": "memory-allocation-detail-1",
           "children": [
             {
@@ -124,11 +124,11 @@
           ]
         },
         {
-          "label": "怎样选分配单位，何时调入",
+          "label": "内存分配单位与调入方式",
           "lessonAnchor": "memory-allocation-models",
           "children": [
             {
-              "label": "先辨物理分配单位｜作业整块、等长页或变长段",
+              "label": "物理分配单位可以是作业整块、固定长度的页或可变长度的段",
               "lessonAnchor": "memory-allocation-models"
             },
             {
@@ -138,7 +138,7 @@
           ]
         },
         {
-          "label": "从单一连续到固定分区",
+          "label": "单一连续分配与固定分区",
           "lessonAnchor": "memory-fixed-partitions",
           "children": [
             {
@@ -178,7 +178,7 @@
           ]
         },
         {
-          "label": "从分配、回收到外部碎片",
+          "label": "动态分区分配、释放与外部碎片",
           "lessonAnchor": "memory-dynamic-lifecycle",
           "children": [
             {
@@ -218,7 +218,7 @@
           ]
         },
         {
-          "label": "堆分配器怎样回收两个对象",
+          "label": "堆对象释放与相邻空闲区",
           "lessonAnchor": "memory-heap-allocator",
           "children": [
             {
@@ -236,7 +236,7 @@
           ]
         },
         {
-          "label": "堆分配和伙伴块拆分合并",
+          "label": "堆分配与伙伴算法",
           "lessonAnchor": "memory-heap-and-buddy",
           "children": [
             {
@@ -258,7 +258,7 @@
           ]
         },
         {
-          "label": "栈上的指针与堆上的树节点",
+          "label": "栈中的指针与堆对象",
           "lessonAnchor": "memory-stack-heap-lifetime",
           "children": [
             {
@@ -276,7 +276,7 @@
           ]
         },
         {
-          "label": "用动态分区模拟两次分配",
+          "label": "动态分区的选区结果与余量",
           "lessonAnchor": "memory-allocation-example",
           "children": [
             {
@@ -300,7 +300,7 @@
       "target": "paging",
       "children": [
         {
-          "label": "相邻的两页为什么可以不紧挨着放在内存里？",
+          "label": "虚拟页、物理页框与页内偏移",
           "lessonAnchor": "paging-beginner",
           "children": [
             {
@@ -308,13 +308,13 @@
               "lessonAnchor": "paging-beginner"
             },
             {
-              "label": "虚拟地址 6 变成物理地址 14，跟着页表看每步",
+              "label": "页长 4 字节时，虚拟地址 6 的页号为 1、页内偏移为 2。第 1 页映射到第 3 页框时，物理地址为 14",
               "lessonAnchor": "paging-beginner"
             }
           ]
         },
         {
-          "label": "连续虚拟页如何放进离散物理页框",
+          "label": "分页与离散分配",
           "lessonAnchor": "paging-pages-frames",
           "children": [
             {
@@ -351,7 +351,7 @@
           ]
         },
         {
-          "label": "多级页表和访存时长",
+          "label": "多级页表与访存时间",
           "lessonAnchor": "paging-detail-2",
           "children": [
             {
@@ -369,7 +369,7 @@
           ]
         },
         {
-          "label": "从地址翻译到返回数据",
+          "label": "地址转换和数据缓存",
           "lessonAnchor": "paging-address-and-cache",
           "children": [
             {
@@ -387,7 +387,7 @@
           ]
         },
         {
-          "label": "用同一地址走三条转换路径",
+          "label": "快表命中、查页表与缺页",
           "lessonAnchor": "paging-two-level-walk",
           "children": [
             {
@@ -409,7 +409,7 @@
           ]
         },
         {
-          "label": "把地址转换和耗时算在同一张纸上",
+          "label": "地址字段和访问耗时",
           "lessonAnchor": "paging-example",
           "children": [
             {
@@ -433,7 +433,7 @@
       "target": "segmentation",
       "children": [
         {
-          "label": "分内存时，也能按程序的用途划分吗？",
+          "label": "段的逻辑用途与访问权限",
           "lessonAnchor": "segmentation-beginner",
           "children": [
             {
@@ -441,13 +441,13 @@
               "lessonAnchor": "segmentation-beginner"
             },
             {
-              "label": "先查段起点和长度，再看段页结合时怎样按页定位",
+              "label": "分段用段基址和段长检查并定位，段页式在段内再按页号找到页框",
               "lessonAnchor": "segmentation-beginner"
             }
           ]
         },
         {
-          "label": "基本分段",
+          "label": "基本分段与外部碎片",
           "lessonAnchor": "segmentation-detail-1",
           "children": [
             {
@@ -466,7 +466,7 @@
           ]
         },
         {
-          "label": "段表逐步查找与越界判断",
+          "label": "段表定位与地址检查",
           "lessonAnchor": "segmentation-table-walk",
           "children": [
             {
@@ -488,7 +488,7 @@
           ]
         },
         {
-          "label": "段页式的三段地址",
+          "label": "段页式地址组成",
           "lessonAnchor": "segmentation-detail-2",
           "children": [
             {
@@ -506,7 +506,7 @@
           ]
         },
         {
-          "label": "分页、分段与段页式分别保留什么",
+          "label": "分页、分段与段页式的比较",
           "lessonAnchor": "segmentation-method-comparison",
           "children": [
             {
@@ -524,7 +524,7 @@
           ]
         },
         {
-          "label": "判定一个边界访问和一个正常访问",
+          "label": "段内偏移的边界条件",
           "lessonAnchor": "segmentation-example",
           "children": [
             {
@@ -548,7 +548,7 @@
       "target": "virtual-memory",
       "children": [
         {
-          "label": "文件很大，为什么能先看到开头几行？",
+          "label": "虚拟内存、按需调页与缺页",
           "lessonAnchor": "virtual-memory-beginner",
           "children": [
             {
@@ -562,7 +562,7 @@
           ]
         },
         {
-          "label": "局部性与页面状态",
+          "label": "局部性、访问位和修改位",
           "lessonAnchor": "virtual-memory-detail-1",
           "children": [
             {
@@ -581,7 +581,7 @@
           ]
         },
         {
-          "label": "部分驻留让程序按需取得页面",
+          "label": "部分驻留与后备存储",
           "lessonAnchor": "virtual-memory-layers",
           "children": [
             {
@@ -621,7 +621,7 @@
           ]
         },
         {
-          "label": "区分缺页异常与设备中断，再估算耗时",
+          "label": "缺页异常、设备中断与访存耗时",
           "lessonAnchor": "virtual-memory-fault-cost",
           "children": [
             {
@@ -629,7 +629,7 @@
               "lessonAnchor": "virtual-memory-fault-cost"
             },
             {
-              "label": "空闲框先用｜已满再看牺牲页和回写",
+              "label": "有空闲页框时直接使用，页框满时选择牺牲页，修改过的牺牲页须按需回写",
               "lessonAnchor": "virtual-memory-fault-cost"
             },
             {
@@ -639,7 +639,7 @@
           ]
         },
         {
-          "label": "区分干净牺牲页、脏牺牲页和非法地址",
+          "label": "合法性、脏页写回与干净页回收",
           "lessonAnchor": "virtual-memory-example",
           "children": [
             {
@@ -663,15 +663,15 @@
       "target": "page-replacement",
       "children": [
         {
-          "label": "内存里的两个位置都满了，来了第三页怎么办？",
+          "label": "缺页时的页框选择",
           "lessonAnchor": "page-replacement-beginner",
           "children": [
             {
-              "label": "本节算例遇到缺页且分配给程序的页框已满时选择换出",
+              "label": "访问的页尚未驻留且分给进程的页框已满时，置换算法选择一个旧页让出页框",
               "lessonAnchor": "page-replacement-beginner"
             },
             {
-              "label": "先进先出看谁先到，最近最少使用看谁上次最早用过",
+              "label": "先进先出按页面装入时间选最早者，最近最少使用按上次访问时间选最早者",
               "lessonAnchor": "page-replacement-beginner"
             }
           ]
@@ -700,7 +700,7 @@
           ]
         },
         {
-          "label": "手算先进先出的贝拉迪异常",
+          "label": "先进先出的贝拉迪异常",
           "lessonAnchor": "page-replacement-belady",
           "children": [
             {
@@ -708,7 +708,7 @@
               "lessonAnchor": "page-replacement-belady"
             },
             {
-              "label": "初装也是缺页｜换出次数要扣首次填空框",
+              "label": "空闲页框的首次填充计入缺页次数，但无需换出任何页",
               "lessonAnchor": "page-replacement-belady"
             },
             {
@@ -718,7 +718,7 @@
           ]
         },
         {
-          "label": "最优置换看下一次使用，最近最少使用看上一次使用",
+          "label": "未来访问与最近访问记录",
           "lessonAnchor": "page-replacement-future-and-recency",
           "children": [
             {
@@ -736,7 +736,7 @@
           ]
         },
         {
-          "label": "时钟置换、改进型时钟置换",
+          "label": "基本时钟置换与改进型时钟置换",
           "lessonAnchor": "page-replacement-detail-2",
           "children": [
             {
@@ -754,7 +754,7 @@
           ]
         },
         {
-          "label": "从同一个指针推演两种时钟置换",
+          "label": "时钟置换的指针与状态位",
           "lessonAnchor": "page-replacement-clock-trace",
           "children": [
             {
@@ -762,7 +762,7 @@
               "lessonAnchor": "page-replacement-clock-trace"
             },
             {
-              "label": "改进型｜先整圈找 (0,0)，再按题设找 (0,1) 与清引用位",
+              "label": "改进型时钟置换优先找未访问、未修改的页 (0,0)，下一轮查找 (0,1) 并清除经过页的访问位",
               "lessonAnchor": "page-replacement-clock-trace"
             },
             {
@@ -772,7 +772,7 @@
           ]
         },
         {
-          "label": "基本时钟置换清完一圈后如何继续",
+          "label": "基本时钟置换的环形扫描",
           "lessonAnchor": "page-replacement-clock-simple-steps",
           "children": [
             {
@@ -790,7 +790,7 @@
           ]
         },
         {
-          "label": "改进型时钟置换如何跨轮选干净页",
+          "label": "改进型时钟置换的分轮选择",
           "lessonAnchor": "page-replacement-clock-extra-rounds",
           "children": [
             {
@@ -808,7 +808,7 @@
           ]
         },
         {
-          "label": "最少使用次数置换按访问次数淘汰，再用时初始化计数",
+          "label": "最少使用次数置换",
           "lessonAnchor": "page-replacement-lfu",
           "children": [
             {
@@ -826,7 +826,7 @@
           ]
         },
         {
-          "label": "分别找先进先出、最近最少使用遇到页 4 时的牺牲页",
+          "label": "装入时间与最近访问时间的淘汰比较",
           "lessonAnchor": "page-replacement-example",
           "children": [
             {
@@ -850,11 +850,11 @@
       "target": "frame-allocation",
       "children": [
         {
-          "label": "给一个程序留多少内存，才能少来回搬？",
+          "label": "页框不足与抖动",
           "lessonAnchor": "frame-allocation-beginner",
           "children": [
             {
-              "label": "驻留集看当前在内存的页，工作集看近期实际要求哪些页",
+              "label": "驻留集是进程当前在内存的页，工作集是最近一段访问窗口实际使用的不同页面",
               "lessonAnchor": "frame-allocation-beginner"
             },
             {
@@ -864,7 +864,7 @@
           ]
         },
         {
-          "label": "驻留集与工作集各自统计什么",
+          "label": "驻留集与工作集",
           "lessonAnchor": "frame-resident-set",
           "children": [
             {
@@ -882,7 +882,7 @@
           ]
         },
         {
-          "label": "分配和置换的两个维度",
+          "label": "固定、可变分配与置换范围",
           "lessonAnchor": "frame-allocation-detail-1",
           "children": [
             {
@@ -891,7 +891,7 @@
               "highlight": true
             },
             {
-              "label": "局部/全局｜候选页来自哪里",
+              "label": "局部置换只在本进程的页框中选牺牲页，全局置换允许选其他进程的页框",
               "lessonAnchor": "frame-allocation-detail-1"
             },
             {
@@ -901,7 +901,7 @@
           ]
         },
         {
-          "label": "用两个进程辨认局部与全局置换",
+          "label": "局部置换与全局置换",
           "lessonAnchor": "frame-replacement-scope",
           "children": [
             {
@@ -937,7 +937,7 @@
           ]
         },
         {
-          "label": "页框不足如何形成抖动",
+          "label": "抖动的反馈与缓解",
           "lessonAnchor": "frame-thrashing-feedback",
           "children": [
             {
@@ -955,7 +955,7 @@
           ]
         },
         {
-          "label": "初始页框分配与调入时机",
+          "label": "初始页框分配和调入时机",
           "lessonAnchor": "frame-allocation-detail-3",
           "children": [
             {
@@ -973,7 +973,7 @@
           ]
         },
         {
-          "label": "判断三个页框能否装下当前工作集",
+          "label": "工作集与配额的比较",
           "lessonAnchor": "frame-allocation-example",
           "children": [
             {
@@ -997,7 +997,7 @@
       "target": "mapped-files",
       "children": [
         {
-          "label": "同是读草稿，能不能把它当作一段内存来读？",
+          "label": "普通读取、文件映射与私有写入",
           "lessonAnchor": "mapped-files-beginner",
           "children": [
             {
@@ -1011,7 +1011,7 @@
           ]
         },
         {
-          "label": "内存映射与文件偏移",
+          "label": "文件偏移和虚拟地址的映射",
           "lessonAnchor": "mapped-files-detail-1",
           "children": [
             {
@@ -1030,7 +1030,7 @@
           ]
         },
         {
-          "label": "同一文件分别经 read 和内存映射进入编辑器",
+          "label": "读取调用与内存映射的数据路径",
           "lessonAnchor": "mapped-files-read-vs-mmap",
           "children": [
             {
@@ -1052,7 +1052,7 @@
           ]
         },
         {
-          "label": "私有映射和写时复制",
+          "label": "私有映射与写时复制",
           "lessonAnchor": "mapped-files-detail-2",
           "children": [
             {
@@ -1070,7 +1070,7 @@
           ]
         },
         {
-          "label": "计算内存映射区间中的文件偏移",
+          "label": "映射区间的偏移计算",
           "lessonAnchor": "mapped-files-example",
           "children": [
             {

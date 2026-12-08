@@ -54,7 +54,7 @@
       "target": "data-basics",
       "children": [
         {
-          "label": "为什么同样的八个开关能表示不同的数？",
+          "label": "位串与数据类型",
           "target": "data-basics",
           "children": [
             {
@@ -96,7 +96,7 @@
           ]
         },
         {
-          "label": "一张地址图看清对齐、填充和大小端",
+          "label": "对齐、填充和大小端",
           "target": "data-basics",
           "children": [
             {
@@ -108,7 +108,7 @@
           ]
         },
         {
-          "label": "同一位串的解释与跨边界读取",
+          "label": "位串的解释与跨边界读取",
           "target": "data-basics",
           "children": [
             {
@@ -120,7 +120,7 @@
           ]
         },
         {
-          "label": "地址递增时怎样读一个多字节整数",
+          "label": "多字节整数的地址顺序",
           "target": "data-basics",
           "children": [
             {
@@ -138,11 +138,11 @@
       "target": "radix-conversion",
       "children": [
         {
-          "label": "为什么二进制的 10 等于十进制的 2？",
+          "label": "进位规则和位权",
           "target": "radix-conversion",
           "children": [
             {
-              "label": "从个位到左边依次乘基数，用 101 展开位权",
+              "label": "二进制相邻位权相差两倍，101₂ ＝ 1×2²＋0×2¹＋1×2⁰ ＝ 5",
               "target": "radix-conversion",
               "lessonAnchor": "beginner-radix-conversion",
               "highlight": true
@@ -176,7 +176,7 @@
           ]
         },
         {
-          "label": "循环二进制小数与 8421 BCD",
+          "label": "循环二进制小数与 8421 二进制编码十进制",
           "target": "radix-conversion",
           "children": [
             {
@@ -188,7 +188,7 @@
           ]
         },
         {
-          "label": "位权、除基取余和乘基取整",
+          "label": "位权展开、除基取余与乘基取整",
           "target": "radix-conversion",
           "children": [
             {
@@ -206,11 +206,11 @@
       "target": "fixed-encoding",
       "children": [
         {
-          "label": "机器怎样在八个位里装进一个负数？",
+          "label": "符号位与数值位",
           "target": "fixed-encoding",
           "children": [
             {
-              "label": "固定八个位，用正负 6 看符号和数值怎样编码",
+              "label": "八位原码最高位标记正负，正 6 编码为 00000110，负 6 编码为 10000110",
               "target": "fixed-encoding",
               "lessonAnchor": "beginner-fixed-encoding",
               "highlight": true
@@ -277,7 +277,7 @@
           ]
         },
         {
-          "label": "四种 8 位编码在边界如何不同",
+          "label": "四种八位编码的边界",
           "target": "fixed-encoding",
           "children": [
             {
@@ -289,7 +289,7 @@
           ]
         },
         {
-          "label": "为什么同一位串会读成不同整数",
+          "label": "位串在补码和无符号编码中的值",
           "target": "fixed-encoding",
           "children": [
             {
@@ -307,11 +307,11 @@
       "target": "floating-format",
       "children": [
         {
-          "label": "为什么科学计数法能同时写很大和很小的数？",
+          "label": "科学计数法与浮点数",
           "target": "floating-format",
           "children": [
             {
-              "label": "先懂有效数字和指数，再数符号、阶码、尾数的位",
+              "label": "浮点编码的符号控制正负，阶码记录比例尺度，尾数字段记录有效数字",
               "target": "floating-format",
               "lessonAnchor": "beginner-floating-format",
               "highlight": true
@@ -372,7 +372,7 @@
           ]
         },
         {
-          "label": "单精度最小正规数与最大非正规数相隔多少",
+          "label": "单精度正规数与非正规数的分界",
           "target": "floating-format",
           "children": [
             {
@@ -384,7 +384,7 @@
           ]
         },
         {
-          "label": "浮点字段分别控制符号、尺度和有效数字",
+          "label": "符号、阶码与尾数",
           "target": "floating-format",
           "children": [
             {
@@ -396,7 +396,7 @@
           ]
         },
         {
-          "label": "怎样先分辨特殊值，再解释精度",
+          "label": "特殊值与舍入精度",
           "target": "floating-format",
           "children": [
             {
@@ -414,11 +414,11 @@
       "target": "c-conversions",
       "children": [
         {
-          "label": "同一个负数为什么换一种类型就变大了？",
+          "label": "同一位串的有符号和无符号值",
           "target": "c-conversions",
           "children": [
             {
-              "label": "先写位宽和类型，再追踪运算前的转换",
+              "label": "在 32 位有符号和无符号整数混合比较中，有符号的 −1 转换为无符号数 4 294 967 295",
               "target": "c-conversions",
               "lessonAnchor": "beginner-c-conversions",
               "highlight": true
@@ -426,11 +426,11 @@
           ]
         },
         {
-          "label": "C 数据类型与表示",
+          "label": "C 语言的数据类型与表示",
           "target": "c-conversions",
           "children": [
             {
-              "label": "整数宽度与符号｜先读题目给定 int、short 宽度",
+              "label": "整数类型的位宽由实现决定，有符号和无符号类型同宽时的表示范围不同",
               "target": "c-conversions",
               "highlight": true
             },
@@ -456,7 +456,7 @@
           ]
         },
         {
-          "label": "同一个负数参与两次比较",
+          "label": "有符号与无符号整数的混合比较",
           "target": "c-conversions",
           "children": [
             {
@@ -468,7 +468,7 @@
           ]
         },
         {
-          "label": "不同宽度间的转换先看目标类型",
+          "label": "扩展、截断与目标类型",
           "target": "c-conversions",
           "children": [
             {
@@ -480,7 +480,7 @@
           ]
         },
         {
-          "label": "转换发生在运算前还是运算后",
+          "label": "运算前提升与赋值转换",
           "target": "c-conversions",
           "children": [
             {

@@ -107,10 +107,15 @@ test('computer organization preserves the pinned chapter order and links all les
     assert.deepEqual(data.lessons.mindmap.map(node => node.target), [...sectionIds]);
     for (const branch of data.lessons.mindmap) {
       assert.ok(branch.children.length);
+      for (const topic of branch.children) {
+        assert.doesNotMatch(topic.label, /[？?]|自查|自测|练习|导读|^(?:为什么|怎样|怎么|先看)/);
+        assert.ok(topic.children.length > 0);
+      }
       const leaves = branch.children.flatMap(topic => topic.children);
       assert.ok(leaves.length >= 2);
       assert.ok(leaves.some(leaf => leaf.highlight));
       assert.ok(leaves.every(leaf => leaf.target === branch.target && leaf.label.trim() && !leaf.children));
+      assert.ok(leaves.every(leaf => !/[？?]/.test(leaf.label)));
       const newLeaves = leaves.filter(leaf => leaf.lessonAnchor);
       const expectedAnchors = [`beginner-${branch.target}`];
       expectedAnchors.push(...[...workedExamples.entries()]
@@ -232,7 +237,7 @@ test('computer organization preserves the pinned chapter order and links all les
   const { data: storage } = readPage(`${route}/04.html`);
   const cache = storage.lessons.mindmap.find(branch => branch.target === 'cache');
   assert.ok(cache.children.find(topic => topic.label === '地址映射').children
-    .some(leaf => leaf.label.includes('Tag 20 / Index 6 / Offset 6 位')));
+    .some(leaf => leaf.label.includes('标记 20 位、组号 6 位、块内偏移 6 位')));
 });
 
 test('computer organization reconciles the supplemental source inventory and keeps audit data internal', () => {

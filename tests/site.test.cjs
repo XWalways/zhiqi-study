@@ -409,12 +409,28 @@ test('computer/network builds the lecture and supplements with diagram and quiz 
     const checkMap = nodes => {
       for (const node of nodes) {
         assert.ok(sections.has(node.target), node.label);
+        assert.doesNotMatch(node.label, /[？?]$|为什么|如何|怎样|怎么|^(?:先看|先读|跟踪)|(?:传播区别|全面对比)$/, node.label);
         targets.add(node.target);
         if (node.children) checkMap(node.children);
       }
     };
     checkMap(data.lessons.mindmap);
     assert.deepEqual(targets, sections);
+    const mapTopics = data.lessons.mindmap.flatMap(group => group.children);
+    assert.deepEqual(mapTopics.map(topic => topic.target), [...sections]);
+    assert.ok(mapTopics.every(topic => topic.children.length >= 3));
+    const topicText = target => mapTopics.find(topic => topic.target === target).children.map(node => node.label).join('\n');
+    if (id === '02') {
+      assert.match(topicText('media'), /无线电.*绕过障碍/);
+      assert.match(topicText('media'), /地面微波.*视距/);
+      assert.match(topicText('media'), /卫星通信.*240 ms/);
+    }
+    if (id === '04') {
+      assert.match(topicText('network-services'), /Wi-Fi、以太网、光接入.*查目的网络.*重新封装/);
+      assert.match(topicText('network-services'), /家乡地址.*转交地址.*注册/);
+      assert.match(topicText('rip'), /2 跳和 5 跳.*3 跳和 6 跳.*A 为下一跳/);
+      assert.match(topicText('rip'), /16 表示不可达/);
+    }
     assert.ok(data.chapter.visuals.length);
     assert.ok(html.includes('assets/visuals/network-visuals.js'));
     for (const visual of data.chapter.visuals) {

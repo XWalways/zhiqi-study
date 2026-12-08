@@ -113,20 +113,20 @@
           "target": "transport",
           "children": [
             {
-              "label": "网络层管主机到主机，传输层靠端口管应用进程到进程",
+              "label": "分层交付｜网络层把数据报送到目的主机或接口，传输层按协议、端口与连接信息把数据交给目标应用进程",
               "target": "transport",
               "highlight": true
             },
             {
-              "label": "套接字 Socket = IP 地址 : 端口号；中间路由器不跑传输层",
+              "label": "通信端点｜网络端点可用 IP 地址和端口号表示，例如 192.0.2.10:52341。传输连接由两端主机维护，普通路由器逐跳转发 IP 数据报",
               "target": "transport"
             },
             {
-              "label": "TCP（可靠字节流）vs UDP（无连接低时延数据报）按需选用",
+              "label": "两种传输服务｜传输控制协议（TCP）提供可靠有序的字节流，用户数据报协议（UDP）以独立数据报无连接发送，应用可自行处理可靠性",
               "target": "transport"
             },
             {
-              "label": "从送到一台主机到送给一个进程",
+              "label": "同一监听端口的多条连接｜服务器可用同一 IP 和端口接收多个客户端的请求，以源、目的 IP 和源、目的端口组成的四元组区别 TCP 连接",
               "target": "transport",
               "lessonAnchor": "net-topic-process-to-process"
             }
@@ -137,55 +137,59 @@
           "target": "ports",
           "children": [
             {
-              "label": "三段端口：熟知 0–1023 / 注册 / 临时 49152–65535",
+              "label": "端口号范围｜端口占 16 位，0–1023 为系统端口，1024–49151 为用户端口，49152–65535 为动态或私有端口",
               "target": "ports",
               "highlight": true
             },
             {
-              "label": "TCP(6)、UDP(17)、SCTP(132) 与 QUIC",
+              "label": "协议号与承载关系｜IP 协议号 6 为 TCP，17 为 UDP，132 为流控制传输协议（SCTP）。QUIC 由 UDP 承载，在其上提供加密和可靠的数据流",
               "target": "ports"
             },
             {
-              "label": "发送端复用，接收端分用与 TCP 四元组",
+              "label": "传输层复用和分用｜多个应用使用同一套传输协议发送。接收端按协议和端点信息分流，已建立的 TCP 连接按四元组匹配",
               "target": "ports"
             },
             {
-              "label": "端口、套接字、复用和分用",
+              "label": "网页服务与客户端端口｜同一服务器的 HTTPS 可监听 443，客户端通常从本机临时端口发出，回包送回该端口对应的应用或连接",
               "target": "ports",
               "lessonAnchor": "net-topic-ports-sockets"
             }
           ]
         },
         {
-          "label": "UDP 和 TCP 的差异",
+          "label": "用户数据报与可靠字节流",
           "target": "udp-tcp",
           "children": [
             {
-              "label": "TCP（连接/字节流/≥20 B/可靠/流控拥塞/单播）vs UDP（无连接/报文/8 B/尽力/支持组广播）",
+              "label": "TCP 和 UDP 的交付单位｜TCP 先建连接，按字节编号并可靠重传，向应用交付没有消息边界的字节流。UDP 保留数据报边界，原生支持组播和广播所用的无连接发送",
               "target": "udp-tcp",
               "highlight": true
             },
             {
-              "label": "UDP 8 B 首部：源端口、目的端口、长度、校验和（含 12 B 伪首部）",
+              "label": "UDP 的 8 B 首部｜源端口、目的端口、长度和校验和各占 2 B。长度含首部和数据，校验还覆盖含 IP 地址及协议号等信息的伪首部",
               "target": "udp-tcp"
             },
             {
-              "label": "应用层可基于 UDP 自行构建可靠性（如 QUIC / TFTP）",
+              "label": "UDP 上的可靠机制｜QUIC 自行实现可靠流、流控和拥塞控制，简单文件传输协议（TFTP）用块编号、确认和超时重传",
               "target": "udp-tcp"
             },
             {
-              "label": "UDP 校验和按 16 位反码加法回卷，再按位取反",
+              "label": "校验和算法｜把伪首部、首部和数据按 16 位字做反码加法，最高位进位回卷到最低位，再按位取反。奇数字节在计算时补 0",
               "target": "udp-tcp"
             },
             {
-              "label": "逐条比较 UDP 数据报与 TCP 字节流",
+              "label": "连接控制与开销｜TCP 最小首部 20 B，管理接收窗口和拥塞窗口。UDP 固定首部 8 B，协议本身不重传，也不维护接收或拥塞窗口",
               "target": "udp-tcp",
               "lessonAnchor": "net-topic-delivery-choices"
             },
             {
-              "label": "读 UDP 的四个字段并复算校验",
+              "label": "UDP 长度与校验范围｜8 B 首部携带 12 B 数据时，UDP 长度字段为 20 B。IPv4 下的 12 B 伪首部只参与校验，不计入 UDP 长度",
               "target": "udp-tcp",
               "lessonAnchor": "net-topic-udp-header-checksum"
+            },
+            {
+              "label": "UDP 反码校验算例｜FFFE₁₆ 加 0005₁₆ 后进位回卷为 0004₁₆，加 0011₁₆ 得 0015₁₆，取反得 FFEA₁₆。接收端把校验和一并相加，正确的反码和为 FFFF₁₆",
+              "target": "udp-tcp"
             }
           ]
         }
@@ -200,24 +204,24 @@
           "target": "flow-control",
           "children": [
             {
-              "label": "通告 rwnd 与发送窗口",
+              "label": "接收窗口（rwnd）｜接收方在确认报文中通告剩余可接收的字节数。应用读走数据并释放缓冲空间后，窗口可增大",
               "target": "flow-control",
               "highlight": true
             },
             {
-              "label": "窗口为零暂停常规发送",
+              "label": "零窗口｜接收方通告窗口为 0 时，发送端暂停普通新数据，等待窗口重新开放",
               "target": "flow-control"
             },
             {
-              "label": "持续计时和窗口探测",
+              "label": "持续计时器与探测｜恢复窗口的通知可能丢失。持续计时器让发送端定期发零窗口探测，促使接收端重报窗口大小",
               "target": "flow-control"
             },
             {
-              "label": "可新增量取两个窗口较小值再扣除在途字节",
+              "label": "可新增发量｜取接收窗口和拥塞窗口中的较小值，再减已发送未确认的在途字节。结果低于 0 时新增发量为 0",
               "target": "flow-control"
             },
             {
-              "label": "接收方还能存多少，与网络允许送多少",
+              "label": "双重窗口示例｜接收窗口 12 KB、拥塞窗口 8 KB、在途 5 KB 时，发送端最多新增 3 KB。接收窗口反映缓冲空间，拥塞窗口反映路径承载限制",
               "target": "flow-control",
               "lessonAnchor": "net-topic-window-limits"
             }
@@ -228,27 +232,31 @@
           "target": "congestion",
           "children": [
             {
-              "label": "核心缩写：cwnd（拥塞窗口）、ssthresh（慢启动阈值）、MSS、RTT",
+              "label": "TCP 拥塞控制量｜拥塞窗口（cwnd）限制在途量，慢启动阈值（ssthresh）控制增长阶段，最大报文段数据长度（MSS）作为常见增长单位，往返时间（RTT）用于观察一轮",
               "target": "congestion",
               "highlight": true
             },
             {
-              "label": "慢启动（每 RTT 翻倍）与拥塞避免（每 RTT +1 MSS）",
+              "label": "慢启动和拥塞避免｜经典按轮模型中，慢启动每个往返时间使窗口近似翻倍，到阈值后转为拥塞避免，每轮约增加 1 MSS",
               "target": "congestion"
             },
             {
-              "label": "超时归 1 重启 vs 3 个重复 ACK（Reno 减半快速恢复）",
+              "label": "Reno 的两种降窗｜超时将拥塞窗口降为 1 MSS 并重新慢启动。收到三个重复确认时快速重传，经快速恢复后窗口约减半",
               "target": "congestion"
             },
             {
-              "label": "为什么慢开始会越发越快，又何时改成线性增长",
+              "label": "慢启动到线性增长示例｜初值 1 MSS、阈值 8 MSS 的经典演算中，拥塞窗口逐轮为 1、2、4、8，再变为 9、10 MSS",
               "target": "congestion",
               "lessonAnchor": "net-topic-grow-and-back-off"
             },
             {
-              "label": "三次重复 ACK 与超时是两种不同信号",
+              "label": "丢包反馈｜重复确认说明缺口之后仍有数据到达，可在定时器到期前补发缺失段。超时表示在期限内没有收到所需确认，触发更保守的降窗",
               "target": "congestion",
               "lessonAnchor": "net-topic-fast-retransmit-and-recovery"
+            },
+            {
+              "label": "拥塞的成因与反馈｜到达速率持续大于链路发出速率，队列会积压并可能丢包。显式拥塞通知（ECN）可在支持的路径上标记拥塞，端系统据此减少发送",
+              "target": "congestion"
             }
           ]
         },
@@ -257,22 +265,26 @@
           "target": "timeout",
           "children": [
             {
-              "label": "RTT 采样和 SRTT",
+              "label": "平滑往返时间（SRTT）｜用实测 RTT 对旧估计作加权更新，典型新样本权重为 1/8",
               "target": "timeout",
               "highlight": true
             },
             {
-              "label": "波动估计 RTTVAR",
+              "label": "往返时间偏差（RTTVAR）｜以实测 RTT 与更新前 SRTT 的绝对差估计波动，典型新偏差权重为 1/4。重传超时常按 SRTT 加 4 倍偏差估计，再考虑时钟粒度和上下限",
               "target": "timeout"
             },
             {
-              "label": "Karn 与指数退避",
+              "label": "卡恩算法与指数退避｜某确认若无法区分对应原发还是重传，就不用它更新往返时间估计。超时后通常加倍重传超时值",
               "target": "timeout"
             },
             {
-              "label": "估计往返时间与重传超时",
+              "label": "重传超时示例｜旧 SRTT 为 100 ms、旧偏差 20 ms、新样本 140 ms，先算新偏差 25 ms，再算新 SRTT 105 ms。忽略粒度和上下限时得到 205 ms",
               "target": "timeout",
               "lessonAnchor": "net-topic-smooth-rtt-and-rto"
+            },
+            {
+              "label": "初始采样与时钟粒度｜第一个可用样本为 R 时，平滑往返时间 SRTT 取 R，往返时间偏差 RTTVAR 取 R/2。重传超时的计算为 SRTT＋max(时钟粒度, 4×RTTVAR)，并受实现的上下限约束",
+              "target": "timeout"
             }
           ]
         },
@@ -281,27 +293,31 @@
           "target": "tcp-reliability",
           "children": [
             {
-              "label": "按字节编号（seq）与累计确认（ack = 下一期望连续字节）",
+              "label": "序号和累计确认｜序号标明本段首个数据字节。确认号是下一期待的连续字节编号，也累计确认此前所有字节",
               "target": "tcp-reliability",
               "highlight": true
             },
             {
-              "label": "失序缓存、3 个重复 ACK 触发快速重传与 SACK 选择确认",
+              "label": "失序与快速重传｜接收端可缓存高于当前缺口的乱序数据，并重复确认缺口处的期望编号。发端收到三个重复确认后可快速重传",
               "target": "tcp-reliability"
             },
             {
-              "label": "SYN 与 FIN 不带数据但各占 1 个序号",
+              "label": "控制标志占用序号｜建立连接的同步标志（SYN）和结束发送的终止标志（FIN）各占一个序号，纯确认通常不占",
               "target": "tcp-reliability"
             },
             {
-              "label": "窗口移动时哪些字节能删除，哪些要等待",
+              "label": "发送缓存与窗口左边界｜累计确认推进后，发送端可释放确认号之前的字节。尚未被确认的在途字节仍需保存以便重传",
               "target": "tcp-reliability",
               "lessonAnchor": "net-topic-cumulative-window"
             },
             {
-              "label": "SACK 让发送端知道缺口以外收到了什么",
+              "label": "选择确认（SACK）｜在累计确认仍指向最早缺口时，另报已收到的非连续数据块。发送端据此优先补发未收到的范围",
               "target": "tcp-reliability",
               "lessonAnchor": "net-topic-selective-ack-blocks"
+            },
+            {
+              "label": "累计确认与选择确认算例｜收到字节 1001–1300 和 1601–1900 时，累计确认仍为 1301，选择确认可报告 [1601,1901)。补齐 1301–1600 后，累计确认可推进到 1901",
+              "target": "tcp-reliability"
             }
           ]
         }
@@ -316,20 +332,20 @@
           "target": "tcp-open",
           "children": [
             {
-              "label": "三次握手报文（SYN → SYN+ACK → ACK）与状态迁移",
+              "label": "建连的报文与状态｜客户发同步请求（SYN）进入 SYN-SENT，服务端回同步并确认（SYN＋ACK）进入 SYN-RECEIVED，客户端回 ACK 后双方完成连接建立",
               "target": "tcp-open",
               "highlight": true
             },
             {
-              "label": "为何需三次：双向验证收发能力 + 防止历史滞留旧 SYN 浪费服务器资源",
+              "label": "初始序号与识别旧请求｜双方各自通告初始序号并确认对方的序号。服务器收到最后的确认后才完成建连，因此单个滞留的旧 SYN 不足以完成连接",
               "target": "tcp-open"
             },
             {
-              "label": "SYN 选项协商（MSS/窗口扩大/SACK）与 SYN Flood / SYN Cookie 防御",
+              "label": "握手中的选项｜可在 SYN 中通告最大报文段数据长度、窗口扩大因子与选择确认能力。SYN Cookie 机制可推迟分配半连接状态",
               "target": "tcp-open"
             },
             {
-              "label": "为什么建立 TCP 要确认两个方向",
+              "label": "三次握手的序号示例｜客户端 SYN 序号 x，服务端 SYN＋ACK 序号 y 并确认 x＋1。客户端最后确认 y＋1，双方由此确认两个方向的初始序号",
               "target": "tcp-open",
               "lessonAnchor": "net-topic-tcp-handshake"
             }
@@ -340,20 +356,20 @@
           "target": "tcp-close",
           "children": [
             {
-              "label": "全双工各自关闭需四次挥手（FIN-WAIT-2 与 CLOSE-WAIT 半关闭）",
+              "label": "全双工的半关闭｜任一端发送 FIN 表示自己不再发送，仍可接收另一端数据。对方确认后，主动方可处于 FIN-WAIT-2，被动方可处于 CLOSE-WAIT，直到对方也发 FIN",
               "target": "tcp-close",
               "highlight": true
             },
             {
-              "label": "TIME-WAIT 等待 2MSL：防末次 ACK 丢失 + 清除网络滞留旧报文",
+              "label": "等待状态（TIME-WAIT）｜通常发送末次 ACK 的端等待两倍最大报文段生存时间（2MSL），以便重发末次确认并为旧报文过期留出时间",
               "target": "tcp-close"
             },
             {
-              "label": "TCP 11 种有限状态机（FSM）全流程速查",
+              "label": "连接释放状态｜主动关闭常依次经历 FIN-WAIT-1、FIN-WAIT-2、TIME-WAIT、CLOSED。被动端常由 CLOSE-WAIT 经 LAST-ACK 到 CLOSED",
               "target": "tcp-close"
             },
             {
-              "label": "发送结束与接收结束是两件事",
+              "label": "两个方向分别结束｜FIN 与确认可以单独发送，也可合在同一报文。收到 FIN 的一端仍可继续把剩余数据发完，再关闭自己的发送方向",
               "target": "tcp-close",
               "lessonAnchor": "net-topic-tcp-close-separately"
             }
@@ -364,20 +380,20 @@
           "target": "tcp-header",
           "children": [
             {
-              "label": "20 B 固定首部（数据偏移 ×4 B，最长 60 B）与 MSS = 1460 B 推导",
+              "label": "首部长度和最大数据长度｜数据偏移单位是 4 B，首部最小 20 B、最长 60 B。1500 B 的 IP 最大传输单元减无选项 IPv4 与 TCP 各 20 B，可带 1460 B 数据",
               "target": "tcp-header",
               "highlight": true
             },
             {
-              "label": "6 大标志位：URG / ACK / PSH / RST / SYN / FIN",
+              "label": "六个经典控制位｜紧急指针有效（URG）、确认号有效（ACK）、推送（PSH）、复位（RST）、同步建连（SYN）、结束发送（FIN）",
               "target": "tcp-header"
             },
             {
-              "label": "接收窗口 Window(rwnd) 与含 12 B IP 伪首部的强制校验和",
+              "label": "接收窗口和校验｜窗口字段通告接收空间，可使用握手协商的扩大因子。TCP 校验覆盖伪首部、TCP 首部和数据，IPv4 伪首部为 12 B",
               "target": "tcp-header"
             },
             {
-              "label": "序号、确认号和首部长度怎样一起读",
+              "label": "首部长度与确认号算例｜序号 1000、数据偏移 6、TCP 段长 124 B 时，首部 24 B，数据 100 B。连续接收且无其他占号标志时，下次确认号为 1100",
               "target": "tcp-header",
               "lessonAnchor": "net-topic-tcp-numbering"
             }
@@ -390,31 +406,35 @@
       "target": "qos",
       "children": [
         {
-          "label": "QoS 分类标记、限速与排队",
+          "label": "服务质量（QoS）的分类、限速与排队",
           "target": "qos",
           "children": [
             {
-              "label": "分类标记与流量合规：IP DSCP（高 6 位）与 802.1Q PCP（3 位）标等级｜监管 Policing 超额丢弃/重标，整形 Shaping 缓存延后发送",
+              "label": "服务质量（QoS）的分类与标记｜IP 的 6 位区分服务代码点（DSCP）和以太网标签的 3 位优先级（PCP）可标识等级。监管对超额流量丢弃或重标，整形通过缓冲延迟发送",
               "target": "qos",
               "highlight": true
             },
             {
-              "label": "令牌桶与队列调度：令牌率限长期承诺带宽、桶深定突发额度｜出口结合有界严格优先队列（语音低抖动）与按权重调度",
+              "label": "令牌桶与调度｜令牌生成速率限制长期速率，桶容量决定允许突发量。受限严格优先队列可降低语音时延和抖动，权重调度给多个队列分配带宽",
               "target": "qos"
             },
             {
-              "label": "拥塞管理与服务模型：缓冲区满载尾丢弃或 AQM/ECN 提前标记｜区分端到端预约 IntServ(RSVP) 与逐跳聚合 DiffServ",
+              "label": "两种服务模型｜综合服务（IntServ）可用资源预留协议（RSVP）为流预约资源，区分服务（DiffServ）让每一跳按流量类别聚合处理",
               "target": "qos"
             },
             {
-              "label": "队列尾部丢包为何可能让多个流一起退让",
+              "label": "尾丢弃与同步降窗｜队列满时只丢新到数据，多个 TCP 流可能在相近时间遭遇丢包并同时降窗，造成吞吐一同下降",
               "target": "qos",
               "lessonAnchor": "net-topic-queue-loss-feedback"
             },
             {
-              "label": "看队列从积压到提早发出反馈",
+              "label": "主动队列管理和显式通知｜主动队列管理（AQM）可在队列填满前丢弃或标记部分包。对支持显式拥塞通知（ECN）的流，接收端回报标记，发送端据此降窗",
               "target": "qos",
               "lessonAnchor": "net-topic-queue-management-visual"
+            },
+            {
+              "label": "令牌桶整形算例｜长期速率 10 Mb/s、桶深 125 kB 时，桶满可提供约 1 Mb 的突发额度。额度用完的新数据须等令牌补充，缓存满时仍可能丢包",
+              "target": "qos"
             }
           ]
         }

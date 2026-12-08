@@ -45,11 +45,11 @@
       "target": "io-overview",
       "children": [
         {
-          "label": "敲一个键，计算机怎样收到？",
+          "label": "键盘输入与软硬件分工",
           "target": "io-overview",
           "children": [
             {
-              "label": "先走按键进来、字符送出的路，再定位软硬件分工",
+              "label": "键盘控制器接收按键，驱动读取输入，操作系统将对应事件交给应用",
               "target": "io-overview",
               "lessonAnchor": "beginner-io-overview",
               "highlight": true
@@ -57,29 +57,29 @@
           ]
         },
         {
-          "label": "I/O 硬件系统",
+          "label": "输入输出硬件系统",
           "target": "io-overview",
           "children": [
             {
-              "label": "设备、接口、I/O 管理部件、I/O 总线｜连接 CPU、主存与外设",
+              "label": "输入输出硬件包括设备、接口、管理部件和输入输出总线，连接处理器、内存与外设",
               "target": "io-overview",
               "highlight": true
             }
           ]
         },
         {
-          "label": "I/O 软件系统",
+          "label": "输入输出软件系统",
           "target": "io-overview",
           "children": [
             {
-              "label": "用户程序、I/O 管理程序与驱动｜系统调用进入设备管理路径",
+              "label": "用户程序通过系统调用进入输入输出管理层，由设备驱动操作具体设备",
               "target": "io-overview",
               "highlight": true
             }
           ]
         },
         {
-          "label": "从驱动到控制器再到外设的数据与命令",
+          "label": "驱动、控制器和外设之间的命令与数据",
           "target": "io-overview",
           "children": [
             {
@@ -91,7 +91,7 @@
           ]
         },
         {
-          "label": "一次键盘输入怎样从设备交给程序",
+          "label": "键盘事件、缓冲与进程唤醒",
           "target": "io-overview",
           "children": [
             {
@@ -105,15 +105,15 @@
       ]
     },
     {
-      "label": "8.2 I/O设备及其特性",
+      "label": "8.2 输入输出设备及其特性",
       "target": "io-devices",
       "children": [
         {
-          "label": "为什么键盘、屏幕和磁盘要用不同方式交接数据？",
+          "label": "输入输出设备的数据单位与速率",
           "target": "io-devices",
           "children": [
             {
-              "label": "从键盘、显示和磁盘各自的数据形状理解差异",
+              "label": "键盘传递按键事件，显示设备传输连续画面，磁盘通常按块交换数据",
               "target": "io-devices",
               "lessonAnchor": "beginner-io-devices",
               "highlight": true
@@ -162,11 +162,11 @@
           ]
         },
         {
-          "label": "柱面、磁头、扇区怎样定位一块数据",
+          "label": "柱面、磁头和扇区地址",
           "target": "io-devices",
           "children": [
             {
-              "label": "CHS 算例｜每柱面 16 扇区；LBA 62 拆成柱面 3、磁头 1、扇区偏移 6",
+              "label": "柱面、磁头、扇区（CHS）示例｜每柱面 16 扇区，逻辑块地址 62 对应柱面 3、磁头 1、扇区偏移 6",
               "target": "io-devices",
               "lessonAnchor": "figure-disk-chs",
               "highlight": true
@@ -174,11 +174,11 @@
           ]
         },
         {
-          "label": "磁盘和闪存怎样取块，阵列怎样恢复数据",
+          "label": "磁盘和闪存的数据组织与磁盘阵列",
           "target": "io-devices",
           "children": [
             {
-              "label": "HDD 等待寻道和旋转；SSD 先查映射再访问 NAND；RAID 5 可用其余数据与 XOR 恢复一块",
+              "label": "机械硬盘需寻道和等待旋转，固态硬盘查映射后访问闪存，单校验磁盘阵列（RAID 5）可用剩余数据和异或校验恢复一个缺失块",
               "target": "io-devices",
               "lessonAnchor": "io-disk-flash-raid",
               "highlight": true
@@ -186,7 +186,7 @@
           ]
         },
         {
-          "label": "从磁盘的物理位置算到读完的时间",
+          "label": "机械硬盘的定位与访问时间",
           "target": "io-devices",
           "children": [
             {
@@ -198,7 +198,7 @@
           ]
         },
         {
-          "label": "闪存的写入粒度与磁盘阵列的恢复",
+          "label": "闪存写入粒度与磁盘阵列恢复",
           "target": "io-devices",
           "children": [
             {
@@ -212,15 +212,15 @@
       ]
     },
     {
-      "label": "8.3 I/O接口",
+      "label": "8.3 输入输出接口",
       "target": "io-interface",
       "children": [
         {
-          "label": "驱动怎样告诉设备“现在读”，又怎样知道“完成了”？",
+          "label": "输入输出接口的控制、状态与数据",
           "target": "io-interface",
           "children": [
             {
-              "label": "状态回答是否就绪，数据交内容，控制接命令",
+              "label": "控制寄存器接收命令，状态寄存器报告就绪或错误，数据寄存器传递数据",
               "target": "io-interface",
               "lessonAnchor": "beginner-io-interface",
               "highlight": true
@@ -228,7 +228,7 @@
           ]
         },
         {
-          "label": "I/O接口的功能",
+          "label": "输入输出接口的功能",
           "target": "io-interface",
           "children": [
             {
@@ -239,7 +239,7 @@
           ]
         },
         {
-          "label": "I/O接口的结构",
+          "label": "输入输出接口的结构",
           "target": "io-interface",
           "children": [
             {
@@ -250,40 +250,40 @@
           ]
         },
         {
-          "label": "I/O接口的编址",
+          "label": "输入输出接口的编址",
           "target": "io-interface",
           "children": [
             {
-              "label": "统一编址（MMIO）｜接口地址占用内存地址空间，通过 LOAD/STORE 访问",
+              "label": "存储器映射输入输出（MMIO）把设备寄存器编入内存地址空间，使用访存指令读写",
               "target": "io-interface",
               "highlight": true
             }
           ]
         },
         {
-          "label": "I/O接口的软件架构",
+          "label": "输入输出接口的软件架构",
           "target": "io-interface",
           "children": [
             {
-              "label": "驱动管理和应用接口｜调用层使用统一 API，驱动了解具体寄存器位",
+              "label": "应用使用统一的编程接口，驱动按设备要求读取或设置寄存器位",
               "target": "io-interface",
               "highlight": true
             }
           ]
         },
         {
-          "label": "I/O接口的分类",
+          "label": "输入输出接口的分类",
           "target": "io-interface",
           "children": [
             {
-              "label": "按传送、控制和可编程能力分类｜串行、并行，查询、中断、DMA",
+              "label": "接口可按串行或并行传送分类，也可按查询、中断或直接存储器访问的控制方式分类",
               "target": "io-interface",
               "highlight": true
             }
           ]
         },
         {
-          "label": "同一个状态寄存器的两种编址路径",
+          "label": "独立端口编址与存储器映射编址",
           "target": "io-interface",
           "children": [
             {
@@ -295,11 +295,11 @@
           ]
         },
         {
-          "label": "一次 MMIO 读写怎样选中接口寄存器",
+          "label": "存储器映射输入输出的地址译码",
           "target": "io-interface",
           "children": [
             {
-              "label": "命中 0xF000 基址窗后低偏移选择 CONTROL/STATUS/DATA，读写控制决定数据总线方向",
+              "label": "地址落在 0xF000 开始的设备区域时，低位偏移选择控制、状态或数据寄存器，读写信号决定数据传送方向",
               "target": "io-interface",
               "lessonAnchor": "io-register-decode",
               "highlight": true
@@ -311,7 +311,7 @@
           "target": "io-interface",
           "children": [
             {
-              "label": "状态表示接口是否准备好；数据寄存器才承载读取值",
+              "label": "就绪位表示接口可进行下一次数据交换，地址译码使处理器访问指定寄存器",
               "target": "io-interface",
               "lessonAnchor": "learn-io-interface-status-handshake",
               "highlight": true
@@ -321,15 +321,15 @@
       ]
     },
     {
-      "label": "8.4 I/O控制方式",
+      "label": "8.4 输入输出控制方式",
       "target": "io-control",
       "children": [
         {
-          "label": "等设备做完时，处理器要一直盯着吗？",
+          "label": "查询、中断与设备直接搬运",
           "target": "io-control",
           "children": [
             {
-              "label": "从谁等待、谁搬运区分查询、中断和直接存储器访问",
+              "label": "查询时处理器轮询，中断时设备通知处理器，直接存储器访问时控制器搬运数据块",
               "target": "io-control",
               "lessonAnchor": "beginner-io-control",
               "highlight": true
@@ -337,11 +337,11 @@
           ]
         },
         {
-          "label": "概述",
+          "label": "输入输出控制方式的分工",
           "target": "io-control",
           "children": [
             {
-              "label": "程序查询、中断驱动、DMA｜数据搬运者和通知粒度不同",
+              "label": "查询时处理器读状态，中断驱动时设备通知处理器，直接存储器访问按块在设备与内存间搬运",
               "target": "io-control",
               "highlight": true
             }
@@ -386,7 +386,7 @@
           ]
         },
         {
-          "label": "DMA方式",
+          "label": "直接存储器访问（DMA）",
           "target": "io-control",
           "children": [
             {
@@ -395,17 +395,17 @@
               "highlight": true
             },
             {
-              "label": "比较 CPU 开销｜逐字节中断次数≈速率/每次传送量",
+              "label": "每秒传送次数等于数据速率除以每次传送量，按块中断比同速率下逐字节中断的次数少",
               "target": "io-control"
             }
           ]
         },
         {
-          "label": "同一数据块的周期窃取与成组 DMA",
+          "label": "直接存储器访问的周期窃取与成组传送",
           "target": "io-control",
           "children": [
             {
-              "label": "DMA 传 4 字｜周期窃取第 7 拍完成，成组第 4 拍完成；地址每字加 4 B，计数归零触发中断",
+              "label": "直接存储器访问传 4 字时，周期窃取在第 7 拍完成，成组传送在第 4 拍完成。每字地址加 4 B，计数归零触发中断",
               "target": "io-control",
               "lessonAnchor": "worked-dma-modes",
               "highlight": true
@@ -413,11 +413,11 @@
           ]
         },
         {
-          "label": "同一次设备读怎样走查询或中断路径",
+          "label": "同一设备读的查询与中断时序",
           "target": "io-control",
           "children": [
             {
-              "label": "查询与中断都可由 CPU 搬数｜轮询看 READY，中断按 IRQ 进入服务程序",
+              "label": "查询时处理器轮询就绪位，中断时按中断请求（IRQ）进入服务程序，两种方式均可由处理器完成数据搬运",
               "target": "io-control",
               "lessonAnchor": "figure-io-poll-interrupt",
               "highlight": true
@@ -425,11 +425,11 @@
           ]
         },
         {
-          "label": "两级中断按相反顺序恢复现场",
+          "label": "两级中断的现场保存与恢复",
           "target": "io-control",
           "children": [
             {
-              "label": "嵌套顺序｜主程序 → 低级 ISR → 高级 ISR → 低级 ISR → 原主程序",
+              "label": "主程序进入低优先级中断服务程序，再进入高优先级服务程序，返回时依相反顺序恢复",
               "target": "io-control",
               "lessonAnchor": "figure-interrupt-nesting",
               "highlight": true
@@ -437,7 +437,7 @@
           ]
         },
         {
-          "label": "通道程序如何完成多块 I/O",
+          "label": "通道程序与多块传输",
           "target": "io-control",
           "children": [
             {
@@ -449,7 +449,7 @@
           ]
         },
         {
-          "label": "等待同一个字节时，CPU 在哪一步参与",
+          "label": "各种控制方式的处理器参与时机",
           "target": "io-control",
           "children": [
             {
@@ -461,11 +461,11 @@
           ]
         },
         {
-          "label": "DMA 的状态推进和通道程序的分工",
+          "label": "直接存储器访问的状态与通道的分工",
           "target": "io-control",
           "children": [
             {
-              "label": "自动更新参数的是 DMA 控制器，通道还能按程序衔接多条设备命令",
+              "label": "直接存储器访问控制器自动更新地址和计数，通道还可按通道程序衔接多条设备命令",
               "target": "io-control",
               "lessonAnchor": "learn-io-dma-modes-and-channel",
               "highlight": true
@@ -473,7 +473,7 @@
           ]
         },
         {
-          "label": "中断屏蔽怎样决定是否嵌套",
+          "label": "中断屏蔽、优先级与嵌套",
           "target": "io-control",
           "children": [
             {

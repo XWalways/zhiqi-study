@@ -81,11 +81,11 @@
       "target": "memory-overview",
       "children": [
         {
-          "label": "为什么桌面、书架和档案柜都要有？",
+          "label": "存储层次的速度、容量与持久性",
           "target": "memory-overview",
           "children": [
             {
-              "label": "由寄存器到外存，用速度、容量和掉电保持串起来",
+              "label": "寄存器与高速缓存靠近处理器，主存容纳运行数据，外存提供较大容量与掉电保留",
               "target": "memory-overview",
               "lessonAnchor": "beginner-memory-overview",
               "highlight": true
@@ -113,7 +113,7 @@
               "highlight": true
             },
             {
-              "label": "存储系统层次结构｜寄存器→Cache→主存→辅存",
+              "label": "从近到远的顺序为寄存器、高速缓存、主存和外存",
               "target": "memory-overview"
             }
           ]
@@ -123,7 +123,7 @@
           "target": "memory-overview",
           "children": [
             {
-              "label": "MAR、MDR、存储体和读写控制协作",
+              "label": "主存包含存储体与读写控制。存储器地址寄存器（MAR）选择位置，存储器数据寄存器（MDR）暂存读写值",
               "target": "memory-overview",
               "highlight": true
             }
@@ -167,11 +167,11 @@
           ]
         },
         {
-          "label": "寄存器、L1、L2、L3、主存和外存",
+          "label": "寄存器、三级高速缓存、主存和外存",
           "target": "memory-overview",
           "children": [
             {
-              "label": "双核示例：每核分开 L1I/L1D 与私有 L2，再共用 L3；末级 Cache 之后经 DDR 访问 DRAM",
+              "label": "双核示例｜每核分开一级指令缓存（L1I）与一级数据缓存（L1D），各有私有二级缓存，共用三级缓存",
               "target": "memory-overview",
               "lessonAnchor": "memory-hierarchy",
               "highlight": true
@@ -179,11 +179,11 @@
           ]
         },
         {
-          "label": "地址、存储单元和容量是什么关系",
+          "label": "地址数、单元宽度和容量",
           "target": "memory-overview",
           "children": [
             {
-              "label": "先用地址数选位置，再乘每位置的宽度",
+              "label": "存储容量等于可编址的单元数乘以每单元的位宽",
               "target": "memory-overview",
               "lessonAnchor": "learn-memory-address-and-capacity",
               "highlight": true
@@ -191,11 +191,11 @@
           ]
         },
         {
-          "label": "存储层次为什么能同时兼顾速度和容量",
+          "label": "层次间的命中与访问路径",
           "target": "memory-overview",
           "children": [
             {
-              "label": "一次 L1D 缺失可能只走到 L2。图中的外存层需要单独的 I/O 操作",
+              "label": "一级数据缓存缺失后可在二级缓存命中，访问外存则由输入输出系统发起",
               "target": "memory-overview",
               "lessonAnchor": "learn-memory-latency-levels",
               "highlight": true
@@ -205,15 +205,15 @@
       ]
     },
     {
-      "label": "4.2 静态随机存取存储器SRAM",
+      "label": "4.2 静态随机存取存储器（SRAM）",
       "target": "sram",
       "children": [
         {
-          "label": "通着电就能把一位记住的存储器",
+          "label": "静态存储元的保持与读写",
           "target": "sram",
           "children": [
             {
-              "label": "先看一格怎样保持，再读成一整行和一个数据字",
+              "label": "静态随机存取存储器（SRAM）通电时靠稳定电路状态保存位，无需周期刷新",
               "target": "sram",
               "lessonAnchor": "beginner-sram",
               "highlight": true
@@ -254,11 +254,11 @@
           ]
         },
         {
-          "label": "6T SRAM 单元如何保持并读出一位",
+          "label": "六晶体管单元与差分读出",
           "target": "sram",
           "children": [
             {
-              "label": "SRAM 差分读｜双位线先预充，WL 接通两侧，低状态让对应位线放电",
+              "label": "双位线先预充电，字线（WL）选通存储元，保存低电平的一侧使对应位线放电",
               "target": "sram",
               "lessonAnchor": "figure-sram-cell",
               "highlight": true
@@ -266,11 +266,11 @@
           ]
         },
         {
-          "label": "同一个 SRAM 单元怎样完成读与写",
+          "label": "静态存储元的读写信号",
           "target": "sram",
           "children": [
             {
-              "label": "读时让单元生成位线差分；写时驱动位线覆盖单元，WL 撤销后保持",
+              "label": "读时存储元产生位线电压差，写时驱动位线覆盖原状态，字线撤销后继续保持新状态",
               "target": "sram",
               "lessonAnchor": "sram-bitline-control",
               "highlight": true
@@ -278,7 +278,7 @@
           ]
         },
         {
-          "label": "从 6T 单元到一次整字读取",
+          "label": "字线、位线与整字读取",
           "target": "sram",
           "children": [
             {
@@ -292,15 +292,15 @@
       ]
     },
     {
-      "label": "4.3 动态随机存取存储器DRAM",
+      "label": "4.3 动态随机存取存储器（DRAM）",
       "target": "dram",
       "children": [
         {
-          "label": "为什么有些内存需要定时补回数据？",
+          "label": "电容存储、漏电与刷新",
           "target": "dram",
           "children": [
             {
-              "label": "先理解为何刷新，再按行列找到要读的格子",
+              "label": "动态随机存取存储器（DRAM）用电容电荷记位，漏电使存储行需要周期刷新",
               "target": "dram",
               "lessonAnchor": "beginner-dram",
               "highlight": true
@@ -330,22 +330,22 @@
           ]
         },
         {
-          "label": "存储器芯片实例和DRAM发展",
+          "label": "动态随机存取存储器的芯片与演进",
           "target": "dram",
           "children": [
             {
-              "label": "RAS/CAS 行列复用；SDRAM 同步；DDR 双边沿传输",
+              "label": "行选通（RAS）与列选通（CAS）分时使用地址引脚。同步动态随机存取存储器（SDRAM）跟随时钟，双倍数据率（DDR）接口在时钟双边沿传输",
               "target": "dram",
               "highlight": true
             }
           ]
         },
         {
-          "label": "一条 DRAM 行从打开到刷新",
+          "label": "存储行的激活、读取、关闭与刷新",
           "target": "dram",
           "children": [
             {
-              "label": "行列操作｜ACT 选行，READ 选列，PRE 关行，REF 占用刷新间隔",
+              "label": "激活（ACT）打开一行，读取（READ）选列，预充电（PRE）关闭行，刷新（REF）恢复电荷并占用访问时段",
               "target": "dram",
               "lessonAnchor": "worked-dram-commands",
               "highlight": true
@@ -353,7 +353,7 @@
           ]
         },
         {
-          "label": "DRAM 行列地址如何共用引脚",
+          "label": "行列地址复用与行缓冲",
           "target": "dram",
           "children": [
             {
@@ -365,11 +365,11 @@
           ]
         },
         {
-          "label": "已打开的行怎样读取、恢复和关闭",
+          "label": "同行读取与换行时序",
           "target": "dram",
           "children": [
             {
-              "label": "同一 bank 的同行读可复用行缓冲；换行先 PRE，等 tRP 再 ACT，等 tRCD 才能 READ",
+              "label": "同一存储体读同一行时复用行缓冲，换行要先预充电、等待 tRP，再激活新行、等待 tRCD 后才能读列",
               "target": "dram",
               "lessonAnchor": "dram-row-locality",
               "highlight": true
@@ -377,7 +377,7 @@
           ]
         },
         {
-          "label": "DRAM 单元、位平面与行列地址",
+          "label": "存储元、位平面与数据位宽",
           "target": "dram",
           "children": [
             {
@@ -389,11 +389,11 @@
           ]
         },
         {
-          "label": "刷新如何影响访存时间",
+          "label": "刷新占用与访问延迟",
           "target": "dram",
           "children": [
             {
-              "label": "比较的对象是同一个 bank 或存储资源",
+              "label": "刷新占用同一存储体时，普通访存须等待刷新结束",
               "target": "dram",
               "lessonAnchor": "learn-memory-dram-refresh",
               "highlight": true
@@ -403,15 +403,15 @@
       ]
     },
     {
-      "label": "4.4 只读存储器ROM简介",
+      "label": "4.4 只读存储器（ROM）",
       "target": "rom",
       "children": [
         {
-          "label": "断电以后，开机用的那段程序放在哪里？",
+          "label": "只读存储器的掉电保留与固件用途",
           "target": "rom",
           "children": [
             {
-              "label": "从开机固件理解掉电保留，再比较写入和擦除方式",
+              "label": "只读存储器（ROM）在断电后保留数据，常存放开机固件和设备控制程序",
               "target": "rom",
               "lessonAnchor": "beginner-rom",
               "highlight": true
@@ -419,26 +419,38 @@
           ]
         },
         {
-          "label": "非易失类型和用途",
+          "label": "只读存储器的类型与更新方式",
           "target": "rom",
           "children": [
             {
-              "label": "掩膜 ROM 制造时确定；PROM 只编程一次",
+              "label": "掩膜只读存储器（Mask ROM）｜制造时确定内容",
               "target": "rom",
               "highlight": true
             },
             {
-              "label": "EPROM 用紫外擦除；EEPROM 支持电擦除；Flash 按块擦除",
+              "label": "可编程只读存储器（PROM）｜出厂后可写入一次",
+              "target": "rom"
+            },
+            {
+              "label": "可擦除可编程只读存储器（EPROM）｜用紫外线擦除后可重新写入",
+              "target": "rom"
+            },
+            {
+              "label": "电可擦除可编程只读存储器（EEPROM）｜用电信号擦除，常按字节或小页更新",
+              "target": "rom"
+            },
+            {
+              "label": "闪速存储器（Flash）｜通常以页编程、以块擦除",
               "target": "rom"
             }
           ]
         },
         {
-          "label": "从一次烧录到页编程和块擦除",
+          "label": "写入与擦除的粒度",
           "target": "rom",
           "children": [
             {
-              "label": "EPROM 以整片擦除为典型；EEPROM 常支持字节级更新；Flash 典型为页编程、块擦除",
+              "label": "紫外线可擦除型通常整片擦除。电可擦除型常支持字节更新，闪存典型按页编程、按块擦除",
               "target": "rom",
               "lessonAnchor": "rom-update-granularity",
               "highlight": true
@@ -446,11 +458,11 @@
           ]
         },
         {
-          "label": "掩膜 ROM、PROM、EPROM、EEPROM 与 Flash 怎样改写",
+          "label": "非易失存储器的更新限制",
           "target": "rom",
           "children": [
             {
-              "label": "相同“非易失”属性下，写入与擦除范围各不相同",
+              "label": "典型闪存编程可把位从 1 写成 0，擦除将整块的位恢复为 1",
               "target": "rom",
               "lessonAnchor": "learn-memory-rom-programming",
               "highlight": true
@@ -460,11 +472,11 @@
       ]
     },
     {
-      "label": "4.5 主存的扩展及其与CPU的连接",
+      "label": "4.5 主存扩展及其与中央处理器的连接",
       "target": "memory-expansion",
       "children": [
         {
-          "label": "几片小芯片怎样拼成一块大内存？",
+          "label": "位扩展与字扩展的目标",
           "target": "memory-expansion",
           "children": [
             {
@@ -509,7 +521,7 @@
           ]
         },
         {
-          "label": "从地址 0x1234 到片选和数据拼接",
+          "label": "地址 0x1234 的片选与片内位置",
           "target": "memory-expansion",
           "children": [
             {
@@ -521,7 +533,7 @@
           ]
         },
         {
-          "label": "位扩展、字扩展和片选接线",
+          "label": "数据总线、片选与地址线的连接",
           "target": "memory-expansion",
           "children": [
             {
@@ -539,11 +551,11 @@
       "target": "memory-optimization",
       "children": [
         {
-          "label": "怎样让内存一次交出更多，或让多次访问重叠？",
+          "label": "双端口、单体多字与多体交叉",
           "target": "memory-optimization",
           "children": [
             {
-              "label": "区分多入口、一次多字和多存储体交替三种办法",
+              "label": "双端口可接收独立请求，单体多字一次读出一组，多体交叉可重叠访问不同存储体",
               "target": "memory-optimization",
               "lessonAnchor": "beginner-memory-optimization",
               "highlight": true
@@ -588,7 +600,7 @@
           ]
         },
         {
-          "label": "四体主存的高位和低位编址对照",
+          "label": "四体主存的高位和低位编址",
           "target": "memory-optimization",
           "children": [
             {
@@ -600,7 +612,7 @@
           ]
         },
         {
-          "label": "同样取四个字，单体多字与四体交叉怎么做",
+          "label": "四字读取的两种存储组织",
           "target": "memory-optimization",
           "children": [
             {
@@ -612,7 +624,7 @@
           ]
         },
         {
-          "label": "单体多字怎样读出跨界的四个字",
+          "label": "单体多字的跨组访问",
           "target": "memory-optimization",
           "children": [
             {
@@ -624,11 +636,11 @@
           ]
         },
         {
-          "label": "高位和低位交叉怎样分配连续地址",
+          "label": "主存交叉编址的访问与返回时序",
           "target": "memory-optimization",
           "children": [
             {
-              "label": "箭头表示发起访问，不代表数据当拍返回",
+              "label": "低位交叉把连续字分到不同存储体，访问可错时发起，数据各自在存取周期结束后返回",
               "target": "memory-optimization",
               "lessonAnchor": "learn-memory-bank-prefix",
               "highlight": true
@@ -638,15 +650,15 @@
       ]
     },
     {
-      "label": "4.7 高速缓冲存储器cache",
+      "label": "4.7 高速缓冲存储器（Cache）",
       "target": "cache",
       "children": [
         {
-          "label": "为什么刚读过的数据，下一次能更快？",
+          "label": "高速缓冲存储器与数据副本",
           "target": "cache",
           "children": [
             {
-              "label": "先判断有没有缓存副本，再解释组号、标记和块内位置",
+              "label": "高速缓冲存储器（Cache）保存近期访问的主存块副本，命中时可直接从缓存取出数据",
               "target": "cache",
               "lessonAnchor": "beginner-cache",
               "highlight": true
@@ -654,7 +666,7 @@
           ]
         },
         {
-          "label": "cache的相关基本概念",
+          "label": "程序局部性与命中指标",
           "target": "cache",
           "children": [
             {
@@ -669,16 +681,16 @@
           ]
         },
         {
-          "label": "cache的读、写流程",
+          "label": "高速缓存的读写流程",
           "target": "cache",
           "children": [
             {
-              "label": "读流程｜定位组、检查有效位与 Tag、按块内偏移取数据",
+              "label": "缓存读取｜地址组号定位候选行，有效位与标记确认命中，块内偏移选出数据",
               "target": "cache",
               "highlight": true
             },
             {
-              "label": "写流程｜查找命中行再应用写策略｜缺失是否装块另定",
+              "label": "缓存写入｜命中时按直写或回写策略更新，缺失时按写分配策略处理",
               "target": "cache"
             }
           ]
@@ -693,12 +705,12 @@
               "highlight": true
             },
             {
-              "label": "全相联映射｜块可进入任何一行，比对所有有效 Tag",
+              "label": "全相联映射｜块可进入任一行，需要与所有有效行的标记比较",
               "target": "cache",
               "highlight": true
             },
             {
-              "label": "组相联映射｜32 位地址、16 KiB Cache、4 路、64 B 块 → 64 组 → Tag 20 / Index 6 / Offset 6 位",
+              "label": "组相联映射｜32 位地址、16 KiB 缓存、4 路、64 B 块对应 64 组，地址分为标记 20 位、组号 6 位、块内偏移 6 位",
               "target": "cache",
               "highlight": true
             }
@@ -709,7 +721,7 @@
           "target": "cache",
           "children": [
             {
-              "label": "LRU、FIFO、随机｜优先使用无效行，再按策略选牺牲行",
+              "label": "组内有空行时可直接填入，有效行占满时按最近最少使用（LRU）、先进先出（FIFO）或随机策略选择替换行",
               "target": "cache",
               "highlight": true
             }
@@ -731,22 +743,22 @@
           ]
         },
         {
-          "label": "cache的分类和应用",
+          "label": "分离缓存与多级缓存",
           "target": "cache",
           "children": [
             {
-              "label": "分离指令/数据 Cache 与多级 Cache｜区分局部和全局缺失率",
+              "label": "指令缓存和数据缓存可分开设置。局部缺失率除以到达本级的访问数，全局缺失率除以总访问数",
               "target": "cache",
               "highlight": true
             }
           ]
         },
         {
-          "label": "同一访问序列下的 LRU、FIFO 和脏块",
+          "label": "同组访问的替换与脏块",
           "target": "cache",
           "children": [
             {
-              "label": "两组两路、16 B 块｜块 0、2、4 同组；同一序列 LRU 命中 2 次，FIFO 命中 1 次",
+              "label": "两组两路、16 B 块的示例中，块 0、2、4 同组。同一访问序列下，最近最少使用命中 2 次，先进先出命中 1 次",
               "target": "cache",
               "lessonAnchor": "worked-cache-evictions",
               "highlight": true
@@ -754,11 +766,11 @@
           ]
         },
         {
-          "label": "写命中和写缺失分别更新哪里",
+          "label": "写命中与写缺失的策略组合",
           "target": "cache",
           "children": [
             {
-              "label": "写策略分开判断｜命中问何时写下层，缺失问是否分配 Cache 行",
+              "label": "直写与回写均可搭配写分配或不写分配。常见组合有直写配不写分配、回写配写分配",
               "target": "cache",
               "lessonAnchor": "figure-cache-write-paths",
               "highlight": true
@@ -766,7 +778,7 @@
           ]
         },
         {
-          "label": "三级 Cache 怎样逐级命中和计算平均访问时间",
+          "label": "三级缓存的平均访问时间",
           "target": "cache",
           "children": [
             {
@@ -778,11 +790,11 @@
           ]
         },
         {
-          "label": "缓存行、有效位、标记和数据怎样配合",
+          "label": "缓存行、有效位、标记与数据块",
           "target": "cache",
           "children": [
             {
-              "label": "主存块描述地址范围，Cache 行是可被填入和替换的槽位",
+              "label": "主存块是一段连续地址，缓存行存放一个块的副本，有效位说明行能否使用，标记说明副本来自哪一块",
               "target": "cache",
               "lessonAnchor": "learn-cache-line-fields",
               "highlight": true
@@ -790,7 +802,7 @@
           ]
         },
         {
-          "label": "同一地址走直接、全相联和组相联",
+          "label": "同一主存地址的三种映射结果",
           "target": "cache",
           "children": [
             {
@@ -802,11 +814,11 @@
           ]
         },
         {
-          "label": "缺失之后先找空行，再决定换出哪行",
+          "label": "空行分配与已用行替换",
           "target": "cache",
           "children": [
             {
-              "label": "读命中改变 LRU 的记录，却不改变 FIFO 的装入次序",
+              "label": "缓存读命中更新最近最少使用顺序，先进先出按原装入顺序保留队列",
               "target": "cache",
               "lessonAnchor": "learn-cache-victim-decision",
               "highlight": true
@@ -814,11 +826,11 @@
           ]
         },
         {
-          "label": "写入时分别决定是否下写和是否分配 Cache 行",
+          "label": "写命中下写与写缺失分配",
           "target": "cache",
           "children": [
             {
-              "label": "直写与回写回答何时下写，分配策略回答写缺失是否装块",
+              "label": "回写修改本行并置脏，脏行被替换时写回下层。写分配遇缺失时先装入该块",
               "target": "cache",
               "lessonAnchor": "learn-cache-write-matrix",
               "highlight": true
@@ -832,11 +844,11 @@
       "target": "virtual-memory",
       "children": [
         {
-          "label": "程序里的地址和内存里实际位置怎样对上？",
+          "label": "虚拟地址、物理地址与转换",
           "target": "virtual-memory",
           "children": [
             {
-              "label": "先认虚拟页和主存页框，再查页表或快表换地址",
+              "label": "程序使用虚拟地址，内存按物理地址访问，页表把虚拟页号映射到物理页框号",
               "target": "virtual-memory",
               "lessonAnchor": "beginner-virtual-memory",
               "highlight": true
@@ -844,7 +856,7 @@
           ]
         },
         {
-          "label": "相关概念和基本工作原理",
+          "label": "虚拟存储器的基本机制",
           "target": "virtual-memory",
           "children": [
             {
@@ -864,7 +876,7 @@
               "highlight": true
             },
             {
-              "label": "地址映射和页表｜VPN 查 PTE，取 PFN 并检查存在位与权限",
+              "label": "页表以虚拟页号（VPN）查页表项（PTE），取得物理页框号（PFN）并验证驻留状态和访问权限",
               "target": "virtual-memory"
             },
             {
@@ -872,21 +884,21 @@
               "target": "virtual-memory"
             },
             {
-              "label": "使用快表TLB加速地址转换｜按虚页号匹配并缓存物理页号",
+              "label": "快表（TLB）按虚拟页号匹配，保存近期查得的物理页框号及权限等信息",
               "target": "virtual-memory"
             },
             {
-              "label": "基于TLB、cache的访存流程｜物理 Cache 在得到物理地址后核验 Tag",
+              "label": "物理地址索引、物理地址标记的缓存在得到物理地址后定位组，再核对有效位和标记",
               "target": "virtual-memory"
             }
           ]
         },
         {
-          "label": "从虚拟页号到两次页表读取",
+          "label": "两级页表的地址拆分与查表",
           "target": "virtual-memory",
           "children": [
             {
-              "label": "两级页表 10/10/12 位｜VA 0x12345ABC → 两次读 PTE → PA 0x00345ABC",
+              "label": "采用 10/10/12 位的两级分页时，虚拟地址 0x12345ABC 经两次查页表得到物理地址 0x00345ABC",
               "target": "virtual-memory",
               "lessonAnchor": "worked-page-walk",
               "highlight": true
@@ -894,11 +906,11 @@
           ]
         },
         {
-          "label": "同一次访存的 TLB 与 Cache 地址字段",
+          "label": "快表与高速缓存的地址字段",
           "target": "virtual-memory",
           "children": [
             {
-              "label": "TLB 先用 VPN 选组 1；译为 PA 后，Cache 才按物理标记和组 42 查数据",
+              "label": "快表（TLB）用虚拟页号选中第 1 组并查页框，转换后高速缓存用物理标记和第 42 组查数据",
               "target": "virtual-memory",
               "lessonAnchor": "figure-tlb-cache-fields",
               "highlight": true
@@ -906,11 +918,11 @@
           ]
         },
         {
-          "label": "同一虚拟地址为何可落到不同页框",
+          "label": "进程页表、地址映射与权限",
           "target": "virtual-memory",
           "children": [
             {
-              "label": "同一 VPN 在不同页表根可以映射不同页框；TLB 未命中、页不驻留、权限失败分别判断",
+              "label": "不同进程的同一虚拟页号可映射到不同页框，快表未命中、页面不驻留和权限不足是不同状态",
               "target": "virtual-memory",
               "lessonAnchor": "memory-address-spaces",
               "highlight": true
@@ -930,11 +942,11 @@
           ]
         },
         {
-          "label": "单级页表怎样算表项地址，分级为什么能省空间",
+          "label": "单级页表与多级页表的空间开销",
           "target": "virtual-memory",
           "children": [
             {
-              "label": "分级减少稀疏映射时需要分配的表页，TLB 未命中时可能需要多次查表",
+              "label": "分级页表只为已使用的地址区间分配下级表页，快表缺失时可能需要多次查表",
               "target": "virtual-memory",
               "lessonAnchor": "learn-virtual-ptbr-pte",
               "highlight": true
@@ -942,11 +954,11 @@
           ]
         },
         {
-          "label": "TLB 记地址翻译，Cache 记数据块",
+          "label": "地址翻译缓存与数据块缓存",
           "target": "virtual-memory",
           "children": [
             {
-              "label": "两次查找以不同对象为单位。TLB 命中后仍可能发生数据 Cache 缺失",
+              "label": "快表（TLB）存放近期地址翻译，高速缓存（Cache）存放指令和数据块。快表命中后仍可发生数据缓存缺失",
               "target": "virtual-memory",
               "lessonAnchor": "learn-virtual-tlb-cache-lookup",
               "highlight": true
@@ -954,7 +966,7 @@
           ]
         },
         {
-          "label": "缺页处理为什么不总要访问磁盘",
+          "label": "缺页处理与后备存储",
           "target": "virtual-memory",
           "children": [
             {

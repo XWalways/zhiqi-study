@@ -63,7 +63,7 @@
       "target": "os-role",
       "children": [
         {
-          "label": "点开草稿时，操作系统替你做了哪几件事？",
+          "label": "操作系统的职责与组成",
           "lessonAnchor": "os-role-beginner",
           "children": [
             {
@@ -77,7 +77,7 @@
           ]
         },
         {
-          "label": "从双击编辑器认识一台计算机",
+          "label": "应用、操作系统和硬件的分工",
           "lessonAnchor": "os-role-machine",
           "children": [
             {
@@ -89,13 +89,13 @@
               "lessonAnchor": "os-role-machine"
             },
             {
-              "label": "权限检查｜内核决定某个程序能否读到指定文件",
+              "label": "权限检查｜内核按调用者身份和访问权限批准或拒绝文件读取",
               "lessonAnchor": "os-role-machine"
             }
           ]
         },
         {
-          "label": "资源管理与接口",
+          "label": "资源管理与服务接口",
           "lessonAnchor": "os-role-detail-1",
           "children": [
             {
@@ -140,7 +140,7 @@
           ]
         },
         {
-          "label": "用一个下午理解操作系统的四个特征",
+          "label": "四项特征的典型表现",
           "lessonAnchor": "os-role-four-properties",
           "children": [
             {
@@ -154,7 +154,7 @@
           ]
         },
         {
-          "label": "跟踪一次前后台资源分配",
+          "label": "前台响应与后台资源分配",
           "lessonAnchor": "os-role-example",
           "children": [
             {
@@ -178,21 +178,21 @@
       "target": "os-types",
       "children": [
         {
-          "label": "处理一批文件、即时回字、赶上时限，各先看什么？",
+          "label": "批处理、分时和实时的目标",
           "lessonAnchor": "os-types-beginner",
           "children": [
             {
-              "label": "批处理看单位时间做多少，分时看用户多久得到响应",
+              "label": "批处理着重单位时间的作业完成量，分时处理着重交互响应时间",
               "lessonAnchor": "os-types-beginner"
             },
             {
-              "label": "实时控制要先认出截止时间，再判断能否按时完成",
+              "label": "实时处理有明确截止时间，硬实时任务的正确性包括按时完成",
               "lessonAnchor": "os-types-beginner"
             }
           ]
         },
         {
-          "label": "每种操作方式解决了什么等待",
+          "label": "作业与服务时限",
           "lessonAnchor": "os-types-history",
           "children": [
             {
@@ -206,7 +206,7 @@
           ]
         },
         {
-          "label": "从单道到多道",
+          "label": "单道与多道批处理",
           "lessonAnchor": "os-types-detail-1",
           "children": [
             {
@@ -225,7 +225,7 @@
           ]
         },
         {
-          "label": "分时与实时",
+          "label": "分时、硬实时和软实时",
           "lessonAnchor": "os-types-detail-2",
           "children": [
             {
@@ -243,11 +243,11 @@
           ]
         },
         {
-          "label": "手算两种处理方式的处理器利用率",
+          "label": "处理器利用率与作业完工时间",
           "lessonAnchor": "os-types-example",
           "children": [
             {
-              "label": "题设条件｜A 计算 2 ms + 输入输出 4 ms，B 仅计算 3 ms（忽略调度开销）",
+              "label": "作业时长｜A 计算 2 ms、输入输出 4 ms，B 只计算 3 ms，调度开销按 0 计",
               "lessonAnchor": "os-types-example"
             },
             {
@@ -267,7 +267,7 @@
       "target": "os-entry",
       "children": [
         {
-          "label": "编辑器想读文件，为什么要向操作系统请求？",
+          "label": "权限模式与系统调用",
           "lessonAnchor": "os-entry-beginner",
           "children": [
             {
@@ -275,13 +275,13 @@
               "lessonAnchor": "os-entry-beginner"
             },
             {
-              "label": "跟一次打开文件看参数、权限切换和返回值的来回",
+              "label": "打开文件时应用传入路径和访问方式，内核把文件描述符或错误码返回给应用",
               "lessonAnchor": "os-entry-beginner"
             }
           ]
         },
         {
-          "label": "处理器的用户态、内核态和权限边界",
+          "label": "处理器的权限边界",
           "lessonAnchor": "os-entry-permissions",
           "children": [
             {
@@ -295,7 +295,7 @@
           ]
         },
         {
-          "label": "三种进入内核的路径",
+          "label": "系统调用、异常与外部中断",
           "lessonAnchor": "os-entry-detail-1",
           "children": [
             {
@@ -314,7 +314,7 @@
           ]
         },
         {
-          "label": "read 的参数与返回路径",
+          "label": "文件读取的参数和返回值",
           "lessonAnchor": "os-entry-detail-2",
           "children": [
             {
@@ -332,7 +332,7 @@
           ]
         },
         {
-          "label": "跟着一次 read 从调用走到返回",
+          "label": "文件读取的权限检查、阻塞与唤醒",
           "lessonAnchor": "os-entry-read-walk",
           "children": [
             {
@@ -350,7 +350,7 @@
           ]
         },
         {
-          "label": "区分两次进入内核的原因",
+          "label": "同步异常与异步中断的来源",
           "lessonAnchor": "os-entry-example",
           "children": [
             {
@@ -374,7 +374,7 @@
       "target": "os-kernel",
       "children": [
         {
-          "label": "让内核管理文件、内存和设备，内部怎么分工？",
+          "label": "内核服务的组织方式",
           "lessonAnchor": "os-kernel-beginner",
           "children": [
             {
@@ -382,13 +382,13 @@
               "lessonAnchor": "os-kernel-beginner"
             },
             {
-              "label": "宏内核和微内核的区别看服务放在哪、怎样互相请求",
+              "label": "宏内核将多数服务放在内核态直接调用，微内核使独立服务通过消息通信",
               "lessonAnchor": "os-kernel-beginner"
             }
           ]
         },
         {
-          "label": "用读文件请求读懂分层、模块和内核架构",
+          "label": "分层、模块化和独立服务",
           "lessonAnchor": "os-kernel-architecture",
           "children": [
             {
@@ -406,7 +406,7 @@
           ]
         },
         {
-          "label": "分层、模块和内核边界",
+          "label": "宏内核与微内核的通信路径",
           "lessonAnchor": "os-kernel-detail-1",
           "children": [
             {
@@ -447,7 +447,7 @@
           ]
         },
         {
-          "label": "判断一个驱动故障的影响",
+          "label": "故障隔离与跨边界开销",
           "lessonAnchor": "os-kernel-example",
           "children": [
             {
@@ -471,21 +471,21 @@
       "target": "os-loading",
       "children": [
         {
-          "label": "写好的代码怎样变成双击就能打开的程序？",
+          "label": "程序生成与装入",
           "lessonAnchor": "os-loading-beginner",
           "children": [
             {
-              "label": "先把多个代码部分接起来，再给正在运行的程序安排内存",
+              "label": "链接器合并程序各部分，装入过程把可执行程序映射到进程地址空间",
               "lessonAnchor": "os-loading-beginner"
             },
             {
-              "label": "装入位置改变会影响真实地址，随后再学习重定位",
+              "label": "重定位把程序使用的地址转换到实际装入位置",
               "lessonAnchor": "os-loading-beginner"
             }
           ]
         },
         {
-          "label": "从源文件到可执行文件，理解静态和动态链接",
+          "label": "源文件、目标文件与可执行文件",
           "lessonAnchor": "os-loading-link",
           "children": [
             {
@@ -503,7 +503,7 @@
           ]
         },
         {
-          "label": "从目标文件到进程",
+          "label": "静态链接与动态链接",
           "lessonAnchor": "os-loading-detail-1",
           "children": [
             {
@@ -540,7 +540,7 @@
           ]
         },
         {
-          "label": "三种装入方式和一次地址计算",
+          "label": "绝对装入、可重定位装入与动态装入",
           "lessonAnchor": "os-loading-relocate",
           "children": [
             {
@@ -558,7 +558,7 @@
           ]
         },
         {
-          "label": "解释两个编辑器进程为何都能读取同一段代码",
+          "label": "共享只读代码与私有数据",
           "lessonAnchor": "os-loading-example",
           "children": [
             {
@@ -582,11 +582,11 @@
       "target": "os-boot",
       "children": [
         {
-          "label": "系统还没运行，按下电源键后谁先开始？",
+          "label": "启动链和虚拟计算机",
           "lessonAnchor": "os-boot-beginner",
           "children": [
             {
-              "label": "沿电源、固件、引导程序、内核、应用的顺序读启动",
+              "label": "通电触发固件，固件找到引导程序，引导程序加载内核，内核再启动用户程序",
               "lessonAnchor": "os-boot-beginner"
             },
             {
@@ -596,7 +596,7 @@
           ]
         },
         {
-          "label": "按下电源键以后，谁把控制权交给谁",
+          "label": "传统固件与现代固件的启动路径",
           "lessonAnchor": "os-boot-two-paths",
           "children": [
             {
@@ -614,7 +614,7 @@
           ]
         },
         {
-          "label": "引导的交接点",
+          "label": "内核初始化与首个用户进程",
           "lessonAnchor": "os-boot-detail-1",
           "children": [
             {
@@ -633,7 +633,7 @@
           ]
         },
         {
-          "label": "虚拟机监控器",
+          "label": "裸机型与宿主型虚拟机监视器",
           "lessonAnchor": "os-boot-detail-2",
           "children": [
             {
@@ -651,7 +651,7 @@
           ]
         },
         {
-          "label": "虚拟机和虚拟机监视器的分工",
+          "label": "虚拟硬件、客体系统和权限",
           "lessonAnchor": "os-boot-hypervisors",
           "children": [
             {
@@ -669,11 +669,11 @@
           ]
         },
         {
-          "label": "定位一次找不到根文件系统的启动故障",
+          "label": "固件、引导程序和内核阶段的故障位置",
           "lessonAnchor": "os-boot-example",
           "children": [
             {
-              "label": "判断阶段｜已输出内核日志，说明引导程序已完成内核交接",
+              "label": "内核日志表明引导程序已经把控制权交给内核",
               "lessonAnchor": "os-boot-example"
             },
             {

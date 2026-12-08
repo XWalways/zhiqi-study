@@ -78,7 +78,7 @@
   ],
   "mindmap": [
     {
-      "label": "网络怎样组成",
+      "label": "计算机网络的组成与交换",
       "target": "internet",
       "children": [
         {
@@ -86,27 +86,35 @@
           "target": "internet",
           "children": [
             {
-              "label": "网络 / 互连网 / 因特网与多层 ISP、IXP",
+              "label": "网络与互连网｜网络把设备接在一起，互连网用路由器连接多个网络，因特网是全球互联的具体网络",
               "target": "internet",
               "highlight": true
             },
             {
-              "label": "边缘端系统与核心路由器；通信子网 vs 资源子网",
+              "label": "因特网的边缘和核心｜边缘端系统运行应用，核心路由器逐跳转发。通信子网负责传输与交换，资源子网提供计算、存储和应用",
               "target": "internet"
             },
             {
-              "label": "标准化组织：ISO、IEEE 802、IETF(RFC)、ITU-T、ICANN",
+              "label": "标准化组织｜国际标准化组织（ISO）制定开放系统互连参考模型，IEEE 802 标准覆盖局域网，因特网工程任务组（IETF）的标准以 RFC 发布",
               "target": "internet"
             },
             {
-              "label": "从一次上网认识网络",
+              "label": "通信与互联网标识管理｜国际电信联盟电信标准化部门（ITU-T）制定电信规范，互联网名称与数字地址分配机构（ICANN）协调域名和标识符",
+              "target": "internet"
+            },
+            {
+              "label": "联网与物联网｜通信设备通过铜线、光纤或无线交换符合协议的数据。物联网由传感器采集、网关汇集、应用处理",
               "target": "internet",
               "lessonAnchor": "net-topic-using-networks"
             },
             {
-              "label": "因特网的边缘、核心与服务商",
+              "label": "运营商互联｜家庭和企业先接入服务提供商（ISP），不同运营商可在互联网交换点（IXP）互换流量",
               "target": "internet",
               "lessonAnchor": "net-topic-internet-path"
+            },
+            {
+              "label": "因特网的互通约定｜全球多个网络以传输控制协议和网际协议（TCP/IP）为共同协议族，终端通过接入网络进入运营商网络，再经互联链路到达其他网络",
+              "target": "internet"
             }
           ]
         },
@@ -115,31 +123,39 @@
           "target": "switching",
           "children": [
             {
-              "label": "电路交换（独占资源）vs 报文交换 vs 分组交换（数据报/虚电路）",
+              "label": "分组交换的两种服务｜数据报各自携带目的地址并独立选路，虚电路先建立逻辑通路，分组沿既定路径按短标识转发",
               "target": "switching",
               "highlight": true
             },
             {
-              "label": "分组流水线耗时 (p + h − 1) × T + 总传播时延",
+              "label": "等速链路的流水线耗时｜每跳发送时长为 T，p 个等长分组经 h 跳，忽略处理及其他流量排队时，总耗时为 (p＋h−1)×T＋各跳传播时延之和",
               "target": "switching"
             },
             {
-              "label": "ATM 53 B 固定信元交换与首部开销权衡",
+              "label": "异步传输模式（ATM）｜信元固定为 53 B，其中首部 5 B、载荷 48 B，固定长度便于交换，同时每个信元都占用首部空间",
               "target": "switching"
             },
             {
-              "label": "异速流水线由最慢链路限速，首包逐跳相加",
+              "label": "异速链路上的流水线｜等长分组的首包发送耗时是各跳发送时长之和，后续每包的到达间隔由最慢链路决定",
               "target": "switching"
             },
             {
-              "label": "先预约通路，还是接到数据再转发",
+              "label": "电路、报文与分组的转发单位｜电路交换先预留通路再连续传送。报文交换逐站存下整份报文，分组交换逐站存下单个分组，前后两包可在不同链路同时传送",
               "target": "switching",
               "lessonAnchor": "net-topic-switching-methods"
             },
             {
-              "label": "一份文件经过两条链路要多久",
+              "label": "发送耗时示例｜3600 B 分成 3 包，每包加 50 B 首部，两段链路分别为 10 和 5 Mb/s。单包在两段耗时 1、2 ms，首包 3 ms 到达，之后每隔 2 ms 到达一包，末包在 7 ms 到达",
               "target": "switching",
               "lessonAnchor": "net-topic-pipeline-example"
+            },
+            {
+              "label": "电路交换的占用时间｜速率 R 的已建通路发送 L bit 需 L/R，末比特还要经过传播时延。若从建立连接开始计时，还须加上建链时间",
+              "target": "switching"
+            },
+            {
+              "label": "报文交换的逐跳等待｜每个中间节点收到整份报文后才开始下一跳发送。两条速率分别为 R₁、R₂ 的链路，发送整份 L bit 的耗时为 L/R₁＋L/R₂，再加两段传播时间",
+              "target": "switching"
             }
           ]
         },
@@ -148,20 +164,20 @@
           "target": "network-types",
           "children": [
             {
-              "label": "按范围：PAN、LAN、MAN、WAN（非按速率区分）",
+              "label": "网络覆盖范围｜个域网（PAN）连接个人设备，局域网（LAN）覆盖楼宇等有限范围，城域网（MAN）覆盖城市，广域网（WAN）连接远距离站点",
               "target": "network-types",
               "highlight": true
             },
             {
-              "label": "五大拓扑（总线/星形/环形/树形/网状）与物理 vs 逻辑拓扑",
+              "label": "网络拓扑｜总线型共享主干，星形围绕中心设备，环形首尾相连，树形分层分支，网状有多条路径。物理拓扑记录实际接线，逻辑拓扑记录数据流向",
               "target": "network-types"
             },
             {
-              "label": "宽带接入：xDSL(ADSL)、HFC、FTTx（EPON/GPON）",
+              "label": "宽带接入｜数字用户线（DSL）利用电话双绞线，混合光纤同轴网（HFC）以同轴电缆接入用户，光纤接入（FTTx）按光纤到户或到楼划分",
               "target": "network-types"
             },
             {
-              "label": "用六个角度分类同一张网",
+              "label": "分类维度｜网络可按覆盖范围、拓扑、介质、交换方式、服务对象和组网角色划分。一张校园网可同时是专用、以光纤作骨干、采用分组交换的园区网络",
               "target": "network-types",
               "lessonAnchor": "net-topic-classify-networks"
             }
@@ -178,44 +194,52 @@
           "target": "performance",
           "children": [
             {
-              "label": "通信 1000 进制 vs 存储 1024 进制；发送 L/R 与传播 d/v（2×10⁸ m/s）",
+              "label": "发送和传播时延｜L bit 以 R bit/s 注入链路耗时 L/R，信号沿长度 d 的介质以速度 v 传播耗时 d/v。1 Mb/s 等于 10⁶ bit/s，1 KiB 等于 1024 B",
               "target": "performance",
               "highlight": true
             },
             {
-              "label": "BDP = R × d/v、瓶颈吞吐量与利用率排队 D = D₀/(1−U)",
+              "label": "时延带宽积与利用率｜R×d/v 是已进入链路却尚未到达另一端的最大比特数。简化排队模型中，利用率 U 越接近 1，平均时延 D₀/(1−U) 越大",
               "target": "performance"
             },
             {
-              "label": "串并联可靠度公式与可用性 A = MTBF/(MTBF+MTTR)",
+              "label": "可靠性与可用性｜独立部件串联时可靠度相乘，并联冗余时失效率相乘。稳态可用性 A＝MTBF/(MTBF＋MTTR)，用平均正常运行时间和平均修复时间计算",
               "target": "performance"
             },
             {
-              "label": "从催一封快递区分发送、传播与等待",
+              "label": "端到端时延的组成｜处理时延用于查表等操作，排队时延随流量变化，发送时延用于推出比特，传播时延用于信号到达。持续传送的吞吐量受瓶颈速率约束",
               "target": "performance",
               "lessonAnchor": "net-topic-measure-a-link"
+            },
+            {
+              "label": "往返时间（RTT）与窗口｜从发送到收到对应确认的经过时间叫往返时间。同一方向速率为 R 时，维持满速所需的在途窗口约为 R×RTT，它通常大于单程的时延带宽积",
+              "target": "performance"
+            },
+            {
+              "label": "链路容量和实际吞吐｜路径瓶颈速率是吞吐上限，共享和重传会进一步降低可用吞吐。应用有效吞吐只统计成功交付的应用数据，不计协议开销",
+              "target": "performance"
             }
           ]
         },
         {
-          "label": "OSI 七层功能、TCP/IP 与分层结构",
+          "label": "七层、四层与五层网络模型",
           "target": "architecture",
           "children": [
             {
-              "label": "OSI 七层职责分工｜物理(比特) → 链路(成帧·MAC·检错) → 网络(IP·路由) → 传输(端口·流控·拥塞) → 会话(同步) → 表示(加密·压缩) → 应用",
+              "label": "开放系统互连模型（OSI）｜物理层传比特，链路层交付帧，网络层跨网转发，传输层交付给进程，会话层组织对话，表示层处理数据格式，应用层定义网络应用消息",
               "target": "architecture",
               "highlight": true
             },
             {
-              "label": "跨层易混辨析｜流量控制(L2 相邻跳 · L4 端到端)、拥塞控制(L3·L4)、检错纠错(L2·L4)、加解密与压缩(L6)",
+              "label": "相邻节点和端到端控制｜链路层可在相邻节点间检错和流控，传输层可在端系统之间校验、流控和拥塞控制，表示层处理编码、压缩等表示问题",
               "target": "architecture"
             },
             {
-              "label": "三种模型映射｜TCP/IP 四层合并 L1–L2 为网络接口层、合并 L5–L7 为应用层；教学五层拆开物理与数据链路",
+              "label": "四层与五层模型｜TCP/IP 四层从下到上为网络接口层、网际层、传输层、应用层。教学五层拆开网络接口层，分别讲物理层和数据链路层",
               "target": "architecture"
             },
             {
-              "label": "用分工读懂七层、五层和四层",
+              "label": "设备与协议的处理对象｜集线器重复比特信号，交换机依据帧的链路地址转发，路由器依据 IP 前缀转发，TCP 和 UDP 把数据交给应用端点",
               "target": "architecture",
               "lessonAnchor": "net-topic-reading-layers"
             }
@@ -226,22 +250,26 @@
           "target": "encapsulation",
           "children": [
             {
-              "label": "标准以太网字节链：最大帧 1518 B = 14 B 帧头 + 1500 B MTU + 4 B FCS｜MTU 内含 IP 20 B + TCP 20 B + MSS 1460 B",
+              "label": "标准以太网的长度账本｜无标签最大帧 1518 B＝14 B 帧首部＋1500 B 最大载荷＋4 B 校验尾部。无选项 IPv4 和 TCP 各占 20 B，TCP 数据最多 1460 B",
               "target": "encapsulation",
               "highlight": true
             },
             {
-              "label": "逐跳转发变与不变｜路由器拆帧减 TTL 重算 IP 校验并换新 MAC；无 NAT 时源/目的 IP 端到端不变",
+              "label": "逐跳重封装｜路由器拆除入站帧，减少 IPv4 生存时间（TTL）并更新首部校验和，再按出链路重封装。无地址转换时，源、目的 IP 地址端到端保留",
               "target": "encapsulation"
             },
             {
-              "label": "网络字节序统一为大端序（Big-Endian）",
+              "label": "网络字节序｜多字节整数以大端顺序表示，最高有效字节在前，例如 0x1234 按 0x12、0x34 排列",
               "target": "encapsulation"
             },
             {
-              "label": "给一条消息逐层加标签，再逐层拆开",
+              "label": "封装和解封装｜发送端从应用消息依次生成传输层报文段、IP 数据报、链路帧和比特流。目的端逐层检查并移除控制字段，再交给对应应用",
               "target": "encapsulation",
               "lessonAnchor": "net-topic-wrap-and-unpack"
+            },
+            {
+              "label": "封装开销算例｜100 B 应用数据加 20 B TCP 首部、20 B IPv4 首部和 18 B 以太网开销，组成 158 B 帧。仅按该帧计，应用数据占约 63.3%",
+              "target": "encapsulation"
             }
           ]
         },
@@ -250,20 +278,20 @@
           "target": "protocol-service",
           "children": [
             {
-              "label": "协议三要素：语法、语义、同步（时序）",
+              "label": "协议三要素｜语法规定消息格式，语义规定字段及操作含义，同步规定消息发送的顺序和时机",
               "target": "protocol-service",
               "highlight": true
             },
             {
-              "label": "水平协议 vs 垂直服务（SAP、PDU = PCI + SDU）",
+              "label": "层间数据单元｜上层交给本层的是服务数据单元（SDU），本层加上协议控制信息（PCI）形成对等层交换的协议数据单元（PDU）",
               "target": "protocol-service"
             },
             {
-              "label": "互联设备分层：L1 集线器 / L2 交换机 / L3 路由器 / L4+ 网关",
+              "label": "互联设备的层次｜集线器位于物理层，二层交换机处理帧，路由器处理网络地址。应用网关可理解并转换上层消息",
               "target": "protocol-service"
             },
             {
-              "label": "协议是横向约定，服务是本机上下层的合作",
+              "label": "对等协议与层间服务｜两台主机的同层实体按协议解释报文。同一主机里，上层通过服务访问点（SAP）使用下层提供的能力",
               "target": "protocol-service",
               "lessonAnchor": "net-topic-interfaces-and-pdus"
             }
@@ -280,22 +308,26 @@
           "target": "campus-design",
           "children": [
             {
-              "label": "园区三层与出口分工：接入连终端/PoE/认证，汇聚做 VLAN 网关与策略边界，核心保高速低时延转发｜小型园区可合并核心与汇聚",
+              "label": "园区网三层｜接入层连终端并承担供电与入网认证，汇聚层通常承担虚拟局域网（VLAN）网关和策略边界，核心层高速互联。小型园区可合并核心与汇聚",
               "target": "campus-design",
               "highlight": true
             },
             {
-              "label": "容量与地址规划：按员工、访客、语音、管理划分连续地址块｜结合峰值吞吐、单向时延与扩容余量定网段长度",
+              "label": "容量与地址规划｜员工、访客、语音和管理业务分别占用地址块。终端数和增长余量决定地址前缀，峰值吞吐与时延要求决定上联容量",
               "target": "campus-design"
             },
             {
-              "label": "基线与故障切换验收：依次核查连通、授权访问、满载吞吐与单上联断开收敛｜记录中断时长及回切会话状态",
+              "label": "基线与故障切换验收｜连通性、访问授权、满载吞吐、上联断开中断时长与回切后的会话状态分别记录",
               "target": "campus-design"
             },
             {
-              "label": "把小网络扩展到一栋楼和多个园区",
+              "label": "冗余与故障范围｜双上联为接入交换机提供备用路径，按楼宇或业务划分网段可缩小广播与故障影响范围，园区之间由出口路由互联",
               "target": "campus-design",
               "lessonAnchor": "net-topic-planning-a-campus"
+            },
+            {
+              "label": "园区出口的职责｜出口设备用路由接入运营商，由防火墙或访问控制策略约束出入业务。采用双出口时，单出口失效后的剩余容量与收敛时间也需要计入验收",
+              "target": "campus-design"
             }
           ]
         }

@@ -56,11 +56,13 @@ test('the OS catalog and five chapters offer anchored detailed maps and offline-
       assert.equal(branch.children[0].lessonAnchor, entry);
       assert.ok(branch.children.length >= 3);
       for (const topic of branch.children) {
+        assert.doesNotMatch(topic.label, /[？?]|自查|自测|练习|导读|^(?:为什么|怎样|怎么|先看)/);
         assert.ok(anchors.has(topic.lessonAnchor), topic.lessonAnchor);
         assert.ok(topic.children.length >= 2);
         for (const leaf of topic.children) {
           assert.ok(anchors.has(leaf.lessonAnchor), leaf.lessonAnchor);
           assert.ok(leaf.label.length > 10, leaf.label);
+          assert.doesNotMatch(leaf.label, /[？?]/);
         }
       }
     }

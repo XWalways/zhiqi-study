@@ -179,31 +179,35 @@
           "target": "network-services",
           "children": [
             {
-              "label": "路由选择建立转发表，转发查表走下一跳",
+              "label": "路由选择与逐包转发｜路由器按直连网络、静态配置和动态协议建立转发表。每收到一个包，就按目的地址查下一跳和出接口",
               "target": "network-services",
               "highlight": true
             },
             {
-              "label": "虚电路先建连接状态，IP 数据报无连接尽力转发",
+              "label": "两种网络层服务｜虚电路先建立逻辑通路并在中间节点维护状态，数据报逐包独立查表。IP 尽力交付，不保证每包到达或按序到达",
               "target": "network-services"
             },
             {
-              "label": "网络层协议无端口：靠 IP 协议号（ICMP 1 / IGMP 2 / OSPF 89 / ESP 50·AH 51）与 EtherType 区分",
+              "label": "类型与协议号｜以太网类型字段区分 IPv4（0x0800）、ARP（0x0806）和 IPv6（0x86DD）。IPv4 用协议号区分载荷，如 ICMP 为 1、IGMP 为 2、OSPF 为 89",
               "target": "network-services"
             },
             {
-              "label": "移动 IPv4 用转交地址标识当前位置，由家乡代理经隧道转送下行分组",
+              "label": "家乡代理的隧道转送｜家乡代理收到发往家乡地址的包后，将原包封在外层 IP 包中，外层目的为转交地址。移动端或外地代理拆掉外层后交付",
               "target": "network-services"
             },
             {
-              "label": "为什么需要一层跨网络的共同语言",
+              "label": "统一的网际协议（IP）｜Wi-Fi、以太网、光接入的信号和帧格式各不相同。路由器拆除本跳封装，按同一种 IP 规则查目的网络，再用下一跳的链路格式重新封装",
               "target": "network-services",
               "lessonAnchor": "net-topic-internet-layer-purpose"
             },
             {
-              "label": "移动 IPv4 如何保留原地址并找到当前位置",
+              "label": "移动 IPv4 的两种地址｜家乡地址保持不变，作为通信身份。移动节点在外地网络取得转交地址（CoA），并向家乡代理注册「家乡地址 → 转交地址」绑定",
               "target": "network-services",
               "lessonAnchor": "net-topic-mobility-registration"
+            },
+            {
+              "label": "移动 IPv4 的回程｜移动端可直接回复通信对端，形成去程经家乡代理、回程直达的三角路由。受源地址检查或策略限制时可经反向隧道回复",
+              "target": "network-services"
             }
           ]
         },
@@ -212,20 +216,20 @@
           "target": "ipv4-classes",
           "children": [
             {
-              "label": "IPv4 五类与特殊地址：A(1–126) / B(128–191) / C(192–223) / D(组播) / E｜牢记 127 回环、169.254 APIPA 与三段私有网段",
+              "label": "历史分类编址｜A、B、C 默认前缀分别为 /8、/16、/24，首字节普通范围分别为 1–126、128–191、192–223。D 类 224–239 为组播，E 类包含保留地址",
               "target": "ipv4-classes",
               "highlight": true
             },
             {
-              "label": "IPv6 编址与 NDP 邻居发现：128 位 :: 至多压缩一次，固定 40 B 首部｜RS/RA/NS/NA（ICMPv6）替代 ARP 并支撑 SLAAC",
+              "label": "特殊地址｜127.0.0.0/8 为环回，169.254.0.0/16 为 IPv4 链路本地地址，255.255.255.255 为受限广播。私有地址为 10/8、172.16/12、192.168/16",
               "target": "ipv4-classes"
             },
             {
-              "label": "IPv4 → IPv6 三大过渡技术：双协议栈、隧道封装（6to4 / ISATAP）、协议翻译（NAT64）",
+              "label": "IPv4 与 IPv6 的过渡方式｜双协议栈同时运行两套协议，隧道把一种协议的包封入另一种协议，NAT64 等协议翻译改写两种协议之间的首部与地址",
               "target": "ipv4-classes"
             },
             {
-              "label": "从点分十进制读出网络位和主机位",
+              "label": "IPv4 地址结构｜32 位分为四个以十进制书写的八位组。前缀长度规定从左起的网络位数，如 192.0.2.130/24 的网络为 192.0.2.0，最后 8 位标识网内接口",
               "target": "ipv4-classes",
               "lessonAnchor": "net-topic-read-ipv4"
             }
@@ -236,68 +240,72 @@
           "target": "subnet",
           "children": [
             {
-              "label": "常用掩码 /24–/30 块长（2^h）与可用主机数（2^h − 2）速查",
+              "label": "地址块大小｜主机位为 h 时块长为 2ʰ。普通广播子网保留全 0 主机位作网络地址和全 1 主机位作广播，通常可分配 2ʰ−2 个地址",
               "target": "subnet",
               "highlight": true
             },
             {
-              "label": "四步秒算子网：算块长 → 定网络号 → 求广播地址 → 写主机范围",
+              "label": "网络与广播边界｜IPv4 地址与掩码按位与得到网络地址。网络地址加块长减 1 得到广播地址，两者之间为普通主机地址",
               "target": "subnet"
             },
             {
-              "label": "点对点 /30（2 可用）、/31 与主机路由 /32",
+              "label": "点到点和主机前缀｜/30 为 4 个地址其中 2 个可分配，点到点 /31 的两地址均可用，/32 匹配一个具体主机地址",
               "target": "subnet"
             },
             {
-              "label": "用按位与和地址块边界定位子网",
+              "label": "子网计算示例｜192.0.2.130/26 的掩码为 255.255.255.192。130 与 192 按位与为 128，网络地址 .128，广播地址 .191，主机范围 .129–.190",
               "target": "subnet",
               "lessonAnchor": "net-topic-mask-boundaries"
+            },
+            {
+              "label": "相同子网的判定｜主机分别用自身掩码与本机地址、目的地址按位与。网络地址相同则尝试在本链路直接交付，否则按路由表选择网关",
+              "target": "subnet"
             }
           ]
         },
         {
-          "label": "CIDR、路由聚合与最长前缀",
+          "label": "无类域间路由、前缀聚合与最长匹配",
           "target": "cidr",
           "children": [
             {
-              "label": "路由聚合手算：展开变化字节取公共前缀，需满足连续、2^k 个与边界对齐",
+              "label": "无类域间路由（CIDR）和聚合｜/n 表示网络前缀有 n 位。精确合并多个等长相邻前缀时，个数须为 2 的幂，且起点与更大的地址块对齐",
               "target": "cidr",
               "highlight": true
             },
             {
-              "label": "最长前缀匹配原则：同时命中多条路由时掩码最长者绝对优先",
+              "label": "最长前缀匹配｜多条转发表项同时匹配同一目的地址时，选择前缀位数最多者。管理距离和路由度量用于选候选路由，不取代逐包前缀匹配",
               "target": "cidr"
             },
             {
-              "label": "默认路由 0.0.0.0/0 优先级最低作兜底",
+              "label": "默认路由｜0.0.0.0/0 匹配所有 IPv4 地址，仅在没有更具体的匹配时使用",
               "target": "cidr"
             },
             {
-              "label": "聚合前缀，再按最长前缀选择出口",
+              "label": "聚合与匹配示例｜192.0.2.0/25 和 192.0.2.128/25 合成 192.0.2.0/24。目的 192.0.2.145 同时命中 /24、192.0.2.128/26 和 /0 时走 /26",
               "target": "cidr",
               "lessonAnchor": "net-topic-prefix-for-forwarding"
             }
           ]
         },
         {
-          "label": "VLSM 地址规划",
+          "label": "变长子网掩码（VLSM）与地址规划",
           "target": "address-plan",
           "children": [
             {
-              "label": "VLSM 规划四步：容量倒序（含网关）→ 选最小 2^h−2 → 边界对齐 → 查重叠",
+              "label": "变长子网掩码（VLSM）｜不同子网可用不同前缀。把网关和增长余量计入需求，为每段选择最小可容纳的 2ʰ−2，并按较大地址块优先、边界对齐和互不重叠分配",
               "target": "address-plan",
               "highlight": true
             },
             {
-              "label": "典型 C 类混合拆分实战（/25 + /26 + /27 + 多个 /30）",
+              "label": "变长分配示例｜192.0.2.0/24 内的 100、48、20 台需求可分别用 .0/25、.128/26、.192/27，留下 .224/27 备用",
               "target": "address-plan"
             },
             {
-              "label": "连续紧凑划分便于上级路由汇总与扩容预留",
+              "label": "汇总与预留｜连续并对齐的分配便于上级发布共同前缀。相邻预留块可为规模增长保留空间",
               "target": "address-plan"
             },
             {
-              "label": "从设备数量算出 FLSM 与 VLSM",
+              "label": "定长子网掩码（FLSM）｜各段使用相同前缀。/24 等分为四段时借 2 位，得到起点为 .0、.64、.128、.192 的四个 /26，每段通常可分配 62 个地址",
               "target": "address-plan",
               "lessonAnchor": "net-topic-plan-with-equal-and-variable-masks"
             }
@@ -314,31 +322,35 @@
           "target": "forwarding",
           "children": [
             {
-              "label": "路由器转发五步：拆帧 → 减 TTL 重算校验 → 最长前缀查表 → 重封 L2",
+              "label": "IPv4 路由转发｜拆入站帧，按目的地址最长匹配，减少生存时间（TTL）并更新首部校验，解析下一跳的链路地址后重封装发出",
               "target": "forwarding",
               "highlight": true
             },
             {
-              "label": "管理距离/优先级（越小越优）：华为 OSPF 10 / 静态 60 vs 思科静态 1 / OSPF 110",
+              "label": "路由来源的优先级｜同一前缀有不同来源时，通常以较小的管理距离或优先级优先。默认值因厂商和协议而异，例如华为内部 OSPF 10、静态 60，思科静态 1、OSPF 110",
               "target": "forwarding"
             },
             {
-              "label": "高可用技术：VRRP 虚拟网关冗余（224.0.0.18）与 BFD 毫秒级检测",
+              "label": "双向转发检测（BFD）｜两端周期性交换检测报文。检测超时后可通知路由协议或冗余模块，使其更快切到备用路径",
               "target": "forwarding"
             },
             {
-              "label": "从输入查表、交换结构到输出调度，区分输入与输出排队",
+              "label": "路由器交换结构｜共享内存、总线或交叉结构将包从入端口搬到出端口。输入队首受阻时，后方发往其他空闲端口的分组也可能被挡住",
               "target": "forwarding"
             },
             {
-              "label": "跟踪一份跨网段的 IP 数据报",
+              "label": "跨网段的交付｜源主机解析网关的 MAC，把数据报送给网关，IP 目的地址仍为最终主机。中间路由器逐跳重封装，最后一跳才解析目的主机 MAC",
               "target": "forwarding",
               "lessonAnchor": "net-topic-first-hop-to-destination"
             },
             {
-              "label": "路由器内部从输入排队走到输出调度",
+              "label": "控制平面与数据平面｜控制平面从路由和配置生成表项，数据平面负责查表、交换、排队与调度。两个 1 Gb/s 输入持续去同一 1 Gb/s 出口时，出口队列净增约 1 Gb/s",
               "target": "forwarding",
               "lessonAnchor": "net-topic-control-and-forward"
+            },
+            {
+              "label": "首跳网关冗余｜标准虚拟路由器冗余协议（VRRP）与思科热备份路由器协议（HSRP）都让终端指向虚拟网关地址，由备份设备在主设备失效后接替",
+              "target": "forwarding"
             }
           ]
         },
@@ -347,20 +359,20 @@
           "target": "static-routing",
           "children": [
             {
-              "label": "静态明细路由、缺省路由（/0）与主机路由（/32）",
+              "label": "静态路由三种匹配范围｜明细路由配置目标前缀和下一跳，主机路由用 /32 匹配单个地址，默认路由用 /0 处理未命中其他前缀的目的",
               "target": "static-routing",
               "highlight": true
             },
             {
-              "label": "浮动静态路由（调大优先级作热备）与黑洞路由（Null0 防汇总环路）",
+              "label": "备用和丢弃路由｜浮动静态路由使用较差的优先级，在主路由失效后接管。汇总路由的丢弃项可避免不存在的子网流量被来回转发",
               "target": "static-routing"
             },
             {
-              "label": "检查双向回程路径，广播网优先指定下一跳 IP",
+              "label": "下一跳与回程｜下一跳必须能解析到活动出接口。双向通信还要求对端具备回程路由，广播型链路通常明确指定下一跳地址",
               "target": "static-routing"
             },
             {
-              "label": "给路由器写一条能验证的静态路径",
+              "label": "静态环路｜两台路由器把同一未知目的交给对方时，分组会沿环反复转发，直至生存时间耗尽被丢弃",
               "target": "static-routing",
               "lessonAnchor": "net-topic-choose-static-and-default"
             }
@@ -371,92 +383,100 @@
           "target": "routing-scope",
           "children": [
             {
-              "label": "AS 边界、IGP（RIP/OSPF/IS-IS）vs EGP（BGP）与三大算法对比",
+              "label": "自治系统和协议作用域｜自治系统（AS）由统一管理和路由策略组织。域内靠 RIP、OSPF 等传播内部路由，域间由边界网关协议（BGP）传播前缀与策略",
               "target": "routing-scope",
               "highlight": true
             },
             {
-              "label": "IS-IS：直接封装于二层、L1/L2 两级层次、TLV 易扩展，运营商骨干主力",
+              "label": "中间系统到中间系统协议（IS-IS）｜直接由链路层承载。一级（L1）计算区域内可达性，二级（L2）连接区域，类型、长度、值（TLV）字段便于扩展",
               "target": "routing-scope"
             },
             {
-              "label": "MPLS 2.5 层（32 位标签头、CE/PE/P、FEC、LSP 与倒数第二跳弹出 PHP）",
+              "label": "多协议标签交换（MPLS）｜在链路首部与网络层数据间插入标签，核心按标签查下一跳。可在倒数第二跳弹出公网标签，减少出口处理",
               "target": "routing-scope"
             },
             {
-              "label": "先区分手工路径、域内动态选路和域间策略",
+              "label": "三类动态选路信息｜距离向量向邻居通告目的与距离，链路状态在区域内泛洪链路拓扑，路径向量携带经过的自治系统及路径属性",
               "target": "routing-scope",
               "lessonAnchor": "net-topic-as-and-routing-updates"
             }
           ]
         },
         {
-          "label": "RIP 距离向量路由",
+          "label": "路由信息协议（RIP）与距离向量",
           "target": "rip",
           "children": [
             {
-              "label": "2 种消息（UDP 520）：Request 请求 / Response 更新（30 s 周期）",
+              "label": "路由信息协议（RIP）的消息｜使用 UDP 520。请求（Request）索要全部或部分路由，响应（Response）用于答复、周期通告或触发更新。默认周期为 30 s。RIPv1 广播且不携带掩码，RIPv2 可组播并携带掩码",
               "target": "rip",
               "highlight": true
             },
             {
-              "label": "15 跳可达、16 不可达，邻居报告加一跳",
+              "label": "跳数与更新｜把邻居通告跳数加上本跳代价（通常是 1），最少的有效跳数作为候选路由，15 跳为可达上限，16 表示不可达",
               "target": "rip"
             },
             {
-              "label": "水平分割、毒性逆转和触发更新",
+              "label": "距离向量防环｜水平分割不把学到的路由通告回原邻居，毒性逆转向原邻居通告 16，触发更新在变化时立即通告",
               "target": "rip"
             },
             {
-              "label": "RIP 怎样从相邻路由器的通告算距离",
+              "label": "RIP 跳数算例｜邻居 A、B 分别通告到网段 X 为 2 跳和 5 跳，加本跳后为 3 跳和 6 跳，记录 3 跳并以 A 为下一跳",
               "target": "rip",
               "lessonAnchor": "net-topic-distance-vector-example"
+            },
+            {
+              "label": "RIP 路由失效｜现用下一跳通告距离变差时，即使新距离更大也更新来自它的表项。无其他有效候选且距离达 16 时，目标置为不可达",
+              "target": "rip"
+            },
+            {
+              "label": "路由老化｜默认约 180 s 未收到该路由的更新时，RIP 将其标为不可达。再经过清理计时，才把失效项从表中删除",
+              "target": "rip"
             }
           ]
         },
         {
-          "label": "OSPF 链路状态路由",
+          "label": "开放最短路径优先协议（OSPF）",
           "target": "ospf",
           "children": [
             {
-              "label": "5 种报文（IP 89）：Hello、DD、LSR、LSU、LSAck",
+              "label": "开放最短路径优先协议（OSPF）的报文｜由 IP 协议号 89 承载。问候（Hello）发现邻居，数据库描述（DD）交换摘要，请求（LSR）索要缺项，更新（LSU）传通告，确认（LSAck）应答",
               "target": "ospf",
               "highlight": true
             },
             {
-              "label": "LSDB 同步与 Dijkstra（SPF）按成本计算",
+              "label": "链路状态选路｜在同一区域同步链路状态数据库（LSDB），各路由器以自身为根执行迪杰斯特拉算法，将沿路成本相加选最小总成本",
               "target": "ospf"
             },
             {
-              "label": "Area 0 骨干区域与 DR/BDR 选举",
+              "label": "OSPF 的区域和多路访问网｜区域 0 是骨干。以太网等多路访问网可选指定路由器（DR）和备份（BDR），减少全互联邻接和泛洪开销",
               "target": "ospf"
             },
             {
-              "label": "OSPF 先同步地图，再各自算最短路径",
+              "label": "OSPF 成本算例｜A 到 C 直连成本 9，经 B 的两段成本为 3 和 2，因此 A 选经 B 到 C，总成本为 5",
               "target": "ospf",
               "lessonAnchor": "net-topic-ospf-join-and-run"
             }
           ]
         },
         {
-          "label": "BGP 域间路由",
+          "label": "边界网关协议（BGP）与域间路由",
           "target": "bgp",
           "children": [
             {
-              "label": "BGP 消息类型（TCP 179）：OPEN 建会话、UPDATE 增量宣告/撤销、KEEPALIVE 保活、NOTIFICATION 报错断连｜扩展 ROUTE-REFRESH",
+              "label": "边界网关协议（BGP）的会话｜TCP 179 承载。OPEN 建立会话，UPDATE 宣告或撤销前缀，KEEPALIVE 保活，NOTIFICATION 报错断连，ROUTE-REFRESH 可请求重发路由",
               "target": "bgp",
               "highlight": true
             },
             {
-              "label": "eBGP / iBGP 与 AS_PATH 防环：收到含自身 AS 号的路径即拒收",
+              "label": "自治系统路径防环｜外部会话（eBGP）跨自治系统，内部会话（iBGP）在同一自治系统内。收到的自治系统路径（AS_PATH）含本系统编号时拒收该路由",
               "target": "bgp"
             },
             {
-              "label": "基于策略属性选路：依次权衡 LOCAL_PREF、AS_PATH 长度、起源类型与 MED 等",
+              "label": "BGP 选路属性｜本地优先级（LOCAL_PREF）表达出口策略，自治系统路径长度、起源属性及多出口鉴别器（MED）可在后续比较中决定选择",
               "target": "bgp"
             },
             {
-              "label": "BGP 用 AS 路径和策略传播可达网络",
+              "label": "策略优先于跳数示例｜若到同一前缀的两条路径分别来自付费链路和合作链路，可用本地优先级偏向合作链路，即使它经更多自治系统",
               "target": "bgp",
               "lessonAnchor": "net-topic-bgp-path-policy"
             }
@@ -473,75 +493,87 @@
           "target": "ipv4-header",
           "children": [
             {
-              "label": "字段单位：IHL ×4 B、总长度 ×1 B、片偏移 ×8 B；校验和仅保首部",
+              "label": "IPv4 长度字段｜首部长度（IHL）按 4 B 计，IHL＝5 表示 20 B。总长度按字节计且含首部，片偏移每单位 8 B，首部校验和只保护首部",
               "target": "ipv4-header",
               "highlight": true
             },
             {
-              "label": "分片三字段（ID / DF·MF / 片偏移）与 3000 B 三片完整手算",
+              "label": "IPv4 分片标志｜同一原包的片共用标识。禁止分片位（DF）限制路由器分片，更多分片位（MF）在非末片置 1。片偏移指片数据在原负载中的起点",
               "target": "ipv4-header"
             },
             {
-              "label": "中途路由器只分片不重组，重组仅在最终目的主机进行",
+              "label": "分片重组位置｜允许分片时，中途路由器可按较小的最大传输单元拆片。目的主机按标识、偏移与末片状态重组",
               "target": "ipv4-header"
             },
             {
-              "label": "从首部读长度、寿命与交给哪个协议",
+              "label": "生存时间和协议字段｜每经一个 IPv4 路由器，TTL 至少减 1，到 0 丢弃。协议号决定载荷交给谁，如 ICMP＝1、TCP＝6、UDP＝17",
               "target": "ipv4-header",
               "lessonAnchor": "net-topic-ipv4-header-fields"
             },
             {
-              "label": "按出口 MTU 切分，偏移用 8 B 计数",
+              "label": "三片计算示例｜总长 3000 B、首部 20 B、出口最大传输单元 1500 B 且允许分片时，三片负载分别为 1480、1480、20 B，偏移为 0、185、370，末片 MF＝0",
               "target": "ipv4-header",
               "lessonAnchor": "net-topic-fragmentation-worked"
+            },
+            {
+              "label": "分片时的载荷上限｜出口最大传输单元为 M、片首部为 H 时，非末片最多承载 8×⌊(M−H)/8⌋ B。禁止分片位为 1 且超出出口上限时，路由器丢弃并在适用时报告需要分片",
+              "target": "ipv4-header"
             }
           ]
         },
         {
-          "label": "ICMP、ping 与路径探测",
+          "label": "网际控制报文协议（ICMP）与路径探测",
           "target": "icmp",
           "children": [
             {
-              "label": "常见 Type：8/0 回显、3 目的不可达（Code 3 端口/Code 4 DF 需分片）、5 重定向、11 超时",
+              "label": "网际控制报文协议（ICMPv4）的类型｜8/0 为回送请求与应答，3 为目的不可达（代码 3 端口不可达、代码 4 需要分片），5 为重定向，11 为超时",
               "target": "icmp",
               "highlight": true
             },
             {
-              "label": "不发 ICMP 差错的 4 种防风暴例外（ICMP 错包、非首片、组广播、特殊源）",
+              "label": "不触发差错报告的包｜其他 ICMP 差错报文、非首片、一般广播或组播报文，以及无法标识合法源地址的报文，通常不再引发 ICMP 差错",
               "target": "icmp"
             },
             {
-              "label": "ping 逐层排障与 tracert(ICMP) / traceroute(UDP) 原理对比",
+              "label": "回送和路径探测｜ping 通过请求与应答测可达性和往返时延。路径探测以逐次增加的 TTL 触发各跳超时报文，到达终点时按探测类型收到回送应答或端口不可达",
               "target": "icmp"
             },
             {
-              "label": "ICMP 告诉源端路径遇到什么问题",
+              "label": "差错类型和定位｜Type 表示报文种类，Code 细分原因。差错报文附带原包首部及部分载荷，源端据此关联到触发问题的流量",
               "target": "icmp",
               "lessonAnchor": "net-topic-network-diagnostics"
             }
           ]
         },
         {
-          "label": "私有地址、VPN 与 NAT",
+          "label": "私有地址、地址转换与虚拟专用网",
           "target": "nat-vpn",
           "children": [
             {
-              "label": "静态 NAT（1:1）、动态 NAT 与 NAPT/PAT/Easy IP（端口复用多对一）",
+              "label": "网络地址转换（NAT）｜静态一对一映射固定，动态 NAT 从地址池分配。带端口的地址转换（NAPT/PAT）用不同外部端口区分共享同一公网地址的会话",
               "target": "nat-vpn",
               "highlight": true
             },
             {
-              "label": "VPN 分层：L2TP（UDP 1701）、GRE（IP 47）、IPsec VPN、SSL VPN（TCP 443）",
+              "label": "虚拟专用网（VPN）｜用共享网络承载逻辑私网。第二层隧道协议（L2TP）常用 UDP 1701。通用路由封装（GRE）用 IP 协议号 47。IPsec 或基于 TLS 的 VPN 可提供加密保护",
               "target": "nat-vpn"
             },
             {
-              "label": "IPsec 核心：AH(认证) vs ESP(加密+认证)、传输 vs 隧道模式、SA 三元组与 IKE",
+              "label": "IP 安全协议（IPsec）｜认证首部（AH，协议号 51）提供完整性与认证，封装安全载荷（ESP，协议号 50）可加密并认证。传输模式保护上层载荷，隧道模式封装完整原包，密钥交换（IKE）协商安全关联",
               "target": "nat-vpn"
             },
             {
-              "label": "地址转换与隧道各解决什么",
+              "label": "地址映射和隧道的处理对象｜地址转换改写原包地址或端口，回包按映射还原。隧道给原包加外层首部，用外层地址在隧道端点间送达",
               "target": "nat-vpn",
               "lessonAnchor": "net-topic-private-addresses-and-translation"
+            },
+            {
+              "label": "端口转换算例｜内网 10.0.0.5:49152 向外连接时，可映射为公网 203.0.113.8:40001。同一公网地址通过不同端口区分其他会话，返回目的端口 40001 的流量按表还原",
+              "target": "nat-vpn"
+            },
+            {
+              "label": "IPsec 的安全关联｜同一安全关联只保护一个方向，用安全参数索引（SPI）、目的地址和安全协议识别。网络地址转换穿越（NAT-T）可把 ESP 封进 UDP 4500",
+              "target": "nat-vpn"
             }
           ]
         }
@@ -556,109 +588,125 @@
           "target": "ipv6-dual-stack",
           "children": [
             {
-              "label": "入网与地址自动配置：先生成 fe80::/10 链路本地并发 NS 做 DAD 检测｜RS/RA 学默认网关与前缀（A 标志 SLAAC，M/O 联动 DHCPv6）",
+              "label": "IPv6 自动配置｜接口生成链路本地地址并做重复地址检测（DAD）。路由器通告（RA）提供默认路由和前缀，可用无状态自动配置（SLAAC）生成地址，或由 DHCPv6 提供参数",
               "target": "ipv6-dual-stack",
               "highlight": true
             },
             {
-              "label": "双栈运行与路径 MTU：单接口独立维护 IPv4/IPv6 邻居与路由表｜路由器中途不分片，超 MTU 回 ICMPv6 Packet Too Big",
+              "label": "双栈与路径最大传输单元｜同一接口独立使用 IPv4、IPv6 的邻居和路由信息。IPv6 路由器发现出口装不下时返回「包太大」，由源端减小报文或分片",
               "target": "ipv6-dual-stack"
             },
             {
-              "label": "OSPFv3 邻接特征：在接口上启用进程与区域，以链路本地地址通信｜Router ID 仍为 32 位点分格式",
+              "label": "OSPFv3 邻接｜在接口上启用进程并指定区域，邻居用链路本地 IPv6 地址通信，路由器标识仍为 32 位点分格式",
               "target": "ipv6-dual-stack"
             },
             {
-              "label": "为什么 IPv6 有更长地址却简化基本首部",
+              "label": "IPv6 地址和基本首部｜128 位地址写成八组十六进制，连续全零组可用一次双冒号压缩。基本首部固定 40 B，将分片等可选信息交给扩展首部，并省去首部校验和",
               "target": "ipv6-dual-stack",
               "lessonAnchor": "net-topic-ipv6-address-and-header"
             },
             {
-              "label": "沿 Next Header 逐个识别扩展首部",
+              "label": "扩展首部链｜基本首部和每个扩展首部的「下一首部」字段指向下一项，直到传给 TCP、UDP 或 ICMPv6。常见扩展有逐跳选项、路由、分片和目的选项",
               "target": "ipv6-dual-stack",
               "lessonAnchor": "net-topic-ipv6-extension-chain"
             },
             {
-              "label": "IPv6 入网、邻居发现和双栈过渡",
+              "label": "IPv6 地址类型与邻居发现｜fe80::/10 为链路本地，::1 为环回，ff00::/8 为组播。邻居发现（NDP）用 ICMPv6 邻居请求和通告解析链路地址，用路由器请求和通告发现网关",
               "target": "ipv6-dual-stack",
               "lessonAnchor": "net-topic-neighbor-and-transition"
+            },
+            {
+              "label": "邻居解析的消息｜ICMPv6 由下一首部值 58 标识。要解析同一链路的目标时，发送邻居请求（NS），目标回复邻居通告（NA），接收端记录其链路地址",
+              "target": "ipv6-dual-stack"
             }
           ]
         },
         {
-          "label": "IP 组播、IGMP 与组播转发",
+          "label": "网络组播、组成员管理与转发",
           "target": "multicast-delivery",
           "children": [
             {
-              "label": "分段组播机制：主机↔首跳路由器跑 IGMP（IPv6 用 MLD），二层交换机跑 IGMP Snooping，三层路由器间跑 PIM",
+              "label": "组播在三处的分工｜因特网组管理协议（IGMP）报告本地组成员，二层监听（IGMP Snooping）约束交换机出口，路由器之间用协议无关组播（PIM）建立分发路径。IPv6 成员管理用组播侦听者发现（MLD）",
               "target": "multicast-delivery",
               "highlight": true
             },
             {
-              "label": "组播编址与 MAC 映射：IPv4 组播为 224.0.0.0/4（224.0.0.0/24 本地控制、239/8 管理域）｜低 23 位填入 01:00:5e",
+              "label": "组播网段与 MAC 映射｜IPv4 组播为 224.0.0.0/4，其中 224.0.0.0/24 用于链路本地控制，239.0.0.0/8 用于管理域。低 23 位写入以 01:00:5e 开头的组播 MAC，最多 32 个 IP 组共用一个 MAC",
               "target": "multicast-delivery"
             },
             {
-              "label": "分发树与 RPF 校验：PIM-SM 维护 (*,G) 共享树与 (S,G) 源树｜RPF 核验入接口是否朝向源或 RP 防止组播环路",
+              "label": "共享树和源树｜PIM 稀疏模式可先经会合点（RP）建立面向组的共享树，也可按源和组建立源树。转发面分别按到会合点或到源的方向检查入接口",
               "target": "multicast-delivery"
             },
             {
-              "label": "一份流量发给多个自愿加入的接收者",
+              "label": "组播分发｜源只发送一份以组地址为目的的流量，路由器在树的分叉处向多个有订阅者的方向复制。组内接收端主动加入，由本地路由器维护成员状态",
               "target": "multicast-delivery",
               "lessonAnchor": "net-topic-multicast-address-and-membership"
             },
             {
-              "label": "组播树如何按反向路径防止转回，再剪掉空分支",
+              "label": "反向路径转发检查（RPF）｜源树校验入接口是否为返回发送源的预期接口，失败即丢弃。典型洪泛剪枝中，无成员且无下游需求的分支向上游剪除，重新有成员时可嫁接恢复",
               "target": "multicast-delivery",
               "lessonAnchor": "net-topic-tree-prune-graft"
+            },
+            {
+              "label": "组播成员状态｜本地组播路由器发查询，主机发成员报告。交换机监听这些消息并记录成员所在端口，成员离开或表项过期时可缩减转发范围",
+              "target": "multicast-delivery"
             }
           ]
         },
         {
-          "label": "MPLS 标签交换与三层 VPN",
+          "label": "多协议标签交换（MPLS）与三层虚拟专用网",
           "target": "mpls-forwarding",
           "children": [
             {
-              "label": "LSP 标签操作与角色：入口 PE(LER) 按 FEC 压签 Push，核心 P(LSR) 换签 Swap，出口弹签 Pop｜4 B 标签含 20b Label + 3b TC + 1b S + 8b TTL",
+              "label": "标签操作和格式｜入口路由器为同类分组压入标签，核心换标签，出口弹出。4 B 标签包含 20 位标签值、3 位流量类别、1 位栈底标记和 8 位生存时间",
               "target": "mpls-forwarding",
               "highlight": true
             },
             {
-              "label": "MPLS L3VPN 多租户架构：PE 按客户维护独立 VRF 并借 MP-BGP 传路由｜外层公网标签达出口 PE，内层标签定位 VRF",
+              "label": "MPLS 三层 VPN｜运营商边缘路由器按客户维护独立的虚拟路由转发表（VRF）。外层标签导向出口边缘，内层标签标识客户的转发上下文，边缘设备之间可用多协议 BGP 传 VPN 路由",
               "target": "mpls-forwarding"
             },
             {
-              "label": "RD 与 RT 分工：RD 拼接 IPv4 构造唯一 VPNv4 前缀区分重叠地址｜RT 扩展团体属性控制各 VRF 路由导入与导出",
+              "label": "重叠地址与导入策略｜路由区分符（RD）与客户前缀组成不同的 VPN 路由，允许地址重叠。路由目标（RT）决定某客户转发表接收或公布哪些路由",
               "target": "mpls-forwarding"
             },
             {
-              "label": "骨干网怎样用标签转发",
+              "label": "转发等价类与标签路径｜入口把采用相同转发方式的分组划入转发等价类（FEC）。每一跳按本地标签表作查找，连续标签交换组成标签交换路径（LSP）",
               "target": "mpls-forwarding",
               "lessonAnchor": "net-topic-label-swapping"
+            },
+            {
+              "label": "标签交换示例｜入口给分组压入标签 100，中间设备可换成 200，后续设备按本地表继续转发或弹出。标签值可逐跳变化，同一条路径不要求端到端保持同一个标签值",
+              "target": "mpls-forwarding"
             }
           ]
         },
         {
-          "label": "SDN、网络功能虚拟化与 VXLAN",
+          "label": "软件定义网络、功能虚拟化与虚拟扩展局域网",
           "target": "virtual-network",
           "children": [
             {
-              "label": "SDN 与 NFV 解耦：SDN 控制器集中抽象全局状态并下发转发表｜NFV 以虚拟化/云实例软件化运行路由与防火墙功能",
+              "label": "软件定义网络与功能虚拟化｜软件定义网络（SDN）用控制器集中计算并下发规则，数据面按规则转发。网络功能虚拟化（NFV）用软件实例运行路由、防火墙等功能",
               "target": "virtual-network",
               "highlight": true
             },
             {
-              "label": "VXLAN Overlay 封装：VTEP 用 24 位 VNI 标识大二层虚拟网｜外层 IP+UDP+VXLAN 封装内层帧，设计需核算底层路径 MTU",
+              "label": "虚拟扩展局域网（VXLAN）｜隧道端点（VTEP）把二层帧封在外层 UDP 和 IP 报文中，用 24 位虚拟网络标识（VNI）区分逻辑网，还需为封装开销预留路径报文大小",
               "target": "virtual-network"
             },
             {
-              "label": "BGP EVPN 与云部署隔离：EVPN 在控制面分发 MAC/IP 可达性｜区分公有/私有/混合云形态与 VLAN/VRF/VXLAN 租户隔离",
+              "label": "以太网虚拟私网（EVPN）｜可用 BGP 分发远端的 MAC 和 IP 可达信息。VLAN 区分二层广播域，VRF 分隔三层路由，VXLAN 在底层 IP 网之上划分租户逻辑网",
               "target": "virtual-network"
             },
             {
-              "label": "从目的地址查表到控制器下发匹配规则",
+              "label": "控制器规则的结构｜应用通过北向接口提交需求，控制器经南向接口向交换机下发规则。规则按入口、VLAN、IP 或端口匹配，以优先级决定转发、丢弃或改写动作",
               "target": "virtual-network",
               "lessonAnchor": "net-topic-sdn-rules"
+            },
+            {
+              "label": "VXLAN 封装大小｜无选项外层 IPv4、UDP 和 VXLAN 首部合计 36 B。若外层 IP 的最大传输单元为 1500 B，原先 1514 B 的内层以太帧（不含帧校验尾部）封装后为 1550 B，底层须增大上限或减小内层报文",
+              "target": "virtual-network"
             }
           ]
         }

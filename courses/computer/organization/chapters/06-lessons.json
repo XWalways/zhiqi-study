@@ -68,23 +68,31 @@
   ],
   "mindmap": [
     {
-      "label": "6.1 中央处理器概述",
+      "label": "6.1 中央处理器（CPU）概述",
       "target": "cpu-org",
       "children": [
         {
-          "label": "中央处理器里面谁下令，谁计算，谁暂存？",
+          "label": "中央处理器的组成与职责",
           "target": "cpu-org",
           "children": [
             {
-              "label": "先从控制器、运算部件和寄存器读出各自职责",
+              "label": "控制器｜译出指令要做的操作，按节拍发出读写、运算与传送信号",
               "target": "cpu-org",
               "lessonAnchor": "beginner-cpu-org",
               "highlight": true
+            },
+            {
+              "label": "算术逻辑单元（ALU）｜执行加减、按位逻辑和比较等运算",
+              "target": "cpu-org"
+            },
+            {
+              "label": "寄存器｜快速暂存指令地址、当前指令、操作数和结果",
+              "target": "cpu-org"
             }
           ]
         },
         {
-          "label": "概述",
+          "label": "控制通路与数据通路",
           "target": "cpu-org",
           "children": [
             {
@@ -95,7 +103,7 @@
           ]
         },
         {
-          "label": "CPU的具体功能",
+          "label": "中央处理器的功能",
           "target": "cpu-org",
           "children": [
             {
@@ -106,22 +114,22 @@
           ]
         },
         {
-          "label": "CPU的基本组成",
+          "label": "通用寄存器与专用寄存器",
           "target": "cpu-org",
           "children": [
             {
-              "label": "通用与专用寄存器｜PC、IR、状态寄存器和寄存器堆",
+              "label": "程序计数器（PC）保存指令地址，指令寄存器（IR）保存正在处理的指令，状态寄存器记录结果标志",
               "target": "cpu-org",
               "highlight": true
             }
           ]
         },
         {
-          "label": "看得见的寄存器与 8086 复用引脚",
+          "label": "8086 的可见寄存器与复用引脚",
           "target": "cpu-org",
           "children": [
             {
-              "label": "8086 取指用 CS:IP，示例 1234:0100 → 0x12440；AD 线先传地址，后传数据",
+              "label": "8086 用代码段寄存器和指令指针（CS:IP）取指，1234:0100 对应 0x12440，复用引脚先传地址再传数据",
               "target": "cpu-org",
               "lessonAnchor": "cpu-visible-registers-pins",
               "highlight": true
@@ -129,7 +137,7 @@
           ]
         },
         {
-          "label": "控制、运算、暂存分别由谁负责",
+          "label": "控制器、运算部件与寄存器的协作",
           "target": "cpu-org",
           "children": [
             {
@@ -153,11 +161,11 @@
           ]
         },
         {
-          "label": "8086 的执行单元和预取为何能并行",
+          "label": "8086 的执行单元与指令预取",
           "target": "cpu-org",
           "children": [
             {
-              "label": "队列传送已预取的指令字节；EU 有访存需求时再向 BIU 发数据请求",
+              "label": "总线接口单元（BIU）预取指令放入队列，执行单元（EU）从队列取指令，访存时向总线接口单元发数据请求",
               "target": "cpu-org",
               "lessonAnchor": "learn-cpu-biu-eu-flags",
               "highlight": true
@@ -171,11 +179,11 @@
       "target": "instruction-cycle",
       "children": [
         {
-          "label": "一条指令怎样从内存走到结果？",
+          "label": "指令执行的输入、处理与结果",
           "target": "instruction-cycle",
           "children": [
             {
-              "label": "用加法追踪取指、识别、计算和写入结果",
+              "label": "执行加法指令需要读取指令、译出操作、读取操作数、求和并写回结果",
               "target": "instruction-cycle",
               "lessonAnchor": "beginner-instruction-cycle",
               "highlight": true
@@ -183,7 +191,7 @@
           ]
         },
         {
-          "label": "指令执行的一般流程",
+          "label": "取指、译码、执行与结果写回",
           "target": "instruction-cycle",
           "children": [
             {
@@ -194,7 +202,7 @@
           ]
         },
         {
-          "label": "指令周期",
+          "label": "取指、间址、执行与中断周期",
           "target": "instruction-cycle",
           "children": [
             {
@@ -220,11 +228,11 @@
           ]
         },
         {
-          "label": "间接取数结束后才检查外部中断",
+          "label": "间接访存、指令提交与中断检查",
           "target": "instruction-cycle",
           "children": [
             {
-              "label": "取指、读指针、读数据分别完成后提交 LOAD；外部中断保存顺序下一条 PC",
+              "label": "间接装入依次取指、读指针、读数据并提交结果。响应外部中断时保存下一条指令的地址",
               "target": "instruction-cycle",
               "lessonAnchor": "cpu-indirect-interrupt-boundary",
               "highlight": true
@@ -232,11 +240,11 @@
           ]
         },
         {
-          "label": "在指令的各阶段追踪能够观察到的状态",
+          "label": "各阶段的寄存器与可见状态",
           "target": "instruction-cycle",
           "children": [
             {
-              "label": "区分取指的访问地址 PC、数据访问的有效地址 EA 和最后写回的寄存器",
+              "label": "程序计数器给出取指地址，寻址电路计算数据的有效地址，指令决定结果写回位置",
               "target": "instruction-cycle",
               "lessonAnchor": "learn-cpu-stage-state",
               "highlight": true
@@ -250,7 +258,7 @@
       "target": "datapath",
       "children": [
         {
-          "label": "两个数怎么从寄存器进到运算器？",
+          "label": "寄存器到运算器的数据传送",
           "target": "datapath",
           "children": [
             {
@@ -262,7 +270,7 @@
           ]
         },
         {
-          "label": "CPU内部单总线结构",
+          "label": "处理器内部的单总线",
           "target": "datapath",
           "children": [
             {
@@ -281,7 +289,7 @@
           ]
         },
         {
-          "label": "一次 LOAD 的寄存器传送与等待拍",
+          "label": "读内存指令的寄存器传送与等待拍",
           "target": "datapath",
           "children": [
             {
@@ -293,7 +301,7 @@
           ]
         },
         {
-          "label": "STORE 的地址和数据怎样在单总线上先后传送",
+          "label": "写内存指令的地址与数据传送",
           "target": "datapath",
           "children": [
             {
@@ -305,7 +313,7 @@
           ]
         },
         {
-          "label": "顺着总线和时钟边沿读微操作",
+          "label": "总线占用与时钟边沿",
           "target": "datapath",
           "children": [
             {
@@ -323,7 +331,7 @@
       "target": "control-unit",
       "children": [
         {
-          "label": "谁确保部件按照正确顺序动作？",
+          "label": "控制器的指令译码与时序",
           "target": "control-unit",
           "children": [
             {
@@ -335,7 +343,7 @@
           ]
         },
         {
-          "label": "CPU的时序及其控制方式",
+          "label": "处理器时序与控制方式",
           "target": "control-unit",
           "children": [
             {
@@ -346,7 +354,7 @@
           ]
         },
         {
-          "label": "时序发生器（拓展）",
+          "label": "时序发生器",
           "target": "control-unit",
           "children": [
             {
@@ -368,7 +376,7 @@
           ]
         },
         {
-          "label": "现代时序硬布线控制器",
+          "label": "基于状态机的硬布线控制器",
           "target": "control-unit",
           "children": [
             {
@@ -414,7 +422,7 @@
           ]
         },
         {
-          "label": "硬布线怎样把译码、时序和 READY 变成控制信号",
+          "label": "译码、时序与就绪信号的组合",
           "target": "control-unit",
           "children": [
             {
@@ -426,7 +434,7 @@
           ]
         },
         {
-          "label": "用 READY 选择重复等待还是下一条微指令",
+          "label": "就绪信号与微指令后继地址",
           "target": "control-unit",
           "children": [
             {
@@ -438,7 +446,7 @@
           ]
         },
         {
-          "label": "译码和节拍如何变成控制信号",
+          "label": "硬布线控制信号的生成",
           "target": "control-unit",
           "children": [
             {
@@ -468,11 +476,11 @@
       "target": "exceptions",
       "children": [
         {
-          "label": "处理到一半，有事要暂停怎么办？",
+          "label": "正常执行流与处理程序",
           "target": "exceptions",
           "children": [
             {
-              "label": "先问事件来自当前指令还是外设，再确定返回位置",
+              "label": "同步异常由当前指令执行引起，外部中断来自设备等外部事件。具体返回位置由事件种类决定",
               "target": "exceptions",
               "lessonAnchor": "beginner-exceptions",
               "highlight": true
@@ -480,7 +488,7 @@
           ]
         },
         {
-          "label": "基本概念",
+          "label": "同步异常与外部中断",
           "target": "exceptions",
           "children": [
             {
@@ -502,7 +510,7 @@
           ]
         },
         {
-          "label": "为CPU增加中断处理功能",
+          "label": "处理器的中断处理硬件",
           "target": "exceptions",
           "children": [
             {
@@ -532,11 +540,11 @@
           ]
         },
         {
-          "label": "中断向量如何找到服务程序及保存返回状态",
+          "label": "中断向量、入口地址与返回现场",
           "target": "exceptions",
           "children": [
             {
-              "label": "向量 0x25 按 4 B 表项访问 0x8094，表内入口 0x2000；ISR 返回后恢复 PC 0x1208",
+              "label": "向量号 0x25 和每项 4 B 可定位向量表项 0x8094，其中保存入口 0x2000。中断服务程序返回后恢复指令地址 0x1208",
               "target": "exceptions",
               "lessonAnchor": "cpu-vectored-entry",
               "highlight": true
@@ -544,7 +552,7 @@
           ]
         },
         {
-          "label": "同步异常、外部中断与返回位置",
+          "label": "异常、中断与恢复位置",
           "target": "exceptions",
           "children": [
             {
@@ -562,11 +570,11 @@
       "target": "pipeline",
       "children": [
         {
-          "label": "几条指令怎样像工序一样错开做？",
+          "label": "指令阶段的重叠执行",
           "target": "pipeline",
           "children": [
             {
-              "label": "按时间表看多条指令重叠，遇依赖再讨论等待",
+              "label": "流水线让多条指令处于不同阶段，数据结果尚未就绪时可转发或暂停有关阶段",
               "target": "pipeline",
               "lessonAnchor": "beginner-pipeline",
               "highlight": true
@@ -574,7 +582,7 @@
           ]
         },
         {
-          "label": "概述",
+          "label": "流水线的工作过程与效率",
           "target": "pipeline",
           "children": [
             {
@@ -585,18 +593,18 @@
           ]
         },
         {
-          "label": "数据通路",
+          "label": "五级流水线的数据通路",
           "target": "pipeline",
           "children": [
             {
-              "label": "IF、ID、EX、MEM、WB，段间寄存器携带数据和控制",
+              "label": "五级流水线为取指（IF）、译码（ID）、执行（EX）、访存（MEM）、写回（WB），段间寄存器保存数据和控制信息",
               "target": "pipeline",
               "highlight": true
             }
           ]
         },
         {
-          "label": "冲突与处理",
+          "label": "结构冒险、数据冒险和控制冒险",
           "target": "pipeline",
           "children": [
             {
@@ -605,7 +613,7 @@
               "highlight": true
             },
             {
-              "label": "数据冲突｜RAW 真依赖，WAR 与 WAW 是名字依赖",
+              "label": "写后读（RAW）表示后续指令需要前一指令的结果，读后写（WAR）和写后写（WAW）源于复用同名位置",
               "target": "pipeline"
             },
             {
@@ -623,7 +631,7 @@
           ]
         },
         {
-          "label": "一条依赖链中的转发、停顿与冲刷",
+          "label": "依赖链的转发、停顿与冲刷",
           "target": "pipeline",
           "children": [
             {
@@ -635,11 +643,11 @@
           ]
         },
         {
-          "label": "五级数据通路与单端口结构冒险",
+          "label": "五级通路中的单端口访问冲突",
           "target": "pipeline",
           "children": [
             {
-              "label": "五段四组段间寄存器｜单端口的 IF 和 MEM 可能冲突，分离端口可并行",
+              "label": "单端口存储器可能在同一拍遇到取指和数据访存冲突，分离端口允许两者并行",
               "target": "pipeline",
               "lessonAnchor": "figure-pipeline-registers",
               "highlight": true
@@ -647,11 +655,11 @@
           ]
         },
         {
-          "label": "同一组三条指令的三种执行组织",
+          "label": "单周期、多周期和流水线的耗时",
           "target": "pipeline",
           "children": [
             {
-              "label": "ADD、LOAD、SUB 在题设下单周期 33 ns、多周期 52 ns、五段流水线 28 ns",
+              "label": "同一加法、装入、减法序列的总耗时为单周期 33 ns、多周期 52 ns、五段流水线 28 ns",
               "target": "pipeline",
               "lessonAnchor": "cpu-execution-models",
               "highlight": true
@@ -659,7 +667,7 @@
           ]
         },
         {
-          "label": "时钟由最慢路径决定，流水线重叠阶段",
+          "label": "流水线时钟与最慢阶段",
           "target": "pipeline",
           "children": [
             {
@@ -671,7 +679,7 @@
           ]
         },
         {
-          "label": "识别冒险，找出生产结果的时刻",
+          "label": "依赖结果的产生和使用时刻",
           "target": "pipeline",
           "children": [
             {
@@ -689,11 +697,11 @@
       "target": "multiprocessor",
       "children": [
         {
-          "label": "多人做一份任务，到底并行了什么？",
+          "label": "指令、数据与任务层次的并行",
           "target": "multiprocessor",
           "children": [
             {
-              "label": "用多任务和批量像素区分任务并行与数据并行",
+              "label": "任务并行让多个执行单元处理不同任务，数据并行让相同计算作用于多份数据",
               "target": "multiprocessor",
               "lessonAnchor": "beginner-multiprocessor",
               "highlight": true
@@ -701,7 +709,7 @@
           ]
         },
         {
-          "label": "多处理器概述",
+          "label": "多处理器的基本组织",
           "target": "multiprocessor",
           "children": [
             {
@@ -712,20 +720,20 @@
           ]
         },
         {
-          "label": "SISD、SIMD、MIMD 与向量处理器",
+          "label": "按指令流和数据流分类的处理器",
           "target": "multiprocessor",
           "children": [
             {
-              "label": "SISD｜单指令流、单数据流",
+              "label": "单指令流单数据流（SISD）｜同一执行流依次处理指令和数据",
               "target": "multiprocessor",
               "highlight": true
             },
             {
-              "label": "SIMD｜同一操作并行作用于多个数据元素",
+              "label": "单指令流多数据流（SIMD）｜同一条指令并行处理多份数据",
               "target": "multiprocessor"
             },
             {
-              "label": "MIMD｜多个处理单元各自取指并处理各自数据",
+              "label": "多指令流多数据流（MIMD）｜多个处理单元各自取指并处理各自的数据",
               "target": "multiprocessor"
             },
             {
@@ -739,7 +747,7 @@
           "target": "multiprocessor",
           "children": [
             {
-              "label": "粗粒度、细粒度与同时多线程（SMT）｜区分切换频率与是否同拍发射",
+              "label": "粗粒度多线程多在长延迟时切换，细粒度可逐拍切换，同时多线程（SMT）可在同拍发射不同线程的指令",
               "target": "multiprocessor",
               "highlight": true
             }
@@ -768,7 +776,7 @@
           ]
         },
         {
-          "label": "指令流、线程上下文和共享缓存怎样对应",
+          "label": "指令流、线程状态与缓存共享",
           "target": "multiprocessor",
           "children": [
             {
@@ -780,7 +788,7 @@
           ]
         },
         {
-          "label": "把同一批加法交给不同并行组织",
+          "label": "批量加法在线程、向量与多核上的分工",
           "target": "multiprocessor",
           "children": [
             {

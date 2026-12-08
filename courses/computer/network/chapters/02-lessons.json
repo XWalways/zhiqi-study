@@ -68,22 +68,26 @@
           "target": "physical-basics",
           "children": [
             {
-              "label": "四大特性（机械/电气/功能/过程）与 DTE / DCE",
+              "label": "终端与线路的接口角色｜数据终端设备（DTE）产生或接收数据，数据电路终接设备（DCE）接入通信线路，在典型串行链路中提供时钟",
               "target": "physical-basics",
               "highlight": true
             },
             {
-              "label": "结构化综合布线六大子系统（水平永久链路 ≤ 90 m）",
+              "label": "结构化布线｜工作区、水平、管理、垂直干线、设备间和建筑群共六个子系统。水平铜缆永久链路通常不超过 90 m",
               "target": "physical-basics"
             },
             {
-              "label": "T568A/B 线序、直通线/交叉线规则与 TDR/OTDR 测试仪",
+              "label": "接线与测量｜双绞线两端同用 T568A 或 T568B 为直通线，一端 A 一端 B 可作传统交叉线。铜缆时域反射仪（TDR）定位线缆故障，光时域反射仪（OTDR）测光纤反射和衰减",
               "target": "physical-basics"
             },
             {
-              "label": "让两端对接同一条物理链路",
+              "label": "物理接口四类约定｜机械特性规定接头形状和针脚排列，电气特性规定电压和阻抗，功能特性规定针脚用途，规程特性规定收发和采样时序",
               "target": "physical-basics",
               "lessonAnchor": "net-topic-physical-interface"
+            },
+            {
+              "label": "双绞线针脚顺序｜T568B 的 1 至 8 脚依次是白橙、橙、白绿、蓝、白蓝、绿、白棕、棕。T568A 对调橙线对与绿线对，对应 1↔3、2↔6",
+              "target": "physical-basics"
             }
           ]
         },
@@ -92,31 +96,43 @@
           "target": "media",
           "children": [
             {
-              "label": "命名规则：速率 + BASE + 介质代号",
+              "label": "以太网物理标准命名｜例如 1000BASE-T 的 1000 表示 1000 Mb/s，BASE 表示基带，T 表示双绞线",
               "target": "media",
               "highlight": true
             },
             {
-              "label": "同轴（10BASE5 500m / 10BASE2 185m）与双绞线（100m）",
+              "label": "铜缆距离｜传统粗同轴 10BASE5 单段最长 500 m，细同轴 10BASE2 最长 185 m。超五类或六类双绞线的千兆通道最长 100 m，超六类双绞线的万兆通道也可达 100 m",
               "target": "media"
             },
             {
-              "label": "光纤（FX/SX/SR 多模百米级，LX/LR/ER 单模公里级）",
+              "label": "光纤模式｜多模光纤可传多种光模式，模间色散限制距离。单模光纤减少模间色散，常用于公里级链路，短距标准如 1000BASE-SX 和 10GBASE-SR 常用多模光纤，10GBASE-LR 常用单模光纤",
               "target": "media"
             },
             {
-              "label": "微波视距与同步卫星高时延",
+              "label": "无线频段与干扰｜Wi-Fi 常用频段与部分工业、科学及医疗（ISM）频段重叠，共享频段的设备可能产生同频干扰。墙体、距离与发射功率影响覆盖",
               "target": "media"
             },
             {
-              "label": "沿着线走和从空气走的信号",
+              "label": "有线介质的导引机制｜双绞线通过成对绞合抑制干扰，同轴用外导体屏蔽，光纤用折射率较高的纤芯和较低的包层导光",
               "target": "media",
               "lessonAnchor": "net-topic-physical-media"
             },
             {
-              "label": "无线电、地面微波与卫星的传播区别",
+              "label": "无线电｜较低频无线电波通常更易绕过障碍，实际穿透与绕射取决于频率、材料和环境",
               "target": "media",
               "lessonAnchor": "net-topic-wireless-links"
+            },
+            {
+              "label": "地面微波｜定向链路通常需要视距，建筑或地球曲率遮挡时可用中继延伸",
+              "target": "media"
+            },
+            {
+              "label": "卫星通信｜地球静止轨道高约 35,786 km，覆盖广，地面经卫星再到地面的传播时延至少约 240 ms。中低轨链路较短，通常需要跟踪和切换",
+              "target": "media"
+            },
+            {
+              "label": "无线光通信｜红外、可见光与自由空间激光可传输数据，遮挡、光照和对准影响链路",
+              "target": "media"
             }
           ]
         },
@@ -125,22 +141,26 @@
           "target": "direction",
           "children": [
             {
-              "label": "串行 vs 并行、基带 vs 宽带",
+              "label": "串行、并行与频带使用｜串行按时间顺序传位，并行在多路信号线上同时传位。基带直接传线路信号，宽带可把信号调制到不同频段",
               "target": "direction",
               "highlight": true
             },
             {
-              "label": "同步 vs 异步（起止位开销效率计算）",
+              "label": "异步串行开销｜收发端按每个字符的起始位重新对齐。8 位数据加 1 个起始位和 1 个停止位，数据位占 8/10",
               "target": "direction"
             },
             {
-              "label": "单工、半双工、全双工对比",
+              "label": "通信方向｜单工只能单向，半双工两个方向轮流传，全双工两个方向可同时传",
               "target": "direction"
             },
             {
-              "label": "比特按什么节奏到达，通信能不能同时向两边走",
+              "label": "同步传输｜收发端共享或从信号恢复时钟，可连续发送一块数据，通常以帧同步字段识别块边界",
               "target": "direction",
               "lessonAnchor": "net-topic-clocking-and-direction"
+            },
+            {
+              "label": "单工、半双工与全双工的实例｜广播单向发送，对讲机两端轮流说话，交换式全双工以太网可同时收发。全双工的两个传输方向各有自己的传送能力",
+              "target": "direction"
             }
           ]
         }
@@ -155,35 +175,47 @@
           "target": "encoding",
           "children": [
             {
-              "label": "曼彻斯特/差分曼彻斯特（50%）、4B/5B 与 8B/10B（80%）、64B/66B（97%）",
+              "label": "线路编码效率｜曼彻斯特和差分曼彻斯特每位需要两个半位时段，4B/5B 与 8B/10B 的数据位占 80%，64B/66B 约为 97%",
               "target": "encoding",
               "highlight": true
             },
             {
-              "label": "ASK/FSK/PSK/QAM 载波调制与 R = B log₂ M",
+              "label": "码元率与比特率｜每个码元可选 M 种状态时，每码元承载 log₂M bit。码元率为 B 波特时，比特率 R＝B×log₂M",
               "target": "encoding"
             },
             {
-              "label": "PCM 数字化三步（采样 f_s ≥ 2f_max、量化、编码 → 64 kb/s）",
+              "label": "脉冲编码调制（PCM）｜采样取得时刻上的值，量化映射到有限档位，再编码成比特。频率上限为 4 kHz 的信号按 8 kHz 采样、每次 8 bit 得到 64 kb/s",
               "target": "encoding"
             },
             {
-              "label": "差分曼彻斯特看位首与位中跳变",
+              "label": "差分曼彻斯特编码｜位中固定跳变用于同步。按常见约定，位首跳变表示 0，位首保持表示 1",
               "target": "encoding"
             },
             {
-              "label": "16-QAM 由 I/Q 组合得 16 点，每码元 4 bit",
+              "label": "16 阶正交振幅调制（16-QAM）｜用同相和正交两个分量组合出 16 个星座点，每个码元可承载 4 bit",
               "target": "encoding"
             },
             {
-              "label": "从比特到码元，再从基带到载波",
+              "label": "基带编码与载波调制的分工｜线路编码把比特映射为可传输、可同步的电平或跳变。载波调制把数据搬到指定频带",
               "target": "encoding",
               "lessonAnchor": "net-topic-digital-signal"
             },
             {
-              "label": "振幅、频率和相位怎样携带数据",
+              "label": "载波调制方式｜振幅键控（ASK）改变幅度，频移键控（FSK）切换频率，相移键控（PSK）改变相位。正交振幅调制（QAM）联合改变两个正交分量",
               "target": "encoding",
               "lessonAnchor": "net-topic-mapping-a-carrier"
+            },
+            {
+              "label": "不归零编码（NRZ）与反转不归零编码（NRZI）｜前者以两种电平表示 0 和 1。后者按约定用电平是否翻转表示比特。长时间无跳变时，接收端较难恢复时钟",
+              "target": "encoding"
+            },
+            {
+              "label": "曼彻斯特编码｜每一位的中点都有跳变，可用于同步。在经典以太网约定中，中点由低到高表示 1，由高到低表示 0。差分曼彻斯特用位首是否跳变区分数据值",
+              "target": "encoding"
+            },
+            {
+              "label": "采样频率与量化位数｜理想带限模型中，采样频率至少为信号最高频率的两倍。量化有 L 档且 L 为 2 的幂时，每次采样需 log₂L 位。量化会引入误差",
+              "target": "encoding"
             }
           ]
         },
@@ -192,24 +224,24 @@
           "target": "capacity",
           "children": [
             {
-              "label": "奈奎斯特无噪上限 2W log₂ M（受码间干扰限制）",
+              "label": "奈奎斯特无噪声上限｜带宽 W Hz 的理想低通信道至多传 2W 个码元每秒，M 种码元状态对应 2Wlog₂M bit/s",
               "target": "capacity",
               "highlight": true
             },
             {
-              "label": "香农有噪上限 W log₂(1 + S/N) 与 dB 速算（30 dB = 1000）",
+              "label": "香农有噪声上限｜容量为 Wlog₂(1＋S/N) bit/s，S/N 是线性信噪比。30 dB 对应 10³ 倍功率比",
               "target": "capacity"
             },
             {
-              "label": "同时给定 M 与 SNR 时取两者较小值",
+              "label": "联合约束｜给定码元状态数和信噪比时，最大速率同时受奈奎斯特上限和香农上限限制，取两者较小值",
               "target": "capacity"
             },
             {
-              "label": "码元、噪声和实际码元率依次代入并取约束最小值",
+              "label": "实际码元率约束｜给定实际码元率 B 时，B×log₂M 还限制实际比特率。更高的状态数会增加抗噪判决难度",
               "target": "capacity"
             },
             {
-              "label": "先找信道约束，再代入奈奎斯特和香农",
+              "label": "容量示例｜带宽 3 kHz、4 种码元时，无噪上限为 12 kb/s。若信噪比为 30 dB，香农上限约 29.9 kb/s，联合上限仍为 12 kb/s",
               "target": "capacity",
               "lessonAnchor": "net-topic-channels-and-limits"
             }
@@ -226,22 +258,26 @@
           "target": "cabling-optics",
           "children": [
             {
-              "label": "光链路功率预算：总损耗 = 长度×每公里衰减 + 连接点 + 熔接 + 设计余量｜收端光功率须落在灵敏度与过载点之间",
+              "label": "光功率预算｜总损耗由光纤长度引起的衰减、接头、熔接和余量相加。发光功率扣除损耗后，收端功率须高于灵敏度且低于过载点",
               "target": "cabling-optics",
               "highlight": true
             },
             {
-              "label": "水平铜缆与光模块配对：100 m 通道含 90 m 永久链路 + 10 m 跳线｜核对速率、波长、纤型及双纤 Tx↔Rx 或单纤 BiDi",
+              "label": "布线和光模块匹配｜100 m 铜缆通道包含 90 m 永久链路及最多 10 m 跳线。光模块须匹配速率、光纤模式和波长，双纤收发交叉，单纤模块需成对",
               "target": "cabling-optics"
             },
             {
-              "label": "现场测试与光传输技术：铜缆查 NEXT 串扰，光纤用光功率计与 OTDR｜区分光以太网、WDM 与 SDH（STM-1 155.52 Mb/s）",
+              "label": "铜缆与光纤的现场测试｜铜缆测试线序和近端串扰（NEXT）。光功率计配合光源量出整段损耗，光时域反射仪利用反射信号定位断点或熔接损耗",
               "target": "cabling-optics"
             },
             {
-              "label": "从布线检查到光功率预算",
+              "label": "光链路验算示例｜发光 −3 dBm、链路损耗 8 dB 时，收光约 −11 dBm。若接收范围为 −15 至 −2 dBm，则收光在范围内",
               "target": "cabling-optics",
               "lessonAnchor": "net-topic-physical-checks"
+            },
+            {
+              "label": "光传输技术的作用｜光以太网规定设备端口与介质的传输规则，波分复用在同一根光纤上并行承载多个波长，同步数字体系（SDH）按同步帧复用业务，STM-1 速率为 155.52 Mb/s",
+              "target": "cabling-optics"
             }
           ]
         }

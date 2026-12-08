@@ -81,7 +81,7 @@
       "target": "process-states",
       "children": [
         {
-          "label": "硬盘上的程序和运行中的进程有什么区别？",
+          "label": "程序与进程",
           "lessonAnchor": "process-states-beginner",
           "children": [
             {
@@ -95,7 +95,7 @@
           ]
         },
         {
-          "label": "进程、进程控制块和运行现场",
+          "label": "进程控制块和运行现场",
           "lessonAnchor": "process-states-detail-1",
           "children": [
             {
@@ -114,11 +114,11 @@
           ]
         },
         {
-          "label": "三态、队列与挂起",
+          "label": "就绪、运行、阻塞与挂起",
           "lessonAnchor": "process-states-detail-2",
           "children": [
             {
-              "label": "运行 → 阻塞｜先找进程主动等待的事件",
+              "label": "运行到阻塞｜进程须等待读盘完成或其他尚未发生的事件",
               "lessonAnchor": "process-states-detail-2"
             },
             {
@@ -132,7 +132,7 @@
           ]
         },
         {
-          "label": "同一个程序如何产生两个进程",
+          "label": "独立进程及其映像",
           "lessonAnchor": "process-states-program",
           "children": [
             {
@@ -146,7 +146,7 @@
           ]
         },
         {
-          "label": "创建、阻塞、唤醒与退出由谁触发",
+          "label": "进程控制与队列变迁",
           "lessonAnchor": "process-states-control",
           "children": [
             {
@@ -164,21 +164,21 @@
           ]
         },
         {
-          "label": "题前自查",
+          "label": "进程创建与就绪恢复",
           "lessonAnchor": "process-states-check",
           "children": [
             {
-              "label": "打开两个相同的编辑器，一定有两个进程吗？",
+              "label": "同一编辑器的多个窗口可由一个进程管理，也可分别由独立进程管理",
               "lessonAnchor": "process-states-check"
             },
             {
-              "label": "阻塞的编辑器收到磁盘完成中断后，会直接进入运行态吗？",
+              "label": "读盘完成后阻塞进程转入就绪态，获处理器调度后进入运行态",
               "lessonAnchor": "process-states-check"
             }
           ]
         },
         {
-          "label": "追踪一次读盘的四个事件",
+          "label": "读盘中的阻塞、唤醒和再次分派",
           "lessonAnchor": "process-states-example",
           "children": [
             {
@@ -202,7 +202,7 @@
       "target": "threads-ipc",
       "children": [
         {
-          "label": "同一份编辑器，怎样一边收按键一边读文件？",
+          "label": "线程私有状态与进程共享资源",
           "lessonAnchor": "threads-ipc-beginner",
           "children": [
             {
@@ -235,7 +235,7 @@
           ]
         },
         {
-          "label": "创建、结束和进程通信",
+          "label": "进程创建、替换和回收",
           "lessonAnchor": "threads-ipc-detail-2",
           "children": [
             {
@@ -253,7 +253,7 @@
           ]
         },
         {
-          "label": "进程控制块与多个线程控制块",
+          "label": "进程控制块与线程控制块",
           "lessonAnchor": "threads-ipc-pcb-tcb",
           "children": [
             {
@@ -267,7 +267,7 @@
           ]
         },
         {
-          "label": "从父进程创建子进程到收取退出状态",
+          "label": "父子进程与退出状态",
           "lessonAnchor": "threads-ipc-fork",
           "children": [
             {
@@ -285,7 +285,7 @@
           ]
         },
         {
-          "label": "进程地址空间与每条线程的栈帧",
+          "label": "地址空间与栈帧",
           "lessonAnchor": "threads-ipc-address-frames",
           "children": [
             {
@@ -307,7 +307,7 @@
           ]
         },
         {
-          "label": "管道、共享内存与消息队列的数据路径",
+          "label": "进程间通信方式",
           "lessonAnchor": "threads-ipc-three-paths",
           "children": [
             {
@@ -325,7 +325,7 @@
           ]
         },
         {
-          "label": "用户线程映射给哪些内核执行实体",
+          "label": "多对一、一对一和多对多",
           "lessonAnchor": "threads-ipc-thread-map",
           "children": [
             {
@@ -343,25 +343,25 @@
           ]
         },
         {
-          "label": "题前自查",
+          "label": "线程切换、管道与创建语义",
           "lessonAnchor": "threads-ipc-check",
           "children": [
             {
-              "label": "两个线程可共享全局变量，切换时还要更新什么？",
+              "label": "同一进程的线程共享全局变量，切换时保存并恢复各自的寄存器和栈位置",
               "lessonAnchor": "threads-ipc-check"
             },
             {
-              "label": "管道能自动知道一次 write 的数据是一条消息吗？",
+              "label": "普通字节流管道传递连续字节，消息边界由应用通过长度或分隔符等规则约定",
               "lessonAnchor": "threads-ipc-check"
             },
             {
-              "label": "父进程 fork 得到 0 吗？",
+              "label": "进程创建调用（fork）成功后，父进程得到子进程号，子进程得到返回值 0",
               "lessonAnchor": "threads-ipc-check"
             }
           ]
         },
         {
-          "label": "选择日志传输机制",
+          "label": "通信方式的同步和边界",
           "lessonAnchor": "threads-ipc-example",
           "children": [
             {
@@ -385,7 +385,7 @@
       "target": "cpu-scheduling",
       "children": [
         {
-          "label": "两个程序都想继续时，系统怎样选先运行的？",
+          "label": "调度对象与任务状态",
           "lessonAnchor": "cpu-scheduling-beginner",
           "children": [
             {
@@ -393,13 +393,13 @@
               "lessonAnchor": "cpu-scheduling-beginner"
             },
             {
-              "label": "先找任务到达、首次运行、最后完成，再计算等待",
+              "label": "首次运行时刻减到达时刻是响应时间，结束时刻减到达时刻是周转时间",
               "lessonAnchor": "cpu-scheduling-beginner"
             }
           ]
         },
         {
-          "label": "谁能进系统，谁在内存，谁得到处理器",
+          "label": "高级、中级和低级调度",
           "lessonAnchor": "cpu-scheduling-detail-1",
           "children": [
             {
@@ -422,7 +422,7 @@
           ]
         },
         {
-          "label": "读甘特图的计算顺序",
+          "label": "响应、周转与吞吐量",
           "lessonAnchor": "cpu-scheduling-detail-2",
           "children": [
             {
@@ -440,7 +440,7 @@
           ]
         },
         {
-          "label": "从接纳作业到分派处理器",
+          "label": "作业接纳、就绪队列和分派",
           "lessonAnchor": "cpu-scheduling-dispatch",
           "children": [
             {
@@ -458,7 +458,7 @@
           ]
         },
         {
-          "label": "上下文切换按什么顺序发生",
+          "label": "上下文切换",
           "lessonAnchor": "cpu-scheduling-context",
           "children": [
             {
@@ -476,7 +476,7 @@
           ]
         },
         {
-          "label": "含输入输出等待与处理器空闲的完整算例",
+          "label": "处理器空闲与设备等待",
           "lessonAnchor": "cpu-scheduling-idle-metrics",
           "children": [
             {
@@ -498,21 +498,21 @@
           ]
         },
         {
-          "label": "题前自查",
+          "label": "就绪等待与阻塞时间",
           "lessonAnchor": "cpu-scheduling-check",
           "children": [
             {
-              "label": "两个任务都在等磁盘时，处理器行应该画什么？",
+              "label": "两个任务都在等磁盘且无其他就绪任务时，处理器处于空闲状态",
               "lessonAnchor": "cpu-scheduling-check"
             },
             {
-              "label": "用周转时间减去处理器服务时间，就一定得到等待时间吗？",
+              "label": "周转时间由处理器执行、就绪等待和阻塞时间构成，只有无阻塞等额外耗时时才可用周转减服务得到等待时间",
               "lessonAnchor": "cpu-scheduling-check"
             }
           ]
         },
         {
-          "label": "计算 P2 的三个指标",
+          "label": "周转、等待和首次响应的计算",
           "lessonAnchor": "cpu-scheduling-example",
           "children": [
             {
@@ -536,11 +536,11 @@
       "target": "scheduling-algorithms",
       "children": [
         {
-          "label": "该按先来顺序，还是给每个任务轮流一小段？",
+          "label": "排队、时间片与抢占",
           "lessonAnchor": "scheduling-algorithms-beginner",
           "children": [
             {
-              "label": "先来先服务先看队列，短作业优先先看预计所需时间",
+              "label": "先来先服务按进入就绪队列的顺序分派，短作业优先按预计服务时间选择",
               "lessonAnchor": "scheduling-algorithms-beginner"
             },
             {
@@ -550,7 +550,7 @@
           ]
         },
         {
-          "label": "调度算法对照",
+          "label": "常用调度算法及选取依据",
           "lessonAnchor": "scheduling-algorithms-detail-1",
           "children": [
             {
@@ -573,7 +573,7 @@
           ]
         },
         {
-          "label": "多级反馈队列",
+          "label": "多级反馈队列的基本机制",
           "lessonAnchor": "scheduling-algorithms-detail-2",
           "children": [
             {
@@ -591,7 +591,7 @@
           ]
         },
         {
-          "label": "多级反馈队列如何降级和提升",
+          "label": "反馈队列的降级和提升",
           "lessonAnchor": "scheduling-algorithms-feedback-queues",
           "children": [
             {
@@ -609,7 +609,7 @@
           ]
         },
         {
-          "label": "同一组进程如何用不同策略排程",
+          "label": "不同调度算法的选择时机与指标",
           "lessonAnchor": "scheduling-algorithms-same-jobs",
           "children": [
             {
@@ -617,7 +617,7 @@
               "lessonAnchor": "scheduling-algorithms-same-jobs"
             },
             {
-              "label": "抢占式优先级与最短剩余时间优先｜先找触发选择的时刻，再比较优先数或剩余时间",
+              "label": "抢占式优先级与最短剩余时间优先在新任务就绪等调度点比较优先级或剩余时间",
               "lessonAnchor": "scheduling-algorithms-same-jobs"
             },
             {
@@ -635,7 +635,7 @@
           ]
         },
         {
-          "label": "轮转队列与时间片的取舍",
+          "label": "轮转队列与时间片",
           "lessonAnchor": "scheduling-algorithms-rr-queue",
           "children": [
             {
@@ -649,25 +649,25 @@
           ]
         },
         {
-          "label": "题前自查",
+          "label": "排队边界与响应比",
           "lessonAnchor": "scheduling-algorithms-check",
           "children": [
             {
-              "label": "短作业优先能选尚未到达的最短作业吗？",
+              "label": "短作业优先只在已到达且处于就绪态的任务中选择预计服务时间最短者",
               "lessonAnchor": "scheduling-algorithms-check"
             },
             {
-              "label": "高响应比优先每次使用入队时算好的分数吗？",
+              "label": "高响应比优先每次调度按当前等待时间重算响应比，即（等待时间＋服务时间）÷服务时间",
               "lessonAnchor": "scheduling-algorithms-check"
             },
             {
-              "label": "片尽与新进程到达在同一时刻，哪项先入队？",
+              "label": "时间片用尽与新任务到达同刻时，系统按队列规则安排两者的入队次序，后续分派受此顺序影响",
               "lessonAnchor": "scheduling-algorithms-check"
             }
           ]
         },
         {
-          "label": "手算一次到达时的抢占",
+          "label": "抢占触发与完成时刻",
           "lessonAnchor": "scheduling-algorithms-example",
           "children": [
             {
@@ -691,7 +691,7 @@
       "target": "mutual-exclusion",
       "children": [
         {
-          "label": "两个人同时改同一个数字，为什么可能少加一次？",
+          "label": "共享数据与丢失更新",
           "lessonAnchor": "mutual-exclusion-beginner",
           "children": [
             {
@@ -705,7 +705,7 @@
           ]
         },
         {
-          "label": "竞态与临界区规则",
+          "label": "竞态、临界区与互斥原则",
           "lessonAnchor": "mutual-exclusion-detail-1",
           "children": [
             {
@@ -724,11 +724,11 @@
           ]
         },
         {
-          "label": "软件与硬件方案",
+          "label": "软件互斥与硬件原子操作",
           "lessonAnchor": "mutual-exclusion-detail-2",
           "children": [
             {
-              "label": "彼得森算法｜进入意愿和让行标记决定谁先执行",
+              "label": "彼得森算法｜双方都想进入临界区时，由让行标记确定先进入的一方",
               "lessonAnchor": "mutual-exclusion-detail-2"
             },
             {
@@ -742,7 +742,7 @@
           ]
         },
         {
-          "label": "临界区的四个边界与阻塞锁交棒",
+          "label": "临界区边界与阻塞锁",
           "lessonAnchor": "mutual-exclusion-lock-queue",
           "children": [
             {
@@ -760,7 +760,7 @@
           ]
         },
         {
-          "label": "软件互斥的三个反例与彼得森算法",
+          "label": "软件互斥反例和彼得森算法",
           "lessonAnchor": "mutual-exclusion-counterexamples",
           "children": [
             {
@@ -778,7 +778,7 @@
           ]
         },
         {
-          "label": "关中断、测试并置位与比较并交换的能力边界",
+          "label": "关中断、测试并置位与比较并交换",
           "lessonAnchor": "mutual-exclusion-atomic",
           "children": [
             {
@@ -796,25 +796,25 @@
           ]
         },
         {
-          "label": "题前自查",
+          "label": "互斥范围和原子性",
           "lessonAnchor": "mutual-exclusion-check",
           "children": [
             {
-              "label": "只把写回 x 的一条指令放进锁可以吗？",
+              "label": "若只保护回写，两条线程仍可能从同一旧值计算，互斥范围须覆盖读取、修改和回写",
               "lessonAnchor": "mutual-exclusion-check"
             },
             {
-              "label": "看见比较并交换是机器指令就能推断临界区内所有操作原子吗？",
+              "label": "比较并交换保证该次比较与写入不可分割，临界区中的其他操作由互斥协议保护",
               "lessonAnchor": "mutual-exclusion-check"
             }
           ]
         },
         {
-          "label": "把计数器加一改成正确实现",
+          "label": "共享计数器的读改写保护",
           "lessonAnchor": "mutual-exclusion-example",
           "children": [
             {
-              "label": "识别临界区｜读 x、加一、回写 x 三步构成共同临界区",
+              "label": "共享计数器的临界区包含读取 x、加一与回写 x",
               "lessonAnchor": "mutual-exclusion-example"
             },
             {
@@ -834,21 +834,21 @@
       "target": "semaphores",
       "children": [
         {
-          "label": "一张使用许可怎样让两个任务轮流做事？",
+          "label": "信号量的含义与用途",
           "lessonAnchor": "semaphores-beginner",
           "children": [
             {
-              "label": "许可先申请后归还，初值一可让独占设备轮流使用",
+              "label": "信号量是由原子操作更新的许可计数。初值为 1 可让多个线程轮流独占同一设备",
               "lessonAnchor": "semaphores-beginner"
             },
             {
-              "label": "初值零可表示某件事还没发生，等到有人发许可再继续",
+              "label": "初值为 0 时线程等待许可，可用前一个任务发出的许可表示该任务已经完成",
               "lessonAnchor": "semaphores-beginner"
             }
           ]
         },
         {
-          "label": "信号量怎样申请、归还和设初值",
+          "label": "信号量的申请、归还和初值",
           "lessonAnchor": "semaphores-detail-1",
           "children": [
             {
@@ -871,25 +871,25 @@
           "lessonAnchor": "semaphores-detail-2",
           "children": [
             {
-              "label": "wait｜释放锁、阻塞、返回前重获锁",
+              "label": "条件等待（wait）｜释放锁并阻塞，苏醒后先重新取得锁再返回",
               "lessonAnchor": "semaphores-detail-2"
             },
             {
-              "label": "signal｜唤醒等待者，通知不累计为许可",
+              "label": "条件通知（signal）｜唤醒一个正在等待的线程，当时没有等待者则不保留通知",
               "lessonAnchor": "semaphores-detail-2"
             },
             {
-              "label": "while 重查｜应对竞争和虚假唤醒",
+              "label": "循环检查条件｜被唤醒后条件可能仍不满足，线程要再次检查并在必要时继续等待",
               "lessonAnchor": "semaphores-detail-2"
             }
           ]
         },
         {
-          "label": "用许可数和等待队列推演 P/V",
+          "label": "许可计数与等待队列",
           "lessonAnchor": "semaphores-count-queue",
           "children": [
             {
-              "label": "P 先减后判断 <0，V 先加后判断 ≤0｜有符号模型",
+              "label": "有符号计数模型｜申请许可（P）先减 1，结果小于 0 时阻塞。释放许可（V）先加 1，结果小于等于 0 时唤醒等待者",
               "lessonAnchor": "semaphores-count-queue"
             },
             {
@@ -903,7 +903,7 @@
           ]
         },
         {
-          "label": "条件变量、管程入口与两类等待",
+          "label": "管程入口和条件等待",
           "lessonAnchor": "semaphores-condition-monitor",
           "children": [
             {
@@ -925,7 +925,7 @@
           ]
         },
         {
-          "label": "从二元许可到多条前驱约束",
+          "label": "多条前驱约束",
           "lessonAnchor": "semaphores-edge-design",
           "children": [
             {
@@ -943,25 +943,25 @@
           ]
         },
         {
-          "label": "题前自查",
+          "label": "信号量状态与条件通知语义",
           "lessonAnchor": "semaphores-check",
           "children": [
             {
-              "label": "S 初值 1，A 和 B 各做一次 P 且无人释放，S 是多少？",
+              "label": "有符号信号量从 1 经两次申请变为 −1，首次申请取得许可，第二次申请进入等待",
               "lessonAnchor": "semaphores-check"
             },
             {
-              "label": "通知发生时没人等，哪种原语可保留发生记录？",
+              "label": "信号量可保留尚未领取的许可，条件变量通知只作用于当时的等待者",
               "lessonAnchor": "semaphores-check"
             },
             {
-              "label": "为什么 wait 返回后要循环检查？",
+              "label": "条件等待返回时线程须重新检查条件，因为重新拿到锁之前，共享状态可能已变化",
               "lessonAnchor": "semaphores-check"
             }
           ]
         },
         {
-          "label": "实现 A、B 均完成后才能运行的 C",
+          "label": "多前驱的独立完成许可",
           "lessonAnchor": "semaphores-example",
           "children": [
             {
@@ -985,21 +985,21 @@
       "target": "sync-cases",
       "children": [
         {
-          "label": "两格暂存区里，放东西和拿东西分别要等什么？",
+          "label": "缓冲区的资源许可与互斥",
           "lessonAnchor": "sync-cases-beginner",
           "children": [
             {
-              "label": "先数空格和物品，再决定生产者或消费者是否能继续",
+              "label": "有空槽时生产者才可放入，有物品时消费者才可取出",
               "lessonAnchor": "sync-cases-beginner"
             },
             {
-              "label": "资源许可管有没有，互斥锁管谁在改同一张位置表",
+              "label": "计数信号量记录空槽和物品，互斥锁保护缓冲区与读写位置",
               "lessonAnchor": "sync-cases-beginner"
             }
           ]
         },
         {
-          "label": "生产者和消费者",
+          "label": "生产者与消费者",
           "lessonAnchor": "sync-cases-detail-1",
           "children": [
             {
@@ -1018,7 +1018,7 @@
           ]
         },
         {
-          "label": "读者—写者与哲学家就餐",
+          "label": "读者写者和哲学家就餐",
           "lessonAnchor": "sync-cases-detail-2",
           "children": [
             {
@@ -1036,7 +1036,7 @@
           ]
         },
         {
-          "label": "吸烟者问题中的组合许可",
+          "label": "吸烟者与材料组合",
           "lessonAnchor": "sync-cases-detail-3",
           "children": [
             {
@@ -1072,7 +1072,7 @@
           ]
         },
         {
-          "label": "哲学家就餐的五人等待环",
+          "label": "哲学家就餐的循环等待",
           "lessonAnchor": "sync-cases-philosophers",
           "children": [
             {
@@ -1086,7 +1086,7 @@
           ]
         },
         {
-          "label": "把题目要求翻译成角色、数量和前驱",
+          "label": "同步问题的资源、互斥和顺序约束",
           "lessonAnchor": "sync-cases-design",
           "children": [
             {
@@ -1098,13 +1098,13 @@
               "lessonAnchor": "sync-cases-design"
             },
             {
-              "label": "能卡住的 P 需要有别的线程实际能执行 V",
+              "label": "申请许可可能导致阻塞，其他线程必须保有执行相应释放操作的路径",
               "lessonAnchor": "sync-cases-design"
             }
           ]
         },
         {
-          "label": "生产者—消费者：从空槽预约到物品发布",
+          "label": "缓冲区空槽、物品与位置更新",
           "lessonAnchor": "sync-cases-bounded-code",
           "children": [
             {
@@ -1122,7 +1122,7 @@
           ]
         },
         {
-          "label": "读者—写者：第一个进，最后一个开门",
+          "label": "首尾读者和写者锁",
           "lessonAnchor": "sync-cases-reader-code",
           "children": [
             {
@@ -1140,7 +1140,7 @@
           ]
         },
         {
-          "label": "哲学家：以统一叉序破开环",
+          "label": "哲学家就餐的资源有序分配",
           "lessonAnchor": "sync-cases-philosopher-code",
           "children": [
             {
@@ -1158,25 +1158,25 @@
           ]
         },
         {
-          "label": "题前自查",
+          "label": "互斥顺序与释放条件",
           "lessonAnchor": "sync-cases-check",
           "children": [
             {
-              "label": "共享缓冲还有一个空位时，生产者可否先拿 mutex 再等 empty？",
+              "label": "生产者先取得空槽许可，再拿互斥锁，以免在缓冲区满时持锁等待空槽",
               "lessonAnchor": "sync-cases-check"
             },
             {
-              "label": "两个读者重叠，第一位退出后写者能进入吗？",
+              "label": "第一位读者取得与写者共用的资源锁，最后一位读者退出才释放",
               "lessonAnchor": "sync-cases-check"
             },
             {
-              "label": "给哲学家统一叉序解决了什么？",
+              "label": "哲学家按同一全局顺序获取叉子，消除循环等待",
               "lessonAnchor": "sync-cases-check"
             }
           ]
         },
         {
-          "label": "判断缓冲区满时先拿互斥锁的后果",
+          "label": "缓冲区满时的锁顺序",
           "lessonAnchor": "sync-cases-example",
           "children": [
             {
@@ -1200,11 +1200,11 @@
       "target": "deadlock",
       "children": [
         {
-          "label": "两个人都拿着一把钥匙，为什么谁也走不了？",
+          "label": "死锁与循环等待",
           "lessonAnchor": "deadlock-beginner",
           "children": [
             {
-              "label": "先跟两把锁找相互等待，再讨论如何阻止或解除这个环",
+              "label": "两个进程各持一把锁并等待对方持有的锁时，形成循环等待",
               "lessonAnchor": "deadlock-beginner"
             },
             {
@@ -1214,7 +1214,7 @@
           ]
         },
         {
-          "label": "资源图和四种处理方式",
+          "label": "资源分配图与死锁处理",
           "lessonAnchor": "deadlock-detail-1",
           "children": [
             {
@@ -1233,7 +1233,7 @@
           ]
         },
         {
-          "label": "银行家算法和模拟余量向量",
+          "label": "银行家算法的资源向量",
           "lessonAnchor": "deadlock-detail-2",
           "children": [
             {
@@ -1251,7 +1251,7 @@
           ]
         },
         {
-          "label": "两种资源的安全序列与试分配回滚",
+          "label": "安全序列与试分配回滚",
           "lessonAnchor": "deadlock-banker-matrix",
           "children": [
             {
@@ -1269,7 +1269,7 @@
           ]
         },
         {
-          "label": "沿着资源图找四个必要条件",
+          "label": "死锁的四个必要条件",
           "lessonAnchor": "deadlock-prevention-conditions",
           "children": [
             {
@@ -1277,7 +1277,7 @@
               "lessonAnchor": "deadlock-prevention-conditions"
             },
             {
-              "label": "单实例图中有环即可判死锁；多实例需看环外可释放量",
+              "label": "每类资源只有一个实例时，资源分配图有环即死锁。有多实例时，环外可能有进程可归还资源",
               "lessonAnchor": "deadlock-prevention-conditions"
             },
             {
@@ -1287,7 +1287,7 @@
           ]
         },
         {
-          "label": "申请前判安全：试分配、验证和回滚",
+          "label": "资源申请与安全性验证",
           "lessonAnchor": "deadlock-avoid-apply",
           "children": [
             {
@@ -1305,7 +1305,7 @@
           ]
         },
         {
-          "label": "发现死锁后如何缩小、恢复并复核",
+          "label": "死锁检测和恢复",
           "lessonAnchor": "deadlock-detection-recovery",
           "children": [
             {
@@ -1323,25 +1323,25 @@
           ]
         },
         {
-          "label": "题前自查",
+          "label": "资源图与安全性判定规则",
           "lessonAnchor": "deadlock-check",
           "children": [
             {
-              "label": "资源图有环时，单实例和多实例要分别怎样判断？",
+              "label": "单实例资源的分配图有环即死锁，多实例资源有环时还需结合分配、请求和可用量检测",
               "lessonAnchor": "deadlock-check"
             },
             {
-              "label": "银行家试分配满足当前剩余可用量后就能批准吗？",
+              "label": "申请不超过进程的尚需量和系统的可用量才可试分配，存在安全序列才批准",
               "lessonAnchor": "deadlock-check"
             },
             {
-              "label": "安全性检查与死锁检测分别比较什么？",
+              "label": "安全性检查使用进程完成所需的剩余资源量，死锁检测使用进程当前尚未满足的请求量",
               "lessonAnchor": "deadlock-check"
             }
           ]
         },
         {
-          "label": "用一类资源判断一个安全状态",
+          "label": "单类资源的安全序列",
           "lessonAnchor": "deadlock-example",
           "children": [
             {
