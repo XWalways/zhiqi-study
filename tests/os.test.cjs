@@ -26,8 +26,7 @@ test('the OS catalog and five chapters offer anchored detailed maps and offline-
   let figureCount = 0;
   for (const { chapter, lessons } of chapterData()) {
     assert.equal(chapter.title, expected[chapter.number - 1]);
-    assert.match(lessons.introduction, /编辑器/);
-    assert.ok([...lessons.introduction.matchAll(/href="#([^"]+)"/g)].length >= 3);
+    assert.equal(lessons.introduction, undefined);
     assert.deepEqual(lessons.mindmap.map(node => node.target), lessons.sections.map(section => section.id));
     diagrams.push(...chapter.visuals.map(visual => visual.type));
     for (const [index, section] of lessons.sections.entries()) {
@@ -68,7 +67,7 @@ test('the OS catalog and five chapters offer anchored detailed maps and offline-
     }
     if (chapter.visuals.length) {
       const html = read(`${route}/${chapter.id}.html`);
-      assert.match(html, /assets\/visuals\/os-visuals\.js\?v=os-8/);
+      assert.match(html, /assets\/visuals\/os-visuals\.js\?v=os-9/);
       for (const visual of chapter.visuals) {
         assert.ok(lessons.sections.some(section => section.id === visual.sectionId));
       }
@@ -130,7 +129,6 @@ test('all reference course pages and selected OS graph topics have live local co
         figures.add(id);
       }
     }
-    for (const [, anchor] of lessons.introduction.matchAll(/href="#([^"]+)"/g)) assert.ok(names.has(anchor), anchor);
     anchors.set(chapter.id, names);
   }
   for (const page of pages) {

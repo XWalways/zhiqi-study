@@ -57,8 +57,7 @@ test('computer organization preserves the pinned chapter order and links all les
     assert.equal(data.chapter.title, titles[index]);
     assert.equal(data.chapter.number, index + 1);
     assert.equal(sectionIds.size, sectionCounts[index]);
-    const entryLinks = [...data.lessons.introduction.matchAll(/href="#([^"]+)"/g)].map(([, anchor]) => anchor);
-    assert.ok(entryLinks.length >= 2 && entryLinks.every(anchor => bodyIds.includes(anchor)), id);
+    assert.equal(data.lessons.introduction, undefined, id);
     assert.deepEqual(data.lessons.sections.map(section => section.id), sections.map(section => section.anchor));
     assert.deepEqual(data.lessons.sections.map(section => section.title), sections.map(section => section.title));
     assert.deepEqual(sections.map(section => section.number),

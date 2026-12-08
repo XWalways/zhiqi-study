@@ -225,8 +225,8 @@ function renderPage(relHtmlPath, pageType, payload, visuals = []) {
     'computer/security': '?v=security-26-14',
     'computer/network': '?v=network-9',
     'computer/database': '?v=database-5',
-    'computer/organization': '?v=organization-9',
-    'computer/os': '?v=os-8',
+    'computer/organization': '?v=organization-10',
+    'computer/os': '?v=os-9',
   };
   const chapterVersion = pageType === 'chapter' ? chapterVersions[payload.course.route] : '';
   const inlineTemplates = visuals

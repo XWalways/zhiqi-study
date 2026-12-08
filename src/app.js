@@ -6,6 +6,7 @@
  const site=C.site;
  const course=C.course||null;
  const chapter=C.chapter||null;
+ const hasDetailedLessons = Boolean(C.lessons?.introduction || ['computer/organization','computer/os'].includes(course?.route));
  const sectionIds=new Set(C.lessons?.sections.map(s=>s.id));
  const questionIds=new Set(C.questions?.map(q=>q.id));
  const STORAGE_PREFIX='zhiqi-study:v2:';
@@ -664,7 +665,7 @@
     const bounds = lesson?.getBoundingClientRect();
     const savedLine = saved.scrollY + 155 - window.scrollY;
     const positionMatchesLesson = bounds && savedLine >= bounds.top && savedLine < bounds.bottom;
-    if (saved.scrollY > 0 && (!C.lessons.introduction || positionMatchesLesson)) {
+    if (saved.scrollY > 0 && (!hasDetailedLessons || positionMatchesLesson)) {
      window.scrollTo({top:saved.scrollY,behavior:'instant'});
     } else {
      lesson?.scrollIntoView({block:'start',behavior:'instant'});
@@ -747,7 +748,7 @@
     toggle.setAttribute('aria-controls', children.id);
     const branch = { toggle, children, label: node.label.split('｜')[0] };
     branches.push(branch);
-    setExpanded(branch, startExpanded && (!C.lessons.introduction || depth === 1));
+    setExpanded(branch, startExpanded && (!hasDetailedLessons || depth === 1));
     toggle.addEventListener('click', () => { setExpanded(branch, children.hidden); updateExpandLabel(); });
     face.append(toggle);
    }
@@ -960,7 +961,7 @@
    $$('[data-lesson-filter]').forEach(node=>{const active=node===btn;node.classList.toggle('active',active);node.setAttribute('aria-pressed',String(active));});
    applyLessonFilter();
   }));
-  $$('.lesson-card').forEach(card=>observer.observe(C.lessons.introduction ? $('.lesson-head', card) : card));
+  $$('.lesson-card').forEach(card=>observer.observe(hasDetailedLessons ? $('.lesson-head', card) : card));
   fitMapOnFirstOpen=renderMap();
   if((chapter.visuals||[]).some(v=>v.type==='ppf'))initPPF();
   mountQuiz();
