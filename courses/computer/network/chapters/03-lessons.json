@@ -9,7 +9,7 @@
       "keyTakeaway": "IEEE 802 将链路层拆分为 LLC（802.2）与 MAC 两子层；牢记 802.3 以太网、802.11 WLAN、802.1D/w/s 生成树、802.1Q VLAN、802.1X 认证。",
       "example": "主机经以太网到路由器，路由器再经点对点链路传出。两个链路帧格式可以不同，但承载的是同一份网络层数据报。",
       "pitfall": "通过 FCS 检查的帧仍存在未检测错误的可能，检错与纠错是两类能力。",
-      "bodyHtml": "<h4>一跳上的交付与三大基本问题</h4><p><strong>链路</strong>是相邻两节点间的无源物理通路；加上实现通信协议的软硬件（网卡与驱动）后称为<strong>数据链路</strong>。在源主机到目的主机的路径上，同一份 IP 数据报可能先后穿越 Wi-Fi、以太网和广域网专线，每一跳独立封装为对应的链路帧。</p><ul><li><strong>封装成帧</strong>：在网络层数据报前后添加首部和尾部，界定帧边界并承载 MAC 地址与类型信息。</li><li><strong>透明传输</strong>：无论载荷中出现何种比特/字节组合，都不会被误判为帧定界符。</li><li><strong>差错检测与可靠控制</strong>：有线以太网仅做 CRC 检错并直接丢弃坏帧（端到端重传交由 TCP），而高误码无线链路（802.11）会同时启用链路层 ACK 重传。</li></ul><h4>IEEE 802 子层划分与高频标准速查表</h4><p>IEEE 802 委员会将局域网的数据链路层细分为两个子层：上层<strong>逻辑链路控制子层（LLC，IEEE 802.2）</strong>负责向上提供统一接口，屏蔽底层差异；下层<strong>媒体接入控制子层（MAC）</strong>直接与物理层交互，负责成帧、MAC 寻址、差错校验与信道竞争控制。</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">标准编号</th><th scope=\"col\">对应技术</th><th scope=\"col\">核心内容</th></tr></thead><tbody><tr><td><code>IEEE 802.1D / w / s</code></td><td>STP / RSTP / MSTP</td><td>生成树协议族：消除二层环路（802.1w 快速收敛，802.1s 多实例负载均衡）</td></tr><tr><td><code>IEEE 802.1Q</code></td><td>VLAN 标签</td><td>在以太网帧内插入 4 B 标签隔离逻辑广播域（支持 1–4094 个 VLAN）</td></tr><tr><td><code>IEEE 802.1X</code></td><td>端口访问控制认证</td><td>基于端口的接入身份认证框架（常配合 RADIUS 服务器用于校园/企业网）</td></tr><tr><td><code>IEEE 802.3</code></td><td>以太网（CSMA/CD）</td><td>含 <code>802.3u</code>（100M 快速以太网）、<code>802.3z/ab</code>（千兆）、<code>802.3ae</code>（万兆）、<code>802.3ad / 802.1AX</code>（LACP 链路聚合）</td></tr><tr><td><code>IEEE 802.11</code></td><td>无线局域网（Wi-Fi）</td><td>采用 CSMA/CA，演进自 a/b/g/n/ac/ax</td></tr><tr><td><code>IEEE 802.15 / 802.16</code></td><td>WPAN / WiMAX</td><td>802.15 涵盖蓝牙（.1）与 ZigBee（.4）；802.16 为宽带无线城域网</td></tr></tbody></table>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-a-single-link\">一跳、数据链路和帧分别是什么</h4><p>一跳是相邻两个设备之间的传输。链路侧重连接和介质，数据链路加上用于收发、识别和控制帧的硬件及协议。以太网往路由器交一帧，路由器下一跳可用不同协议重新包装同一个网络层数据报。</p><p>这一层先把数据分帧，再检测意外差错。有的链路还在这一跳确认和重传。普通交换式以太网丢弃坏帧，802.11 单播则可有本地确认与重试。IEEE 802 可用 MAC 描述介质访问、用 LLC 描述上层链路服务。</p><div data-lesson-visual=\"net-link-basics\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>一跳上的交付与三大基本问题</h4><p><strong>链路</strong>是相邻两节点间的无源物理通路；加上实现通信协议的软硬件（网卡与驱动）后称为<strong>数据链路</strong>。在源主机到目的主机的路径上，同一份 IP 数据报可能先后穿越 Wi-Fi、以太网和广域网专线，每一跳独立封装为对应的链路帧。</p><ul><li><strong>封装成帧</strong>：在网络层数据报前后添加首部和尾部，界定帧边界并承载 MAC 地址与类型信息。</li><li><strong>透明传输</strong>：无论载荷中出现何种比特/字节组合，都不会被误判为帧定界符。</li><li><strong>差错检测与可靠控制</strong>：有线以太网仅做 CRC 检错并直接丢弃坏帧（端到端重传交由 TCP），而高误码无线链路（802.11）会同时启用链路层 ACK 重传。</li></ul><h4>IEEE 802 子层划分与高频标准速查表</h4><p>IEEE 802 委员会将局域网的数据链路层细分为两个子层：上层<strong>逻辑链路控制子层（LLC，IEEE 802.2）</strong>负责向上提供统一接口，屏蔽底层差异；下层<strong>媒体接入控制子层（MAC）</strong>直接与物理层交互，负责成帧、MAC 寻址、差错校验与信道竞争控制。</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">标准编号</th><th scope=\"col\">对应技术</th><th scope=\"col\">核心内容</th></tr></thead><tbody><tr><td><code>IEEE 802.1D / w / s</code></td><td>STP / RSTP / MSTP</td><td>生成树协议族：消除二层环路（802.1w 快速收敛，802.1s 多实例负载均衡）</td></tr><tr><td><code>IEEE 802.1Q</code></td><td>VLAN 标签</td><td>在以太网帧内插入 4 B 标签隔离逻辑广播域（支持 1–4094 个 VLAN）</td></tr><tr><td><code>IEEE 802.1X</code></td><td>端口访问控制认证</td><td>基于端口的接入身份认证框架（常配合 RADIUS 服务器用于校园/企业网）</td></tr><tr><td><code>IEEE 802.3</code></td><td>以太网（CSMA/CD）</td><td>含 <code>802.3u</code>（100M 快速以太网）、<code>802.3z/ab</code>（千兆）、<code>802.3ae</code>（万兆）、<code>802.3ad / 802.1AX</code>（LACP 链路聚合）</td></tr><tr><td><code>IEEE 802.11</code></td><td>无线局域网（Wi-Fi）</td><td>采用 CSMA/CA，演进自 a/b/g/n/ac/ax</td></tr><tr><td><code>IEEE 802.15 / 802.16</code></td><td>WPAN / WiMAX</td><td>802.15 涵盖蓝牙（.1）与 ZigBee（.4）；802.16 为宽带无线城域网</td></tr></tbody></table></details>"
     },
     {
       "id": "frames",
@@ -18,7 +18,7 @@
       "keyTakeaway": "以太网 II 帧长 64–1518 B（不含 8 B 前导码/SFD），数据载荷 46–1500 B；字节填充遇 0x7E/0x7D 转义，比特填充逢 5 个 1 插 0。",
       "example": "载荷片段 01111110 在比特填充后变为 011111010，避免被接收方识别为独立的标志。",
       "pitfall": "填充规则处理的是帧内载荷与相应字段，真正的边界标志保持原样。",
-      "bodyHtml": "<h4>以太网 II（DIX V2）帧格式详解</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">字段</th><th scope=\"col\">长度</th><th scope=\"col\">核心作用与高频考点</th></tr></thead><tbody><tr><td><code>前导码 + SFD</code></td><td class=\"nowrap\">7 B + 1 B</td><td>物理层同步时钟（7 个 <code>10101010</code> + <code>10101011</code>），<strong>不计入 64–1518 B MAC 帧长度</strong></td></tr><tr><td><code>目的 MAC</code></td><td class=\"nowrap\">6 B</td><td>接收接口的 48 位物理地址（单播/组播/全 F 广播）</td></tr><tr><td><code>源 MAC</code></td><td class=\"nowrap\">6 B</td><td>发送接口的 48 位单播物理地址</td></tr><tr><td><code>类型 / 长度</code></td><td class=\"nowrap\">2 B</td><td>值 <strong><code>≥ 1536 (0x0600)</code></strong> 表示 Ethernet II 上层协议类型（<code>0x0800</code> IPv4、<code>0x0806</code> ARP、<code>0x86DD</code> IPv6、<code>0x8100</code> 802.1Q）；值 <strong><code>≤ 1500</code></strong> 表示 IEEE 802.3 长度字段</td></tr><tr><td><code>数据载荷</code></td><td class=\"nowrap\"><strong>46–1500 B</strong></td><td>上限即标准以太网 <strong>MTU = 1500 B</strong>；不足 46 B 时自动填 0 补齐，以满足最小帧长 64 B</td></tr><tr><td><code>FCS</code></td><td class=\"nowrap\">4 B</td><td>32 位 CRC 帧校验序列，覆盖目的 MAC 到数据字段，检错丢弃但不纠错</td></tr></tbody></table><p><strong>总长度记忆</strong>：标准以太网 MAC 帧最短 <code>6+6+2+46+4 = 64 B</code>，最长 <code>6+6+2+1500+4 = 1518 B</code>；插入 4 B 的 802.1Q VLAN 标签后最大帧长变为 <strong><code>1522 B</code></strong>。</p><h4>透明传输的两种典型实现与 HDLC</h4><ul><li><strong>字节填充（异步字符链路，如异步 PPP）</strong>：帧定界符为 <code>0x7E</code>，转义字符为 <code>0x7D</code>。若载荷内出现 <code>0x7E</code> 则替换为 <code>0x7D 0x5E</code>，出现 <code>0x7D</code> 则替换为 <code>0x7D 0x5D</code>；接收端反向还原。</li><li><strong>零比特填充（同步比特链路，如 HDLC、同步 PPP）</strong>：帧首尾标志为 <code>01111110</code>（连续 6 个 1）。发送方扫描帧体，<strong>每逢连续 5 个 1 立即插入 1 个 0</strong>；接收方跳过真实首尾标志，在帧体内每逢连续 5 个 1 立即删除后面的 0。</li><li><strong>HDLC（高级数据链路控制）</strong>：经典面向比特的同步协议，包含三类帧——<strong>信息帧（I 帧）</strong>承载用户数据并捎带确认、<strong>监控帧（S 帧）</strong>实现差错与流量控制（RR/RNR/REJ/SREJ）、<strong>无编号帧（U 帧）</strong>管理链路建拆。</li></ul>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-frame-delimiters\">接收方怎样找到一帧的两端</h4><p>帧长可由首部长度字段、专门定界值、物理层保留符号等方式给出。计数法便于直接确定范围，但长度字段损坏时可能乱失边界。定界字符法需要避开有效载荷里自然出现的定界符。违规编码法使用正常编码中不会出现的符号表示边界，需要物理编码支持。</p><p>透明传输指任意载荷都能按数据交付。异步帧可在定界字节前添加转义并变换字节，接收方按逆规则恢复。对同步位流，采用 01111110 作标志时，帧内容内连续五个 1 后插 0；接收方去掉这个填充 0，标志本身按原样发送。</p><p>以太网不带标签时，常见 IP MTU 为 1500 B，指帧能承载的上层数据大小。MTU 和整帧的 1518 B 上限采用不同统计口径。</p><table class=\"reference-table\"><thead><tr><th>办法</th><th>识别边界</th><th>易错点</th></tr></thead><tbody><tr><td>字符计数</td><td>读首部中的长度</td><td>长度被改会破坏同步</td></tr><tr><td>首尾字符</td><td>匹配约定的标志字节</td><td>载荷中出现保留值要转义</td></tr><tr><td>按位填充</td><td>搜索保留位串 01111110</td><td>数据连续五个 1 后插 0</td></tr><tr><td>保留编码</td><td>物理层识别专用符号</td><td>双方编码需一致</td></tr></tbody></table><p>先列出线上字节和净载荷，再去掉填充。给数据加标志、因载荷出现特殊模式而填充和因载荷不足而补齐最小帧，是三个不同操作。</p><div data-lesson-visual=\"net-frames\"></div><div data-lesson-visual=\"net-guide-framing-choices\"></div><h4 class=\"network-lesson-heading\" id=\"net-topic-ethernet-wire-layout\">读以太网帧和线上发送长度</h4><p>先读目的与源 MAC，各 6 B，再读 2 B 的类型或长度字段。以太网 II 用类型标识上层协议。无标签常规帧数据与填充合计 46–1500 B，末尾 4 B FCS 用 CRC。目的地址到 FCS 共 64–1518 B。类型与长度字段要结合帧格式解释，例如 IEEE 802.3 长度字段与随后的 LLC。</p><p>发送端在线上还加 7 B 前导码和 1 B 帧起始定界符（SFD），相邻发送有至少 96 位时间的帧间间隔。它们不算 MAC 帧长度。接收端遇到 FCS 错误、帧长度不符或不能按完整帧解析的内容时，会依接口规则丢弃。</p><details class=\"network-self-check\"><summary>自检 · 64 B 最短 MAC 帧在线速度核算中要不要加前导码？</summary><p>题问 MAC 帧最短长度时是 64 B。题问链路占用时通常还应计前导码、SFD 和帧间间隔，先核对题给口径。</p></details><div data-lesson-visual=\"net-guide-ethernet-fields\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>以太网 II（DIX V2）帧格式详解</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">字段</th><th scope=\"col\">长度</th><th scope=\"col\">核心作用与高频考点</th></tr></thead><tbody><tr><td><code>前导码 + SFD</code></td><td class=\"nowrap\">7 B + 1 B</td><td>物理层同步时钟（7 个 <code>10101010</code> + <code>10101011</code>），<strong>不计入 64–1518 B MAC 帧长度</strong></td></tr><tr><td><code>目的 MAC</code></td><td class=\"nowrap\">6 B</td><td>接收接口的 48 位物理地址（单播/组播/全 F 广播）</td></tr><tr><td><code>源 MAC</code></td><td class=\"nowrap\">6 B</td><td>发送接口的 48 位单播物理地址</td></tr><tr><td><code>类型 / 长度</code></td><td class=\"nowrap\">2 B</td><td>值 <strong><code>≥ 1536 (0x0600)</code></strong> 表示 Ethernet II 上层协议类型（<code>0x0800</code> IPv4、<code>0x0806</code> ARP、<code>0x86DD</code> IPv6、<code>0x8100</code> 802.1Q）；值 <strong><code>≤ 1500</code></strong> 表示 IEEE 802.3 长度字段</td></tr><tr><td><code>数据载荷</code></td><td class=\"nowrap\"><strong>46–1500 B</strong></td><td>上限即标准以太网 <strong>MTU = 1500 B</strong>；不足 46 B 时自动填 0 补齐，以满足最小帧长 64 B</td></tr><tr><td><code>FCS</code></td><td class=\"nowrap\">4 B</td><td>32 位 CRC 帧校验序列，覆盖目的 MAC 到数据字段，检错丢弃但不纠错</td></tr></tbody></table><p><strong>总长度记忆</strong>：标准以太网 MAC 帧最短 <code>6+6+2+46+4 = 64 B</code>，最长 <code>6+6+2+1500+4 = 1518 B</code>；插入 4 B 的 802.1Q VLAN 标签后最大帧长变为 <strong><code>1522 B</code></strong>。</p><h4>透明传输的两种典型实现与 HDLC</h4><ul><li><strong>字节填充（异步字符链路，如异步 PPP）</strong>：帧定界符为 <code>0x7E</code>，转义字符为 <code>0x7D</code>。若载荷内出现 <code>0x7E</code> 则替换为 <code>0x7D 0x5E</code>，出现 <code>0x7D</code> 则替换为 <code>0x7D 0x5D</code>；接收端反向还原。</li><li><strong>零比特填充（同步比特链路，如 HDLC、同步 PPP）</strong>：帧首尾标志为 <code>01111110</code>（连续 6 个 1）。发送方扫描帧体，<strong>每逢连续 5 个 1 立即插入 1 个 0</strong>；接收方跳过真实首尾标志，在帧体内每逢连续 5 个 1 立即删除后面的 0。</li><li><strong>HDLC（高级数据链路控制）</strong>：经典面向比特的同步协议，包含三类帧——<strong>信息帧（I 帧）</strong>承载用户数据并捎带确认、<strong>监控帧（S 帧）</strong>实现差错与流量控制（RR/RNR/REJ/SREJ）、<strong>无编号帧（U 帧）</strong>管理链路建拆。</li></ul></details>"
     },
     {
       "id": "crc",
@@ -27,7 +27,7 @@
       "keyTakeaway": "CRC 仅检错不纠错（模 2 异或余数占 r 位）；海明码能纠 1 位错，校验位满足 2^k ≥ n + k + 1；海明码距检 e 位错需 d ≥ e + 1，纠 t 位错需 d ≥ 2t + 1。",
       "example": "数据 1101、除数 1011 时，对 1101000 做模 2 除法得余数 001，发送码字为 1101001。",
       "pitfall": "最高次幂是 3 时，生成多项式位串长 4，FCS 在这个例子中只有 3 bit。",
-      "bodyHtml": "<h4>三种差错控制编码全景对比</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">校验编码</th><th scope=\"col\">核心原理</th><th scope=\"col\">检错 / 纠错能力</th><th scope=\"col\">典型应用场景</th></tr></thead><tbody><tr><td><code>奇偶校验</code></td><td>附加 1 bit 校验位使 1 的总个数为奇（奇校验）或偶（偶校验）</td><td>仅能检出<strong>奇数个</strong>比特错，偶数位错会漏检；不能纠错</td><td>低速异步串口、内存简易校验</td></tr><tr><td><code>CRC</code>（循环冗余校验）</td><td>发送端在数据后补 r 个 0，对生成多项式 G(x) 做模 2 除法求 r 位余数附于末尾</td><td><strong>仅检错不纠错</strong>；检错能力由生成多项式和帧长决定，可检出长度不超过 r 的突发错误（生成多项式常数项为 1）</td><td>以太网 FCS（CRC-32）、Wi-Fi、PPP、HDLC</td></tr><tr><td><code>海明码</code>（Hamming）</td><td>在 <code>2^0, 2^1, 2^2…</code> 位置插入 k 位分组偶校验位，用多组校验和唯一定位出错比特</td><td><strong>既可检错，又可自动纠正 1 位错</strong>（扩展海明码可纠 1 检 2）</td><td>ECC 内存、前向纠错（FEC）链路</td></tr></tbody></table><h4>CRC 模 2 除法手算示例</h4><p>设原始数据 <code>M = 1101</code>，生成多项式 <code>G(x) = x³ + x + 1</code>（最高次幂 <code>r = 3</code>，对应 <code>r + 1 = 4</code> 位除数 <code>P = 1011</code>）：</p><ol><li><strong>末尾补 r 个 0</strong>：<code>1101</code> 补 3 个 0 得被除数 <code>1101000</code>。</li><li><strong>模 2 异或长除</strong>（同为 0、异为 1，不进位不借位，每次首位为 1 商 1、首位为 0 商 0）：<br><code>1101 ⊕ 1011 = 0110</code> → 落 0 得 <code>1100 ⊕ 1011 = 0111</code> → 落 0 得 <code>1110 ⊕ 1011 = 0101</code> → 落 0 得 <code>1010 ⊕ 1011 = 0001</code>，取最后 <strong>3 位余数 <code>001</code></strong>（即 FCS）。</li><li><strong>构造并验算码字</strong>：发送码字 <code>1101001</code>。接收端同样用 <code>1011</code> 做模 2 除，若余数为 <code>000</code> 则判定无错接受，非零则丢弃。</li></ol><h4>海明码冗余位公式与码距定理（高频必考）</h4><ul><li><strong>校验位数 k 计算公式</strong>：设有效信息位为 <code>n</code> 位、海明校验位为 <code>k</code> 位，因为 <code>k</code> 位校验码共有 <code>2^k</code> 种组合，须覆盖“无错（1 种）+ 任意 1 位出错（<code>n + k</code> 种）”，故必须满足：<strong><code>2^k ≥ n + k + 1</code></strong>（等价于 <code>2^k − 1 ≥ n + k</code>）。例如 <code>n = 8</code> 时，试算 <code>k = 3</code>（<code>8 &lt; 12</code> 不足），<code>k = 4</code>（<code>16 ≥ 13</code> 成立），故至少需 <strong>4 位校验位</strong>，总码长 12 位。</li><li><strong>海明距离（码距 d）</strong>：两个合法码字之间对应比特不同的位数。整套编码的最小码距 <code>d</code> 决定其检纠错极限：<strong>检出 <code>e</code> 位错需 <code>d ≥ e + 1</code></strong>；<strong>纠正 <code>t</code> 位错需 <code>d ≥ 2t + 1</code></strong>（例如纠 1 位错至少要求码距 <code>d ≥ 3</code>）。</li></ul><h4>用综合征定位海明码的单比特错误</h4><p>从左到右编号 1 到 7，校验位放在 1、2、4。位置 1 检查 1、3、5、7，位置 2 检查 2、3、6、7，位置 4 检查 4、5、6、7。对数据 1011 采用偶校验时，填入位置 3、5、6、7，得到 0110011。</p><p>若第 5 位翻转，三组校验按 4、2、1 排列得到 101₂，即 5。在单比特出错的假设下翻转第 5 位即可。需要同时区分一位与两位错时，使用增加总奇偶校验的扩展海明码。CRC 的双位与奇数位检出能力取决于生成多项式与受保护长度。</p>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-detect-bit-errors\">收到的比特与发送的比特可能不同</h4><p>误码率按一次观察中的错误位数除以总位数估计。奇偶校验附一位使总 1 个数满足约定，可发现奇数个位翻转。偶数个翻转可能保持原来的奇偶性。发现错误后要不要重传，由可靠传输机制决定。</p><p>CRC 将位串视为模 2 多项式。生成式最高幂为 r 时先补 r 个 0，对齐后只执行异或并逐位下移。取 r 位余数作校验，把余数写回原数据末尾。接收端按同一生成式除整个码字，非零说明检测到了错误。全零说明这次校验未检出差错。</p><p>例如信息 1101、生成串 1011。补零成 1101000，依次对首位对齐的 1011 做异或，得到余数 001。发送 1101001；接收方在完好时余数为 000。检错范围由生成式、保护长度等决定。</p><p>若发 1100 并附偶校验位 0，接收为 10000 时 1 的个数变为奇数，判错。若两位同时翻转成 00000，奇偶性仍为偶，说明这个简易方法可能漏报。</p><div data-lesson-visual=\"net-crc\"></div><div data-lesson-visual=\"net-guide-parity\"></div><h4 class=\"network-lesson-heading\" id=\"net-topic-hamming-single-bit\">从几组失败的校验定位海明码错位</h4><p>两串等长比特不同的位置数叫汉明距离。合法码字中最小距离为 d，保证检出至多 d−1 位错，保证纠正至多 floor((d−1)/2) 位错。二维校验的思路是失败的行、列交叉找到一个疑似错位。</p><p>海明 (7,4) 把校验位放在编号 1、2、4。第 k 组检查编号二进制中对应位为 1 的位置。收到一位错且采用偶校验时，把各组失败标记按 4、2、1 排列。例如 101₂ 指向第 5 位。延伸海明码再多一位全局校验，用于区分单错和双错。</p><div data-lesson-visual=\"net-hamming-syndrome\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>三种差错控制编码全景对比</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">校验编码</th><th scope=\"col\">核心原理</th><th scope=\"col\">检错 / 纠错能力</th><th scope=\"col\">典型应用场景</th></tr></thead><tbody><tr><td><code>奇偶校验</code></td><td>附加 1 bit 校验位使 1 的总个数为奇（奇校验）或偶（偶校验）</td><td>仅能检出<strong>奇数个</strong>比特错，偶数位错会漏检；不能纠错</td><td>低速异步串口、内存简易校验</td></tr><tr><td><code>CRC</code>（循环冗余校验）</td><td>发送端在数据后补 r 个 0，对生成多项式 G(x) 做模 2 除法求 r 位余数附于末尾</td><td><strong>仅检错不纠错</strong>；检错能力由生成多项式和帧长决定，可检出长度不超过 r 的突发错误（生成多项式常数项为 1）</td><td>以太网 FCS（CRC-32）、Wi-Fi、PPP、HDLC</td></tr><tr><td><code>海明码</code>（Hamming）</td><td>在 <code>2^0, 2^1, 2^2…</code> 位置插入 k 位分组偶校验位，用多组校验和唯一定位出错比特</td><td><strong>既可检错，又可自动纠正 1 位错</strong>（扩展海明码可纠 1 检 2）</td><td>ECC 内存、前向纠错（FEC）链路</td></tr></tbody></table><h4>CRC 模 2 除法手算示例</h4><p>设原始数据 <code>M = 1101</code>，生成多项式 <code>G(x) = x³ + x + 1</code>（最高次幂 <code>r = 3</code>，对应 <code>r + 1 = 4</code> 位除数 <code>P = 1011</code>）：</p><ol><li><strong>末尾补 r 个 0</strong>：<code>1101</code> 补 3 个 0 得被除数 <code>1101000</code>。</li><li><strong>模 2 异或长除</strong>（同为 0、异为 1，不进位不借位，每次首位为 1 商 1、首位为 0 商 0）：<br><code>1101 ⊕ 1011 = 0110</code> → 落 0 得 <code>1100 ⊕ 1011 = 0111</code> → 落 0 得 <code>1110 ⊕ 1011 = 0101</code> → 落 0 得 <code>1010 ⊕ 1011 = 0001</code>，取最后 <strong>3 位余数 <code>001</code></strong>（即 FCS）。</li><li><strong>构造并验算码字</strong>：发送码字 <code>1101001</code>。接收端同样用 <code>1011</code> 做模 2 除，若余数为 <code>000</code> 则判定无错接受，非零则丢弃。</li></ol><h4>海明码冗余位公式与码距定理（高频必考）</h4><ul><li><strong>校验位数 k 计算公式</strong>：设有效信息位为 <code>n</code> 位、海明校验位为 <code>k</code> 位，因为 <code>k</code> 位校验码共有 <code>2^k</code> 种组合，须覆盖“无错（1 种）+ 任意 1 位出错（<code>n + k</code> 种）”，故必须满足：<strong><code>2^k ≥ n + k + 1</code></strong>（等价于 <code>2^k − 1 ≥ n + k</code>）。例如 <code>n = 8</code> 时，试算 <code>k = 3</code>（<code>8 &lt; 12</code> 不足），<code>k = 4</code>（<code>16 ≥ 13</code> 成立），故至少需 <strong>4 位校验位</strong>，总码长 12 位。</li><li><strong>海明距离（码距 d）</strong>：两个合法码字之间对应比特不同的位数。整套编码的最小码距 <code>d</code> 决定其检纠错极限：<strong>检出 <code>e</code> 位错需 <code>d ≥ e + 1</code></strong>；<strong>纠正 <code>t</code> 位错需 <code>d ≥ 2t + 1</code></strong>（例如纠 1 位错至少要求码距 <code>d ≥ 3</code>）。</li></ul><h4>用综合征定位海明码的单比特错误</h4><p>从左到右编号 1 到 7，校验位放在 1、2、4。位置 1 检查 1、3、5、7，位置 2 检查 2、3、6、7，位置 4 检查 4、5、6、7。对数据 1011 采用偶校验时，填入位置 3、5、6、7，得到 0110011。</p><p>若第 5 位翻转，三组校验按 4、2、1 排列得到 101₂，即 5。在单比特出错的假设下翻转第 5 位即可。需要同时区分一位与两位错时，使用增加总奇偶校验的扩展海明码。CRC 的双位与奇数位检出能力取决于生成多项式与受保护长度。</p></details>"
     },
     {
       "id": "stop-and-wait",
@@ -36,7 +36,7 @@
       "keyTakeaway": "停等协议只需 1 bit 序号（0/1 交替）；记牢信道利用率公式 E = 1 / (2a + 1)（含误码率 P 时乘 (1 − P)），长 RTT 链路下效率极低。",
       "example": "帧 0 已收到但 ACK0 丢失，发送方重发帧 0。接收方识别重复，只回 ACK0，随后等待帧 1。",
       "pitfall": "无确认只说明发送方未得到成功证据，数据帧可能已经交付。",
-      "bodyHtml": "<h4>停止等待 ARQ 工作机制与异常恢复</h4><p>发送方每发送一帧就启动超时计时器并暂停等待，直到收到对应确认（ACK）才发下一帧。发送方和接收方仅需 <strong>1 bit 编号（0、1 交替）</strong>即可区分新帧与重传帧：</p><ul><li><strong>数据帧丢失或损坏</strong>：接收方收不到帧或 CRC 校验失败后丢弃，不发确认；发送方超时后自动重传原帧。</li><li><strong>确认帧（ACK）丢失</strong>：接收方已正确交付帧 0，但 ACK 0 在途中丢失。发送方超时后重传帧 0；接收方看到序号仍为 0，识别出是重复帧——<strong>丢弃重复载荷，但必须重新补发 ACK 0</strong>，避免发送方死等。</li></ul><h4>停等协议信道利用率公式与算例</h4><p>设帧长 <code>L</code>、信道速率 <code>R</code>、单程传播时延 <code>t_prop = d / v</code>、发送时延 <code>t_trans = L / R</code>，定义关键无量纲参数 <strong><code>a = t_prop / t_trans</code></strong>（传播时延与发送时延之比）。忽略确认帧发送与处理时延，每成功发送 1 帧需耗时 <code>t_trans + 2 t_prop</code>：</p><ul><li><strong>无误码信道利用率</strong>：<code>E = t_trans / (t_trans + 2 t_prop) = 1 / (2a + 1)</code>。</li><li><strong>含帧出错/丢失率 P 时的有效利用率</strong>：平均需发送 <code>1 / (1 − P)</code> 次才成功 1 帧，因此 <code>E = (1 − P) / (2a + 1)</code>。</li><li><strong>算例</strong>：地球同步卫星链路 <code>t_prop = 270 ms</code>，每帧发送时间 <code>t_trans = 10 ms</code>，则 <code>a = 270 / 10 = 27</code>，无误码停等利用率仅为 <code>1 / (2 × 27 + 1) = 1 / 55 ≈ 1.82%</code>，绝大部分时间信道都在空等！这正是引入滑动窗口流水线（GBN/SR）的根本原因。</li></ul>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-sw-arq\">停发一会儿，等上一帧的回答</h4><p>发送一帧后等 ACK。若数据损坏，接收端丢掉坏帧。发送端超时后重传原帧。如果丢的是 ACK，接收端看到的数据已是旧帧，要用交替的 0/1 序号辨认，重新回 ACK 但不重复交付。</p><p>ACK 若迟到，发送端按它确认的序号判断是旧确认还是当前确认。长传播链路上，发送实际占用短，等待的时间可能更长。设发送用 2 ms，单程 5 ms，ACK 发送用 1 ms，无错且独立反向链路时一次周期 13 ms，利用率约 15.4%。</p><p>三种协议都可依计时器重传，区别在发端能维护几帧、收端遇到缺口是否缓存、确认粒度有多细。最短的时序案例可先画数据坏了的路线，再画应答丢了的路线。</p><p>ARQ 是根据反馈重传。ACK 是肯定确认，有的协议也定义 NAK 以尽早报告出错；没有 NAK 时发送端可以靠定时器发现异常。教材中的停等、GBN 与 SR 是三种机制模型，拿到具体协议报文时应先确认它采用哪种确认和重传约定。</p><div data-lesson-visual=\"net-guide-stopwait-cases\"></div><div data-lesson-visual=\"net-stop-and-wait\"></div><div data-lesson-visual=\"net-guide-stopwait-corrupt\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>停止等待 ARQ 工作机制与异常恢复</h4><p>发送方每发送一帧就启动超时计时器并暂停等待，直到收到对应确认（ACK）才发下一帧。发送方和接收方仅需 <strong>1 bit 编号（0、1 交替）</strong>即可区分新帧与重传帧：</p><ul><li><strong>数据帧丢失或损坏</strong>：接收方收不到帧或 CRC 校验失败后丢弃，不发确认；发送方超时后自动重传原帧。</li><li><strong>确认帧（ACK）丢失</strong>：接收方已正确交付帧 0，但 ACK 0 在途中丢失。发送方超时后重传帧 0；接收方看到序号仍为 0，识别出是重复帧——<strong>丢弃重复载荷，但必须重新补发 ACK 0</strong>，避免发送方死等。</li></ul><h4>停等协议信道利用率公式与算例</h4><p>设帧长 <code>L</code>、信道速率 <code>R</code>、单程传播时延 <code>t_prop = d / v</code>、发送时延 <code>t_trans = L / R</code>，定义关键无量纲参数 <strong><code>a = t_prop / t_trans</code></strong>（传播时延与发送时延之比）。忽略确认帧发送与处理时延，每成功发送 1 帧需耗时 <code>t_trans + 2 t_prop</code>：</p><ul><li><strong>无误码信道利用率</strong>：<code>E = t_trans / (t_trans + 2 t_prop) = 1 / (2a + 1)</code>。</li><li><strong>含帧出错/丢失率 P 时的有效利用率</strong>：平均需发送 <code>1 / (1 − P)</code> 次才成功 1 帧，因此 <code>E = (1 − P) / (2a + 1)</code>。</li><li><strong>算例</strong>：地球同步卫星链路 <code>t_prop = 270 ms</code>，每帧发送时间 <code>t_trans = 10 ms</code>，则 <code>a = 270 / 10 = 27</code>，无误码停等利用率仅为 <code>1 / (2 × 27 + 1) = 1 / 55 ≈ 1.82%</code>，绝大部分时间信道都在空等！这正是引入滑动窗口流水线（GBN/SR）的根本原因。</li></ul></details>"
     },
     {
       "id": "go-back-n",
@@ -45,7 +45,7 @@
       "keyTakeaway": "GBN 发送窗口 W_s ≤ 2^m − 1、接收窗口 W_r = 1；丢弃所有失序帧并重发最早未确认帧起的所有在途帧；无误码利用率 E = min(1, W / (2a + 1))。",
       "example": "已发 0、1、2、3，帧 1 丢失。接收方丢弃 2、3，并重复确认到 0。帧 1 超时后发方重发 1、2、3。",
       "pitfall": "窗口大小按序号空间约束，与链路 MTU 是不同量。",
-      "bodyHtml": "<h4>流水线发送与累计确认</h4><p>为了解决停等协议利用率低的问题，GBN 允许发送方在未收到确认前连续发送最多 <code>W_s</code> 个帧（流水线传输）。接收方结构极简，<strong>接收窗口固定为 <code>W_r = 1</code></strong>，只按顺序接收当前期待的帧，任何失序到达的后续帧一律直接丢弃，并重复回复最后一个按序收到帧的<strong>累计确认（Cumulative ACK）</strong>。</p><p>若发送方连续发出 0、1、2、3 号帧而帧 1 丢失，接收方会丢弃随后到达的 2、3 并连续回复 ACK 0；发送方等到帧 1 超时后，必须<strong>回退并重传 1、2、3 全部未确认帧</strong>。虽然节省了接收端缓存，但在高误码链路下会浪费大量带宽重发原本已正确送达的后续帧。</p><h4>序号空间约束与利用率计算</h4><ul><li><strong>发送窗口上限</strong>：使用 <code>m</code> 位比特编号时共有 <code>2^m</code> 个序号。GBN 要求 <strong><code>1 ≤ W_s ≤ 2^m − 1</code></strong>（例如 3 位编号最大窗口为 7）。若设成 <code>2^m</code>，当一整轮 8 帧的 ACK 全部丢失引发重传时，接收方无法分辨新到的 0 号帧是“旧帧重传”还是“新一轮新帧”。</li><li><strong>信道利用率公式</strong>：无误码时，在一个往返周期内最多发 <code>W_s</code> 帧，利用率为 <code>E = min(1, W_s / (2a + 1))</code>（当 <code>W_s ≥ 2a + 1</code> 时信道 100% 满载）。存在帧误码率 <code>P</code> 且窗口满载时，GBN 有效利用率约为 <code>E = (1 − P) / (1 + 2aP)</code>（或写成 <code>(1 − P) / (1 + (W_s − 1)P)</code>）。</li></ul>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-gbn-window\">让多帧在路上，丢一帧就从缺口回退</h4><p>GBN 允许一次发多帧，发送窗口描述允许使用的连续序号。接收端只接受当前期望帧，累计 ACK 可确认此前连续收到的帧。若 1 号丢失，先到的 2、3 被接收端丢弃，发送端在 1 超时时重发 1 以及其后仍未确认的帧。</p><p>累计确认的字段可能表示“最后收到的帧”或“接下来期待的帧”，须按题给约定换算。k 位序号有 2ᵏ 种取值，GBN 发送窗口至多 2ᵏ−1，因为接收窗口为 1。允许发满所有编号时，旧重传与下一轮新数据可能混淆。</p><p>最大效率的无错模型用 W×T_d 除以 T_d+2T_p+T_a 并封顶 1。窗口大小先受编号约束，再检查是否足以把链路填满。</p><div data-lesson-visual=\"net-go-back-n\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>流水线发送与累计确认</h4><p>为了解决停等协议利用率低的问题，GBN 允许发送方在未收到确认前连续发送最多 <code>W_s</code> 个帧（流水线传输）。接收方结构极简，<strong>接收窗口固定为 <code>W_r = 1</code></strong>，只按顺序接收当前期待的帧，任何失序到达的后续帧一律直接丢弃，并重复回复最后一个按序收到帧的<strong>累计确认（Cumulative ACK）</strong>。</p><p>若发送方连续发出 0、1、2、3 号帧而帧 1 丢失，接收方会丢弃随后到达的 2、3 并连续回复 ACK 0；发送方等到帧 1 超时后，必须<strong>回退并重传 1、2、3 全部未确认帧</strong>。虽然节省了接收端缓存，但在高误码链路下会浪费大量带宽重发原本已正确送达的后续帧。</p><h4>序号空间约束与利用率计算</h4><ul><li><strong>发送窗口上限</strong>：使用 <code>m</code> 位比特编号时共有 <code>2^m</code> 个序号。GBN 要求 <strong><code>1 ≤ W_s ≤ 2^m − 1</code></strong>（例如 3 位编号最大窗口为 7）。若设成 <code>2^m</code>，当一整轮 8 帧的 ACK 全部丢失引发重传时，接收方无法分辨新到的 0 号帧是“旧帧重传”还是“新一轮新帧”。</li><li><strong>信道利用率公式</strong>：无误码时，在一个往返周期内最多发 <code>W_s</code> 帧，利用率为 <code>E = min(1, W_s / (2a + 1))</code>（当 <code>W_s ≥ 2a + 1</code> 时信道 100% 满载）。存在帧误码率 <code>P</code> 且窗口满载时，GBN 有效利用率约为 <code>E = (1 − P) / (1 + 2aP)</code>（或写成 <code>(1 − P) / (1 + (W_s − 1)P)</code>）。</li></ul></details>"
     },
     {
       "id": "selective-repeat",
@@ -54,7 +54,7 @@
       "keyTakeaway": "SR 接收端缓存失序帧、逐帧确认且只补丢帧，收发窗口需满足 W_s + W_r ≤ 2^m（等大窗口各 ≤ 2^(m−1)），高误码下效率显著优于 GBN。",
       "example": "序号为 3 bit 且收发窗口相等时，双方窗口最多各 4。若帧 1 丢失但 2、3 已缓存，只补帧 1。",
       "pitfall": "收到失序帧和把该帧交付上层是两个事件。",
-      "bodyHtml": "<h4>失序缓存与选择性重传</h4><p>选择重传（SR）克服了 GBN“丢一帧重传一大片”的缺陷：接收端维护大小大于 1 的接收窗口 <code>W_r</code>，凡落在接收窗口内的失序正确帧均<strong>缓存并单独发送确认（或发 NAK 催补缺口）</strong>；待缺口帧重传补齐形成连续前缀后，再一并按序交付给网络层。发送端为每个在途帧独立计时，仅重传真正超时的那一帧。</p><h4>窗口上限推导与三大 ARQ 协议全景对比</h4><p>为避免旧重传帧与新一轮同号帧在接收窗口重叠造成二义性，SR 必须满足 <strong><code>W_s + W_r ≤ 2^m</code></strong> 且通常 <code>W_r ≤ W_s</code>。在最常见的收发等大窗口设计下，两侧上限均为 <strong><code>2^(m−1)</code></strong>（如 3 位序号空间 0–7 时，收发窗口最大各为 4）。</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">对比项</th><th scope=\"col\">停止等待（SW）</th><th scope=\"col\">回退 N 帧（GBN）</th><th scope=\"col\">选择重传（SR）</th></tr></thead><tbody><tr><td>发送窗口上限 <code>W_s</code></td><td class=\"nowrap\"><code>1</code></td><td class=\"nowrap\"><code>2^m − 1</code></td><td class=\"nowrap\"><code>2^(m−1)</code>（等大时）</td></tr><tr><td>接收窗口上限 <code>W_r</code></td><td class=\"nowrap\"><code>1</code></td><td class=\"nowrap\"><code>1</code></td><td class=\"nowrap\"><code>2^(m−1)</code>（等大时）</td></tr><tr><td>是否缓存失序帧</td><td>否</td><td>否（直接丢弃）</td><td><strong>是</strong>（缓存待补齐后按序交付）</td></tr><tr><td>确认与重传策略</td><td>逐帧确认，超时重发当前帧</td><td>累计确认，超时回退重发后续所有未确认帧</td><td>逐帧确认，只单独重传缺失帧</td></tr><tr><td>含误码满载利用率</td><td><code>(1 − P) / (2a + 1)</code></td><td><code>(1 − P) / (1 + 2aP)</code></td><td><code>1 − P</code>（当 <code>W ≥ 2a + 1</code>）</td></tr></tbody></table><h4>编号回绕与链路利用率</h4><p>3 位序号按 0–7 循环。GBN 接收窗口为 1，因此发送窗口至多为 7。SR 若收发窗口等宽，至多同为 4。例如旧窗口 6、7、0、1 全收到且确认丢失，接收窗口已经滑到 2、3、4、5；在此时重传旧帧 0，接收端不会把它当成新数据。若等宽扩大到 5，前后窗口发生重叠，旧帧可能被误收。这里的界限是等宽情形，非等宽要核对收发窗口之和。</p><p>在无差错、ACK 可由独立反向链路发送、处理时延可忽略的模型中，设数据帧发送耗时 T_d，ACK 发送耗时 T_a，单向传播 T_p，允许发送 W 帧后等待确认。数据方向的利用率是 <code>min(1, W·T_d/(T_d+2T_p+T_a))</code>。若 T_d=2 ms、T_p=5 ms、T_a=1 ms，W=4 时为 8/13 ≈ 61.5%，独立于序号约束算出的满载最小窗口为 7。</p>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-sr-window\">只重传出问题的帧，同时避免编号回绕误判</h4><p>SR 接收端可缓存窗口内失序帧，逐个确认收到的帧，等缺口补齐后按序交付。发送端分别跟踪重传。比如 1 号丢失，2、3 已确认，只补发 1 即可。窗口管理复杂度换来少发重复帧。</p><p>用 3 位编号时，共有 0–7 八个值。等宽窗口最大为 4，因为发送和接收窗口之和不能超过序号空间。画出旧窗口 [6,7,0,1] 与新窗口 [2,3,4,5]，迟到的旧 0 就不会被当成新 0。</p><p>帧发送 2 ms、单程传播 5 ms、ACK 发送 1 ms 时，首个 ACK 返回的完整周期为 13 ms。连续发 4 帧的利用率为 8/13；满载需要至少 7 帧窗口。这说明不能只算带宽，还要核对协议窗口限制。</p><table class=\"reference-table\"><thead><tr><th>协议</th><th>接收方怎样处理缺口</th><th>重传单位</th></tr></thead><tbody><tr><td>停等</td><td>最多一个候选帧</td><td>当前帧</td></tr><tr><td>GBN</td><td>丢弃失序，累计确认</td><td>最早缺失起的未确认帧</td></tr><tr><td>SR</td><td>缓存失序，逐帧确认</td><td>缺失的单帧</td></tr></tbody></table><div data-lesson-visual=\"net-selective-repeat\"></div><div data-lesson-visual=\"net-arq-wraparound\"></div><div data-lesson-visual=\"net-arq-utilization\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>失序缓存与选择性重传</h4><p>选择重传（SR）克服了 GBN“丢一帧重传一大片”的缺陷：接收端维护大小大于 1 的接收窗口 <code>W_r</code>，凡落在接收窗口内的失序正确帧均<strong>缓存并单独发送确认（或发 NAK 催补缺口）</strong>；待缺口帧重传补齐形成连续前缀后，再一并按序交付给网络层。发送端为每个在途帧独立计时，仅重传真正超时的那一帧。</p><h4>窗口上限推导与三大 ARQ 协议全景对比</h4><p>为避免旧重传帧与新一轮同号帧在接收窗口重叠造成二义性，SR 必须满足 <strong><code>W_s + W_r ≤ 2^m</code></strong> 且通常 <code>W_r ≤ W_s</code>。在最常见的收发等大窗口设计下，两侧上限均为 <strong><code>2^(m−1)</code></strong>（如 3 位序号空间 0–7 时，收发窗口最大各为 4）。</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">对比项</th><th scope=\"col\">停止等待（SW）</th><th scope=\"col\">回退 N 帧（GBN）</th><th scope=\"col\">选择重传（SR）</th></tr></thead><tbody><tr><td>发送窗口上限 <code>W_s</code></td><td class=\"nowrap\"><code>1</code></td><td class=\"nowrap\"><code>2^m − 1</code></td><td class=\"nowrap\"><code>2^(m−1)</code>（等大时）</td></tr><tr><td>接收窗口上限 <code>W_r</code></td><td class=\"nowrap\"><code>1</code></td><td class=\"nowrap\"><code>1</code></td><td class=\"nowrap\"><code>2^(m−1)</code>（等大时）</td></tr><tr><td>是否缓存失序帧</td><td>否</td><td>否（直接丢弃）</td><td><strong>是</strong>（缓存待补齐后按序交付）</td></tr><tr><td>确认与重传策略</td><td>逐帧确认，超时重发当前帧</td><td>累计确认，超时回退重发后续所有未确认帧</td><td>逐帧确认，只单独重传缺失帧</td></tr><tr><td>含误码满载利用率</td><td><code>(1 − P) / (2a + 1)</code></td><td><code>(1 − P) / (1 + 2aP)</code></td><td><code>1 − P</code>（当 <code>W ≥ 2a + 1</code>）</td></tr></tbody></table><h4>编号回绕与链路利用率</h4><p>3 位序号按 0–7 循环。GBN 接收窗口为 1，因此发送窗口至多为 7。SR 若收发窗口等宽，至多同为 4。例如旧窗口 6、7、0、1 全收到且确认丢失，接收窗口已经滑到 2、3、4、5；在此时重传旧帧 0，接收端不会把它当成新数据。若等宽扩大到 5，前后窗口发生重叠，旧帧可能被误收。这里的界限是等宽情形，非等宽要核对收发窗口之和。</p><p>在无差错、ACK 可由独立反向链路发送、处理时延可忽略的模型中，设数据帧发送耗时 T_d，ACK 发送耗时 T_a，单向传播 T_p，允许发送 W 帧后等待确认。数据方向的利用率是 <code>min(1, W·T_d/(T_d+2T_p+T_a))</code>。若 T_d=2 ms、T_p=5 ms、T_a=1 ms，W=4 时为 8/13 ≈ 61.5%，独立于序号约束算出的满载最小窗口为 7。</p></details>"
     },
     {
       "id": "ppp",
@@ -63,7 +63,7 @@
       "keyTakeaway": "PPP 含 LCP（链控）、PAP/CHAP（认证）与 NCP（如 IPCP）；PAP 二次握手明文传口令，CHAP 三次握手挑战-响应 MD5 哈希更安全。",
       "example": "同一条 PPP 链路上可先交换 LCP 报文，随后传输 IPCP 报文，再承载 IPv4 数据报。",
       "pitfall": "PPP 可有认证和差错检测，基础协议没有数据帧重传机制。",
-      "bodyHtml": "<h4>PPP 帧格式与协商三组件</h4><p>点对点协议（PPP）是广域网串口专线与宽带拨号（PPPoE）最常用的二层封装，结构为 <code>标志 0x7E (1B) | 地址 0xFF (1B) | 控制 0x03 (1B) | 协议 (2B) | 信息 (≤1500B) | FCS (2B) | 标志 0x7E (1B)</code>。常见 <code>Protocol</code> 字段值：<code>0x0021</code> 表示 IPv4 数据报，<code>0xC021</code> 表示 LCP，<code>0xC023</code> 表示 PAP，<code>0xC223</code> 表示 CHAP，<code>0x8021</code> 表示 IPCP。</p><ul><li><strong>LCP（链路控制协议）</strong>：建立、配置、检测（MRU、魔术字防环、认证方式）与拆除数据链路。</li><li><strong>认证阶段（可选）</strong>：链路建立后按 LCP 协商结果执行 PAP 或 CHAP 身份认证。</li><li><strong>NCP（网络控制协议族）</strong>：为不同网络层协议协商参数，例如 <strong>IPCP</strong> 为 IPv4 协商接口 IP 地址（甚至动态下发 IP/DNS）。</li></ul><h4>PAP 与 CHAP 认证机制对比（高频必考）</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">对比项</th><th scope=\"col\">PAP（口令认证协议）</th><th scope=\"col\">CHAP（挑战握手认证协议）</th></tr></thead><tbody><tr><td>握手次数</td><td><strong>二次握手</strong>（被认证方主动发用户名/密码 → 认证方回 Ack/Nak）</td><td><strong>三次握手</strong>（认证方发随机挑战值 → 被认证方回 MD5 哈希 → 认证方比对回结果）</td></tr><tr><td>安全性</td><td>口令<strong>明文传输</strong>，易被抓包窃听与重放</td><td><strong>不传输明文口令</strong>，仅传随机挑战值与密文摘要，抗窃听与防重放</td></tr><tr><td>认证时机</td><td>仅在链路建立初期认证一次</td><td>建链时认证，且<strong>链路运行中可随时再次发起周期性复验</strong></td></tr></tbody></table><h4>常见经典广域网二层协议速览</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">广域网协议</th><th scope=\"col\">核心特点与关键参数</th></tr></thead><tbody><tr><td><code>PPP / PPPoE</code></td><td>支持多网络层协议、PAP/CHAP 认证、动态分配 IP；<strong>PPPoE</strong> 将 PPP 封装进以太网帧用于宽带拨号</td></tr><tr><td><code>HDLC</code></td><td>面向比特的同步协议（零比特填充），思科路由器同步串口默认封装，无内置认证机制</td></tr><tr><td><code>帧中继（Frame Relay）</code></td><td>简化版 X.25，仅在二层完成快速交换与 CRC 检错（无重传），用 <strong>DLCI（数据链路连接标识符）</strong>标识本地 PVC/SVC 虚电路</td></tr><tr><td><code>ISDN</code></td><td>综合业务数字网：基本速率 <strong>BRI = 2B + D = 2×64 + 16 = 144 kb/s</strong>；基群速率 <strong>PRI</strong> 在欧洲/中国为 <strong>30B + D（2.048 Mb/s）</strong>，北美/日本为 23B + D（1.544 Mb/s）</td></tr></tbody></table>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-ppp-from-start-to-finish\">两端怎样建立、使用和释放 PPP 链路</h4><p>PPP 用于两端点之间传送网络层数据。LCP 先协商链路选项，再按需要认证。各网络层用 NCP 协商参数，例如 IPv4 的 IPCP。完成后才传送网络层数据，关闭时结束网络层协商并拆链路。</p><p>PPP 常见字段有标志 0x7E、地址 0xFF、控制 0x03、协议字段、信息和 FCS。协商后可压缩部分常量字段。协议字段指出载荷属于 LCP、NCP 或 IP 等。PPP 按 FCS 检错，不提供逐帧序号和可靠重传。HDLC 是另一类面向位的链路控制协议。</p><p>异步 PPP 遇到需转义的字节时先发 0x7D 再发与 0x20 异或的字节。如载荷中的 0x7E 发成 0x7D 0x5E。同步位流可用零比特填充。早期 PAP 直接提交认证信息，CHAP 用挑战、应答和结果交互。</p><table class=\"reference-table\"><thead><tr><th>阶段</th><th>双方做什么</th></tr></thead><tbody><tr><td>建立</td><td>交换 LCP 参数</td></tr><tr><td>认证</td><td>若协商要求则认证</td></tr><tr><td>配置</td><td>通过 NCP 设置网络层</td></tr><tr><td>交付</td><td>传数据</td></tr><tr><td>终止</td><td>释放逻辑链路</td></tr></tbody></table><p>基本 HDLC 也用位串 01111110 划出边界，用零比特填充保持透明。可按控制字段认出承载网络数据的信息帧 I、传递确认或流量状态的监督帧 S、承担部分链路管理工作的无编号帧 U。教材的可靠传输例中，序号、确认和重传属于这套控制过程，PPP 的数据帧则没有逐帧确认机制。</p><div data-lesson-visual=\"net-ppp\"></div><div data-lesson-visual=\"net-guide-ppp-escape\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>PPP 帧格式与协商三组件</h4><p>点对点协议（PPP）是广域网串口专线与宽带拨号（PPPoE）最常用的二层封装，结构为 <code>标志 0x7E (1B) | 地址 0xFF (1B) | 控制 0x03 (1B) | 协议 (2B) | 信息 (≤1500B) | FCS (2B) | 标志 0x7E (1B)</code>。常见 <code>Protocol</code> 字段值：<code>0x0021</code> 表示 IPv4 数据报，<code>0xC021</code> 表示 LCP，<code>0xC023</code> 表示 PAP，<code>0xC223</code> 表示 CHAP，<code>0x8021</code> 表示 IPCP。</p><ul><li><strong>LCP（链路控制协议）</strong>：建立、配置、检测（MRU、魔术字防环、认证方式）与拆除数据链路。</li><li><strong>认证阶段（可选）</strong>：链路建立后按 LCP 协商结果执行 PAP 或 CHAP 身份认证。</li><li><strong>NCP（网络控制协议族）</strong>：为不同网络层协议协商参数，例如 <strong>IPCP</strong> 为 IPv4 协商接口 IP 地址（甚至动态下发 IP/DNS）。</li></ul><h4>PAP 与 CHAP 认证机制对比（高频必考）</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">对比项</th><th scope=\"col\">PAP（口令认证协议）</th><th scope=\"col\">CHAP（挑战握手认证协议）</th></tr></thead><tbody><tr><td>握手次数</td><td><strong>二次握手</strong>（被认证方主动发用户名/密码 → 认证方回 Ack/Nak）</td><td><strong>三次握手</strong>（认证方发随机挑战值 → 被认证方回 MD5 哈希 → 认证方比对回结果）</td></tr><tr><td>安全性</td><td>口令<strong>明文传输</strong>，易被抓包窃听与重放</td><td><strong>不传输明文口令</strong>，仅传随机挑战值与密文摘要，抗窃听与防重放</td></tr><tr><td>认证时机</td><td>仅在链路建立初期认证一次</td><td>建链时认证，且<strong>链路运行中可随时再次发起周期性复验</strong></td></tr></tbody></table><h4>常见经典广域网二层协议速览</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">广域网协议</th><th scope=\"col\">核心特点与关键参数</th></tr></thead><tbody><tr><td><code>PPP / PPPoE</code></td><td>支持多网络层协议、PAP/CHAP 认证、动态分配 IP；<strong>PPPoE</strong> 将 PPP 封装进以太网帧用于宽带拨号</td></tr><tr><td><code>HDLC</code></td><td>面向比特的同步协议（零比特填充），思科路由器同步串口默认封装，无内置认证机制</td></tr><tr><td><code>帧中继（Frame Relay）</code></td><td>简化版 X.25，仅在二层完成快速交换与 CRC 检错（无重传），用 <strong>DLCI（数据链路连接标识符）</strong>标识本地 PVC/SVC 虚电路</td></tr><tr><td><code>ISDN</code></td><td>综合业务数字网：基本速率 <strong>BRI = 2B + D = 2×64 + 16 = 144 kb/s</strong>；基群速率 <strong>PRI</strong> 在欧洲/中国为 <strong>30B + D（2.048 Mb/s）</strong>，北美/日本为 23B + D（1.544 Mb/s）</td></tr></tbody></table></details>"
     },
     {
       "id": "multiplex",
@@ -72,7 +72,7 @@
       "keyTakeaway": "记住 E1 = 2.048 Mb/s（32 时隙：CH0 同步、CH16 信令、30 话音）、T1 = 1.544 Mb/s（24 话音 + 1 同步位）；CDMA 用叠加向量与目标站码片做归一化内积还原比特。",
       "example": "A 用 (1,1)，B 用 (1,−1)，两者都发送 1 时叠加为 (2,0)，和 B 作归一化内积得到 1。",
       "pitfall": "几条统计复用流量同时到达时会排队，平均利用率不能直接充当突发容量上界。",
-      "bodyHtml": "<h4>五种信道复用技术对比</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">复用技术</th><th scope=\"col\">划分维度</th><th scope=\"col\">核心特点与适用场景</th></tr></thead><tbody><tr><td><code>FDM</code>（频分复用）</td><td>频率（不同频带）</td><td>各用户同时占用不同频段（需保护频带），适合模拟广播、ADSL 与有线电视</td></tr><tr><td><code>WDM / DWDM</code>（波分复用）</td><td>光波长（光域 FDM）</td><td>在一根光纤上并行传输数十上百路不同波长光信号，极大扩容骨干带宽</td></tr><tr><td><code>TDM</code>（同步时分复用）</td><td>固定时间片</td><td>周期性为每路分配固定时隙（如 T1/E1），空闲时隙仍被占位造成浪费</td></tr><tr><td><code>STDM</code>（统计时分复用）</td><td>按需动态时隙</td><td>仅给有数据的用户分配时隙并在帧内加地址标签，显著提升突发业务利用率</td></tr><tr><td><code>CDM / CDMA</code>（码分多址）</td><td>正交码片序列</td><td>各站<strong>同频同时</strong>发送，靠互相正交的码片区分信号，抗干扰与保密性强</td></tr></tbody></table><h4>数字载波复用标准（T1 / E1）与 SDH 速查表</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">标准名称</th><th scope=\"col\">适用地区</th><th scope=\"col\">帧结构与速率推导</th><th scope=\"col\">标称总速率</th></tr></thead><tbody><tr><td><code>T1</code></td><td>北美、日本</td><td>每帧 24 路 × 8 bit + 1 bit 帧同步 = 193 bit，8000 帧/秒</td><td class=\"nowrap\"><strong><code>1.544 Mb/s</code></strong></td></tr><tr><td><code>E1</code></td><td>中国、欧洲</td><td>每帧 <strong>32 个时隙</strong> × 8 bit = 256 bit，8000 帧/秒；其中 <strong>CH0 帧同步、CH16 信令、其余 30 路承载话音/数据</strong>（净数据 <code>30 × 64 kb/s = 1.92 Mb/s</code>）</td><td class=\"nowrap\"><strong><code>2.048 Mb/s</code></strong></td></tr><tr><td><code>SDH / SONET</code></td><td>全球光骨干</td><td>同步光网络基本模块 <code>STM-1</code>（对应 SONET <code>OC-3</code>），更高速率按 4 倍递增（STM-4 = 622.08 Mb/s、STM-16 = 2.488 Gb/s）</td><td class=\"nowrap\"><strong><code>155.52 Mb/s</code></strong></td></tr></tbody></table><h4>CDMA 正交码片手算示例</h4><p>约定发送比特 <code>1</code> 发原码片，发送 <code>0</code> 发反码片，不发送记 <code>0</code>。设四站码片长度 <code>m = 4</code>，其中 <code>A = (+1, +1, +1, +1)</code>、<code>B = (+1, −1, +1, −1)</code>、<code>C = (+1, +1, −1, −1)</code>（任意两不同站内积为 0，即正交）。若某时刻 A 发 <code>1</code>、B 发 <code>0</code>、C 静默，信道叠加信号为：</p><p><code>S = (+1,+1,+1,+1) + (−1,+1,−1,+1) + (0,0,0,0) = (0, +2, 0, +2)</code></p><ul><li>提取 A 的数据：<code>(S · A) / 4 = (0 + 2 + 0 + 2) / 4 = +1</code> → A 发送了比特 <strong>1</strong>。</li><li>提取 B 的数据：<code>(S · B) / 4 = (0 − 2 + 0 − 2) / 4 = −1</code> → B 发送了比特 <strong>0</strong>。</li><li>提取 C 的数据：<code>(S · C) / 4 = (0 + 2 + 0 − 2) / 4 = 0</code> → C <strong>未发送</strong>。</li></ul><h4>纯 ALOHA 和时隙 ALOHA</h4><p>设定长帧的发送时间为 T。纯 ALOHA 允许随时起发，其他站只要在本帧起发前 T 到起发后 T 的区间内起发，就会发生重叠，因此易冲突区间长 2T。时隙 ALOHA 只在时隙边界起发，发生冲突的是同一长度为 T 的时隙。</p><p>在泊松到达模型下，令 G 为每帧时间内的平均尝试次数（包括重发），则纯 ALOHA 和时隙 ALOHA 每帧时间的平均成功帧数分别为 G·e⁻²ᴳ 和 G·e⁻ᴳ。峰值分别为 1/(2e) 与 1/e，对应的 G 分别为 0.5 与 1。</p>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-channel-sharing\">同一条链路怎样承载多路数据</h4><p>多路复用把多路逻辑数据合到一条物理链路，另一端再分开。FDM 分配不同频段，通常用保护带降低相互干扰。TDM 在同一链路上分时，固定时分的空时隙可能浪费，统计复用可按需求分配。WDM 在同一光纤中传不同波长。</p><div data-lesson-visual=\"net-guide-multiplex-resources\"></div><h4 class=\"network-lesson-heading\" id=\"net-topic-code-division\">码分复用为什么能在同一时刻区分用户</h4><p>给站点分配等长的正交码片序列，用 +1 与 −1 表示两个相反符号。若 A 的码片为 (1,1,−1,−1)，B 的码片为 (1,−1,1,−1)，它们的内积为零。两者同一时刻分别发送 A 的 +1 与 B 的 −1，叠加得到 (0,2,−2,0)。</p><p>用叠加向量与 A 的码片点乘得 4，除以码长 4 得 +1。与 B 点乘得 −4，归一化得 −1。正交条件去掉了另一用户的贡献，接收端才能拆开。真实扩频系统还需考虑同步和干扰。</p><div data-lesson-visual=\"net-multiplex\"></div><div data-lesson-visual=\"net-guide-cdma-inner-product\"></div><h4 class=\"network-lesson-heading\" id=\"net-topic-sharing-in-time\">谁能开口，何时需要竞争</h4><p>在共享介质上，静态划分为每路预留频率或时隙。轮询由控制器按顺序点名，令牌传递由持令牌的节点发送。历史上的令牌环可控制接入次序，但要处理令牌丢失、等待与环的维护。</p><p>随机接入让本站决定何时尝试。纯 ALOHA 有前后一帧时长的碰撞区间，时隙 ALOHA 只能在边界发，同一时隙尝试仍可能撞包。按泊松尝试模型，归一化负载 G 下的成功帧数分别为 G·e⁻²ᴳ 与 G·e⁻ᴳ，峰值约 18.4% 与 36.8%。</p><div data-lesson-visual=\"net-aloha-vulnerability\"></div><div data-lesson-visual=\"net-guide-mac-methods\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>五种信道复用技术对比</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">复用技术</th><th scope=\"col\">划分维度</th><th scope=\"col\">核心特点与适用场景</th></tr></thead><tbody><tr><td><code>FDM</code>（频分复用）</td><td>频率（不同频带）</td><td>各用户同时占用不同频段（需保护频带），适合模拟广播、ADSL 与有线电视</td></tr><tr><td><code>WDM / DWDM</code>（波分复用）</td><td>光波长（光域 FDM）</td><td>在一根光纤上并行传输数十上百路不同波长光信号，极大扩容骨干带宽</td></tr><tr><td><code>TDM</code>（同步时分复用）</td><td>固定时间片</td><td>周期性为每路分配固定时隙（如 T1/E1），空闲时隙仍被占位造成浪费</td></tr><tr><td><code>STDM</code>（统计时分复用）</td><td>按需动态时隙</td><td>仅给有数据的用户分配时隙并在帧内加地址标签，显著提升突发业务利用率</td></tr><tr><td><code>CDM / CDMA</code>（码分多址）</td><td>正交码片序列</td><td>各站<strong>同频同时</strong>发送，靠互相正交的码片区分信号，抗干扰与保密性强</td></tr></tbody></table><h4>数字载波复用标准（T1 / E1）与 SDH 速查表</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">标准名称</th><th scope=\"col\">适用地区</th><th scope=\"col\">帧结构与速率推导</th><th scope=\"col\">标称总速率</th></tr></thead><tbody><tr><td><code>T1</code></td><td>北美、日本</td><td>每帧 24 路 × 8 bit + 1 bit 帧同步 = 193 bit，8000 帧/秒</td><td class=\"nowrap\"><strong><code>1.544 Mb/s</code></strong></td></tr><tr><td><code>E1</code></td><td>中国、欧洲</td><td>每帧 <strong>32 个时隙</strong> × 8 bit = 256 bit，8000 帧/秒；其中 <strong>CH0 帧同步、CH16 信令、其余 30 路承载话音/数据</strong>（净数据 <code>30 × 64 kb/s = 1.92 Mb/s</code>）</td><td class=\"nowrap\"><strong><code>2.048 Mb/s</code></strong></td></tr><tr><td><code>SDH / SONET</code></td><td>全球光骨干</td><td>同步光网络基本模块 <code>STM-1</code>（对应 SONET <code>OC-3</code>），更高速率按 4 倍递增（STM-4 = 622.08 Mb/s、STM-16 = 2.488 Gb/s）</td><td class=\"nowrap\"><strong><code>155.52 Mb/s</code></strong></td></tr></tbody></table><h4>CDMA 正交码片手算示例</h4><p>约定发送比特 <code>1</code> 发原码片，发送 <code>0</code> 发反码片，不发送记 <code>0</code>。设四站码片长度 <code>m = 4</code>，其中 <code>A = (+1, +1, +1, +1)</code>、<code>B = (+1, −1, +1, −1)</code>、<code>C = (+1, +1, −1, −1)</code>（任意两不同站内积为 0，即正交）。若某时刻 A 发 <code>1</code>、B 发 <code>0</code>、C 静默，信道叠加信号为：</p><p><code>S = (+1,+1,+1,+1) + (−1,+1,−1,+1) + (0,0,0,0) = (0, +2, 0, +2)</code></p><ul><li>提取 A 的数据：<code>(S · A) / 4 = (0 + 2 + 0 + 2) / 4 = +1</code> → A 发送了比特 <strong>1</strong>。</li><li>提取 B 的数据：<code>(S · B) / 4 = (0 − 2 + 0 − 2) / 4 = −1</code> → B 发送了比特 <strong>0</strong>。</li><li>提取 C 的数据：<code>(S · C) / 4 = (0 + 2 + 0 − 2) / 4 = 0</code> → C <strong>未发送</strong>。</li></ul><h4>纯 ALOHA 和时隙 ALOHA</h4><p>设定长帧的发送时间为 T。纯 ALOHA 允许随时起发，其他站只要在本帧起发前 T 到起发后 T 的区间内起发，就会发生重叠，因此易冲突区间长 2T。时隙 ALOHA 只在时隙边界起发，发生冲突的是同一长度为 T 的时隙。</p><p>在泊松到达模型下，令 G 为每帧时间内的平均尝试次数（包括重发），则纯 ALOHA 和时隙 ALOHA 每帧时间的平均成功帧数分别为 G·e⁻²ᴳ 和 G·e⁻ᴳ。峰值分别为 1/(2e) 与 1/e，对应的 G 分别为 0.5 与 1。</p></details>"
     },
     {
       "id": "csma-cd",
@@ -81,7 +81,7 @@
       "keyTakeaway": "CSMA/CD 口诀“先听后发、边发边听、冲突停发、随机退避”；k = min(重传次数, 10)，重传 16 次失败；最短帧长 L_min = 2R·d / v（10M 以太网为 64 B）。",
       "example": "单程最大传播时延 25.6 μs，10 Mb/s × 51.2 μs = 512 bit，得到 64 B。",
       "pitfall": "最短 MAC 帧长度的计算不把前导码和帧开始定界符算进去。",
-      "bodyHtml": "<h4>三种坚持型 CSMA 监听策略对比</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">策略</th><th scope=\"col\">信道空闲时动作</th><th scope=\"col\">信道忙时动作</th><th scope=\"col\">优缺点</th></tr></thead><tbody><tr><td><code>非坚持 CSMA</code></td><td>立即发送</td><td>放弃监听，等待随机时间后再监听</td><td>减少碰撞概率，但可能白白错过刚变空闲的信道，时延略大</td></tr><tr><td><code>1-坚持 CSMA</code></td><td>立即以概率 1 发送</td><td>持续监听直至信道空闲，立刻发送</td><td>信道利用率高，但多站同时等待忙转闲时极易立刻相撞（以太网基础）</td></tr><tr><td><code>p-坚持 CSMA</code></td><td>在时隙内以概率 <code>p</code> 发送，<code>1−p</code> 推迟到下一时隙</td><td>持续监听至空闲</td><td>兼顾效率与碰撞率，用于时隙信道</td></tr></tbody></table><h4>CSMA/CD 流程与截断二进制指数退避算法</h4><p>半双工共享以太网在 1-坚持 CSMA 基础上加入<strong>冲突检测（CD）</strong>：站点边发边监听信道能量，一旦检测到冲突，立即停止发送有效数据并继续发送 32/48 bit <strong>人为干扰信号（Jam）</strong>通知全网，随后按<strong>截断二进制指数退避算法</strong>等待重传：</p><ol><li>确定基本退避时间 = 争用期 <code>2τ</code>（经典 10 Mb/s 以太网为 <strong><code>51.2 μs</code></strong>，即 512 bit 时间）。</li><li>从离散整数集合 <code>{0, 1, …, 2^k − 1}</code> 中等概率随机选取一个数 <code>r</code>，其中 <strong><code>k = min(重传次数, 10)</code></strong>（第 1 次碰撞选 {0,1}，第 2 次选 {0,1,2,3}，第 10 次及以后固定截断在 k = 10 即 0–1023）。</li><li>等待时间 = <code>r × 2τ</code> 后重新侦听发送。</li><li>若连续重传 <strong>16 次</strong>仍冲突，则放弃该帧并向上层报告发送失败。</li></ol><h4>最短帧长与最大段长推导公式</h4><p>为保证站点在发送完最短帧之前必定能检测到最远端发生的碰撞，发送时间必须不少于往返传播时延：<code>L_min / R ≥ 2τ = 2d / v</code>，整理得：<strong><code>L_min = 2R · d / v</code></strong>。</p><ul><li><strong>经典 10 Mb/s 以太网</strong>：争用期 <code>2τ = 51.2 μs</code> → <code>L_min = 10 × 10⁶ × 51.2 × 10⁻⁶ = 512 bit = 64 B</code>（不含 8 B 前导码/SFD；小于 64 B 的帧均被判定为冲突碎片而直接丢弃）。</li><li><strong>速率提升的影响</strong>：在保持最短帧长 64 B 不变的前提下，100 Mb/s 快速以太网将最大网段跨距缩减至约 100 m；千兆半双工采用载波延伸（512 B 时槽）；现代全双工交换式以太网已彻底消除冲突域，<strong>不再运行 CSMA/CD</strong>。</li></ul>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-listen-and-detect\">共享以太网先听再发，发出后还要听</h4><p>CSMA 的规则从监听开始。1-坚持遇空就发，忙时持续监听；非坚持遇忙先随机等待；p-坚持在空闲时隙按概率尝试。传播需要时间，两个站都刚听到空闲时仍可能同时发送。</p><p>共享半双工以太网的 CSMA/CD 在发送中检测冲突。冲突后发强化冲突的信号，按截断二进制指数退避挑重试时隙。第 k 次冲突在 0 到 2^min(k,10)−1 之间抽整数。达到重试上限后报告发送失败。全双工交换链路没有两个方向争一条共享介质的问题。</p><p>若最远单程传播 τ=2 μs，最不利的碰撞接近 2τ=4 μs 才返回。为避免发完后才发现冲突，10 Mb/s 的理想链路需至少发送 40 bit。真实以太网还受标准最小帧、争用时间和其他延迟约束。帧发送时间相对于传播越长，碰撞开销占比通常越小。</p><p>传统共享式以太网相邻帧至少间隔 96 个比特时间。10 Mb/s 半双工示例的时隙是 512 个比特时间，即 51.2 μs，等效于 64 B MAC 帧的发送时间。随机退避计时按标准时隙计量，连续 16 次发送尝试失败时放弃该帧。</p><p>只用教材的理想总线模型估算上界。假设不碰撞、总有下一帧可发，且忽略帧间间隔等开销。帧发送耗时 T，信号尾部再用单程传播时延 τ 清空总线，利用率为 T/(T+τ)=1/(1+τ/T)。若 T=50 μs、τ=5 μs，计算得约 90.9%，实际占用还要看冲突和空闲间隔。</p><details class=\"network-self-check\"><summary>自检 · 保持传播时延，短帧比长帧更接近这个利用率上界吗？</summary><p>短帧发送时间小，固定传播时间占比更高。在此模型中，短帧的利用率上界更低。</p></details><div data-lesson-visual=\"net-csma-cd\"></div><div data-lesson-visual=\"net-guide-cd-backoff\"></div><div data-lesson-visual=\"net-guide-collision-time-window\"></div><div data-lesson-visual=\"net-guide-cd-ideal-utilization\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>三种坚持型 CSMA 监听策略对比</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">策略</th><th scope=\"col\">信道空闲时动作</th><th scope=\"col\">信道忙时动作</th><th scope=\"col\">优缺点</th></tr></thead><tbody><tr><td><code>非坚持 CSMA</code></td><td>立即发送</td><td>放弃监听，等待随机时间后再监听</td><td>减少碰撞概率，但可能白白错过刚变空闲的信道，时延略大</td></tr><tr><td><code>1-坚持 CSMA</code></td><td>立即以概率 1 发送</td><td>持续监听直至信道空闲，立刻发送</td><td>信道利用率高，但多站同时等待忙转闲时极易立刻相撞（以太网基础）</td></tr><tr><td><code>p-坚持 CSMA</code></td><td>在时隙内以概率 <code>p</code> 发送，<code>1−p</code> 推迟到下一时隙</td><td>持续监听至空闲</td><td>兼顾效率与碰撞率，用于时隙信道</td></tr></tbody></table><h4>CSMA/CD 流程与截断二进制指数退避算法</h4><p>半双工共享以太网在 1-坚持 CSMA 基础上加入<strong>冲突检测（CD）</strong>：站点边发边监听信道能量，一旦检测到冲突，立即停止发送有效数据并继续发送 32/48 bit <strong>人为干扰信号（Jam）</strong>通知全网，随后按<strong>截断二进制指数退避算法</strong>等待重传：</p><ol><li>确定基本退避时间 = 争用期 <code>2τ</code>（经典 10 Mb/s 以太网为 <strong><code>51.2 μs</code></strong>，即 512 bit 时间）。</li><li>从离散整数集合 <code>{0, 1, …, 2^k − 1}</code> 中等概率随机选取一个数 <code>r</code>，其中 <strong><code>k = min(重传次数, 10)</code></strong>（第 1 次碰撞选 {0,1}，第 2 次选 {0,1,2,3}，第 10 次及以后固定截断在 k = 10 即 0–1023）。</li><li>等待时间 = <code>r × 2τ</code> 后重新侦听发送。</li><li>若连续重传 <strong>16 次</strong>仍冲突，则放弃该帧并向上层报告发送失败。</li></ol><h4>最短帧长与最大段长推导公式</h4><p>为保证站点在发送完最短帧之前必定能检测到最远端发生的碰撞，发送时间必须不少于往返传播时延：<code>L_min / R ≥ 2τ = 2d / v</code>，整理得：<strong><code>L_min = 2R · d / v</code></strong>。</p><ul><li><strong>经典 10 Mb/s 以太网</strong>：争用期 <code>2τ = 51.2 μs</code> → <code>L_min = 10 × 10⁶ × 51.2 × 10⁻⁶ = 512 bit = 64 B</code>（不含 8 B 前导码/SFD；小于 64 B 的帧均被判定为冲突碎片而直接丢弃）。</li><li><strong>速率提升的影响</strong>：在保持最短帧长 64 B 不变的前提下，100 Mb/s 快速以太网将最大网段跨距缩减至约 100 m；千兆半双工采用载波延伸（512 B 时槽）；现代全双工交换式以太网已彻底消除冲突域，<strong>不再运行 CSMA/CD</strong>。</li></ul></details>"
     },
     {
       "id": "csma-ca",
@@ -90,7 +90,7 @@
       "keyTakeaway": "熟记 802.11 各代频段、速率与关键技术（MIMO / OFDM / OFDMA），并用物理侦听、NAV、随机退避与链路层 ACK 解释 CSMA/CA。",
       "example": "A 与 C 互相听不见，都能到达 B。B 发送 CTS 后，C 可从 CTS 得知还需等待多久；高密办公场景下，802.11ax（Wi-Fi 6）通过 OFDMA 将信道拆分为多个 RU 同时服务多终端。",
       "pitfall": "802.11a 与 802.11ac 仅工作在 5 GHz，不兼容仅支持 2.4 GHz 的 802.11b/g；CSMA/CA 只能降低碰撞概率，不能完全消除碰撞。",
-      "bodyHtml": "<h4>IEEE 802.11 常见协议世代对比</h4><p>无线局域网遵循 IEEE 802.11 协议族（商业名称 Wi-Fi）。各世代的核心演进集中在<strong>工作频段、信道带宽、调制阶数、多天线 MIMO 与多用户并发（OFDMA / MU-MIMO）</strong>：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">协议标准（Wi-Fi 世代）</th><th scope=\"col\">工作频段</th><th scope=\"col\">最高理论速率</th><th scope=\"col\">信道宽度与核心技术</th><th scope=\"col\">兼容性与主要特点</th></tr></thead><tbody><tr><td><code>802.11b</code></td><td>2.4 GHz</td><td>11 Mb/s</td><td>20 MHz，DSSS / CCK</td><td>早期普及，覆盖广但速率低、2.4 GHz 干扰多</td></tr><tr><td><code>802.11a</code></td><td>5 GHz</td><td>54 Mb/s</td><td>20 MHz，OFDM</td><td>5 GHz 干扰少但穿墙弱，<strong>不兼容 802.11b</strong></td></tr><tr><td><code>802.11g</code></td><td>2.4 GHz</td><td>54 Mb/s</td><td>20 MHz，OFDM（兼容 DSSS）</td><td>把 OFDM 引入 2.4 GHz，向下兼容 802.11b</td></tr><tr><td><code>802.11n</code>（Wi-Fi 4）</td><td>2.4 / 5 GHz 双频</td><td>600 Mb/s</td><td>20 / 40 MHz，MIMO（最高 4×4）、帧聚合</td><td>首次引入 MIMO 与双频支持，兼容 a/b/g</td></tr><tr><td><code>802.11ac</code>（Wi-Fi 5）</td><td>仅 5 GHz</td><td>数 Gb/s（单流 433–867 Mb/s）</td><td>40 / 80 / 160 MHz，256-QAM，下行 MU-MIMO</td><td>高吞吐千兆无线，兼容 5 GHz 下的 a/n</td></tr><tr><td><code>802.11ax</code>（Wi-Fi 6 / 6E）</td><td>2.4 / 5 GHz（6E 增 6 GHz）</td><td>约 9.6 Gb/s</td><td>最高 160 MHz，1024-QAM，<strong>OFDMA</strong>、上下行 MU-MIMO、BSS Coloring、TWT</td><td>兼顾高并发与低时延，TWT 降低物联网终端功耗</td></tr></tbody></table><ul><li><strong>频段与信道规划</strong>：2.4 GHz 波长较长、穿墙覆盖更好，但仅有 <strong>1、6、11</strong> 三个互不重叠的 20 MHz 信道，容易与蓝牙等设备冲突；5 GHz 互不重叠信道多、干扰小，适合高密高速接入，但衰减更快。</li><li><strong>OFDM 与 OFDMA 的区别</strong>：OFDM 每次传输机会把所有子载波分配给单个用户；802.11ax 的 OFDMA 将子载波划分为多个资源单元（RU），一次传输即可同时并行服务多个终端，显著减少小包竞争开销。</li><li><strong>网络结构与帧地址</strong>：基础架构模式由接入点（AP）与站点组成基本服务集（BSS，以 BSSID 标识，网络名称 SSID），多个 BSS 互联形成扩展服务集（ESS）。802.11 数据帧首部最多含 4 个 MAC 地址字段，按 <code>To DS</code> 与 <code>From DS</code> 标志组合解释发送站、接收站、源与目的地址。</li></ul><h4>竞争接入与帧间间隔（CSMA/CA）</h4><p>无线发送时自身信号远强于远端信号，难以像有线以太网那样边发边检测碰撞；同时两个站可能互相听不到，却都能到达同一接收站，形成<strong>隐藏站问题</strong>。802.11 采用 CSMA/CA：发送前先侦听信道，空闲并等待帧间间隔（普通数据等 DIFS）后进入随机退避，倒计时归零再发送。短帧间隔 <strong>SIFS</strong> 最短，保证 ACK、CTS 等控制响应优先发出而不被其他站抢占。</p><h4>物理侦听、虚拟侦听（NAV）与确认</h4><p>站点可选用 <strong>RTS / CTS</strong> 握手预约信道：发送站发 RTS，接收站回 CTS，周边听见 RTS 或 CTS 的旁站根据首部中的 Duration 字段更新本地<strong>网络分配向量（NAV）</strong>，在对应时长内静默退让，从而缓解隐藏站冲突。由于无线信道误码率高，每帧单播数据正确接收后接收方需在 SIFS 后回复链路层 <strong>ACK</strong>，发送方超时未收到 ACK 则触发重传。RTS / CTS 本身带来额外开销，通常仅在长帧或隐藏站严重时按阈值启用。</p>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-wireless-access-time\">无线为什么要靠等待、预约和确认</h4><p>无线终端发射时难以同时可靠检测远处的碰撞。两个终端还可能互相听不到，却都能到达同一个 AP，这称隐藏站。CSMA/CA 用侦听、随机退避和 ACK 降低碰撞后果。普通单播用 DATA 和 ACK，短帧间间隔 SIFS 用于一个交换内的回复。</p><p>发送前通常等 DIFS 和随机退避。计数只在空闲时减小，忙时冻结，后来恢复。RTS/CTS 可先预约介质；旁站读 Duration 更新 NAV（网络分配向量），虚拟侦听在预计预约结束前让站点继续等待。仍可能碰撞，所以失败后按规则调大竞争窗口。</p><p>举例，DIFS 50 μs，退避 20 μs，SIFS 10 μs，RTS、CTS、DATA、ACK 分别为 5、5、100、5 μs。从开始等 DIFS 到收到 ACK 完成共 50+20+3×10+5+5+100+5=215 μs，若题目从 DATA 开始，之前的等待不计。</p><p>在传统 DCF 与 PCF 对比中，响应帧用较短的 SIFS，点协调功能可等 PIFS，普通竞争接入等 DIFS。规定的优先顺序是 SIFS 短于 PIFS，PIFS 短于 DIFS。遇到信道忙，剩余退避计数应冻结，重新等空闲间隔后从剩余值恢复。</p><div data-lesson-visual=\"net-csma-ca-hidden\"></div><div data-lesson-visual=\"net-csma-ca\"></div><div data-lesson-visual=\"net-guide-wifi-data-ack\"></div><div data-lesson-visual=\"net-guide-wifi-ifs\"></div><h4 class=\"network-lesson-heading\" id=\"net-topic-wireless-addresses\">四个地址字段分别描述当前一跳和最终两端</h4><p>802.11 可用管理帧进行关联、控制帧协调收发、数据帧携带载荷。数据帧的 Frame Control、Duration、地址字段、序号控制等用于指定方向、预约、分片与重试，帧尾有 FCS。是否存在第 4 地址、QoS 等后续字段要看帧类型和标志。</p><p>To DS 表示去分布系统，From DS 表示来自分布系统。先找无线这一跳的接收者 RA 与发送者 TA，再找原始源 SA 与最终目的 DA。BSSID 通常标识所属基本服务集。上下行都会经过 AP，但 AP 的 MAC 不等于最终数据目的。</p><table class=\"reference-table\"><thead><tr><th>To DS、From DS</th><th>地址 1</th><th>地址 2</th><th>地址 3</th><th>地址 4</th></tr></thead><tbody><tr><td>0,0</td><td>RA/DA</td><td>TA/SA</td><td>BSSID</td><td>无</td></tr><tr><td>1,0</td><td>RA/BSSID</td><td>TA/SA</td><td>DA</td><td>无</td></tr><tr><td>0,1</td><td>RA/DA</td><td>TA/BSSID</td><td>SA</td><td>无</td></tr><tr><td>1,1</td><td>RA</td><td>TA</td><td>DA</td><td>SA</td></tr></tbody></table><p>Duration 以微秒量级指示剩余预约时间。已有 RTS 预约的完整交换里，CTS 之后通常依次经过 SIFS、DATA、SIFS、ACK。若三者耗时分别为 SIFS 10 μs，DATA 100 μs 和 ACK 5 μs，则 CTS 所指剩余示例时间为 125 μs，旁站据此更新 NAV。</p><div data-lesson-visual=\"net-guide-wlan-four-addresses\"></div><div data-lesson-visual=\"net-guide-wlan-frame-fields\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>IEEE 802.11 常见协议世代对比</h4><p>无线局域网遵循 IEEE 802.11 协议族（商业名称 Wi-Fi）。各世代的核心演进集中在<strong>工作频段、信道带宽、调制阶数、多天线 MIMO 与多用户并发（OFDMA / MU-MIMO）</strong>：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">协议标准（Wi-Fi 世代）</th><th scope=\"col\">工作频段</th><th scope=\"col\">最高理论速率</th><th scope=\"col\">信道宽度与核心技术</th><th scope=\"col\">兼容性与主要特点</th></tr></thead><tbody><tr><td><code>802.11b</code></td><td>2.4 GHz</td><td>11 Mb/s</td><td>20 MHz，DSSS / CCK</td><td>早期普及，覆盖广但速率低、2.4 GHz 干扰多</td></tr><tr><td><code>802.11a</code></td><td>5 GHz</td><td>54 Mb/s</td><td>20 MHz，OFDM</td><td>5 GHz 干扰少但穿墙弱，<strong>不兼容 802.11b</strong></td></tr><tr><td><code>802.11g</code></td><td>2.4 GHz</td><td>54 Mb/s</td><td>20 MHz，OFDM（兼容 DSSS）</td><td>把 OFDM 引入 2.4 GHz，向下兼容 802.11b</td></tr><tr><td><code>802.11n</code>（Wi-Fi 4）</td><td>2.4 / 5 GHz 双频</td><td>600 Mb/s</td><td>20 / 40 MHz，MIMO（最高 4×4）、帧聚合</td><td>首次引入 MIMO 与双频支持，兼容 a/b/g</td></tr><tr><td><code>802.11ac</code>（Wi-Fi 5）</td><td>仅 5 GHz</td><td>数 Gb/s（单流 433–867 Mb/s）</td><td>40 / 80 / 160 MHz，256-QAM，下行 MU-MIMO</td><td>高吞吐千兆无线，兼容 5 GHz 下的 a/n</td></tr><tr><td><code>802.11ax</code>（Wi-Fi 6 / 6E）</td><td>2.4 / 5 GHz（6E 增 6 GHz）</td><td>约 9.6 Gb/s</td><td>最高 160 MHz，1024-QAM，<strong>OFDMA</strong>、上下行 MU-MIMO、BSS Coloring、TWT</td><td>兼顾高并发与低时延，TWT 降低物联网终端功耗</td></tr></tbody></table><ul><li><strong>频段与信道规划</strong>：2.4 GHz 波长较长、穿墙覆盖更好，但仅有 <strong>1、6、11</strong> 三个互不重叠的 20 MHz 信道，容易与蓝牙等设备冲突；5 GHz 互不重叠信道多、干扰小，适合高密高速接入，但衰减更快。</li><li><strong>OFDM 与 OFDMA 的区别</strong>：OFDM 每次传输机会把所有子载波分配给单个用户；802.11ax 的 OFDMA 将子载波划分为多个资源单元（RU），一次传输即可同时并行服务多个终端，显著减少小包竞争开销。</li><li><strong>网络结构与帧地址</strong>：基础架构模式由接入点（AP）与站点组成基本服务集（BSS，以 BSSID 标识，网络名称 SSID），多个 BSS 互联形成扩展服务集（ESS）。802.11 数据帧首部最多含 4 个 MAC 地址字段，按 <code>To DS</code> 与 <code>From DS</code> 标志组合解释发送站、接收站、源与目的地址。</li></ul><h4>竞争接入与帧间间隔（CSMA/CA）</h4><p>无线发送时自身信号远强于远端信号，难以像有线以太网那样边发边检测碰撞；同时两个站可能互相听不到，却都能到达同一接收站，形成<strong>隐藏站问题</strong>。802.11 采用 CSMA/CA：发送前先侦听信道，空闲并等待帧间间隔（普通数据等 DIFS）后进入随机退避，倒计时归零再发送。短帧间隔 <strong>SIFS</strong> 最短，保证 ACK、CTS 等控制响应优先发出而不被其他站抢占。</p><h4>物理侦听、虚拟侦听（NAV）与确认</h4><p>站点可选用 <strong>RTS / CTS</strong> 握手预约信道：发送站发 RTS，接收站回 CTS，周边听见 RTS 或 CTS 的旁站根据首部中的 Duration 字段更新本地<strong>网络分配向量（NAV）</strong>，在对应时长内静默退让，从而缓解隐藏站冲突。由于无线信道误码率高，每帧单播数据正确接收后接收方需在 SIFS 后回复链路层 <strong>ACK</strong>，发送方超时未收到 ACK 则触发重传。RTS / CTS 本身带来额外开销，通常仅在长帧或隐藏站严重时按阈值启用。</p></details>"
     },
     {
       "id": "mac-address",
@@ -99,7 +99,7 @@
       "keyTakeaway": "MAC 共 48 位（前 24 位 OUI + 后 24 位厂商编号）；首字节最低位 I/G=0 为单播、1 为组播；IPv4 组播 MAC 固定以 01-00-5E 开头。",
       "example": "首字节为 01 的目的地址最低位是 1，属于组地址。若目的地址六个字节全为 FF，则为广播。",
       "pitfall": "本地管理地址也是合法链路层地址，例如可由软件配置，MAC 不一定永久固定。",
-      "bodyHtml": "<h4>48 位 MAC 地址位结构与管理位</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">组成部分</th><th scope=\"col\">位宽</th><th scope=\"col\">含义与判定规则</th></tr></thead><tbody><tr><td><code>OUI</code>（高 24 位）</td><td class=\"nowrap\">前 3 字节</td><td>组织唯一标识符，由 IEEE 统一分配给网卡/设备制造商</td></tr><tr><td><code>接口扩展标识</code>（低 24 位）</td><td class=\"nowrap\">后 3 字节</td><td>由制造商自行分配，确保出厂硬件地址全球唯一</td></tr><tr><td><code>I/G 位</code>（第 1 字节最低位 b0）</td><td class=\"nowrap\">1 bit</td><td><code>0</code> = <strong>个体/单播地址</strong>；<code>1</code> = <strong>组/多播或广播地址</strong>（例如 <code>01-...</code>、<code>33-33-...</code> 必为组播，<code>FF-FF-FF-FF-FF-FF</code> 为广播）</td></tr><tr><td><code>U/L 位</code>（第 1 字节次低位 b1）</td><td class=\"nowrap\">1 bit</td><td><code>0</code> = 全球管理（出厂烧录 BIA）；<code>1</code> = 本地管理（管理员或虚拟机软件自定义）</td></tr></tbody></table><h4>书写格式与 IPv4 组播 MAC 映射</h4><ul><li><strong>常见书写格式</strong>：IEEE 规范常用横杠分隔 <code>00-1A-2B-3C-4D-5E</code>；Linux/macOS 常用冒号 <code>00:1a:2b:3c:4d:5e</code>；思科 IOS 常用 3 组点分 <code>001a.2b3c.4d5e</code>；华为 VRP 常用 3 组短横 <code>001a-2b3c-4d5e</code>。</li><li><strong>IPv4 组播地址到 MAC 映射</strong>：高 25 位固定为 <code>01-00-5E</code>（第 25 位固定为 0），低 23 位直接复制 IPv4 组播地址（D 类 <code>224.0.0.0–239.255.255.255</code>）的低 23 位。由于 D 类地址除固定前缀 <code>1110</code> 外有 28 位可变，丢弃的 5 位导致 <strong>32 个不同组播 IP 映射到同一个组播 MAC</strong>，接收主机需在网络层再做一次精确过滤。</li></ul>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-reading-mac\">认识网卡地址和帧的接收条件</h4><p>网卡实现主机与链路的收发、缓冲和转换。以太网 MAC 地址由六组十六进制八位组组成。首字节最低位描述个体或组地址，其次是全局或本地管理位。单播帧只指向一个接口，全 1 是广播值，组播交给加入相应组的接口。</p><p>普通网卡接受目的为本机、广播或自己订阅组的帧，另外可开启混杂模式供诊断。交换机则按 MAC 学习和转发。使用随机或本地管理地址时，应按当前接入域实际配置核对。</p><p>在传统以太网线上每个八位组通常从低有效位开始发送。解释组地址位时以首八位组的最低位为准，按通常十六进制文本顺序阅读与线上发送顺序并不相同。</p><div data-lesson-visual=\"net-mac-address\"></div><div data-lesson-visual=\"net-guide-mac-receive\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>48 位 MAC 地址位结构与管理位</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">组成部分</th><th scope=\"col\">位宽</th><th scope=\"col\">含义与判定规则</th></tr></thead><tbody><tr><td><code>OUI</code>（高 24 位）</td><td class=\"nowrap\">前 3 字节</td><td>组织唯一标识符，由 IEEE 统一分配给网卡/设备制造商</td></tr><tr><td><code>接口扩展标识</code>（低 24 位）</td><td class=\"nowrap\">后 3 字节</td><td>由制造商自行分配，确保出厂硬件地址全球唯一</td></tr><tr><td><code>I/G 位</code>（第 1 字节最低位 b0）</td><td class=\"nowrap\">1 bit</td><td><code>0</code> = <strong>个体/单播地址</strong>；<code>1</code> = <strong>组/多播或广播地址</strong>（例如 <code>01-...</code>、<code>33-33-...</code> 必为组播，<code>FF-FF-FF-FF-FF-FF</code> 为广播）</td></tr><tr><td><code>U/L 位</code>（第 1 字节次低位 b1）</td><td class=\"nowrap\">1 bit</td><td><code>0</code> = 全球管理（出厂烧录 BIA）；<code>1</code> = 本地管理（管理员或虚拟机软件自定义）</td></tr></tbody></table><h4>书写格式与 IPv4 组播 MAC 映射</h4><ul><li><strong>常见书写格式</strong>：IEEE 规范常用横杠分隔 <code>00-1A-2B-3C-4D-5E</code>；Linux/macOS 常用冒号 <code>00:1a:2b:3c:4d:5e</code>；思科 IOS 常用 3 组点分 <code>001a.2b3c.4d5e</code>；华为 VRP 常用 3 组短横 <code>001a-2b3c-4d5e</code>。</li><li><strong>IPv4 组播地址到 MAC 映射</strong>：高 25 位固定为 <code>01-00-5E</code>（第 25 位固定为 0），低 23 位直接复制 IPv4 组播地址（D 类 <code>224.0.0.0–239.255.255.255</code>）的低 23 位。由于 D 类地址除固定前缀 <code>1110</code> 外有 28 位可变，丢弃的 5 位导致 <strong>32 个不同组播 IP 映射到同一个组播 MAC</strong>，接收主机需在网络层再做一次精确过滤。</li></ul></details>"
     },
     {
       "id": "ip-mac-boundary",
@@ -108,7 +108,7 @@
       "keyTakeaway": "常规转发（无 NAT）下：每一跳的源/目的 MAC 都换成当前链路两端接口的 MAC，源/目的 IP 全程不变，TTL 每过一台路由器减 1。",
       "example": "第一跳目的 MAC 为 R1 的入口。第二跳用 R1 的出口 MAC 作为源，第三跳目的 MAC 才是 B。",
       "pitfall": "路由器不同接口通常有各自的链路地址，不能在每跳都写成同一 MAC 值。",
-      "bodyHtml": "<h4>为什么需要 IP 和 MAC 两套地址</h4><p>因特网底层由以太网、Wi-Fi、PPP 等多种异构链路拼装而成，硬件地址格式互不兼容且缺乏层次聚合能力；因此网络层用统一的 <strong>IP 地址</strong>实现跨网定位与路由汇聚，数据链路层则用 <strong>MAC 地址</strong>把帧准确交给当前链路的下一跳接口。二者分工清晰、缺一不可。</p><h4>跨两台路由器转发逐跳地址演练表</h4><p>假设主机 A（<code>IP_A</code> / <code>MAC_A</code>）经路由器 R1（入接口 <code>MAC_R1a</code>、出接口 <code>MAC_R1b</code>）与 R2（入接口 <code>MAC_R2a</code>、出接口 <code>MAC_R2b</code>）访问另一网段的主机 B（<code>IP_B</code> / <code>MAC_B</code>），初始 <code>TTL = 64</code>：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">转发路径</th><th scope=\"col\">帧源 MAC</th><th scope=\"col\">帧目的 MAC</th><th scope=\"col\">源 IP → 目的 IP</th><th scope=\"col\">IP TTL</th></tr></thead><tbody><tr><td>第 1 跳：<code>A → R1</code></td><td><code>MAC_A</code></td><td><code>MAC_R1a</code>（默认网关）</td><td><code>IP_A → IP_B</code></td><td class=\"nowrap\">64</td></tr><tr><td>第 2 跳：<code>R1 → R2</code></td><td><code>MAC_R1b</code></td><td><code>MAC_R2a</code></td><td><code>IP_A → IP_B</code></td><td class=\"nowrap\">63</td></tr><tr><td>第 3 跳：<code>R2 → B</code></td><td><code>MAC_R2b</code></td><td><code>MAC_B</code></td><td><code>IP_A → IP_B</code></td><td class=\"nowrap\">62</td></tr></tbody></table><p><strong>解题核对清单</strong>：① 路由器每个接口拥有独立 MAC，绝不能把同一路由器入/出接口写成同一 MAC；② 若中间穿过纯二层交换机，交换机<strong>不修改源/目的 MAC，也不减 TTL</strong>；③ 若经过 NAT 网关，才会在边界改写源或目的 IP（及端口）。</p>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-local-and-remote\">路由器把原来的 IP 数据报放进新帧</h4><p>不同网络的帧格式和 MAC 只在各自链路上有意义。主机通常按照子网掩码决定把数据交给同链路目的端，还是交给默认网关。经路由器转发时，每一跳的源、目的 MAC 都要按这一跳重新选，默认不改端到端 IP。</p><p>图中跨两个路由器时，第一跳目的 MAC 是入口网关，末跳才是目标主机。IP 层还会处理 TTL 和必要的校验更新。有 NAT 时 IP 与端口变化另按映射规则。</p><div data-lesson-visual=\"net-ip-mac-boundary\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>为什么需要 IP 和 MAC 两套地址</h4><p>因特网底层由以太网、Wi-Fi、PPP 等多种异构链路拼装而成，硬件地址格式互不兼容且缺乏层次聚合能力；因此网络层用统一的 <strong>IP 地址</strong>实现跨网定位与路由汇聚，数据链路层则用 <strong>MAC 地址</strong>把帧准确交给当前链路的下一跳接口。二者分工清晰、缺一不可。</p><h4>跨两台路由器转发逐跳地址演练表</h4><p>假设主机 A（<code>IP_A</code> / <code>MAC_A</code>）经路由器 R1（入接口 <code>MAC_R1a</code>、出接口 <code>MAC_R1b</code>）与 R2（入接口 <code>MAC_R2a</code>、出接口 <code>MAC_R2b</code>）访问另一网段的主机 B（<code>IP_B</code> / <code>MAC_B</code>），初始 <code>TTL = 64</code>：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">转发路径</th><th scope=\"col\">帧源 MAC</th><th scope=\"col\">帧目的 MAC</th><th scope=\"col\">源 IP → 目的 IP</th><th scope=\"col\">IP TTL</th></tr></thead><tbody><tr><td>第 1 跳：<code>A → R1</code></td><td><code>MAC_A</code></td><td><code>MAC_R1a</code>（默认网关）</td><td><code>IP_A → IP_B</code></td><td class=\"nowrap\">64</td></tr><tr><td>第 2 跳：<code>R1 → R2</code></td><td><code>MAC_R1b</code></td><td><code>MAC_R2a</code></td><td><code>IP_A → IP_B</code></td><td class=\"nowrap\">63</td></tr><tr><td>第 3 跳：<code>R2 → B</code></td><td><code>MAC_R2b</code></td><td><code>MAC_B</code></td><td><code>IP_A → IP_B</code></td><td class=\"nowrap\">62</td></tr></tbody></table><p><strong>解题核对清单</strong>：① 路由器每个接口拥有独立 MAC，绝不能把同一路由器入/出接口写成同一 MAC；② 若中间穿过纯二层交换机，交换机<strong>不修改源/目的 MAC，也不减 TTL</strong>；③ 若经过 NAT 网关，才会在边界改写源或目的 IP（及端口）。</p></details>"
     },
     {
       "id": "mac-arp",
@@ -117,7 +117,7 @@
       "keyTakeaway": "ARP 直接封装在以太网帧（0x0806）：请求广播、应答单播；同网段解析目标 MAC，跨网段解析默认网关 MAC；免费 ARP 用于 IP 冲突检测与缓存刷新。",
       "example": "A 位于 192.168.1.0/24，B 位于 192.168.2.0/24。A 在第一跳 ARP 中问网关地址，随后发送的 IP 数据报仍以 B 为目的。",
       "pitfall": "ARP 由链路帧直接承载，IPv6 使用邻居发现。",
-      "bodyHtml": "<h4>ARP 工作流程与操作码（Opcode）</h4><p>地址解析协议（ARP）负责在当前局域网内把已知的 <strong>IPv4 地址解析为 MAC 地址</strong>，直接封装在以太网帧中（<code>EtherType = 0x0806</code>，不经过 IP 层）。主机发送数据前先用本机掩码判断目标 IP 是否同网段：<strong>同网段则解析目标主机 MAC，跨网段则解析默认网关 MAC</strong>。</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">Opcode</th><th scope=\"col\">报文名称</th><th scope=\"col\">封装与传播方式</th><th scope=\"col\">核心作用</th></tr></thead><tbody><tr><td class=\"nowrap\"><code>1</code></td><td>ARP Request（请求）</td><td>目的 MAC <code>FF-FF-FF-FF-FF-FF</code>（<strong>广播</strong>）</td><td>询问“谁拥有目标 IP？请告知你的 MAC”，同时携带发送方 IP/MAC 供周边顺带学习</td></tr><tr><td class=\"nowrap\"><code>2</code></td><td>ARP Reply（应答）</td><td>目的 MAC 为请求方单播 MAC（<strong>单播</strong>）</td><td>目标主机返回自己的 MAC 地址，请求方写入 ARP 缓存并开始发包</td></tr><tr><td class=\"nowrap\"><code>3 / 4</code></td><td>RARP 请求 / 应答</td><td><code>EtherType = 0x8035</code></td><td>逆向地址解析（已知<strong>自身 MAC</strong> 求自身 IP，早期无盘工作站使用，已被 BOOTP/DHCP 取代）</td></tr><tr><td class=\"nowrap\"><code>8 / 9</code></td><td><strong>InARP</strong> 请求 / 应答</td><td>帧中继 / ATM 二层虚电路</td><td>反向 ARP（Inverse ARP）：已知<strong>对端二层虚电路号（如帧中继 DLCI）</strong>动态解析出对端 IPv4 地址，免去手工静态映射</td></tr></tbody></table><h4>高频扩展：免费 ARP、代理 ARP 与 ARP 安全</h4><ul><li><strong>免费 ARP（Gratuitous ARP）</strong>：主机发送“目标 IP = 自己 IP”的 ARP 请求广播。两大用途：① 开机/获地址时<strong>检测局域网内是否存在 IP 地址冲突</strong>（若收到应答说明地址已被占用）；② 网卡更换或 VRRP 主备网关切换后，主动通知周边主机和交换机刷新 ARP 缓存与 MAC 表。</li><li><strong>代理 ARP（Proxy ARP）</strong>：当源主机未配置默认网关（或子网掩码配错误以为目标在本地）而发出 ARP 请求时，开启代理 ARP 的路由器会代替远端目标回复<strong>路由器自身的接口 MAC</strong>，再代为三层转发。</li><li><strong>ARP 缓存与欺骗防御</strong>：Windows/Linux 可用 <code>arp -a</code> 查看动态缓存（默认老化数分钟至数十分钟）。攻击者可伪造 ARP 应答把主机流量劫持至自身（ARP 欺骗/中间人攻击），工程上常用<strong>静态 ARP 绑定</strong>或在接入交换机开启 <strong>DHCP Snooping + DAI（动态 ARP 检测）</strong>防御。</li></ul>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-find-neighbor\">知道 IP 后，发给哪个 MAC</h4><p>给本地 IPv4 下一跳发送以太网帧前，先查 ARP 缓存。没有条目时，在这个广播域广播“谁有该 IPv4 地址”。拥有地址的接口通常单播回自己的 MAC，发送端更新缓存。跨网段先解析网关地址，ARP 本身不穿越路由分界。</p><p>条目会老化，换设备、地址冲突或迁移后要重新观察。免费 ARP 可以宣告自身映射，代理 ARP 是设备按配置代其他地址回答。某条缓存存在也不代表远端应用已在线。</p><div data-lesson-visual=\"net-mac-arp\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>ARP 工作流程与操作码（Opcode）</h4><p>地址解析协议（ARP）负责在当前局域网内把已知的 <strong>IPv4 地址解析为 MAC 地址</strong>，直接封装在以太网帧中（<code>EtherType = 0x0806</code>，不经过 IP 层）。主机发送数据前先用本机掩码判断目标 IP 是否同网段：<strong>同网段则解析目标主机 MAC，跨网段则解析默认网关 MAC</strong>。</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">Opcode</th><th scope=\"col\">报文名称</th><th scope=\"col\">封装与传播方式</th><th scope=\"col\">核心作用</th></tr></thead><tbody><tr><td class=\"nowrap\"><code>1</code></td><td>ARP Request（请求）</td><td>目的 MAC <code>FF-FF-FF-FF-FF-FF</code>（<strong>广播</strong>）</td><td>询问“谁拥有目标 IP？请告知你的 MAC”，同时携带发送方 IP/MAC 供周边顺带学习</td></tr><tr><td class=\"nowrap\"><code>2</code></td><td>ARP Reply（应答）</td><td>目的 MAC 为请求方单播 MAC（<strong>单播</strong>）</td><td>目标主机返回自己的 MAC 地址，请求方写入 ARP 缓存并开始发包</td></tr><tr><td class=\"nowrap\"><code>3 / 4</code></td><td>RARP 请求 / 应答</td><td><code>EtherType = 0x8035</code></td><td>逆向地址解析（已知<strong>自身 MAC</strong> 求自身 IP，早期无盘工作站使用，已被 BOOTP/DHCP 取代）</td></tr><tr><td class=\"nowrap\"><code>8 / 9</code></td><td><strong>InARP</strong> 请求 / 应答</td><td>帧中继 / ATM 二层虚电路</td><td>反向 ARP（Inverse ARP）：已知<strong>对端二层虚电路号（如帧中继 DLCI）</strong>动态解析出对端 IPv4 地址，免去手工静态映射</td></tr></tbody></table><h4>高频扩展：免费 ARP、代理 ARP 与 ARP 安全</h4><ul><li><strong>免费 ARP（Gratuitous ARP）</strong>：主机发送“目标 IP = 自己 IP”的 ARP 请求广播。两大用途：① 开机/获地址时<strong>检测局域网内是否存在 IP 地址冲突</strong>（若收到应答说明地址已被占用）；② 网卡更换或 VRRP 主备网关切换后，主动通知周边主机和交换机刷新 ARP 缓存与 MAC 表。</li><li><strong>代理 ARP（Proxy ARP）</strong>：当源主机未配置默认网关（或子网掩码配错误以为目标在本地）而发出 ARP 请求时，开启代理 ARP 的路由器会代替远端目标回复<strong>路由器自身的接口 MAC</strong>，再代为三层转发。</li><li><strong>ARP 缓存与欺骗防御</strong>：Windows/Linux 可用 <code>arp -a</code> 查看动态缓存（默认老化数分钟至数十分钟）。攻击者可伪造 ARP 应答把主机流量劫持至自身（ARP 欺骗/中间人攻击），工程上常用<strong>静态 ARP 绑定</strong>或在接入交换机开启 <strong>DHCP Snooping + DAI（动态 ARP 检测）</strong>防御。</li></ul></details>"
     },
     {
       "id": "ethernet-devices",
@@ -126,7 +126,7 @@
       "keyTakeaway": "集线器全口同属 1 个冲突域和 1 个广播域；交换机每口独立冲突域、同 VLAN 共享广播域；路由器既隔冲突域又隔广播域。",
       "example": "A 与 B、C 与 D 分别在交换机上建立全双工通信时，两组流量可以同时经过不同端口。",
       "pitfall": "只添加交换机通常不会自动为每个端口创建一个独立广播域。",
-      "bodyHtml": "<h4>冲突域与广播域隔离对照表（核心考点）</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">设备 / 技术</th><th scope=\"col\">工作层次</th><th scope=\"col\">冲突域（Collision Domain）</th><th scope=\"col\">广播域（Broadcast Domain）</th></tr></thead><tbody><tr><td>中继器 / 集线器（Hub）</td><td>L1 物理层</td><td><strong>不隔离</strong>（所有端口共享 1 个冲突域与总线带宽）</td><td><strong>不隔离</strong>（共享 1 个广播域）</td></tr><tr><td>网桥 / 二层交换机（默认）</td><td>L2 数据链路层</td><td><strong>隔离</strong>（每个交换机端口为 1 个独立冲突域，独享全双工带宽）</td><td><strong>不隔离</strong>（默认 VLAN 1 内所有端口共享 1 个广播域）</td></tr><tr><td>交换机 + VLAN</td><td>L2 逻辑隔离</td><td><strong>隔离</strong>（每端口 1 个）</td><td><strong>隔离</strong>（每个 VLAN 为 1 个独立广播域）</td></tr><tr><td>路由器 / 三层交换机</td><td>L3 网络层</td><td><strong>隔离</strong>（每端口 1 个）</td><td><strong>隔离</strong>（每个三层接口/子网为 1 个独立广播域）</td></tr></tbody></table><h4>交换机的三种帧转发方式</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">转发方式</th><th scope=\"col\">转发时机</th><th scope=\"col\">优点与局限</th></tr></thead><tbody><tr><td><code>存储转发</code>（Store-and-Forward）</td><td>接收完整帧并完成 <strong>CRC 校验</strong>无误后转发</td><td>彻底阻断错帧与冲突碎片、支持不同速率端口互联；延迟略高，<strong>现代交换机绝对主流</strong></td></tr><tr><td><code>直通转发</code>（Cut-through）</td><td>仅读完前 <strong>6 B 目的 MAC</strong> 立即开始转发</td><td>转发延迟最低；但不校验 FCS，会把损坏帧与碎片扩散到目的端口</td></tr><tr><td><code>无碎片转发</code>（Fragment-free）</td><td>读完前 <strong>64 B</strong> 后开始转发</td><td>过滤掉绝大多数小于 64 B 的冲突碎片，延迟与可靠性介于前两者之间</td></tr></tbody></table><h4>交换机互联扩展与链路聚合</h4><ul><li><strong>级联（Cascading）vs 堆叠（Stacking）</strong>：级联用普通网线/光纤连接多台交换机，部署灵活但占用业务口且受上联带宽瓶颈制约；堆叠通过专用高速堆叠线缆把多台物理交换机逻辑合并为<strong>一台设备统一管理</strong>，提供背板级互联带宽与跨框冗余。</li><li><strong>链路聚合（IEEE 802.3ad / 802.1AX LACP）</strong>：将两台设备间的多条同速率物理以太网链路捆绑成一条逻辑链路（华为称 <code>Eth-Trunk</code>，思科称 <code>EtherChannel / Port-Channel</code>），实现<strong>带宽叠加、基于流哈希的负载分担与成员链路故障自动切换</strong>，同时避免 STP 阻塞冗余链路。</li></ul>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-hubs-and-bridges\">把网络扩大时，集线器与网桥做的事不同</h4><p>中继器再生信号；集线器是多端口中继器，从一个口接到的信号传播到其他口。早期 10BASE-T 是物理星形，使用集线器时各设备仍共享碰撞域。延长铜线段可以借助光纤和介质转换，增加端口可以级联，但要遵守当时标准的时延和拓扑限制。</p><p>透明网桥连接二层网段，逐帧判断转发，可分开碰撞域而继续转发同 VLAN 的广播。交换机把网桥功能扩展到多端口。共享段上的主机轮流使用信道，交换式网络中互不争用的端口对可以并行通信。</p><p>一个交换机一口连集线器，另两口各连一台主机。集线器相连终端共享同一传统冲突段，另外两台各用独立链路。若所有端口属同 VLAN，广播仍在这个 VLAN 泛洪。</p><p>局域网中可以共用一条总线，也可以像现代有线以太网那样使用中心设备组成物理星形。关键是先分辨线路形状，再看中央设备是重复信号还是按地址交换。相同的物理星形可以有完全不同的冲突域。</p><div data-lesson-visual=\"net-ethernet-devices\"></div><div data-lesson-visual=\"net-guide-mixed-ethernet\"></div><div data-lesson-visual=\"net-guide-lan-topologies\"></div><h4 class=\"network-lesson-heading\" id=\"net-topic-ethernet-generations\">速率越高，旧共享以太网如何处理时序</h4><p>从 10 Mb/s 到 100 Mb/s、1 Gb/s、10 Gb/s 以及 40/100 Gb/s，速率和可用介质随标准改变。百兆常见 TX 双绞线和 FX 光纤，千兆有 1000BASE-T 以及不同距离的光纤方案。万兆和更高速率可按物理标准核对模块、波长、光纤类型和通道数。</p><p>历史上半双工千兆为保留相应碰撞检测窗口，可在短帧后增加载波延伸符号。帧突发允许一次机会中继续发多个短帧，减少反复延伸的开销。现代交换式全双工环境通常无需这套共享机制。</p><table class=\"reference-table\"><thead><tr><th>演进阶段</th><th>主要变化</th></tr></thead><tbody><tr><td>10M 到 100M</td><td>更高速物理编码、铜缆与光纤实现</td></tr><tr><td>半双工千兆历史方案</td><td>以载波延伸保持检测窗口，可帧突发</td></tr><tr><td>10G 及更高</td><td>主要采用全双工，按光模块或通道规范选型</td></tr></tbody></table><div data-lesson-visual=\"net-guide-ethernet-extension\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>冲突域与广播域隔离对照表（核心考点）</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">设备 / 技术</th><th scope=\"col\">工作层次</th><th scope=\"col\">冲突域（Collision Domain）</th><th scope=\"col\">广播域（Broadcast Domain）</th></tr></thead><tbody><tr><td>中继器 / 集线器（Hub）</td><td>L1 物理层</td><td><strong>不隔离</strong>（所有端口共享 1 个冲突域与总线带宽）</td><td><strong>不隔离</strong>（共享 1 个广播域）</td></tr><tr><td>网桥 / 二层交换机（默认）</td><td>L2 数据链路层</td><td><strong>隔离</strong>（每个交换机端口为 1 个独立冲突域，独享全双工带宽）</td><td><strong>不隔离</strong>（默认 VLAN 1 内所有端口共享 1 个广播域）</td></tr><tr><td>交换机 + VLAN</td><td>L2 逻辑隔离</td><td><strong>隔离</strong>（每端口 1 个）</td><td><strong>隔离</strong>（每个 VLAN 为 1 个独立广播域）</td></tr><tr><td>路由器 / 三层交换机</td><td>L3 网络层</td><td><strong>隔离</strong>（每端口 1 个）</td><td><strong>隔离</strong>（每个三层接口/子网为 1 个独立广播域）</td></tr></tbody></table><h4>交换机的三种帧转发方式</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">转发方式</th><th scope=\"col\">转发时机</th><th scope=\"col\">优点与局限</th></tr></thead><tbody><tr><td><code>存储转发</code>（Store-and-Forward）</td><td>接收完整帧并完成 <strong>CRC 校验</strong>无误后转发</td><td>彻底阻断错帧与冲突碎片、支持不同速率端口互联；延迟略高，<strong>现代交换机绝对主流</strong></td></tr><tr><td><code>直通转发</code>（Cut-through）</td><td>仅读完前 <strong>6 B 目的 MAC</strong> 立即开始转发</td><td>转发延迟最低；但不校验 FCS，会把损坏帧与碎片扩散到目的端口</td></tr><tr><td><code>无碎片转发</code>（Fragment-free）</td><td>读完前 <strong>64 B</strong> 后开始转发</td><td>过滤掉绝大多数小于 64 B 的冲突碎片，延迟与可靠性介于前两者之间</td></tr></tbody></table><h4>交换机互联扩展与链路聚合</h4><ul><li><strong>级联（Cascading）vs 堆叠（Stacking）</strong>：级联用普通网线/光纤连接多台交换机，部署灵活但占用业务口且受上联带宽瓶颈制约；堆叠通过专用高速堆叠线缆把多台物理交换机逻辑合并为<strong>一台设备统一管理</strong>，提供背板级互联带宽与跨框冗余。</li><li><strong>链路聚合（IEEE 802.3ad / 802.1AX LACP）</strong>：将两台设备间的多条同速率物理以太网链路捆绑成一条逻辑链路（华为称 <code>Eth-Trunk</code>，思科称 <code>EtherChannel / Port-Channel</code>），实现<strong>带宽叠加、基于流哈希的负载分担与成员链路故障自动切换</strong>，同时避免 STP 阻塞冗余链路。</li></ul></details>"
     },
     {
       "id": "switch-learning",
@@ -135,7 +135,7 @@
       "keyTakeaway": "收到帧时先用源 MAC 绑定入接口写入 MAC 表，再用目的 MAC 查表：已知不同口→定向转发，已知同口→过滤丢弃，未知单播/广播→同 VLAN 除入接口外全部泛洪。",
       "example": "空表时 A 先发给 B，交换机记住 A→端口1 并泛洪。B 回给 A 后，交换机学到 B→端口2，只往端口1 转发。",
       "pitfall": "未知单播泛洪并不修改该帧的目的 MAC。",
-      "bodyHtml": "<h4>自学习与查表转发四步演练</h4><p>假设一台二层交换机初始 MAC 地址表为空，端口 1、2、3 分别连接同属 VLAN 10 的主机 A、B、C：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">事件步骤</th><th scope=\"col\">入帧信息（源 → 目的）</th><th scope=\"col\">学习结果（更新 MAC 表）</th><th scope=\"col\">查表决策与转发行为</th></tr></thead><tbody><tr><td>1. A 发给 B</td><td>端口 1 入：<code>A → B</code></td><td>新增 <code>A → 端口 1</code></td><td>表内无 B（未知单播）→ 向<strong>端口 2、3 泛洪</strong>（不修改目的 MAC）</td></tr><tr><td>2. B 回复 A</td><td>端口 2 入：<code>B → A</code></td><td>新增 <code>B → 端口 2</code></td><td>查到 <code>A → 端口 1</code>（非入端口）→ <strong>仅向端口 1 定向转发</strong></td></tr><tr><td>3. 同口帧到达</td><td>端口 1 入：<code>A → D</code>（D 与 A 同接在端口 1 下的集线器）</td><td>刷新 <code>A → 端口 1</code></td><td>若已学得 <code>D → 端口 1</code>（与入端口相同）→ <strong>直接过滤丢弃</strong></td></tr><tr><td>4. C 发广播</td><td>端口 3 入：<code>C → FF:FF:FF:FF:FF:FF</code></td><td>新增 <code>C → 端口 3</code></td><td>广播帧 → 向同 VLAN 除端口 3 外的<strong>端口 1、2 泛洪</strong></td></tr></tbody></table><h4>老化时间、迁移与端口安全</h4><ul><li><strong>动态老化与端口迁移</strong>：动态学到的 MAC 表项默认有老化计时器（通常为 <strong>300 s</strong>），超时未刷新即删除以释放表项空间；当设备拔插改接到新端口并发出新帧时，交换机会立即用新端口覆盖旧表项。</li><li><strong>MAC 泛洪攻击与端口安全</strong>：攻击者伪造海量随机源 MAC 填满交换机 MAC 表，可迫使交换机退化为集线器对全网泛洪以窃听流量。工程上通过配置<strong>端口安全（Port Security）</strong>限制单端口最大学习 MAC 数量或启用 Sticky MAC / 静态绑定加以防护。</li></ul>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-switching-walkthrough\">看交换表怎样从空变成可用</h4><p>A 从端口 1 发向未知的 B。交换机先记录 A 的 MAC 在 1 口，再向同 VLAN 的其他可转发端口泛洪。B 从端口 3 回复时，交换机记录 B 在 3 口，利用已学到的 A 记录只发向 1 口。若目的与入口相同则无需再发出去。表项会随着不活动老化。</p><p>存储转发等完整帧到达再做 FCS 检查和转发。直通只收必要首部即可开始，可以缩短等待，但检查不完整的帧已可能开始发出。无碎片方式先等一个小的起始片段，再决定继续。</p><p>若一台直通设备题设规定收齐目的 MAC 就能转发，最小等待近似 6 B×8÷速率。1 Gb/s 时约 48 ns。实际交换机读取的字段可能更多，端口忙时也要排队。</p><div data-lesson-visual=\"net-switch-learning\"></div><div data-lesson-visual=\"net-guide-switching-latency\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>自学习与查表转发四步演练</h4><p>假设一台二层交换机初始 MAC 地址表为空，端口 1、2、3 分别连接同属 VLAN 10 的主机 A、B、C：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">事件步骤</th><th scope=\"col\">入帧信息（源 → 目的）</th><th scope=\"col\">学习结果（更新 MAC 表）</th><th scope=\"col\">查表决策与转发行为</th></tr></thead><tbody><tr><td>1. A 发给 B</td><td>端口 1 入：<code>A → B</code></td><td>新增 <code>A → 端口 1</code></td><td>表内无 B（未知单播）→ 向<strong>端口 2、3 泛洪</strong>（不修改目的 MAC）</td></tr><tr><td>2. B 回复 A</td><td>端口 2 入：<code>B → A</code></td><td>新增 <code>B → 端口 2</code></td><td>查到 <code>A → 端口 1</code>（非入端口）→ <strong>仅向端口 1 定向转发</strong></td></tr><tr><td>3. 同口帧到达</td><td>端口 1 入：<code>A → D</code>（D 与 A 同接在端口 1 下的集线器）</td><td>刷新 <code>A → 端口 1</code></td><td>若已学得 <code>D → 端口 1</code>（与入端口相同）→ <strong>直接过滤丢弃</strong></td></tr><tr><td>4. C 发广播</td><td>端口 3 入：<code>C → FF:FF:FF:FF:FF:FF</code></td><td>新增 <code>C → 端口 3</code></td><td>广播帧 → 向同 VLAN 除端口 3 外的<strong>端口 1、2 泛洪</strong></td></tr></tbody></table><h4>老化时间、迁移与端口安全</h4><ul><li><strong>动态老化与端口迁移</strong>：动态学到的 MAC 表项默认有老化计时器（通常为 <strong>300 s</strong>），超时未刷新即删除以释放表项空间；当设备拔插改接到新端口并发出新帧时，交换机会立即用新端口覆盖旧表项。</li><li><strong>MAC 泛洪攻击与端口安全</strong>：攻击者伪造海量随机源 MAC 填满交换机 MAC 表，可迫使交换机退化为集线器对全网泛洪以窃听流量。工程上通过配置<strong>端口安全（Port Security）</strong>限制单端口最大学习 MAC 数量或启用 Sticky MAC / 静态绑定加以防护。</li></ul></details>"
     },
     {
       "id": "stp",
@@ -144,7 +144,7 @@
       "keyTakeaway": "STP 选举全程“越小越优”：全网选根桥（BID 最小，默认优先级 32768）→ 非根桥选根端口 → 每网段选指定端口 → 其余阻塞；RSTP 精简为 3 状态实现秒级收敛。",
       "example": "三台交换机形成三角形，顶点 A 当选根桥。B 与 C 各自沿直连链路到 A，横向链路的一端被阻塞，物理冗余仍可在故障时启用。",
       "pitfall": "桥优先级相同才继续用桥标识中的后续字段比较。",
-      "bodyHtml": "<h4>二层环路危害与 STP 选举四步法</h4><p>交换机间存在物理环路时，广播帧与未知单播会无限循环引发<strong>广播风暴、多帧重复与 MAC 地址表震荡</strong>。生成树协议（STP）周期交换 <strong>BPDU（桥协议数据单元）</strong>，按“<strong>数值越小越优</strong>”四步逻辑裁剪出一棵无环转发树：</p><ol><li><strong>选举唯一根桥（Root Bridge）</strong>：比较 8 字节桥 ID（<code>BID = 2 B 桥优先级 + 6 B 桥 MAC</code>，优先级默认 <strong><code>32768</code></strong>，必须为 <code>4096</code> 的倍数），BID 最小者当选根桥。</li><li><strong>每台非根桥选 1 个根端口（RP）</strong>：离根桥“最近”的端口，依次比较：① 到根桥的<strong>累计路径开销（RPC）</strong>最小 → ② 对端发送桥 BID 最小 → ③ 对端发送端口 ID（<code>PID = 1 B 端口优先级 [默认 128] + 1 B 端口号</code>）最小 → ④ 本端 PID 最小。</li><li><strong>每个物理网段选 1 个指定端口（DP）</strong>：负责向该网段转发 BPDU 和数据，比较链路上各端口所在交换机的 RPC → 本桥 BID → 端口 PID（<strong>根桥上的所有活动端口必为指定端口</strong>）。</li><li><strong>阻塞其余冗余端口（AP）</strong>：既非 RP 又非 DP 的端口进入阻塞状态，不转发用户数据帧，但持续侦听 BPDU 以便主链路故障时自动接管。</li></ol><h4>经典 STP 五种端口状态与计时器</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">端口状态</th><th scope=\"col\">接收/发送 BPDU</th><th scope=\"col\">学习 MAC</th><th scope=\"col\">转发用户帧</th><th scope=\"col\">默认计时器与说明</th></tr></thead><tbody><tr><td><code>Disabled</code>（禁用）</td><td>否 / 否</td><td>否</td><td>否</td><td>端口手工关闭或物理故障</td></tr><tr><td><code>Blocking</code>（阻塞）</td><td>接收 / 不发</td><td>否</td><td>否</td><td>等待 <strong>Max Age = 20 s</strong>（Hello 周期为 <strong>2 s</strong>）无 BPDU 后触发重算</td></tr><tr><td><code>Listening</code>（监听）</td><td>收发</td><td>否</td><td>否</td><td>选举根桥与端口角色，持续 <strong>Forward Delay = 15 s</strong></td></tr><tr><td><code>Learning</code>（学习）</td><td>收发</td><td><strong>是</strong></td><td>否</td><td>提前填充 MAC 表减少切换后泛洪，持续 <strong>Forward Delay = 15 s</strong></td></tr><tr><td><code>Forwarding</code>（转发）</td><td>收发</td><td><strong>是</strong></td><td><strong>是</strong></td><td>正常工作转发状态（经典 STP 故障收敛共需 <strong>30–50 s</strong>）</td></tr></tbody></table><h4>STP / RSTP / MSTP 协议演进对比</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">协议与标准</th><th scope=\"col\">端口状态</th><th scope=\"col\">收敛速度与核心增强</th></tr></thead><tbody><tr><td><code>STP</code>（IEEE 802.1D）</td><td>5 种状态</td><td>30–50 s；全网单棵生成树，冗余链路完全闲置</td></tr><tr><td><code>RSTP</code>（IEEE 802.1w）</td><td><strong>3 种状态</strong>（Discarding / Learning / Forwarding）</td><td><strong>秒级收敛</strong>；引入<strong>边缘端口（Edge Port，连主机立即转发）</strong>、替代端口（AP）/备份端口（BP）与 P/A 提议同意机制</td></tr><tr><td><code>MSTP</code>（IEEE 802.1s）</td><td>3 种状态</td><td>多实例生成树：将不同 VLAN 映射到多个生成树实例，使冗余链路可按 VLAN <strong>负载均衡</strong></td></tr></tbody></table>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-tree-without-loops\">保留冗余连线，同时让当前二层路径无环</h4><p>二层广播没有 IP TTL，在物理环上循环可造成广播风暴和交换表反复学习。生成树先用桥 ID 选根，每台非根桥按到根的最小代价选根端口，每条网段选负责向外转发的指定端口。其余冗余路径被置于不转发数据的状态。</p><p>经典状态包括阻塞、监听、学习、转发和禁用。RSTP 改进收敛过程，MSTP 可把 VLAN 分到不同生成树实例。现实部署还要核对根优先级和冗余链路恢复后的角色。</p><div data-lesson-visual=\"net-stp\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>二层环路危害与 STP 选举四步法</h4><p>交换机间存在物理环路时，广播帧与未知单播会无限循环引发<strong>广播风暴、多帧重复与 MAC 地址表震荡</strong>。生成树协议（STP）周期交换 <strong>BPDU（桥协议数据单元）</strong>，按“<strong>数值越小越优</strong>”四步逻辑裁剪出一棵无环转发树：</p><ol><li><strong>选举唯一根桥（Root Bridge）</strong>：比较 8 字节桥 ID（<code>BID = 2 B 桥优先级 + 6 B 桥 MAC</code>，优先级默认 <strong><code>32768</code></strong>，必须为 <code>4096</code> 的倍数），BID 最小者当选根桥。</li><li><strong>每台非根桥选 1 个根端口（RP）</strong>：离根桥“最近”的端口，依次比较：① 到根桥的<strong>累计路径开销（RPC）</strong>最小 → ② 对端发送桥 BID 最小 → ③ 对端发送端口 ID（<code>PID = 1 B 端口优先级 [默认 128] + 1 B 端口号</code>）最小 → ④ 本端 PID 最小。</li><li><strong>每个物理网段选 1 个指定端口（DP）</strong>：负责向该网段转发 BPDU 和数据，比较链路上各端口所在交换机的 RPC → 本桥 BID → 端口 PID（<strong>根桥上的所有活动端口必为指定端口</strong>）。</li><li><strong>阻塞其余冗余端口（AP）</strong>：既非 RP 又非 DP 的端口进入阻塞状态，不转发用户数据帧，但持续侦听 BPDU 以便主链路故障时自动接管。</li></ol><h4>经典 STP 五种端口状态与计时器</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">端口状态</th><th scope=\"col\">接收/发送 BPDU</th><th scope=\"col\">学习 MAC</th><th scope=\"col\">转发用户帧</th><th scope=\"col\">默认计时器与说明</th></tr></thead><tbody><tr><td><code>Disabled</code>（禁用）</td><td>否 / 否</td><td>否</td><td>否</td><td>端口手工关闭或物理故障</td></tr><tr><td><code>Blocking</code>（阻塞）</td><td>接收 / 不发</td><td>否</td><td>否</td><td>等待 <strong>Max Age = 20 s</strong>（Hello 周期为 <strong>2 s</strong>）无 BPDU 后触发重算</td></tr><tr><td><code>Listening</code>（监听）</td><td>收发</td><td>否</td><td>否</td><td>选举根桥与端口角色，持续 <strong>Forward Delay = 15 s</strong></td></tr><tr><td><code>Learning</code>（学习）</td><td>收发</td><td><strong>是</strong></td><td>否</td><td>提前填充 MAC 表减少切换后泛洪，持续 <strong>Forward Delay = 15 s</strong></td></tr><tr><td><code>Forwarding</code>（转发）</td><td>收发</td><td><strong>是</strong></td><td><strong>是</strong></td><td>正常工作转发状态（经典 STP 故障收敛共需 <strong>30–50 s</strong>）</td></tr></tbody></table><h4>STP / RSTP / MSTP 协议演进对比</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">协议与标准</th><th scope=\"col\">端口状态</th><th scope=\"col\">收敛速度与核心增强</th></tr></thead><tbody><tr><td><code>STP</code>（IEEE 802.1D）</td><td>5 种状态</td><td>30–50 s；全网单棵生成树，冗余链路完全闲置</td></tr><tr><td><code>RSTP</code>（IEEE 802.1w）</td><td><strong>3 种状态</strong>（Discarding / Learning / Forwarding）</td><td><strong>秒级收敛</strong>；引入<strong>边缘端口（Edge Port，连主机立即转发）</strong>、替代端口（AP）/备份端口（BP）与 P/A 提议同意机制</td></tr><tr><td><code>MSTP</code>（IEEE 802.1s）</td><td>3 种状态</td><td>多实例生成树：将不同 VLAN 映射到多个生成树实例，使冗余链路可按 VLAN <strong>负载均衡</strong></td></tr></tbody></table></details>"
     },
     {
       "id": "vlan",
@@ -153,7 +153,7 @@
       "keyTakeaway": "802.1Q 标签 4 B（TPID 0x8100、VID 12 bit 有效 1–4094）；Access 连终端进打 PVID 出剥标，Trunk 透传多 VLAN 仅对 PVID 去标；不同 VLAN 互通必须经三层路由。",
       "example": "接在不同交换机的 VLAN 10 主机通过同一条允许 VLAN 10 的 Trunk 通信，VLAN 20 主机不会收到它们的广播。",
       "pitfall": "Trunk 允许多 VLAN 共用一条物理链路，并不意味着不同 VLAN 自动互通。",
-      "bodyHtml": "<h4>VLAN 划分方式与 IEEE 802.1Q 标签结构</h4><p>虚拟局域网（VLAN）在二层交换机上把物理网络逻辑切分为多个独立广播域，常见划分方式包括<strong>基于端口（静态，最常用）</strong>、基于 MAC 地址、基于 IP 子网和基于协议/策略。跨交换机传递 VLAN 归属信息遵循 <strong>IEEE 802.1Q</strong> 标准，在源 MAC 与原类型字段之间插入 <strong>4 字节标签</strong>：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">802.1Q 字段</th><th scope=\"col\">位宽</th><th scope=\"col\">取值与作用</th></tr></thead><tbody><tr><td><code>TPID</code>（标签协议标识）</td><td class=\"nowrap\">16 bit</td><td>固定为 <strong><code>0x8100</code></strong>，告诉接收设备其后紧跟 802.1Q 标签而非直接是原以太网类型</td></tr><tr><td><code>PCP / PRI</code>（优先级）</td><td class=\"nowrap\">3 bit</td><td>取值 <code>0–7</code>，定义 8 个二层 QoS 服务优先级（IEEE 802.1p）</td></tr><tr><td><code>DEI / CFI</code></td><td class=\"nowrap\">1 bit</td><td>以太网中通常为 <code>0</code>（标识丢弃优先级/规范格式）</td></tr><tr><td><code>VID</code>（VLAN ID）</td><td class=\"nowrap\">12 bit</td><td>共 4096 个编码，<code>0</code> 和 <code>4095</code> 保留，<strong>有效可用 VLAN 范围为 <code>1–4094</code></strong>（默认 VLAN 1）</td></tr></tbody></table><h4>Access / Trunk / Hybrid 端口收发处理规则</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">端口类型</th><th scope=\"col\">典型连接对象</th><th scope=\"col\">入方向（接收帧）</th><th scope=\"col\">出方向（发送帧）</th></tr></thead><tbody><tr><td><code>Access</code></td><td>PC、打印机等普通终端</td><td>收无标签帧并打上本口 <strong>PVID</strong> 标签；带标签且非 PVID 则丢弃</td><td>仅放行与 PVID 相同的帧，发出前<strong>剥离 802.1Q 标签</strong></td></tr><tr><td><code>Trunk</code></td><td>交换机↔交换机、交换机↔路由器</td><td>无标签帧打上本口 PVID（Native VLAN）；带标签帧若在允许列表内则保留标签接收</td><td>在允许列表内放行：<strong>与 PVID 相同的帧去标发送</strong>，其余 VLAN <strong>保留标签发送</strong></td></tr><tr><td><code>Hybrid</code>（华为特色）</td><td>既可连终端又可连交换机</td><td>与 Trunk 类似，无标签帧打上本口 PVID</td><td>可按 VLAN 灵活分别配置 <code>tagged</code>（带标）或 <code>untagged</code>（去标）发出</td></tr></tbody></table><h4>跨 VLAN 通信、VTP 与 QinQ</h4><ul><li><strong>跨 VLAN 三层路由两种方式</strong>：① <strong>三层交换机 VLANIF / SVI</strong>（在交换机内部直接为各 VLAN 建虚拟三层网关接口，硬件线速转发，园区主流）；② <strong>单臂路由（Router-on-a-Stick）</strong>（在路由器单个物理口划分多个 802.1Q 子接口分别作各 VLAN 网关，适合低成本小型分支）。</li><li><strong>思科 VTP（VLAN 中继协议）三种模式</strong>：<strong>Server</strong>（可增删改 VLAN 并向同域通告同步）、<strong>Client</strong>（不能本地修改，自动同步学习并转发通告）、<strong>Transparent（透明模式）</strong>（仅在本地独立维护 VLAN，透传域内通告但不同步修改自身配置）。</li><li><strong>QinQ（IEEE 802.1ad）</strong>：在用户私网 802.1Q 标签外再封装一层运营商公网 VLAN 标签（双层 802.1Q），既突破 4094 数量限制，又实现多租户二层透传。</li></ul>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-tagging-a-frame\">同一台交换机上不同 VLAN 如何隔开广播</h4><p>可按端口、地址或策略划分逻辑 LAN。以端口划分为例，Access 口把无标签入帧归到该口 PVID，转向另一普通 Access 口时通常去掉标签。交换机间以 Trunk 传多个 VLAN，检查允许列表和双方本征 VLAN 设置。混合口可按配置决定某 VLAN 在出口带标签还是去标签。</p><p>802.1Q 在源 MAC 后插入 4 B 标签。TPID 标识 802.1Q，后面含优先级 PCP、丢弃资格 DEI 和 VLAN ID。对照图分别追踪同交换机内、跨 Trunk 的本征 VLAN、跨 Trunk 的其他 VLAN。跨 VLAN 要经过三层网关。</p><p>Hybrid 的出方向通常由每个 VLAN 的 tagged 或 untagged 配置决定，不可仅凭本征 VLAN 推断。某端口属于多个 VLAN 时，还要核对无标签入帧落到哪个 PVID。</p><div data-lesson-visual=\"net-vlan-tag\"></div><div data-lesson-visual=\"net-vlan\"></div><div data-lesson-visual=\"net-guide-vlan-ingress-egress\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>VLAN 划分方式与 IEEE 802.1Q 标签结构</h4><p>虚拟局域网（VLAN）在二层交换机上把物理网络逻辑切分为多个独立广播域，常见划分方式包括<strong>基于端口（静态，最常用）</strong>、基于 MAC 地址、基于 IP 子网和基于协议/策略。跨交换机传递 VLAN 归属信息遵循 <strong>IEEE 802.1Q</strong> 标准，在源 MAC 与原类型字段之间插入 <strong>4 字节标签</strong>：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">802.1Q 字段</th><th scope=\"col\">位宽</th><th scope=\"col\">取值与作用</th></tr></thead><tbody><tr><td><code>TPID</code>（标签协议标识）</td><td class=\"nowrap\">16 bit</td><td>固定为 <strong><code>0x8100</code></strong>，告诉接收设备其后紧跟 802.1Q 标签而非直接是原以太网类型</td></tr><tr><td><code>PCP / PRI</code>（优先级）</td><td class=\"nowrap\">3 bit</td><td>取值 <code>0–7</code>，定义 8 个二层 QoS 服务优先级（IEEE 802.1p）</td></tr><tr><td><code>DEI / CFI</code></td><td class=\"nowrap\">1 bit</td><td>以太网中通常为 <code>0</code>（标识丢弃优先级/规范格式）</td></tr><tr><td><code>VID</code>（VLAN ID）</td><td class=\"nowrap\">12 bit</td><td>共 4096 个编码，<code>0</code> 和 <code>4095</code> 保留，<strong>有效可用 VLAN 范围为 <code>1–4094</code></strong>（默认 VLAN 1）</td></tr></tbody></table><h4>Access / Trunk / Hybrid 端口收发处理规则</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">端口类型</th><th scope=\"col\">典型连接对象</th><th scope=\"col\">入方向（接收帧）</th><th scope=\"col\">出方向（发送帧）</th></tr></thead><tbody><tr><td><code>Access</code></td><td>PC、打印机等普通终端</td><td>收无标签帧并打上本口 <strong>PVID</strong> 标签；带标签且非 PVID 则丢弃</td><td>仅放行与 PVID 相同的帧，发出前<strong>剥离 802.1Q 标签</strong></td></tr><tr><td><code>Trunk</code></td><td>交换机↔交换机、交换机↔路由器</td><td>无标签帧打上本口 PVID（Native VLAN）；带标签帧若在允许列表内则保留标签接收</td><td>在允许列表内放行：<strong>与 PVID 相同的帧去标发送</strong>，其余 VLAN <strong>保留标签发送</strong></td></tr><tr><td><code>Hybrid</code>（华为特色）</td><td>既可连终端又可连交换机</td><td>与 Trunk 类似，无标签帧打上本口 PVID</td><td>可按 VLAN 灵活分别配置 <code>tagged</code>（带标）或 <code>untagged</code>（去标）发出</td></tr></tbody></table><h4>跨 VLAN 通信、VTP 与 QinQ</h4><ul><li><strong>跨 VLAN 三层路由两种方式</strong>：① <strong>三层交换机 VLANIF / SVI</strong>（在交换机内部直接为各 VLAN 建虚拟三层网关接口，硬件线速转发，园区主流）；② <strong>单臂路由（Router-on-a-Stick）</strong>（在路由器单个物理口划分多个 802.1Q 子接口分别作各 VLAN 网关，适合低成本小型分支）。</li><li><strong>思科 VTP（VLAN 中继协议）三种模式</strong>：<strong>Server</strong>（可增删改 VLAN 并向同域通告同步）、<strong>Client</strong>（不能本地修改，自动同步学习并转发通告）、<strong>Transparent（透明模式）</strong>（仅在本地独立维护 VLAN，透传域内通告但不同步修改自身配置）。</li><li><strong>QinQ（IEEE 802.1ad）</strong>：在用户私网 802.1Q 标签外再封装一层运营商公网 VLAN 标签（双层 802.1Q），既突破 4094 数量限制，又实现多租户二层透传。</li></ul></details>"
     },
     {
       "id": "wan-access",
@@ -162,7 +162,7 @@
       "keyTakeaway": "OLT 连接局端，ONU/ONT 连接用户侧，分光器位于无源光配线网。上行由 OLT 给 ONU 分配发送时间。",
       "example": "当 Ethernet 载荷上限为 1500 B 时，PPPoE 的 6 B 加 PPP 协议字段 2 B 使常见 IP MTU 为 1492 B。",
       "pitfall": "ONU 的 PON 注册、路由器的 PPP 会话、IP 地址分配是不同阶段。小包能通也可能遇到路径 MTU 问题。",
-      "bodyHtml": "<h4>光接入与广域承载技术对比</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">接入或承载</th><th scope=\"col\">识别依据</th><th scope=\"col\">应用与边界</th></tr></thead><tbody><tr><td>EPON / GPON</td><td>局端 OLT、无源分光器、用户侧 ONU/ONT。下行物理共享，上行采用按时隙调度</td><td>光纤接入，核查光功率、ONU 注册与上行分配</td></tr><tr><td>PPPoE</td><td>PADI → PADO → PADR → PADS 发现会话，随后进行 PPP 协商与配置</td><td>检查发现报文在哪一段中断，再核对 LCP、认证与 IPCP</td></tr><tr><td>帧中继</td><td>二层虚电路 DLCI，LMI 管理接口状态，CIR 指约定速率</td><td>传统广域场景，DLCI 常具有本地意义</td></tr><tr><td>传统接入</td><td>ISDN B 通道承载用户数据，D 通道通常用于信令。xDSL 利用电话线，速率受线路与距离影响</td><td>读懂旧网络设计与题目，注意线路制式</td></tr></tbody></table><h4>处理 MTU 与 MSS</h4><p>1500 B 是本例的以太网载荷上限。PPPoE 常见 IPv4 无选项 TCP MSS 为 1492 − 20 − 20 = 1452 B。VPN 或其他封装还会消耗空间。双方支持扩展载荷时，PPPoE 可以协商超过 1492 B 的 MTU。</p><h4>参考资料</h4><ul><li><a href=\"https://www.rfc-editor.org/rfc/rfc2516\" target=\"_blank\" rel=\"noreferrer\">PPPoE 发现与会话，RFC 2516</a></li><li><a href=\"https://www.rfc-editor.org/rfc/rfc4638\" target=\"_blank\" rel=\"noreferrer\">PPPoE 扩展 MTU，RFC 4638</a></li></ul>",
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-access-network-path\">接入网和本地交换的分界</h4><p>家庭接入可经 PON 的分光网络进入运营商 OLT。部分接入在以太网上承载 PPPoE，会增加头部开销并改变可用 MTU。历史上 X.25、帧中继、ATM 提供过广域承载，理解它们在链路或交换中的角色有助于区分以太网接入与运营商骨干。</p><p>若以太 MTU 1500 B 的链路加 8 B PPPoE 及 PPP 协议开销且不增加承载上限，常见 IP MTU 是 1492 B。IPv4/TCP 无选项时可据此估算 MSS 为 1452 B，再按真实配置核对。</p><div data-lesson-visual=\"net-wan-access\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>光接入与广域承载技术对比</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">接入或承载</th><th scope=\"col\">识别依据</th><th scope=\"col\">应用与边界</th></tr></thead><tbody><tr><td>EPON / GPON</td><td>局端 OLT、无源分光器、用户侧 ONU/ONT。下行物理共享，上行采用按时隙调度</td><td>光纤接入，核查光功率、ONU 注册与上行分配</td></tr><tr><td>PPPoE</td><td>PADI → PADO → PADR → PADS 发现会话，随后进行 PPP 协商与配置</td><td>检查发现报文在哪一段中断，再核对 LCP、认证与 IPCP</td></tr><tr><td>帧中继</td><td>二层虚电路 DLCI，LMI 管理接口状态，CIR 指约定速率</td><td>传统广域场景，DLCI 常具有本地意义</td></tr><tr><td>传统接入</td><td>ISDN B 通道承载用户数据，D 通道通常用于信令。xDSL 利用电话线，速率受线路与距离影响</td><td>读懂旧网络设计与题目，注意线路制式</td></tr></tbody></table><h4>处理 MTU 与 MSS</h4><p>1500 B 是本例的以太网载荷上限。PPPoE 常见 IPv4 无选项 TCP MSS 为 1492 − 20 − 20 = 1452 B。VPN 或其他封装还会消耗空间。双方支持扩展载荷时，PPPoE 可以协商超过 1492 B 的 MTU。</p><h4>参考资料</h4><ul><li><a href=\"https://www.rfc-editor.org/rfc/rfc2516\" target=\"_blank\" rel=\"noreferrer\">PPPoE 发现与会话，RFC 2516</a></li><li><a href=\"https://www.rfc-editor.org/rfc/rfc4638\" target=\"_blank\" rel=\"noreferrer\">PPPoE 扩展 MTU，RFC 4638</a></li></ul></details>",
       "supplement": true
     },
     {
@@ -172,7 +172,7 @@
       "keyTakeaway": "SSID 表示服务名称，BSSID 标识具体基本服务集。多 AP 共享 SSID 时，客户端仍需要评估信号并选择合适的 AP。",
       "example": "手机连上办公 SSID 却只获得链路本地地址，可先核对用户 VLAN 与 DHCP 中继，避免仅凭信号格数判断。",
       "pitfall": "AP 同名并不保证无感漫游。信道规划、认证能力、漫游特性和网络边界都影响切换。",
-      "bodyHtml": "<h4>从射频覆盖走到接入服务</h4><p>相邻 AP 的覆盖要满足漫游和容量要求。2.4 GHz 优先使用 20 MHz 带宽并按当地规则规划低重叠信道。5 GHz 和 6 GHz 的可用信道、功率及 DFS 条件以部署区域与设备为准。验收时记录 RSSI、信噪比、重传率、信道利用率和忙时并发。</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">对象</th><th scope=\"col\">角色</th><th scope=\"col\">排查入口</th></tr></thead><tbody><tr><td>AP 与 AC</td><td>独立 AP 可本机管理；受控 AP 由 AC 管理。采用 CAPWAP 时区分控制和数据通道，业务可本地或集中转发</td><td>AP 能否发现并注册到控制器</td></tr><tr><td>WPA2/WPA3-Personal</td><td>面向预共享凭据场景。WPA2 常用 AES-CCMP，WPA3-Personal 使用 SAE 进行认证</td><td>同一 SSID 的认证方式、密码与客户端支持</td></tr><tr><td>802.1X / Enterprise</td><td>终端运行 Supplicant，接入设备充当 Authenticator，认证服务器常为 RADIUS</td><td>身份认证、服务器证书、RADIUS 响应和业务 VLAN</td></tr></tbody></table><h4>按现象定位</h4><p>看不到 SSID 时查 AP、广播、信道和终端支持。能关联但身份认证不通过时看安全配置及认证日志。已通过认证但无业务地址时，查 VLAN、DHCP 池、Trunk 与中继。跨 AP 掉线时同时核对漫游时间与 IP 子网边界。</p><h4>标准、频段与实际吞吐</h4><p>有线回程与无线空口分开估。802.11b 常见最高 PHY 速率 11 Mb/s，802.11a/g 为 54 Mb/s，其中 802.11g 工作于 2.4 GHz。802.11n 可使用 2.4 或 5 GHz 并引入多空间流。802.11ac 主要在 5 GHz，802.11ax 引入 OFDMA，部署在不同频段时需核对当地规则和客户端。PHY 速率还要扣除共享信道、重传、确认和协议开销。基础设施模式通过 AP 接入，传统 Ad Hoc 模式允许设备直接组网。</p><h4>参考资料</h4><ul><li><a href=\"https://www.rfc-editor.org/rfc/rfc5415\" target=\"_blank\" rel=\"noreferrer\">CAPWAP 控制与数据通道，RFC 5415</a></li></ul>",
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-service-sets\">从发现一个无线网络到切换接入点</h4><p>一个 AP 和与其关联的一组站点可组成基础设施 BSS；其标识通常称 BSSID，网络名是 SSID。多个 BSS 通过分布系统组成 ESS。终端先被动听 Beacon 或主动探测，再认证、关联、取得网络参数。移动时可重关联另一 AP，是否保持 IP 要看网络规划。</p><p>自组织网络可由站点直接组成。早期标准有 DSSS、FHSS 和红外，后续有 OFDM 以及多用户扩展，具体代际与频段和调制标准一起查。排查实际连接时，区分射频信号、认证、关联、地址分配和应用访问。</p><div data-lesson-visual=\"net-wlan-design\"></div><div data-lesson-visual=\"net-guide-wlan-roam\"></div><div data-lesson-visual=\"net-guide-wifi-ad-hoc\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>从射频覆盖走到接入服务</h4><p>相邻 AP 的覆盖要满足漫游和容量要求。2.4 GHz 优先使用 20 MHz 带宽并按当地规则规划低重叠信道。5 GHz 和 6 GHz 的可用信道、功率及 DFS 条件以部署区域与设备为准。验收时记录 RSSI、信噪比、重传率、信道利用率和忙时并发。</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">对象</th><th scope=\"col\">角色</th><th scope=\"col\">排查入口</th></tr></thead><tbody><tr><td>AP 与 AC</td><td>独立 AP 可本机管理；受控 AP 由 AC 管理。采用 CAPWAP 时区分控制和数据通道，业务可本地或集中转发</td><td>AP 能否发现并注册到控制器</td></tr><tr><td>WPA2/WPA3-Personal</td><td>面向预共享凭据场景。WPA2 常用 AES-CCMP，WPA3-Personal 使用 SAE 进行认证</td><td>同一 SSID 的认证方式、密码与客户端支持</td></tr><tr><td>802.1X / Enterprise</td><td>终端运行 Supplicant，接入设备充当 Authenticator，认证服务器常为 RADIUS</td><td>身份认证、服务器证书、RADIUS 响应和业务 VLAN</td></tr></tbody></table><h4>按现象定位</h4><p>看不到 SSID 时查 AP、广播、信道和终端支持。能关联但身份认证不通过时看安全配置及认证日志。已通过认证但无业务地址时，查 VLAN、DHCP 池、Trunk 与中继。跨 AP 掉线时同时核对漫游时间与 IP 子网边界。</p><h4>标准、频段与实际吞吐</h4><p>有线回程与无线空口分开估。802.11b 常见最高 PHY 速率 11 Mb/s，802.11a/g 为 54 Mb/s，其中 802.11g 工作于 2.4 GHz。802.11n 可使用 2.4 或 5 GHz 并引入多空间流。802.11ac 主要在 5 GHz，802.11ax 引入 OFDMA，部署在不同频段时需核对当地规则和客户端。PHY 速率还要扣除共享信道、重传、确认和协议开销。基础设施模式通过 AP 接入，传统 Ad Hoc 模式允许设备直接组网。</p><h4>参考资料</h4><ul><li><a href=\"https://www.rfc-editor.org/rfc/rfc5415\" target=\"_blank\" rel=\"noreferrer\">CAPWAP 控制与数据通道，RFC 5415</a></li></ul></details>",
       "supplement": true
     }
   ],
@@ -197,6 +197,11 @@
             {
               "label": "高频标准：802.3 以太网 / 802.11 Wi-Fi / 802.1Q VLAN / 802.1D·w·s / 802.1X",
               "target": "link-basics"
+            },
+            {
+              "label": "一跳、数据链路和帧分别是什么",
+              "target": "link-basics",
+              "lessonAnchor": "net-topic-a-single-link"
             }
           ]
         },
@@ -216,6 +221,16 @@
             {
               "label": "HDLC 面向比特协议（I 帧 / S 帧 / U 帧）",
               "target": "frames"
+            },
+            {
+              "label": "接收方怎样找到一帧的两端",
+              "target": "frames",
+              "lessonAnchor": "net-topic-frame-delimiters"
+            },
+            {
+              "label": "读以太网帧和线上发送长度",
+              "target": "frames",
+              "lessonAnchor": "net-topic-ethernet-wire-layout"
             }
           ]
         },
@@ -239,6 +254,16 @@
             {
               "label": "偶校验综合征按 4、2、1 排列，单错时给出出错位置",
               "target": "crc"
+            },
+            {
+              "label": "收到的比特与发送的比特可能不同",
+              "target": "crc",
+              "lessonAnchor": "net-topic-detect-bit-errors"
+            },
+            {
+              "label": "从几组失败的校验定位海明码错位",
+              "target": "crc",
+              "lessonAnchor": "net-topic-hamming-single-bit"
             }
           ]
         },
@@ -258,6 +283,11 @@
             {
               "label": "利用率 E = 1/(2a+1)，含误码率 P 时 E = (1−P)/(2a+1)",
               "target": "stop-and-wait"
+            },
+            {
+              "label": "停发一会儿，等上一帧的回答",
+              "target": "stop-and-wait",
+              "lessonAnchor": "net-topic-sw-arq"
             }
           ]
         },
@@ -277,6 +307,11 @@
             {
               "label": "无误码利用率 min(1, W/(2a+1))，含误码满载 (1−P)/(1+2aP)",
               "target": "go-back-n"
+            },
+            {
+              "label": "让多帧在路上，丢一帧就从缺口回退",
+              "target": "go-back-n",
+              "lessonAnchor": "net-topic-gbn-window"
             }
           ]
         },
@@ -304,6 +339,11 @@
             {
               "label": "利用率先算首个 ACK 的往返时间，再用窗口限制",
               "target": "selective-repeat"
+            },
+            {
+              "label": "只重传出问题的帧，同时避免编号回绕误判",
+              "target": "selective-repeat",
+              "lessonAnchor": "net-topic-sr-window"
             }
           ]
         }
@@ -329,6 +369,11 @@
             {
               "label": "广域网对照：PPPoE、HDLC、帧中继（DLCI）、ISDN（2B+D / 30B+D）",
               "target": "ppp"
+            },
+            {
+              "label": "两端怎样建立、使用和释放 PPP 链路",
+              "target": "ppp",
+              "lessonAnchor": "net-topic-ppp-from-start-to-finish"
             }
           ]
         },
@@ -352,6 +397,21 @@
             {
               "label": "纯 ALOHA 的易冲突区间 2T，时隙 ALOHA 为 T",
               "target": "multiplex"
+            },
+            {
+              "label": "同一条链路怎样承载多路数据",
+              "target": "multiplex",
+              "lessonAnchor": "net-topic-channel-sharing"
+            },
+            {
+              "label": "码分复用为什么能在同一时刻区分用户",
+              "target": "multiplex",
+              "lessonAnchor": "net-topic-code-division"
+            },
+            {
+              "label": "谁能开口，何时需要竞争",
+              "target": "multiplex",
+              "lessonAnchor": "net-topic-sharing-in-time"
             }
           ]
         },
@@ -371,6 +431,11 @@
             {
               "label": "最短帧长 L_min = 2R·d/v（10M 以太网 2τ = 51.2 μs → 64 B）",
               "target": "csma-cd"
+            },
+            {
+              "label": "共享以太网先听再发，发出后还要听",
+              "target": "csma-cd",
+              "lessonAnchor": "net-topic-listen-and-detect"
             }
           ]
         },
@@ -394,6 +459,16 @@
             {
               "label": "RTS/CTS、NAV 虚拟侦听与链路层 ACK",
               "target": "csma-ca"
+            },
+            {
+              "label": "无线为什么要靠等待、预约和确认",
+              "target": "csma-ca",
+              "lessonAnchor": "net-topic-wireless-access-time"
+            },
+            {
+              "label": "四个地址字段分别描述当前一跳和最终两端",
+              "target": "csma-ca",
+              "lessonAnchor": "net-topic-wireless-addresses"
             }
           ]
         }
@@ -419,6 +494,11 @@
             {
               "label": "IPv4 组播 MAC：固定 01-00-5E + 组播 IP 低 23 位（32 对 1 映射）",
               "target": "mac-address"
+            },
+            {
+              "label": "认识网卡地址和帧的接收条件",
+              "target": "mac-address",
+              "lessonAnchor": "net-topic-reading-mac"
             }
           ]
         },
@@ -438,6 +518,11 @@
             {
               "label": "二层交换机透明转发：不改 MAC、不改 IP、不减 TTL",
               "target": "ip-mac-boundary"
+            },
+            {
+              "label": "路由器把原来的 IP 数据报放进新帧",
+              "target": "ip-mac-boundary",
+              "lessonAnchor": "net-topic-local-and-remote"
             }
           ]
         },
@@ -457,6 +542,11 @@
             {
               "label": "免费 ARP（冲突检测/刷新缓存）、代理 ARP 与 DAI 防欺骗",
               "target": "mac-arp"
+            },
+            {
+              "label": "知道 IP 后，发给哪个 MAC",
+              "target": "mac-arp",
+              "lessonAnchor": "net-topic-find-neighbor"
             }
           ]
         },
@@ -476,6 +566,16 @@
             {
               "label": "扩展方式：级联 vs 堆叠 vs LACP 链路聚合（Eth-Trunk / EtherChannel）",
               "target": "ethernet-devices"
+            },
+            {
+              "label": "把网络扩大时，集线器与网桥做的事不同",
+              "target": "ethernet-devices",
+              "lessonAnchor": "net-topic-hubs-and-bridges"
+            },
+            {
+              "label": "速率越高，旧共享以太网如何处理时序",
+              "target": "ethernet-devices",
+              "lessonAnchor": "net-topic-ethernet-generations"
             }
           ]
         },
@@ -495,6 +595,11 @@
             {
               "label": "端口安全（MAC 数量限制/静态绑定）防御 MAC 泛洪攻击",
               "target": "switch-learning"
+            },
+            {
+              "label": "看交换表怎样从空变成可用",
+              "target": "switch-learning",
+              "lessonAnchor": "net-topic-switching-walkthrough"
             }
           ]
         },
@@ -514,6 +619,11 @@
             {
               "label": "RSTP（802.1w 3 状态秒级收敛/边缘端口）与 MSTP（802.1s 多实例负载）",
               "target": "stp"
+            },
+            {
+              "label": "保留冗余连线，同时让当前二层路径无环",
+              "target": "stp",
+              "lessonAnchor": "net-topic-tree-without-loops"
             }
           ]
         },
@@ -533,6 +643,11 @@
             {
               "label": "跨 VLAN 三层路由（SVI/单臂路由）、VTP 三模式与 QinQ",
               "target": "vlan"
+            },
+            {
+              "label": "同一台交换机上不同 VLAN 如何隔开广播",
+              "target": "vlan",
+              "lessonAnchor": "net-topic-tagging-a-frame"
             }
           ]
         }
@@ -558,6 +673,11 @@
             {
               "label": "传统广域链路识读：帧中继用本地 DLCI、LMI 与 CIR 描述虚电路｜ISDN 区分 B 用户通道与 D 信令通道",
               "target": "wan-access"
+            },
+            {
+              "label": "接入网和本地交换的分界",
+              "target": "wan-access",
+              "lessonAnchor": "net-topic-access-network-path"
             }
           ]
         },
@@ -577,6 +697,11 @@
             {
               "label": "按接入阶段排障：搜不到查射频/信道 → 关联失败查认证日志 → 无地址查业务 VLAN/DHCP → 漫游掉线查切换时延与子网边界",
               "target": "wlan-design"
+            },
+            {
+              "label": "从发现一个无线网络到切换接入点",
+              "target": "wlan-design",
+              "lessonAnchor": "net-topic-service-sets"
             }
           ]
         }
@@ -2409,6 +2534,1570 @@
         ]
       },
       "sectionId": "selective-repeat"
+    },
+    {
+      "type": "net-guide-framing-choices",
+      "title": "四种找帧边界的方法",
+      "caption": "帧的边界由双方共同约定，从每行高亮处开始读。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "计数",
+            "fields": [
+              {
+                "label": "长度 5",
+                "weight": 2.0,
+                "emphasis": true
+              },
+              {
+                "label": "后续 5 字节",
+                "weight": 6.0,
+                "emphasis": false
+              }
+            ]
+          },
+          {
+            "name": "字符定界",
+            "fields": [
+              {
+                "label": "起始标志",
+                "weight": 2.0,
+                "emphasis": true
+              },
+              {
+                "label": "转义后数据",
+                "weight": 4.0,
+                "emphasis": false
+              },
+              {
+                "label": "结束标志",
+                "weight": 2.0,
+                "emphasis": true
+              }
+            ]
+          },
+          {
+            "name": "比特定界",
+            "fields": [
+              {
+                "label": "01111110",
+                "weight": 2.0,
+                "emphasis": true
+              },
+              {
+                "label": "填充后位流",
+                "weight": 4.0,
+                "emphasis": false
+              },
+              {
+                "label": "01111110",
+                "weight": 2.0,
+                "emphasis": true
+              }
+            ]
+          },
+          {
+            "name": "保留编码",
+            "fields": [
+              {
+                "label": "保留起始符号",
+                "weight": 2.0,
+                "emphasis": true
+              },
+              {
+                "label": "正常线路编码",
+                "weight": 4.0,
+                "emphasis": false
+              },
+              {
+                "label": "保留结束符号",
+                "weight": 2.0,
+                "emphasis": true
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "frames"
+    },
+    {
+      "type": "net-guide-ethernet-fields",
+      "title": "帧与线上附加开销",
+      "caption": "每行按字段顺序排列，长载荷段在图上用压缩长度显示。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "MAC 帧",
+            "fields": [
+              {
+                "label": "目的 MAC",
+                "weight": 2.0,
+                "emphasis": false,
+                "note": "6 B"
+              },
+              {
+                "label": "源 MAC",
+                "weight": 2.0,
+                "emphasis": false,
+                "note": "6 B"
+              },
+              {
+                "label": "类型",
+                "weight": 1.0,
+                "emphasis": false,
+                "note": "2 B"
+              },
+              {
+                "label": "数据与填充",
+                "weight": 3.0,
+                "emphasis": true,
+                "note": "46–1500 B"
+              },
+              {
+                "label": "FCS",
+                "weight": 1.0,
+                "emphasis": false,
+                "note": "4 B"
+              }
+            ]
+          },
+          {
+            "name": "链路占用",
+            "fields": [
+              {
+                "label": "前导码与 SFD",
+                "weight": 2.0,
+                "emphasis": false,
+                "note": "8 B"
+              },
+              {
+                "label": "MAC 帧",
+                "weight": 4.0,
+                "emphasis": true,
+                "note": "64–1518 B"
+              },
+              {
+                "label": "帧间间隔",
+                "weight": 2.0,
+                "emphasis": false,
+                "note": "96 位时间"
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "frames"
+    },
+    {
+      "type": "net-guide-parity",
+      "title": "奇偶位能发现一位翻转，可能漏过两位翻转",
+      "caption": "这不是定位哪位错的方法。读图时先统计 1 的个数。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "发送",
+            "fields": [
+              {
+                "label": "1100",
+                "weight": 3.0,
+                "emphasis": false,
+                "note": "数据"
+              },
+              {
+                "label": "0",
+                "weight": 1.0,
+                "emphasis": true,
+                "note": "偶校验位"
+              }
+            ]
+          },
+          {
+            "name": "一位翻转",
+            "fields": [
+              {
+                "label": "1000",
+                "weight": 3.0,
+                "emphasis": true
+              },
+              {
+                "label": "0",
+                "weight": 1.0,
+                "emphasis": false
+              },
+              {
+                "label": "奇数判错",
+                "weight": 2.0,
+                "emphasis": false
+              }
+            ]
+          },
+          {
+            "name": "两位翻转",
+            "fields": [
+              {
+                "label": "0000",
+                "weight": 3.0,
+                "emphasis": true
+              },
+              {
+                "label": "0",
+                "weight": 1.0,
+                "emphasis": false
+              },
+              {
+                "label": "仍为偶数",
+                "weight": 2.0,
+                "emphasis": false
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "crc"
+    },
+    {
+      "type": "net-guide-stopwait-cases",
+      "title": "停等的正常、丢失和重复",
+      "caption": "同一轮的序号保持不变，接收方只交付一次。",
+      "wide": true,
+      "diagram": {
+        "kind": "sequence",
+        "lanes": [
+          "发送方",
+          "接收方"
+        ],
+        "events": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "帧 0 到达，首次交付"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "ACK 0 在路上丢失",
+            "lost": true
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "超时后再发帧 0"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "识别重复，重新发 ACK 0"
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "收到确认后发帧 1"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "label": "初次发送",
+          "detail": "收到帧 0 就交付并回 ACK。",
+          "parts": [
+            "1"
+          ]
+        },
+        {
+          "label": "确认丢失",
+          "detail": "发送方一直等到超时。",
+          "parts": [
+            "2"
+          ]
+        },
+        {
+          "label": "确认重复帧",
+          "detail": "接收方认出序号 0，只回复确认。",
+          "parts": [
+            "3",
+            "4"
+          ]
+        },
+        {
+          "label": "开启下一轮",
+          "detail": "确认收到后序号切换为 1。",
+          "parts": [
+            "5"
+          ]
+        }
+      ],
+      "sectionId": "stop-and-wait"
+    },
+    {
+      "type": "net-guide-stopwait-corrupt",
+      "title": "数据本身损坏和超时补发",
+      "caption": "损坏的数据帧没有通过 FCS，接收方不会当作正常交付。",
+      "wide": true,
+      "diagram": {
+        "kind": "sequence",
+        "lanes": [
+          "发送方",
+          "接收方"
+        ],
+        "events": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "发帧 0，途中损坏",
+            "lost": true
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "超时重发同一帧 0"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "正确收到后返回 ACK 0"
+          }
+        ]
+      },
+      "sectionId": "stop-and-wait"
+    },
+    {
+      "type": "net-guide-ppp-escape",
+      "title": "载荷值 0x7E 如何安全经过异步 PPP",
+      "caption": "两端帧标志仍是 0x7E。图中只改变载荷中的保留字节。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "原载荷",
+            "fields": [
+              {
+                "label": "普通字节",
+                "weight": 1.0,
+                "emphasis": false
+              },
+              {
+                "label": "7E",
+                "weight": 1.0,
+                "emphasis": true
+              },
+              {
+                "label": "普通字节",
+                "weight": 1.0,
+                "emphasis": false
+              }
+            ]
+          },
+          {
+            "name": "发送载荷",
+            "fields": [
+              {
+                "label": "普通字节",
+                "weight": 1.0,
+                "emphasis": false
+              },
+              {
+                "label": "7D",
+                "weight": 1.0,
+                "emphasis": true,
+                "note": "先转义"
+              },
+              {
+                "label": "5E",
+                "weight": 1.0,
+                "emphasis": true,
+                "note": "7E 异或 20"
+              },
+              {
+                "label": "普通字节",
+                "weight": 1.0,
+                "emphasis": false
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "ppp"
+    },
+    {
+      "type": "net-guide-multiplex-resources",
+      "title": "同一介质的频段、时隙和波长",
+      "caption": "每一行是同一个介质上不同的划分方法。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "频分",
+            "fields": [
+              {
+                "label": "A 的频段",
+                "weight": 2.0,
+                "emphasis": true
+              },
+              {
+                "label": "保护带",
+                "weight": 1.0,
+                "emphasis": false
+              },
+              {
+                "label": "B 的频段",
+                "weight": 2.0,
+                "emphasis": true
+              }
+            ]
+          },
+          {
+            "name": "时分",
+            "fields": [
+              {
+                "label": "A",
+                "weight": 1.0,
+                "emphasis": true
+              },
+              {
+                "label": "B",
+                "weight": 1.0,
+                "emphasis": false
+              },
+              {
+                "label": "A",
+                "weight": 1.0,
+                "emphasis": true
+              },
+              {
+                "label": "B",
+                "weight": 1.0,
+                "emphasis": false
+              }
+            ]
+          },
+          {
+            "name": "波分",
+            "fields": [
+              {
+                "label": "光波 λ₁",
+                "weight": 2.0,
+                "emphasis": true
+              },
+              {
+                "label": "光波 λ₂",
+                "weight": 2.0,
+                "emphasis": true
+              },
+              {
+                "label": "光波 λ₃",
+                "weight": 2.0,
+                "emphasis": true
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "multiplex"
+    },
+    {
+      "type": "net-guide-cdma-inner-product",
+      "title": "两站码片叠加后用内积拆开",
+      "caption": "先按列相加，再用各自的码片算相关结果。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "A 发 +1",
+            "fields": [
+              {
+                "label": "+1",
+                "weight": 1.0,
+                "emphasis": false
+              },
+              {
+                "label": "+1",
+                "weight": 1.0,
+                "emphasis": false
+              },
+              {
+                "label": "−1",
+                "weight": 1.0,
+                "emphasis": false
+              },
+              {
+                "label": "−1",
+                "weight": 1.0,
+                "emphasis": false
+              }
+            ]
+          },
+          {
+            "name": "B 发 −1",
+            "fields": [
+              {
+                "label": "−1",
+                "weight": 1.0,
+                "emphasis": false
+              },
+              {
+                "label": "+1",
+                "weight": 1.0,
+                "emphasis": false
+              },
+              {
+                "label": "−1",
+                "weight": 1.0,
+                "emphasis": false
+              },
+              {
+                "label": "+1",
+                "weight": 1.0,
+                "emphasis": false
+              }
+            ]
+          },
+          {
+            "name": "叠加",
+            "fields": [
+              {
+                "label": "0",
+                "weight": 1.0,
+                "emphasis": true
+              },
+              {
+                "label": "2",
+                "weight": 1.0,
+                "emphasis": true
+              },
+              {
+                "label": "−2",
+                "weight": 1.0,
+                "emphasis": true
+              },
+              {
+                "label": "0",
+                "weight": 1.0,
+                "emphasis": true
+              }
+            ]
+          },
+          {
+            "name": "归一化结果",
+            "fields": [
+              {
+                "label": "A 得 +1",
+                "weight": 2.0,
+                "emphasis": false
+              },
+              {
+                "label": "B 得 −1",
+                "weight": 2.0,
+                "emphasis": false
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "multiplex"
+    },
+    {
+      "type": "net-guide-mac-methods",
+      "title": "三类共享介质的访问规则",
+      "caption": "从“能否立即发送”读出三类办法的区别。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "划分信道",
+            "fields": [
+              {
+                "label": "频分",
+                "weight": 1.0,
+                "emphasis": false
+              },
+              {
+                "label": "时分",
+                "weight": 1.0,
+                "emphasis": false
+              },
+              {
+                "label": "波分",
+                "weight": 1.0,
+                "emphasis": false
+              },
+              {
+                "label": "码分",
+                "weight": 1.0,
+                "emphasis": false
+              }
+            ]
+          },
+          {
+            "name": "随机竞争",
+            "fields": [
+              {
+                "label": "ALOHA",
+                "weight": 1.0,
+                "emphasis": false
+              },
+              {
+                "label": "CSMA",
+                "weight": 1.0,
+                "emphasis": false
+              },
+              {
+                "label": "以太网检测",
+                "weight": 1.0,
+                "emphasis": false
+              },
+              {
+                "label": "无线避免",
+                "weight": 1.0,
+                "emphasis": false
+              }
+            ]
+          },
+          {
+            "name": "轮流进入",
+            "fields": [
+              {
+                "label": "控制器轮询",
+                "weight": 2.0,
+                "emphasis": false
+              },
+              {
+                "label": "传递令牌",
+                "weight": 2.0,
+                "emphasis": false
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "multiplex"
+    },
+    {
+      "type": "net-guide-cd-backoff",
+      "title": "从监听到重试的四个判断",
+      "caption": "忙时遵守监听策略。发送中若检测到碰撞，就走退避重试路径。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "0",
+            "x": 86.0,
+            "y": 76,
+            "title": "监听介质",
+            "note": "检查忙或闲"
+          },
+          {
+            "id": "1",
+            "x": 268.66666666666663,
+            "y": 76,
+            "title": "开始发送",
+            "note": "同时继续监听"
+          },
+          {
+            "id": "2",
+            "x": 451.3333333333333,
+            "y": 76,
+            "title": "检测到碰撞",
+            "note": "发 jam 后停止"
+          },
+          {
+            "id": "3",
+            "x": 634.0,
+            "y": 76,
+            "title": "随机退避",
+            "note": "等到时隙再重试"
+          }
+        ],
+        "links": [
+          {
+            "from": "0",
+            "to": "1",
+            "label": "",
+            "directed": true
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "label": "",
+            "directed": true
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "label": "",
+            "directed": true
+          }
+        ]
+      },
+      "sectionId": "csma-cd"
+    },
+    {
+      "type": "net-guide-collision-time-window",
+      "title": "从开始发到最晚感知碰撞需要多久",
+      "caption": "B 在 A 的信号到达前一刻起发。A 需在碰撞信号返回时仍处于发送状态。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "A 的时间",
+            "fields": [
+              {
+                "label": "0 到 τ",
+                "weight": 3.0,
+                "emphasis": true,
+                "note": "信号去往 B"
+              },
+              {
+                "label": "τ 到 2τ",
+                "weight": 3.0,
+                "emphasis": true,
+                "note": "冲突信号返回"
+              },
+              {
+                "label": "可结束发送",
+                "weight": 2.0,
+                "emphasis": false
+              }
+            ]
+          },
+          {
+            "name": "检查",
+            "fields": [
+              {
+                "label": "单向传播 τ",
+                "weight": 3.0,
+                "emphasis": false
+              },
+              {
+                "label": "最坏争用期 2τ",
+                "weight": 3.0,
+                "emphasis": true
+              },
+              {
+                "label": "帧长至少速率×2τ",
+                "weight": 3.0,
+                "emphasis": false
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "csma-cd"
+    },
+    {
+      "type": "net-guide-cd-ideal-utilization",
+      "title": "共享总线的发送时间与清空时间",
+      "caption": "这一行是无碰撞且忽略帧间间隔的时间上界模型。50 与 5 都是微秒。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "一轮占用",
+            "fields": [
+              {
+                "label": "写入总线 50 μs",
+                "weight": 10.0,
+                "emphasis": true
+              },
+              {
+                "label": "5 μs",
+                "weight": 1.0,
+                "emphasis": false
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "csma-cd"
+    },
+    {
+      "type": "net-guide-wifi-data-ack",
+      "title": "无预约与有预约的交换序列",
+      "caption": "RTS/CTS 增加开销，可减少较长数据帧在隐藏站场景的碰撞损失。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "基础交换",
+            "fields": [
+              {
+                "label": "竞争等待",
+                "weight": 2.0,
+                "emphasis": false
+              },
+              {
+                "label": "DATA",
+                "weight": 3.0,
+                "emphasis": true
+              },
+              {
+                "label": "SIFS",
+                "weight": 1.0,
+                "emphasis": false
+              },
+              {
+                "label": "ACK",
+                "weight": 1.0,
+                "emphasis": false
+              }
+            ]
+          },
+          {
+            "name": "先预约",
+            "fields": [
+              {
+                "label": "竞争等待",
+                "weight": 2.0,
+                "emphasis": false
+              },
+              {
+                "label": "RTS",
+                "weight": 1.0,
+                "emphasis": false
+              },
+              {
+                "label": "CTS",
+                "weight": 1.0,
+                "emphasis": false
+              },
+              {
+                "label": "DATA",
+                "weight": 2.0,
+                "emphasis": true
+              },
+              {
+                "label": "ACK",
+                "weight": 1.0,
+                "emphasis": false
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "csma-ca"
+    },
+    {
+      "type": "net-guide-wifi-ifs",
+      "title": "三档帧间隔与冻结的退避计数",
+      "caption": "上半是间隔的相对大小。下面的计数遇到忙信道暂停，继续时使用剩余值。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "帧间隔",
+            "fields": [
+              {
+                "label": "SIFS",
+                "weight": 1.0,
+                "emphasis": true,
+                "note": "立即应答"
+              },
+              {
+                "label": "PIFS",
+                "weight": 2.0,
+                "emphasis": false,
+                "note": "点协调"
+              },
+              {
+                "label": "DIFS",
+                "weight": 3.0,
+                "emphasis": false,
+                "note": "普通竞争"
+              }
+            ]
+          },
+          {
+            "name": "退避示例",
+            "fields": [
+              {
+                "label": "等待 DIFS",
+                "weight": 3.0,
+                "emphasis": false
+              },
+              {
+                "label": "计数 5→3",
+                "weight": 3.0,
+                "emphasis": true
+              },
+              {
+                "label": "忙时冻结在 3",
+                "weight": 4.0,
+                "emphasis": false
+              },
+              {
+                "label": "再计 3→0",
+                "weight": 3.0,
+                "emphasis": false
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "csma-ca"
+    },
+    {
+      "type": "net-guide-wlan-four-addresses",
+      "title": "从无线终端通过 AP 到分布系统",
+      "caption": "图中上行单跳的接收者是 AP，地址 3 仍指向分布系统里的目的设备。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "0",
+            "x": 86.0,
+            "y": 76,
+            "title": "无线终端",
+            "note": "TA 与原始 SA"
+          },
+          {
+            "id": "1",
+            "x": 360.0,
+            "y": 76,
+            "title": "接入点 AP",
+            "note": "RA 与 BSSID"
+          },
+          {
+            "id": "2",
+            "x": 634.0,
+            "y": 76,
+            "title": "分布系统",
+            "note": "最终 DA"
+          }
+        ],
+        "links": [
+          {
+            "from": "0",
+            "to": "1",
+            "label": "",
+            "directed": true
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "label": "",
+            "directed": true
+          }
+        ]
+      },
+      "sectionId": "csma-ca"
+    },
+    {
+      "type": "net-guide-wlan-frame-fields",
+      "title": "802.11 数据帧的标志、地址和校验",
+      "caption": "地址 4 与 QoS 字段受具体类型与 DS 标志约束，不是所有数据帧都会有。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "控制字段",
+            "fields": [
+              {
+                "label": "帧控制",
+                "weight": 2.0,
+                "emphasis": false,
+                "note": "含 DS 位"
+              },
+              {
+                "label": "Duration",
+                "weight": 2.0,
+                "emphasis": false,
+                "note": "预约时间"
+              },
+              {
+                "label": "序列控制",
+                "weight": 2.0,
+                "emphasis": false,
+                "note": "编号与分片"
+              }
+            ]
+          },
+          {
+            "name": "地址字段",
+            "fields": [
+              {
+                "label": "地址 1",
+                "weight": 1.0,
+                "emphasis": true,
+                "note": "接收 RA"
+              },
+              {
+                "label": "地址 2",
+                "weight": 1.0,
+                "emphasis": true,
+                "note": "发送 TA"
+              },
+              {
+                "label": "地址 3",
+                "weight": 1.0,
+                "emphasis": false,
+                "note": "随方向决定"
+              },
+              {
+                "label": "地址 4",
+                "weight": 1.0,
+                "emphasis": false,
+                "note": "按需出现"
+              }
+            ]
+          },
+          {
+            "name": "后续",
+            "fields": [
+              {
+                "label": "按需 QoS 等",
+                "weight": 2.0,
+                "emphasis": false
+              },
+              {
+                "label": "帧主体",
+                "weight": 5.0,
+                "emphasis": true
+              },
+              {
+                "label": "FCS",
+                "weight": 1.0,
+                "emphasis": false
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "csma-ca"
+    },
+    {
+      "type": "net-guide-mac-receive",
+      "title": "三个常见目的 MAC 的接收范围",
+      "caption": "同一个网卡在不同情况下识别单播、广播与已订阅的多播。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "单播",
+            "fields": [
+              {
+                "label": "本接口 MAC",
+                "weight": 3.0,
+                "emphasis": true
+              },
+              {
+                "label": "本接口接收",
+                "weight": 3.0,
+                "emphasis": false
+              }
+            ]
+          },
+          {
+            "name": "广播",
+            "fields": [
+              {
+                "label": "FF:FF:FF:FF:FF:FF",
+                "weight": 4.0,
+                "emphasis": true
+              },
+              {
+                "label": "广播域内接收",
+                "weight": 3.0,
+                "emphasis": false
+              }
+            ]
+          },
+          {
+            "name": "组播",
+            "fields": [
+              {
+                "label": "一个组地址",
+                "weight": 3.0,
+                "emphasis": true
+              },
+              {
+                "label": "订阅成员接收",
+                "weight": 3.0,
+                "emphasis": false
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "mac-address"
+    },
+    {
+      "type": "net-guide-mixed-ethernet",
+      "title": "集线器下的共享段与独立交换端口",
+      "caption": "H1 与 H2 共享介质。H3 与 H4 各有自己的交换端口，仍可在同一 VLAN。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "h12",
+            "x": 85,
+            "y": 76,
+            "title": "H1、H2",
+            "note": "共享半双工"
+          },
+          {
+            "id": "h",
+            "x": 262,
+            "y": 76,
+            "title": "集线器",
+            "note": "信号重复"
+          },
+          {
+            "id": "s",
+            "x": 445,
+            "y": 76,
+            "title": "二层交换机",
+            "note": "学习源 MAC"
+          },
+          {
+            "id": "h3",
+            "x": 627,
+            "y": 45,
+            "title": "H3",
+            "note": "独立端口"
+          },
+          {
+            "id": "h4",
+            "x": 627,
+            "y": 137,
+            "title": "H4",
+            "note": "独立端口"
+          }
+        ],
+        "links": [
+          {
+            "from": "h12",
+            "to": "h",
+            "label": "",
+            "directed": true
+          },
+          {
+            "from": "h",
+            "to": "s",
+            "label": "",
+            "directed": true
+          },
+          {
+            "from": "s",
+            "to": "h3",
+            "label": "",
+            "directed": true
+          },
+          {
+            "from": "s",
+            "to": "h4",
+            "label": "",
+            "directed": true
+          }
+        ]
+      },
+      "sectionId": "ethernet-devices"
+    },
+    {
+      "type": "net-guide-lan-topologies",
+      "title": "同为局域网的共享总线和交换星形",
+      "caption": "上排站点接同一条总线。下排每站的链路分别接到交换设备。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "bus",
+            "x": 355,
+            "y": 99,
+            "title": "共享总线",
+            "note": "站点接同一介质"
+          },
+          {
+            "id": "a",
+            "x": 108,
+            "y": 42,
+            "title": "站点 A",
+            "note": ""
+          },
+          {
+            "id": "b",
+            "x": 605,
+            "y": 42,
+            "title": "站点 B",
+            "note": ""
+          },
+          {
+            "id": "sw",
+            "x": 355,
+            "y": 252,
+            "title": "二层交换机",
+            "note": "三个独立端口"
+          },
+          {
+            "id": "c",
+            "x": 108,
+            "y": 199,
+            "title": "接入站 C",
+            "note": ""
+          },
+          {
+            "id": "d",
+            "x": 605,
+            "y": 199,
+            "title": "接入站 D",
+            "note": ""
+          },
+          {
+            "id": "e",
+            "x": 355,
+            "y": 163,
+            "title": "接入站 E",
+            "note": ""
+          }
+        ],
+        "links": [
+          {
+            "from": "a",
+            "to": "bus",
+            "label": "共享",
+            "directed": false
+          },
+          {
+            "from": "b",
+            "to": "bus",
+            "label": "共享",
+            "directed": false
+          },
+          {
+            "from": "c",
+            "to": "sw",
+            "label": "端口 1",
+            "directed": false
+          },
+          {
+            "from": "d",
+            "to": "sw",
+            "label": "端口 2",
+            "directed": false
+          },
+          {
+            "from": "e",
+            "to": "sw",
+            "label": "端口 3",
+            "directed": false
+          }
+        ]
+      },
+      "sectionId": "ethernet-devices"
+    },
+    {
+      "type": "net-guide-ethernet-extension",
+      "title": "载波延伸和帧突发的区分",
+      "caption": "右侧延伸符号增加线上占用时间，未进入原 MAC 帧字段。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "单个短帧",
+            "fields": [
+              {
+                "label": "MAC 短帧",
+                "weight": 2.0,
+                "emphasis": true
+              },
+              {
+                "label": "载波延伸",
+                "weight": 4.0,
+                "emphasis": false
+              }
+            ]
+          },
+          {
+            "name": "同次突发",
+            "fields": [
+              {
+                "label": "首帧",
+                "weight": 2.0,
+                "emphasis": true
+              },
+              {
+                "label": "延伸",
+                "weight": 2.0,
+                "emphasis": false
+              },
+              {
+                "label": "后续短帧",
+                "weight": 2.0,
+                "emphasis": true
+              },
+              {
+                "label": "后续短帧",
+                "weight": 2.0,
+                "emphasis": true
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "ethernet-devices"
+    },
+    {
+      "type": "net-guide-switching-latency",
+      "title": "存储转发与直通的可启动时刻",
+      "caption": "比较的起点均为第一位帧数据进入设备，忽略查表时延。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "收到帧",
+            "fields": [
+              {
+                "label": "目的地址",
+                "weight": 1.0,
+                "emphasis": true
+              },
+              {
+                "label": "其余首部和数据",
+                "weight": 6.0,
+                "emphasis": false
+              },
+              {
+                "label": "FCS",
+                "weight": 1.0,
+                "emphasis": false
+              }
+            ]
+          },
+          {
+            "name": "直通",
+            "fields": [
+              {
+                "label": "读出目的",
+                "weight": 1.0,
+                "emphasis": true
+              },
+              {
+                "label": "可开始转发",
+                "weight": 7.0,
+                "emphasis": false
+              }
+            ]
+          },
+          {
+            "name": "存储转发",
+            "fields": [
+              {
+                "label": "等待完整帧",
+                "weight": 7.0,
+                "emphasis": false
+              },
+              {
+                "label": "校验后转发",
+                "weight": 2.0,
+                "emphasis": true
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "switch-learning"
+    },
+    {
+      "type": "net-guide-vlan-ingress-egress",
+      "title": "无标签端口与 Trunk 如何处理同一帧",
+      "caption": "例设本征 VLAN 1、业务 VLAN 20，且 Trunk 允许两者。特殊厂商设置应另外核对。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "VLAN 20",
+            "fields": [
+              {
+                "label": "主机无标签",
+                "weight": 2.0,
+                "emphasis": false
+              },
+              {
+                "label": "内部 VLAN 20",
+                "weight": 2.0,
+                "emphasis": true
+              },
+              {
+                "label": "Trunk 带 20",
+                "weight": 2.0,
+                "emphasis": true
+              },
+              {
+                "label": "主机口去标",
+                "weight": 2.0,
+                "emphasis": false
+              }
+            ]
+          },
+          {
+            "name": "本征 VLAN",
+            "fields": [
+              {
+                "label": "主机无标签",
+                "weight": 2.0,
+                "emphasis": false
+              },
+              {
+                "label": "内部 VLAN 1",
+                "weight": 2.0,
+                "emphasis": true
+              },
+              {
+                "label": "Trunk 通常无标",
+                "weight": 2.0,
+                "emphasis": false
+              },
+              {
+                "label": "接收按本征归类",
+                "weight": 2.0,
+                "emphasis": false
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "vlan"
+    },
+    {
+      "type": "net-guide-wlan-roam",
+      "title": "在同一扩展服务集内移动",
+      "caption": "两个 AP 接到同一分布系统。终端移动时无线关联从 AP1 切换至 AP2。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "sta",
+            "x": 90,
+            "y": 103,
+            "title": "移动终端",
+            "note": "扫描与重关联"
+          },
+          {
+            "id": "ap1",
+            "x": 318,
+            "y": 43,
+            "title": "AP1",
+            "note": "第一个 BSS"
+          },
+          {
+            "id": "ap2",
+            "x": 318,
+            "y": 169,
+            "title": "AP2",
+            "note": "第二个 BSS"
+          },
+          {
+            "id": "ds",
+            "x": 617,
+            "y": 103,
+            "title": "分布系统",
+            "note": "共同承载 ESS"
+          }
+        ],
+        "links": [
+          {
+            "from": "sta",
+            "to": "ap1",
+            "label": "旧关联",
+            "directed": true,
+            "dashed": true
+          },
+          {
+            "from": "sta",
+            "to": "ap2",
+            "label": "新关联",
+            "directed": true
+          },
+          {
+            "from": "ap1",
+            "to": "ds",
+            "label": "",
+            "directed": true
+          },
+          {
+            "from": "ap2",
+            "to": "ds",
+            "label": "",
+            "directed": true
+          }
+        ]
+      },
+      "sectionId": "wlan-design"
+    },
+    {
+      "type": "net-guide-wifi-ad-hoc",
+      "title": "基础设施 BSS 与自组织通信",
+      "caption": "基础设施模式经 AP 接入分布系统，自组织模式由相邻站点直接通信。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "基础设施 BSS",
+            "fields": [
+              {
+                "label": "终端",
+                "weight": 1.0,
+                "emphasis": false
+              },
+              {
+                "label": "AP",
+                "weight": 2.0,
+                "emphasis": true
+              },
+              {
+                "label": "分布系统",
+                "weight": 2.0,
+                "emphasis": false
+              }
+            ]
+          },
+          {
+            "name": "自组织模式",
+            "fields": [
+              {
+                "label": "终端 A",
+                "weight": 2.0,
+                "emphasis": false
+              },
+              {
+                "label": "直接无线通信",
+                "weight": 3.0,
+                "emphasis": true
+              },
+              {
+                "label": "终端 B",
+                "weight": 2.0,
+                "emphasis": false
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "wlan-design"
     }
-  ]
+  ],
+  "introduction": "<p>物理层把位送到一跳的另一端。链路层还要说明哪里是一帧的开始和结束、帧有没有出错、谁能使用共享介质，以及交换机该把帧从哪一口发出。</p><p>先沿 <a href=\"#frames\">一帧的边界</a>、<a href=\"#crc\">判错</a>、<a href=\"#stop-and-wait\">丢帧后怎么办</a> 的路线练习。再学习交换机、VLAN 和无线接入。</p>"
 }

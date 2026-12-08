@@ -336,6 +336,11 @@
     'round-robin': {
       title: '时间片用尽后，谁在队首？',
       setup: 'A(到达 0，服务 5)，B(到达 1，服务 2)，C(到达 2，服务 1)。边界时刻新到达的任务排在刚用完时间片的任务之前。',
+      readingSteps: [
+        '先选时间片 2。上方的数字是时刻，方块的长度是任务这次占用 CPU 的时长。第一块 A 从 0 运行到 2。',
+        '看当前步的就绪队列。B 已到达，C 在时刻 2 到达，A 用完时间片且还有 3 个单位要做，所以顺序是 B、C、A。',
+        '按下一步前先猜队首，再核对新出现的方块。把时间片改成 1，观察 A 第一次离开 CPU 的时刻怎样变化。',
+      ],
       fields: [['时间片', [['1', '1'], ['2', '2'], ['4', '4']], '2']],
       create([quantum]) {
         const { slices, finished } = roundRobin(processes, Number(quantum));
@@ -353,6 +358,11 @@
     'producer-consumer': {
       title: '缓冲满时，谁能先进入？',
       setup: '容量 2，里面已有 X、Y。以信号量负值表示等待人数的模型为准。',
+      readingSteps: [
+        '先选先等空位。看表中 empty 代表空位、full 代表能取的数据项，mutex 的持有者决定谁能改缓冲。',
+        '点下一步时同时看空位和锁。生产者等空位时没有拿锁，消费者可以拿锁移走一项，再通知等待者。',
+        '改选先锁缓冲，逐步找出生产者拿着哪把锁、正在等什么，再看消费者为何也无法继续。',
+      ],
       fields: [['生产者取锁顺序', [['correct','先等空位'], ['reversed','先锁缓冲']], 'correct']],
       create([mode]) {
         return bufferTraces[mode].map(([event, buffer, empty, full, lock, explanation]) => ({
@@ -364,6 +374,11 @@
     replacement: {
       title: '逐次跟踪页框与缺页次数',
       setup: '访问顺序为 1、2、3、4、1、2、5、1、2、3、4、5。对比 FIFO 的缺页次数，或观察 Clock 的扫描。Clock 模式中第 1、2、5、10 次访问为写，其余为读。',
+      readingSteps: [
+        '从 FIFO 和 3 个页框开始。每点一次下一步就读一个页号。先在当前页框中寻找这个页，找不到才累计一次缺页。',
+        '当访问页 4 且三格已满，先猜哪一页最早进入，再看下一步的换出页。最后用相同的访问顺序和 4 个页框重算。',
+        '改选 Clock 后，先找指针所指的页框，再读引用位 R。改进型还显示修改位 M。按步骤观察哪次是清位、哪次才真正换出。',
+      ],
       fields: [
         ['算法', [['FIFO','FIFO'], ['LRU','LRU'], ['OPT','OPT'], ['Clock','Clock'], ['Enhanced Clock','改进型 Clock']], 'FIFO'],
         ['页框数', [['3','3'], ['4','4']], '3'],
@@ -385,6 +400,11 @@
     'disk-schedule': {
       title: '磁头在哪一站折返？',
       setup: '磁道 0–99，初始磁头 50，队列 90、20、75。计入 C-SCAN 的回卷移动。',
+      readingSteps: [
+        '用默认的 SCAN 和递增方向。先在横轴找 50，点下一步后沿横轴量到 75，得到第一段移动 25。',
+        '从上往下按事件顺序读轨迹。实心点是服务请求，空心点可能是起点或经过端点，具体看点旁文字。',
+        '一直走到磁道 20，核对累计 128。再选 C-SCAN，找出从 99 回到 0 的一段如何计入总移动。',
+      ],
       fields: [
         ['算法', [['FCFS','FCFS'], ['SSTF','SSTF'], ['SCAN','SCAN'], ['C-SCAN','C-SCAN']], 'SCAN'],
         ['扫描方向', [['up','递增'], ['down','递减']], 'up'],
@@ -407,6 +427,11 @@
     container.classList.add('os-visual');
     const header = make('div', 'inline-visual-header');
     header.append(make('span', 'inline-visual-badge', '交互图解'), make('h4', '', diagram.title), make('p', '', diagram.setup));
+    const guide = make('details', 'os-self-check');
+    const steps = make('ol');
+    for (const step of diagram.readingSteps) steps.append(make('li', '', step));
+    guide.append(make('summary', '', '跟着图做一遍'), steps);
+    header.append(guide);
     const panel = make('div', 'ppf-panel micro-panel is-stacked');
     const controls = make('div', 'ppf-controls');
     const choices = make('div', 'button-row');

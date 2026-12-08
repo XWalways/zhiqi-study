@@ -1,0 +1,589 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<array>
+	<dict>
+		<key>Activate</key>
+		<string>Normal</string>
+		<key>IsActive</key>
+		<true/>
+		<key>Name</key>
+		<string>微信定时私聊（兼容性测试）</string>
+		<key>UID</key>
+		<string>B1A62F33-C664-4082-BEE8-D3C8460ADF08</string>
+		<key>Macros</key>
+		<array>
+			<dict>
+				<key>Name</key>
+				<string>微信定时私聊｜文件传输助手画面测试</string>
+				<key>UID</key>
+				<string>890E1919-9730-4DE6-940E-C05DDD89F4C7</string>
+				<key>IsActive</key>
+				<false/>
+				<key>Triggers</key>
+				<array>
+					<dict>
+						<key>MacroTriggerType</key>
+						<string>Cron</string>
+						<key>Cron</key>
+						<string>0 0 1 1 * 2020</string>
+					</dict>
+				</array>
+				<key>Actions</key>
+				<array>
+					<dict>
+						<key>ActionUID</key>
+						<integer>3481001</integer>
+						<key>MacroActionType</key>
+						<string>SetVariableToText</string>
+						<key>Title</key>
+						<string>收件人｜每行一个微信聊天标题</string>
+						<key>Variable</key>
+						<string>Local__WeChat_Recipients</string>
+						<key>Text</key>
+						<string>文件传输助手</string>
+					</dict>
+					<dict>
+						<key>ActionUID</key>
+						<integer>3481002</integer>
+						<key>MacroActionType</key>
+						<string>SetVariableToText</string>
+						<key>Title</key>
+						<string>消息内容</string>
+						<key>Variable</key>
+						<string>Local__WeChat_Message</string>
+						<key>Text</key>
+						<string>这是 Keyboard Maestro 的微信定时发送测试。</string>
+					</dict>
+					<dict>
+						<key>ActionUID</key>
+						<integer>3481003</integer>
+						<key>MacroActionType</key>
+						<string>SetVariableToText</string>
+						<key>Title</key>
+						<string>发送键｜return 或 cmd+return</string>
+						<key>Variable</key>
+						<string>Local__WeChat_SendKey</string>
+						<key>Text</key>
+						<string>return</string>
+					</dict>
+					<dict>
+						<key>ActionUID</key>
+						<integer>3481004</integer>
+						<key>MacroActionType</key>
+						<string>SetVariableToText</string>
+						<key>Title</key>
+						<string>运行模式｜send 发送，check 仅核对</string>
+						<key>Variable</key>
+						<string>Local__WeChat_Mode</string>
+						<key>Text</key>
+						<string>send</string>
+					</dict>
+					<dict>
+						<key>ActionUID</key>
+						<integer>3481005</integer>
+						<key>MacroActionType</key>
+						<string>ExecuteShellScript</string>
+						<key>Title</key>
+						<string>核对会话并逐个发送</string>
+						<key>DisplayKind</key>
+						<string>Window</string>
+						<key>UseText</key>
+						<true/>
+						<key>Source</key>
+						<string>Nothing</string>
+						<key>Path</key>
+						<string></string>
+						<key>Text</key>
+						<string>#!/bin/sh
+export LANG=en_US.UTF-8
+lock_dir="${TMPDIR:-/tmp}/km-wechat-scheduled-send-$(/usr/bin/id -u).lock"
+if ! /bin/mkdir -m 700 "$lock_dir" 2&gt;/dev/null; then
+    echo "另一次微信宏仍在运行，或上一次异常退出留下了锁。" &gt;&amp;2
+    echo "确认没有微信宏在运行后，才可删除此空目录：$lock_dir" &gt;&amp;2
+    exit 1
+fi
+trap '/bin/rmdir "$lock_dir"' EXIT
+trap 'exit 1' HUP INT TERM
+/usr/bin/osascript -l JavaScript &lt;&lt;'WECHAT_SCHEDULED_JXA'
+// Uses the public macOS Accessibility APIs. Supports clients that expose
+// big_title_line_h_view, session_item_*, search_list and chat_input_field.
+ObjC.import("AppKit");
+ObjC.import("ApplicationServices");
+
+const appId = "com.tencent.xinWeChat";
+const environment = $.NSProcessInfo.processInfo.environment;
+
+function env(name) {
+    const value = environment.objectForKey($("KMVAR_Local__WeChat_" + name));
+    return ObjC.unwrap(value) || "";
+}
+
+function bridge(value) {
+    if (value === null || value === undefined) return null;
+    try {
+        return ObjC.castRefToObject(value);
+    } catch (_) {
+        return value;
+    }
+}
+
+function read(element, attribute) {
+    if (element === null) return null;
+    const value = Ref();
+    const status = $.AXUIElementCopyAttributeValue(element, $("AX" + attribute), value);
+    return status === 0 ? bridge(value[0]) : null;
+}
+
+function axText(element, attribute) {
+    const value = read(element, attribute);
+    return value !== null &amp;&amp; $.CFGetTypeID(value) === $.CFStringGetTypeID()
+        ? ObjC.unwrap(value) : null;
+}
+
+function set(element, attribute, value) {
+    return $.AXUIElementSetAttributeValue(element, $("AX" + attribute), $(value)) === 0;
+}
+
+function elements(root, predicate) {
+    if (root === null) return [];
+    const queue = [root];
+    const matches = [];
+    for (let i = 0; i &lt; queue.length &amp;&amp; i &lt; 900; i++) {
+        const element = queue[i];
+        const identifier = axText(element, "Identifier") || "";
+        if (predicate(element, identifier)) matches.push(element);
+        if (identifier.startsWith("session_item_") ||
+            ["chat_message_list", "message_list", "chat_input_field"].includes(identifier)) continue;
+        const children = read(element, "Children");
+        if (children === null) continue;
+        for (let j = 0; j &lt; Number(children.count) &amp;&amp; queue.length &lt; 900; j++) {
+            queue.push(children.objectAtIndex(j));
+        }
+    }
+    return matches;
+}
+
+function byId(root, id, role) {
+    const matches = elements(root, (element, identifier) =&gt;
+        identifier === id &amp;&amp; (!role || axText(element, "Role") === role));
+    if (matches.length &gt; 1) throw Error("界面上有多个相同控件，任务已停止。");
+    return matches[0] || null;
+}
+
+function pause(seconds) {
+    $.NSThread.sleepForTimeInterval(seconds);
+}
+
+function waitFor(find, seconds) {
+    const deadline = Date.now() + seconds * 1000;
+    do {
+        const result = find();
+        if (result) return result;
+        pause(0.12);
+    } while (Date.now() &lt; deadline);
+    return null;
+}
+
+function same(first, second) {
+    return first !== null &amp;&amp; second !== null &amp;&amp; $.CFEqual(first, second);
+}
+
+// AXValue returns two 64-bit CGFloat values on supported Intel/Apple Silicon Macs.
+function pair(element, attribute, type) {
+    const value = read(element, attribute);
+    if (value === null || $.AXValueGetType(value) !== Number(type)) return null;
+    const memory = $.NSMutableData.dataWithLength(16);
+    if (!$.AXValueGetValue(value, type, memory.mutableBytes)) return null;
+    const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    const encoded = ObjC.unwrap(memory.base64EncodedStringWithOptions(0));
+    const bytes = new Uint8Array(16);
+    let bits = 0;
+    let buffer = 0;
+    let offset = 0;
+    for (const letter of encoded) {
+        if (letter === "=") break;
+        buffer = (buffer &lt;&lt; 6) | alphabet.indexOf(letter);
+        bits += 6;
+        if (bits &lt; 8) continue;
+        bits -= 8;
+        bytes[offset++] = (buffer &gt;&gt; bits) &amp; 255;
+    }
+    const data = new DataView(bytes.buffer);
+    return [data.getFloat64(0, true), data.getFloat64(8, true)];
+}
+
+function label(element) {
+    return (axText(element, "Title") || axText(element, "Value") || "").trim();
+}
+
+function frontPid() {
+    const app = $.NSWorkspace.sharedWorkspace.frontmostApplication;
+    return app ? Number(app.processIdentifier) : 0;
+}
+
+function senderFor(app) {
+    const pid = Number(app.processIdentifier);
+    const root = $.AXUIElementCreateApplication(pid);
+    $.AXUIElementSetMessagingTimeout(root, 0.35);
+
+    function foreground() {
+        if (frontPid() !== pid) throw Error("微信已离开前台，任务已停止。");
+    }
+
+    function window() {
+        foreground();
+        const current = read(root, "FocusedWindow");
+        if (current === null) throw Error("无法读取微信主窗口。请登录并打开主窗口，同时检查辅助功能权限。");
+        return current;
+    }
+
+    function title() {
+        const header = byId(window(), "big_title_line_h_view", "AXStaticText");
+        return (axText(header, "Value") || axText(header, "Title") || "").trim();
+    }
+
+    function composer() {
+        return byId(window(), "chat_input_field", "AXTextArea");
+    }
+
+    function click(element) {
+        foreground();
+        const position = pair(element, "Position", $.kAXValueCGPointType);
+        const size = pair(element, "Size", $.kAXValueCGSizeType);
+        if (!position || !size || !position.concat(size).every(Number.isFinite) || size.some(n =&gt; n &lt;= 0)) {
+            throw Error("无法定位微信控件。");
+        }
+        const point = $.CGPointMake(position[0] + size[0] / 2, position[1] + size[1] / 2);
+        const hit = Ref();
+        const owner = Ref();
+        const system = $.AXUIElementCreateSystemWide();
+        if ($.AXUIElementCopyElementAtPosition(system, point.x, point.y, hit) !== 0 ||
+            $.AXUIElementGetPid(hit[0], owner) !== 0 || Number(owner[0]) !== pid) {
+            throw Error("微信控件不可见或被遮挡。");
+        }
+        foreground();
+        const down = $.CGEventCreateMouseEvent(null, $.kCGEventLeftMouseDown, point, $.kCGMouseButtonLeft);
+        const up = $.CGEventCreateMouseEvent(null, $.kCGEventLeftMouseUp, point, $.kCGMouseButtonLeft);
+        $.CGEventPost($.kCGHIDEventTap, down);
+        $.CGEventPost($.kCGHIDEventTap, up);
+    }
+
+    function searchResult(recipient) {
+        const list = byId(window(), "search_list", "AXList");
+        if (list === null) return null;
+        const entries = elements(list, el =&gt; axText(el, "Role") === "AXStaticText")
+            .map(el =&gt; ({ el, text: label(el), position: pair(el, "Position", $.kAXValueCGPointType) }))
+            .filter(entry =&gt; entry.position !== null &amp;&amp; Number.isFinite(entry.position[1]))
+            .sort((a, b) =&gt; a.position[1] - b.position[1]);
+
+        let inContacts = false;
+        const matches = [];
+        const contacts = ["联系人", "Contacts", "聯絡人", "最常使用", "Most Used"];
+        const otherSections = ["群聊", "Group Chats", "聊天记录", "聊天記錄", "Chat History",
+            "公众号", "公眾號", "Official Accounts", "搜索网络结果", "網路搜尋結果",
+            "Internet search results", "更多", "More", "功能", "Functions", "小程序", "Mini Programs",
+            "搜一搜", "Search WeChat", "服务", "Services", "视频号", "Channels"];
+        for (const entry of entries) {
+            if (contacts.includes(entry.text)) inContacts = true;
+            else if (otherSections.includes(entry.text)) inContacts = false;
+            else if (inContacts &amp;&amp; entry.text === recipient) matches.push(entry.el);
+        }
+        if (matches.length &gt; 1) throw Error("找到多个同名联系人，请为好友设置唯一备注。");
+        return matches[0] || null;
+    }
+
+    function openChat(recipient) {
+        if (title() === recipient) return;
+        const visible = elements(window(), (_, id) =&gt; id === "session_item_" + recipient);
+        if (visible.length &gt; 1) throw Error("会话列表中有多个同名项目，请改用唯一备注。");
+        if (visible.length === 1) {
+            click(visible[0]);
+        } else {
+            const searchTitles = ["搜索", "Search", "搜尋"];
+            const fields = elements(window(), (el, id) =&gt; id !== "chat_input_field" &amp;&amp;
+                ["AXTextArea", "AXTextField"].includes(axText(el, "Role")) &amp;&amp; searchTitles.includes(label(el)));
+            if (fields.length !== 1) throw Error("找不到唯一的微信搜索框。请先把目标私聊打开并放在左侧会话列表可见位置。");
+            click(fields[0]);
+            pause(0.15);
+            const focused = read(root, "FocusedUIElement");
+            if (!same(focused, fields[0]) || !set(focused, "Value", recipient) ||
+                axText(focused, "Value") !== recipient) {
+                throw Error("无法可靠填写搜索框。请把目标私聊放在左侧会话列表可见位置。");
+            }
+            pause(0.35);
+            const result = waitFor(() =&gt; searchResult(recipient), 3);
+            if (result === null) throw Error("搜索结果没有唯一的同名联系人。请使用唯一备注，或先把该私聊放在左侧会话列表可见位置。");
+            click(result);
+        }
+        if (!waitFor(() =&gt; title() === recipient, 3)) throw Error("打开的聊天标题与名单不一致。");
+    }
+
+    function prepare(recipient) {
+        openChat(recipient);
+        const input = composer();
+        if (input === null) throw Error("读不到聊天输入框，当前微信版本可能未公开该控件。");
+        if (axText(input, "Value") !== "") throw Error("输入框里已有草稿，或无法确认输入框为空。");
+        return input;
+    }
+
+    function send(recipient, message, key) {
+        const input = prepare(recipient);
+        if (!same(read(root, "FocusedUIElement"), input)) click(input);
+        if (!waitFor(() =&gt; same(read(root, "FocusedUIElement"), input), 2) || title() !== recipient ||
+            axText(input, "Value") !== "") throw Error("未能安全聚焦到目标聊天的空输入框。");
+        if (!set(input, "Value", message) || !waitFor(() =&gt; axText(input, "Value") === message, 2)) {
+            throw Error("微信未接受文案，请检查是否留下草稿。");
+        }
+
+        foreground();
+        if (title() !== recipient || !same(read(root, "FocusedUIElement"), input) ||
+            axText(input, "Value") !== message) throw Error("发送前的会话或输入框状态变化，请检查草稿。");
+        const flags = key === "cmd+return" ? $.kCGEventFlagMaskCommand : 0;
+        const down = $.CGEventCreateKeyboardEvent(null, 36, true);
+        const up = $.CGEventCreateKeyboardEvent(null, 36, false);
+        $.CGEventSetFlags(down, flags);
+        $.CGEventSetFlags(up, flags);
+        $.CGEventPostToPid(pid, down);
+        $.CGEventPostToPid(pid, up);
+        if (!waitFor(() =&gt; title() === recipient &amp;&amp; axText(composer(), "Value") === "", 3)) {
+            throw Error("已按发送键，但未确认输入框清空。请核对该聊天的记录和草稿后再决定是否重试。");
+        }
+    }
+
+    return {
+        prepare, send, title,
+        visual: (message, key, mode) =&gt; visualFileTransfer(root, pid, window(), foreground, message, key, mode),
+    };
+}
+
+function settings() {
+    const recipients = env("Recipients").split(/\r?\n/).map(name =&gt; name.trim()).filter(Boolean);
+    const message = env("Message");
+    const key = env("SendKey").trim().toLowerCase();
+    const mode = env("Mode").trim().toLowerCase();
+    if (!recipients.length || new Set(recipients).size !== recipients.length) {
+        throw Error("请按每行一位填写非空、无重复的收件名单。");
+    }
+    if (!message.trim()) throw Error("请填写消息文案。");
+    if (!["return", "cmd+return"].includes(key)) throw Error("发送键请填 return 或 cmd+return。");
+    if (!["send", "check"].includes(mode)) throw Error("运行模式请填 send 或 check。");
+    return { recipients, message, key, mode };
+}
+
+function run() {
+    const { recipients, message, key, mode } = settings();
+    if (!$.AXIsProcessTrusted()) {
+        throw Error("请给 Keyboard Maestro 和 Keyboard Maestro Engine 开启辅助功能权限，重启 Engine 后再试。");
+    }
+    const session = ObjC.deepUnwrap(bridge($.CGSessionCopyCurrentDictionary()));
+    if (session &amp;&amp; (session.kCGSessionOnConsoleKey === false || session.CGSSessionScreenIsLocked)) {
+        throw Error("请保持 Mac 唤醒且桌面解锁。");
+    }
+    const apps = $.NSRunningApplication.runningApplicationsWithBundleIdentifier($(appId));
+    if (Number(apps.count) !== 1) throw Error("请打开 Mac 版微信并登录一个账号。");
+    const app = apps.objectAtIndex(0);
+    app.activateWithOptions(0);
+    if (!waitFor(() =&gt; frontPid() === Number(app.processIdentifier), 3)) throw Error("无法将微信切到前台。");
+
+    const sender = senderFor(app);
+    if (recipients.length === 1 &amp;&amp; recipients[0] === "文件传输助手" &amp;&amp; !sender.title()) {
+        return sender.visual(message, key, mode);
+    }
+    const completed = [];
+    for (const recipient of recipients) {
+        try {
+            if (mode === "check") sender.prepare(recipient);
+            else sender.send(recipient, message, key);
+            completed.push(recipient);
+        } catch (error) {
+            const previous = completed.length ? completed.join("、") : "无";
+            throw Error("任务停在「" + recipient + "」。本次此前完成：" + previous + "。\n" + error.message);
+        }
+    }
+    return mode === "check" ? "已核对会话和输入框：" + completed.join("、")
+        : "微信输入框已在发送操作后清空，共 " + completed.length + " 个会话。请在聊天记录中确认。";
+}
+
+// One-shot visual check for the explicitly selected File Transfer Assistant.
+// It never searches or changes recipients. Other conversations use AX.
+function visualFileTransfer(root, pid, window, foreground, message, key, mode) {
+    ObjC.import("Vision");
+    ObjC.bindFunction("CGPreflightScreenCaptureAccess", ["bool", []]);
+    if (!$.CGPreflightScreenCaptureAccess()) {
+        throw Error("当前微信未公开聊天控件，画面核对需要给 Keyboard Maestro Engine 开启屏幕录制权限。");
+    }
+    const position = pair(window, "Position", $.kAXValueCGPointType);
+    const size = pair(window, "Size", $.kAXValueCGSizeType);
+    if (!position || !size || !position.concat(size).every(Number.isFinite) ||
+        size[0] &lt; 740 || size[1] &lt; 600) throw Error("请打开并放大微信主窗口。");
+    const [left, top] = position;
+    const [width, height] = size;
+    const openedWindow = window;
+    const temp = ObjC.unwrap($.NSTemporaryDirectory()) +
+        "km-wechat-" + ObjC.unwrap($.NSUUID.UUID.UUIDString) + ".png";
+
+    function stillInWindow() {
+        foreground();
+        if (!same(read(root, "FocusedWindow"), openedWindow) ||
+            String(pair(openedWindow, "Position", $.kAXValueCGPointType)) !== String(position) ||
+            String(pair(openedWindow, "Size", $.kAXValueCGSizeType)) !== String(size)) {
+            throw Error("微信窗口发生变化，测试已停止。");
+        }
+    }
+
+    function capture(x, y, w, h) {
+        stillInWindow();
+        const region = [left + x, top + y, w, h].map(Math.floor).join(",");
+        const task = $.NSTask.alloc.init;
+        task.executableURL = $.NSURL.fileURLWithPath("/usr/sbin/screencapture");
+        task.arguments = $(["-x", "-t", "png", "-R" + region, temp]);
+        task.standardError = $.NSFileHandle.fileHandleWithNullDevice;
+        const error = Ref();
+        if (!task.launchAndReturnError(error)) throw Error("无法启动系统截屏。");
+        task.waitUntilExit();
+        if (Number(task.terminationStatus) !== 0) throw Error("无法截取微信窗口指定区域。");
+        const url = $.NSURL.fileURLWithPath($(temp));
+        const data = $.NSData.dataWithContentsOfURL(url);
+        if (!data || !Number(data.length)) throw Error("未取得可读的微信窗口画面。");
+        return { url, data };
+    }
+
+    function recognize({url}) {
+        const request = $.VNRecognizeTextRequest.alloc.init;
+        request.recognitionLevel = Number($.VNRequestTextRecognitionLevelAccurate) || 0;
+        request.recognitionLanguages = $(["zh-Hans", "en-US"]);
+        request.usesLanguageCorrection = false;
+        const handler = $.VNImageRequestHandler.alloc.initWithURLOptions(url, $({}));
+        if (!handler.performRequestsError($([request]), Ref())) throw Error("无法识别微信截图文字。");
+        const observations = request.results;
+        const lines = [];
+        for (let i = 0; i &lt; Number(observations.count); i++) {
+            const candidate = observations.objectAtIndex(i).topCandidates(1).firstObject;
+            if (candidate) lines.push(ObjC.unwrap(candidate.string));
+        }
+        return lines;
+    }
+    const canon = text =&gt; text.normalize("NFKC").replace(/\s/g, "");
+
+    function verifyHeader() {
+        const title = recognize(capture(width * 0.27, 7, width * 0.63, 40));
+        if (!title.some(line =&gt; canon(line) === "文件传输助手")) {
+            throw Error("窗口顶部未识别到完整的「文件传输助手」标题，测试已停止。");
+        }
+    }
+
+    function sendButton() {
+        const shot = capture(width - 66, height - 54, 61, 43);
+        if (!recognize(shot).some(line =&gt; canon(line) === "发送")) {
+            throw Error("没有识别到微信的「发送」按钮。");
+        }
+        const bitmap = $.NSBitmapImageRep.imageRepWithData(shot.data);
+        let green = 0;
+        for (let row = 1; row &lt; 8; row++) {
+            for (let col = 1; col &lt; 12; col++) {
+                const color = bitmap.colorAtXY(
+                    Math.floor(Number(bitmap.pixelsWide) * col / 12),
+                    Math.floor(Number(bitmap.pixelsHigh) * row / 8),
+                ).colorUsingColorSpace($.NSColorSpace.sRGBColorSpace);
+                if (color &amp;&amp; color.greenComponent - color.redComponent &gt; 0.12 &amp;&amp;
+                    color.greenComponent - color.blueComponent &gt; 0.04) green++;
+            }
+        }
+        return green &gt;= 7;
+    }
+
+    function clickComposer() {
+        stillInWindow();
+        const point = $.CGPointMake(left + width * 0.42, top + height * 0.80);
+        const hit = Ref();
+        const owner = Ref();
+        if ($.AXUIElementCopyElementAtPosition($.AXUIElementCreateSystemWide(), point.x, point.y, hit) !== 0 ||
+            $.AXUIElementGetPid(hit[0], owner) !== 0 || Number(owner[0]) !== pid) {
+            throw Error("微信输入区域被其他窗口遮挡。");
+        }
+        $.CGEventPost($.kCGHIDEventTap,
+            $.CGEventCreateMouseEvent(null, $.kCGEventLeftMouseDown, point, $.kCGMouseButtonLeft));
+        $.CGEventPost($.kCGHIDEventTap,
+            $.CGEventCreateMouseEvent(null, $.kCGEventLeftMouseUp, point, $.kCGMouseButtonLeft));
+    }
+
+    function press(keycode, flags) {
+        stillInWindow();
+        for (const isDown of [true, false]) {
+            const event = $.CGEventCreateKeyboardEvent(null, keycode, isDown);
+            $.CGEventSetFlags(event, flags);
+            $.CGEventPostToPid(pid, event);
+        }
+    }
+
+    try {
+        verifyHeader();
+        if (sendButton()) throw Error("微信发送按钮已经可用，请先处理已有草稿。");
+        if (mode === "check") return "已按窗口画面核对「文件传输助手」及空输入框。";
+
+        const pasteboard = $.NSPasteboard.generalPasteboard;
+        const saved = $.NSMutableArray.array;
+        const current = pasteboard.pasteboardItems;
+        for (let i = 0; i &lt; Number(current.count); i++) {
+            const item = current.objectAtIndex(i);
+            const copy = $.NSPasteboardItem.alloc.init;
+            const types = item.types;
+            for (let j = 0; j &lt; Number(types.count); j++) {
+                const type = types.objectAtIndex(j);
+                const data = item.dataForType(type);
+                if (data) copy.setDataForType(data, type);
+            }
+            if (Number(copy.types.count)) saved.addObject(copy);
+        }
+        clickComposer();
+        pasteboard.clearContents;
+        if (!pasteboard.setStringForType($(message), $.NSPasteboardTypeString)) {
+            throw Error("无法暂存测试文案。");
+        }
+        const changeCount = Number(pasteboard.changeCount);
+        try {
+            press(9, $.kCGEventFlagMaskCommand);
+            pause(0.45);
+        } finally {
+            if (Number(pasteboard.changeCount) === changeCount) {
+                pasteboard.clearContents;
+                if (Number(saved.count)) pasteboard.writeObjects(saved);
+            }
+        }
+
+        verifyHeader();
+        const composed = recognize(capture(width * 0.28, height * 0.725, width * 0.69, height * 0.19));
+        if (canon(composed.join("")) !== canon(message) || !sendButton()) {
+            throw Error("输入框里的文字未能与测试文案完整匹配，请检查草稿。");
+        }
+        press(36, key === "cmd+return" ? $.kCGEventFlagMaskCommand : 0);
+        pause(0.55);
+        verifyHeader();
+        if (sendButton()) throw Error("已触发发送键，但发送按钮仍可用。请检查聊天记录或草稿后再试。");
+        return "「文件传输助手」的发送按钮在提交后已恢复停用，请核对聊天记录。";
+    } finally {
+        $.NSFileManager.defaultManager.removeItemAtPathError($(temp), null);
+    }
+}
+WECHAT_SCHEDULED_JXA
+</string>
+						<key>IncludeStdErr</key>
+						<true/>
+						<key>HonourFailureSettings</key>
+						<true/>
+						<key>TimeOutAbortsMacro</key>
+						<true/>
+						<key>TrimResults</key>
+						<true/>
+						<key>TrimResultsNew</key>
+						<true/>
+						<key>IsDisclosed</key>
+						<false/>
+					</dict>
+				</array>
+			</dict>
+		</array>
+	</dict>
+</array>
+</plist>

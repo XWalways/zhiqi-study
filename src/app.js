@@ -519,6 +519,18 @@
  document.addEventListener('study:os-wide-diagram', event => addOsDiagramControls(event.target));
 
  function renderLessons() {
+  if (C.lessons.introduction) {
+   const introduction = el('section', 'chapter-introduction lesson-body');
+   introduction.setAttribute('aria-labelledby', 'chapter-introduction-heading');
+   const heading = el('h2', '', '本章从哪里开始');
+   heading.id = 'chapter-introduction-heading';
+   introduction.append(heading);
+   introduction.insertAdjacentHTML('beforeend', C.lessons.introduction);
+   $$('a[href^="#"]', introduction).forEach(link=>{
+    link.dataset.concept = link.hash.slice(1);
+   });
+   $('#view-learn').prepend(introduction);
+  }
   const chapterVisuals = chapter.visuals || [];
   let firstVisualAssigned = false;
   C.lessons.sections.forEach((section, index) => {
@@ -554,7 +566,7 @@
 
    const body = el('div', 'lesson-body');
    body.innerHTML = section.bodyHtml;
-   card.dataset.searchText += ' ' + $$('.organization-worked-example, .lesson-detail', body)
+   card.dataset.searchText += ' ' + $$('.organization-worked-example, .lesson-detail, .network-lesson-heading', body)
     .map(heading => heading.textContent.toLowerCase()).join(' ');
    for (const figure of $$('.lesson-figure[data-os-wide]', body)) {
     addOsDiagramControls($('.scan-diagram', figure), $('figcaption', figure)?.textContent);
@@ -571,13 +583,16 @@
    });
    enhanceCodeBlocks(body);
 
+   const visualSlots = new Map($$('[data-lesson-visual]', body).map(slot => [slot.dataset.lessonVisual, slot]));
    for (const sectionVisual of sectionVisuals) {
     const visualBox = el('div', 'inline-visual');
     if (!firstVisualAssigned) { visualBox.id = 'inline-visual'; firstVisualAssigned = true; }
     const tpl = $(`template[data-visual-template="${sectionVisual.type}"]`);
     if (tpl && tpl.content.childNodes.length) visualBox.append(tpl.content.cloneNode(true));
     else visualBox.dataset.microVisual = sectionVisual.type;
-    body.append(visualBox);
+    const slot = visualSlots.get(sectionVisual.type);
+    if (slot) slot.replaceWith(visualBox);
+    else body.append(visualBox);
    }
 
    const takeaway = el('div', 'concept-takeaway');
@@ -613,7 +628,7 @@
 
  const observer = new IntersectionObserver(entries => {
   if (!chapter || view !== 'learn') return;
-  const visible=entries.filter(entry=>entry.isIntersecting).map(entry=>entry.target.id);
+  const visible=entries.filter(entry=>entry.isIntersecting).map(entry=>entry.target.closest('.lesson-card').id);
   if(!visible.some(id=>!state.reading.seen.includes(id)))return;
   store.update(record=>{
    record.reading.seen=[...new Set([...record.reading.seen,...visible])];
@@ -634,8 +649,15 @@
  function restoreReadingPosition(saved) {
   requestAnimationFrame(()=>{
    if(saved.lastConcept) {
-    if(saved.scrollY>0)window.scrollTo({top:saved.scrollY,behavior:'instant'});
-    else document.getElementById(saved.lastConcept)?.scrollIntoView({block:'start',behavior:'instant'});
+    const lesson = document.getElementById(saved.lastConcept);
+    const bounds = lesson?.getBoundingClientRect();
+    const savedLine = saved.scrollY + 155 - window.scrollY;
+    const positionMatchesLesson = bounds && savedLine >= bounds.top && savedLine < bounds.bottom;
+    if (saved.scrollY > 0 && (!C.lessons.introduction || positionMatchesLesson)) {
+     window.scrollTo({top:saved.scrollY,behavior:'instant'});
+    } else {
+     lesson?.scrollIntoView({block:'start',behavior:'instant'});
+    }
    }
    requestAnimationFrame(()=>{readingTracking=true;});
   });
@@ -714,7 +736,7 @@
     toggle.setAttribute('aria-controls', children.id);
     const branch = { toggle, children, label: node.label.split('｜')[0] };
     branches.push(branch);
-    setExpanded(branch, startExpanded);
+    setExpanded(branch, startExpanded && (!C.lessons.introduction || depth === 1));
     toggle.addEventListener('click', () => { setExpanded(branch, children.hidden); updateExpandLabel(); });
     face.append(toggle);
    }
@@ -927,7 +949,7 @@
    $$('[data-lesson-filter]').forEach(node=>{const active=node===btn;node.classList.toggle('active',active);node.setAttribute('aria-pressed',String(active));});
    applyLessonFilter();
   }));
-  $$('.lesson-card').forEach(card=>observer.observe(card));
+  $$('.lesson-card').forEach(card=>observer.observe(C.lessons.introduction ? $('.lesson-head', card) : card));
   fitMapOnFirstOpen=renderMap();
   if((chapter.visuals||[]).some(v=>v.type==='ppf'))initPPF();
   mountQuiz();

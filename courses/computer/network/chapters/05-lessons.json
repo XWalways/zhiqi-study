@@ -9,7 +9,7 @@
       "keyTakeaway": "IP 地址定位到主机接口，端口号定位到应用进程，二者组合成套接字（IP : 端口）；中间路由器只处理到网络层，不参与传输层逻辑连接。",
       "example": "同一台服务器同时运行网页和邮件应用，IP 地址可以相同，传输层使用不同的本地端口区分服务。",
       "pitfall": "“端到端”在网络层和传输层语境中涉及不同层级的端点。",
-      "bodyHtml": "<h4>从“主机到主机”到“进程到进程”</h4><p>网络层（IP）只负责把分组送到目标主机的网卡接口；但在一台操作系统上往往同时运行着浏览器、邮件、数据库、SSH 等数十个网络进程。<strong>传输层</strong>引入 16 位<strong>端口号</strong>，实现真正意义上的<strong>端到端应用进程通信</strong>。</p><ul><li><strong>套接字（Socket）</strong>：由 <code>IP 地址 : 端口号</code> 唯一标识网络上的一个通信端点（例如 <code>192.168.1.10:52341</code>）。</li><li><strong>通信逻辑边界</strong>：传输层只在通信两端的端系统（主机）中运行，中间路由器仅逐跳转发 IP 数据报，看不到也不维护传输层的连接状态（除非部署有状态防火墙或 NAT）。</li><li><strong>两种核心服务模型</strong>：<strong>TCP</strong> 提供面向连接、可靠、有序、带流量与拥塞控制的字节流服务；<strong>UDP</strong> 提供无连接、尽力而为、低时延且保留报文边界的数据报服务。</li></ul>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-process-to-process\">从送到一台主机到送给一个进程</h4><p>主机上同时运行许多程序。IP 报文到达后先识别 TCP 或 UDP，传输层再根据本机地址、端口或连接状态，把数据交给相应的通信端点。一个监听服务可以与多台客户端分别建立连接。</p><p>网络层视角是主机或接口间传送，传输层视角是端系统内的应用进程通信。中间设备通常处理帧和 IP 转发。负载均衡、NAT 或诊断设备可能读传输层字段，普通逐跳转发仍不等同于终止应用连接。</p><div data-lesson-visual=\"net-transport\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>从“主机到主机”到“进程到进程”</h4><p>网络层（IP）只负责把分组送到目标主机的网卡接口；但在一台操作系统上往往同时运行着浏览器、邮件、数据库、SSH 等数十个网络进程。<strong>传输层</strong>引入 16 位<strong>端口号</strong>，实现真正意义上的<strong>端到端应用进程通信</strong>。</p><ul><li><strong>套接字（Socket）</strong>：由 <code>IP 地址 : 端口号</code> 唯一标识网络上的一个通信端点（例如 <code>192.168.1.10:52341</code>）。</li><li><strong>通信逻辑边界</strong>：传输层只在通信两端的端系统（主机）中运行，中间路由器仅逐跳转发 IP 数据报，看不到也不维护传输层的连接状态（除非部署有状态防火墙或 NAT）。</li><li><strong>两种核心服务模型</strong>：<strong>TCP</strong> 提供面向连接、可靠、有序、带流量与拥塞控制的字节流服务；<strong>UDP</strong> 提供无连接、尽力而为、低时延且保留报文边界的数据报服务。</li></ul></details>"
     },
     {
       "id": "ports",
@@ -18,7 +18,7 @@
       "keyTakeaway": "牢记端口范围（0–1023 熟知、1024–49151 注册、49152–65535 临时），区分协议号、目的端口与完整会话四元组。",
       "example": "两个客户端都连服务器的 TCP 443。只要源 IP 或源端口不同，就可被服务器作为不同连接处理。",
       "pitfall": "TCP 53 与 UDP 53 可在同一主机并存，二者属于不同协议的端口空间；端口仅具本地/协议内意义，不能跨主机替代 IP 地址。",
-      "bodyHtml": "<h4>传输层主要协议速查</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">协议</th><th scope=\"col\">IP 协议号 / 承载</th><th scope=\"col\">传输特性</th><th scope=\"col\">典型应用场景</th></tr></thead><tbody><tr><td><code>TCP</code></td><td>IP 协议号 <code>6</code></td><td>面向连接、可靠有序字节流、流量控制与拥塞控制，首部 ≥ 20 B</td><td>HTTP/1.1–2、HTTPS、SSH、FTP、SMTP、BGP、数据库</td></tr><tr><td><code>UDP</code></td><td>IP 协议号 <code>17</code></td><td>无连接、尽力而为、保留报文边界，首部固定 8 B、低时延</td><td>DNS 查询、DHCP、SNMP、NTP、TFTP、RIP、实时音视频</td></tr><tr><td><code>SCTP</code></td><td>IP 协议号 <code>132</code></td><td>面向连接与消息边界，支持多流防队头阻塞与多宿冗余</td><td>电信信令传输、高可用消息系统</td></tr><tr><td><code>QUIC</code></td><td>承载于 <code>UDP 443</code></td><td>在用户态基于 UDP 实现连接迁移、多路复用与内置 TLS 1.3</td><td>HTTP/3、弱网低时延移动与 Web 加速</td></tr></tbody></table><h4>16 位端口号的三段划分</h4><p>TCP 和 UDP 首部各使用 <strong>16 位</strong>源/目的端口号（共 65536 个，范围 <code>0–65535</code>），按 IANA 惯例分为三类：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">端口区间</th><th scope=\"col\">名称</th><th scope=\"col\">用途与常见示例</th></tr></thead><tbody><tr><td><code>0–1023</code></td><td>熟知端口（系统端口）</td><td>分配给最基础的全球通用服务端协议，如 FTP 21、SSH 22、Telnet 23、SMTP 25、DNS 53、HTTP 80、HTTPS 443</td></tr><tr><td><code>1024–49151</code></td><td>注册端口（登记端口）</td><td>面向常见厂商或应用服务注册，如 MySQL 3306、RDP 3389、PostgreSQL 5432、Redis 6379</td></tr><tr><td><code>49152–65535</code></td><td>动态 / 私有 / 临时端口</td><td>客户端发起请求时由操作系统临时分配的源端口，连接结束后回收复用</td></tr></tbody></table><h4>复用与分用</h4><p>在发送方，传输层把多个应用进程的数据封装后复用到同一网络层；在接收方，网络层先按 IP 首部协议号（6 交 TCP、17 交 UDP）分发，传输层再按目的端口与连接信息分用。UDP 套接字通常由目的 IP 与目的端口确定交付队列；TCP 连接由<strong>（源 IP、源端口、目的 IP、目的端口）四元组</strong>唯一标识，因此服务器单个监听端口可同时并发服务成千上万个客户端连接。</p>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-ports-sockets\">端口、套接字、复用和分用</h4><p>端口是 16 位数字，常见分类为系统端口 0–1023、用户端口 1024–49151、动态及私用端口 49152–65535。实际操作系统分配临时端口的范围可配置。客户端连接时通常选一个临时端口，服务器监听约定端口。</p><p>同一个 IP 可让浏览器、文件客户端并行发段，这是发送复用。接收端把数据交回对应应用，是分用。TCP 已建立连接通常用源 IP、源端口、目的 IP、目的端口四元组区分。UDP 分用至少看本机地址与端口，也可能根据绑定状态或连接信息区分。</p><details class=\"network-self-check\"><summary>自检 · 两个客户都访问同一个目的地址的 443 端口，服务器能区分吗？</summary><p>能。源地址或源端口不同，连接四元组便不同。</p></details><div data-lesson-visual=\"net-ports\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>传输层主要协议速查</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">协议</th><th scope=\"col\">IP 协议号 / 承载</th><th scope=\"col\">传输特性</th><th scope=\"col\">典型应用场景</th></tr></thead><tbody><tr><td><code>TCP</code></td><td>IP 协议号 <code>6</code></td><td>面向连接、可靠有序字节流、流量控制与拥塞控制，首部 ≥ 20 B</td><td>HTTP/1.1–2、HTTPS、SSH、FTP、SMTP、BGP、数据库</td></tr><tr><td><code>UDP</code></td><td>IP 协议号 <code>17</code></td><td>无连接、尽力而为、保留报文边界，首部固定 8 B、低时延</td><td>DNS 查询、DHCP、SNMP、NTP、TFTP、RIP、实时音视频</td></tr><tr><td><code>SCTP</code></td><td>IP 协议号 <code>132</code></td><td>面向连接与消息边界，支持多流防队头阻塞与多宿冗余</td><td>电信信令传输、高可用消息系统</td></tr><tr><td><code>QUIC</code></td><td>承载于 <code>UDP 443</code></td><td>在用户态基于 UDP 实现连接迁移、多路复用与内置 TLS 1.3</td><td>HTTP/3、弱网低时延移动与 Web 加速</td></tr></tbody></table><h4>16 位端口号的三段划分</h4><p>TCP 和 UDP 首部各使用 <strong>16 位</strong>源/目的端口号（共 65536 个，范围 <code>0–65535</code>），按 IANA 惯例分为三类：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">端口区间</th><th scope=\"col\">名称</th><th scope=\"col\">用途与常见示例</th></tr></thead><tbody><tr><td><code>0–1023</code></td><td>熟知端口（系统端口）</td><td>分配给最基础的全球通用服务端协议，如 FTP 21、SSH 22、Telnet 23、SMTP 25、DNS 53、HTTP 80、HTTPS 443</td></tr><tr><td><code>1024–49151</code></td><td>注册端口（登记端口）</td><td>面向常见厂商或应用服务注册，如 MySQL 3306、RDP 3389、PostgreSQL 5432、Redis 6379</td></tr><tr><td><code>49152–65535</code></td><td>动态 / 私有 / 临时端口</td><td>客户端发起请求时由操作系统临时分配的源端口，连接结束后回收复用</td></tr></tbody></table><h4>复用与分用</h4><p>在发送方，传输层把多个应用进程的数据封装后复用到同一网络层；在接收方，网络层先按 IP 首部协议号（6 交 TCP、17 交 UDP）分发，传输层再按目的端口与连接信息分用。UDP 套接字通常由目的 IP 与目的端口确定交付队列；TCP 连接由<strong>（源 IP、源端口、目的 IP、目的端口）四元组</strong>唯一标识，因此服务器单个监听端口可同时并发服务成千上万个客户端连接。</p></details>"
     },
     {
       "id": "udp-tcp",
@@ -27,7 +27,7 @@
       "keyTakeaway": "UDP 无连接、固定 8 B 首部、面向报文、支持组播/广播、无流控拥塞控制；TCP 面向连接、首部 ≥ 20 B、面向字节流、仅支持一对一单播。",
       "example": "实时语音可容忍少量迟到或丢失，常由应用控制实时性；文件传送通常要完整有序接收，适合可靠流。",
       "pitfall": "使用 UDP 不代表一个应用必然不可靠，应用或 QUIC 等上层协议可自行提供相应机制。",
-      "bodyHtml": "<h4>TCP 与 UDP 全方位对比表（高频必考）</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">对比维度</th><th scope=\"col\">TCP（传输控制协议）</th><th scope=\"col\">UDP（用户数据报协议）</th></tr></thead><tbody><tr><td>是否面向连接</td><td><strong>面向连接</strong>（传输前三次握手，结束后四次挥手）</td><td><strong>无连接</strong>（发包前无需握手，即发即走）</td></tr><tr><td>传输单位</td><td><strong>面向字节流</strong>（无消息边界，可能粘包/拆包）</td><td><strong>面向报文</strong>（一次发送对应一个完整数据报，保留边界）</td></tr><tr><td>首部开销</td><td>固定 <strong>20 B</strong>（含选项最长 60 B）</td><td>固定仅 <strong>8 B</strong>，开销极小</td></tr><tr><td>可靠性保障</td><td><strong>可靠交付</strong>（校验和、序号、确认、重传、去重排序）</td><td><strong>尽力而为</strong>（不保证到达、不保证顺序，由上层自行决定是否重传）</td></tr><tr><td>流量与拥塞控制</td><td>均具备（<code>rwnd</code> 流控 + <code>cwnd</code> 拥塞控制）</td><td>均不具备（发包速率不受网络拥塞自动退让）</td></tr><tr><td>通信模式</td><td>仅支持<strong>一对一单播</strong></td><td>支持<strong>一对一、一对多（组播/广播）</strong>与多对多</td></tr><tr><td>典型应用协议</td><td>HTTP/HTTPS、FTP、SSH、SMTP、POP3/IMAP、BGP</td><td>DNS 查询、DHCP、SNMP、TFTP、NTP、RIP、实时音视频、QUIC</td></tr></tbody></table><h4>UDP 8 字节首部结构与伪首部校验</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">UDP 首部字段</th><th scope=\"col\">长度</th><th scope=\"col\">作用说明</th></tr></thead><tbody><tr><td><code>源端口号</code></td><td class=\"nowrap\">16 bit (2 B)</td><td>发送进程端口；若不需要对方回包可填 0</td></tr><tr><td><code>目的端口号</code></td><td class=\"nowrap\">16 bit (2 B)</td><td>接收主机的目标进程端口（分用核心依据）</td></tr><tr><td><code>UDP 长度</code></td><td class=\"nowrap\">16 bit (2 B)</td><td><strong>UDP 首部（8 B）+ 数据载荷</strong>的总字节数，最小值为 8</td></tr><tr><td><code>UDP 校验和</code></td><td class=\"nowrap\">16 bit (2 B)</td><td>覆盖 <strong>12 B IP 伪首部 + UDP 首部 + UDP 数据</strong>（防错投至错误 IP）；IPv4 中可选全 0 禁用，IPv6 中强制计算</td></tr></tbody></table><h4>UDP 校验和的反码加法</h4><p>按网络字节序，将 IP 伪首部、校验和字段暂置零的 UDP 首部和数据按 16 位分组参与求和。末尾有单字节时为计算补零，补零字节不发送。每次溢出的进位折回最低位，最后把 16 位和按位取反。</p><p>设演算取三组示例字 FFFE、0005、0011。前两组之和为 10003₁₆，折回得 0004₁₆，再加 0011₁₆ 得 0015₁₆，取反得到 FFEA₁₆。接收端连同校验和求反码和，应得 FFFF₁₆。如实算得校验和 0000₁₆，UDP 将其编码为 FFFF₁₆，IPv4 的线上全零校验和有单独含义。</p>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-delivery-choices\">逐条比较 UDP 数据报与 TCP 字节流</h4><p>UDP 以数据报为单位传送应用提交的消息，不在协议中协商连接，不自带顺序和重传，支持按应用需要作单播、组播等。常见用途包括短查询和有自己的重传、时延策略的应用。TCP 在双向端点间建立连接，向应用提供可靠、有序的字节流。</p><p>应用两次写入 50 B 和 150 B，TCP 可按 MSS 和发送时机自行分段，接收方读到的边界不一定和写入相同。UDP 保留一个数据报的边界。TCP 的基本首部 20 B，UDP 8 B。某应用消息只有 12 B，按传输层计，两者载荷效率分别是 12/32 与 12/20。</p><table class=\"reference-table\"><thead><tr><th>属性</th><th>UDP</th><th>TCP</th></tr></thead><tbody><tr><td>数据边界</td><td>应用消息映射到数据报</td><td>按字节流组织段</td></tr><tr><td>建立连接</td><td>无握手</td><td>协商初始状态</td></tr><tr><td>可靠和有序</td><td>应用自行决定</td><td>协议执行确认、重传和排序</td></tr><tr><td>基本首部</td><td>8 B</td><td>20 B</td></tr></tbody></table><div data-lesson-visual=\"net-udp-tcp\"></div><h4 class=\"network-lesson-heading\" id=\"net-topic-udp-header-checksum\">读 UDP 的四个字段并复算校验</h4><p>源端口、目的端口、长度与校验和各占 16 位。长度包含首部和数据。计算校验时把字段暂置 0，并构造由源 IP、目的 IP、协议号和 UDP 长度等信息组成的伪首部。它参与校验，但不会额外发给对端。</p><p>分成 16 位字，奇数个字节则为计算补零。示例 FFFE+0005=10003₁₆，回卷进位后得 0004，再加 0011 得 0015，按位取反得 FFEA。接收端重新构造伪首部，连同校验和值一起加，完好时反码和为 FFFF。结果若计算成全零，通常按规则发全 1。IPv4 中将字段发成全零具有未提供 UDP 校验的特殊语义，IPv6 一般要求校验。</p><p>TCP 的伪首部使用 TCP 协议号与整段长度。UDP 与 TCP 的错误检测目的相同，差别在参与校验的正式首部和长度字段，接收端也要采用相同口径。</p><p>也可以逐位检查回卷。0xFFFE 与 0x0003 相加得 0x10001，低 16 位 0x0001 再加进位 1 成为 0x0002，按位取反得 0xFFFD。这个例子只演示两个中间 16 位字，完整报文还要把伪首部、首部及数据的其他字算进去。</p><div data-lesson-visual=\"net-guide-udp-segment\"></div><div data-lesson-visual=\"net-udp-checksum\"></div><div data-lesson-visual=\"net-guide-checksum-end-around\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>TCP 与 UDP 全方位对比表（高频必考）</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">对比维度</th><th scope=\"col\">TCP（传输控制协议）</th><th scope=\"col\">UDP（用户数据报协议）</th></tr></thead><tbody><tr><td>是否面向连接</td><td><strong>面向连接</strong>（传输前三次握手，结束后四次挥手）</td><td><strong>无连接</strong>（发包前无需握手，即发即走）</td></tr><tr><td>传输单位</td><td><strong>面向字节流</strong>（无消息边界，可能粘包/拆包）</td><td><strong>面向报文</strong>（一次发送对应一个完整数据报，保留边界）</td></tr><tr><td>首部开销</td><td>固定 <strong>20 B</strong>（含选项最长 60 B）</td><td>固定仅 <strong>8 B</strong>，开销极小</td></tr><tr><td>可靠性保障</td><td><strong>可靠交付</strong>（校验和、序号、确认、重传、去重排序）</td><td><strong>尽力而为</strong>（不保证到达、不保证顺序，由上层自行决定是否重传）</td></tr><tr><td>流量与拥塞控制</td><td>均具备（<code>rwnd</code> 流控 + <code>cwnd</code> 拥塞控制）</td><td>均不具备（发包速率不受网络拥塞自动退让）</td></tr><tr><td>通信模式</td><td>仅支持<strong>一对一单播</strong></td><td>支持<strong>一对一、一对多（组播/广播）</strong>与多对多</td></tr><tr><td>典型应用协议</td><td>HTTP/HTTPS、FTP、SSH、SMTP、POP3/IMAP、BGP</td><td>DNS 查询、DHCP、SNMP、TFTP、NTP、RIP、实时音视频、QUIC</td></tr></tbody></table><h4>UDP 8 字节首部结构与伪首部校验</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">UDP 首部字段</th><th scope=\"col\">长度</th><th scope=\"col\">作用说明</th></tr></thead><tbody><tr><td><code>源端口号</code></td><td class=\"nowrap\">16 bit (2 B)</td><td>发送进程端口；若不需要对方回包可填 0</td></tr><tr><td><code>目的端口号</code></td><td class=\"nowrap\">16 bit (2 B)</td><td>接收主机的目标进程端口（分用核心依据）</td></tr><tr><td><code>UDP 长度</code></td><td class=\"nowrap\">16 bit (2 B)</td><td><strong>UDP 首部（8 B）+ 数据载荷</strong>的总字节数，最小值为 8</td></tr><tr><td><code>UDP 校验和</code></td><td class=\"nowrap\">16 bit (2 B)</td><td>覆盖 <strong>12 B IP 伪首部 + UDP 首部 + UDP 数据</strong>（防错投至错误 IP）；IPv4 中可选全 0 禁用，IPv6 中强制计算</td></tr></tbody></table><h4>UDP 校验和的反码加法</h4><p>按网络字节序，将 IP 伪首部、校验和字段暂置零的 UDP 首部和数据按 16 位分组参与求和。末尾有单字节时为计算补零，补零字节不发送。每次溢出的进位折回最低位，最后把 16 位和按位取反。</p><p>设演算取三组示例字 FFFE、0005、0011。前两组之和为 10003₁₆，折回得 0004₁₆，再加 0011₁₆ 得 0015₁₆，取反得到 FFEA₁₆。接收端连同校验和求反码和，应得 FFFF₁₆。如实算得校验和 0000₁₆，UDP 将其编码为 FFFF₁₆，IPv4 的线上全零校验和有单独含义。</p></details>"
     },
     {
       "id": "flow-control",
@@ -36,7 +36,7 @@
       "keyTakeaway": "rwnd（接收窗口）保护接收端缓存，cwnd（拥塞窗口）反映网络拥塞约束，实际发送窗口取 min(rwnd, cwnd)。",
       "example": "接收端 ACK=1001、rwnd=800 表示允许接收 1001 至 1800 字节序号范围内的数据，发送端仍需考虑 cwnd。",
       "pitfall": "数据确认使已确认字节离开在途集合，接收窗口大小由接收端另行通告。",
-      "bodyHtml": "<h4>接收通告和在途数据</h4><p>接收端在 TCP 首部 Window 字段通告自己当前剩余的缓存空间，称为<strong>接收窗口 rwnd（Receiver Window）</strong>。发送端把已发出但尚未收到确认（ACK）的数据计入在途量，同时还要结合本地维护的<strong>拥塞窗口 cwnd（Congestion Window）</strong>：发送端能继续发送的数据量受 <code>min(rwnd, cwnd)</code> 约束，再扣除尚未确认的在途字节。</p><h4>零窗口探测</h4><p>接收缓冲区满时可通告 <code>rwnd = 0</code>（零窗口），让发送端暂停发送。若随后应用读走数据、窗口重新打开，但更新报文在途中丢失，双方可能陷入死等。为此发送端启用持续计时器并定期发送<strong>窗口探测报文</strong>，促使接收端重新通告当前窗口。协商启用窗口扩大选项（Window Scale）时，首部窗口值需按约定比例左移换算。</p><h4>从两个窗口计算还可发送多少</h4><p>接收窗口 rwnd 由对端通告；拥塞窗口 cwnd 在发送端维护。若当前未确认的在途量为 F，教学模型中可新增发送量为 <code>max(0,min(rwnd,cwnd)−F)</code>，计算前统一为字节。</p><p>例：rwnd=6400 B，cwnd=4800 B，MSS=1200 B，在途数据 3600 B，此刻还可以发送 1200 B。随后若累计确认 2400 B 且两个窗口保持不变，在途剩 1200 B，新增额度成为 3600 B。</p>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-window-limits\">接收方还能存多少，与网络允许送多少</h4><p>rwnd 是接收端通告的可用空间，cwnd 是发送端根据路径状况维护的拥塞上限，还要扣除未确认的在途字节。简化模型中新增额度为 max(0,min(rwnd,cwnd)−在途量)，统一用字节或同一 MSS 单位。</p><p>例如，rwnd=6400 B，cwnd=4800 B，已在途 3600 B。先取 4800，再减 3600，只能再发 1200 B。收到一份累计确认后，若已确认掉 2400 B 且两个窗口不变，在途变 1200 B，于是能再发 3600 B。</p><p>接收缓存满可通告零窗口。稍后如果恢复窗口的通知丢失，双方可能不再有流量。发送端用持续计时器触发探测，取得新的窗口通告。零窗口限制的是接收能力，拥塞窗口限制的是路径承载。</p><div data-lesson-visual=\"net-tcp-dual-window\"></div><div data-lesson-visual=\"net-flow-control\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>接收通告和在途数据</h4><p>接收端在 TCP 首部 Window 字段通告自己当前剩余的缓存空间，称为<strong>接收窗口 rwnd（Receiver Window）</strong>。发送端把已发出但尚未收到确认（ACK）的数据计入在途量，同时还要结合本地维护的<strong>拥塞窗口 cwnd（Congestion Window）</strong>：发送端能继续发送的数据量受 <code>min(rwnd, cwnd)</code> 约束，再扣除尚未确认的在途字节。</p><h4>零窗口探测</h4><p>接收缓冲区满时可通告 <code>rwnd = 0</code>（零窗口），让发送端暂停发送。若随后应用读走数据、窗口重新打开，但更新报文在途中丢失，双方可能陷入死等。为此发送端启用持续计时器并定期发送<strong>窗口探测报文</strong>，促使接收端重新通告当前窗口。协商启用窗口扩大选项（Window Scale）时，首部窗口值需按约定比例左移换算。</p><h4>从两个窗口计算还可发送多少</h4><p>接收窗口 rwnd 由对端通告；拥塞窗口 cwnd 在发送端维护。若当前未确认的在途量为 F，教学模型中可新增发送量为 <code>max(0,min(rwnd,cwnd)−F)</code>，计算前统一为字节。</p><p>例：rwnd=6400 B，cwnd=4800 B，MSS=1200 B，在途数据 3600 B，此刻还可以发送 1200 B。随后若累计确认 2400 B 且两个窗口保持不变，在途剩 1200 B，新增额度成为 3600 B。</p></details>"
     },
     {
       "id": "congestion",
@@ -45,7 +45,7 @@
       "keyTakeaway": "先看懂各英文缩写含义，再按阶段画 cwnd 随 RTT 变化的曲线：超时降回 1 MSS 重启慢启动；Reno 遇 3 个重复 ACK 减半进入拥塞避免。",
       "example": "教学模型从 cwnd = 1 MSS 启动且 ssthresh = 8 MSS：经 3 个 RTT 依次翻倍为 2、4、8 MSS，达到阈值后改按拥塞避免每轮 +1 MSS（9、10、11…）。",
       "pitfall": "“慢启动”指初始窗口小（如 1 MSS），实际增长是指数级翻倍；拥塞控制（cwnd）防止压垮网络，流量控制（rwnd）防止压垮接收端，二者目的不同。",
-      "bodyHtml": "<h4>先看懂常见英文缩写</h4><p>阅读拥塞控制曲线和计算题前，先弄清以下几个高频符号：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">缩写</th><th scope=\"col\">英文全称与中文含义</th><th scope=\"col\">在拥塞控制中的作用</th></tr></thead><tbody><tr><td><code>cwnd</code></td><td>Congestion Window（拥塞窗口）</td><td>发送端本地维护的状态变量，表示当前允许在网络中未确认的数据上限</td></tr><tr><td><code>rwnd</code></td><td>Receiver Window（接收窗口）</td><td>接收端在 TCP 首部通告的剩余缓存；发送窗口实际取 <code>min(cwnd, rwnd)</code></td></tr><tr><td><code>ssthresh</code></td><td>Slow Start Threshold（慢启动阈值）</td><td>区分“慢启动（指数翻倍）”和“拥塞避免（线性 +1）”的切换分界线</td></tr><tr><td><code>MSS</code></td><td>Maximum Segment Size（最大报文段长度）</td><td>单个 TCP 报文段最多可携带的<strong>纯应用数据</strong>字节数（不含首部，以太网典型 1460 B），常作窗口单位</td></tr><tr><td><code>RTT</code></td><td>Round-Trip Time（往返时间）</td><td>报文从发出到收到对应确认经历的时间，窗口曲线的横轴通常以 RTT 轮次计</td></tr><tr><td><code>ACK</code></td><td>Acknowledgment（确认应答）</td><td>接收端返回的确认报文；连续收到 <strong>3 个重复 ACK</strong>（3 Dup ACKs）表明中间丢段但网络仍能送达后续包</td></tr><tr><td><code>RTO</code></td><td>Retransmission Timeout（重传超时）</td><td>超时计时器到期仍未收到确认而触发的重传，被视为较严重的网络拥塞信号</td></tr></tbody></table><h4>慢启动与拥塞避免</h4><p>拥塞窗口 <code>cwnd</code> 控制发送端注入网络的数据速率，经典教学模型分为两个增长阶段：</p><ul><li><strong>慢启动（Slow Start）</strong>：初始 <code>cwnd = 1 MSS</code>（实际系统也可更大，解题按题设），每收到一个新确认窗口便增大 1 MSS，效果上<strong>每经过 1 个 RTT 翻倍</strong>（1 → 2 → 4 → 8…），直到 <code>cwnd ≥ ssthresh</code>。</li><li><strong>拥塞避免（Congestion Avoidance）</strong>：当 <code>cwnd</code> 达到或超过 <code>ssthresh</code> 后，转为“加法增大（AI）”，<strong>每经过 1 个 RTT 仅增加 1 MSS</strong>（8 → 9 → 10…），放慢增速以谨慎探测网络带宽上限。</li></ul><h4>拥塞发生：超时 vs 三个重复 ACK</h4><p>当检测到丢包时，不同信号与算法的处理不同（统称 <strong>AIMD</strong>：加法增大、乘法减小）：</p><ul><li><strong>重传超时（RTO 超时，严重拥塞）</strong>：将 <code>ssthresh</code> 设为当前 <code>cwnd</code> 的一半（<code>cwnd / 2</code>），并把 <code>cwnd</code> 直接重置为 <strong><code>1 MSS</code></strong>，重新执行慢启动。</li><li><strong>收到 3 个重复 ACK（轻度拥塞，快速重传 + 快速恢复）</strong>：发送端不等超时便立刻重传缺失段（<strong>快速重传</strong>）。随后各版本处理不同：<ul><li><strong>TCP Tahoe（早期版本）</strong>：与超时相同，将 <code>ssthresh = cwnd / 2</code>、<code>cwnd</code> 降回 <code>1 MSS</code> 重新慢启动。</li><li><strong>TCP Reno（考试最常用版本）</strong>：执行<strong>快速恢复</strong>，将 <code>ssthresh = cwnd / 2</code>，同时直接令 <code>cwnd = ssthresh</code>（减半而不跌回 1），随后进入拥塞避免线性增长。</li><li><strong>CUBIC</strong>：现代操作系统（如 Linux）常用算法，采用三次函数平滑回升窗口，更适合高带宽长时延链路。</li></ul></li></ul>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-grow-and-back-off\">为什么慢开始会越发越快，又何时改成线性增长</h4><p>路径上的一段链路若来得比发得快，输出队列先升高，随后可能丢包。端到端拥塞控制根据丢包、时延等反馈调整注入流量，网络辅助方式可使用 ECN 标记。接收方缓存还空也不能说明路径不拥塞。</p><p>传统按 RTT 轮次的教学模型从小的 cwnd 起步。每个新 ACK 使 cwnd 增长，整轮可近似倍增。达到慢开始门限 ssthresh 后转入拥塞避免，通常每轮约加 1 MSS。若按 1、2、4、8、9、10 观察，8 是设定门限，前几回合在指数增长，之后按线性增加。</p><p>教材中的初始 1 MSS 是便于演算的假设。真实初始窗口、ACK 行为与不同算法会影响曲线，做题先写明确采用何种模型。</p><p>开环控制借事前规划、准入和预留降低风险，闭环控制在收到反馈后调整。丢包与 RTT 升高是隐式信号，ECN 标记是显式信号。某个丢失也可能来自无线差错或重排序，传统 TCP 会把部分这种情况按拥塞处理。</p><div data-lesson-visual=\"net-congestion\"></div><div data-lesson-visual=\"net-guide-congestion-feedback\"></div><h4 class=\"network-lesson-heading\" id=\"net-topic-fast-retransmit-and-recovery\">三次重复 ACK 与超时是两种不同信号</h4><p>累计 ACK 重复可由缺失处后面的数据到达触发。连续收到三个重复 ACK 时，Reno 等传统算法可快速重传缺失段，不必等 RTO。Reno 进入快恢复，门限按在途量折半（并受下限约束），收到覆盖重传的新确认后回到门限附近。</p><p>如果确认长时间未到而超时，传统示例把窗口降到 1 MSS，再慢开始。Tahoe 即便通过重复 ACK 发现丢失，典型处理也是降低窗口后慢开始。Reno、NewReno 与其他现代实现的行为并非一个公式，注意读当题给定的算法和恢复条件。</p><div data-lesson-visual=\"net-congestion-reno\"></div><div data-lesson-visual=\"net-guide-fast-retransmit-acks\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>先看懂常见英文缩写</h4><p>阅读拥塞控制曲线和计算题前，先弄清以下几个高频符号：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">缩写</th><th scope=\"col\">英文全称与中文含义</th><th scope=\"col\">在拥塞控制中的作用</th></tr></thead><tbody><tr><td><code>cwnd</code></td><td>Congestion Window（拥塞窗口）</td><td>发送端本地维护的状态变量，表示当前允许在网络中未确认的数据上限</td></tr><tr><td><code>rwnd</code></td><td>Receiver Window（接收窗口）</td><td>接收端在 TCP 首部通告的剩余缓存；发送窗口实际取 <code>min(cwnd, rwnd)</code></td></tr><tr><td><code>ssthresh</code></td><td>Slow Start Threshold（慢启动阈值）</td><td>区分“慢启动（指数翻倍）”和“拥塞避免（线性 +1）”的切换分界线</td></tr><tr><td><code>MSS</code></td><td>Maximum Segment Size（最大报文段长度）</td><td>单个 TCP 报文段最多可携带的<strong>纯应用数据</strong>字节数（不含首部，以太网典型 1460 B），常作窗口单位</td></tr><tr><td><code>RTT</code></td><td>Round-Trip Time（往返时间）</td><td>报文从发出到收到对应确认经历的时间，窗口曲线的横轴通常以 RTT 轮次计</td></tr><tr><td><code>ACK</code></td><td>Acknowledgment（确认应答）</td><td>接收端返回的确认报文；连续收到 <strong>3 个重复 ACK</strong>（3 Dup ACKs）表明中间丢段但网络仍能送达后续包</td></tr><tr><td><code>RTO</code></td><td>Retransmission Timeout（重传超时）</td><td>超时计时器到期仍未收到确认而触发的重传，被视为较严重的网络拥塞信号</td></tr></tbody></table><h4>慢启动与拥塞避免</h4><p>拥塞窗口 <code>cwnd</code> 控制发送端注入网络的数据速率，经典教学模型分为两个增长阶段：</p><ul><li><strong>慢启动（Slow Start）</strong>：初始 <code>cwnd = 1 MSS</code>（实际系统也可更大，解题按题设），每收到一个新确认窗口便增大 1 MSS，效果上<strong>每经过 1 个 RTT 翻倍</strong>（1 → 2 → 4 → 8…），直到 <code>cwnd ≥ ssthresh</code>。</li><li><strong>拥塞避免（Congestion Avoidance）</strong>：当 <code>cwnd</code> 达到或超过 <code>ssthresh</code> 后，转为“加法增大（AI）”，<strong>每经过 1 个 RTT 仅增加 1 MSS</strong>（8 → 9 → 10…），放慢增速以谨慎探测网络带宽上限。</li></ul><h4>拥塞发生：超时 vs 三个重复 ACK</h4><p>当检测到丢包时，不同信号与算法的处理不同（统称 <strong>AIMD</strong>：加法增大、乘法减小）：</p><ul><li><strong>重传超时（RTO 超时，严重拥塞）</strong>：将 <code>ssthresh</code> 设为当前 <code>cwnd</code> 的一半（<code>cwnd / 2</code>），并把 <code>cwnd</code> 直接重置为 <strong><code>1 MSS</code></strong>，重新执行慢启动。</li><li><strong>收到 3 个重复 ACK（轻度拥塞，快速重传 + 快速恢复）</strong>：发送端不等超时便立刻重传缺失段（<strong>快速重传</strong>）。随后各版本处理不同：<ul><li><strong>TCP Tahoe（早期版本）</strong>：与超时相同，将 <code>ssthresh = cwnd / 2</code>、<code>cwnd</code> 降回 <code>1 MSS</code> 重新慢启动。</li><li><strong>TCP Reno（考试最常用版本）</strong>：执行<strong>快速恢复</strong>，将 <code>ssthresh = cwnd / 2</code>，同时直接令 <code>cwnd = ssthresh</code>（减半而不跌回 1），随后进入拥塞避免线性增长。</li><li><strong>CUBIC</strong>：现代操作系统（如 Linux）常用算法，采用三次函数平滑回升窗口，更适合高带宽长时延链路。</li></ul></li></ul></details>"
     },
     {
       "id": "timeout",
@@ -54,7 +54,7 @@
       "keyTakeaway": "RTO（重传超时）同时包含平均 RTT 和波动余量，避免从无法区分的重传 ACK 取样。",
       "example": "若 SRTT=100 ms、RTTVAR=20 ms，且时钟粒度 G ≤ 80 ms，公式原始结果为 180 ms，实际上还要检查协议或实现的最小 RTO。",
       "pitfall": "RTT（往返时间）是一次实测延迟，RTO（重传超时）是触发重传前的等待阈值。",
-      "bodyHtml": "<h4>平滑与安全余量</h4><p>TCP 从可识别的确认中采样实测往返时间 <strong>RTT（Round-Trip Time）</strong>，并维护两个估计量：<strong>SRTT（Smoothed RTT，平滑往返时间）</strong>和 <strong>RTTVAR（RTT Variation，往返时间绝对偏差）</strong>。收到新样本 R 时，常以 1/8 权重更新 SRTT，以 1/4 权重更新 RTTVAR，再在 SRTT 上叠加波动余量得到 <strong>RTO（Retransmission Timeout，重传超时）</strong>，并遵循规范的上下界限制。</p><p>首次可用样本 R 可令 <code>SRTT = R</code>、<code>RTTVAR = R / 2</code>。典型公式为 <code>RTO = SRTT + max(G, 4 × RTTVAR)</code>，其中 <code>G</code> 为系统时钟粒度（Clock Granularity）。</p><h4>重传歧义与退避</h4><p>同一位置重传后，迟来的 ACK 可能确认原段或重传段。无可辨识信息时采用 Karn 算法，不用有歧义的重传 ACK 更新 RTT 样本。连续超时时，RTO 通常指数退避（每次翻倍）。</p>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-smooth-rtt-and-rto\">估计往返时间与重传超时</h4><p>RTT 是发一个段到收到对应确认的实测往返。直接把某次 RTT 当以后统一超时阈值会忽略波动。TCP 用 SRTT 平滑往返，用 RTTVAR 表示偏差，再算 RTO。首次样值可令 SRTT=R、RTTVAR=R/2，之后以较小权重接收新样值。</p><p>举例旧 SRTT=100 ms、旧 RTTVAR=20 ms、新样本 140 ms，取 α=1/8、β=1/4。先算偏差 0.75×20+0.25×40=25 ms，再算 SRTT=105 ms。若时钟粒度可忽略，估计 RTO=105+4×25=205 ms；实现还会根据规范和系统上下限调整。</p><p>若首次传输和重传都可能对应同一 ACK，则无法单凭 ACK 判断用哪次开始时间。Karn 算法不采用有歧义的样本，超时后通常指数退避，直到收到可测的确认再更新估计。</p><div data-lesson-visual=\"net-timeout\"></div><div data-lesson-visual=\"net-guide-karn\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>平滑与安全余量</h4><p>TCP 从可识别的确认中采样实测往返时间 <strong>RTT（Round-Trip Time）</strong>，并维护两个估计量：<strong>SRTT（Smoothed RTT，平滑往返时间）</strong>和 <strong>RTTVAR（RTT Variation，往返时间绝对偏差）</strong>。收到新样本 R 时，常以 1/8 权重更新 SRTT，以 1/4 权重更新 RTTVAR，再在 SRTT 上叠加波动余量得到 <strong>RTO（Retransmission Timeout，重传超时）</strong>，并遵循规范的上下界限制。</p><p>首次可用样本 R 可令 <code>SRTT = R</code>、<code>RTTVAR = R / 2</code>。典型公式为 <code>RTO = SRTT + max(G, 4 × RTTVAR)</code>，其中 <code>G</code> 为系统时钟粒度（Clock Granularity）。</p><h4>重传歧义与退避</h4><p>同一位置重传后，迟来的 ACK 可能确认原段或重传段。无可辨识信息时采用 Karn 算法，不用有歧义的重传 ACK 更新 RTT 样本。连续超时时，RTO 通常指数退避（每次翻倍）。</p></details>"
     },
     {
       "id": "tcp-reliability",
@@ -63,7 +63,7 @@
       "keyTakeaway": "TCP 确认号 ack 永远等于“期望收到的下一个连续字节序号”；收到失序段时缓存但累计 ack 停在缺口处，连续收到 3 个相同重复 ACK 即触发快速重传。",
       "example": "起始 1001 的段长 300 B，后面没有缺口时，接收端确认 1301。先收到从 1301 开始的段，ACK 仍可能是 1001。",
       "pitfall": "ACK 数值表示下一期待的位置。SYN 和 FIN 各占一个序号，即使不承载应用字节。",
-      "bodyHtml": "<h4>字节流编号与累计确认逐步推演表</h4><p>TCP 将待发送数据看作连续编号的字节流：首部 <code>seq</code> 为本段首个字节的编号，<code>ack</code> 为接收端已连续收齐后<strong>期望接收的下一个字节序号</strong>。假设发送方连续发出 3 个 300 B 数据段（序号 1001–1300、1301–1600、1601–1900），其中第 2 段在途中丢失：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">事件序号</th><th scope=\"col\">发送段（seq / len）</th><th scope=\"col\">接收端缓存状态</th><th scope=\"col\">接收端回复确认</th><th scope=\"col\">机制解读</th></tr></thead><tbody><tr><td>1</td><td>段 1：<code>seq=1001, len=300</code></td><td>收到 1001–1300，交付应用</td><td><code>ack=1301</code></td><td>正常按序到达，期望下一字节 1301</td></tr><tr><td>2</td><td>段 2：<code>seq=1301, len=300</code>（<strong>丢失</strong>）</td><td>无变化</td><td>无</td><td>缺口停留在 1301 处</td></tr><tr><td>3</td><td>段 3：<code>seq=1601, len=300</code></td><td><strong>缓存</strong> 1601–1900（暂不交付）</td><td>重复 <code>ack=1301</code>（第 1 个）</td><td>累计确认停在缺口，若启用 <strong>SACK</strong> 则附带告知已收 <code>[1601, 1901)</code></td></tr><tr><td>4</td><td>后续段 4、段 5 陆续到达</td><td>继续缓存后续失序段</td><td>连回重复 <code>ack=1301</code>（第 2、3 个）</td><td>发送端凑齐 <strong>3 个重复 ACK</strong>，不等超时立刻<strong>快速重传</strong>段 2</td></tr><tr><td>5</td><td>重传段 2：<code>seq=1301, len=300</code></td><td>缺口补齐！连续交付 1301–2500</td><td>一次性跃进 <code>ack=2501</code></td><td>累计确认跨越所有先前缓存的失序段</td></tr></tbody></table><p><strong>SACK（选择确认）的价值</strong>：没有 SACK 时，发送端只知道 1301 缺失，无法确切判断后面的 1601、1901 是否也丢了；协商开启 SACK 选项后，接收端在 TCP 选项中列出已收到的非连续块边界，让发送端精准补发真正缺失的段。</p>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-cumulative-window\">窗口移动时哪些字节能删除，哪些要等待</h4><p>发送缓存从左到右可分已确认、已发未确认、允许发送但尚未发、窗口之外。对端的 ACK 到达并确认新字节时，左边界右移。新可发送范围还取决于最新通告与拥塞控制。接收端若先收到缺口后的数据，可以缓存，但累计 ACK 仍停在首个缺失处。</p><p>假设正在等待 1001，缺 1001–1300，收到 1301–1600。继续回 ACK=1001，直到前一块补齐才推进到 1601。发送窗口、接收窗口与缓存移交应用并不总同步。零窗口、迟到 ACK 和重传都要按照这些边界分别判断。</p><div data-lesson-visual=\"net-tcp-reliability\"></div><div data-lesson-visual=\"net-guide-tcp-window-borders\"></div><div data-lesson-visual=\"net-guide-tcp-receive-cache\"></div><h4 class=\"network-lesson-heading\" id=\"net-topic-selective-ack-blocks\">SACK 让发送端知道缺口以外收到了什么</h4><p>累计 ACK 只告诉发送方连续收到哪里，后续乱序收到的块仍可能留着。若协商了 SACK，接收方可附已有区间的左边界和右开边界。例如 Ack=1001、SACK=[1301,1601)，表示已缓存 1301 到 1600，仍缺从 1001 开始的数据。</p><ol><li>先找累计 ACK，定位首个缺口。</li><li>再读 SACK 的每个块，右边界减一是最后一个已收到的字节。</li><li>重传应补足缺失区间。缺口补齐后，累计 ACK 跨过缓存的数据并前移。</li></ol><details class=\"network-self-check\"><summary>自检 · Ack=1001，SACK=[1301,1601)。缺的首段有多少字节？</summary><p>1001 至 1300，长度 300 B。SACK 没有改变累计 ACK 的含义。</p></details><div data-lesson-visual=\"net-guide-sack-blocks\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>字节流编号与累计确认逐步推演表</h4><p>TCP 将待发送数据看作连续编号的字节流：首部 <code>seq</code> 为本段首个字节的编号，<code>ack</code> 为接收端已连续收齐后<strong>期望接收的下一个字节序号</strong>。假设发送方连续发出 3 个 300 B 数据段（序号 1001–1300、1301–1600、1601–1900），其中第 2 段在途中丢失：</p><table class=\"reference-table\"><thead><tr><th scope=\"col\">事件序号</th><th scope=\"col\">发送段（seq / len）</th><th scope=\"col\">接收端缓存状态</th><th scope=\"col\">接收端回复确认</th><th scope=\"col\">机制解读</th></tr></thead><tbody><tr><td>1</td><td>段 1：<code>seq=1001, len=300</code></td><td>收到 1001–1300，交付应用</td><td><code>ack=1301</code></td><td>正常按序到达，期望下一字节 1301</td></tr><tr><td>2</td><td>段 2：<code>seq=1301, len=300</code>（<strong>丢失</strong>）</td><td>无变化</td><td>无</td><td>缺口停留在 1301 处</td></tr><tr><td>3</td><td>段 3：<code>seq=1601, len=300</code></td><td><strong>缓存</strong> 1601–1900（暂不交付）</td><td>重复 <code>ack=1301</code>（第 1 个）</td><td>累计确认停在缺口，若启用 <strong>SACK</strong> 则附带告知已收 <code>[1601, 1901)</code></td></tr><tr><td>4</td><td>后续段 4、段 5 陆续到达</td><td>继续缓存后续失序段</td><td>连回重复 <code>ack=1301</code>（第 2、3 个）</td><td>发送端凑齐 <strong>3 个重复 ACK</strong>，不等超时立刻<strong>快速重传</strong>段 2</td></tr><tr><td>5</td><td>重传段 2：<code>seq=1301, len=300</code></td><td>缺口补齐！连续交付 1301–2500</td><td>一次性跃进 <code>ack=2501</code></td><td>累计确认跨越所有先前缓存的失序段</td></tr></tbody></table><p><strong>SACK（选择确认）的价值</strong>：没有 SACK 时，发送端只知道 1301 缺失，无法确切判断后面的 1601、1901 是否也丢了；协商开启 SACK 选项后，接收端在 TCP 选项中列出已收到的非连续块边界，让发送端精准补发真正缺失的段。</p></details>"
     },
     {
       "id": "tcp-open",
@@ -72,7 +72,7 @@
       "keyTakeaway": "三次握手：SYN(seq=x) → SYN+ACK(seq=y, ack=x+1) → ACK(seq=x+1, ack=y+1)；SYN 消耗 1 个序号；第三次握手防止历史失效连接请求造成服务器资源空耗。",
       "example": "客户端 SYN seq=100，服务器回复 SYN+ACK seq=400、ack=101，客户端下一步确认 ack=401。",
       "pitfall": "第三个报文通常表示握手确认，应用数据能否同发取决于具体报文和实现，计算时以题设为准。",
-      "bodyHtml": "<h4>TCP 三次握手逐报文拆解表</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">步骤与方向</th><th scope=\"col\">核心标志与字段</th><th scope=\"col\">客户端状态变化</th><th scope=\"col\">服务器状态变化</th></tr></thead><tbody><tr><td>① 客户 → 服务</td><td><code>SYN=1</code>，<code>seq=x</code></td><td><code>CLOSED → SYN-SENT</code></td><td>原处于 <code>LISTEN</code></td></tr><tr><td>② 服务 → 客户</td><td><code>SYN=1, ACK=1</code>，<code>seq=y</code>，<code>ack=x+1</code></td><td>仍等待回复</td><td><code>LISTEN → SYN-RECEIVED</code>（半连接）</td></tr><tr><td>③ 客户 → 服务</td><td><code>ACK=1</code>，<code>seq=x+1</code>，<code>ack=y+1</code>（可携带数据）</td><td>发出即进入 <strong><code>ESTABLISHED</code></strong></td><td>收到后进入 <strong><code>ESTABLISHED</code></strong></td></tr></tbody></table><h4>高频原理解析与安全考点</h4><ul><li><strong>为什么必须是三次握手，不能简化为两次？</strong><br>① <strong>双向同步确认</strong>：三次交换恰好验证客户端和服务器双方的“发送能力”与“接收能力”都正常，并双向同步初始序列号（ISN）；<br>② <strong>防止历史失效连接请求导致资源浪费</strong>：假设客户端早前发出的一个旧 SYN 在网络滞留，连接早已取消；若滞留 SYN 突然抵达服务器，在“两次握手”下服务器回复 SYN+ACK 后便立即单方面建立连接并永久苦等数据，造成内存与端口资源泄露；而在“三次握手”中，客户端不会对过期 SYN 回复第三次 ACK，服务器超时即可回收半连接。</li><li><strong>握手期间协商的关键选项</strong>：双方在 SYN 报文中交换 <code>MSS</code>（最大报文段长度）、<code>Window Scale</code>（窗口扩大因子）、<code>SACK Permitted</code>（允许选择确认）和 <code>Timestamps</code>（时间戳，精准测 RTT 并防序号回绕）。</li><li><strong>SYN Flood 攻击与防御</strong>：攻击者伪造海量随机源 IP 发送第 ① 步 SYN 后不再回第 ③ 步 ACK，迅速耗尽服务器 <code>SYN-RECEIVED</code> 半连接队列导致拒绝服务。主流防御采用 <strong>SYN Cookie</strong>（服务器收到 SYN 后不立即分配内存，而是把连接信息哈希编码进初始序号 <code>y</code> 返回，待收到合法第 ③ 步 ACK 校验通过后再分配资源）及防火墙 SYN 代理。</li></ul>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-tcp-handshake\">为什么建立 TCP 要确认两个方向</h4><p>一方在 LISTEN 等待，另一方发 SYN（Seq=x）进入 SYN-SENT。接收方选择自己的 Seq=y，回 SYN+ACK（Ack=x+1），进入 SYN-RECEIVED。发起者看到了对端序号后回 ACK（Ack=y+1），服务器收到才完成其状态推进。</p><p>如果网络里遗留一个旧 SYN，服务端只收到它并回复时还没有确认对方实际能回 ACK。三步对话有助于就本次连接的序号与参数达成一致。任一步报文丢失，可按重传计时器处理，半开状态可由实现管理和回收。</p><div data-lesson-visual=\"net-tcp-open\"></div><div data-lesson-visual=\"net-guide-old-syn-timeline\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>TCP 三次握手逐报文拆解表</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">步骤与方向</th><th scope=\"col\">核心标志与字段</th><th scope=\"col\">客户端状态变化</th><th scope=\"col\">服务器状态变化</th></tr></thead><tbody><tr><td>① 客户 → 服务</td><td><code>SYN=1</code>，<code>seq=x</code></td><td><code>CLOSED → SYN-SENT</code></td><td>原处于 <code>LISTEN</code></td></tr><tr><td>② 服务 → 客户</td><td><code>SYN=1, ACK=1</code>，<code>seq=y</code>，<code>ack=x+1</code></td><td>仍等待回复</td><td><code>LISTEN → SYN-RECEIVED</code>（半连接）</td></tr><tr><td>③ 客户 → 服务</td><td><code>ACK=1</code>，<code>seq=x+1</code>，<code>ack=y+1</code>（可携带数据）</td><td>发出即进入 <strong><code>ESTABLISHED</code></strong></td><td>收到后进入 <strong><code>ESTABLISHED</code></strong></td></tr></tbody></table><h4>高频原理解析与安全考点</h4><ul><li><strong>为什么必须是三次握手，不能简化为两次？</strong><br>① <strong>双向同步确认</strong>：三次交换恰好验证客户端和服务器双方的“发送能力”与“接收能力”都正常，并双向同步初始序列号（ISN）；<br>② <strong>防止历史失效连接请求导致资源浪费</strong>：假设客户端早前发出的一个旧 SYN 在网络滞留，连接早已取消；若滞留 SYN 突然抵达服务器，在“两次握手”下服务器回复 SYN+ACK 后便立即单方面建立连接并永久苦等数据，造成内存与端口资源泄露；而在“三次握手”中，客户端不会对过期 SYN 回复第三次 ACK，服务器超时即可回收半连接。</li><li><strong>握手期间协商的关键选项</strong>：双方在 SYN 报文中交换 <code>MSS</code>（最大报文段长度）、<code>Window Scale</code>（窗口扩大因子）、<code>SACK Permitted</code>（允许选择确认）和 <code>Timestamps</code>（时间戳，精准测 RTT 并防序号回绕）。</li><li><strong>SYN Flood 攻击与防御</strong>：攻击者伪造海量随机源 IP 发送第 ① 步 SYN 后不再回第 ③ 步 ACK，迅速耗尽服务器 <code>SYN-RECEIVED</code> 半连接队列导致拒绝服务。主流防御采用 <strong>SYN Cookie</strong>（服务器收到 SYN 后不立即分配内存，而是把连接信息哈希编码进初始序号 <code>y</code> 返回，待收到合法第 ③ 步 ACK 校验通过后再分配资源）及防火墙 SYN 代理。</li></ul></details>"
     },
     {
       "id": "tcp-close",
@@ -81,7 +81,7 @@
       "keyTakeaway": "双向全双工分别关闭故需四次挥手；主动关闭方在 TIME-WAIT 等待 2MSL 以防末次 ACK 丢失并让旧报文自然消亡；熟记 TCP 11 种状态迁移。",
       "example": "主动端先发 FIN，另一侧还可发送剩余数据。待另一侧 FIN 到达后，主动端回最后的 ACK 并等待 2MSL。",
       "pitfall": "收到第一个 FIN 并不意味双方应用已同时停止接收和发送。",
-      "bodyHtml": "<h4>TCP 四次挥手与半关闭逐报文拆解</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">步骤与方向</th><th scope=\"col\">核心标志与字段</th><th scope=\"col\">主动关闭方状态</th><th scope=\"col\">被动关闭方状态</th></tr></thead><tbody><tr><td>① 主动 → 被动</td><td><code>FIN=1</code>，<code>seq=u</code></td><td><code>ESTABLISHED → FIN-WAIT-1</code></td><td>收到后进入 <code>CLOSE-WAIT</code></td></tr><tr><td>② 被动 → 主动</td><td><code>ACK=1</code>，<code>ack=u+1</code></td><td><code>FIN-WAIT-1 → FIN-WAIT-2</code>（<strong>半关闭</strong>）</td><td>仍可继续发送未完数据</td></tr><tr><td>③ 被动 → 主动</td><td><code>FIN=1, ACK=1</code>，<code>seq=w, ack=u+1</code></td><td>收到后准备最后确认</td><td><code>CLOSE-WAIT → LAST-ACK</code></td></tr><tr><td>④ 主动 → 被动</td><td><code>ACK=1</code>，<code>seq=u+1, ack=w+1</code></td><td>进入 <strong><code>TIME-WAIT</code>（等 2MSL）</strong>→ <code>CLOSED</code></td><td>收到即进入 <code>CLOSED</code></td></tr></tbody></table><h4>两大核心高频问答题</h4><ul><li><strong>为什么建链 3 次、释放需要 4 次？</strong> 因为 TCP 是<strong>全双工</strong>通信：当主动方发 FIN 表示“我不再发数据了”时，被动方应用可能还有未发完的数据要继续传输，因此必须先回 ACK 确认（进入 <code>CLOSE-WAIT</code> 半关闭状态），待被动方发完所有剩余数据后再单独发送自己的 FIN，拆成两步故为四次（若被动方刚好无数据且开启延迟确认，② 与 ③ 也可合并为三次）。</li><li><strong>为什么主动关闭方必须在 <code>TIME-WAIT</code> 等待 <code>2MSL</code>？</strong>（MSL 为报文段在网络中的最大生存时间）<br>① <strong>确保可靠关闭</strong>：若第 ④ 步最后的 ACK 在途中丢失，被动方超时后会重发第 ③ 步 FIN；主动方停留在 <code>TIME-WAIT</code> 才能收到重传 FIN 并补发 ACK，否则主动方已关闭会直接回 RST 导致被动方报错；<br>② <strong>消除旧连接滞留报文</strong>：等待 2MSL 足以保证本次连接中双向发出的所有旧报文全部从网络中自然消亡，避免随后立刻复用的相同四元组新连接收到串扰数据。</li></ul><h4>TCP 11 种有限状态机（FSM）全景速查表</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">状态名称</th><th scope=\"col\">所属阶段</th><th scope=\"col\">核心含义（<code>netstat / ss</code> 排查必看）</th></tr></thead><tbody><tr><td><code>CLOSED</code></td><td>初始 / 结束</td><td>无连接状态（虚拟起始与终止态）</td></tr><tr><td><code>LISTEN</code></td><td>建链（服务端）</td><td>服务器监听端口，等待客户端 SYN 连接请求</td></tr><tr><td><code>SYN-SENT</code></td><td>建链（客户端）</td><td>客户端已发 SYN，等待对端 SYN+ACK</td></tr><tr><td><code>SYN-RECEIVED</code></td><td>建链（服务端）</td><td>服务器收到 SYN 并已回 SYN+ACK，等待客户端最后 ACK（半连接）</td></tr><tr><td><code>ESTABLISHED</code></td><td><strong>数据传输</strong></td><td>连接已建立，双方正常全双工收发数据</td></tr><tr><td><code>FIN-WAIT-1</code></td><td>释放（主动方）</td><td>主动方已发 FIN，等待对端 ACK（或同时收到对端 FIN）</td></tr><tr><td><code>FIN-WAIT-2</code></td><td>释放（主动方）</td><td>已收到对端对 FIN 的 ACK，进入半关闭，等待对端发 FIN</td></tr><tr><td><code>CLOSING</code></td><td>释放（罕见）</td><td>双方<strong>同时主动关闭</strong>（发 FIN 后未等 ACK 先收到对方 FIN）</td></tr><tr><td><code>TIME-WAIT</code></td><td>释放（主动方）</td><td>收到对端 FIN 并回最终 ACK 后等待 <strong>2MSL</strong> 再彻底关闭</td></tr><tr><td><code>CLOSE-WAIT</code></td><td>释放（被动方）</td><td>收到对端 FIN 并回 ACK，等待本端应用调用 <code>close()</code> 发 FIN（大量堆积常提示代码漏关套接字）</td></tr><tr><td><code>LAST-ACK</code></td><td>释放（被动方）</td><td>被动方已发自己的 FIN，等待对端最后一个 ACK</td></tr></tbody></table>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-tcp-close-separately\">发送结束与接收结束是两件事</h4><p>主动关闭端发 FIN，表示自己的数据不会继续增加，仍可能收到对端数据。对端 ACK 后进入 CLOSE-WAIT，等本地应用完成后发 FIN。主动端确认第二个 FIN 进入 TIME-WAIT，等 2MSL，使最后 ACK 丢失时仍可重发，并降低旧段影响新连接的概率。</p><p>在一侧立即也完成发送时，收到 FIN 后的 ACK 和己方 FIN 可同段出现。连接关闭时常见状态还有 FIN-WAIT-1、FIN-WAIT-2、LAST-ACK 和 CLOSING。保活计时器可按启用策略检查长时间空闲的对端，和零窗口持续计时器、重传计时器目的不同。</p><p>长时间空闲并不等于半关闭。启用 TCP 保活时，端点可定期探测仍持有连接的对方。在当前系统允许的探测次数内持续无答复，连接才可按本地策略关闭。</p><div data-lesson-visual=\"net-tcp-close\"></div><div data-lesson-visual=\"net-guide-tcp-state-labels\"></div><div data-lesson-visual=\"net-guide-tcp-keepalive\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>TCP 四次挥手与半关闭逐报文拆解</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">步骤与方向</th><th scope=\"col\">核心标志与字段</th><th scope=\"col\">主动关闭方状态</th><th scope=\"col\">被动关闭方状态</th></tr></thead><tbody><tr><td>① 主动 → 被动</td><td><code>FIN=1</code>，<code>seq=u</code></td><td><code>ESTABLISHED → FIN-WAIT-1</code></td><td>收到后进入 <code>CLOSE-WAIT</code></td></tr><tr><td>② 被动 → 主动</td><td><code>ACK=1</code>，<code>ack=u+1</code></td><td><code>FIN-WAIT-1 → FIN-WAIT-2</code>（<strong>半关闭</strong>）</td><td>仍可继续发送未完数据</td></tr><tr><td>③ 被动 → 主动</td><td><code>FIN=1, ACK=1</code>，<code>seq=w, ack=u+1</code></td><td>收到后准备最后确认</td><td><code>CLOSE-WAIT → LAST-ACK</code></td></tr><tr><td>④ 主动 → 被动</td><td><code>ACK=1</code>，<code>seq=u+1, ack=w+1</code></td><td>进入 <strong><code>TIME-WAIT</code>（等 2MSL）</strong>→ <code>CLOSED</code></td><td>收到即进入 <code>CLOSED</code></td></tr></tbody></table><h4>两大核心高频问答题</h4><ul><li><strong>为什么建链 3 次、释放需要 4 次？</strong> 因为 TCP 是<strong>全双工</strong>通信：当主动方发 FIN 表示“我不再发数据了”时，被动方应用可能还有未发完的数据要继续传输，因此必须先回 ACK 确认（进入 <code>CLOSE-WAIT</code> 半关闭状态），待被动方发完所有剩余数据后再单独发送自己的 FIN，拆成两步故为四次（若被动方刚好无数据且开启延迟确认，② 与 ③ 也可合并为三次）。</li><li><strong>为什么主动关闭方必须在 <code>TIME-WAIT</code> 等待 <code>2MSL</code>？</strong>（MSL 为报文段在网络中的最大生存时间）<br>① <strong>确保可靠关闭</strong>：若第 ④ 步最后的 ACK 在途中丢失，被动方超时后会重发第 ③ 步 FIN；主动方停留在 <code>TIME-WAIT</code> 才能收到重传 FIN 并补发 ACK，否则主动方已关闭会直接回 RST 导致被动方报错；<br>② <strong>消除旧连接滞留报文</strong>：等待 2MSL 足以保证本次连接中双向发出的所有旧报文全部从网络中自然消亡，避免随后立刻复用的相同四元组新连接收到串扰数据。</li></ul><h4>TCP 11 种有限状态机（FSM）全景速查表</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">状态名称</th><th scope=\"col\">所属阶段</th><th scope=\"col\">核心含义（<code>netstat / ss</code> 排查必看）</th></tr></thead><tbody><tr><td><code>CLOSED</code></td><td>初始 / 结束</td><td>无连接状态（虚拟起始与终止态）</td></tr><tr><td><code>LISTEN</code></td><td>建链（服务端）</td><td>服务器监听端口，等待客户端 SYN 连接请求</td></tr><tr><td><code>SYN-SENT</code></td><td>建链（客户端）</td><td>客户端已发 SYN，等待对端 SYN+ACK</td></tr><tr><td><code>SYN-RECEIVED</code></td><td>建链（服务端）</td><td>服务器收到 SYN 并已回 SYN+ACK，等待客户端最后 ACK（半连接）</td></tr><tr><td><code>ESTABLISHED</code></td><td><strong>数据传输</strong></td><td>连接已建立，双方正常全双工收发数据</td></tr><tr><td><code>FIN-WAIT-1</code></td><td>释放（主动方）</td><td>主动方已发 FIN，等待对端 ACK（或同时收到对端 FIN）</td></tr><tr><td><code>FIN-WAIT-2</code></td><td>释放（主动方）</td><td>已收到对端对 FIN 的 ACK，进入半关闭，等待对端发 FIN</td></tr><tr><td><code>CLOSING</code></td><td>释放（罕见）</td><td>双方<strong>同时主动关闭</strong>（发 FIN 后未等 ACK 先收到对方 FIN）</td></tr><tr><td><code>TIME-WAIT</code></td><td>释放（主动方）</td><td>收到对端 FIN 并回最终 ACK 后等待 <strong>2MSL</strong> 再彻底关闭</td></tr><tr><td><code>CLOSE-WAIT</code></td><td>释放（被动方）</td><td>收到对端 FIN 并回 ACK，等待本端应用调用 <code>close()</code> 发 FIN（大量堆积常提示代码漏关套接字）</td></tr><tr><td><code>LAST-ACK</code></td><td>释放（被动方）</td><td>被动方已发自己的 FIN，等待对端最后一个 ACK</td></tr></tbody></table></details>"
     },
     {
       "id": "tcp-header",
@@ -90,7 +90,7 @@
       "keyTakeaway": "数据偏移单位 4 B（5–15 对应 20–60 B）；熟记 6 大标志位作用；以太网标准 MSS = 1500 − 20 − 20 = 1460 B；校验和覆盖 12 B 伪首部 + TCP 全段。",
       "example": "Data Offset=8 表示首部长 32 B，其中 20 B 为固定部分，其余为选项和填充。",
       "pitfall": "首部里的 Window 是接收端通告 rwnd，cwnd 是发送端内部变量。",
-      "bodyHtml": "<h4>TCP 固定首部（20 B）字段全解</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">字段名称</th><th scope=\"col\">位宽</th><th scope=\"col\">核心作用与计算单位</th></tr></thead><tbody><tr><td><code>源端口 / 目的端口</code></td><td class=\"nowrap\">各 16 bit</td><td>标识通信两端进程（0–65535）</td></tr><tr><td><code>序号（Sequence Number）</code></td><td class=\"nowrap\">32 bit</td><td>本段载荷第 1 个字节在整条字节流中的编号（握手中为初始序号 ISN）</td></tr><tr><td><code>确认号（Ack Number）</code></td><td class=\"nowrap\">32 bit</td><td>期望收到对端下一个字节的序号（仅当 <code>ACK=1</code> 时有效）</td></tr><tr><td><code>数据偏移（首部长度）</code></td><td class=\"nowrap\">4 bit</td><td><strong>单位为 4 B</strong>，取值 5–15 → TCP 首部长 <strong>20–60 B</strong>（选项最多 40 B）</td></tr><tr><td><code>保留与控制标志位</code></td><td class=\"nowrap\">12 bit</td><td>含 6 个核心标志位（<code>URG, ACK, PSH, RST, SYN, FIN</code>）及拥塞通告位 <code>CWR, ECE</code></td></tr><tr><td><code>窗口（Window）</code></td><td class=\"nowrap\">16 bit</td><td>接收端通告的<strong>接收窗口 <code>rwnd</code></strong>（字节数，默认上限 65535 B，启用 Window Scale 可扩展至 1 GB）</td></tr><tr><td><code>校验和（Checksum）</code></td><td class=\"nowrap\">16 bit</td><td>强制校验，覆盖 <strong>12 B IP 伪首部</strong>（源 IP 4B + 目的 IP 4B + 0 1B + 协议号 6 1B + TCP 长度 2B）+ TCP 首部 + 数据</td></tr><tr><td><code>紧急指针（Urgent Pointer）</code></td><td class=\"nowrap\">16 bit</td><td>仅当 <code>URG=1</code> 时有效，指出本段末尾紧急数据的偏移位置</td></tr><tr><td><code>选项与填充（Options）</code></td><td class=\"nowrap\">0–40 B</td><td>协商 <strong>MSS</strong>、窗口扩大因子、SACK、时间戳等，补齐为 4 B 整数倍</td></tr></tbody></table><h4>六大核心控制标志位速记表</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">标志位</th><th scope=\"col\">全称</th><th scope=\"col\">核心含义与典型触发</th></tr></thead><tbody><tr><td><code>URG</code></td><td>Urgent</td><td>紧急指针有效，提示接收方优先处理紧急数据</td></tr><tr><td><code>ACK</code></td><td>Acknowledgment</td><td>确认号有效；除三次握手第 1 个 SYN 外，连接建立后几乎所有报文 <code>ACK=1</code></td></tr><tr><td><code>PSH</code></td><td>Push</td><td>催促接收方不必等缓冲区填满，立即把数据推送给上层应用（如交互式 SSH/Telnet）</td></tr><tr><td><code>RST</code></td><td>Reset</td><td>强制异常复位中断连接（如访问未监听端口、连接半开异常或防火墙阻断）</td></tr><tr><td><code>SYN</code></td><td>Synchronize</td><td>发起连接并同步初始序号（消耗 1 个序号）</td></tr><tr><td><code>FIN</code></td><td>Finish</td><td>发送方数据已毕，请求关闭本方向字节流（消耗 1 个序号）</td></tr></tbody></table><p><strong>以太网典型 MSS 推导</strong>：以太网 MTU = 1500 B，扣除无选项 IPv4 首部 20 B 与无选项 TCP 首部 20 B，单段最大应用净荷 <strong><code>MSS = 1500 − 20 − 20 = 1460 B</code></strong>。</p>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-tcp-numbering\">序号、确认号和首部长度怎样一起读</h4><p>TCP 字节流的每个字节可编号，线上序号是 32 位，计算会回绕。学习时先在连续的相对位置上算，再根据起始序号取模。序号指本段第一个数据字节的位置。确认号是对方仍期待的下一个连续字节。两个方向各有自己的序号。</p><p>数据偏移字段以 4 B 为单位，值为 8 时首部 32 B，其中至少 20 B 为基本部分。窗口字段通告接收能力，窗口扩展可另行协商。常见控制位是 URG、ACK、PSH、RST、SYN、FIN；紧急指针对 URG 有效的段有意义。ECE 和 CWR 用于 ECN 反馈。TCP 校验也使用 IP 伪首部。</p><p>MSS、窗口扩展、时间戳和 SACK 等位于选项区。TCP 首部必须按 4 B 边界对齐，需要时填充。SYN 和 FIN 各占一个序号，普通纯 ACK 不推进数据序号。</p><details class=\"network-self-check\"><summary>自检 · 序号为 400、载荷 150 B，之前无缺口且无 SYN 或 FIN。对方应回哪个 ACK？</summary><p>ACK=550，对方已完整收到字节 400–549。</p></details><p>举例，初始相对位置 0 对应线上序号 4294967294。相对位置 1 对应 4294967295，位置 2 回到 0，位置 3 为 1。不能简单用无符号数值谁大判定先后，要按 TCP 序号空间和有效窗口判断。</p><div data-lesson-visual=\"net-tcp-header\"></div><div data-lesson-visual=\"net-guide-tcp-wrap-relative\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>TCP 固定首部（20 B）字段全解</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">字段名称</th><th scope=\"col\">位宽</th><th scope=\"col\">核心作用与计算单位</th></tr></thead><tbody><tr><td><code>源端口 / 目的端口</code></td><td class=\"nowrap\">各 16 bit</td><td>标识通信两端进程（0–65535）</td></tr><tr><td><code>序号（Sequence Number）</code></td><td class=\"nowrap\">32 bit</td><td>本段载荷第 1 个字节在整条字节流中的编号（握手中为初始序号 ISN）</td></tr><tr><td><code>确认号（Ack Number）</code></td><td class=\"nowrap\">32 bit</td><td>期望收到对端下一个字节的序号（仅当 <code>ACK=1</code> 时有效）</td></tr><tr><td><code>数据偏移（首部长度）</code></td><td class=\"nowrap\">4 bit</td><td><strong>单位为 4 B</strong>，取值 5–15 → TCP 首部长 <strong>20–60 B</strong>（选项最多 40 B）</td></tr><tr><td><code>保留与控制标志位</code></td><td class=\"nowrap\">12 bit</td><td>含 6 个核心标志位（<code>URG, ACK, PSH, RST, SYN, FIN</code>）及拥塞通告位 <code>CWR, ECE</code></td></tr><tr><td><code>窗口（Window）</code></td><td class=\"nowrap\">16 bit</td><td>接收端通告的<strong>接收窗口 <code>rwnd</code></strong>（字节数，默认上限 65535 B，启用 Window Scale 可扩展至 1 GB）</td></tr><tr><td><code>校验和（Checksum）</code></td><td class=\"nowrap\">16 bit</td><td>强制校验，覆盖 <strong>12 B IP 伪首部</strong>（源 IP 4B + 目的 IP 4B + 0 1B + 协议号 6 1B + TCP 长度 2B）+ TCP 首部 + 数据</td></tr><tr><td><code>紧急指针（Urgent Pointer）</code></td><td class=\"nowrap\">16 bit</td><td>仅当 <code>URG=1</code> 时有效，指出本段末尾紧急数据的偏移位置</td></tr><tr><td><code>选项与填充（Options）</code></td><td class=\"nowrap\">0–40 B</td><td>协商 <strong>MSS</strong>、窗口扩大因子、SACK、时间戳等，补齐为 4 B 整数倍</td></tr></tbody></table><h4>六大核心控制标志位速记表</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">标志位</th><th scope=\"col\">全称</th><th scope=\"col\">核心含义与典型触发</th></tr></thead><tbody><tr><td><code>URG</code></td><td>Urgent</td><td>紧急指针有效，提示接收方优先处理紧急数据</td></tr><tr><td><code>ACK</code></td><td>Acknowledgment</td><td>确认号有效；除三次握手第 1 个 SYN 外，连接建立后几乎所有报文 <code>ACK=1</code></td></tr><tr><td><code>PSH</code></td><td>Push</td><td>催促接收方不必等缓冲区填满，立即把数据推送给上层应用（如交互式 SSH/Telnet）</td></tr><tr><td><code>RST</code></td><td>Reset</td><td>强制异常复位中断连接（如访问未监听端口、连接半开异常或防火墙阻断）</td></tr><tr><td><code>SYN</code></td><td>Synchronize</td><td>发起连接并同步初始序号（消耗 1 个序号）</td></tr><tr><td><code>FIN</code></td><td>Finish</td><td>发送方数据已毕，请求关闭本方向字节流（消耗 1 个序号）</td></tr></tbody></table><p><strong>以太网典型 MSS 推导</strong>：以太网 MTU = 1500 B，扣除无选项 IPv4 首部 20 B 与无选项 TCP 首部 20 B，单段最大应用净荷 <strong><code>MSS = 1500 − 20 − 20 = 1460 B</code></strong>。</p></details>"
     },
     {
       "id": "qos",
@@ -99,7 +99,7 @@
       "keyTakeaway": "DSCP 表示预期的逐跳行为。监管对超额流量丢弃或重标记，整形通过缓存延后发送。",
       "example": "出口 20 Mb/s，语音与备份共享队列时，先划分流量类别，给语音有限优先队列，剩余带宽由其他队列使用。",
       "pitfall": "标记 DSCP 不会自动预留带宽。每个瓶颈设备都需要合理的队列映射和调度策略。",
-      "bodyHtml": "<h4>QoS 流量处理的四个阶段</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">阶段</th><th scope=\"col\">目的</th><th scope=\"col\">常见机制</th></tr></thead><tbody><tr><td>分类与标记</td><td>用业务条件区分流，设定可识别的等级</td><td>IP DSCP 为 DS 字段高 6 位，低 2 位用于 ECN；802.1Q 标签的 PCP 为 3 位</td></tr><tr><td>流量合规</td><td>用令牌增长速率和桶深控制长期速率与突发</td><td>Policing 超额后丢弃或重标记，Shaping 超额短时排队</td></tr><tr><td>排队与调度</td><td>争用出口时决定先发谁</td><td>FIFO、按权重调度、为低时延业务设有界优先队列</td></tr><tr><td>拥塞管理</td><td>持续观察队列长度或丢包</td><td>在缓冲区接近满载时丢弃，或用主动队列管理提前丢弃/标记</td></tr></tbody></table><h4>量化一次整形</h4><p>令牌率 10 Mb/s，桶深 125 kB，忽略额外封装时可积累约 1 Mb 突发额度。桶有额度时短时发送能高于长期承诺速率，耗尽后整形等待令牌。缓存有限，等待过久或队列满时仍可能丢包。</p><h4>结合传输层读指标</h4><p>TCP 和 QUIC 会根据路径反馈调整发送，出口队列仍决定时延和丢包。评估语音等实时流观察抖动与丢包，批量传输关注吞吐。先压满实验出口，再比较分类命中、排队时延和不同队列的丢弃计数。</p><h4>端到端预约与逐跳处理</h4><p>IntServ 可使用 RSVP 为流请求资源，接收端沿返回路径发起预约。DiffServ 在入口分类和标记，域内节点按码点聚合处理。两者的状态粒度不同。</p><h4>参考资料</h4><ul><li><a href=\"https://www.rfc-editor.org/rfc/rfc2475\" target=\"_blank\" rel=\"noreferrer\">DiffServ 架构，RFC 2475</a></li><li><a href=\"https://www.rfc-editor.org/rfc/rfc2474\" target=\"_blank\" rel=\"noreferrer\">DS 字段，RFC 2474</a></li><li><a href=\"https://www.rfc-editor.org/rfc/rfc3168\" target=\"_blank\" rel=\"noreferrer\">ECN，RFC 3168</a></li></ul>",
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-queue-loss-feedback\">队列尾部丢包为何可能让多个流一起退让</h4><p>尾部丢弃让超出缓冲大小的新到包被丢弃。多个 TCP 流同时把同一队列填满时，可能一批流一起重传或缩小窗口，又一起增长，形成全局同步和链路利用率波动。</p><p>主动队列管理（AQM）在队列溢出前根据信号选择标记或丢包。经典 RED 观察队列平均长度，在低阈值以下通常不标记，位于两阈值之间时逐渐增加随机标记或丢包概率。若两端与网络支持 ECN，路由器可标记 CE，接收方通过 TCP ECE 提醒发送方。</p><p>队列管理决定何时发出拥塞信号，调度决定先服务哪个队列，整形推迟超速流量，监管可丢弃或标记超额流量。QoS 的判断要同时看带宽、时延、抖动和丢包。</p><div data-lesson-visual=\"net-guide-red-thresholds\"></div><h4 class=\"network-lesson-heading\" id=\"net-topic-queue-management-visual\">看队列从积压到提早发出反馈</h4><p>当出口 10 Mb/s 而输入持续为 14 Mb/s 时，队列净增加 4 Mb/s。空队列容量为 1 Mb，若没有任何反馈或丢弃，约 0.25 秒填满。主动管理可以在排队延迟升高时提早提醒，发送端减小注入后才有机会排空。</p><details class=\"network-self-check\"><summary>自检 · 增大缓存就可以提高链路长期容量吗？</summary><p>不会。线速不变，缓存可吸收短时突发，但排队时延可能增加。</p></details><div data-lesson-visual=\"net-guide-early-congestion-signal\"></div><div data-lesson-visual=\"net-qos\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>QoS 流量处理的四个阶段</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">阶段</th><th scope=\"col\">目的</th><th scope=\"col\">常见机制</th></tr></thead><tbody><tr><td>分类与标记</td><td>用业务条件区分流，设定可识别的等级</td><td>IP DSCP 为 DS 字段高 6 位，低 2 位用于 ECN；802.1Q 标签的 PCP 为 3 位</td></tr><tr><td>流量合规</td><td>用令牌增长速率和桶深控制长期速率与突发</td><td>Policing 超额后丢弃或重标记，Shaping 超额短时排队</td></tr><tr><td>排队与调度</td><td>争用出口时决定先发谁</td><td>FIFO、按权重调度、为低时延业务设有界优先队列</td></tr><tr><td>拥塞管理</td><td>持续观察队列长度或丢包</td><td>在缓冲区接近满载时丢弃，或用主动队列管理提前丢弃/标记</td></tr></tbody></table><h4>量化一次整形</h4><p>令牌率 10 Mb/s，桶深 125 kB，忽略额外封装时可积累约 1 Mb 突发额度。桶有额度时短时发送能高于长期承诺速率，耗尽后整形等待令牌。缓存有限，等待过久或队列满时仍可能丢包。</p><h4>结合传输层读指标</h4><p>TCP 和 QUIC 会根据路径反馈调整发送，出口队列仍决定时延和丢包。评估语音等实时流观察抖动与丢包，批量传输关注吞吐。先压满实验出口，再比较分类命中、排队时延和不同队列的丢弃计数。</p><h4>端到端预约与逐跳处理</h4><p>IntServ 可使用 RSVP 为流请求资源，接收端沿返回路径发起预约。DiffServ 在入口分类和标记，域内节点按码点聚合处理。两者的状态粒度不同。</p><h4>参考资料</h4><ul><li><a href=\"https://www.rfc-editor.org/rfc/rfc2475\" target=\"_blank\" rel=\"noreferrer\">DiffServ 架构，RFC 2475</a></li><li><a href=\"https://www.rfc-editor.org/rfc/rfc2474\" target=\"_blank\" rel=\"noreferrer\">DS 字段，RFC 2474</a></li><li><a href=\"https://www.rfc-editor.org/rfc/rfc3168\" target=\"_blank\" rel=\"noreferrer\">ECN，RFC 3168</a></li></ul></details>",
       "supplement": true
     }
   ],
@@ -124,6 +124,11 @@
             {
               "label": "TCP（可靠字节流）vs UDP（无连接低时延数据报）按需选用",
               "target": "transport"
+            },
+            {
+              "label": "从送到一台主机到送给一个进程",
+              "target": "transport",
+              "lessonAnchor": "net-topic-process-to-process"
             }
           ]
         },
@@ -143,6 +148,11 @@
             {
               "label": "发送端复用，接收端分用与 TCP 四元组",
               "target": "ports"
+            },
+            {
+              "label": "端口、套接字、复用和分用",
+              "target": "ports",
+              "lessonAnchor": "net-topic-ports-sockets"
             }
           ]
         },
@@ -166,6 +176,16 @@
             {
               "label": "UDP 校验和按 16 位反码加法回卷，再按位取反",
               "target": "udp-tcp"
+            },
+            {
+              "label": "逐条比较 UDP 数据报与 TCP 字节流",
+              "target": "udp-tcp",
+              "lessonAnchor": "net-topic-delivery-choices"
+            },
+            {
+              "label": "读 UDP 的四个字段并复算校验",
+              "target": "udp-tcp",
+              "lessonAnchor": "net-topic-udp-header-checksum"
             }
           ]
         }
@@ -195,6 +215,11 @@
             {
               "label": "可新增量取两个窗口较小值再扣除在途字节",
               "target": "flow-control"
+            },
+            {
+              "label": "接收方还能存多少，与网络允许送多少",
+              "target": "flow-control",
+              "lessonAnchor": "net-topic-window-limits"
             }
           ]
         },
@@ -214,6 +239,16 @@
             {
               "label": "超时归 1 重启 vs 3 个重复 ACK（Reno 减半快速恢复）",
               "target": "congestion"
+            },
+            {
+              "label": "为什么慢开始会越发越快，又何时改成线性增长",
+              "target": "congestion",
+              "lessonAnchor": "net-topic-grow-and-back-off"
+            },
+            {
+              "label": "三次重复 ACK 与超时是两种不同信号",
+              "target": "congestion",
+              "lessonAnchor": "net-topic-fast-retransmit-and-recovery"
             }
           ]
         },
@@ -233,6 +268,11 @@
             {
               "label": "Karn 与指数退避",
               "target": "timeout"
+            },
+            {
+              "label": "估计往返时间与重传超时",
+              "target": "timeout",
+              "lessonAnchor": "net-topic-smooth-rtt-and-rto"
             }
           ]
         },
@@ -252,6 +292,16 @@
             {
               "label": "SYN 与 FIN 不带数据但各占 1 个序号",
               "target": "tcp-reliability"
+            },
+            {
+              "label": "窗口移动时哪些字节能删除，哪些要等待",
+              "target": "tcp-reliability",
+              "lessonAnchor": "net-topic-cumulative-window"
+            },
+            {
+              "label": "SACK 让发送端知道缺口以外收到了什么",
+              "target": "tcp-reliability",
+              "lessonAnchor": "net-topic-selective-ack-blocks"
             }
           ]
         }
@@ -277,6 +327,11 @@
             {
               "label": "SYN 选项协商（MSS/窗口扩大/SACK）与 SYN Flood / SYN Cookie 防御",
               "target": "tcp-open"
+            },
+            {
+              "label": "为什么建立 TCP 要确认两个方向",
+              "target": "tcp-open",
+              "lessonAnchor": "net-topic-tcp-handshake"
             }
           ]
         },
@@ -296,6 +351,11 @@
             {
               "label": "TCP 11 种有限状态机（FSM）全流程速查",
               "target": "tcp-close"
+            },
+            {
+              "label": "发送结束与接收结束是两件事",
+              "target": "tcp-close",
+              "lessonAnchor": "net-topic-tcp-close-separately"
             }
           ]
         },
@@ -315,6 +375,11 @@
             {
               "label": "接收窗口 Window(rwnd) 与含 12 B IP 伪首部的强制校验和",
               "target": "tcp-header"
+            },
+            {
+              "label": "序号、确认号和首部长度怎样一起读",
+              "target": "tcp-header",
+              "lessonAnchor": "net-topic-tcp-numbering"
             }
           ]
         }
@@ -340,6 +405,16 @@
             {
               "label": "拥塞管理与服务模型：缓冲区满载尾丢弃或 AQM/ECN 提前标记｜区分端到端预约 IntServ(RSVP) 与逐跳聚合 DiffServ",
               "target": "qos"
+            },
+            {
+              "label": "队列尾部丢包为何可能让多个流一起退让",
+              "target": "qos",
+              "lessonAnchor": "net-topic-queue-loss-feedback"
+            },
+            {
+              "label": "看队列从积压到提早发出反馈",
+              "target": "qos",
+              "lessonAnchor": "net-topic-queue-management-visual"
             }
           ]
         }
@@ -1400,6 +1475,716 @@
         }
       ],
       "sectionId": "udp-tcp"
+    },
+    {
+      "type": "net-guide-udp-segment",
+      "title": "UDP 首部与参与校验的数据",
+      "caption": "伪首部只参与运算。长度字段从 UDP 首部起算，不包含伪首部。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "UDP 首部",
+            "fields": [
+              {
+                "label": "源端口",
+                "weight": 1,
+                "emphasis": false,
+                "note": "16 bit"
+              },
+              {
+                "label": "目的端口",
+                "weight": 1,
+                "emphasis": true,
+                "note": "16 bit"
+              },
+              {
+                "label": "长度",
+                "weight": 1,
+                "emphasis": false,
+                "note": "16 bit"
+              },
+              {
+                "label": "校验和",
+                "weight": 1,
+                "emphasis": false,
+                "note": "16 bit"
+              }
+            ]
+          },
+          {
+            "name": "校验输入",
+            "fields": [
+              {
+                "label": "IP 伪首部",
+                "weight": 2,
+                "emphasis": false
+              },
+              {
+                "label": "UDP 首部",
+                "weight": 2,
+                "emphasis": true
+              },
+              {
+                "label": "应用数据",
+                "weight": 3,
+                "emphasis": true
+              },
+              {
+                "label": "按需补零",
+                "weight": 1,
+                "emphasis": false
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "udp-tcp"
+    },
+    {
+      "type": "net-guide-checksum-end-around",
+      "title": "16 位反码加法如何处理溢出",
+      "caption": "接收端把 0x0002 和 0xFFFD 按相同方法相加，得到全 1。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "发送端",
+            "fields": [
+              {
+                "label": "0xFFFE + 0x0003",
+                "weight": 3,
+                "emphasis": false
+              },
+              {
+                "label": "0x10001",
+                "weight": 2,
+                "emphasis": true
+              },
+              {
+                "label": "回卷 0x0002",
+                "weight": 3,
+                "emphasis": false
+              },
+              {
+                "label": "取反 0xFFFD",
+                "weight": 3,
+                "emphasis": true
+              }
+            ]
+          },
+          {
+            "name": "接收端",
+            "fields": [
+              {
+                "label": "0x0002 + 0xFFFD",
+                "weight": 4,
+                "emphasis": false
+              },
+              {
+                "label": "结果 0xFFFF",
+                "weight": 4,
+                "emphasis": true
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "udp-tcp"
+    },
+    {
+      "type": "net-guide-congestion-feedback",
+      "title": "开环预防与闭环调整",
+      "caption": "路径信号可能是丢包、队列时延或显式标记。接收窗口仍单独保护接收缓存。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "事前",
+            "fields": [
+              {
+                "label": "容量规划",
+                "weight": 2,
+                "emphasis": false
+              },
+              {
+                "label": "准入与资源预留",
+                "weight": 3,
+                "emphasis": true
+              }
+            ]
+          },
+          {
+            "name": "事后",
+            "fields": [
+              {
+                "label": "检测到反馈",
+                "weight": 2,
+                "emphasis": true
+              },
+              {
+                "label": "发送端缩小注入",
+                "weight": 3,
+                "emphasis": false
+              },
+              {
+                "label": "观察新反馈",
+                "weight": 2,
+                "emphasis": false
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "congestion"
+    },
+    {
+      "type": "net-guide-fast-retransmit-acks",
+      "title": "从首个 ACK 到第三个重复 ACK",
+      "caption": "初次 ACK 不属于重复计数。相同确认值表示缺口尚未被填上。",
+      "wide": true,
+      "diagram": {
+        "kind": "sequence",
+        "lanes": [
+          "TCP 发送端",
+          "TCP 接收端"
+        ],
+        "events": [
+          {
+            "from": 1,
+            "to": 0,
+            "label": "首个 ACK 600"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "重复 ACK 600，第 1 次"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "重复 ACK 600，第 2 次"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "重复 ACK 600，第 3 次"
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "立即补发从 600 开始的段"
+          }
+        ]
+      },
+      "sectionId": "congestion"
+    },
+    {
+      "type": "net-guide-karn",
+      "title": "重传后的 ACK 对应原段还是新段",
+      "caption": "没有能够区分两次发送的时间信息时，这个确认不能直接作为 RTT 样本。",
+      "wide": true,
+      "diagram": {
+        "kind": "sequence",
+        "lanes": [
+          "发送端",
+          "接收端"
+        ],
+        "events": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "首次发送段 Seq=100"
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "超时后重发 Seq=100"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "ACK，无从区分对应哪一次"
+          }
+        ]
+      },
+      "sectionId": "timeout"
+    },
+    {
+      "type": "net-guide-tcp-window-borders",
+      "title": "四个连续的发送缓存区间",
+      "caption": "ACK 推动左边界，窗口总量决定允许发送区间的右端。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "ACK 到达前",
+            "fields": [
+              {
+                "label": "已确认",
+                "weight": 2,
+                "emphasis": false
+              },
+              {
+                "label": "已发未确认",
+                "weight": 3,
+                "emphasis": true
+              },
+              {
+                "label": "允许但未发",
+                "weight": 2,
+                "emphasis": false
+              },
+              {
+                "label": "窗口之外",
+                "weight": 2,
+                "emphasis": false
+              }
+            ]
+          },
+          {
+            "name": "ACK 确认新字节",
+            "fields": [
+              {
+                "label": "已确认",
+                "weight": 4,
+                "emphasis": false
+              },
+              {
+                "label": "仍在途",
+                "weight": 1,
+                "emphasis": true
+              },
+              {
+                "label": "允许但未发",
+                "weight": 4,
+                "emphasis": false
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "tcp-reliability"
+    },
+    {
+      "type": "net-guide-tcp-receive-cache",
+      "title": "从接收窗口找第一个还没有收到的字节",
+      "caption": "应用已经读取的数据可以移出缓存。乱序缓存不提高累计 ACK，缺口补齐才提高。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "接收缓存",
+            "fields": [
+              {
+                "label": "已交付应用",
+                "weight": 2,
+                "emphasis": false
+              },
+              {
+                "label": "在缓存待交付",
+                "weight": 2,
+                "emphasis": false
+              },
+              {
+                "label": "缺失",
+                "weight": 2,
+                "emphasis": true
+              },
+              {
+                "label": "乱序已缓存",
+                "weight": 2,
+                "emphasis": true
+              },
+              {
+                "label": "未到达",
+                "weight": 2,
+                "emphasis": false
+              }
+            ]
+          },
+          {
+            "name": "累计 ACK",
+            "fields": [
+              {
+                "label": "从已到达的连续前缀向右",
+                "weight": 4,
+                "emphasis": false
+              },
+              {
+                "label": "停在缺失开头",
+                "weight": 3,
+                "emphasis": true
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "tcp-reliability"
+    },
+    {
+      "type": "net-guide-sack-blocks",
+      "title": "累计 ACK 停住，SACK 单独标出已收块",
+      "caption": "第一行表示补发之前。第二行补齐后 ACK 连续推进。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "乱序时",
+            "fields": [
+              {
+                "label": "缺口",
+                "weight": 2,
+                "emphasis": true,
+                "note": "1001–1300"
+              },
+              {
+                "label": "已缓存",
+                "weight": 2,
+                "emphasis": true,
+                "note": "1301–1600"
+              },
+              {
+                "label": "后续",
+                "weight": 1,
+                "emphasis": false
+              }
+            ]
+          },
+          {
+            "name": "重传到达",
+            "fields": [
+              {
+                "label": "已补齐",
+                "weight": 2,
+                "emphasis": true,
+                "note": "1001–1300"
+              },
+              {
+                "label": "可交付",
+                "weight": 2,
+                "emphasis": true,
+                "note": "1301–1600"
+              },
+              {
+                "label": "下一期待",
+                "weight": 1,
+                "emphasis": false,
+                "note": "1601"
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "tcp-reliability"
+    },
+    {
+      "type": "net-guide-old-syn-timeline",
+      "title": "旧 SYN 到达时为什么不能只靠前两步",
+      "caption": "服务端收到一个延迟的旧请求，若收不到最后确认，就不会把半开状态当作已经建立。",
+      "wide": true,
+      "diagram": {
+        "kind": "sequence",
+        "lanes": [
+          "曾发起连接的主机",
+          "服务端"
+        ],
+        "events": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "旧 SYN 后来才到达"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "服务端发出 SYN+ACK"
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "本次所需的最终 ACK 未到",
+            "lost": true
+          }
+        ]
+      },
+      "sectionId": "tcp-open"
+    },
+    {
+      "type": "net-guide-tcp-state-labels",
+      "title": "FIN 与 ACK 推动的两个状态序列",
+      "caption": "举例是服务端晚些完成发送。合发 FIN+ACK 或同时关闭时会走其他状态。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "主动关闭端",
+            "fields": [
+              {
+                "label": "ESTABLISHED",
+                "weight": 1.25,
+                "emphasis": false
+              },
+              {
+                "label": "FIN-WAIT-1",
+                "weight": 1.15,
+                "emphasis": false
+              },
+              {
+                "label": "FIN-WAIT-2",
+                "weight": 1.15,
+                "emphasis": false
+              },
+              {
+                "label": "TIME-WAIT",
+                "weight": 1.1,
+                "emphasis": true
+              },
+              {
+                "label": "CLOSED",
+                "weight": 0.85,
+                "emphasis": false
+              }
+            ]
+          },
+          {
+            "name": "被动关闭端",
+            "fields": [
+              {
+                "label": "ESTABLISHED",
+                "weight": 2,
+                "emphasis": false
+              },
+              {
+                "label": "CLOSE-WAIT",
+                "weight": 2,
+                "emphasis": false
+              },
+              {
+                "label": "LAST-ACK",
+                "weight": 2,
+                "emphasis": false
+              },
+              {
+                "label": "CLOSED",
+                "weight": 2,
+                "emphasis": false
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "tcp-close"
+    },
+    {
+      "type": "net-guide-tcp-keepalive",
+      "title": "长时间空闲后的保活探测",
+      "caption": "这是一种可配置的连接存活检查，不等于拥塞探测或零窗口探测。",
+      "wide": true,
+      "diagram": {
+        "kind": "sequence",
+        "lanes": [
+          "启用了保活的端点",
+          "对端"
+        ],
+        "events": [
+          {
+            "from": 0,
+            "to": 1,
+            "label": "正常通信后连接长时间空闲"
+          },
+          {
+            "from": 0,
+            "to": 1,
+            "label": "保持空闲超过阈值，发保活探测"
+          },
+          {
+            "from": 1,
+            "to": 0,
+            "label": "对端确认，连接继续保留"
+          }
+        ]
+      },
+      "sectionId": "tcp-close"
+    },
+    {
+      "type": "net-guide-tcp-wrap-relative",
+      "title": "绝对位置到线上 32 位序号的映射",
+      "caption": "图中的初始位置是任取的教学起点。算式为初始序号加位置后对 2³² 取模。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "相对位置",
+            "fields": [
+              {
+                "label": "0",
+                "weight": 1,
+                "emphasis": false
+              },
+              {
+                "label": "1",
+                "weight": 1,
+                "emphasis": false
+              },
+              {
+                "label": "2",
+                "weight": 1,
+                "emphasis": true
+              },
+              {
+                "label": "3",
+                "weight": 1,
+                "emphasis": false
+              }
+            ]
+          },
+          {
+            "name": "线上序号",
+            "fields": [
+              {
+                "label": "4294967294",
+                "weight": 2,
+                "emphasis": false
+              },
+              {
+                "label": "4294967295",
+                "weight": 2,
+                "emphasis": false
+              },
+              {
+                "label": "0",
+                "weight": 2,
+                "emphasis": true
+              },
+              {
+                "label": "1",
+                "weight": 2,
+                "emphasis": false
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "tcp-header"
+    },
+    {
+      "type": "net-guide-red-thresholds",
+      "title": "平均队列越长，RED 越早发出反馈",
+      "caption": "纵向理解为综合标记或丢包概率。此处展示简化的教科书概率曲线。",
+      "wide": true,
+      "diagram": {
+        "kind": "plot",
+        "maxX": 10,
+        "maxY": 5,
+        "xLabel": "平均队列长度",
+        "yLabel": "反馈概率",
+        "gridX": [
+          3,
+          7
+        ],
+        "ticks": [
+          [
+            "x",
+            3,
+            "低阈值"
+          ],
+          [
+            "x",
+            7,
+            "高阈值"
+          ]
+        ],
+        "series": [
+          {
+            "label": "反馈概率",
+            "points": [
+              [
+                0,
+                0
+              ],
+              [
+                3,
+                0
+              ],
+              [
+                7,
+                3
+              ],
+              [
+                7,
+                5
+              ],
+              [
+                10,
+                5
+              ]
+            ]
+          }
+        ]
+      },
+      "sectionId": "qos"
+    },
+    {
+      "type": "net-guide-early-congestion-signal",
+      "title": "尾部满队列与主动反馈的区别",
+      "caption": "标记或丢包发出拥塞信号，最终能否减小在途量取决于端点配合。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "尾部丢弃",
+            "fields": [
+              {
+                "label": "队列未满",
+                "weight": 4,
+                "emphasis": false
+              },
+              {
+                "label": "队列已满",
+                "weight": 2,
+                "emphasis": true
+              },
+              {
+                "label": "到达包被丢弃",
+                "weight": 2,
+                "emphasis": false
+              }
+            ]
+          },
+          {
+            "name": "主动管理",
+            "fields": [
+              {
+                "label": "队列较短",
+                "weight": 3,
+                "emphasis": false
+              },
+              {
+                "label": "平均长度升高",
+                "weight": 3,
+                "emphasis": true
+              },
+              {
+                "label": "提早标记或丢弃",
+                "weight": 2,
+                "emphasis": false
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "qos"
     }
-  ]
+  ],
+  "introduction": "<p>IP 把数据送到目标主机，却没说该给浏览器、文件传输程序还是邮件进程。传输层用端口标识通信端点。接下来沿一条连接看如何处理快慢、乱序、丢包和关闭。</p><p>先比较 <a href=\"#udp-tcp\">UDP 与 TCP</a>，再依次读 <a href=\"#tcp-header\">TCP 序号</a>、<a href=\"#tcp-open\">连接建立</a>、<a href=\"#flow-control\">可发送窗口</a> 和 <a href=\"#congestion\">路径拥塞</a>。</p>"
 }

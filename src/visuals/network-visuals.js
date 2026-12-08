@@ -28,7 +28,9 @@
     const { lanes, events } = diagram;
     const height = 86 + events.length * 49;
     const laneX = index => 108 + index * (width - 216) / (lanes.length - 1);
-    const laneWidth = lanes.length > 4 ? 116 : 140;
+    const laneWidth = lanes.length > 4 ? 116 : lanes.length <= 3
+      ? Math.max(140, Math.min(168, Math.ceil(Math.max(...lanes.map(n => textWidth(n, 15))) + 24)))
+      : 140;
     const heads = lanes.map((name, i) => {
       const x = laneX(i);
       return box(x - laneWidth / 2, 12, laneWidth, 32, 'var(--accent-soft)') + label(x, 33, name) +
@@ -114,13 +116,15 @@
     const available = width - start - 14;
     const content = diagram.rows.map((row, i) => {
       const y = 14 + i * 57;
-      const total = row.fields.reduce((sum, field) => sum + field.weight, 0);
+      const weights = row.fields.map(field => Math.max(0.5, Number(field.weight) || 1));
+      const total = weights.reduce((sum, w) => sum + w, 0);
       let x = start;
       const blocks = row.fields.map((field, j) => {
-        const size = field.weight * available / total;
+        const size = weights[j] * available / total;
+        const fontSize = size < 58 ? 11 : size < 74 ? 12 : 14;
         const block = box(x + 2, y, size - 4, 40, field.emphasis ? 'var(--accent-soft)' : undefined) +
-          label(x + size / 2, y + (field.note ? 16 : 25), field.label, size < 74 ? 12 : 14) +
-          (field.note ? label(x + size / 2, y + 34, field.note, 11, 'var(--muted)') : '');
+          label(x + size / 2, y + (field.note ? 16 : 25), field.label, fontSize) +
+          (field.note ? label(x + size / 2, y + 34, field.note, size < 58 ? 10 : 11, 'var(--muted)') : '');
         x += size;
         return part(`${i + 1}-${j + 1}`, block);
       }).join('');

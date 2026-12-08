@@ -9,7 +9,7 @@
       "keyTakeaway": "四大特性（机械/电气/功能/过程）核对接口互通；牢记综合布线六大子系统（水平线缆 ≤ 90 m）与 T568B 线序（白橙/橙/白绿/蓝/白蓝/绿/白棕/棕）。",
       "example": "两端端口能插接，说明机械条件可能满足。若允许电平不同，仍可能无法正常通信。",
       "pitfall": "传输媒体承载信号。帧校验和 IP 转发分属更高层。",
-      "bodyHtml": "<h4>物理层四大接口特性与 DTE / DCE</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">接口特性</th><th scope=\"col\">规定内容</th><th scope=\"col\">典型示例（如 RS-232 / RJ-45）</th></tr></thead><tbody><tr><td><code>机械特性</code></td><td>接线器的形状、尺寸、引脚数目与排列、锁定方式</td><td>RJ-45 8P8C 水晶头、RS-232 的 DB-25 / DE-9 串口接头</td></tr><tr><td><code>电气特性</code></td><td>各引脚电压/电流范围、阻抗匹配、最大速率与传输距离</td><td>RS-232 采用负逻辑：<code>−15 V ~ −3 V</code> 表示逻辑 1，<code>+3 V ~ +15 V</code> 表示逻辑 0</td></tr><tr><td><code>功能特性</code></td><td>某根导线或特定电平所代表的具体功能含义</td><td>标明哪根引脚负责发送数据（TXD）、接收数据（RXD）或接地（GND）</td></tr><tr><td><code>过程特性</code></td><td>不同功能事件出现的先后次序与交互时序</td><td>呼叫建立、握手应答、数据传送到拆线的状态切换顺序</td></tr></tbody></table><p><strong>DTE vs DCE</strong>：用户侧终端设备（如计算机、路由器）称为<strong>数据终端设备（DTE）</strong>；连接信道、负责信号变换与提供同步时钟的设备（如调制解调器 Modem、CSU/DSU）称为<strong>数据电路终接设备（DCE）</strong>。</p><h4>结构化综合布线六大子系统（高频工程考点）</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">子系统名称</th><th scope=\"col\">覆盖范围与组成</th><th scope=\"col\">选材与距离要点</th></tr></thead><tbody><tr><td><code>工作区子系统</code></td><td>用户终端网卡到墙面信息插座（含跳线与适配器）</td><td>跳线长度一般不超过 5 m，常用 RJ-45 信息模块</td></tr><tr><td><code>水平（配线）子系统</code></td><td>信息插座到本楼层配线间（FD）配线架的布线</td><td>多用超五类/六类 UTP，<strong>永久链路 ≤ 90 m</strong>（加两端跳线总长 ≤ 100 m）</td></tr><tr><td><code>管理子系统</code></td><td>楼层配线间内的配线架、跳线、标签与色标管理</td><td>实现水平线缆与垂直干线的灵活跳接与故障快速隔离</td></tr><tr><td><code>干线（垂直）子系统</code></td><td>设备间主配线架（BD）到各楼层配线间（FD）的竖井通道</td><td>承载高汇总流量，多采用多模/单模光缆与大对数语音电缆</td></tr><tr><td><code>设备间子系统</code></td><td>核心交换机、路由器、服务器与总配线架所在的中心机房</td><td>需考虑供电 UPS、防静电地板、精密空调与可靠接地</td></tr><tr><td><code>建筑群子系统</code></td><td>不同建筑物之间通过管道、架空或直埋互联的线缆</td><td>跨楼抗雷击、防电磁干扰，通常采用<strong>单模或多模室外光缆</strong></td></tr></tbody></table><h4>双绞线 T568A / T568B 线序与直通/交叉线</h4><ul><li><strong>T568B 线序（1–8 脚，工程最常用）</strong>：<code>白橙、橙、白绿、蓝、白蓝、绿、白棕、棕</code>；<strong>T568A</strong> 将 1↔3、2↔6 互换，即 <code>白绿、绿、白橙、蓝、白蓝、橙、白棕、棕</code>。</li><li><strong>直通线 vs 交叉线</strong>：两端同用 T568B（或同用 A）为<strong>直通线</strong>，用于连接<strong>异种设备</strong>（PC↔交换机、交换机↔路由器）；一端 A 一端 B 为<strong>交叉线</strong>，用于连接<strong>同种设备</strong>（PC↔PC、PC↔路由器、交换机↔交换机）。现代千兆网卡与交换机普遍支持 <strong>Auto MDI/MDI-X</strong> 自动翻转，直通线即可互通。</li><li><strong>常用线路测试仪</strong>：铜缆定位断路/短路用 <strong>TDR（时域反射计）</strong>；光缆测量衰减、断点与熔接损耗用 <strong>OTDR（光时域反射计）</strong>。</li></ul>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-physical-interface\">让两端对接同一条物理链路</h4><p>物理层负责在介质上传送原始比特。接头怎样插、哪根针脚接哪根线是机械问题。允许电平与阻抗是电气问题。针脚在发送或接收时有什么作用是功能问题。何时驱动和采样是规程问题。</p><p>在传统 100BASE-TX 双绞线上，进一步区分差分线对和插头编号。以典型 MDI 端口为例，1/2 是一对，3/6 是另一对。收发角色会因 MDIX 或自动交叉而变化。T568B 的八色顺序按针脚编号为白橙、橙、白绿、蓝、白蓝、绿、白棕、棕。电平差可帮助抵消同向干扰。</p><div data-lesson-visual=\"net-physical-basics\"></div><div data-lesson-visual=\"net-guide-pin-pairs\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>物理层四大接口特性与 DTE / DCE</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">接口特性</th><th scope=\"col\">规定内容</th><th scope=\"col\">典型示例（如 RS-232 / RJ-45）</th></tr></thead><tbody><tr><td><code>机械特性</code></td><td>接线器的形状、尺寸、引脚数目与排列、锁定方式</td><td>RJ-45 8P8C 水晶头、RS-232 的 DB-25 / DE-9 串口接头</td></tr><tr><td><code>电气特性</code></td><td>各引脚电压/电流范围、阻抗匹配、最大速率与传输距离</td><td>RS-232 采用负逻辑：<code>−15 V ~ −3 V</code> 表示逻辑 1，<code>+3 V ~ +15 V</code> 表示逻辑 0</td></tr><tr><td><code>功能特性</code></td><td>某根导线或特定电平所代表的具体功能含义</td><td>标明哪根引脚负责发送数据（TXD）、接收数据（RXD）或接地（GND）</td></tr><tr><td><code>过程特性</code></td><td>不同功能事件出现的先后次序与交互时序</td><td>呼叫建立、握手应答、数据传送到拆线的状态切换顺序</td></tr></tbody></table><p><strong>DTE vs DCE</strong>：用户侧终端设备（如计算机、路由器）称为<strong>数据终端设备（DTE）</strong>；连接信道、负责信号变换与提供同步时钟的设备（如调制解调器 Modem、CSU/DSU）称为<strong>数据电路终接设备（DCE）</strong>。</p><h4>结构化综合布线六大子系统（高频工程考点）</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">子系统名称</th><th scope=\"col\">覆盖范围与组成</th><th scope=\"col\">选材与距离要点</th></tr></thead><tbody><tr><td><code>工作区子系统</code></td><td>用户终端网卡到墙面信息插座（含跳线与适配器）</td><td>跳线长度一般不超过 5 m，常用 RJ-45 信息模块</td></tr><tr><td><code>水平（配线）子系统</code></td><td>信息插座到本楼层配线间（FD）配线架的布线</td><td>多用超五类/六类 UTP，<strong>永久链路 ≤ 90 m</strong>（加两端跳线总长 ≤ 100 m）</td></tr><tr><td><code>管理子系统</code></td><td>楼层配线间内的配线架、跳线、标签与色标管理</td><td>实现水平线缆与垂直干线的灵活跳接与故障快速隔离</td></tr><tr><td><code>干线（垂直）子系统</code></td><td>设备间主配线架（BD）到各楼层配线间（FD）的竖井通道</td><td>承载高汇总流量，多采用多模/单模光缆与大对数语音电缆</td></tr><tr><td><code>设备间子系统</code></td><td>核心交换机、路由器、服务器与总配线架所在的中心机房</td><td>需考虑供电 UPS、防静电地板、精密空调与可靠接地</td></tr><tr><td><code>建筑群子系统</code></td><td>不同建筑物之间通过管道、架空或直埋互联的线缆</td><td>跨楼抗雷击、防电磁干扰，通常采用<strong>单模或多模室外光缆</strong></td></tr></tbody></table><h4>双绞线 T568A / T568B 线序与直通/交叉线</h4><ul><li><strong>T568B 线序（1–8 脚，工程最常用）</strong>：<code>白橙、橙、白绿、蓝、白蓝、绿、白棕、棕</code>；<strong>T568A</strong> 将 1↔3、2↔6 互换，即 <code>白绿、绿、白橙、蓝、白蓝、橙、白棕、棕</code>。</li><li><strong>直通线 vs 交叉线</strong>：两端同用 T568B（或同用 A）为<strong>直通线</strong>，用于连接<strong>异种设备</strong>（PC↔交换机、交换机↔路由器）；一端 A 一端 B 为<strong>交叉线</strong>，用于连接<strong>同种设备</strong>（PC↔PC、PC↔路由器、交换机↔交换机）。现代千兆网卡与交换机普遍支持 <strong>Auto MDI/MDI-X</strong> 自动翻转，直通线即可互通。</li><li><strong>常用线路测试仪</strong>：铜缆定位断路/短路用 <strong>TDR（时域反射计）</strong>；光缆测量衰减、断点与熔接损耗用 <strong>OTDR（光时域反射计）</strong>。</li></ul></details>"
     },
     {
       "id": "media",
@@ -18,7 +18,7 @@
       "keyTakeaway": "记住命名格式“速率 + BASE + 介质/波长代号”：双绞线常规 100 m，多模光纤百米级，单模光纤公里级。",
       "example": "楼宇间跨距 800 m 需要千兆互联时，1000BASE-T（100 m）与 1000BASE-SX（多模 550 m）均超距，应选用 1000BASE-LX 单模光纤。",
       "pitfall": "10BASE2 的“2”并非正好 200 m，而是最大段长 185 m；10GBASE-T 在 Cat 6 上仅约 55 m，跑满 100 m 需 Cat 6A 及以上。",
-      "bodyHtml": "<h4>导引型媒体：双绞线、同轴电缆与光纤</h4><p><strong>双绞线</strong>靠两根绝缘铜线相互绞合抵消相邻线对串扰与外部电磁干扰，分为非屏蔽（UTP）与屏蔽（STP，屏蔽层需正确接地），常用 RJ-45 水晶头。常见工程等级中，Cat 5 支持 100 Mb/s，Cat 5e（超五类）与 Cat 6（六类）支持 1000BASE-T（1 Gb/s、100 m），Cat 6A（超六类）支持 10GBASE-T 跑满 100 m。</p><p><strong>同轴电缆</strong>由中心导体、绝缘层、屏蔽网和外护套同轴构成，抗干扰好但布线笨重、早期多采用半双工总线拓扑（50 Ω 基带同轴用于以太网，75 Ω 宽带同轴用于有线电视）。</p><p><strong>光纤</strong>利用纤芯与包层的折射率差产生全反射导光，完全抗电磁干扰、损耗低、保密性好。<strong>单模光纤（SMF，OS1/OS2）</strong>纤芯细（约 9 μm），配合激光源（1310 / 1550 nm）仅传单一模式，模间色散极低，适合公里级长距传输；<strong>多模光纤（MMF，OM1–OM4）</strong>纤芯较粗（50 / 62.5 μm），配合 LED / VCSEL（850 / 1300 nm）允许多模式传播，成本低但受模间色散限制，适合机房或楼内百米级互联。</p><h4>以太网物理层标准命名规则</h4><p>IEEE 802.3 常见标准采用 <code>&lt;速率&gt;&lt;信号方式&gt;-&lt;介质/特性代号&gt;</code> 格式（早期同轴省略连字符）：</p><ul><li><strong>速率</strong>：<code>10</code>、<code>100</code>、<code>1000</code> 表示 Mb/s，<code>10G</code> 表示 10 Gb/s。</li><li><strong>信号方式</strong>：<code>BASE</code> 表示基带数字信号传输（占满信道）；<code>BROAD</code> 表示宽带模拟调制传输。</li><li><strong>后缀代号</strong>：数字 <code>5</code> / <code>2</code> 表示同轴电缆最大段长（百米计，分别为 500 m / 185 m）；<code>T</code> / <code>TX</code> 表示双绞线（Twisted Pair）；光纤后缀中 <code>FX</code> 为百兆多模，<code>SX</code> / <code>SR</code> 为 850 nm 短波多模，<code>LX</code> / <code>LR</code> 为 1310 nm 长波单模（LX 亦兼容多模），<code>ER</code> 为 1550 nm 超长波单模。</li></ul><h4>常见有线以太网标准、距离与速率速查</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">标准型号</th><th scope=\"col\">传输介质</th><th scope=\"col\">标称速率</th><th scope=\"col\">单段最大距离</th><th scope=\"col\">编码与关键特点</th></tr></thead><tbody><tr><td><code>10BASE5</code></td><td>50 Ω 粗同轴电缆</td><td class=\"nowrap\">10 Mb/s</td><td>500 m</td><td>曼彻斯特编码，早期总线型骨干（粗缆）</td></tr><tr><td><code>10BASE2</code></td><td>50 Ω 细同轴电缆</td><td class=\"nowrap\">10 Mb/s</td><td>185 m（约 200 m）</td><td>曼彻斯特编码，BNC 接头总线型（细缆）</td></tr><tr><td><code>10BASE-T</code></td><td>Cat 3 / Cat 5 UTP（2 对）</td><td class=\"nowrap\">10 Mb/s</td><td>100 m</td><td>曼彻斯特编码，星形拓扑，RJ-45 接口</td></tr><tr><td><code>100BASE-TX</code></td><td>Cat 5 及以上 UTP（2 对）</td><td class=\"nowrap\">100 Mb/s</td><td>100 m</td><td>4B/5B + MLT-3，快速以太网主流，支持全双工</td></tr><tr><td><code>100BASE-FX</code></td><td>2 芯多模光纤（1300 nm）</td><td class=\"nowrap\">100 Mb/s</td><td>半双工 412 m / 全双工 2 km</td><td>4B/5B + NRZI，适合跨楼抗干扰场景</td></tr><tr><td><code>1000BASE-T</code></td><td>Cat 5e / Cat 6 UTP（4 对）</td><td class=\"nowrap\">1 Gb/s</td><td>100 m</td><td>PAM-5 + 回波消除，4 对线同时双向全双工</td></tr><tr><td><code>1000BASE-SX</code></td><td>多模光纤（850 nm 短波）</td><td class=\"nowrap\">1 Gb/s</td><td>220–550 m（OM2/OM3 达 550 m）</td><td>8B/10B 编码，机房与楼内短距千兆骨干</td></tr><tr><td><code>1000BASE-LX</code></td><td>单模光纤（1310 nm 长波）</td><td class=\"nowrap\">1 Gb/s</td><td>单模 5 km（兼容多模 550 m）</td><td>8B/10B 编码，园区跨楼与城域接入</td></tr><tr><td><code>10GBASE-T</code></td><td>Cat 6 / Cat 6A 双绞线</td><td class=\"nowrap\">10 Gb/s</td><td>Cat 6 约 55 m / Cat 6A 100 m</td><td>全双工万兆铜缆，对串扰与线缆规格敏感</td></tr><tr><td><code>10GBASE-SR</code></td><td>多模光纤（850 nm）</td><td class=\"nowrap\">10 Gb/s</td><td>OM3 300 m / OM4 400 m</td><td>64B/66B 编码，数据中心机柜间高速互联</td></tr><tr><td><code>10GBASE-LR/ER</code></td><td>单模光纤（1310 / 1550 nm）</td><td class=\"nowrap\">10 Gb/s</td><td>LR 10 km / ER 40 km</td><td>64B/66B 编码，城域与长距全双工骨干</td></tr></tbody></table><h4>非导引型媒体</h4><p>无线电波可在自由空间传播，不同频段在覆盖范围、绕射穿墙与可用带宽之间存在权衡。地面微波链路常要求视距传播，通信卫星可覆盖极广区域，但地球同步卫星约 36000 km 轨道高度会带来约 250–270 ms 的单程传播时延。红外与可见光链路方向性强但易被墙体遮挡。</p>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-physical-media\">沿着线走和从空气走的信号</h4><p>有线介质给信号提供固定的传播路径。双绞线通过成对绞合降低外部耦合。同轴电缆用中心导体、绝缘和外导体约束信号。光纤里，折射率较高的纤芯与包层构成导光结构。在几何光学入门模型中，满足临界角条件的光在界面全反射并继续前进。</p><p>光纤模式表示可稳定传播的场分布。多模光纤可有多种传播模式，脉冲更容易展宽。单模较适合远距离，还要匹配模块波长、速率和损耗。中继器再生信号，集线器把输入重复到其他端口，网络适配器连接主机与传输链路。</p><p>从中心向外看同轴是芯线、绝缘、屏蔽与外护套，从剖面看光纤是纤芯、较低折射率的包层和保护层。识别双绞线时重点看独立成对的绞合导线。</p><div data-lesson-visual=\"net-media\"></div><div data-lesson-visual=\"net-guide-media-physical\"></div><div data-lesson-visual=\"net-guide-cable-structure\"></div><div data-lesson-visual=\"net-guide-fiber-reflection\"></div><h4 class=\"network-lesson-heading\" id=\"net-topic-wireless-links\">无线电、地面微波与卫星的传播区别</h4><p>无线传播经过空气等空间介质。较低频段可具有较强绕射或穿透能力，具体仍取决于频段和环境。常见 ISM 频段作为工业、科学、医疗用途划分，不同地区允许使用的信道与功率不同。Wi-Fi 使用的部分频段与它重叠。</p><p>地面微波链路通常要有视距，建筑或地球曲率限制单跳距离，可用中继。地球同步轨道高度大、覆盖范围广，传播时间也长。中低轨卫星链路较短，但地面站往往要随卫星移动切换。红外、可见光和自由空间激光也可传输，遮挡、方向对准和光照环境影响性能。</p><div data-lesson-visual=\"net-guide-radio-paths\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>导引型媒体：双绞线、同轴电缆与光纤</h4><p><strong>双绞线</strong>靠两根绝缘铜线相互绞合抵消相邻线对串扰与外部电磁干扰，分为非屏蔽（UTP）与屏蔽（STP，屏蔽层需正确接地），常用 RJ-45 水晶头。常见工程等级中，Cat 5 支持 100 Mb/s，Cat 5e（超五类）与 Cat 6（六类）支持 1000BASE-T（1 Gb/s、100 m），Cat 6A（超六类）支持 10GBASE-T 跑满 100 m。</p><p><strong>同轴电缆</strong>由中心导体、绝缘层、屏蔽网和外护套同轴构成，抗干扰好但布线笨重、早期多采用半双工总线拓扑（50 Ω 基带同轴用于以太网，75 Ω 宽带同轴用于有线电视）。</p><p><strong>光纤</strong>利用纤芯与包层的折射率差产生全反射导光，完全抗电磁干扰、损耗低、保密性好。<strong>单模光纤（SMF，OS1/OS2）</strong>纤芯细（约 9 μm），配合激光源（1310 / 1550 nm）仅传单一模式，模间色散极低，适合公里级长距传输；<strong>多模光纤（MMF，OM1–OM4）</strong>纤芯较粗（50 / 62.5 μm），配合 LED / VCSEL（850 / 1300 nm）允许多模式传播，成本低但受模间色散限制，适合机房或楼内百米级互联。</p><h4>以太网物理层标准命名规则</h4><p>IEEE 802.3 常见标准采用 <code>&lt;速率&gt;&lt;信号方式&gt;-&lt;介质/特性代号&gt;</code> 格式（早期同轴省略连字符）：</p><ul><li><strong>速率</strong>：<code>10</code>、<code>100</code>、<code>1000</code> 表示 Mb/s，<code>10G</code> 表示 10 Gb/s。</li><li><strong>信号方式</strong>：<code>BASE</code> 表示基带数字信号传输（占满信道）；<code>BROAD</code> 表示宽带模拟调制传输。</li><li><strong>后缀代号</strong>：数字 <code>5</code> / <code>2</code> 表示同轴电缆最大段长（百米计，分别为 500 m / 185 m）；<code>T</code> / <code>TX</code> 表示双绞线（Twisted Pair）；光纤后缀中 <code>FX</code> 为百兆多模，<code>SX</code> / <code>SR</code> 为 850 nm 短波多模，<code>LX</code> / <code>LR</code> 为 1310 nm 长波单模（LX 亦兼容多模），<code>ER</code> 为 1550 nm 超长波单模。</li></ul><h4>常见有线以太网标准、距离与速率速查</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">标准型号</th><th scope=\"col\">传输介质</th><th scope=\"col\">标称速率</th><th scope=\"col\">单段最大距离</th><th scope=\"col\">编码与关键特点</th></tr></thead><tbody><tr><td><code>10BASE5</code></td><td>50 Ω 粗同轴电缆</td><td class=\"nowrap\">10 Mb/s</td><td>500 m</td><td>曼彻斯特编码，早期总线型骨干（粗缆）</td></tr><tr><td><code>10BASE2</code></td><td>50 Ω 细同轴电缆</td><td class=\"nowrap\">10 Mb/s</td><td>185 m（约 200 m）</td><td>曼彻斯特编码，BNC 接头总线型（细缆）</td></tr><tr><td><code>10BASE-T</code></td><td>Cat 3 / Cat 5 UTP（2 对）</td><td class=\"nowrap\">10 Mb/s</td><td>100 m</td><td>曼彻斯特编码，星形拓扑，RJ-45 接口</td></tr><tr><td><code>100BASE-TX</code></td><td>Cat 5 及以上 UTP（2 对）</td><td class=\"nowrap\">100 Mb/s</td><td>100 m</td><td>4B/5B + MLT-3，快速以太网主流，支持全双工</td></tr><tr><td><code>100BASE-FX</code></td><td>2 芯多模光纤（1300 nm）</td><td class=\"nowrap\">100 Mb/s</td><td>半双工 412 m / 全双工 2 km</td><td>4B/5B + NRZI，适合跨楼抗干扰场景</td></tr><tr><td><code>1000BASE-T</code></td><td>Cat 5e / Cat 6 UTP（4 对）</td><td class=\"nowrap\">1 Gb/s</td><td>100 m</td><td>PAM-5 + 回波消除，4 对线同时双向全双工</td></tr><tr><td><code>1000BASE-SX</code></td><td>多模光纤（850 nm 短波）</td><td class=\"nowrap\">1 Gb/s</td><td>220–550 m（OM2/OM3 达 550 m）</td><td>8B/10B 编码，机房与楼内短距千兆骨干</td></tr><tr><td><code>1000BASE-LX</code></td><td>单模光纤（1310 nm 长波）</td><td class=\"nowrap\">1 Gb/s</td><td>单模 5 km（兼容多模 550 m）</td><td>8B/10B 编码，园区跨楼与城域接入</td></tr><tr><td><code>10GBASE-T</code></td><td>Cat 6 / Cat 6A 双绞线</td><td class=\"nowrap\">10 Gb/s</td><td>Cat 6 约 55 m / Cat 6A 100 m</td><td>全双工万兆铜缆，对串扰与线缆规格敏感</td></tr><tr><td><code>10GBASE-SR</code></td><td>多模光纤（850 nm）</td><td class=\"nowrap\">10 Gb/s</td><td>OM3 300 m / OM4 400 m</td><td>64B/66B 编码，数据中心机柜间高速互联</td></tr><tr><td><code>10GBASE-LR/ER</code></td><td>单模光纤（1310 / 1550 nm）</td><td class=\"nowrap\">10 Gb/s</td><td>LR 10 km / ER 40 km</td><td>64B/66B 编码，城域与长距全双工骨干</td></tr></tbody></table><h4>非导引型媒体</h4><p>无线电波可在自由空间传播，不同频段在覆盖范围、绕射穿墙与可用带宽之间存在权衡。地面微波链路常要求视距传播，通信卫星可覆盖极广区域，但地球同步卫星约 36000 km 轨道高度会带来约 250–270 ms 的单程传播时延。红外与可见光链路方向性强但易被墙体遮挡。</p></details>"
     },
     {
       "id": "direction",
@@ -27,7 +27,7 @@
       "keyTakeaway": "串并看线路数，同步/异步看时钟边界（异步每字符带起止位开销），单/半/全双工看收发方向，基带/宽带看是否载波调制。",
       "example": "用 1 个起始位、8 个数据位、1 个停止位传一个字符，净荷占 8/10，即 80%。",
       "pitfall": "同步或异步描述时钟与边界约定，和链路支持几个方向是不同维度。",
-      "bodyHtml": "<h4>串行 vs 并行、同步 vs 异步</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">对比维度</th><th scope=\"col\">方式 A</th><th scope=\"col\">方式 B</th><th scope=\"col\">工程取舍与计算要点</th></tr></thead><tbody><tr><td>线路组织</td><td><code>串行传输</code>：单通道按位依次传送</td><td><code>并行传输</code>：多线同时传多位</td><td>长距离高速通信普遍采用<strong>串行</strong>（并行多线存在时钟偏斜与线间串扰，仅适于板内/芯片总线）</td></tr><tr><td>时钟边界</td><td><code>异步传输</code>：以字符为单位，前后加 1 个起始位和 1–2 个停止位</td><td><code>同步传输</code>：以帧/块连续发送，靠前导同步码或线路编码恢复时钟</td><td>异步实现简单但开销大：若 1 起始位 + 8 数据位 + 1 校验位 + 1 停止位 = 11 bit，则<strong>有效效率 = 8/11 ≈ 72.7%</strong>；同步传输效率高</td></tr><tr><td>信号形态</td><td><code>基带传输</code>：直接在线路上传送数字脉冲信号</td><td><code>宽带传输</code>：将数字信号调制到模拟载波上传送</td><td>基带占满整个信道，适合近距离局域网（如 100BASE-TX）；宽带可配合 FDM 复用多路信道，适合远距离传输</td></tr></tbody></table><h4>三种通信方向对比</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">通信方式</th><th scope=\"col\">方向特征</th><th scope=\"col\">典型示例</th></tr></thead><tbody><tr><td><code>单工（Simplex）</code></td><td>仅支持单一固定方向发送，接收端无法回传</td><td>无线电广播、有线电视单向广播</td></tr><tr><td><code>半双工（Half-Duplex）</code></td><td>双方均可收发，但<strong>同一时刻只能一方发送</strong></td><td>对讲机、早期集线器共享以太网（10BASE2/5）、常规单信道 Wi-Fi</td></tr><tr><td><code>全双工（Full-Duplex）</code></td><td>双方<strong>同一时刻可同时发送与接收</strong>，信道吞吐翻倍</td><td>现代交换式全双工以太网（100BASE-TX / 1000BASE-T）、电话通信</td></tr></tbody></table>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-clocking-and-direction\">比特按什么节奏到达，通信能不能同时向两边走</h4><p>串行用同一路依次传位。并行同时用多路发多位，距离较长时各路线长差会导致位难以在同一时刻采到。同步传输可由共同约定或从信号中恢复时钟，不需要每个字符都加开始和结束位。</p><p>异步串口以字符为单位重新对齐。常见 8N1 是 1 个起始位、8 个数据位、无奇偶位、1 个停止位。9600 bit/s 线速每字符占 10 bit，理想连续发送约 960 字符每秒。</p><p>单工只能一个方向。半双工两个方向轮流发送。全双工可以同时收发。收发方向与同步异步描述不同的事情。</p><div data-lesson-visual=\"net-guide-serial-and-parallel\"></div><div data-lesson-visual=\"net-direction\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>串行 vs 并行、同步 vs 异步</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">对比维度</th><th scope=\"col\">方式 A</th><th scope=\"col\">方式 B</th><th scope=\"col\">工程取舍与计算要点</th></tr></thead><tbody><tr><td>线路组织</td><td><code>串行传输</code>：单通道按位依次传送</td><td><code>并行传输</code>：多线同时传多位</td><td>长距离高速通信普遍采用<strong>串行</strong>（并行多线存在时钟偏斜与线间串扰，仅适于板内/芯片总线）</td></tr><tr><td>时钟边界</td><td><code>异步传输</code>：以字符为单位，前后加 1 个起始位和 1–2 个停止位</td><td><code>同步传输</code>：以帧/块连续发送，靠前导同步码或线路编码恢复时钟</td><td>异步实现简单但开销大：若 1 起始位 + 8 数据位 + 1 校验位 + 1 停止位 = 11 bit，则<strong>有效效率 = 8/11 ≈ 72.7%</strong>；同步传输效率高</td></tr><tr><td>信号形态</td><td><code>基带传输</code>：直接在线路上传送数字脉冲信号</td><td><code>宽带传输</code>：将数字信号调制到模拟载波上传送</td><td>基带占满整个信道，适合近距离局域网（如 100BASE-TX）；宽带可配合 FDM 复用多路信道，适合远距离传输</td></tr></tbody></table><h4>三种通信方向对比</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">通信方式</th><th scope=\"col\">方向特征</th><th scope=\"col\">典型示例</th></tr></thead><tbody><tr><td><code>单工（Simplex）</code></td><td>仅支持单一固定方向发送，接收端无法回传</td><td>无线电广播、有线电视单向广播</td></tr><tr><td><code>半双工（Half-Duplex）</code></td><td>双方均可收发，但<strong>同一时刻只能一方发送</strong></td><td>对讲机、早期集线器共享以太网（10BASE2/5）、常规单信道 Wi-Fi</td></tr><tr><td><code>全双工（Full-Duplex）</code></td><td>双方<strong>同一时刻可同时发送与接收</strong>，信道吞吐翻倍</td><td>现代交换式全双工以太网（100BASE-TX / 1000BASE-T）、电话通信</td></tr></tbody></table></details>"
     },
     {
       "id": "encoding",
@@ -36,7 +36,7 @@
       "keyTakeaway": "曼彻斯特与差分曼彻斯特编码效率均为 50%（波特率 = 2 × 比特率）；QAM 比特率 = 波特率 × log₂ M；标准 PCM 语音 = 8000 Hz × 8 bit = 64 kb/s。",
       "example": "16-QAM 一个码元表示 4 bit，忽略纠错和其他开销时，2 Mbaud 可携带 8 Mb/s。",
       "pitfall": "载波相位状态有多少种，要与实际可区分的组合共同判断。信号图上的一个跳变不总对应一个数据位。",
-      "bodyHtml": "<h4>常见基带线路编码与编码效率对比</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">编码方式</th><th scope=\"col\">编码规则</th><th scope=\"col\">自同步能力</th><th scope=\"col\">编码效率与典型应用</th></tr></thead><tbody><tr><td><code>NRZ</code>（不归零）</td><td>高/低电平分别表示 1/0，位内电平不变</td><td>弱（长连 0 或连 1 易失步）</td><td>100%，一般需额外时钟线</td></tr><tr><td><code>NRZI</code>（反转不归零）</td><td>遇 1 电平翻转，遇 0 保持不变</td><td>较弱（长连 0 仍无跳变）</td><td>常与 4B/5B 组合用于 100BASE-FX、USB</td></tr><tr><td><code>曼彻斯特编码</code></td><td><strong>每位中点必跳变</strong>（IEEE 802.3 约定低→高为 1、高→低为 0，部分教材相反以题设为准）</td><td><strong>强</strong>（自带时钟）</td><td><strong>50%</strong>（波特率 = 2 × 比特率），用于经典 10 Mb/s 以太网</td></tr><tr><td><code>差分曼彻斯特</code></td><td>每位中点跳变仅作同步；<strong>位起始边界有跳变表 0、无跳变表 1</strong></td><td><strong>强</strong>且抗极性接反</td><td><strong>50%</strong>，用于 IEEE 802.5 令牌环网</td></tr><tr><td><code>4B/5B</code> / <code>8B/10B</code></td><td>将 4 bit 映射为 5 bit（或 8 bit→10 bit），杜绝长连 0 并兼作控制码</td><td>强</td><td><strong>80%</strong>；4B/5B 用于 100BASE-TX/FX，8B/10B 用于千兆光纤</td></tr><tr><td><code>64B/66B</code></td><td>每 64 bit 加 2 bit 同步头并加扰</td><td>强</td><td><strong>97%</strong>（64/66），用于 10GBASE-SR/LR 万兆光纤</td></tr></tbody></table><h4>数字调制（载波调制）与星座图</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">调制技术</th><th scope=\"col\">变化参数</th><th scope=\"col\">特点与每码元比特数（n = log₂ M）</th></tr></thead><tbody><tr><td><code>ASK</code>（幅移键控）</td><td>载波振幅</td><td>实现简单，但抗噪声干扰能力最弱</td></tr><tr><td><code>FSK</code>（频移键控）</td><td>载波频率</td><td>抗干扰较强，占用频带较宽，常用于低速调制解调</td></tr><tr><td><code>PSK / DPSK</code>（相移键控）</td><td>载波相位</td><td>抗噪强且频谱效率高；如 BPSK（2 相位 = 1 bit）、<strong>QPSK（4 相位 = 2 bit）</strong>、8-PSK（3 bit）</td></tr><tr><td><code>QAM</code>（正交振幅调制）</td><td><strong>振幅 + 相位</strong>联合调制</td><td>在同相 I / 正交 Q 平面形成 M 点星座：16-QAM（4 bit）、64-QAM（6 bit）、256-QAM（8 bit）、1024-QAM（10 bit）；广泛用于 Wi-Fi 与 4G/5G</td></tr></tbody></table><p><strong>码元与比特换算</strong>：若码元速率（波特率）为 <code>B</code> Baud，每个码元有 <code>M</code> 种可区分状态，则数据比特率 <code>R = B × log₂ M</code>（bit/s）。</p><h4>模拟信号数字化：PCM（脉码调制）三步骤</h4><ol><li><strong>采样（Sampling）</strong>：按等时间间隔抽取模拟信号幅值。依据<strong>奈奎斯特采样定理</strong>，采样频率必须满足 <code>f_s ≥ 2 × f_max</code> 才能无失真恢复原信号。电话话音频率上限按 <code>4 kHz</code> 计，故采样频率 <code>f_s = 8000 Hz</code>（采样周期 <code>125 μs</code>）。</li><li><strong>量化（Quantization）</strong>：将连续幅值归入离散等级（存在不可消除的量化噪声），若有 <code>L</code> 个量化级，每个样本需 <code>log₂ L</code> 位表示（电话语音分 256 级 → 8 bit）。</li><li><strong>编码（Encoding）</strong>：将量化后的整数转为二进制码流。由此得出<strong>国际标准一路 PCM 数字话音速率 = 8000 次/s × 8 bit = 64 kb/s</strong>（也是 E1/T1 复用的基础通道速率）。</li></ol><h4>差分曼彻斯特逐位读图</h4><p>约定每位中点必跳变，位开始跳变表示 0，位开始不跳变表示 1。初始为高电平时，比特串 1、0、1、0 的每位前半段与后半段分别为高低、高低、低高、低高。</p><p>解码时先标位边界，再查相邻两位之间是否跳变。只把前后电平整体反相，跳变位置仍然相同。具体题目采用其他映射约定时，按题给约定判读。</p><h4>从 QAM 星座读取每码元信息量</h4><p>图中 I 和 Q 各有四档，两轴组合成 16 个可区分状态。每码元承载 log₂16 = 4 bit。若实际码元率为 6000 Baud，原始比特率为 24 kb/s，其中还可能包含编码或帧开销。</p>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-digital-signal\">从比特到码元，再从基带到载波</h4><p>比特是信息单位，每个码元是占用一小段时间的一种可区分信号状态。4 个状态承载 log₂4=2 bit/码元。若每秒 3000 码元，理论原始比特率为 6000 bit/s，加入编码冗余后，应用速率可能更低。</p><p>基带信号直接用电平或跳变表示比特。NRZ 每位可保持一个电平，长串相同比特时边沿少；RZ 每位内会归至零电平。曼彻斯特用位中变化的方向代表数据。差分曼彻斯特位中一定跳变用于定时，数据看位首是否跳变。辨图前先核对题给编码约定。</p><p>在从信源到信宿的链条中，“信道”指一路方向的信号通路。全双工链路可同时承载两个方向的信道。两位比特组成一个码元时，可约定 00、01、10、11 对应四个电平，接收端按约定判档。</p><div data-lesson-visual=\"net-encoding\"></div><div data-lesson-visual=\"net-differential-manchester\"></div><div data-lesson-visual=\"net-guide-symbol-mapping\"></div><h4 class=\"network-lesson-heading\" id=\"net-topic-mapping-a-carrier\">振幅、频率和相位怎样携带数据</h4><p>把信号搬到载波可让它适应带通链路。ASK 令振幅随码元变，FSK 切换频率，PSK 改变相位。QAM 结合相互垂直的 I/Q 分量表示状态，观察星座图时数点并用 log₂ 求每点信息量。16-QAM 有 16 个可能状态，每状态 4 bit。</p><p>模拟声音变成数字序列时，PCM 先按一定频率采样，再把样值压到有限档位，最后编码成比特。若最高频率 4 kHz，理想采样频率至少 8 kHz，每样本 8 bit，则产生 64 kb/s。有限量化级会产生量化误差。</p><div data-lesson-visual=\"net-encoding-modulation\"></div><div data-lesson-visual=\"net-qam-constellation\"></div><div data-lesson-visual=\"net-guide-pcm\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>常见基带线路编码与编码效率对比</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">编码方式</th><th scope=\"col\">编码规则</th><th scope=\"col\">自同步能力</th><th scope=\"col\">编码效率与典型应用</th></tr></thead><tbody><tr><td><code>NRZ</code>（不归零）</td><td>高/低电平分别表示 1/0，位内电平不变</td><td>弱（长连 0 或连 1 易失步）</td><td>100%，一般需额外时钟线</td></tr><tr><td><code>NRZI</code>（反转不归零）</td><td>遇 1 电平翻转，遇 0 保持不变</td><td>较弱（长连 0 仍无跳变）</td><td>常与 4B/5B 组合用于 100BASE-FX、USB</td></tr><tr><td><code>曼彻斯特编码</code></td><td><strong>每位中点必跳变</strong>（IEEE 802.3 约定低→高为 1、高→低为 0，部分教材相反以题设为准）</td><td><strong>强</strong>（自带时钟）</td><td><strong>50%</strong>（波特率 = 2 × 比特率），用于经典 10 Mb/s 以太网</td></tr><tr><td><code>差分曼彻斯特</code></td><td>每位中点跳变仅作同步；<strong>位起始边界有跳变表 0、无跳变表 1</strong></td><td><strong>强</strong>且抗极性接反</td><td><strong>50%</strong>，用于 IEEE 802.5 令牌环网</td></tr><tr><td><code>4B/5B</code> / <code>8B/10B</code></td><td>将 4 bit 映射为 5 bit（或 8 bit→10 bit），杜绝长连 0 并兼作控制码</td><td>强</td><td><strong>80%</strong>；4B/5B 用于 100BASE-TX/FX，8B/10B 用于千兆光纤</td></tr><tr><td><code>64B/66B</code></td><td>每 64 bit 加 2 bit 同步头并加扰</td><td>强</td><td><strong>97%</strong>（64/66），用于 10GBASE-SR/LR 万兆光纤</td></tr></tbody></table><h4>数字调制（载波调制）与星座图</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">调制技术</th><th scope=\"col\">变化参数</th><th scope=\"col\">特点与每码元比特数（n = log₂ M）</th></tr></thead><tbody><tr><td><code>ASK</code>（幅移键控）</td><td>载波振幅</td><td>实现简单，但抗噪声干扰能力最弱</td></tr><tr><td><code>FSK</code>（频移键控）</td><td>载波频率</td><td>抗干扰较强，占用频带较宽，常用于低速调制解调</td></tr><tr><td><code>PSK / DPSK</code>（相移键控）</td><td>载波相位</td><td>抗噪强且频谱效率高；如 BPSK（2 相位 = 1 bit）、<strong>QPSK（4 相位 = 2 bit）</strong>、8-PSK（3 bit）</td></tr><tr><td><code>QAM</code>（正交振幅调制）</td><td><strong>振幅 + 相位</strong>联合调制</td><td>在同相 I / 正交 Q 平面形成 M 点星座：16-QAM（4 bit）、64-QAM（6 bit）、256-QAM（8 bit）、1024-QAM（10 bit）；广泛用于 Wi-Fi 与 4G/5G</td></tr></tbody></table><p><strong>码元与比特换算</strong>：若码元速率（波特率）为 <code>B</code> Baud，每个码元有 <code>M</code> 种可区分状态，则数据比特率 <code>R = B × log₂ M</code>（bit/s）。</p><h4>模拟信号数字化：PCM（脉码调制）三步骤</h4><ol><li><strong>采样（Sampling）</strong>：按等时间间隔抽取模拟信号幅值。依据<strong>奈奎斯特采样定理</strong>，采样频率必须满足 <code>f_s ≥ 2 × f_max</code> 才能无失真恢复原信号。电话话音频率上限按 <code>4 kHz</code> 计，故采样频率 <code>f_s = 8000 Hz</code>（采样周期 <code>125 μs</code>）。</li><li><strong>量化（Quantization）</strong>：将连续幅值归入离散等级（存在不可消除的量化噪声），若有 <code>L</code> 个量化级，每个样本需 <code>log₂ L</code> 位表示（电话语音分 256 级 → 8 bit）。</li><li><strong>编码（Encoding）</strong>：将量化后的整数转为二进制码流。由此得出<strong>国际标准一路 PCM 数字话音速率 = 8000 次/s × 8 bit = 64 kb/s</strong>（也是 E1/T1 复用的基础通道速率）。</li></ol><h4>差分曼彻斯特逐位读图</h4><p>约定每位中点必跳变，位开始跳变表示 0，位开始不跳变表示 1。初始为高电平时，比特串 1、0、1、0 的每位前半段与后半段分别为高低、高低、低高、低高。</p><p>解码时先标位边界，再查相邻两位之间是否跳变。只把前后电平整体反相，跳变位置仍然相同。具体题目采用其他映射约定时，按题给约定判读。</p><h4>从 QAM 星座读取每码元信息量</h4><p>图中 I 和 Q 各有四档，两轴组合成 16 个可区分状态。每码元承载 log₂16 = 4 bit。若实际码元率为 6000 Baud，原始比特率为 24 kb/s，其中还可能包含编码或帧开销。</p></details>"
     },
     {
       "id": "capacity",
@@ -45,7 +45,7 @@
       "keyTakeaway": "理想无噪看奈奎斯特（2W log₂ M），有噪高斯信道看香农（W log₂(1 + S/N)）；分贝先换线性比 S/N = 10^(γ/10)，双条件同时给出时取两者较小值。",
       "example": "W = 3 kHz、M = 4，理想极限 12 kb/s。若 S/N = 15，香农极限也是 12 kb/s。",
       "pitfall": "无限增加调制状态无法突破固定带宽、固定信噪比下的香农容量。",
-      "bodyHtml": "<h4>信道容量核心公式速查表</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">公式名称</th><th scope=\"col\">数学表达式</th><th scope=\"col\">符号单位与适用条件</th></tr></thead><tbody><tr><td>模拟信道带宽</td><td class=\"nowrap\"><code>W = f₂ − f₁</code></td><td>单位 <strong>Hz</strong>（最高频率减最低频率）</td></tr><tr><td>码元速率（波特率）</td><td class=\"nowrap\"><code>B = 1 / T</code></td><td>单位 <strong>Baud</strong>（码元/秒），T 为单个码元宽度（秒）</td></tr><tr><td><strong>奈奎斯特定理</strong>（无噪极限）</td><td>最大波特率：<code>B_max = 2W</code><br>最大比特率：<code>R_max = 2W log₂ M</code></td><td>约束<strong>码间干扰</strong>；M 为每个码元的离散状态数（与噪声无关）</td></tr><tr><td><strong>香农定理</strong>（有噪极限）</td><td class=\"nowrap\"><code>C = W log₂(1 + S/N)</code></td><td>高斯白噪声信道下的<strong>绝对信息论上限</strong>；<code>S/N</code> 必须为<strong>无量纲线性功率比</strong></td></tr><tr><td>分贝（dB）换算</td><td><code>γ (dB) = 10 lg(S/N)</code><br><code>S/N = 10^(γ / 10)</code></td><td>常考速记值：<code>3 dB ≈ 2</code>、<code>10 dB = 10</code>、<code>20 dB = 100</code>、<strong><code>30 dB = 1000</code></strong></td></tr></tbody></table><h4>双约束综合计算完整步骤</h4><p><strong>例题</strong>：某电话信道带宽 <code>W = 3 kHz</code>，信噪比 <code>γ = 30 dB</code>，采用 16 种相位/振幅组合（<code>M = 16</code>）的调制方式，求该信道可达到的最大数据传输速率。</p><ol><li><strong>先算奈奎斯特上限</strong>：每个码元携带 <code>log₂ 16 = 4 bit</code>，故 <code>R_nyq = 2 × 3000 × 4 = 24000 bit/s = 24 kb/s</code>。</li><li><strong>再换算分贝并算香农上限</strong>：<code>S/N = 10^(30/10) = 1000</code>，故 <code>C_shan = 3000 × log₂(1 + 1000) ≈ 3000 × 9.97 ≈ 29.9 kb/s</code>。</li><li><strong>两项约束取较小值</strong>：虽然噪声允许跑接近 29.9 kb/s，但当前 16 进制调制在 3 kHz 带宽内最多仅能送出 24 kb/s，因此答案为 <strong><code>min(24, 29.9) = 24 kb/s</code></strong>。反之，若把调制提高到 256-QAM（奈奎斯特 48 kb/s），仍受香农上限卡死在约 29.9 kb/s，无法靠无限加密星座点突破香农极限。</li></ol><h4>把载波状态、带宽和噪声放到同一道题</h4><p>假设低通带宽 3 kHz、使用 16-QAM，且线性信噪比为 63。码元限制给出 2 × 3000 × 4 = 24 kb/s，噪声限制给出 3000 × log₂64 = 18 kb/s。两个条件同时成立时，理论上限为 18 kb/s。若还规定实际码元率为 4000 Baud，调制映射上限进一步降到 16 kb/s。</p><p>题目把信噪比写成 dB 时，先用 <code>S/N = 10^(dB/10)</code> 换成线性比；带宽用 Hz，码元率用 Baud。</p>"
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-channels-and-limits\">先找信道约束，再代入奈奎斯特和香农</h4><p>快速变化的波形可分解成不同频率分量。带限信道会削弱某些分量，脉冲展宽后可能看不清相邻码元，称为码间串扰。噪声则干扰同一时刻的正确判决。码元率、比特率和介质传播速度是不同的量。</p><p>理想无噪低通信道的最大比特率按 2W·log₂M 计算。带噪声信道容量按 W·log₂(1+S/N) 计算，W 用 Hz，S/N 在线性比例中代入。dB 值先经 10^(dB/10) 换算。</p><p>例如，W=3000 Hz，信噪比线性值 63，16 状态。按码元上限得 2×3000×4=24 kb/s；按噪声上限得 3000×log₂64=18 kb/s；若实际只发 4000 Baud，映射速率为 16 kb/s。三个约束并存时取最小。</p><details class=\"network-self-check\"><summary>自检 · 带宽相同，一直增加星座点数就一定能快于香农上限吗？</summary><p>不能。噪声条件不变时，增加状态不能突破信道容量。</p></details><p>例如高频分量削弱后，原本尖锐的方波边沿会变圆。接收时刻若相邻码元的尾部仍重叠，就可能把一个状态判成另一个状态。复习时把波形失真、噪声扰动和载波状态数分开。</p><div data-lesson-visual=\"net-capacity\"></div><div data-lesson-visual=\"net-capacity-comparison\"></div><div data-lesson-visual=\"net-guide-bandlimited-pulse\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>信道容量核心公式速查表</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">公式名称</th><th scope=\"col\">数学表达式</th><th scope=\"col\">符号单位与适用条件</th></tr></thead><tbody><tr><td>模拟信道带宽</td><td class=\"nowrap\"><code>W = f₂ − f₁</code></td><td>单位 <strong>Hz</strong>（最高频率减最低频率）</td></tr><tr><td>码元速率（波特率）</td><td class=\"nowrap\"><code>B = 1 / T</code></td><td>单位 <strong>Baud</strong>（码元/秒），T 为单个码元宽度（秒）</td></tr><tr><td><strong>奈奎斯特定理</strong>（无噪极限）</td><td>最大波特率：<code>B_max = 2W</code><br>最大比特率：<code>R_max = 2W log₂ M</code></td><td>约束<strong>码间干扰</strong>；M 为每个码元的离散状态数（与噪声无关）</td></tr><tr><td><strong>香农定理</strong>（有噪极限）</td><td class=\"nowrap\"><code>C = W log₂(1 + S/N)</code></td><td>高斯白噪声信道下的<strong>绝对信息论上限</strong>；<code>S/N</code> 必须为<strong>无量纲线性功率比</strong></td></tr><tr><td>分贝（dB）换算</td><td><code>γ (dB) = 10 lg(S/N)</code><br><code>S/N = 10^(γ / 10)</code></td><td>常考速记值：<code>3 dB ≈ 2</code>、<code>10 dB = 10</code>、<code>20 dB = 100</code>、<strong><code>30 dB = 1000</code></strong></td></tr></tbody></table><h4>双约束综合计算完整步骤</h4><p><strong>例题</strong>：某电话信道带宽 <code>W = 3 kHz</code>，信噪比 <code>γ = 30 dB</code>，采用 16 种相位/振幅组合（<code>M = 16</code>）的调制方式，求该信道可达到的最大数据传输速率。</p><ol><li><strong>先算奈奎斯特上限</strong>：每个码元携带 <code>log₂ 16 = 4 bit</code>，故 <code>R_nyq = 2 × 3000 × 4 = 24000 bit/s = 24 kb/s</code>。</li><li><strong>再换算分贝并算香农上限</strong>：<code>S/N = 10^(30/10) = 1000</code>，故 <code>C_shan = 3000 × log₂(1 + 1000) ≈ 3000 × 9.97 ≈ 29.9 kb/s</code>。</li><li><strong>两项约束取较小值</strong>：虽然噪声允许跑接近 29.9 kb/s，但当前 16 进制调制在 3 kHz 带宽内最多仅能送出 24 kb/s，因此答案为 <strong><code>min(24, 29.9) = 24 kb/s</code></strong>。反之，若把调制提高到 256-QAM（奈奎斯特 48 kb/s），仍受香农上限卡死在约 29.9 kb/s，无法靠无限加密星座点突破香农极限。</li></ol><h4>把载波状态、带宽和噪声放到同一道题</h4><p>假设低通带宽 3 kHz、使用 16-QAM，且线性信噪比为 63。码元限制给出 2 × 3000 × 4 = 24 kb/s，噪声限制给出 3000 × log₂64 = 18 kb/s。两个条件同时成立时，理论上限为 18 kb/s。若还规定实际码元率为 4000 Baud，调制映射上限进一步降到 16 kb/s。</p><p>题目把信噪比写成 dB 时，先用 <code>S/N = 10^(dB/10)</code> 换成线性比；带宽用 Hz，码元率用 Baud。</p></details>"
     },
     {
       "id": "cabling-optics",
@@ -54,7 +54,7 @@
       "keyTakeaway": "铜缆典型通道 100 m 包含 90 m 永久链路和跳线总量 10 m。光纤需核对两端速率、波长、纤型、连接器和功率范围。",
       "example": "发端最低 −6 dBm，收端灵敏度 −17 dBm，可用预算 11 dB。光纤、接头、熔接和余量共 9 dB，还剩 2 dB。",
       "pitfall": "光功率的单位是 dBm，功率差和损耗的单位是 dB。链路很短时还要校验最大接收功率，避免过载。",
-      "bodyHtml": "<h4>布线场景、光模块对接与检验项</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">场景</th><th scope=\"col\">检查项</th><th scope=\"col\">常用验证</th></tr></thead><tbody><tr><td>楼层水平链路</td><td>信息插座至楼层配线架，核对永久链路类别和长度</td><td>线序、长度、插入损耗、近端串扰 NEXT</td></tr><tr><td>楼宇或园区主干</td><td>多模/单模介质、Tx 与 Rx 的极性及两个方向的链路预算</td><td>光功率计、OTDR 定位高损耗或反射点</td></tr><tr><td>光模块对接</td><td>速率、波长、介质和接口组合。双纤将 Tx 对接 Rx，单纤 BiDi 使用互补波长模块</td><td>光模块诊断 DOM 与物理口状态</td></tr></tbody></table><h4>先算损耗，再查物理口</h4><p>总损耗 = 光纤长度 × 每公里衰减 + 各连接点损耗 + 熔接损耗 + 设计余量。比如 10 km × 0.35 dB/km + 2 dB + 0.5 dB + 3 dB = 9 dB。先和发端最低值及收端灵敏度计算的预算比较，再按发端最高值与实际最小衰减核算是否过载。</p><h4>区分光传输技术</h4><p>光以太网标准说明接口和介质。WDM 在同一根光纤上承载多个波长。SDH 通过同步帧装载和复用业务，STM-1 为 155.520 Mb/s、STM-4 为 622.080 Mb/s。部署时对照当前模块数据表，不能按光纤颜色推定速率或距离。</p>",
+      "bodyHtml": "<h4 class=\"network-lesson-heading\" id=\"net-topic-physical-checks\">从布线检查到光功率预算</h4><p>先确定使用铜线还是光纤，再看端口模块的类型、接口、速率、波长和方向。固定线路两端水平布线和机架跳线的损耗都要计入。光纤的发射、接收接口应正确配对，跨越长距离要校核衰减。</p><p>举例，最小发送功率 −3 dBm，接收灵敏度 −17 dBm，可用损耗预算 14 dB。若光纤和接头合计 10 dB，另预留 3 dB，仍剩 1 dB。也要核对短距离是否超过接收端可承受的最大输入功率。</p><div data-lesson-visual=\"net-cabling-optics\"></div><details class=\"network-lesson-reference\"><summary>更多细节与配置背景</summary><h4>布线场景、光模块对接与检验项</h4><table class=\"reference-table\"><thead><tr><th scope=\"col\">场景</th><th scope=\"col\">检查项</th><th scope=\"col\">常用验证</th></tr></thead><tbody><tr><td>楼层水平链路</td><td>信息插座至楼层配线架，核对永久链路类别和长度</td><td>线序、长度、插入损耗、近端串扰 NEXT</td></tr><tr><td>楼宇或园区主干</td><td>多模/单模介质、Tx 与 Rx 的极性及两个方向的链路预算</td><td>光功率计、OTDR 定位高损耗或反射点</td></tr><tr><td>光模块对接</td><td>速率、波长、介质和接口组合。双纤将 Tx 对接 Rx，单纤 BiDi 使用互补波长模块</td><td>光模块诊断 DOM 与物理口状态</td></tr></tbody></table><h4>先算损耗，再查物理口</h4><p>总损耗 = 光纤长度 × 每公里衰减 + 各连接点损耗 + 熔接损耗 + 设计余量。比如 10 km × 0.35 dB/km + 2 dB + 0.5 dB + 3 dB = 9 dB。先和发端最低值及收端灵敏度计算的预算比较，再按发端最高值与实际最小衰减核算是否过载。</p><h4>区分光传输技术</h4><p>光以太网标准说明接口和介质。WDM 在同一根光纤上承载多个波长。SDH 通过同步帧装载和复用业务，STM-1 为 155.520 Mb/s、STM-4 为 622.080 Mb/s。部署时对照当前模块数据表，不能按光纤颜色推定速率或距离。</p></details>",
       "supplement": true
     }
   ],
@@ -79,6 +79,11 @@
             {
               "label": "T568A/B 线序、直通线/交叉线规则与 TDR/OTDR 测试仪",
               "target": "physical-basics"
+            },
+            {
+              "label": "让两端对接同一条物理链路",
+              "target": "physical-basics",
+              "lessonAnchor": "net-topic-physical-interface"
             }
           ]
         },
@@ -102,6 +107,16 @@
             {
               "label": "微波视距与同步卫星高时延",
               "target": "media"
+            },
+            {
+              "label": "沿着线走和从空气走的信号",
+              "target": "media",
+              "lessonAnchor": "net-topic-physical-media"
+            },
+            {
+              "label": "无线电、地面微波与卫星的传播区别",
+              "target": "media",
+              "lessonAnchor": "net-topic-wireless-links"
             }
           ]
         },
@@ -121,6 +136,11 @@
             {
               "label": "单工、半双工、全双工对比",
               "target": "direction"
+            },
+            {
+              "label": "比特按什么节奏到达，通信能不能同时向两边走",
+              "target": "direction",
+              "lessonAnchor": "net-topic-clocking-and-direction"
             }
           ]
         }
@@ -154,6 +174,16 @@
             {
               "label": "16-QAM 由 I/Q 组合得 16 点，每码元 4 bit",
               "target": "encoding"
+            },
+            {
+              "label": "从比特到码元，再从基带到载波",
+              "target": "encoding",
+              "lessonAnchor": "net-topic-digital-signal"
+            },
+            {
+              "label": "振幅、频率和相位怎样携带数据",
+              "target": "encoding",
+              "lessonAnchor": "net-topic-mapping-a-carrier"
             }
           ]
         },
@@ -177,6 +207,11 @@
             {
               "label": "码元、噪声和实际码元率依次代入并取约束最小值",
               "target": "capacity"
+            },
+            {
+              "label": "先找信道约束，再代入奈奎斯特和香农",
+              "target": "capacity",
+              "lessonAnchor": "net-topic-channels-and-limits"
             }
           ]
         }
@@ -202,6 +237,11 @@
             {
               "label": "现场测试与光传输技术：铜缆查 NEXT 串扰，光纤用光功率计与 OTDR｜区分光以太网、WDM 与 SDH（STM-1 155.52 Mb/s）",
               "target": "cabling-optics"
+            },
+            {
+              "label": "从布线检查到光功率预算",
+              "target": "cabling-optics",
+              "lessonAnchor": "net-topic-physical-checks"
             }
           ]
         }
@@ -1056,6 +1096,607 @@
         ]
       },
       "sectionId": "capacity"
+    },
+    {
+      "type": "net-guide-pin-pairs",
+      "title": "RJ45 八个位置和 100BASE-TX 线对",
+      "caption": "从针脚编号读图，别把位置 3 与位置 4 错认为同一线对。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "针脚",
+            "fields": [
+              {
+                "label": "1",
+                "weight": 1.0,
+                "emphasis": true,
+                "note": "白橙"
+              },
+              {
+                "label": "2",
+                "weight": 1.0,
+                "emphasis": true,
+                "note": "橙"
+              },
+              {
+                "label": "3",
+                "weight": 1.0,
+                "emphasis": true,
+                "note": "白绿"
+              },
+              {
+                "label": "4",
+                "weight": 1.0,
+                "emphasis": false,
+                "note": "蓝"
+              },
+              {
+                "label": "5",
+                "weight": 1.0,
+                "emphasis": false,
+                "note": "白蓝"
+              },
+              {
+                "label": "6",
+                "weight": 1.0,
+                "emphasis": true,
+                "note": "绿"
+              },
+              {
+                "label": "7",
+                "weight": 1.0,
+                "emphasis": false,
+                "note": "白棕"
+              },
+              {
+                "label": "8",
+                "weight": 1.0,
+                "emphasis": false,
+                "note": "棕"
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "physical-basics"
+    },
+    {
+      "type": "net-guide-media-physical",
+      "title": "有线介质与端设备",
+      "caption": "图中线缆承担传播，适配器在主机侧负责收发。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "0",
+            "x": 86.0,
+            "y": 76,
+            "title": "主机与适配器",
+            "note": "组帧与收发"
+          },
+          {
+            "id": "1",
+            "x": 268.66666666666663,
+            "y": 76,
+            "title": "双绞线或光纤",
+            "note": "传播信号"
+          },
+          {
+            "id": "2",
+            "x": 451.3333333333333,
+            "y": 76,
+            "title": "中继器",
+            "note": "接收后再生"
+          },
+          {
+            "id": "3",
+            "x": 634.0,
+            "y": 76,
+            "title": "后续链路",
+            "note": "继续传播"
+          }
+        ],
+        "links": [
+          {
+            "from": "0",
+            "to": "1",
+            "label": "",
+            "directed": true
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "label": "",
+            "directed": true
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "label": "",
+            "directed": true
+          }
+        ]
+      },
+      "sectionId": "media"
+    },
+    {
+      "type": "net-guide-cable-structure",
+      "title": "三种介质的内部结构",
+      "caption": "这是结构示意。双绞线抑制外界干扰，同轴用外导体约束电磁场，光纤靠纤芯与包层导光。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "双绞线",
+            "fields": [
+              {
+                "label": "两根绝缘导线成对绞合",
+                "weight": 4.0,
+                "emphasis": true
+              },
+              {
+                "label": "护套",
+                "weight": 2.0,
+                "emphasis": false
+              }
+            ]
+          },
+          {
+            "name": "同轴",
+            "fields": [
+              {
+                "label": "中心导体",
+                "weight": 2.0,
+                "emphasis": true
+              },
+              {
+                "label": "绝缘",
+                "weight": 2.0,
+                "emphasis": false
+              },
+              {
+                "label": "屏蔽导体",
+                "weight": 2.0,
+                "emphasis": false
+              },
+              {
+                "label": "外护套",
+                "weight": 2.0,
+                "emphasis": false
+              }
+            ]
+          },
+          {
+            "name": "光纤",
+            "fields": [
+              {
+                "label": "高折射率纤芯",
+                "weight": 3.0,
+                "emphasis": true
+              },
+              {
+                "label": "低折射率包层",
+                "weight": 3.0,
+                "emphasis": false
+              },
+              {
+                "label": "保护层",
+                "weight": 2.0,
+                "emphasis": false
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "media"
+    },
+    {
+      "type": "net-guide-fiber-reflection",
+      "title": "光信号沿纤芯多次反射的入门模型",
+      "caption": "上下虚线表示纤芯边界。在满足折射率与入射角条件时，反射仍留在纤芯中。",
+      "wide": true,
+      "diagram": {
+        "kind": "plot",
+        "maxX": 8,
+        "maxY": 4,
+        "xLabel": "沿光纤前进",
+        "yLabel": "纤芯横向位置",
+        "ticks": [
+          [
+            "y",
+            1,
+            "下界"
+          ],
+          [
+            "y",
+            3,
+            "上界"
+          ]
+        ],
+        "series": [
+          {
+            "label": "几何光路",
+            "points": [
+              [
+                0,
+                2
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                3,
+                1
+              ],
+              [
+                5,
+                3
+              ],
+              [
+                7,
+                1
+              ],
+              [
+                8,
+                2
+              ]
+            ]
+          }
+        ]
+      },
+      "sectionId": "media"
+    },
+    {
+      "type": "net-guide-radio-paths",
+      "title": "近地无线与卫星链路",
+      "caption": "两条地空路径同样要计入传播距离。地面微波更依赖两个天线看得见彼此。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "a",
+            "x": 86,
+            "y": 132,
+            "title": "地面站 A",
+            "note": ""
+          },
+          {
+            "id": "sat",
+            "x": 359,
+            "y": 44,
+            "title": "通信卫星",
+            "note": "高轨距离大"
+          },
+          {
+            "id": "b",
+            "x": 629,
+            "y": 132,
+            "title": "地面站 B",
+            "note": ""
+          },
+          {
+            "id": "r",
+            "x": 359,
+            "y": 132,
+            "title": "地面中继",
+            "note": "视距链路"
+          }
+        ],
+        "links": [
+          {
+            "from": "a",
+            "to": "sat",
+            "label": "上行",
+            "directed": true
+          },
+          {
+            "from": "sat",
+            "to": "b",
+            "label": "下行",
+            "directed": true
+          },
+          {
+            "from": "a",
+            "to": "r",
+            "label": "",
+            "directed": true
+          },
+          {
+            "from": "r",
+            "to": "b",
+            "label": "",
+            "directed": true
+          }
+        ]
+      },
+      "sectionId": "media"
+    },
+    {
+      "type": "net-guide-serial-and-parallel",
+      "title": "同一组信息的传输与同步口径",
+      "caption": "异步 8N1 图展示一个字符，串行和并行描述同时使用的线路数。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "串行",
+            "fields": [
+              {
+                "label": "位 1",
+                "weight": 1.0,
+                "emphasis": true
+              },
+              {
+                "label": "位 2",
+                "weight": 1.0,
+                "emphasis": false
+              },
+              {
+                "label": "位 3",
+                "weight": 1.0,
+                "emphasis": false
+              },
+              {
+                "label": "位 4",
+                "weight": 1.0,
+                "emphasis": false
+              }
+            ]
+          },
+          {
+            "name": "四路并行",
+            "fields": [
+              {
+                "label": "同一次发送 4 位",
+                "weight": 4.0,
+                "emphasis": true
+              }
+            ]
+          },
+          {
+            "name": "异步 8N1",
+            "fields": [
+              {
+                "label": "起始",
+                "weight": 1.0,
+                "emphasis": false
+              },
+              {
+                "label": "数据",
+                "weight": 8.0,
+                "emphasis": true
+              },
+              {
+                "label": "停止",
+                "weight": 1.0,
+                "emphasis": false
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "direction"
+    },
+    {
+      "type": "net-guide-symbol-mapping",
+      "title": "四种码元状态怎样对应四组比特",
+      "caption": "电平的绝对大小是约定，接收端只在采样时判别是哪一个状态。",
+      "wide": true,
+      "diagram": {
+        "kind": "strips",
+        "rows": [
+          {
+            "name": "状态",
+            "fields": [
+              {
+                "label": "档位 1",
+                "weight": 1.0,
+                "emphasis": false
+              },
+              {
+                "label": "档位 2",
+                "weight": 1.0,
+                "emphasis": false
+              },
+              {
+                "label": "档位 3",
+                "weight": 1.0,
+                "emphasis": false
+              },
+              {
+                "label": "档位 4",
+                "weight": 1.0,
+                "emphasis": false
+              }
+            ]
+          },
+          {
+            "name": "位组",
+            "fields": [
+              {
+                "label": "00",
+                "weight": 1.0,
+                "emphasis": true
+              },
+              {
+                "label": "01",
+                "weight": 1.0,
+                "emphasis": true
+              },
+              {
+                "label": "10",
+                "weight": 1.0,
+                "emphasis": true
+              },
+              {
+                "label": "11",
+                "weight": 1.0,
+                "emphasis": true
+              }
+            ]
+          }
+        ]
+      },
+      "sectionId": "encoding"
+    },
+    {
+      "type": "net-guide-pcm",
+      "title": "将连续声音变成比特",
+      "caption": "采样决定取样位置，量化决定能用哪些幅值，编码把档位写成二进制。",
+      "wide": true,
+      "diagram": {
+        "kind": "graph",
+        "nodes": [
+          {
+            "id": "0",
+            "x": 86.0,
+            "y": 76,
+            "title": "模拟声音",
+            "note": "连续信号"
+          },
+          {
+            "id": "1",
+            "x": 268.66666666666663,
+            "y": 76,
+            "title": "采样",
+            "note": "每秒取若干次"
+          },
+          {
+            "id": "2",
+            "x": 451.3333333333333,
+            "y": 76,
+            "title": "量化",
+            "note": "取最近的档位"
+          },
+          {
+            "id": "3",
+            "x": 634.0,
+            "y": 76,
+            "title": "编码",
+            "note": "输出位串"
+          }
+        ],
+        "links": [
+          {
+            "from": "0",
+            "to": "1",
+            "label": "",
+            "directed": true
+          },
+          {
+            "from": "1",
+            "to": "2",
+            "label": "",
+            "directed": true
+          },
+          {
+            "from": "2",
+            "to": "3",
+            "label": "",
+            "directed": true
+          }
+        ]
+      },
+      "sectionId": "encoding"
+    },
+    {
+      "type": "net-guide-bandlimited-pulse",
+      "title": "限带信道中的波形展宽",
+      "caption": "虚线处是码元边界。曲线只表示边沿变缓的趋势，实际形状由信道响应决定。",
+      "wide": true,
+      "diagram": {
+        "kind": "plot",
+        "maxX": 6,
+        "maxY": 4,
+        "xLabel": "码元时间",
+        "yLabel": "相对电平",
+        "gridX": [
+          2,
+          4
+        ],
+        "ticks": [],
+        "series": [
+          {
+            "label": "理想脉冲",
+            "points": [
+              [
+                0,
+                0.7
+              ],
+              [
+                2,
+                0.7
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                3
+              ],
+              [
+                4,
+                0.7
+              ],
+              [
+                6,
+                0.7
+              ]
+            ]
+          },
+          {
+            "label": "通过带限信道",
+            "points": [
+              [
+                0,
+                0.7
+              ],
+              [
+                1,
+                0.8
+              ],
+              [
+                1.7,
+                1.25
+              ],
+              [
+                2.4,
+                2.6
+              ],
+              [
+                3,
+                2.9
+              ],
+              [
+                3.8,
+                2.65
+              ],
+              [
+                4.4,
+                1.6
+              ],
+              [
+                5,
+                0.95
+              ],
+              [
+                6,
+                0.7
+              ]
+            ]
+          }
+        ]
+      },
+      "sectionId": "capacity"
     }
-  ]
+  ],
+  "introduction": "<p>上一章说数据最后以比特流进入链路。本章跟着一串 0 和 1 看它怎样变成电平或电磁波，接收端怎样重新读出比特，再算这条信道最多可以有多快。</p><p>先看 <a href=\"#physical-basics\">接口和接线</a>、<a href=\"#direction\">传输的节奏</a>，再读 <a href=\"#encoding\">信号波形</a> 和 <a href=\"#capacity\">容量计算</a>。</p>"
 }

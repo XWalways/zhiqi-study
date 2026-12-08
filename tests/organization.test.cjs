@@ -42,9 +42,18 @@ test('computer organization preserves the pinned chapter order and links all les
     const workedExamples = new Map(lessonAdditions.flatMap(item =>
       item.additions.map(addition => [addition.anchor, { ...addition, section: item.section }])));
     const reviewedFigures = supplement.figureReview.figures.filter(figure => figure.chapter === id);
+    const reviewedSections = supplement.lessonReview.sections.filter(item => item.chapter === id);
+    const detailedSections = supplement.detailReview.sections.filter(item => item.chapter === id);
+    const walkthroughSections = supplement.walkthroughReview.sections.filter(item => item.chapter === id);
     assert.deepEqual(lessonAdditions.map(item => item.section), [...sectionIds]);
+    assert.deepEqual(reviewedSections.map(item => item.section), [...sectionIds]);
+    assert.deepEqual(detailedSections.map(item => item.section), [...sectionIds]);
+    assert.deepEqual(walkthroughSections.map(item => item.section), [...sectionIds]);
     assert.ok(workedExamples.size >= 1);
-    sectionTargets.set(id, sectionIds);
+    const bodyIds = data.lessons.sections.flatMap(section =>
+      Array.from(section.bodyHtml.matchAll(/\sid="([^"]+)"/g), ([, anchor]) => anchor));
+    assert.equal(new Set(bodyIds).size, bodyIds.length, `duplicate body ID in chapter ${id}`);
+    sectionTargets.set(id, new Set([...sectionIds, ...bodyIds]));
     assert.equal(data.chapter.title, titles[index]);
     assert.equal(data.chapter.number, index + 1);
     assert.equal(sectionIds.size, sectionCounts[index]);
@@ -65,6 +74,30 @@ test('computer organization preserves the pinned chapter order and links all les
         assert.ok(lessonText.includes(normalized(subject)), `${section.title}: ${heading}`);
       }
       links.push(...section.bodyHtml.matchAll(/href="\.\/(\d{2})\.html#([a-z-]+)"/g));
+      assert.ok(Array.from(section.bodyHtml.matchAll(/href="#([a-z-]+)"/g))
+        .every(([, anchor]) => sectionTargets.get(id).has(anchor)), section.title);
+      const { explanations } = detailedSections[i];
+      assert.ok(explanations.length);
+      for (const { anchor, title, figure } of explanations) {
+        const block = section.bodyHtml.split(`id="${anchor}">`, 2)[1]?.split('</figure>', 1)[0];
+        assert.ok(block?.startsWith(`${title}</h5>\n<p>`), anchor);
+        assert.equal(block.split('<p>').length, 3, anchor);
+        assert.ok(block.includes(`aria-labelledby="${figure}"`), anchor);
+      }
+      const { checkedFigures, explanations: walkthroughs } = walkthroughSections[i];
+      const figures = Array.from(section.bodyHtml.matchAll(/<figure\b[\s\S]*?<\/figure>/g), ([figure]) => figure);
+      assert.equal(figures.length, checkedFigures, section.id);
+      assert.ok(walkthroughs.length, section.id);
+      assert.deepEqual(figures.flatMap((figure, index) =>
+        figure.includes('class="organization-figure-steps"') ? [index + 1] : []),
+      walkthroughs.map(item => item.figure), section.id);
+      for (const { figure, labelId, steps } of walkthroughs) {
+        const reading = figures[figure - 1];
+        if (labelId) assert.ok(reading.includes(`aria-labelledby="${labelId}"`), labelId);
+        const list = reading.match(/<figcaption>[^<]*\s*<ol class="organization-figure-steps">([\s\S]+)<\/ol><\/figcaption>/);
+        assert.equal(list?.[1].split('<li>').length - 1, steps, `${section.id} figure ${figure}`);
+        assert.ok(steps >= 2);
+      }
     }
     assert.ok(data.chapter.visuals.length >= 1, `chapter ${id} should have at least 1 interactive visual`);
     assert.match(data.lessons.sections.map(s => s.bodyHtml).join('\n'), /<table class="reference-table">/, `chapter ${id} should have a reference table`);
@@ -79,6 +112,8 @@ test('computer organization preserves the pinned chapter order and links all les
       const expectedAnchors = [...workedExamples.entries()]
         .filter(([, example]) => example.section === branch.target).map(([anchor]) => anchor);
       expectedAnchors.push(...reviewedFigures.filter(figure => figure.section === branch.target).map(figure => figure.anchor));
+      expectedAnchors.push(...reviewedSections.filter(item => item.section === branch.target).map(item => item.anchor));
+      expectedAnchors.push(...detailedSections.find(item => item.section === branch.target).explanations.map(item => item.anchor));
       assert.deepEqual(newLeaves.map(leaf => leaf.lessonAnchor), expectedAnchors);
       assert.ok(newLeaves.every(leaf => leaf.highlight));
     }
@@ -149,6 +184,14 @@ test('computer organization preserves the pinned chapter order and links all les
       const body = data.lessons.sections.find(lesson => lesson.id === section).bodyHtml;
       assert.ok(body.includes(`id="${anchor}"`) && body.includes(`aria-labelledby="${anchor}-title"`));
       assert.ok(body.includes(caption));
+    }
+    for (const { anchor, section, figures } of reviewedSections) {
+      const body = data.lessons.sections.find(lesson => lesson.id === section).bodyHtml;
+      assert.ok(body.includes(`class="lesson-detail" id="${anchor}"`));
+      assert.ok(figures.length);
+      for (const figure of figures) {
+        assert.ok(body.includes(`aria-labelledby="${figure.id}-title"`) && body.includes(figure.caption));
+      }
     }
   }
   assert.equal(supplementalQuestions.size, supplement.questions.length);
@@ -227,6 +270,38 @@ test('computer organization reconciles the supplemental source inventory and kee
   for (const entry of [...supplement.figureReview.figures, ...supplement.figureReview.corrections]) {
     assert.ok(reviewedPages.has(entry.url), entry.url);
   }
+  const referenceHeadings = supplement.figureReview.pages.flatMap(page =>
+    page.headings.slice(1).map(heading => [page.url, heading]));
+  assert.deepEqual(supplement.lessonReview.topics.map(({ url, heading }) => [url, heading]), referenceHeadings);
+  const referenceTopics = new Set(supplement.figureReview.pages.flatMap(page =>
+    page.headings.map(heading => [page.url, heading].join('\n'))));
+  const reviewedLessons = new Map(supplement.lessonReview.sections.map(item => [item.section, item]));
+  for (const topic of supplement.lessonReview.topics) {
+    const lesson = reviewedLessons.get(topic.section);
+    assert.equal(topic.chapter, lesson.chapter);
+    assert.equal(topic.anchor, topic.coverage === 'expanded' ? lesson.anchor : lesson.section);
+  }
+  for (const { references } of reviewedLessons.values()) {
+    assert.ok(references.length);
+    for (const { url, headings } of references) {
+      for (const heading of headings) assert.ok(referenceTopics.has([url, heading].join('\n')), heading);
+    }
+  }
+  assert.deepEqual(supplement.detailReview.topics.map(({ url, heading }) => [url, heading]), referenceHeadings);
+  const explanations = new Map(supplement.detailReview.sections.flatMap(section =>
+    section.explanations.map(explanation => [explanation.anchor, { ...explanation, section: section.section }])));
+  for (const { anchor, section, figure, sourceFigures } of supplement.detailReview.topics) {
+    assert.equal(explanations.get(anchor)?.section, section);
+    assert.equal(explanations.get(anchor)?.figure, figure);
+    assert.ok(Number.isInteger(sourceFigures) && sourceFigures >= 0);
+  }
+  for (const { url, heading, anchors } of supplement.detailReview.overviewFigures) {
+    assert.ok(referenceTopics.has([url, heading].join('\n')));
+    assert.ok(anchors.length && anchors.every(anchor => explanations.has(anchor)));
+  }
+  assert.equal([...supplement.detailReview.topics, ...supplement.detailReview.overviewFigures]
+    .reduce((sum, topic) => sum + topic.sourceFigures, 0), 268);
+  assert.equal(supplement.walkthroughReview.sourcePages, reviewedPages.size);
 });
 
 test('public organization pages and shared entries omit source links and use neutral course wording', () => {

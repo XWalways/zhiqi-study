@@ -13,6 +13,7 @@ const read = relative => fs.readFileSync(path.join(dist, relative), 'utf8');
 const payload = html => JSON.parse(html.match(/<script>window\.STUDY_CONTENT=(.*);<\/script>/)[1]);
 const route = 'computer/os';
 const chapterData = () => course.chapters.map(({ id }) => payload(read(`${route}/${id}.html`)));
+const figureMarkup = /<figure\b(?=[^>]*\bclass="lesson-figure")(?=[^>]*\bdata-os-(compact|wide|fit)\b)[^>]*>(.*?)<\/figure>/gs;
 
 test('the OS catalog and five chapters offer anchored detailed maps and offline-safe illustrations', () => {
   const expected = ['计算机系统概述','进程与线程','内存管理','文件管理','I/O 管理'];
@@ -25,15 +26,22 @@ test('the OS catalog and five chapters offer anchored detailed maps and offline-
   let figureCount = 0;
   for (const { chapter, lessons } of chapterData()) {
     assert.equal(chapter.title, expected[chapter.number - 1]);
+    assert.match(lessons.introduction, /编辑器/);
     assert.deepEqual(lessons.mindmap.map(node => node.target), lessons.sections.map(section => section.id));
     diagrams.push(...chapter.visuals.map(visual => visual.type));
     for (const [index, section] of lessons.sections.entries()) {
-      const figures = [...section.bodyHtml.matchAll(/<figure class="lesson-figure" data-os-(compact|wide|fit)>(.*?)<\/figure>/gs)];
+      const figures = [...section.bodyHtml.matchAll(figureMarkup)];
       assert.ok(figures.length, section.id);
       figureCount += figures.length;
-      for (const [, layout, markup] of figures) {
+      for (const match of figures) {
+        const [figure, layout, markup] = match;
         if (layout === 'compact') assert.match(markup, /class="os-figure-mobile"/);
         else assert.doesNotMatch(markup, /class="os-figure-mobile"/);
+        const reading = section.bodyHtml.slice(match.index + figure.length)
+          .match(/^\s*<div class="os-figure-reading">(.*?)<\/div>/s);
+        assert.ok(reading, figure.match(/\bid="([^"]+)"/)?.[1]);
+        assert.match(reading[1], /<p>.+?<\/p>\s*<ol>/s);
+        assert.ok([...reading[1].matchAll(/<li>.+?<\/li>/gs)].length >= 3, reading[1]);
       }
       assert.match(section.bodyHtml, /<svg [^>]*role="img"[^>]*>/);
       assert.match(section.bodyHtml, /<figcaption>[^<]+<\/figcaption>/);
@@ -54,31 +62,92 @@ test('the OS catalog and five chapters offer anchored detailed maps and offline-
     }
     if (chapter.visuals.length) {
       const html = read(`${route}/${chapter.id}.html`);
-      assert.match(html, /assets\/visuals\/os-visuals\.js\?v=os-2/);
+      assert.match(html, /assets\/visuals\/os-visuals\.js\?v=os-4/);
       for (const visual of chapter.visuals) {
         assert.ok(lessons.sections.some(section => section.id === visual.sectionId));
       }
     }
   }
-  assert.equal(figureCount, 45);
+  assert.equal(figureCount, 155);
   assert.deepEqual(diagrams.sort(), ['os-disk-schedule','os-producer-consumer','os-replacement','os-round-robin']);
+});
+
+test('all reference course pages and selected OS graph topics have live local coverage', () => {
+  const courseRoot = 'https://csgraduates.com/operating_system/';
+  const graphRoot = 'https://csgraduates.com/study_methods/knowledge_graph/';
+  const publicLessons = {
+    concepts: ['concept', 'environment', 'structure'],
+    process: ['process_thread', 'scheduling', 'sync', 'problem', 'deadlock'],
+    memory: ['concepts', 'management'],
+    files: ['file', 'dir', 'file_system'],
+    io_device: ['devices', 'management', 'disks'],
+  };
+  const graphNames = ['cpu_instruction', 'io_system', 'process_sync', 'program_execution_memory', 'storage'];
+  const expectedPages = [courseRoot, graphRoot,
+    ...Object.entries(publicLessons).flatMap(([group, lessons]) =>
+      [courseRoot + group + '/', ...lessons.map(lesson => courseRoot + group + '/' + lesson + '/')]),
+    ...graphNames.map(name => graphRoot + name + '/'),
+  ].sort();
+  const pages = coverage.lessonCoverage.pages;
+  assert.deepEqual(pages.map(page => page.sourceUrl).sort(), expectedPages);
+  const anchors = new Map();
+  const figures = new Set();
+  for (const { chapter, lessons } of chapterData()) {
+    const names = new Set();
+    for (const section of lessons.sections) {
+      names.add(section.id);
+      for (const [, id] of section.bodyHtml.matchAll(/\sid="([^"]+)"/g)) names.add(id);
+      for (const [, id] of section.bodyHtml.matchAll(/<figure\b[^>]*\bid="([^"]+)"/g)) {
+        assert.ok(!figures.has(id), id);
+        figures.add(id);
+      }
+    }
+    for (const [, anchor] of lessons.introduction.matchAll(/href="#([^"]+)"/g)) assert.ok(names.has(anchor), anchor);
+    anchors.set(chapter.id, names);
+  }
+  for (const page of pages) {
+    assert.ok(page.items.length, page.sourceUrl);
+    for (const entry of page.items) {
+      assert.ok(entry.topic, page.sourceUrl);
+      assert.ok(anchors.get(entry.chapter)?.has(entry.lessonAnchor), entry.lessonAnchor);
+      if (entry.figures.length) assert.ok(entry.figurePurpose, entry.lessonAnchor);
+      for (const figure of entry.figures) assert.ok(figures.has(figure), figure);
+    }
+  }
+  const sourceFigures = new Set();
+  for (const { sourceUrl, figures: reviewed } of coverage.figureReview.pages) {
+    const page = pages.find(page => page.sourceUrl === sourceUrl);
+    assert.ok(page, sourceUrl);
+    for (const entry of reviewed) {
+      assert.ok(entry.sourceAnchor === '' || page.items.some(item => item.sourceAnchor === entry.sourceAnchor), entry.sourceAnchor);
+      assert.ok(Number.isSafeInteger(entry.sourceFigure) && entry.sourceFigure >= 1);
+      const id = `${sourceUrl}#${entry.sourceAnchor}:${entry.sourceFigure}`;
+      assert.ok(!sourceFigures.has(id), id);
+      sourceFigures.add(id);
+      assert.ok(entry.topic && entry.figures.length, id);
+      for (const figure of entry.figures) assert.ok(figures.has(figure), figure);
+    }
+  }
+  assert.equal(sourceFigures.size, 183);
 });
 
 test('OS comparison illustrations keep shared time and address coordinates', () => {
   const sections = chapterData().flatMap(data => data.lessons.sections);
-  const rectangles = sectionId => {
-    const figure = sections.find(section => section.id === sectionId).bodyHtml.match(/<svg.*?<\/svg>/s)[0];
+  const rectangles = (sectionId, figureId) => {
+    const body = sections.find(section => section.id === sectionId).bodyHtml;
+    const figure = [...body.matchAll(/<figure\b([^>]+)>(.*?)<\/figure>/gs)]
+      .find(([, attributes]) => attributes.includes(`id="${figureId}"`))[2];
     return [...figure.matchAll(/<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)"/g)]
       .map(([, x, y, width]) => [Number(x), Number(y), Number(width)]);
   };
-  const cpu = rectangles('os-types');
+  const cpu = rectangles('os-types', 'os-fig-batch-timing');
   const single = cpu.filter(([, y]) => y === 46);
   const multi = cpu.filter(([, y]) => y === 156);
   assert.deepEqual(single[0].filter((_, i) => i !== 1), multi[0].filter((_, i) => i !== 1));
   assert.equal(single.at(-1)[0] + single.at(-1)[2], 158 + 9 * 63);
   assert.equal(multi.at(-1)[0] + multi.at(-1)[2], 158 + 6 * 63);
 
-  const compare = rectangles('memory-allocation');
+  const compare = rectangles('memory-allocation', 'os-memory-fit-comparison');
   const before = compare.filter(([, y]) => y === 44).map(([x, , width]) => [x, width]);
   const after = compare.filter(([, y]) => y === 96).map(([x, , width]) => [x, width]);
   assert.deepEqual(after.slice(2), before.slice(1));

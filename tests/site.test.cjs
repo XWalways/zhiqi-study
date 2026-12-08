@@ -555,7 +555,7 @@ test('computer/network publishes verified answers and keeps exercises with unava
 test('computer/network reconciles the supplemental question review and publishes complete exercises', () => {
   const base = '../courses/computer/network';
   const { chapters } = require(`${base}/course.json`);
-  const { questionBank, supplementReferences } = require(`${base}/source-coverage.json`);
+  const { questionBank, supplementReferences, learningReview } = require(`${base}/source-coverage.json`);
   const { supplementReview: review } = questionBank;
   const selection = require(`${base}/${review.index}`);
   const all = chapters.flatMap(({ id }) => require(`${base}/chapters/${id}-questions.json`));
@@ -607,7 +607,73 @@ test('computer/network reconciles the supplemental question review and publishes
   const qam = visuals.find(visual => visual.type === 'net-qam-constellation');
   assert.equal(new Set(qam.diagram.series[0].points.map(point => point.join(','))).size, 16);
   assert.equal(qam.diagram.series[0].scatter, true);
-  assert.equal(visuals.length, 82 + supplementReferences.lessonFiguresAdded);
+  assert.equal(visuals.length, 82 + supplementReferences.lessonFiguresAdded + learningReview.addedFigures);
+});
+
+test('computer/network links source subsections and figures to the beginner walkthroughs', () => {
+  const base = '../courses/computer/network';
+  const { learningReview } = require(`${base}/source-coverage.json`);
+  const { website, notes, videoIndex, summary } = require(`${base}/${learningReview.index}`);
+  const targets = new Map();
+  for (const chapter of ['01', '02', '03', '04', '05', '06']) {
+    const html = fs.readFileSync(path.join(dist, 'computer/network', `${chapter}.html`), 'utf8');
+    const { lessons, chapter: { visuals } } = JSON.parse(html.match(/<script>window\.STUDY_CONTENT=(.*);<\/script>/)[1]);
+    const diagrams = new Map(visuals.map(visual => [visual.type, visual.sectionId]));
+    const chapterSlots = new Set();
+    const chapterHeadings = new Map();
+    let blocks = 0;
+    assert.match(lessons.introduction, /<a href="#/);
+    for (const { id, bodyHtml } of lessons.sections) {
+      const headings = [...bodyHtml.matchAll(/<h4 class="network-lesson-heading" id="(net-topic-[a-z\d-]+)">/g)];
+      for (const heading of headings) {
+        assert.ok(!targets.has(heading[1]), heading[1]);
+        targets.set(heading[1], { chapter, lesson: id, diagrams });
+        chapterHeadings.set(heading[1], id);
+      }
+      blocks += headings.length;
+      for (const [, visual] of bodyHtml.matchAll(/data-lesson-visual="([a-z\d-]+)"/g)) {
+        assert.equal(diagrams.get(visual), id, visual);
+        assert.ok(!chapterSlots.has(visual), visual);
+        chapterSlots.add(visual);
+      }
+    }
+    assert.equal(blocks, learningReview.chapters[Number(chapter)].teachingBlocks);
+    assert.equal([...chapterSlots].filter(id => id.startsWith('net-guide-')).length, learningReview.chapters[Number(chapter)].addedFigures);
+    const mapLinks = new Map();
+    function readMapLinks(nodes) {
+      for (const node of nodes) {
+        if (node.lessonAnchor) {
+          assert.ok(!mapLinks.has(node.lessonAnchor), node.lessonAnchor);
+          mapLinks.set(node.lessonAnchor, node.target);
+        }
+        if (node.children) readMapLinks(node.children);
+      }
+    }
+    readMapLinks(lessons.mindmap);
+    assert.deepEqual(mapLinks, chapterHeadings);
+  }
+  assert.equal(website.length, summary.websitePages);
+  assert.equal(notes.length, summary.noteFiles);
+  assert.equal(notes.flatMap(entry => entry.figures).length, summary.noteFigures);
+  assert.equal(website.flatMap(entry => entry.figures).length, summary.websiteFigures);
+  assert.equal(notes.flatMap(entry => entry.figures).filter(figure => figure.sourceAssetListed).length, 383);
+  assert.equal(notes.flatMap(entry => entry.figures).filter(figure => figure.sourceAssetVerified).length, summary.noteAssetsVerified);
+  assert.equal(new Set(videoIndex.map(entry => entry.url)).size, 71);
+  assert.equal(targets.size, summary.teachingBlocks);
+  for (const source of [...website, ...notes]) {
+    for (const item of [...source.topics, ...source.figures]) {
+      const target = targets.get(item.heading);
+      assert.ok(target, item.title);
+      assert.equal(target.chapter, item.chapter, item.title);
+      assert.equal(target.lesson, item.lesson, item.title);
+      if (item.visual) assert.equal(target.diagrams.get(item.visual), item.lesson, item.visual);
+      if (item.status === 'review') assert.ok(item.reason, item.title);
+    }
+  }
+  for (const video of videoIndex) {
+    assert.equal(targets.get(video.heading)?.lesson, video.lesson, video.title);
+  }
+  assert.ok(!fs.existsSync(path.join(dist, 'computer/network', learningReview.index)));
 });
 
 test('computer/network publishes each device lab in its lesson with copyable commands', () => {

@@ -97,7 +97,7 @@
             <text x="160" y="78" text-anchor="middle" fill="var(--heading)" font-size="15" font-weight="700">− 1101 . 01₂ × 2⁰</text>
             <path d="M312 63h48m-6-5 6 5-6 5" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"/>
             <rect x="372" y="22" width="288" height="82" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>
-            <text x="516" y="50" text-anchor="middle" fill="var(--accent)" font-size="13" font-weight="700">左移 3 位规格化（隐含整数位 1）</text>
+            <text x="516" y="50" text-anchor="middle" fill="var(--accent)" font-size="13" font-weight="700">小数点左移 3 位（隐含整数位 1）</text>
             <text x="516" y="78" text-anchor="middle" fill="var(--heading)" font-size="15" font-weight="700">− (1) . 10101₂ × 2³</text>
           </svg>`,
         ],
@@ -366,7 +366,7 @@
             <text x="86" y="82" text-anchor="middle" fill="var(--muted)" font-size="11.5">转入页表遍历</text>
             <path d="M158 67h20m-5-5 5 5-5 5" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
             <rect x="182" y="34" width="168" height="66" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.7"/>
-            <text x="266" y="60" text-anchor="middle" fill="var(--accent)" font-size="13" font-weight="700">2. 主存页表命中 ✓</text>
+            <text x="266" y="60" text-anchor="middle" fill="var(--accent)" font-size="13" font-weight="700">2. 页表项有效 ✓</text>
             <text x="266" y="82" text-anchor="middle" fill="var(--heading)" font-size="12">PTE.P=1, PFN=345H</text>
             <path d="M354 67h20m-5-5 5 5-5 5" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
             <rect x="378" y="34" width="138" height="66" rx="7" fill="var(--surface)" stroke="var(--accent-line)"/>

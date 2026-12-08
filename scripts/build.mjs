@@ -223,10 +223,10 @@ function renderPage(relHtmlPath, pageType, payload, visuals = []) {
   const rootPrefix = rootPrefixFor(relHtmlPath);
   const chapterVersions = {
     'computer/security': '?v=security-26-14',
-    'computer/network': '?v=network-8',
+    'computer/network': '?v=network-9',
     'computer/database': '?v=database-5',
-    'computer/organization': '?v=organization-5',
-    'computer/os': '?v=os-2',
+    'computer/organization': '?v=organization-8',
+    'computer/os': '?v=os-4',
   };
   const chapterVersion = pageType === 'chapter' ? chapterVersions[payload.course.route] : '';
   const inlineTemplates = visuals
