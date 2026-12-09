@@ -18,14 +18,6 @@
 
 题库包含选择题、讨论题和案例题，其中 5,610 道选择题可判分。经济、金融和保险分别提供 25、9 和 7 幅章节图解。计算机网络有 181 幅图解，计算机组成原理、操作系统和数据结构与算法分别有 208、159 和 349 幅教学图。
 
-### 数据结构与算法专题
-
-- **第 8 章「排序」**。用总表对照最好、平均和最坏时间复杂度、辅助空间与稳定性，点击算法名可直达 18 组排序和归并示例。
-- **第 9 章「动态规划、贪心与回溯」**。从爬楼梯、打家劫舍和背包问题的状态转移讲起，涵盖序列与网格动态规划、跳跃游戏和全排列。
-- **第 10 章「经典算法题」**。按知识点集中收录 30 道经典题，可搜索、练习、自评，并从题解跳回对应讲解。
-
-该课程共提供 86 道案例题和 25 个正文代码示例，均配逐行注释的 Python 与 C++17 程序及运行结果。
-
 ## 核心特性
 
 - **图文精讲**。教学章节提供可缩放的思维导图，可点击节点直达讲解。正文按需使用交互图解、表格和可复制的代码块。
@@ -56,3 +48,5 @@ npm run preview
 - [CS Graduates](https://csgraduates.com/)
 - [软考吧 · 信息安全](https://www.ruankaoba.com/category/security)
 - [软考吧 · 数据库](https://www.ruankaoba.com/category/database)
+- [GitHub · Destinnnnn/computer-network-notes](https://github.com/Destinnnnn/computer-network-notes)
+- [GitHub · Destinnnnn/Note](https://github.com/Destinnnnn/Note/tree/main)
