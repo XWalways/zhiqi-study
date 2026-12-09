@@ -39,6 +39,11 @@ test('data structures is registered with ten built chapters, anchored outlines a
       assert.doesNotMatch(section.bodyHtml, /ds-reference-panels|补充图解/);
       assert.doesNotMatch(section.bodyHtml, /viewBox="0 0 20 20"|viewBox="0 0 667 (?:6600|7200)"/);
       assert.doesNotMatch(section.bodyHtml, /(?:fill|stroke)="(?:wheat|lightgrey|light-dark\()/);
+      const svgBodies = section.bodyHtml.replace(/<defs\b[^>]*>[\s\S]*?<\/defs>|<clipPath\b[^>]*>[\s\S]*?<\/clipPath>/g, '');
+      assert.doesNotMatch(svgBodies, /<rect\b(?![^>]*\bfill=)[^>]*>/, section.id);
+      assert.doesNotMatch(svgBodies, /<path\b(?![^>]*\bfill=)[^>]*>/, section.id);
+      assert.doesNotMatch(svgBodies, /<circle\b(?![^>]*\bfill=)[^>]*\br="[1-9]\d(?:\.\d+)?"[^>]*>/, section.id);
+      assert.doesNotMatch(svgBodies, /<line\b(?![^>]*\bstroke=)[^>]*>/, section.id);
       if (section.bodyHtml.includes('class="ds-code-example"')) {
         const examples = [...section.bodyHtml.matchAll(/<section class="ds-code-example"[^>]*>([\s\S]*?)<\/section>/g)];
         bilingualLessons += examples.length;
