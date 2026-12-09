@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildClassicsPages, readClassicsCatalog } from './classics.mjs';
 import { attachExamples, readExamples } from './data-structures-examples.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -195,7 +196,10 @@ const siteData = {
   repoUrl: siteConfig.repoUrl,
   domains: siteConfig.domains,
   courses,
+  classics: readClassicsCatalog(readJson),
 };
+const classicsPages = buildClassicsPages(siteData, readJson, escapeHtml);
+const classicsFonts = ['noto-serif-sc.woff2', 'classics-fallback.woff2'];
 
 function rootPrefixFor(relHtmlPath) {
   const depth = relHtmlPath.split('/').length - 1;
@@ -221,7 +225,7 @@ function publishQuestions(questions) {
   });
 }
 
-function renderPage(relHtmlPath, pageType, payload, visuals = []) {
+function renderPage(relHtmlPath, pageType, payload, visuals = [], classicsPage) {
   const rootPrefix = rootPrefixFor(relHtmlPath);
   const chapterVersions = {
     'computer/security': '?v=security-26-14',
@@ -265,12 +269,22 @@ function renderPage(relHtmlPath, pageType, payload, visuals = []) {
     ? templateHtml.replace(/assets\/(styles\.css|quiz\.js|app\.js)"/g, `assets/$1${chapterVersion || '?v=chapter'}-chapter-layout"`)
     : templateHtml;
   return template
-    .replace('assets/styles.css"', 'assets/styles.css?v=site-10"')
-    .replace('assets/app.js"', 'assets/app.js?v=site-10"')
+    .replace('assets/styles.css"', 'assets/styles.css?v=site-15"')
+    .replace('assets/app.js"', 'assets/app.js?v=site-15"')
     .replaceAll('<!--ROOT-->', rootPrefix)
     .replaceAll('<!--REPO_URL-->', siteConfig.repoUrl)
-    .replace('</head>', () => `${questionImages.map(asset => `<link rel="preload" as="image" href="${rootPrefix}${asset}">`).join('')}</head>`)
+    .replace('<!--TITLE-->', () => escapeHtml(classicsPage ? `${classicsPage.title} · ${siteConfig.siteTitle}` : siteConfig.siteTitle))
+    .replace('</head>', () => {
+      const fontPreload = classicsPage
+        ? `<link rel="preload" as="font" type="font/woff2" href="${rootPrefix}assets/fonts/${classicsFonts[0]}" crossorigin>`
+        : '';
+      const sourceLink = classicsPage?.sourceHref
+        ? `<link rel="describedby" href="${rootPrefix}${classicsPage.sourceHref}">`
+        : '';
+      return `${fontPreload}${sourceLink}${questionImages.map(asset => `<link rel="preload" as="image" href="${rootPrefix}${asset}">`).join('')}</head>`;
+    })
     .replace('<body>', `<body data-page="${pageType}" data-root="${rootPrefix}">`)
+    .replace('<!--CLASSICS-->', () => classicsPage?.html || '')
     .replace('<!--VISUAL-->', () => inlineTemplates)
     .replace('<!--DATA-->', () => `<script>window.STUDY_CONTENT=${inlineData};</script>`)
     .replace('<!--VISUAL_SCRIPTS-->', () => visualScriptTags.join('\n'));
@@ -288,6 +302,9 @@ fs.mkdirSync(dist, { recursive: true });
 writeOut('assets/styles.css', read('src/styles.css'));
 writeOut('assets/quiz.js', read('src/quiz.js'));
 writeOut('assets/app.js', read('src/app.js'));
+for (const file of [...classicsFonts, 'OFL.txt', 'classics-fallback-OFL.txt']) {
+  writeOut(`assets/fonts/${file}`, fs.readFileSync(path.join(root, 'src/fonts', file)));
+}
 for (const fname of ['market.js', 'micro-visuals.js', 'macro-fin-visuals.js', 'static-visuals.js', 'extra-visuals.js', 'security-visuals.js', 'network-visuals.js', 'database-visuals.js', 'organization-visuals.js', 'os-visuals.js', 'data-structures-visuals.js']) {
   writeOut(`assets/visuals/${fname}`, read(`src/visuals/${fname}`));
 }
@@ -301,9 +318,12 @@ writeOut('index.html', renderPage('index.html', 'home', { site: siteData }));
 
 // 3. Build Domain overview pages (e.g. computer/index.html)
 for (const domain of siteConfig.domains) {
-  if (domain.route) {
+  if (domain.route && domain.route !== 'literature') {
     writeOut(`${domain.route}/index.html`, renderPage(`${domain.route}/index.html`, 'domain', { site: siteData, domain }));
   }
+}
+for (const page of classicsPages) {
+  writeOut(page.path, renderPage(page.path, page.type, { site: siteData, ...page.payload }, [], page));
 }
 
 // 4. Build Course pages, Chapter pages, and legacy redirects

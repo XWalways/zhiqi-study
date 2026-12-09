@@ -6,6 +6,9 @@
  const site=C.site;
  const course=C.course||null;
  const chapter=C.chapter||null;
+ const classics=site.classics;
+ const classicsBook=classics?.books.find(book=>book.id===C.classicsBookId);
+ const inLiterature=C.domain?.route==='literature'||['classics','classic-book','classic-chapter','classics-sources'].includes(pageType);
  if (C.movedProblems?.some(({id}) => location.hash === `#problem-${id}`)) {
   location.replace(`${course.classicChapter}.html${location.hash}`);
   return;
@@ -31,13 +34,13 @@
  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', async () => {
    const worker = navigator.serviceWorker;
-   const firstChapterVisit = pageType === 'chapter' && !worker.controller;
+   const firstChapterVisit = ['chapter','classic-chapter'].includes(pageType) && !worker.controller;
    try {
     await worker.register(rootPrefix + 'sw.js');
     if (!firstChapterVisit) return;
     const registration = await worker.ready;
     // The first chapter and its assets loaded before the worker could intercept them.
-    const assets = $$('script[src], link[rel="stylesheet"], link[rel="preload"][as="image"]')
+    const assets = $$('script[src], link[rel="stylesheet"], link[rel="preload"][as="image"], link[rel="preload"][as="font"]')
      .map(node => node.src || node.href);
     registration.active?.postMessage({type:'cache-first-chapter',assets});
    } catch {}
@@ -186,6 +189,14 @@
   return { started, answered, total: (courseEntry.chapters||[]).length };
  }
 
+ function catalogLink(text, path, className='chapter-link course-item'){
+  const link=el('a',className,text);
+  link.href=rootPrefix+path;
+  return link;
+ }
+
+ function classicsBookPath(book){return `${classics.route}/${book.id}`;}
+
  function renderSubjectNav(){
   const nav=$('#subject-nav');
   if(!nav)return;
@@ -194,8 +205,9 @@
    { label: '经济', href: `${rootPrefix}economy/index.html`, active: course?.route==='economy' },
    { label: '金融', href: `${rootPrefix}finance/index.html`, active: course?.route==='finance' },
    { label: '保险', href: `${rootPrefix}insurance/index.html`, active: course?.route==='insurance' },
-   { label: '计算机', href: `${rootPrefix}computer/index.html`, active: pageType==='domain'||course?.route?.startsWith('computer/') },
+   { label: '计算机', href: `${rootPrefix}computer/index.html`, active: C.domain?.route==='computer'||course?.route?.startsWith('computer/') },
   ];
+  if(classics)items.push({ label: '文史', href: `${rootPrefix}literature/index.html`, active: inLiterature });
   for(const item of items){
    const a=el('a', item.active?'active':'', item.label);
    a.href=item.href;
@@ -204,9 +216,61 @@
   }
  }
 
+ function renderClassicsSidebar(box){
+  $('#sidebar-title').textContent=classicsBook?.title||'文史';
+  box.append(catalogLink('← 返回全部学科','index.html','sidebar-back'));
+  const overview=catalogLink('文史总览','literature/index.html','chapter-link course-item');
+  if(pageType==='domain'&&C.domain?.route==='literature'){
+   overview.classList.add('active');
+   overview.setAttribute('aria-current','page');
+  }
+  box.append(overview);
+  const shelf=catalogLink('古文经典',`${classics.route}/index.html`,'chapter-link course-item');
+  if(pageType==='classics'){
+   shelf.classList.add('active');
+   shelf.setAttribute('aria-current','page');
+  }
+  box.append(shelf);
+  let activeRow=null;
+  for(const book of classics.books){
+   const bookPath=classicsBookPath(book);
+   const link=catalogLink(book.title,`${bookPath}/index.html`,'chapter-link course-item classics-sidebar-book');
+   if(book!==classicsBook){box.append(link);continue;}
+   if(!C.classicsChapterId){
+    link.classList.add('active');
+    link.setAttribute('aria-current','page');
+   }else{
+    link.classList.add('is-current-book');
+   }
+   box.append(link);
+   for(const [index, volume] of book.volumes.entries()){
+    const group=el('details','module-group');
+    group.open=C.classicsChapterId
+     ? volume.chapters.some(entry=>entry.id===C.classicsChapterId)
+     : index===0;
+    group.append(el('summary','',volume.title));
+    for(const entry of volume.chapters){
+     const row=entry.lost
+      ? el('span','chapter-link is-lost')
+      : catalogLink('',`${bookPath}/${entry.id}.html`,'chapter-link');
+     if(entry.id===C.classicsChapterId){
+      row.classList.add('active');
+      row.setAttribute('aria-current','page');
+      activeRow=row;
+     }
+     row.append(el('span','chapter-no',entry.id),el('span','',entry.lost?`${entry.title} · 佚`:entry.title));
+     group.append(row);
+    }
+    box.append(group);
+   }
+  }
+  if(activeRow)requestAnimationFrame(()=>activeRow.scrollIntoView({block:'nearest'}));
+ }
+
  function renderSidebar(){
   const box=$('#sidebar-catalog');
   if(!box)return;
+  if(inLiterature&&classics){renderClassicsSidebar(box);return;}
   if(course){
    $('#sidebar-title').textContent=course.title;
    const back=el('a','sidebar-back','← 返回全部学科');
@@ -242,6 +306,9 @@
    group.open=true;
    const summary=el('summary','',dom.title);
    group.append(summary);
+   if(dom.route==='literature'&&classics){
+    group.append(catalogLink('文史总览','literature/index.html'),catalogLink('古文经典',`${classics.route}/index.html`));
+   }
    dom.courses.forEach(route=>{
     const c=site.courses.find(x=>x.route===route);
     if(!c)return;
@@ -253,15 +320,38 @@
   });
  }
 
+ function classicsSearchEntries(){
+  if(!classics)return [];
+  const entries=[{
+   href:'literature/index.html',label:'文史',searchText:'文史',
+  },{
+   href:`${classics.route}/index.html`,label:'古文经典',searchText:'古文经典',
+  }];
+  for(const book of classics.books){
+   const bookPath=classicsBookPath(book);
+   entries.push({ href:`${bookPath}/index.html`,label:book.title,searchText:`${book.title} ${book.id}` });
+   for(const volume of book.volumes){
+    for(const entry of volume.chapters){
+     if(entry.lost)continue;
+     entries.push({
+      href:`${bookPath}/${entry.id}.html`, id:entry.id, label:`${book.title} · ${entry.title}`,
+      searchText:`${book.title} ${entry.id} ${entry.title} ${book.id}`.toLowerCase(),
+     });
+    }
+   }
+  }
+  return entries;
+ }
+
  function renderHome(){
   const root=$('#home-view');
   const hero=el('div','home-hero');
   hero.innerHTML=`<h1>${site.siteTitle}</h1>
-   <p>按学科沉淀知识体系，每章提供思维导图、图文结合精讲、交互图解与即学即练。</p>
+   <p>按学科系统学习，在原文与译注间细读古文经典。</p>
    <div class="home-search-row">
      <div class="search-box">
        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-       <input type="search" id="home-search" placeholder="搜索全站学科或章节标题…" aria-label="搜索全站学科或章节标题">
+       <input type="search" id="home-search" placeholder="搜索学科、书名或篇章…" aria-label="搜索学科、书名或篇章">
        <span class="search-kbd" aria-hidden="true">/</span>
      </div>
    </div>`;
@@ -301,6 +391,17 @@
    }
    sec.append(head);
    const grid=el('div','course-grid');
+   if(dom.route==='literature'&&classics){
+    grid.classList.add('classics-shelf');
+    const shelf=catalogLink('',`${classics.route}/index.html`,'course-card classics-home-card');
+    const top=el('div','course-card-top');
+    top.append(el('h3','','古文经典'));
+    const chapterCount=classics.books.reduce((n,book)=>n+book.volumes.reduce((m,v)=>m+v.chapters.filter(c=>!c.lost).length,0),0);
+    const footer=el('div','course-card-foot');
+    footer.append(el('span','',`${classics.books.length} 部典籍 · ${chapterCount} 篇全文`),el('strong','','进入书目 →'));
+    shelf.append(top,el('p','',`${classics.books.map(book=>`《${book.title}》`).join('、')}全本原文、白话译文与边注`),footer);
+    grid.append(shelf);
+   }
    dom.courses.forEach(route=>{
     const c=site.courses.find(x=>x.route===route);
     if(!c)return;
@@ -327,28 +428,76 @@
   root.append(domainsWrap);
 
   const allChapters=site.courses.flatMap(c=>c.chapters.filter(x=>x.ready).map(ch=>({
-   courseTitle:c.title, route:c.route, id:ch.id, title:ch.title,
+   href:`${c.route}/${ch.id}.html`, id:ch.id, label:`${c.title} · ${ch.title}`,
    searchText:`${c.title} ${ch.id} ${ch.title} ${c.route}`.toLowerCase(),
   })));
+  const searchEntries=[...allChapters,...classicsSearchEntries()];
   $('#home-search')?.addEventListener('input', event=>{
-   const q=event.target.value.trim().toLowerCase();
+   const q=event.target.value.trim().toLowerCase().replace(/[《》]/g,'');
    if(!q){ searchResults.hidden=true; domainsWrap.hidden=false; return; }
    domainsWrap.hidden=true;
    searchResults.hidden=false;
    searchResults.replaceChildren();
-   const matched=allChapters.filter(item=>item.searchText.includes(q));
+   const words=q.split(/\s+/);
+   const matched=searchEntries.filter(item=>words.every(word=>item.searchText.includes(word)));
    const heading=el('div','catalog-heading');
    heading.append(el('h2','','搜索结果'), el('span','',`${matched.length} 条匹配`));
    searchResults.append(heading);
-   if(!matched.length){ searchResults.append(el('div','learn-empty','没有找到匹配的章节。')); return; }
+   if(!matched.length){ searchResults.append(el('div','learn-empty','没有找到匹配的条目。')); return; }
    const grid=el('div','catalog-grid');
    matched.forEach(item=>{
-    const row=el('a','catalog-card ready');
-    row.href=`${rootPrefix}${item.route}/${item.id}.html`;
-    row.append(el('span','chapter-no',item.id), el('h3','',`${item.courseTitle} · ${item.title}`), el('span','catalog-status','进入 →'));
+    const row=catalogLink('',item.href,`catalog-card ready${item.id?'':' catalog-entry'}`);
+    if(item.id)row.append(el('span','chapter-no',item.id));
+    row.append(el('h3','',item.label),el('span','catalog-status','进入 →'));
     grid.append(row);
    });
    searchResults.append(grid);
+  });
+ }
+
+ function initClassicsReader(){
+  const reader=$('.classics-reader');
+  if(!reader)return;
+  const all=$('[data-toggle-translations]',reader);
+  const translations=$$('.classics-translation',reader);
+  if(all&&translations.length){
+   const updateToggleLabel=()=>{
+    const anyOpen=translations.some(details=>details.open);
+    all.textContent=anyOpen?'收起全部译文':'展开全部译文';
+    all.setAttribute('aria-pressed',String(anyOpen));
+    all.classList.toggle('is-collapsed',!anyOpen);
+   };
+   all.hidden=false;
+   all.addEventListener('click',()=>{
+    const open=!translations.some(details=>details.open);
+    for(const details of translations)details.open=open;
+    updateToggleLabel();
+   });
+   for(const details of translations)details.addEventListener('toggle',updateToggleLabel);
+   updateToggleLabel();
+  }
+  const setLinked=(node,active)=>{
+   const item=node?.closest('.classics-note-ref, .classics-notes li');
+   if(!item)return;
+   const num=(item.id||'').replace(/^(?:ref|note)-/,'');
+   if(!num)return;
+   document.getElementById(`ref-${num}`)?.classList.toggle('is-linked',active);
+   document.getElementById(`note-${num}`)?.classList.toggle('is-linked',active);
+  };
+  reader.addEventListener('pointerover',e=>setLinked(e.target,true));
+  reader.addEventListener('pointerout',e=>setLinked(e.target,false));
+  reader.addEventListener('focusin',e=>setLinked(e.target,true));
+  reader.addEventListener('focusout',e=>setLinked(e.target,false));
+  reader.addEventListener('click',event=>{
+   const link=event.target.closest('.classics-note-ref, .classics-note-back, .classics-translation-reference');
+   if(!link||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   const target=document.getElementById(link.hash.slice(1));
+   if(target?.matches('.classics-translation')){
+    target.open=true;
+    requestAnimationFrame(()=>$('summary',target)?.focus({preventScroll:true}));
+    return;
+   }
+   if(target)requestAnimationFrame(()=>target.focus({preventScroll:true}));
   });
  }
 
@@ -1095,6 +1244,8 @@
   $('#course-view').hidden=false;
   document.title=`${course.title} · ${site.siteTitle}`;
   renderCourse();
+ } else if(inLiterature){
+  initClassicsReader();
  } else if(pageType==='domain' && C.domain){
   $('#course-view').hidden=false;
   document.title=`${C.domain.title} · ${site.siteTitle}`;
