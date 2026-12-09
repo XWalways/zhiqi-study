@@ -8,7 +8,7 @@
  const chapter=C.chapter||null;
  const classics=site.classics;
  const classicsBook=classics?.books.find(book=>book.id===C.classicsBookId);
- const inLiterature=C.domain?.route==='literature'||['classics','classic-book','classic-chapter','classics-sources'].includes(pageType);
+ const inLiterature=['classics','classic-book','classic-chapter','classics-sources'].includes(pageType);
  if (C.movedProblems?.some(({id}) => location.hash === `#problem-${id}`)) {
   location.replace(`${course.classicChapter}.html${location.hash}`);
   return;
@@ -207,7 +207,7 @@
    { label: '保险', href: `${rootPrefix}insurance/index.html`, active: course?.route==='insurance' },
    { label: '计算机', href: `${rootPrefix}computer/index.html`, active: C.domain?.route==='computer'||course?.route?.startsWith('computer/') },
   ];
-  if(classics)items.push({ label: '文史', href: `${rootPrefix}literature/index.html`, active: inLiterature });
+  if(classics)items.push({ label: '文史', href: `${rootPrefix}${classics.route}/index.html`, active: inLiterature });
   for(const item of items){
    const a=el('a', item.active?'active':'', item.label);
    a.href=item.href;
@@ -219,12 +219,6 @@
  function renderClassicsSidebar(box){
   $('#sidebar-title').textContent=classicsBook?.title||'文史';
   box.append(catalogLink('← 返回全部学科','index.html','sidebar-back'));
-  const overview=catalogLink('文史总览','literature/index.html','chapter-link course-item');
-  if(pageType==='domain'&&C.domain?.route==='literature'){
-   overview.classList.add('active');
-   overview.setAttribute('aria-current','page');
-  }
-  box.append(overview);
   const shelf=catalogLink('古文经典',`${classics.route}/index.html`,'chapter-link course-item');
   if(pageType==='classics'){
    shelf.classList.add('active');
@@ -307,7 +301,7 @@
    const summary=el('summary','',dom.title);
    group.append(summary);
    if(dom.route==='literature'&&classics){
-    group.append(catalogLink('文史总览','literature/index.html'),catalogLink('古文经典',`${classics.route}/index.html`));
+    group.append(catalogLink('古文经典',`${classics.route}/index.html`));
    }
    dom.courses.forEach(route=>{
     const c=site.courses.find(x=>x.route===route);
@@ -323,9 +317,7 @@
  function classicsSearchEntries(){
   if(!classics)return [];
   const entries=[{
-   href:'literature/index.html',label:'文史',searchText:'文史',
-  },{
-   href:`${classics.route}/index.html`,label:'古文经典',searchText:'古文经典',
+   href:`${classics.route}/index.html`,label:'古文经典',searchText:'文史 古文经典',
   }];
   for(const book of classics.books){
    const bookPath=classicsBookPath(book);
@@ -379,19 +371,20 @@
   const domainsWrap=el('div');
   domainsWrap.id='home-domains';
   site.domains.forEach(dom=>{
+   const hasClassics=dom.route==='literature'&&classics;
    const sec=el('section','domain-section');
    const head=el('div','domain-heading');
    const left=el('div');
    left.append(el('h2','',dom.title), el('p','',dom.subtitle));
    head.append(left);
-   if(dom.route){
+   if(dom.route&&!hasClassics){
     const allLink=el('a','text-button','进入专区 →');
     allLink.href=`${rootPrefix}${dom.route}/index.html`;
     head.append(allLink);
    }
    sec.append(head);
    const grid=el('div','course-grid');
-   if(dom.route==='literature'&&classics){
+   if(hasClassics){
     grid.classList.add('classics-shelf');
     const shelf=catalogLink('',`${classics.route}/index.html`,'course-card classics-home-card');
     const top=el('div','course-card-top');
@@ -489,14 +482,9 @@
   reader.addEventListener('focusin',e=>setLinked(e.target,true));
   reader.addEventListener('focusout',e=>setLinked(e.target,false));
   reader.addEventListener('click',event=>{
-   const link=event.target.closest('.classics-note-ref, .classics-note-back, .classics-translation-reference');
+   const link=event.target.closest('.classics-note-ref, .classics-note-back');
    if(!link||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
    const target=document.getElementById(link.hash.slice(1));
-   if(target?.matches('.classics-translation')){
-    target.open=true;
-    requestAnimationFrame(()=>$('summary',target)?.focus({preventScroll:true}));
-    return;
-   }
    if(target)requestAnimationFrame(()=>target.focus({preventScroll:true}));
   });
  }

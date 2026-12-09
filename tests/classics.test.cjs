@@ -29,7 +29,9 @@ function siteContent(file) {
 test('classics are discoverable and both indexes preserve the full numbered contents', () => {
   const { site } = siteContent('index.html');
   assert.ok(site.domains.some(domain => domain.id === 'literature' && domain.title === '文史'));
-  assert.equal(siteContent('literature/index.html').domain.id, 'literature');
+  const formerOverview = readPage('literature/index.html');
+  assert.match(formerOverview, /http-equiv="refresh" content="0;url=classics\/index\.html"/);
+  assert.doesNotMatch(formerOverview, /STUDY_CONTENT|classics-shelf/);
   assert.equal(site.classics.route, route);
   assert.deepEqual(site.classics.books.map(book => book.id), ['shang-jun-shu', 'han-fei-zi']);
   assert.match(readPage(`${route}/index.html`), /古文经典/);
@@ -78,6 +80,7 @@ test('the 79 extant chapters publish linked originals, translations, and correct
       assert.ok(html.includes(`<link rel="describedby" href="../../../${route}/sources.html#${book.id}-${chapter.id}">`), chapterPath);
       assert.doesNotMatch(html, /版本与许可|原文底本|本站采用简体展示|AI 参与编写|查看 GitHub 译文/, chapterPath);
       assert.doesNotMatch(html, /本段(?:部分原文)?未找到对应的语料译文/, chapterPath);
+      assert.doesNotMatch(html, /段首译文见|本段译文见|语料将本段与后一段合译/, chapterPath);
 
       const references = [...html.matchAll(/id="ref-(\d+)"[^>]*href="#note-\1"/g)];
       const notes = [...html.matchAll(/id="note-(\d+)"/g)];
@@ -90,22 +93,19 @@ test('the 79 extant chapters publish linked originals, translations, and correct
         const sourcePath = `${chapterPath}/${passage.id}`;
         assert.ok(passage.original.trim(), sourcePath);
         assert.equal(Boolean(passage.translation.trim()), Boolean(passage.translationSources.length), sourcePath);
-        assert.ok(passage.heading || passage.translation || passage.translationSharedFrom?.length, sourcePath);
+        assert.ok(passage.heading || passage.translation.trim(), sourcePath);
         for (const { corpus, line, supplement, references } of passage.translationSources) {
           if (supplement !== undefined) {
             assert.ok(supplement && passage.original.includes(supplement), sourcePath);
             assert.ok(references.length > 0, sourcePath);
             for (const url of references) {
               assert.equal(new URL(url).protocol, 'https:', sourcePath);
-              assert.ok(!html.includes(url), sourcePath);
+              assert.ok(!html.includes(`href="${url.replaceAll('&', '&amp;')}"`), sourcePath);
             }
             continue;
           }
           assert.ok(Object.hasOwn(corpora, corpus) && Number.isInteger(line) && line > 0, sourcePath);
           usedCorpora.add(corpus);
-        }
-        for (const from of passage.translationSharedFrom || []) {
-          assert.ok(passages.find(p => p.id === from)?.translationSharedWith.includes(passage.id), sourcePath);
         }
         for (const note of passage.notes || []) {
           assert.ok(note.text.trim(), `${chapterPath}/${passage.id}`);
@@ -154,10 +154,19 @@ test('long translated passages keep their paragraph breaks inside one translatio
   assert.equal((block.match(/<p>/g) || []).length, paragraphs.length);
 });
 
-test('shared corpus lines retain their links and a supplement renders alongside the original', () => {
+test('previously shared translations display under each matching original paragraph', () => {
   const gengfa = readPage(`${route}/shang-jun-shu/01.html`);
-  assert.match(gengfa, /<a class="classics-translation-reference" href="#translation-p3">第 3 段<\/a>/);
-  assert.match(gengfa, /语料将本段与后一段合译/);
+  const translation = id => gengfa.match(new RegExp(
+    `<details class="classics-translation" id="translation-${id}" open>([\\s\\S]*?)<\\/details>`
+  ))?.[1];
+  assert.doesNotMatch(translation('p3'), /孝公说/);
+  assert.match(translation('p4'), /<p>孝公说： 好！<\/p>/);
+  assert.match(translation('p5'), /希望国君认真考虑这样的事。<\/p>$/);
+  assert.match(translation('p6'), /<p>公孙鞅说/);
+  assert.doesNotMatch(translation('p6'), /希望国君认真考虑这样的事/);
+  assert.doesNotMatch(translation('p8'), /孝公说/);
+  assert.match(translation('p9'), /<p>孝公说： 好。我听说/);
+
   const quqiang = readPage(`${route}/shang-jun-shu/04.html`);
   const passage = quqiang.match(/<details class="classics-translation" id="translation-p7" open>[\s\S]*?<\/details>/)?.[0];
   assert.match(passage, /有了金子，粮食就没有了。粮食流入国内，黄金就会流出国境。/);
@@ -171,6 +180,11 @@ test('a corpus line that straddles two passages is split without repeating the p
   assert.match(second.translation, /^乐羊担任魏将去攻打中山国/);
   assert.deepEqual(first.translationSources.at(-1), { corpus: 'niutrans', line: 99, part: 1 });
   assert.deepEqual(second.translationSources[0], { corpus: 'niutrans', line: 99, part: 2 });
+
+  const lesson = passages.find(passage => passage.id === 'p16');
+  const story = passages.find(passage => passage.id === 'p17');
+  assert.match(lesson.translation, /向圣人的智慧学习，不是错了吗？$/);
+  assert.match(story.translation, /^有人向楚王进献不死之药/);
 });
 
 test('chapter navigation skips both lost chapters and complex source structures survive import', () => {

@@ -86,17 +86,14 @@ function renderPassages(passages, context, readings, corpora, escapeHtml) {
   const renderOriginal = text => renderPronunciations(text, readings, escapeHtml, shown);
   let noteNumber = 0;
   const html = passages.map((entry, index) => {
-    const { id, original, translation, translationSources, translationGap, heading, notes = [] } = entry;
-    const { translationSharedFrom = [], translationSharedWith = [] } = entry;
+    const { id, original, translation, translationSources, heading, notes = [] } = entry;
     const passage = `${context} 段 ${index + 1}`;
     assertContent(id === `p${index + 1}` && nonempty(original), passage, '段落编号或原文缺失');
     assertContent(typeof translation === 'string' && Array.isArray(translationSources) &&
-      Boolean(translation.trim()) === Boolean(translationSources.length), passage, '译文和来源记录不一致');
+      (heading || nonempty(translation)) &&
+      Boolean(translation.trim()) === Boolean(translationSources.length), passage, '缺少本段译文或来源记录');
     assertContent(translationSources.every(source => isTranslationSource(source, original, corpora)),
       passage, '译文来源记录无效');
-    assertContent(translationSharedFrom.every(target => passages.some(source =>
-      source.id === target && source.translationSources?.length && source.translationSharedWith?.includes(id))),
-    passage, '跨段译文缺少对应段落');
     assertContent(Array.isArray(notes), passage, '注释格式不正确');
     const markers = notes.map(note => {
       assertContent(nonempty(note.text), passage, '注释正文为空');
@@ -124,22 +121,9 @@ function renderPassages(passages, context, readings, corpora, escapeHtml) {
     const aside = annotations.length
       ? `<aside class="classics-notes" aria-label="本段注释"><ol>${annotations.join('')}</ol></aside>`
       : '';
-    let translated = '';
-    if (translationSharedFrom.length) {
-      const related = translationSharedFrom.map(target =>
-        `<a class="classics-translation-reference" href="#translation-${target}">第 ${Number(target.slice(1))} 段</a>`).join('、');
-      translated += `<p class="classics-translation-gap">${translationSources.length ? '段首译文见' : '本段译文见'}${related}。</p>`;
-    }
-    if (translationSources.length) {
-      translated += translation.trim().split(/\r?\n[\t ]*\r?\n/).map(paragraph =>
-        `<p>${escapeHtml(paragraph)}</p>`).join('');
-      if (translationSharedWith.length) translated += '<p class="classics-translation-gap">语料将本段与后一段合译。</p>';
-    }
-    if (translationGap) translated += '<p class="classics-translation-gap">本段部分原文未找到对应的语料译文。</p>';
-    if (!translated && !heading) {
-      translated = '<p class="classics-translation-gap">本段未找到对应的语料译文。</p>';
-    }
-    const translationDetails = translated && (!heading || translationSources.length)
+    const translated = translation.trim().split(/\r?\n[\t ]*\r?\n/).map(paragraph =>
+      `<p>${escapeHtml(paragraph)}</p>`).join('');
+    const translationDetails = translationSources.length
       ? `<details class="classics-translation" id="translation-${id}" open><summary><span class="classics-translation-label">译文</span></summary>${translated}</details>`
       : '';
     return `<section class="${passageClass}" id="${id}"><div class="classics-text"><${tag} class="${className}">${marked}</${tag}>${translationDetails}</div>${aside}</section>`;
@@ -174,9 +158,7 @@ export function buildClassicsPages(site, readJson, escapeHtml) {
   }
   const pages = [];
   const home = ['总览', 'index.html'];
-  const domainLink = ['文史', 'literature/index.html'];
   const collection = ['古文经典', `${route}/index.html`];
-  const domain = site.domains.find(entry => entry.route === 'literature');
   const link = (prefix, [title, path]) => `<a href="${prefix}${path}">${escapeHtml(title)}</a>`;
   const breadcrumb = (prefix, ancestors, current) => `
     <nav class="breadcrumb classics-breadcrumb" aria-label="当前位置">${ancestors.map(item => link(prefix, item)).join('<span aria-hidden="true">/</span>')}<span aria-hidden="true">/</span><span aria-current="page">${escapeHtml(current)}</span></nav>`;
@@ -201,22 +183,12 @@ export function buildClassicsPages(site, readJson, escapeHtml) {
       </div>
     </a>`;
 
-  const totalExtant = books.reduce((sum, book) => sum + summarizeBook(book).extant, 0);
-
-  pages.push({
-    path: domainLink[1],
-    type: 'domain',
-    title: domainLink[0],
-    payload: { domain },
-    html: `<article class="classics-page classics-landing">${heading('../', [home], domain.title, domain.subtitle, '典籍阅览')}
-      <div class="classics-shelf classics-shelf-single">${folioCard('古文经典', 'classics/index.html', '《商君书》《韩非子》全本点校，原文、白话译文与重难点边注对照细读。', '浏览书目', `${books.length} 部典籍 · ${totalExtant} 篇全文`, '书目合集')}</div></article>`,
-  });
   pages.push({
     path: collection[1],
     type: 'classics',
     title: collection[0],
     sourceHref: `${route}/sources.html`,
-    html: `<article class="classics-page classics-landing">${heading('../../', [home, domainLink], collection[0], '先秦诸子原文与白话译注对照阅读。', '文史 · 书目')}
+    html: `<article class="classics-page classics-landing">${heading('../../', [home], collection[0], '先秦诸子原文与白话译注对照阅读。', '文史 · 书目')}
       <div class="classics-shelf">${books.map(book => {
         const stats = summarizeBook(book);
         return folioCard(book.title, `${book.id}/index.html`, book.subtitle, '翻阅目录', stats.meta, '先秦典籍');
@@ -227,11 +199,11 @@ export function buildClassicsPages(site, readJson, escapeHtml) {
     type: 'classics-sources',
     title: editionsTitle,
     html: `<article class="classics-page classics-landing">
-      ${heading('../../', [home, domainLink, collection], editionsTitle)}
+      ${heading('../../', [home, collection], editionsTitle)}
       <div class="classics-folio">
         <div class="classics-toc classics-editions">
           <p>古籍原作属于公有领域。电子整理来自维基文库贡献者，依 <a href="${licenseUrl}">CC BY-SA 4.0</a> 提供。本站以简体版本排版，并添加注释和读音。下列篇目链接指向所用的固定修订。</p>
-          <p>白话译文按原文逐段对齐，取自 ${Object.values(corpora).map(({ name }) => escapeHtml(name)).join(' 和 ')}。语料缺段处在阅读页注明。</p>
+          <p>白话译文主要取自 ${Object.values(corpora).map(({ name }) => escapeHtml(name)).join(' 和 ')}，按本站底本逐段对照，缺译处参照译注补译。</p>
           ${books.map(book => `<section class="classics-volume" id="${book.id}">
             <h2><a href="${escapeHtml(book.sourceUrl)}">${escapeHtml(book.title)}</a></h2>
             <ol class="classics-chapter-list">${book.volumes.flatMap(volume => volume.chapters).map(chapter =>
@@ -263,7 +235,7 @@ export function buildClassicsPages(site, readJson, escapeHtml) {
       sourceHref: `${route}/sources.html#${book.id}`,
       payload: { classicsBookId: book.id },
       html: `<article class="classics-page classics-book">
-        ${breadcrumb('../../../', [home, domainLink, collection], book.title)}
+        ${breadcrumb('../../../', [home, collection], book.title)}
         <div class="classics-folio">
           <header class="classics-book-head">
             <div class="classics-book-head-main">
@@ -301,7 +273,7 @@ export function buildClassicsPages(site, readJson, escapeHtml) {
         sourceHref: `${route}/sources.html#${book.id}-${chapter.id}`,
         payload: { classicsBookId: book.id, classicsChapterId: chapter.id },
         html: `<article class="classics-page classics-reader">
-          ${breadcrumb('../../../', [home, domainLink, collection, bookLink], chapter.title)}
+          ${breadcrumb('../../../', [home, collection, bookLink], chapter.title)}
           <div class="classics-folio">
             <header class="classics-reader-head">
               <p class="classics-kicker">${escapeHtml(book.title)} · ${escapeHtml(chapter.volume)} · 第 ${Number(chapter.id)} 篇</p>

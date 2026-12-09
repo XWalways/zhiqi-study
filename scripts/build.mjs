@@ -269,8 +269,8 @@ function renderPage(relHtmlPath, pageType, payload, visuals = [], classicsPage) 
     ? templateHtml.replace(/assets\/(styles\.css|quiz\.js|app\.js)"/g, `assets/$1${chapterVersion || '?v=chapter'}-chapter-layout"`)
     : templateHtml;
   return template
-    .replace('assets/styles.css"', 'assets/styles.css?v=site-15"')
-    .replace('assets/app.js"', 'assets/app.js?v=site-15"')
+    .replace('assets/styles.css"', 'assets/styles.css?v=site-16"')
+    .replace('assets/app.js"', 'assets/app.js?v=site-16"')
     .replaceAll('<!--ROOT-->', rootPrefix)
     .replaceAll('<!--REPO_URL-->', siteConfig.repoUrl)
     .replace('<!--TITLE-->', () => escapeHtml(classicsPage ? `${classicsPage.title} · ${siteConfig.siteTitle}` : siteConfig.siteTitle))
@@ -325,6 +325,7 @@ for (const domain of siteConfig.domains) {
 for (const page of classicsPages) {
   writeOut(page.path, renderPage(page.path, page.type, { site: siteData, ...page.payload }, [], page));
 }
+writeOut('literature/index.html', redirectPage('classics/index.html'));
 
 // 4. Build Course pages, Chapter pages, and legacy redirects
 let builtChapters = 0;
