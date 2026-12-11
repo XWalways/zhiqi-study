@@ -253,7 +253,7 @@ function renderPage(relHtmlPath, pageType, payload, visuals = [], classicsPage) 
     'computer/organization': '?v=organization-10',
     'computer/os': '?v=os-9',
     'computer/data-structures': '?v=data-structures-3',
-    'computer/interview': '?v=interview-10',
+    'computer/interview': '?v=interview-11',
   };
   const chapterVersion = pageType === 'chapter' ? chapterVersions[payload.course.route] : '';
   const inlineTemplates = visuals
