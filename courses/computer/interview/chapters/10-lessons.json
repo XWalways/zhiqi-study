@@ -1,0 +1,278 @@
+{
+  "title": "C++ 与 Linux 系统基础",
+  "subtitle": "按 C++ 语言、Linux 命令与系统基础组织常见工程问答。",
+  "sections": [
+    {
+      "id": "grep-exclusion",
+      "title": "查找不含指定字符串的行",
+      "summary": "用 grep -Fv 反选不含字面量的行；需要正则表达式时使用 grep -v。",
+      "bodyHtml": "<p><code>grep -v</code> 用于反选不包含匹配模式的行。若待排除内容是纯字面量（包含 <code>.</code>、<code>*</code>、<code>[</code> 等正则元字符），应加上 <code>-F</code> 关闭正则解析，并用 <code>--</code> 结束选项列表以防以 <code>-</code> 开头的模式被误判为参数。</p>\n<pre><code class=\"language-bash\"># 正则排除包含指定模式的行\ngrep -v \"ERROR|WARN\" app.log\n# 固定字面量排除（推荐用于日志关键字与特殊字符）\ngrep -Fv -- '[DEBUG]' app.log\n# 排除空行与 # 注释行\ngrep -Ev '^[[:space:]]*($|#)' config.ini</code></pre>\n<p>常用搭配：<code>-i</code> 忽略大小写，<code>-n</code> 打印行号，<code>-c</code> 仅统计匹配行数，<code>-r</code> 递归目录搜索。</p>"
+    },
+    {
+      "id": "tail-logs",
+      "title": "实时查看日志",
+      "summary": "tail -f 持续读取新增内容；日志轮转后若要跟随同名新文件，使用支持按名称重试的 tail -F。",
+      "bodyHtml": "<p><code>tail -f</code> 追踪打开文件描述符（inode）的新增字节；一旦日志轮转（logrotate 将旧文件改名并新建同名文件），<code>-f</code> 会继续盯住已归档的旧文件而看不到新日志。生产环境排查应优先用 <code>tail -F</code>（等价于 <code>--follow=name --retry</code>），自动按路径重新打开新文件。</p>\n<pre><code class=\"language-bash\"># 追踪当前文件描述符末尾（默认先输出最后 10 行）\ntail -n 100 -f app.log\n# 日志轮转友好：按文件名追踪并在文件重建后自动重连\ntail -F application.log\n# 实时过滤错误日志（配合 --line-buffered 避免管道缓冲延迟）\ntail -F application.log | grep --line-buffered -i \"error\"</code></pre>"
+    },
+    {
+      "id": "awk-count",
+      "title": "用 awk 统计第四列出现次数",
+      "summary": "把第四列用作关联数组键逐行计数，最后在 END 块输出；需对分隔符和缺列数据作约定。",
+      "bodyHtml": "<p><code>awk</code> 逐行按字段分隔符（默认连续空白，可用 <code>-F</code> 指定如逗号或冒号）切分记录，将第 4 列 <code>$4</code> 作为关联数组键累加计数，全部处理完毕后在 <code>END</code> 块汇总输出。加 <code>NF &gt;= 4</code> 可过滤字段不足的空行或残缺行。</p>\n<pre><code class=\"language-bash\"># 基础统计第 4 列频次\nawk 'NF &gt;= 4 {count[$4]++} END {for (v in count) print v, count[v]}' access.log\n# 指定逗号分隔并按频次降序取 Top 10\nawk -F',' 'NF &gt;= 4 {count[$4]++} END {for (v in count) print count[v], v}' data.csv | sort -nr | head -n 10</code></pre>"
+    },
+    {
+      "id": "count-userspace",
+      "title": "统计文本行数和文件数量",
+      "summary": "wc -l 统计换行字符；统计文件用 find 明确递归范围和对象类型。",
+      "bodyHtml": "<p>wc -l 统计的是换行字符，末尾缺少换行的最后一行不会计入。find 可以按类型计数，并包含隐藏文件；GNU find 的 -printf 每个匹配只发一个字符，文件名带换行也能正确计数。</p>\n<pre><code class=\"language-bash\">wc -l text.txt\n# 如果要计入没有结尾换行的最后一条记录\nawk 'END { print NR }' text.txt\n\n# GNU find：当前目录中的普通文件\nfind . -maxdepth 1 -type f -printf . | wc -c\n# 递归统计普通文件与子目录，目录数排除起点\nfind . -type f -printf . | wc -c\nfind . -mindepth 1 -type d -printf . | wc -c\n\n# BSD/macOS 递归统计普通文件，每个匹配由 printf 输出一个字符\nfind . -type f -exec printf . \\; | wc -c</code></pre>"
+    },
+    {
+      "id": "symbolic-hard-links",
+      "title": "软链接与硬链接",
+      "summary": "软链接保存目标路径，可跨文件系统；硬链接是指向同一 inode 的目录项，通常要求在同一文件系统内。",
+      "bodyHtml": "<ul>\n<li>软连接 <code>ln -s source target</code><ul>\n<li>软连接其实就是一个特殊的文件，它内部保存了目标文件的路径信息。访问软连接时，系统会根据存储的路径定位到实际的目标文件。</li>\n<li>跨文件系统：软连接可以跨越不同的文件系统创建，因为它只保存路径。</li>\n<li>可连接文件和目录：可以用来链接文件或目录。</li>\n<li>悬挂链接：如果目标文件被删除或移动，软连接就会失效，变成“悬挂”状态。</li>\n<li>额外开销：由于需要存储目标路径，软连接本身占用少量磁盘空间，但访问时会多一次路径解析。</li>\n</ul>\n</li>\n<li>硬连接 <code>ln source target</code><ul>\n<li>硬连接在文件系统中为同一个文件分配了多个目录项，它们都指向同一个 inode（即文件内容的唯一标识）。因此，不管用哪个名称访问，看到的都是同一份数据。</li>\n<li>同一文件系统，硬连接只能在同一个文件系统内创建，因为 inode 只在同一文件系统内唯一。</li>\n<li>不可链接目录：为了避免目录结构混乱（例如循环引用），普通用户通常不能对目录创建硬连接。</li>\n<li>数据冗余：删除一个硬连接不会删除文件内容，只要还有其他硬连接存在，文件数据依然保留。</li>\n<li>一致性：所有硬连接共享同一个 inode，所以修改文件内容会同时影响所有硬连接。</li>\n</ul>\n</li>\n<li>对比<ul>\n<li>软连接引用的是目标文件的路径；硬连接引用的是目标文件的 inode（即文件数据）。</li>\n<li>软连接适用于需要跨文件系统、链接目录或者需要灵活管理的场景；硬连接适用于希望多个路径都指向同一份数据，且要求更高一致性的场景。</li>\n<li>软连接如果目标被删除或移动就会失效；硬连接则不会受目标文件名变化的影响，只要还有一个硬连接存在，文件数据就不会丢失，硬链接可以防止目标文件被意外删除，因此需要确保所有硬链接都已删除，才能真正释放文件数据。</li>\n</ul>\n</li>\n</ul>\n<p>内核会在最后一个硬链接移除且最后一个打开引用关闭后回收文件存储。要注意相对软链接以它所在目录为基准解析。</p>"
+    },
+    {
+      "id": "data-models",
+      "title": "指针大小与 C/C++ 数据模型",
+      "summary": "指针和整数类型宽度由 ABI 决定。常见 64 位 LP64 中 long 为 64 位，Windows 的 LLP64 中 long 仍为 32 位。",
+      "bodyHtml": "<p>指针的宽度由目标平台的 ABI 与编译目标决定。同一台 64 位机器也可以编译出使用 32 位指针的进程。在常见平台上，各模型的典型大小如下，单位为字节。</p>\n<table class=\"reference-table\">\n<thead>\n<tr>\n<th>模型</th>\n<th align=\"right\">char</th>\n<th align=\"right\">short</th>\n<th align=\"right\">int</th>\n<th align=\"right\">long</th>\n<th align=\"right\">long long</th>\n<th align=\"right\">对象指针</th>\n<th>常见平台</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>ILP32</td>\n<td align=\"right\">1</td>\n<td align=\"right\">2</td>\n<td align=\"right\">4</td>\n<td align=\"right\">4</td>\n<td align=\"right\">8</td>\n<td align=\"right\">4</td>\n<td>常见 32 位 Linux、Windows</td>\n</tr>\n<tr>\n<td>LP64</td>\n<td align=\"right\">1</td>\n<td align=\"right\">2</td>\n<td align=\"right\">4</td>\n<td align=\"right\">8</td>\n<td align=\"right\">8</td>\n<td align=\"right\">8</td>\n<td>常见 64 位 Linux、macOS</td>\n</tr>\n<tr>\n<td>LLP64</td>\n<td align=\"right\">1</td>\n<td align=\"right\">2</td>\n<td align=\"right\">4</td>\n<td align=\"right\">4</td>\n<td align=\"right\">8</td>\n<td align=\"right\">8</td>\n<td>64 位 Windows</td>\n</tr>\n</tbody></table>\n<p>在这些实现中，float 和 double 通常分别为 4 和 8 字节。面试中可用 sizeof 在指定目标上验证。sizeof(T*) 测的是指针类型，和所指对象的大小分开；在 C++ 中还要区分普通对象指针、函数指针与成员指针。需要特定位宽时使用标准定宽整数类型，需要表示对象大小时使用 std::size_t。</p>\n<pre><code class=\"language-cpp\">#include &lt;iostream&gt;\n\nint main() {\n    std::cout &lt;&lt; &quot;int=&quot; &lt;&lt; sizeof(int)\n              &lt;&lt; &quot; long=&quot; &lt;&lt; sizeof(long)\n              &lt;&lt; &quot; void*=&quot; &lt;&lt; sizeof(void*) &lt;&lt; '\\n';\n}</code></pre>"
+    },
+    {
+      "id": "linux-buffers-cache",
+      "title": "Linux 中的 buffer、cache 与 available",
+      "summary": "Linux 内存统计中的 cache 与文件页缓存等有关，buffer 涉及块设备缓冲；判断内存压力结合 available 和换页。",
+      "bodyHtml": "<p>Linux 的 buffer 和 cache 是操作系统层的内存统计。常见 procps 输出把 Buffers 和文件页缓存等项目合列在 buff/cache。文件数据或可回收的内核缓存可占用目前空闲的内存，应用需要时其中一部分可释放。CPU 的 L1/L2/L3 高速缓存属于硬件层。</p>\n<p>判断内存压力不能只盯着 free 一列。先看 available 的估算值，再用 vmstat 检查持续的换入换出，并结合工作负载的时延和 major page fault 判断。</p>\n<h5>常用排障命令：内核缓存释放（drop_caches）与端口排查</h5>\n<ul>\n<li><strong>手动清理可回收缓存（仅测试/压测基准对比时使用，生产环境勿随意执行）</strong>：先执行 <code>sync</code> 将脏页刷盘，再写入 <code>/proc/sys/vm/drop_caches</code>——写入 <code>1</code> 清理 PageCache，写入 <code>2</code> 清理 dentries 与 inodes，写入 <code>3</code> 清理全部三类缓存。</li>\n<li><strong>查看端口占用与监听进程</strong>：现代 Linux 优先使用 <code>ss -tulpn | grep 8080</code>（或旧版 <code>netstat -anp | grep 8080</code>），其中 <code>-t/-u</code> 表示 TCP/UDP，<code>-l</code> 仅看监听态，<code>-n</code> 显示数字端口，<code>-p</code> 显示对应 PID 与进程名。</li>\n</ul>"
+    },
+    {
+      "id": "disk-space",
+      "title": "Linux 磁盘空间 du 与 df",
+      "summary": "du 汇总给定路径下的磁盘使用量，df 查看挂载文件系统的容量与可用空间；被删除但仍打开的文件可能造成差异。",
+      "bodyHtml": "<p><code>df</code> 读取文件系统超级块（Superblock）统计整个挂载分区的总容量、已用与可用空间；<code>du</code> 则递归遍历目录树汇总各文件实际占用的磁盘块大小。</p>\n<pre><code class=\"language-bash\"># 查看当前目录及一级子目录占用大小（按大小降序）\ndu -h --max-depth=1 . | sort -hr\n# 查看各挂载文件系统容量与 inode 使用率\ndf -h\ndf -i</code></pre>\n<p><strong>面试追问：为什么有时 <code>df</code> 显示磁盘已满，但 <code>du</code> 统计结果远小于磁盘容量？</strong> 最常见原因是某个大日志文件已被 <code>rm</code> 删除（目录项消失，<code>du</code> 统计不到），但仍有运行中的进程持有该文件句柄导致内核未真正释放数据块。可用 <code>lsof +L1</code> 或 <code>lsof | grep deleted</code> 定位对应进程，重启服务或向其发信号重新打开日志即可释放空间；若磁盘空间充足却报 <code>No space left on device</code>，则需用 <code>df -i</code> 检查 inode 是否耗尽。</p>"
+    },
+    {
+      "id": "find-extension",
+      "title": "Linux 按后缀查找文件",
+      "summary": "find 用 -type f 限定普通文件，再对带引号的 -name 模式进行匹配；需要忽略大小写时用 -iname。",
+      "bodyHtml": "<p>对名称模式加引号，交给 find 逐个文件匹配。要限定当前目录，可在支持 -maxdepth 的实现中加 -maxdepth 1。涉及隐藏文件、空格和换行时，避免通过解析 ls 的显示文本选文件。</p>\n<pre><code class=\"language-bash\">find . -type f -name '*.txt'\nfind &quot;$HOME/documents&quot; -type f -iname '*.pdf'</code></pre>"
+    },
+    {
+      "id": "process-load",
+      "title": "定位 Linux 进程负载",
+      "summary": "先区分 CPU、I/O、内存和调度压力，再用进程和线程级指标缩小范围，结合性能采样或日志找原因。",
+      "bodyHtml": "<pre><code class=\"language-bash\"># 查看CPU或者内存使用情况\ntop\nhtop\nps aux # 显示所有用户的进程，包括详细信息（如CPU和内存使用情况）。\nps -ef # 显示所有进程的完整信息。\nps -e # 显示所有进程。\nps -u username # 显示指定用户的进程。\nstrace -p 1234  # 1234 为目标进程的 PID，跟踪其系统调用\niotop # iotop 命令查看进程的磁盘 I/O 情况。\nnetstat # 查看网络连接和流量情况</code></pre>\n<p>一般常见的问题</p>\n<p>CPU占用率过高。进程中使用了复杂的算法，如排序、搜索等，且数据量较大，会导致 CPU 使用率过高。</p>\n<p>内存占用率过高。系统内存不足，进程频繁进行内存交换（swap）操作，会导致系统性能下降。或者内存泄漏问题，进程在运行过程中不断分配内存，但没有及时释放，导致内存占用不断增加，最终可能影响系统性能。</p>\n<p>I/O过高。进程需要频繁地进行磁盘读写操作，如数据库备份、文件复制等，会导致磁盘 I/O 过高。磁盘本身存在故障或性能低下，如机械硬盘老化、磁盘碎片过多等，会影响进程的运行效率。</p>\n<p>网络延迟。进程需要处理大量的网络连接，如 Web 服务器、数据库服务器等，会导致网络带宽和 CPU 负载过高。</p>"
+    },
+    {
+      "id": "cpp-references-pointers",
+      "title": "C++ 引用与指针",
+      "summary": "引用在初始化时绑定且通常不可重绑定，指针是可改指向的值，也可为空；两者都要保证被引用对象的生命周期。",
+      "bodyHtml": "<p>对象是指一块能存储数据并具有某种类型的内存空间，一个对象a，它有值和地址&amp;a 。</p>\n<p>指针p也是对象，它同样有地址&amp;p和存储的值p，只不过p存储的数据类型是数据内存的地址；</p>\n<p>引用是某块内存的别名。引用必须被初始化，但是不分配存储空间。</p>\n<p>指针不声明时初始化，在初始化的时候需要分配存储空间。</p>\n<p>引用初始化后不能被改变，指针可以改变所指的对象；</p>\n<p>不存在指向空值的引用，但是存在指向空值的指针；</p>\n<p>引用没有const，指针有const，const的指针不可变。</p>\n<p><code>const int *p</code>表示指向const值的指针，p这个地址可以随便指，但是地址里面保存的值却是不能改变。</p>\n<p><code>int * const p</code>表示const指针，地址是被固定，不能改变，但是地址所保存的数值确实可变的，比如p=3。</p>\n<p>指向const值的const指针：<code>const int * const p</code></p>\n<p>“sizeof 引用”得到的是所指向的变量(对象)的大小，而“sizeof 指针”得到的是指针本身的大小；</p>\n<p>指针和引用的自增(++)运算意义不一样；指针的自增是其指向的内存地址自增，引用的自增是其指向内存的内容自增。</p>\n<p>引用是类型安全的，而指针不是 (引用比指针多了类型检查）。</p>"
+    },
+    {
+      "id": "cpp-array-lifetime",
+      "title": "C++ 数组退化、sizeof 与悬垂指针",
+      "summary": "数组对象保存元素及其长度信息，很多表达式和函数参数中会退化为首元素指针。sizeof 测对象或类型的表示大小，strlen 计算到首个空字符之前的长度。",
+      "bodyHtml": "<h4 id=\"cpp-array-lifetime-supplement-1\" class=\"lesson-detail\">用三个例子回答边界</h4>\n<pre><code class=\"language-cpp\">#include &lt;cstring&gt;\n#include &lt;cstddef&gt;\n\nvoid inspect_parameter(const char* pointer) {\n    (void)pointer;  // 这里只有指针，长度必须另外传入\n}\n\nint main() {\n    const char word[] = &quot;hello&quot;;\n    static_assert(sizeof(word) == 6);\n    const std::size_t text_length = std::strlen(word);  // 5\n    inspect_parameter(word);\n    return text_length == 5 ? 0 : 1;\n}</code></pre>\n<p>给 <code>strlen</code> 的字符串需要在可读内存中以空字符结束，二进制缓冲区应携带长度。空指针显式表示无对象。悬垂指针保存的对象已结束生命周期，指针可能仍为非空。返回局部对象地址、访问已释放内存、使用容器扩容前的迭代器都是常见来源。</p>\n<h5 id=\"cpp-array-lifetime-supplement-2\" class=\"lesson-detail\">面试追问</h5>\n<p><strong>怎么从 API 避免这个问题？</strong> 用 <code>std::span</code> 或容器传递元素范围，用 RAII 表明所有权，借用对象的接口说明引用必须存活多久。区别动态分配函数和语言对象构造，保持 <code>new/delete</code>、<code>new[]/delete[]</code> 与 <code>malloc/free</code> 各自配对。</p>"
+    },
+    {
+      "id": "cpp-virtual",
+      "title": "C++ 虚函数和动态绑定",
+      "summary": "通过基类指针或引用调用虚函数可发生动态派发。若基类对象通过基类指针销毁，通常声明虚析构函数。",
+      "bodyHtml": "<p>虚函数（Virtual Function）是一种成员函数，它允许在运行时动态绑定函数调用，从而实现多态性。虚函数是面向对象编程中实现多态的关键机制之一。</p>\n<p>在C++ 中，虚函数是在基类中使用 <code>virtual</code> 关键字声明的成员函数。虚函数必须是类的成员函数，不能是静态成员函数。</p>\n<p>构造函数不能是虚函数，虚函数通过虚函数表（vtable）来实现动态绑定。在对象构造过程中，虚函数表尚未完全初始化，因此无法正确地调用虚函数。虚函数的动态绑定需要在对象构造完成之后才能进行。如果构造函数是虚函数，那么在对象构造过程中，动态绑定机制可能会导致未定义行为。</p>\n<p>析构函数可以是虚函数，当一个类包含虚函数时，通常应该将其析构函数声明为虚函数。</p>\n<p>虚函数的实现依赖于虚函数表（Virtual Table，简称 VTable）和虚表指针（Virtual Table Pointer，简称 VPTR）。</p>\n<h5 id=\"cpp-virtual-supplement-1\" class=\"lesson-detail\">面试追问 · 构造、析构、覆盖和重载分别怎样工作？</h5>\n<p>构造函数负责建立对象，不能声明为虚函数。经基类指针销毁动态派生对象时，一般需要可访问的虚析构函数，否则这种删除通常是未定义行为。构造和析构过程中的虚调用按当前正在构造或析构的类进行分派，不能假定派生部分可用。覆盖要求匹配基类虚函数的签名约束，推荐加 <code>override</code>。重载在同一查找范围按参数解析。虚表、虚表指针是常见 ABI 实现，C++ 标准没有规定必须使用虚表。</p>"
+    },
+    {
+      "id": "cpp-storage",
+      "title": "C++ 存储期与内存分配",
+      "summary": "区分自动、静态、线程和动态存储期，优先用 RAII 管理资源并清晰表达所有权。",
+      "bodyHtml": "<p>C++ 按对象生命周期区分四种<strong>存储期（Storage Duration）</strong>，同时工程讨论中常对应进程虚拟地址空间的五大内存分区（栈区、堆区、全局/静态区、常量区、代码段）。</p>\n<table class=\"reference-table\">\n<thead>\n<tr><th>存储期</th><th>声明位置 / 关键字</th><th>生命周期与常见内存区域</th></tr>\n</thead>\n<tbody>\n<tr><td><strong>自动存储期（Automatic）</strong></td><td>函数体内普通局部变量与形参</td><td>进入作用域创建、离开作用域自动析构，通常位于<strong>栈（Stack）</strong>，分配极快但容量受限</td></tr>\n<tr><td><strong>静态存储期（Static）</strong></td><td>全局变量、<code>static</code> 局部/成员变量</td><td>程序启动前初始化（局部 static 在首次执行到声明处线程安全初始化，C++11 起），程序结束时逆序销毁，位于<strong>数据段 / BSS 段</strong></td></tr>\n<tr><td><strong>线程存储期（Thread）</strong></td><td><code>thread_local</code> 变量</td><td>每个线程独立拥有一份副本，随线程创建而构造、随线程退出而销毁</td></tr>\n<tr><td><strong>动态存储期（Dynamic）</strong></td><td><code>new</code> / <code>delete</code>、<code>malloc</code> / <code>free</code></td><td>由程序员显式管理起止时机，位于<strong>堆（Heap / 自由存储区）</strong>；现代 C++ 应封装进 RAII 对象（智能指针、容器）</td></tr>\n</tbody>\n</table>\n<h5><code>new / delete</code> 与 <code>malloc / free</code> 的核心差异</h5>\n<ul>\n<li><strong>语言属性</strong>：<code>new / delete</code> 是 C++ 运算符（可重载），自动计算类型大小并返回带类型的指针；<code>malloc / free</code> 是 C 标准库函数，需手工传字节数且返回 <code>void*</code>。</li>\n<li><strong>对象语义</strong>：<code>new</code> 在分配内存后会<strong>调用构造函数</strong>，<code>delete</code> 在释放前会<strong>调用析构函数</strong>；<code>malloc / free</code> 只管原始字节块，不触发构造/析构，对非平凡 C++ 类对象使用会导致资源泄漏或未定义行为。</li>\n<li><strong>失败处理与配对</strong>：<code>new</code> 失败默认抛出 <code>std::bad_alloc</code> 异常（<code>new(std::nothrow)</code> 才返回空指针），<code>malloc</code> 返回 <code>nullptr</code>；数组形式 <code>new[]</code> 必须配 <code>delete[]</code>，否则仅析构首元素。</li>\n</ul>\n<pre><code class=\"language-cpp\">#include &lt;memory&gt;\n#include &lt;vector&gt;\n\nvoid demo_raii() {\n    int stack_val = 42;                         // 自动存储期（栈）\n    static int call_count = 0;                  // 静态存储期（局部 static）\n    ++call_count;\n    auto buf = std::make_unique&lt;int[]&gt;(1024);   // 动态存储期交由 RAII 智能指针托管\n    std::vector&lt;double&gt; data(100, 0.0);         // 离开作用域自动释放底层堆内存，异常安全\n}</code></pre>\n<p>相关知识点 · <a href=\"./10.html#cpp-smart-pointers\">C++ 智能指针</a> · <a href=\"./10.html#cpp-constructor-destructor\">C++ 构造与析构</a></p>\n<h5 id=\"cpp-storage-supplement-1\" class=\"lesson-detail\">面试追问 · static、extern 和构造初始化列表容易混在哪里？</h5>\n<p>普通局部变量通常是自动存储期。局部 <code>static</code> 具有静态存储期，作用域仍留在函数内。C++11 起其常规初始化具备语言级并发保护。命名空间范围的 <code>static</code> 常用于内部链接。<code>extern</code> 声明可指向别的翻译单元中的定义。类的静态成员由类共享，不在每个对象中复制。引用、部分 const 成员及无默认构造的子对象必须在初始化阶段建立。成员按声明顺序初始化。</p>"
+    },
+    {
+      "id": "cpp-oop",
+      "title": "C++ 封装、继承与多态",
+      "summary": "封装维护类的不变量，继承表达类型关系和共享接口，多态允许调用者在同一接口下使用不同实现。",
+      "bodyHtml": "<p>C++ 面向对象由<strong>封装、继承与多态</strong>三大支柱构成，用于隐藏实现细节、复用接口并解耦调用方与具体实现。</p>\n<ul>\n<li><strong>封装（Encapsulation）</strong>：通过 <code>public</code> / <code>protected</code> / <code>private</code> 访问控制隐藏内部状态，仅暴露最小稳定接口以维护类不变量（例如禁止外部随意改写数组长度而不调整容量）。</li>\n<li><strong>继承（Inheritance）</strong>：公有继承（<code>public</code>）表达 <em>is-a</em> 语义；私有/保护继承仅用于复用实现（实践中优先用组合替代）。多继承遇到<strong>菱形继承</strong>（B、C 同继承自 A，D 同继承自 B、C）会产生两份 A 子对象与访问二义性，可通过<strong>虚继承（<code>virtual public A</code>）</strong>让 D 仅共享一份 A 基类子对象。</li>\n<li><strong>多态（Polymorphism）</strong>：\n  <ul>\n  <li><strong>静态多态（编译期绑定）</strong>：函数重载、运算符重载与模板（含 CRTP 奇异递归模板模式），零运行时虚调用开销，便于内联优化。</li>\n  <li><strong>动态多态（运行期绑定）</strong>：通过基类指针或引用调用 <code>virtual</code> 虚函数，运行期查对象头部的 <code>vptr</code> → 类的 <code>vtable</code> 分派到实际派生类实现。C++11 起派生类重写应标注 <code>override</code> 防止签名拼错，不再允许重写可标 <code>final</code>。</li>\n  </ul>\n</li>\n</ul>\n<pre><code class=\"language-cpp\">#include &lt;iostream&gt;\n#include &lt;memory&gt;\n#include &lt;vector&gt;\n\nstruct Shape {\n    virtual ~Shape() = default;                 // 基类多态析构必须为 virtual\n    virtual double area() const = 0;            // 纯虚函数：定义抽象接口\n};\n\nclass Circle final : public Shape {\n    double r_;\npublic:\n    explicit Circle(double r) : r_(r) {}\n    double area() const override { return 3.1415926535 * r_ * r_; }\n};\n\nvoid print_areas(const std::vector&lt;std::unique_ptr&lt;Shape&gt;&gt;&amp; shapes) {\n    for (const auto&amp; s : shapes) {\n        std::cout &lt;&lt; s-&gt;area() &lt;&lt; \"\\n\";        // 运行期动态绑定\n    }\n}</code></pre>\n<p>相关知识点 · <a href=\"./10.html#cpp-virtual\">C++ 虚函数和动态绑定</a> · <a href=\"./10.html#cpp-constructor-destructor\">C++ 构造与析构</a></p>"
+    },
+    {
+      "id": "cpp-constructor-destructor",
+      "title": "C++ 构造与析构",
+      "summary": "构造建立对象不变量，析构释放拥有的资源；成员按声明顺序初始化，再按相反顺序销毁。",
+      "bodyHtml": "<p>构造函数负责建立对象的有效状态与不变量，析构函数负责在对象生命期结束时按确定顺序归还持有的内存、文件句柄或锁等资源。</p>\n<h5>1. 构造与析构顺序（面试高频）</h5>\n<ul>\n<li><strong>构造顺序</strong>：虚基类 → 直接基类（按继承声明顺序）→ 非静态数据成员（<strong>严格按类内声明顺序</strong>，而非初始化列表书写顺序！）→ 派生类构造函数体。</li>\n<li><strong>析构顺序</strong>：与构造顺序<strong>严格相反</strong>（先派生类析构体 → 成员逆序析构 → 基类逆序析构）。</li>\n<li><strong>必须使用成员初始化列表的场景</strong>：<code>const</code> 成员、引用成员、没有默认构造函数的类类型成员，以及避免对类成员“先默认构造再赋值”的额外开销。</li>\n</ul>\n<h5>2. 拷贝控制与 Rule of Three / Five / Zero</h5>\n<ul>\n<li><strong>浅拷贝 vs 深拷贝</strong>：编译器合成的默认拷贝构造只逐成员按位/值复制；若类持有裸指针指向堆内存，浅拷贝会导致两个对象指向同一地址并触发<strong>双重释放（Double Free）</strong>，必须手动实现深拷贝或改用资源托管类。</li>\n<li><strong>Rule of Three / Five / Zero</strong>：若自定义了析构函数、拷贝构造或拷贝赋值之一，通常三者都需自定义（Rule of Three）；C++11 引入右值引用后加入移动构造与移动赋值以窃取临时对象资源避免深拷贝（Rule of Five）；更推荐 <strong>Rule of Zero</strong>——把底层资源交给 <code>std::vector</code>、<code>std::string</code>、<code>std::unique_ptr</code> 等 RAII 成员，业务类无需手写任何特殊成员函数。</li>\n<li><strong>为什么多态基类的析构函数必须是 <code>virtual</code>？</strong> 当通过 <code>Base* p = new Derived(); delete p;</code> 销毁对象时，若基类析构非虚，编译器只静态调用 <code>~Base()</code>，派生类独有成员不会被析构从而造成资源泄漏与未定义行为。另外，<strong>绝不要在构造或析构函数中依赖多态虚调用</strong>——此时派生类尚未构造完成或已销毁，动态类型退化为当前基类。</li>\n</ul>\n<pre><code class=\"language-cpp\">#include &lt;algorithm&gt;\n#include &lt;cstddef&gt;\n\nclass Buffer {\n    std::size_t size_{0};\n    int* data_{nullptr};\npublic:\n    explicit Buffer(std::size_t n) : size_(n), data_(new int[n]()) {}\n    ~Buffer() { delete[] data_; }\n\n    // 深拷贝构造\n    Buffer(const Buffer&amp; other) : size_(other.size_), data_(new int[other.size_]) {\n        std::copy(other.data_, other.data_ + size_, data_);\n    }\n    // 移动构造（noexcept 允许 std::vector 扩容时优先移动而非拷贝）\n    Buffer(Buffer&amp;&amp; other) noexcept : size_(other.size_), data_(other.data_) {\n        other.size_ = 0;\n        other.data_ = nullptr;\n    }\n};</code></pre>\n<p>相关知识点 · <a href=\"./10.html#cpp-storage\">C++ 存储期与内存分配</a> · <a href=\"./10.html#cpp-smart-pointers\">C++ 智能指针</a></p>"
+    },
+    {
+      "id": "cpp-smart-pointers",
+      "title": "C++ 智能指针",
+      "summary": "unique_ptr 表达独占，shared_ptr 表达共享，weak_ptr 可观察共享对象而避免所有权环。",
+      "bodyHtml": "<p>C++11 起在 <code>&lt;memory&gt;</code> 中提供三类智能指针，基于 RAII 在离开作用域或发生异常时自动释放堆内存，用类型系统明确表达资源所有权（已废弃不安全的 <code>auto_ptr</code>）。</p>\n<table class=\"reference-table\">\n<thead>\n<tr><th>智能指针</th><th>所有权语义</th><th>底层开销</th><th>拷贝 / 移动</th><th>典型场景</th></tr>\n</thead>\n<tbody>\n<tr><td><strong><code>std::unique_ptr</code></strong></td><td>独占所有权</td><td>默认删除器下与裸指针等大，零额外运行开销</td><td>禁止拷贝，仅支持 <code>std::move</code> 转移所有权</td><td>默认首选，工厂返回值、Pimpl、多态容器元素</td></tr>\n<tr><td><strong><code>std::shared_ptr</code></strong></td><td>共享所有权</td><td>两根指针大小（对象指针 + 控制块指针），含原子强/弱引用计数</td><td>可拷贝与移动（强计数增减，归零析构对象）</td><td>跨模块或异步回调共享同一对象生命期</td></tr>\n<tr><td><strong><code>std::weak_ptr</code></strong></td><td>非拥有观察者</td><td>指向同一控制块，仅增减弱引用计数</td><td>可从 <code>shared_ptr</code> 构造，不阻止对象释放</td><td><strong>打破 <code>shared_ptr</code> 循环引用</strong>、缓存、观察者模式</td></tr>\n</tbody>\n</table>\n<h5>三大高频面试追问</h5>\n<ul>\n<li><strong>循环引用怎么发生、如何打破？</strong> 若对象 A 持指向 B 的 <code>shared_ptr</code> 且 B 持指向 A 的 <code>shared_ptr</code>，离开外部作用域后两者引用计数仍为 1 永不释放。将其中一方（如子节点回指父节点）改为 <code>weak_ptr</code>，访问时调用 <code>if (auto sp = wp.lock())</code> 临时提升为 <code>shared_ptr</code> 即可安全读取并避免内存泄漏。</li>\n<li><strong>为什么优先用 <code>std::make_shared</code> / <code>std::make_unique</code>？</strong> <code>make_shared</code> 将对象本体与控制块合并为<strong>一次堆内存分配</strong>，缓存局部性更好且消除形如 <code>f(shared_ptr&lt;A&gt;(new A), g())</code> 在旧标准中因求值顺序引发的异常泄漏（注意：若存在长期存活的 <code>weak_ptr</code>，合并分配会导致对象已析构但整块内存需等弱计数归零才归还）。</li>\n<li><strong><code>shared_ptr</code> 的线程安全边界？</strong> 控制块内引用计数的增减是<strong>原子的</strong>（多线程拷贝/销毁指向同一对象的不同 <code>shared_ptr</code> 实例安全）；但多线程同时读写<strong>同一个 <code>shared_ptr</code> 变量本身</strong>或同时修改所指向对象的成员<strong>不安全</strong>，仍需加锁或使用 <code>std::atomic&lt;std::shared_ptr&lt;T&gt;&gt;</code>（C++20）。</li>\n</ul>\n<pre><code class=\"language-cpp\">#include &lt;memory&gt;\n\nstruct Node {\n    std::shared_ptr&lt;Node&gt; next;\n    std::weak_ptr&lt;Node&gt; prev; // 用 weak_ptr 避免双向链表循环引用\n};\n\nvoid demo_smart_ptrs() {\n    auto a = std::make_shared&lt;Node&gt;();\n    auto b = std::make_shared&lt;Node&gt;();\n    a-&gt;next = b;\n    b-&gt;prev = a;\n    if (auto p = b-&gt;prev.lock()) {\n        // p 在本块内保活，安全访问\n    }\n}</code></pre>\n<p>相关知识点 · <a href=\"./10.html#cpp-storage\">C++ 存储期与内存分配</a> · <a href=\"./10.html#cpp-constructor-destructor\">C++ 构造与析构</a></p>"
+    },
+    {
+      "id": "cpp-const",
+      "title": "C++ const 的作用",
+      "summary": "按 const 修饰的位置区分对象、指针与指向对象的可修改性；const 成员函数规定通过 this 的访问语义。",
+      "bodyHtml": "<p><code>const</code> 向编译器和调用者声明“不可通过此路径修改对象”，帮助把逻辑误改提前拦截在编译期，同时为只读引用传参和常量重载提供类型基础。</p>\n<h5>1. 顶层 const 与底层 const（指针口诀：看 <code>const</code> 在 <code>*</code> 的左还是右）</h5>\n<table class=\"reference-table\">\n<thead>\n<tr><th>写法</th><th>含义</th><th>可变性</th></tr>\n</thead>\n<tbody>\n<tr><td><code>const int* p</code> / <code>int const* p</code></td><td>指向常量的指针（底层 const）</td><td>指针 <code>p</code> 可改指向别处，但不可通过 <code>*p</code> 修改值</td></tr>\n<tr><td><code>int* const p</code></td><td>常量指针（顶层 const）</td><td>指针 <code>p</code> 本身不可改向，但可修改 <code>*p</code></td></tr>\n<tr><td><code>const int* const p</code></td><td>指向常量的常量指针</td><td>指针本身与指向的值均不可通过 <code>p</code> 修改</td></tr>\n</tbody>\n</table>\n<h5>2. <code>const</code> 在函数参数、成员函数与 <code>mutable</code> 中的作用</h5>\n<ul>\n<li><strong><code>const T&amp;</code> 传参</strong>：既避免大对象值拷贝，又承诺不修改实参，且能绑定临时右值与隐式转换结果。</li>\n<li><strong><code>const</code> 成员函数</strong>：在参数列表末尾加 <code>const</code>（如 <code>int size() const</code>），本质是把隐含指针类型从 <code>T* const this</code> 变为 <code>const T* const this</code>。<strong>常量对象只能调用 <code>const</code> 成员函数</strong>；且同名函数可按是否带 <code>const</code> 形成合法重载。</li>\n<li><strong><code>mutable</code> 关键字</strong>：用于修饰“逻辑上不影响对象外部状态、但物理上需在 <code>const</code> 成员函数中修改”的字段，典型场景是互斥锁 <code>mutable std::mutex</code> 或惰性计算缓存。</li>\n</ul>\n<pre><code class=\"language-cpp\">#include &lt;mutex&gt;\n\nclass Cache {\n    mutable std::mutex mtx_;\n    mutable bool valid_{false};\n    mutable int cached_{0};\npublic:\n    int get() const {\n        std::lock_guard&lt;std::mutex&gt; lk(mtx_);   // const 函数中允许锁 mutable mutex\n        if (!valid_) { cached_ = 128; valid_ = true; }\n        return cached_;\n    }\n};</code></pre>\n<p>相关知识点 · <a href=\"./10.html#cpp-macros-const\">C++ 中的宏、const 与 constexpr</a> · <a href=\"./10.html#cpp-references-pointers\">C++ 引用与指针</a></p>"
+    },
+    {
+      "id": "cpp-libraries",
+      "title": "静态库与动态库",
+      "summary": "静态库的所用目标代码在链接时进入产物；动态库可由加载器在运行时装载和共享，发布时需要处理 ABI 与搜索路径。",
+      "bodyHtml": "<p>C/C++ 编译产出的目标文件（<code>.o</code>）常打包为<strong>静态库</strong>或<strong>动态库（共享库）</strong>以实现代码复用与模块化发布，二者在链接时机、产物体积、内存共享与部署维护上差异显著。</p>\n<table class=\"reference-table\">\n<thead>\n<tr><th>比较维度</th><th>静态库（Linux <code>.a</code> / Windows <code>.lib</code>）</th><th>动态库（Linux <code>.so</code> / macOS <code>.dylib</code> / Windows <code>.dll</code>）</th></tr>\n</thead>\n<tbody>\n<tr><td><strong>链接时机</strong></td><td>编译链接期由链接器把用到的目标代码直接拷贝进最终可执行文件</td><td>链接期仅记录符号依赖；程序启动或调用 <code>dlopen</code> 时由动态加载器装载</td></tr>\n<tr><td><strong>产物大小与依赖</strong></td><td>可执行文件体积较大，但运行时不依赖外部库文件，分发独立</td><td>可执行文件小；运行时必须在搜索路径下找到兼容版本的动态库</td></tr>\n<tr><td><strong>内存共享</strong></td><td>多个进程各自加载一份代码副本，内存占用较高</td><td>操作系统将只读代码段（需 <code>-fPIC</code> 位置无关代码）映射至物理页供多进程共享</td></tr>\n<tr><td><strong>升级与维护</strong></td><td>库修复安全漏洞后，所有依赖它的程序都必须重新链接发布</td><td>保持 <strong>ABI（二进制接口）</strong> 兼容时，直接替换动态库文件即可热更新</td></tr>\n</tbody>\n</table>\n<h5>Linux 下编译与常见排错要点</h5>\n<pre><code class=\"language-bash\"># 生成静态库：编译目标文件 -&gt; ar 归档\ng++ -c math_util.cpp -o math_util.o\nar rcs libmath_util.a math_util.o\n\n# 生成动态库：必须开启 -fPIC（位置无关代码）与 -shared\ng++ -fPIC -shared math_util.cpp -o libmath_util.so\n\n# 链接并写入 rpath，避免运行时报 error while loading shared libraries\ng++ main.cpp -L. -lmath_util -Wl,-rpath,'$ORIGIN' -o app\nldd ./app   # 检查可执行文件依赖的所有动态库解析路径</code></pre>\n<p><strong>动态库搜索顺序（Linux 常见）</strong>：可执行文件内置 <code>DT_RPATH</code>（若无 <code>RUNPATH</code>）→ 环境变量 <code>LD_LIBRARY_PATH</code> → <code>DT_RUNPATH</code> → <code>/etc/ld.so.cache</code> → 默认系统目录 <code>/lib</code>、<code>/usr/lib</code>。注意 C++ 跨库边界发布动态库时，修改类成员布局、虚函数表顺序或更换不同标准库 ABI 都会破坏二进制兼容性，对外接口常使用纯 C 风格或 Pimpl 隔离。</p>\n<p>相关知识点 · <a href=\"./10.html#data-models\">指针大小与 C/C++ 数据模型</a> · <a href=\"./10.html#cpp-storage\">C++ 存储期与内存分配</a></p>"
+    },
+    {
+      "id": "cpp-translation-linkage",
+      "title": "C++ 头文件、编译单元与 C 链接",
+      "summary": "预处理将头文件纳入翻译单元，编译产生目标文件，链接器再解析符号。头文件保护避免在同一翻译单元重复包含，extern \"C\" 约定 C 语言链接。",
+      "bodyHtml": "<h4 id=\"cpp-translation-linkage-supplement-1\" class=\"lesson-detail\">识别问题发生在哪一层</h4>\n<table class=\"reference-table\">\n<thead>\n<tr>\n<th>现象</th>\n<th>优先检查</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>头文件找不到</td>\n<td>包含目录、安装位置和工具链搜索规则。引号形式通常先搜索包含者所在目录，再走配置路径。</td>\n</tr>\n<tr>\n<td>同一文件内重定义</td>\n<td>include guard、宏生成或重复包含时的类型定义。</td>\n</tr>\n<tr>\n<td>链接报 undefined reference</td>\n<td>实现是否编译、库链接顺序、命名约定、函数签名及 ABI 是否一致。</td>\n</tr>\n<tr>\n<td>链接报 multiple definition</td>\n<td>是否在头文件放入了不允许跨翻译单元多次定义的函数或变量。</td>\n</tr>\n</tbody></table>\n<p>供 C 和 C++ 共同使用的头文件可这样声明，编译 C 代码时预处理会跳过 C++ 的链接语法。</p>\n<pre><code class=\"language-cpp\">#ifndef INTERVIEW_SUM_API_H\n#define INTERVIEW_SUM_API_H\n\n#ifdef __cplusplus\nextern &quot;C&quot; {\n#endif\n\nint sum_pair(int left, int right);\n\n#ifdef __cplusplus\n}\n#endif\n#endif</code></pre>\n<h5 id=\"cpp-translation-linkage-supplement-2\" class=\"lesson-detail\">面试追问 · extern &quot;C&quot; 为什么不保证模块必然能链接？</h5>\n<p>它约定声明的语言链接。函数签名、目标平台、调用约定和库版本仍需兼容，C++ 特有对象的布局、模板和异常也需要合理的接口边界。排查时可在两边对照实际导出的符号，再核对 C 侧声明。</p>"
+    },
+    {
+      "id": "cpp-macros-const",
+      "title": "C++ 中的宏、const 与 constexpr",
+      "summary": "宏在预处理时替换文本；const 有类型与作用域，constexpr 表达在满足条件时可用于常量表达式。",
+      "bodyHtml": "<p>C++ 中 <code>#define</code>、<code>const</code> 和 <code>constexpr</code> 常被混用于定义常量，但它们作用于完全不同的编译阶段，类型安全与求值保证截然不同。</p>\n<table class=\"reference-table\">\n<thead>\n<tr><th>特性</th><th><code>#define</code> 宏</th><th><code>const</code></th><th><code>constexpr</code>（C++11+）</th></tr>\n</thead>\n<tbody>\n<tr><td><strong>生效阶段</strong></td><td>预处理阶段做纯文本替换</td><td>编译/运行期（表达“只读语义”）</td><td>编译期常量表达式求值（可兼作运行期函数）</td></tr>\n<tr><td><strong>类型与作用域</strong></td><td>无类型检查、无命名空间/类作用域，全局污染</td><td>完整类型检查，遵守作用域规则</td><td>完整类型检查，遵守作用域规则</td></tr>\n<tr><td><strong>调试体验</strong></td><td>符号表不可见，报错行号与展开代码难以排查</td><td>符号表可见，调试器可直接查看</td><td>符号表可见，可用于数组长度、模板非类型参数与 <code>static_assert</code></td></tr>\n<tr><td><strong>典型陷阱</strong></td><td>参数多次求值副作用（如 <code>MAX(a++, b++)</code>）与运算符优先级缺失括号</td><td><code>const int n = get();</code> 是运行期只读，不能作编译期数组长度</td><td>所调用子表达式也必须满足常量表达式约束</td></tr>\n</tbody>\n</table>\n<pre><code class=\"language-cpp\">#define SQUARE_BAD(x) ((x) * (x))       // 传入 i++ 会导致 i 被自增两次！\n\nconstexpr int square(int x) noexcept {  // 编译期与运行期均可安全调用\n    return x * x;\n}\n\nconstexpr int kBufSize = square(16);    // 256，编译期确定，可作模板参数\nstatic_assert(kBufSize == 256);\n\ntemplate &lt;typename T&gt;\nauto process(T val) {\n    if constexpr (std::is_integral_v&lt;T&gt;) { // C++17 编译期分支裁剪，未选中分支不实例化\n        return val * 2;\n    } else {\n        return val + 0.5;\n    }\n}</code></pre>\n<p><strong>工程准则</strong>：在现代 C++ 中，能用 <code>constexpr</code> / <code>inline</code> 函数 / <code>enum class</code> / 模板替代的常量与工具逻辑，绝不用 <code>#define</code>；宏应仅保留给条件编译（<code>#ifdef</code>）、头文件保护和少量源码位置元信息（如 <code>__FILE__</code>）。C++20 还新增了强制仅编译期求值的 <code>consteval</code> 与强制编译期初始化的 <code>constinit</code>。</p>\n<p>相关知识点 · <a href=\"./10.html#cpp-const\">C++ const 的作用</a> · <a href=\"./10.html#cpp-oop\">C++ 封装、继承与多态</a></p>"
+    },
+    {
+      "id": "tcp-udp",
+      "title": "TCP 与 UDP",
+      "summary": "TCP 提供有序字节流和可靠传输；UDP 提供数据报边界，交付、顺序和重传需要由上层协议按需实现。",
+      "bodyHtml": "<figure class=\"lesson-figure interview-figure\"><a href=\"./figures/tcp-handshake-wave.png\" target=\"_blank\" rel=\"noopener\" aria-label=\"打开原图：TCP 三次握手建立连接与四次挥手释放连接状态迁移时序图\"><img src=\"./figures/tcp-handshake-wave.png\" alt=\"TCP 三次握手建立连接与四次挥手释放连接状态迁移时序图\" loading=\"lazy\" decoding=\"async\" width=\"3920\" height=\"1800\"></a><figcaption>TCP 三次握手建立连接与四次挥手释放连接状态迁移时序图</figcaption></figure>\n<p>TCP（Transmission Control Protocol，传输控制协议）和 UDP（User Datagram Protocol，用户数据报协议）</p>\n<p>TCP：是面向连接的协议。在进行数据传输之前，需要通过 “三次握手” 建立连接，确保通信双方都准备好进行数据传输。正常关闭常画为两个方向各发送 FIN 并得到 ACK，也可能因合并确认等原因少于四个报文。</p>\n<p>提供可靠的数据传输。它通过序列号、确认应答、重传机制等保证数据的完整性和顺序性。</p>\n<p>由于需要建立连接、维护连接状态以及进行错误校验和重传等操作，会带来一定的开销，因此传输效率相对较低。保证数据按序到达。是面向字节流的协议。</p>\n<p>协议：文件传输FTP，网页浏览HTTP，电子邮件SMTP/POP3/IMAP，HTTP/HTTPs，Telnet，SSH，BGP等</p>\n<p>UDP：是无连接的协议。发送数据时无需建立连接，只需指定目标地址和端口，就可以直接将数据发送出去。在线视频直播、实时语音通话等场景常使用 UDP 协议，因为这类场景对实时性要求较高，建立连接的开销可能会影响体验。</p>\n<p>不保证数据的可靠传输。没有连接建立和维护的过程，也不需要进行复杂的错误校验和重传操作，因此传输效率较高。</p>\n<p>不保证数据的传输顺序。是面向报文的协议。</p>\n<p>协议：域名解析协议DNS，动态主机配置协议DHCP，路由信息协议RIP，简单网络管理协议SNMP，简单文件传输协议TFTP。</p>\n<p>HTTP/3 通过构建在 UDP 上的 QUIC 实现可靠传输。TCP 和 UDP 的特点是服务语义，实际吞吐与延迟还取决于应用与网络。</p>\n<h5>三次握手、四次挥手与可靠性机制</h5>\n<ul>\n<li><strong>为什么建连需要三次握手而不是两次？</strong> 确认双方的发送与接收能力均正常并同步初始序列号（ISN）；若只握手两次，网络中滞留的历史失效 <code>SYN</code> 到达服务端后会立刻建立一条单边无效连接，白白消耗服务端资源。</li>\n<li><strong>为什么断连需要四次挥手，且主动关闭方要等 <code>TIME_WAIT</code>（2MSL）？</strong> TCP 全双工允许半关闭：被动方收到 <code>FIN</code> 后立即回 <code>ACK</code>（进入 <code>CLOSE_WAIT</code>），等应用层把剩余数据发完后再单独发自己的 <code>FIN</code>，因此分成四步。主动方进入 <code>TIME_WAIT</code> 等待 2 倍最大报文生存时间（2MSL），一是为了在最后一个 <code>ACK</code> 丢失时能响应服务端重传的 <code>FIN</code>，二是让本次连接残留网络中的延迟报文彻底消散，避免污染同四元组的新连接。</li>\n<li><strong>TCP 可靠传输五大机制</strong>：校验和检错、序列号与确认应答（ACK，对乱序报文重组并去重）、超时重传与快速重传、基于接收窗口的流量控制、以及拥塞控制（慢启动、拥塞避免、快重传与快恢复）。</li>\n<li><strong>SYN Flood（半连接 DDoS 攻击）与防护</strong>：攻击者伪造源 IP 发送海量 <code>SYN</code> 包却不回第三次 <code>ACK</code>，迅速占满服务端半连接队列（SYN Queue）。常见防护包括开启 <strong>SYN Cookies</strong>（不分配队列内存，将连接状态编码进返回序列号）、调大 <code>somaxconn</code> / <code>tcp_max_syn_backlog</code>、缩短半连接超时重传次数以及接入高防清洗。</li>\n</ul>"
+    },
+    {
+      "id": "acid",
+      "title": "数据库事务的 ACID",
+      "summary": "原子性、一致性、隔离性、持久性分别描述事务整体完成、约束保持、并发语义和已提交结果的保存。",
+      "bodyHtml": "<p>原子性：原子性是指一个事务中的所有操作要么全部执行成功，要么全部失败回滚，不会出现部分操作执行的情况。</p>\n<p>一致性：一致性要求事务在执行前后，数据库必须保持数据的一致性状态。也就是说，事务的执行不能破坏数据库的完整性约束，如主键约束、外键约束、数据类型约束等。</p>\n<p>隔离性：隔离性是指多个事务并发执行时，每个事务都感觉不到其他事务的存在，就好像自己是唯一在执行的事务一样。隔离性可以防止多个事务之间的相互干扰，确保事务的执行结果不受其他并发事务的影响。</p>\n<p>持久性：持久性是指一旦一个事务提交成功，它对数据库所做的修改就会永久保存，即使在数据库系统出现故障（如断电、系统崩溃）的情况下，这些修改也不会丢失。</p>\n<p>隔离性强弱取决于隔离级别。串行化是最强的常用要求，较弱级别允许特定并发现象。持久性以数据库配置、已确认提交和故障模型为边界。</p>"
+    },
+    {
+      "id": "ipc",
+      "title": "进程间通信",
+      "summary": "按数据量和拓扑选管道、队列、共享内存、信号、信号量或套接字；共享内存需要额外的同步协议。",
+      "bodyHtml": "<p>管道PIPE：匿名管道半双工，内核为匿名管道分配一块缓冲区，写入进程将数据写入缓冲区，读取进程从缓冲区读取数据，数据只能在一个方向上流动。</p>\n<p>命名管道在文件系统中有名字，可用于无亲缘关系的进程。可移植的双向通信可用两个单向管道或 socketpair。</p>\n<p>消息队列：消息队列是一种消息的链表，存放在内核中并由消息队列标识符标识。它允许一个或多个进程向其中写入消息，也可以从其中读取消息，实现了进程间的异步通信。进程将消息发送到消息队列中，消息按照发送的顺序或特定的优先级排列，其他进程可以根据需要从队列中读取消息。</p>\n<p>共享内存：多个进程可以访问同一块物理内存区域，是最快的一种 IPC 方式，因为数据不需要在不同进程之间复制，减少了数据拷贝的开销。内核为共享内存区域分配物理内存，多个进程将该物理内存映射到自己的虚拟地址空间中，从而可以直接访问该内存区域。</p>\n<p>信号量：信号量是一个计数器，用于控制多个进程对共享资源的访问。信号量的值表示可用资源的数量，进程在访问共享资源之前需要先对信号量进行 P 操作（减 1），如果信号量的值大于 0，则可以访问资源；访问完资源后需要进行 V 操作（加 1），释放资源。</p>\n<p>套接字：套接字可以实现不同主机上的进程之间的通信，也可以实现同一主机上不同进程之间的通信。进程通过创建套接字，绑定地址和端口，然后进行监听、连接、发送和接收数据等操作，实现进程间的通信。</p>\n<p>信号：信号是一种异步通信机制，用于通知进程发生了某个事件。当某个事件发生时，系统会向目标进程发送一个信号，进程可以选择忽略该信号、执行默认操作或自定义处理函数来处理该信号。</p>"
+    },
+    {
+      "id": "http-https",
+      "title": "HTTP 与 HTTPS",
+      "summary": "HTTPS 通过 TLS 为 HTTP 提供传输机密性、完整性和服务器身份认证；HTTP/3 使用集成 TLS 1.3 的 QUIC。",
+      "bodyHtml": "<p>HTTP 定义应用层消息及其语义。HTTP/1.1 和 HTTP/2 的 HTTPS 连接用 TLS 保护传输，HTTP/3 则把 TLS 1.3 握手集成在 QUIC 中。客户端通常校验服务端证书、域名和证书链；双向 TLS 可进一步认证客户端。TLS 保护传输中的内容与完整性，应用仍需独立管理登录、权限和业务数据安全。</p>\n<p>常见默认端口为 HTTP 80、HTTPS 443，也可以指定其他端口。握手会带来成本，连接复用和会话恢复能降低影响。比较实际速度时需要同时考虑协议版本、延迟和复用机制。</p>\n<h5>TLS 混合加密机制与 GET vs POST 核心区别</h5>\n<ul>\n<li><strong>为何 HTTPS 采用“非对称加密 + 对称加密”混合机制？</strong> 非对称加密（如 ECDHE 密钥交换 + RSA/ECDSA 证书验签）无需提前共享密钥且可认证服务端身份，但加解密计算开销极大；对称加密（如 AES-GCM / ChaCha20）吞吐极高但存在密钥分发难题。TLS 握手阶段利用非对称密码与 CA 证书链完成身份认证并安全协商出临时<strong>会话密钥</strong>，随后的应用数据全部用对称加密高速传输。</li>\n<li><strong>GET 与 POST 的语义区别</strong>：按 HTTP/REST 规范，<code>GET</code> 用于获取资源，语义上是<strong>安全且幂等</strong>的（重复请求不改变服务端状态，可被浏览器与 CDN 缓存），参数通常附在 URL Query 中（长度受浏览器/服务器限制且易留在日志历史）；<code>POST</code> 用于提交数据或触发状态变更，<strong>非幂等</strong>，数据放在请求体（Body）中支持大体积二进制/JSON 负载。注意：二者底层都跑在 TCP 上，安全性保障来自 HTTPS（TLS），而非把参数从 URL 挪到 Body。</li>\n</ul>"
+    },
+    {
+      "id": "os-scheduling-modes",
+      "title": "操作系统进程调度、用户态/内核态与浮点数存储",
+      "summary": "进程调度在吞吐、响应与公平间权衡；系统调用、异常与外设中断触发用户态到内核态切换；float32 按 IEEE 754 拆分为 1 位符号、8 位移码阶码与 23 位尾数。",
+      "bodyHtml": "<h5>1. 常见 CPU 进程调度算法</h5>\n<ul>\n<li><strong>先来先服务（FCFS）</strong>：非抢占、实现简单，但存在“护航效应”（短任务排在长计算任务后面导致平均等待时间暴增）。</li>\n<li><strong>短作业优先（SJF / SRTF）</strong>：理论上平均等待时间最短，但需预估运行时间且可能导致长任务饥饿。</li>\n<li><strong>时间片轮转（RR）</strong>：为每个就绪进程分配固定时间片（如几毫秒），兼顾交互响应速度；时间片过小会导致上下文切换开销过高，过大则退化为 FCFS。</li>\n<li><strong>多级反馈队列（MLFQ）与 Linux CFS</strong>：MLFQ 设多级优先级队列，新任务进高优先级短时间片，用完时间片降级，兼顾 I/O 交互与 CPU 吞吐；Linux 默认的完全公平调度器（CFS）用红黑树维护各进程虚拟运行时间（<code>vruntime</code>），优先调度累计运行最少的进程。</li>\n</ul>\n<h5>2. 用户态与内核态切换</h5>\n<p>现代 CPU 划分特权级（如 x86 Ring 0 内核态 vs Ring 3 用户态），防止应用程序直接破坏硬件或越权读写其他进程内存。用户态切入内核态只有三种途径：① <strong>系统调用（System Call）</strong>（主动陷入，如 <code>read</code>/<code>write</code>/<code>mmap</code>）；② <strong>异常（Exception）</strong>（同步触发，如缺页中断 Page Fault、除零）；③ <strong>外设硬件中断（Interrupt）</strong>（异步触发，如网卡收包、磁盘 I/O 完成、时钟中断）。切换需保存用户寄存器上下文、切换内核栈并可能刷新 TLB/Cache，因此高频小 I/O 常借助批处理、<code>io_uring</code> 或零拷贝（<code>sendfile</code>/<code>mmap</code>）减少陷入次数。</p>\n<h5>3. IEEE 754 单精度浮点数（<code>float32</code>）内存表示</h5>\n<p>32 位浮点数按 <code>1 bit 符号位 S + 8 bit 阶码 E（偏置 127）+ 23 bit 尾数 M</code> 存储，规格化数值为 <span class=\"interview-inline-math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><mo>-</mo><mn>1</mn><msup><mo stretchy=\"false\">)</mo><mi>S</mi></msup><mo>×</mo><mo stretchy=\"false\">(</mo><mn>1</mn><mo>+</mo><mi>M</mi><mo stretchy=\"false\">)</mo><mo>×</mo><msup><mn>2</mn><mrow><mi>E</mi><mo>-</mo><mn>127</mn></mrow></msup></mrow><annotation encoding=\"application/x-tex\">(-1)^S \\times (1+M) \\times 2^{E-127}</annotation></semantics></math></span>。对比深度学习常用的 <strong>FP16（1+5+10，动态范围窄易溢出需 Loss Scaling）</strong> 与 <strong>BF16（1+8+7，与 FP32 同动态范围，更适合大模型训练）</strong>，即可直观理解为何混合精度训练首选 BF16。</p>\n<p>相关知识点 · <a href=\"./10.html#ipc\">进程间通信</a> · <a href=\"./08.html#quantization\">量化后的精度回退</a></p>"
+    },
+    {
+      "id": "image-video-codecs",
+      "title": "图像与视频编解码基础：JPEG、YUV 与 I/P/B 帧",
+      "summary": "JPEG 利用色彩子采样、8×8 DCT、量化表与熵编码去除空间与视觉冗余；视频编码在 YUV 空间上通过 I/P/B 帧帧内与帧间运动补偿大幅压缩时间冗余。",
+      "bodyHtml": "<h5>1. JPEG 图像有损压缩六大步骤</h5>\n<ol>\n<li><strong>色彩空间转换与色度子采样</strong>：将 RGB 转为 <strong>YUV / YCbCr</strong>（分离亮度 Y 与色度 U/V）。由于人眼对亮度远比对色度敏感，常采用 <strong>4:2:0</strong> 子采样（每 2×2 像素共享一组 U/V，直接把原始数据量减半）。</li>\n<li><strong>8×8 分块与二维离散余弦变换（DCT）</strong>：将每块像素从空间域变换到频域，图像能量集中在左上角低频直流（DC）与少量低频交流（AC）系数，右下角高频系数接近 0。</li>\n<li><strong>量化（有损核心）</strong>：将 DCT 系数除以量化表并取整，高频量化步长更大，直接丢弃人眼不敏感的高频细节（质量因子 Q 越低、压缩比越高、块效应越明显）。</li>\n<li><strong>ZigZag（Z 字形）扫描</strong>：按低频到高频把 8×8 矩阵展成一维序列，使大量 0 系数连续集中在末尾。</li>\n<li><strong>DC 差分编码 + AC 行程长度编码（RLE）</strong>：相邻块 DC 系数高度相关，存差值（DPCM）；AC 系数用 <code>(连零个数, 非零幅值)</code> 紧凑表示。</li>\n<li><strong>熵编码（Huffman / 算术编码）</strong>：为高频符号分配更短码字，消除编码冗余。</li>\n</ol>\n<h5>2. 视频帧类型：I 帧、P 帧与 B 帧</h5>\n<table class=\"reference-table\">\n<thead>\n<tr><th>帧类型</th><th>压缩方式与依赖</th><th>压缩率与解码特点</th></tr>\n</thead>\n<tbody>\n<tr><td><strong>I 帧（关键帧 / Intra）</strong></td><td>纯帧内压缩，不依赖任何其他帧</td><td>体积最大，是随机定位（Seek）与错误恢复的起点（一个 GOP 从 I 帧开始）</td></tr>\n<tr><td><strong>P 帧（前向预测帧）</strong></td><td>参考前面最近的 I/P 帧做运动估计，仅编码运动矢量与残差</td><td>体积显著小于 I 帧，需按顺序先解前驱参考帧</td></tr>\n<tr><td><strong>B 帧（双向预测帧）</strong></td><td>同时参考前后 I/P 帧做双向运动补偿</td><td><strong>压缩率最高</strong>，但解码顺序（DTS）与显示顺序（PTS）不同，会引入额外解码缓冲延迟（实时视频通话常禁用 B 帧）</td></tr>\n</tbody>\n</table>\n<p>相关知识点 · <a href=\"./06.html#long-video-consistency\">长视频生成的一致性</a> · <a href=\"./02.html#classical-vision\">传统计算机视觉方法</a></p>"
+    }
+  ],
+  "mindmap": [
+    {
+      "label": "查找不含指定字符串的行",
+      "target": "grep-exclusion"
+    },
+    {
+      "label": "实时查看日志",
+      "target": "tail-logs"
+    },
+    {
+      "label": "用 awk 统计第四列出现次数",
+      "target": "awk-count"
+    },
+    {
+      "label": "统计文本行数和文件数量",
+      "target": "count-userspace"
+    },
+    {
+      "label": "软链接与硬链接",
+      "target": "symbolic-hard-links"
+    },
+    {
+      "label": "指针大小与 C/C++ 数据模型",
+      "target": "data-models"
+    },
+    {
+      "label": "Linux 中的 buffer、cache 与 available",
+      "target": "linux-buffers-cache"
+    },
+    {
+      "label": "Linux 磁盘空间 du 与 df",
+      "target": "disk-space"
+    },
+    {
+      "label": "Linux 按后缀查找文件",
+      "target": "find-extension"
+    },
+    {
+      "label": "定位 Linux 进程负载",
+      "target": "process-load"
+    },
+    {
+      "label": "C++ 引用与指针",
+      "target": "cpp-references-pointers"
+    },
+    {
+      "label": "C++ 数组退化、sizeof 与悬垂指针",
+      "target": "cpp-array-lifetime"
+    },
+    {
+      "label": "C++ 虚函数和动态绑定",
+      "target": "cpp-virtual"
+    },
+    {
+      "label": "C++ 存储期与内存分配",
+      "target": "cpp-storage"
+    },
+    {
+      "label": "C++ 封装、继承与多态",
+      "target": "cpp-oop"
+    },
+    {
+      "label": "C++ 构造与析构",
+      "target": "cpp-constructor-destructor"
+    },
+    {
+      "label": "C++ 智能指针",
+      "target": "cpp-smart-pointers"
+    },
+    {
+      "label": "C++ const 的作用",
+      "target": "cpp-const"
+    },
+    {
+      "label": "静态库与动态库",
+      "target": "cpp-libraries"
+    },
+    {
+      "label": "C++ 头文件、编译单元与 C 链接",
+      "target": "cpp-translation-linkage"
+    },
+    {
+      "label": "C++ 中的宏、const 与 constexpr",
+      "target": "cpp-macros-const"
+    },
+    {
+      "label": "TCP 与 UDP",
+      "target": "tcp-udp"
+    },
+    {
+      "label": "数据库事务的 ACID",
+      "target": "acid"
+    },
+    {
+      "label": "进程间通信",
+      "target": "ipc"
+    },
+    {
+      "label": "HTTP 与 HTTPS",
+      "target": "http-https"
+    },
+    {
+      "label": "操作系统进程调度、用户态/内核态与浮点数存储",
+      "target": "os-scheduling-modes"
+    },
+    {
+      "label": "图像与视频编解码基础：JPEG、YUV 与 I/P/B 帧",
+      "target": "image-video-codecs"
+    }
+  ]
+}

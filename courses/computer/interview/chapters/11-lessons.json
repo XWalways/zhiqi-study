@@ -1,0 +1,68 @@
+{
+  "title": "Git 与 Docker",
+  "subtitle": "从分支协作、冲突与回退，到 Docker 镜像和容器命令。",
+  "sections": [
+    {
+      "id": "git-conflicts",
+      "title": "解决 Git 合并冲突",
+      "summary": "从 git status 识别冲突文件，理解双方改动后编辑并暂存，再按当前合并或变基流程继续。",
+      "bodyHtml": "<p>在执行合并操作（如 <code>git merge</code> 或 <code>git pull</code>）后，如果有冲突，Git 会提示哪些文件存在冲突。可以使用 <code>git status</code>命令查看</p>\n<pre><code class=\"language-text\">&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD\n这是当前分支（通常是你正在合并到的目标分支，如 `master`）的内容。\n=======\n这是你从其他分支（如你修改的新分支）合并过来的内容。\n&gt;&gt;&gt;&gt;&gt;&gt;&gt; 分支名</code></pre>\n<p>手动编辑这些文件，决定保留哪些内容。编辑完成后，删除冲突标记（<code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code>、<code>=======</code> 和 <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code>）。</p>\n<p>用 git add 标记冲突已解决，然后执行 git merge --continue 完成合并。若当前处于变基，则用 git rebase --continue；多个提交可能依次冲突。</p>\n<p>相关知识点 · <a href=\"./11.html#git-merge-rebase\">Git merge 与 rebase</a> · <a href=\"./11.html#git-undo\">Git revert、reset 与 restore</a></p>\n<pre><code class=\"language-bash\">git status\n# 编辑并检查冲突文件后，将修好的文件加入暂存区\ngit add -- src/example.py\ngit merge --continue</code></pre>"
+    },
+    {
+      "id": "git-merge-rebase",
+      "title": "Git merge 与 rebase",
+      "summary": "merge 保留已有提交关系并可能产生合并提交；rebase 在新基线上重放提交，改写重放提交的标识。",
+      "bodyHtml": "<p><code>git merge</code>：主要用于将多个开发分支的修改合并到一起，形成一个包含所有修改的新提交，保持分支的历史记录完整，适合在公共分支上整合多个开发者的工作。通常用于公共分支（如 <code>main</code> 分支）的合并操作，因为它保留了分支的原始历史，其他开发者可以清晰地看到不同分支的开发过程和合并情况。</p>\n<p>在 <code>main</code> 分支上执行 <code>git merge feature</code> 命令，当两个分支已分叉时，Git 通常创建一个新的合并提交（<code>merge commit</code>），该提交包含了 <code>main</code> 分支和 <code>feature</code> 分支的所有修改。提交历史会呈现出分支状，因为它保留了两个分支各自的提交历史。</p>\n<p>当合并过程中出现冲突时，Git 会暂停合并操作，等待你手动解决冲突。解决冲突后，使用 <code>git add</code> 标记冲突已解决，然后使用 <code>git commit</code> 完成合并提交。</p>\n<pre><code class=\"language-bash\"># 切换到 main 分支\ngit checkout main\n# 合并 feature 分支到 main 分支\ngit merge feature</code></pre>\n<p>合并结果</p>\n<pre><code class=\"language-text\">*   commit 3 (merge commit)\n|\\\n| * commit 2 (feature branch)\n* | commit 1 (main branch)\n|/\n* commit 0 (common ancestor)</code></pre>\n<p><code>git rebase</code>在 <code>feature</code> 分支上执行 <code>git rebase main</code> 命令，Git会将 <code>feature</code> 分支上的提交复制到 <code>main</code> 分支的最新提交之后，然后移动 <code>feature</code> 分支指针到这些复制的提交末尾。提交历史会呈现出线性的样子，仿佛 <code>feature</code> 分支是直接在 <code>main</code> 分支最新状态下开发的。不建议在公共分支上使用，因为变基操作会改变提交的哈希值，重写提交历史。如果多个开发者同时在公共分支上进行操作，使用 <code>git rebase</code> 可能会导致其他开发者的工作出现混乱。<code>git rebase</code> 更适合在个人的本地分支上整理提交历史，在推送到公共分支之前进行。</p>\n<p>在变基过程中遇到冲突，Git 会暂停变基操作，同样需要你手动解决冲突。解决冲突后，使用 <code>git add</code> 标记冲突已解决，然后使用 <code>git rebase --continue</code> 继续变基过程，直到所有提交都处理完毕。如果想放弃变基操作，可以使用 <code>git rebase --abort</code>。</p>\n<pre><code class=\"language-bash\"># 切换到 feature 分支\ngit checkout feature\n# 将 feature 分支基于 main 分支进行变基\ngit rebase main</code></pre>\n<p>结果</p>\n<pre><code class=\"language-text\">* commit 2 (feature branch)\n* commit 1 (feature branch)\n* commit 0 (main branch)</code></pre>\n<p>如果当前分支是待合并分支的祖先，默认允许快进，直接更新分支引用。要始终产生合并提交才需要指定 --no-ff。</p>"
+    },
+    {
+      "id": "git-cherry-pick",
+      "title": "Git cherry-pick",
+      "summary": "切到目标分支后用提交哈希挑选需要的提交；单独挑中间提交时先检查它对前序改动的依赖。",
+      "bodyHtml": "<pre><code class=\"language-bash\"># 在本地创建一个名为 temp-feature 的新分支，并将其指向远程的 feature/awesome-feature 分支\ngit checkout -b temp-feature origin/feature/awesome-feature \n# 切换至希望应用别人开发的功能的分支，如主分支\ngit checkout main\n# 从临时分支合并\ngit merge temp-feature\n# 放弃合并\ngit merge --abort\n###或者###\n\ngit checkout main\ngit merge origin/feature/awesome-feature\n</code></pre>\n<p>别人有多个提交，选择其中一个</p>\n<pre><code class=\"language-bash\"># 查看希望引用功能的提交记录\ngit log origin/feature/awesome-feature\n# 切换至希望应用的分支\ngit checkout main\n# 选择其中一个提交\ngit cherry-pick 2nd_commit_hash\n# 如果在 cherry-pick 过程中出现冲突，你需要手动解决冲突，然后使用以下命令继续\ngit add .\ngit cherry-pick --continue\n\n# 放弃选择\ngit cherry-pick --abort</code></pre>"
+    },
+    {
+      "id": "git-branches",
+      "title": "Git 创建与切换分支",
+      "summary": "git switch 切分支，git switch -c 创建后切换；提交、暂存或保存工作区改动后再切换可降低冲突。",
+      "bodyHtml": "<p>Git 2.23 起推荐用语义更清晰的 <code>git switch</code> 专司切换与创建分支（替代职责过载的 <code>git checkout</code>）。切换分支前若工作区存在未提交改动且与目标分支冲突，可先提交或用 <code>git stash</code> 暂存。</p>\n<pre><code class=\"language-bash\"># 查看本地与远程所有分支\ngit branch -a\n\n# 新建并切换到本地分支（现代写法 vs 传统写法）\ngit switch -c feat/new-model\ngit checkout -b feat/new-model\n\n# 切换到已有分支 / 直接检出并跟踪远程分支\ngit switch main\ngit switch -c feat/remote origin/feat/remote\n\n# 删除已合并分支（-D 强制删除未合并分支）\ngit branch -d feat/old\ngit push origin --delete feat/old</code></pre>\n<p>相关知识点 · <a href=\"./11.html#git-merge-rebase\">Git merge 与 rebase</a> · <a href=\"./11.html#git-undo\">Git revert、reset 与 restore</a></p>"
+    },
+    {
+      "id": "git-undo",
+      "title": "Git revert、reset 与 restore",
+      "summary": "共享历史中的撤销用 revert 追加反向变更；本地 reset 移动引用，restore 用于还原指定文件。",
+      "bodyHtml": "<p><code>git reset --soft</code> 不会改变工作区和暂存区的内容。这意味着你回退提交后，之前提交的修改仍然保留在暂存区，你可以重新提交。</p>\n<pre><code class=\"language-bash\"># 回退到上一个提交\ngit reset --soft HEAD^\n# 回退到指定的提交哈希值\ngit reset --soft COMMIT_HASH  # 把 COMMIT_HASH 换成实际提交哈希</code></pre>\n<p><code>git reset </code>默认的 --mixed 模式将暂存区重置为目标提交，但工作区的内容不会改变。这意味着你回退提交后，之前提交的修改仍然保留在工作区，你需要重新添加到暂存区再提交。</p>\n<p><code>git reset --hard</code> 同时重置暂存区和工作区的已跟踪内容，使其与指定提交的内容完全一致。这是一个比较危险的操作，因为它会丢失工作区和暂存区中未提交的修改。</p>\n<p><code>git revert</code> 会创建一个新的提交，该提交的内容是撤销指定提交所做的修改。这种方式不会改变提交历史，而是在历史记录中新增一个反向操作的提交。</p>\n<pre><code class=\"language-bash\"># 撤销上一个提交\ngit revert HEAD\n# 撤销指定的提交\ngit revert COMMIT_HASH  # 把 COMMIT_HASH 换成实际提交哈希</code></pre>\n<p>当你执行 <code>git revert</code> 命令后，Git 会打开一个默认的文本编辑器，让你编辑撤销提交的提交信息，编辑完成后保存并关闭编辑器即可完成撤销操作。</p>\n<p>如果你只是想临时查看某个提交的文件状态，而不改变当前分支的提交历史，可以使用 <code>git checkout</code> 命令。此时处于分离 HEAD，仍可提交，但应创建分支保留需要的提交。如果需要继续在某个分支上工作，可以使用 <code>git switch main</code> 切换回相应的分支。</p>\n<pre><code class=\"language-bash\"># 查看指定提交的文件状态\ngit switch --detach COMMIT_HASH  # 查看后用 git switch - 返回</code></pre>"
+    },
+    {
+      "id": "docker-basics",
+      "title": "Docker 镜像与容器常用命令",
+      "summary": "镜像是运行模板，容器是实例；按构建、启动、看日志、进入、停止和清理的生命周期记命令。",
+      "bodyHtml": "<p>镜像服务于复用和交付，容器是由镜像启动的运行实例。示例使用 nginx 镜像和一个命名容器，命令中的目录应按本机项目调整。</p>\n<pre><code class=\"language-bash\"># 查找、拉取和查看镜像\ndocker search nginx\ndocker pull nginx:alpine\ndocker images\n\n# 从带 Dockerfile 的项目目录构建本地镜像\ndocker build -t sample-web:local .\n\n# 后台启动容器并把宿主机 8080 端口映射到容器 80 端口\ndocker run -d --name interview-web -p 127.0.0.1:8080:80 nginx:alpine\ndocker ps -a\ndocker logs interview-web\ndocker exec -it interview-web sh\n\n# 停止、重新启动，最后清理示例容器与自建镜像\ndocker stop interview-web\ndocker start interview-web\ndocker stop interview-web\ndocker rm interview-web\ndocker rmi sample-web:local</code></pre>\n<p>端口顺序是宿主机端口在前、容器端口在后。-v 可将宿主路径或命名卷挂载到容器路径。容器的主进程结束时容器停止；exec 需要容器正在运行，也可用来运行单条命令。</p>"
+    }
+  ],
+  "mindmap": [
+    {
+      "label": "解决 Git 合并冲突",
+      "target": "git-conflicts"
+    },
+    {
+      "label": "Git merge 与 rebase",
+      "target": "git-merge-rebase"
+    },
+    {
+      "label": "Git cherry-pick",
+      "target": "git-cherry-pick"
+    },
+    {
+      "label": "Git 创建与切换分支",
+      "target": "git-branches"
+    },
+    {
+      "label": "Git revert、reset 与 restore",
+      "target": "git-undo"
+    },
+    {
+      "label": "Docker 镜像与容器常用命令",
+      "target": "docker-basics"
+    }
+  ]
+}

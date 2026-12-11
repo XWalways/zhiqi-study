@@ -6,6 +6,9 @@
  const site=C.site;
  const course=C.course||null;
  const chapter=C.chapter||null;
+ const readingOnly=Boolean(chapter && course?.readingOnly);
+ const isInterview=course?.route==='computer/interview';
+ if (isInterview && pageType==='chapter') document.body.classList.add('is-interview');
  const classics=site.classics;
  const classicsBook=classics?.books.find(book=>book.id===C.classicsBookId);
  const inLiterature=['classics','classic-book','classic-chapter','classics-sources'].includes(pageType);
@@ -37,10 +40,10 @@
    const firstChapterVisit = ['chapter','classic-chapter'].includes(pageType) && !worker.controller;
    try {
     await worker.register(rootPrefix + 'sw.js');
-    if (!firstChapterVisit) return;
+    if (!firstChapterVisit && !readingOnly) return;
     const registration = await worker.ready;
-    // The first chapter and its assets loaded before the worker could intercept them.
-    const assets = $$('script[src], link[rel="stylesheet"], link[rel="preload"][as="image"], link[rel="preload"][as="font"]')
+    // Save first-visit assets and lazy lesson figures for offline reading.
+    const assets = $$('script[src], link[rel="stylesheet"], link[rel="preload"][as="image"], link[rel="preload"][as="font"], .interview-figure img')
      .map(node => node.src || node.href);
     registration.active?.postMessage({type:'cache-first-chapter',assets});
    } catch {}
@@ -407,7 +410,9 @@
     card.append(top, el('p','',c.subtitle));
     const foot=el('div','course-card-foot');
     if(stats.total){
-     const prog=stats.started?`已学 ${stats.started}/${stats.total} 章 · 已答 ${stats.answered} 题`:'尚未开始';
+     const prog=c.readingOnly
+      ? (stats.started?`已读 ${stats.started}/${stats.total} 章`:'尚未开始')
+      : (stats.started?`已学 ${stats.started}/${stats.total} 章 · 已答 ${stats.answered} 题`:'尚未开始');
      foot.append(el('span','',prog), el('strong','','进入学习 →'));
     }else{
      foot.append(el('span','','内容整理中'), el('span','','即将开放'));
@@ -510,7 +515,9 @@
    card.append(top, el('p','',c.subtitle));
    const foot=el('div','course-card-foot');
    if(stats.total){
-    const prog=stats.started?`已学 ${stats.started}/${stats.total} 章 · 已答 ${stats.answered} 题`:'尚未开始';
+    const prog=c.readingOnly
+     ? (stats.started?`已读 ${stats.started}/${stats.total} 章`:'尚未开始')
+     : (stats.started?`已学 ${stats.started}/${stats.total} 章 · 已答 ${stats.answered} 题`:'尚未开始');
     foot.append(el('span','',prog), el('strong','','进入学习 →'));
    }else{
     foot.append(el('span','','内容整理中'), el('span','','即将开放'));
@@ -639,34 +646,91 @@
   });
  }
 
+ function highlightCode(code, lang){
+  const raw=code.textContent||'';
+  if(!raw)return;
+  const rules={
+   PYTHON:/(#[^\n]*)|(?:[fFrRbBuU]{0,2})(?:"""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(@[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*)|(\b(?:def|class)\b)([ \t]+)([A-Za-z_]\w*)|\b(False|None|True|and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield)\b|\b(self|cls|int|float|str|bool|list|dict|set|tuple|len|range|enumerate|zip|map|filter|sum|min|max|abs|sorted|print|super|isinstance|type|object|Exception|IndexError|ValueError|KeyError|RuntimeError|np|torch|nn|F)\b|\b(0[xXbBoO][\da-fA-F_]+|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)\b/g,
+   CPP:/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(^[ \t]*#[ \t]*[a-zA-Z_]\w*(?:[ \t]*<[^>\n]+>)?)|\b(alignas|alignof|auto|bool|break|case|catch|char|class|const|constexpr|const_cast|continue|default|delete|do|double|dynamic_cast|else|enum|explicit|extern|false|float|for|friend|goto|if|inline|int|long|mutable|namespace|new|noexcept|nullptr|operator|override|private|protected|public|register|reinterpret_cast|return|short|signed|sizeof|static|static_assert|static_cast|struct|switch|template|this|throw|true|try|typedef|typename|union|unsigned|using|virtual|void|volatile|while)\b|\b(std|size_t|uint8_t|uint16_t|uint32_t|uint64_t|int32_t|int64_t|string|vector|map|unordered_map|shared_ptr|unique_ptr|weak_ptr|cout|endl)\b|\b(0[xXbB][\da-fA-F']+\w*|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?[uUlLfF]*)\b/gm,
+   C:/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(^[ \t]*#[ \t]*[a-zA-Z_]\w*(?:[ \t]*<[^>\n]+>)?)|\b(auto|break|case|char|const|continue|default|do|double|else|enum|extern|float|for|goto|if|inline|int|long|register|restrict|return|short|signed|sizeof|static|struct|switch|typedef|union|unsigned|void|volatile|while)\b|\b(size_t|NULL|malloc|free|printf|fprintf|stderr|stdout)\b|\b(0[xXbB][\da-fA-F]+\w*|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?[uUlLfF]*)\b/gm,
+   BASH:/("(?:\\.|[^"\\])*"|'[^']*')|(#[^\n]*)|(\$[A-Za-z_]\w*|\$\{[^}]+\}|\$[0-9@#?*!])|((?:^|[ \t])--?[A-Za-z0-9][\w-]*)|\b(if|then|else|elif|fi|for|in|do|done|while|case|esac|function|export|local|return|exit|grep|awk|sed|find|wc|tail|head|cat|ls|cd|pwd|du|df|ps|top|htop|strace|iotop|netstat|ln|git|docker|python|python3|pip|pytest|torchrun|nvidia-smi|chmod|chown|kill|curl|wget|tar|xargs|sort|uniq|cut|tr|echo|printf)\b/gm,
+   SQL:/(--[^\n]*|\/\*[\s\S]*?\*\/)|('(?:''|[^'])*')|\b(SELECT|FROM|WHERE|JOIN|LEFT|RIGHT|INNER|OUTER|FULL|ON|GROUP|BY|HAVING|ORDER|ASC|DESC|LIMIT|OFFSET|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|ALTER|DROP|TABLE|VIEW|INDEX|PRIMARY|KEY|FOREIGN|REFERENCES|NOT|NULL|UNIQUE|CHECK|DEFAULT|AS|AND|OR|IN|EXISTS|BETWEEN|LIKE|IS|DISTINCT|UNION|ALL|CASE|WHEN|THEN|ELSE|END|COUNT|SUM|AVG|MIN|MAX|BEGIN|COMMIT|ROLLBACK|GRANT|REVOKE)\b|\b(\d+(?:\.\d+)?)\b/gi,
+  };
+  const re=rules[lang];
+  if(!re)return;
+  const frag=document.createDocumentFragment();
+  let last=0,m;
+  while((m=re.exec(raw))!==null){
+   if(m.index>last)frag.append(document.createTextNode(raw.slice(last,m.index)));
+   if(lang==='PYTHON'){
+    if(m[1])frag.append(el('span','code-comment tok-comment',m[0]));
+    else if(m[3])frag.append(el('span','tok-decorator',m[0]));
+    else if(m[4]){frag.append(el('span','tok-keyword',m[4]),document.createTextNode(m[5]),el('span','tok-fn',m[6]));}
+    else if(m[7])frag.append(el('span','tok-keyword',m[0]));
+    else if(m[8])frag.append(el('span','tok-builtin',m[0]));
+    else if(m[9])frag.append(el('span','tok-number',m[0]));
+    else frag.append(el('span','tok-string',m[0]));
+   }else if(lang==='CPP'||lang==='C'){
+    if(m[1])frag.append(el('span','code-comment tok-comment',m[0]));
+    else if(m[2])frag.append(el('span','tok-string',m[0]));
+    else if(m[3])frag.append(el('span','tok-decorator',m[0]));
+    else if(m[4])frag.append(el('span','tok-keyword',m[0]));
+    else if(m[5])frag.append(el('span','tok-builtin',m[0]));
+    else frag.append(el('span','tok-number',m[0]));
+   }else if(lang==='BASH'){
+    if(m[1])frag.append(el('span','tok-string',m[0]));
+    else if(m[2])frag.append(el('span','code-comment tok-comment',m[0]));
+    else if(m[3])frag.append(el('span','tok-builtin',m[0]));
+    else if(m[4]){
+     const lead=m[4].match(/^[ \t]*/)[0];
+     if(lead)frag.append(document.createTextNode(lead));
+     frag.append(el('span','tok-flag',m[4].slice(lead.length)));
+    }
+    else frag.append(el('span','tok-keyword',m[0]));
+   }else if(lang==='SQL'){
+    if(m[1])frag.append(el('span','code-comment tok-comment',m[0]));
+    else if(m[2])frag.append(el('span','tok-string',m[0]));
+    else if(m[3])frag.append(el('span','tok-keyword',m[0]));
+    else frag.append(el('span','tok-number',m[0]));
+   }
+   last=re.lastIndex;
+  }
+  if(last>0){
+   if(last<raw.length)frag.append(document.createTextNode(raw.slice(last)));
+   code.replaceChildren(frag);
+  }
+ }
+
  function enhanceCodeBlocks(container){
   $$('pre', container).forEach(pre=>{
    if(pre.parentElement?.classList.contains('code-block-wrap'))return;
    const code=$('code', pre);
    const langMatch=(code?.className||'').match(/language-([\w-]+)/);
    const lang=langMatch?langMatch[1].toUpperCase():'CODE';
-   if(code&&!code.children.length&&/^(SQL|C|CPP|PYTHON)$/.test(lang)){
-    const raw=code.textContent||'',frag=document.createDocumentFragment();
-    const commentRe=lang==='SQL'?/(--[^\n]*|\/\*[\s\S]*?\*\/)/g:lang==='PYTHON'?/(#[^\n]*)/g:lang==='CPP'?/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)/g:/(\/\/[^\n]*|\/\*[\s\S]*?\*\/|--[^\n]*)/g;
-    let last=0,m;
-    while((m=commentRe.exec(raw))!==null){
-     if(m.index>last)frag.append(document.createTextNode(raw.slice(last,m.index)));
-     frag.append(el('span','code-comment',m[0]));
-     last=commentRe.lastIndex;
-    }
-    if(last>0){if(last<raw.length)frag.append(document.createTextNode(raw.slice(last)));code.replaceChildren(frag);}
+   const rawText=(code||pre).textContent||'';
+   const lineCount=rawText.replace(/\n$/,'').split('\n').length;
+   if(code&&!code.children.length&&/^(SQL|C|CPP|PYTHON|BASH)$/.test(lang)){
+    highlightCode(code, lang);
    }
    const wrap=el('div','code-block-wrap');
+   wrap.dataset.lang=lang.toLowerCase();
    const head=el('div','code-block-head');
-   const copyBtn=button('复制代码','code-copy-btn',()=>{
+   const copyIcon='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+   const checkIcon='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+   const copyBtn=button('','code-copy-btn',()=>{
     const text=(code||pre).textContent||'';
     navigator.clipboard?.writeText(text).then(()=>{
-     copyBtn.textContent='已复制 ✓';
-     setTimeout(()=>{copyBtn.textContent='复制代码';},1600);
+     copyBtn.innerHTML=checkIcon+'<span>已复制</span>';
+     copyBtn.classList.add('is-copied');
+     setTimeout(()=>{copyBtn.innerHTML=copyIcon+'<span>复制代码</span>';copyBtn.classList.remove('is-copied');},1600);
     }).catch(()=>toast('复制失败，请手动选择复制'));
    });
-   const label={ALGEBRA:'关系代数',LOGIC:'关系演算',SCHEDULE:'事务调度',LOG:'恢复日志','SQL-STANDARD':'SQL 标准语法',VRP:'华为 VRP',IOS:'思科 IOS',CATOS:'思科 CatOS',USG:'华为 USG',BASH:'Linux Shell',POWERSHELL:'PowerShell',PYTHON:'Python',CPP:'C++'}[lang]||lang;
-   head.append(el('span','',label), copyBtn);
+   copyBtn.innerHTML=copyIcon+'<span>复制代码</span>';
+   const label={ALGEBRA:'关系代数',LOGIC:'关系演算',SCHEDULE:'事务调度',LOG:'恢复日志','SQL-STANDARD':'SQL 标准语法',VRP:'华为 VRP',IOS:'思科 IOS',CATOS:'思科 CatOS',USG:'华为 USG',BASH:'Linux Shell',POWERSHELL:'PowerShell',PYTHON:'Python',CPP:'C++',TEXT:'结构 / 示意'}[lang]||lang;
+   const meta=el('span','code-block-meta');
+   meta.append(el('span','code-lang-dot'), el('span','code-lang-label',label));
+   if(lineCount>=6)meta.append(el('span','code-line-count',`${lineCount} 行`));
+   head.append(meta, copyBtn);
    pre.replaceWith(wrap);
    wrap.append(head, pre);
   });
@@ -702,6 +766,7 @@
   if(!chapter)return;
   const q=lessonQuery.trim().toLowerCase();
   let visible=0;
+  const total=$$('#lessons .lesson-card').length;
   $$('#lessons .lesson-card').forEach(card=>{
    const id=card.id;
    const isSeen=state.reading?.seen?.includes(id);
@@ -712,6 +777,10 @@
    card.hidden=!show;
    if(show)visible++;
   });
+  const countEl=$('#interview-filter-count');
+  if(countEl){
+   countEl.textContent=visible===total?`共 ${total} 项`:`显示 ${visible} / ${total} 项`;
+  }
   const emptyBox=$('#learn-empty');
   if(emptyBox)emptyBox.hidden=visible>0;
  }
@@ -719,9 +788,27 @@
  function updateProgress(){
   if(!chapter)return;
   const seenSet=new Set(state.reading?.seen||[]);
-  $('#reading-label').textContent=`已读 ${seenSet.size} / ${C.lessons.sections.length} 个知识点`;
+  const total=C.lessons.sections.length;
+  $('#reading-label').textContent=`已读 ${seenSet.size} / ${total} 个知识点`;
+  const fill=$('#interview-progress-fill');
+  if(fill&&total)fill.style.width=`${Math.min(100,Math.round((seenSet.size/total)*100))}%`;
   $('#continue-reading').hidden=Boolean(C.classicProblems)||!state.reading?.lastConcept;
-  $$('#lesson-jump a').forEach(link=>{if(link.dataset.concept===state.reading.lastConcept)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
+  $$('#lesson-jump a').forEach(link=>{
+   const active=link.dataset.concept===state.reading.lastConcept;
+   link.classList.toggle('is-seen',seenSet.has(link.dataset.concept));
+   if(active){
+    link.setAttribute('aria-current','location');
+    const toc=$('.topic-index');
+    if(toc&&toc.scrollHeight>toc.clientHeight+4){
+     link.scrollIntoView({block:'nearest',inline:'nearest'});
+    }
+   }else{
+    link.removeAttribute('aria-current');
+   }
+  });
+  $$('#mindmap a[data-concept]').forEach(link=>{
+   link.classList.toggle('is-seen',seenSet.has(link.dataset.concept));
+  });
   $$('[data-favorite-concept]').forEach(b=>{const yes=state.favorites.includes('concept:'+b.dataset.favoriteConcept);b.classList.toggle('selected',yes);b.textContent=yes?'★':'☆';b.setAttribute('aria-pressed',String(yes));});
   $$('[data-read-badge]').forEach(badge=>{const seen=seenSet.has(badge.dataset.readBadge);badge.textContent=seen?'已读':'未读';badge.classList.toggle('is-done',seen);});
   applyLessonFilter();
@@ -753,6 +840,116 @@
 
  document.addEventListener('study:os-wide-diagram', event => addDiagramControls(event.target));
 
+ function enhanceInterviewBody(body, section) {
+  // 1. Style follow-up subheadings
+  for (const h5 of $$('h5', body)) {
+   if (/追问/.test(h5.textContent)) h5.classList.add('is-followup-heading');
+  }
+
+  // 2. Transform related-knowledge paragraphs & special callout paragraphs
+  for (const p of $$(':scope > p', body)) {
+   const first = p.firstChild;
+   if (first?.nodeType === 3) {
+    const text = first.nodeValue || '';
+    if (/^\s*相关知识点\s*[·:：]/.test(text) && $('a', p)) {
+     const bar = el('div', 'interview-related');
+     bar.append(el('span', 'interview-related-label', '相关延伸'));
+     const linksWrap = el('div', 'interview-related-links');
+     for (const a of $$('a', p)) {
+      const chip = a.cloneNode(true);
+      chip.className = 'interview-related-chip';
+      linksWrap.append(chip);
+     }
+     bar.append(linksWrap);
+     p.replaceWith(bar);
+     continue;
+    }
+    const calloutMatch = text.match(/^\s*(面试追问|版本例外)：/);
+    if (calloutMatch) {
+     const label = calloutMatch[1];
+     const box = el('div', 'interview-callout ' + (label === '面试追问' ? 'is-followup' : 'is-note'));
+     box.append(el('span', 'interview-callout-badge', label));
+     first.nodeValue = text.slice(calloutMatch[0].length);
+     p.replaceWith(box);
+     box.append(p);
+    }
+   }
+  }
+
+  // 3. Subtle lead-term bolding on plain-text "术语：" list items for faster scanning
+  for (const li of $$('li', body)) {
+   const first = li.firstChild;
+   if (first?.nodeType !== 3) continue;
+   const text = first.nodeValue || '';
+   const match = text.match(/^([^：:\n]{2,18})：/);
+   if (!match || /[。？！；，,]/.test(match[1])) continue;
+   const term = match[1].trim();
+   if (!term) continue;
+   const rest = text.slice(match[0].length);
+   const strong = el('strong', 'interview-term', term);
+   first.replaceWith(strong, document.createTextNode('：' + rest));
+  }
+
+  // 4. Classify comparison tables for crisp visual polish
+  for (const table of $$('table.reference-table', body)) {
+   const wrap = table.closest('.table-wrap');
+   const ths = $$('thead th', table);
+   if (ths.length === 2) {
+    table.classList.add('is-compact-table');
+    wrap?.classList.add('is-compact-table');
+    const h0 = ths[0].textContent.trim();
+    const h1 = ths[1].textContent.trim();
+    if (h0 === '优点' && h1 === '缺点') {
+     table.classList.add('is-pros-cons');
+     wrap?.classList.add('is-pros-cons');
+    }
+   } else if (ths.length >= 3) {
+    table.classList.add('is-matrix-table');
+   }
+  }
+
+  // 5. Enhance figures with in-page high-res lightbox viewer
+  for (const figure of $$('.interview-figure', body)) {
+   const link = $('a', figure);
+   const img = $('img', figure);
+   const figcaption = $('figcaption', figure);
+   if (!link || !img) continue;
+   const captionText = figcaption?.textContent.trim() || img.alt || section.title;
+   if (figcaption && !$('.interview-figure-zoom-hint', figcaption)) {
+    const captionSpan = el('span', 'interview-figure-caption-text', captionText);
+    const hint = el('span', 'interview-figure-zoom-hint', '点击放大');
+    figcaption.replaceChildren(captionSpan, hint);
+   }
+   link.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    const expanded = el('div', 'interview-figure-expanded');
+    if (figure.classList.contains('is-scan-crop')) {
+     const width = Number(img.getAttribute('width'));
+     const height = Number(img.getAttribute('height'));
+     if (width > 0 && height > 0) {
+      $('#modal').style.setProperty('--scan-aspect', width / height);
+      expanded.classList.add('is-source-scan');
+     }
+    }
+    const stage = el('div', 'interview-figure-modal-stage');
+    const bigImg = el('img');
+    bigImg.src = img.currentSrc || img.src;
+    bigImg.alt = img.alt || captionText;
+    stage.append(bigImg);
+    const foot = el('div', 'interview-figure-modal-foot');
+    foot.append(el('p', 'muted', captionText));
+    const rawLink = el('a', 'button button-secondary', '在新标签页打开原图 ↗');
+    rawLink.href = link.href;
+    rawLink.target = '_blank';
+    rawLink.rel = 'noopener noreferrer';
+    foot.append(rawLink);
+    expanded.append(stage, foot);
+    openModal(section.title, expanded);
+   });
+  }
+ }
+
  function renderLessons() {
   const chapterVisuals = chapter.visuals || [];
   let firstVisualAssigned = false;
@@ -769,15 +966,24 @@
 
    const card = el('section', 'lesson-card');
    card.id = section.id;
-   card.dataset.searchText = `${number} ${section.title} ${section.summary} ${section.keyTakeaway}`.toLowerCase();
+   card.dataset.searchText = `${number} ${section.title} ${section.summary} ${section.keyTakeaway || ''}`.toLowerCase();
    const head = el('div', 'lesson-head');
    const heading = el('div');
-   heading.append(el('h3', '', section.title), el('p', 'lesson-summary', section.summary));
+   heading.append(el('h3', '', section.title));
+   const isConcise = isInterview && section.bodyHtml.trim() === '<hr>';
+   if (isInterview) {
+    const tldr = el('div', 'interview-tldr');
+    tldr.append(el('span', 'interview-tldr-label', '核心速答'), el('p', 'lesson-summary', section.summary));
+    heading.append(tldr);
+   } else {
+    heading.append(el('p', 'lesson-summary', section.summary));
+   }
    const badges = el('div', 'lesson-badges');
    const readBadge = el('span', 'status-pill', '未读');
    readBadge.dataset.readBadge = section.id;
    badges.append(readBadge);
    if (sectionQuestions.length) badges.append(el('span', 'status-pill', `配套 ${sectionQuestions.length} 题`));
+   if (isConcise) badges.append(el('span', 'status-pill is-concise-pill', '精要速记'));
    heading.append(badges);
 
    const favorite = button('☆', 'icon-button', () => toggleFavorite('concept:' + section.id));
@@ -788,9 +994,17 @@
 
    const body = el('div', 'lesson-body');
    body.innerHTML = section.bodyHtml;
-   if (sectionVisuals.length || $('[data-ds-wide], .ds-figure', body)) badges.append(el('span', 'status-pill is-visual', '含图解'));
+   if (isConcise) {
+    card.classList.add('is-concise');
+    body.hidden = true;
+   }
+   if (!isInterview && (sectionVisuals.length || $('[data-ds-wide], .ds-figure', body))) badges.append(el('span', 'status-pill is-visual', '含图解'));
    card.dataset.searchText += ' ' + $$('.organization-worked-example, .organization-detail, .lesson-detail, .network-lesson-heading, dfn', body)
     .map(heading => heading.textContent.toLowerCase()).join(' ');
+   if (isInterview) {
+    card.dataset.searchText += ' ' + $$('h4, h5, th, figcaption, code', body)
+     .map(node => node.textContent.toLowerCase()).join(' ');
+   }
    for (const figure of $$('[data-os-wide], [data-org-overview], [data-ds-wide]', body)) {
     const overview = $('.organization-overview-mobile', figure);
     const caption = $('figcaption', figure);
@@ -809,6 +1023,7 @@
     wrap.append(table);
    });
    enhanceCodeBlocks(body);
+   if (isInterview && !isConcise) enhanceInterviewBody(body, section);
 
    const visualSlots = new Map($$('[data-lesson-visual]', body).map(slot => [slot.dataset.lessonVisual, slot]));
    for (const sectionVisual of sectionVisuals) {
@@ -822,20 +1037,23 @@
     else body.append(visualBox);
    }
 
-   const takeaway = el('div', 'concept-takeaway');
-   takeaway.append(el('strong', '', '考点'), document.createTextNode(section.keyTakeaway));
-   body.append(takeaway);
+   if (section.keyTakeaway) {
+    const takeaway = el('div', 'concept-takeaway');
+    takeaway.append(el('strong', '', '考点'), document.createTextNode(section.keyTakeaway));
+    body.append(takeaway);
+   }
 
    const extras = el('div', 'lesson-extras');
    for (const [label, value, className] of [
     ['例子', section.example, 'lesson-extra'],
     ['易错提醒', section.pitfall, 'lesson-extra pitfall']
    ]) {
+    if (!value) continue;
     const item = el('div', className);
     item.append(el('strong', '', label), el('p', '', value));
     extras.append(item);
    }
-   body.append(extras);
+   if (extras.childElementCount) body.append(extras);
    const classic = C.movedProblems?.filter(({conceptId}) => conceptId === section.id);
    if (classic?.length) {
     const link = el('a', 'button button-secondary', `练习第 ${course.classicChapter} 章的相关经典题（${classic.length} 道）`);
@@ -995,6 +1213,18 @@
    viewport.scrollLeft = 0;
   }
   tree.append(buildNode({ label: C.lessons.title, children: C.lessons.mindmap }, 0));
+  if (!branches.length) expand.hidden = true;
+  const flatInterviewMap = isInterview && !branches.length;
+  if (flatInterviewMap) {
+   $('#chapter-mindmap')?.classList.add('is-flat-grid');
+   $('#map-heading').textContent = '本章知识脉络';
+   $('#map-help').textContent = `共 ${C.lessons.sections.length} 个核心考点，点击条目直达精讲，已读会自动标记。`;
+   $('.map-toolbar')?.setAttribute('hidden', '');
+   $$('.mindmap > .map-item > .map-children > .map-item > .map-node > .map-label', tree).forEach((labelEl, idx) => {
+    labelEl.prepend(el('span', 'map-flat-index', String(idx + 1).padStart(2, '0')));
+   });
+   if (collapsePanel) collapsePanel.textContent = '收起脉络';
+  }
   updateExpandLabel();
   expand.addEventListener('click', () => { const next = branches.some(b => b.children.hidden); branches.forEach(b => setExpanded(b, next)); updateExpandLabel(); });
   zoomIn.addEventListener('click', () => setScale(scale * 1.2));
@@ -1006,11 +1236,13 @@
     const nextHidden = !panelBody.hidden;
     panelBody.hidden = nextHidden;
     collapsePanel.setAttribute('aria-expanded', String(!nextHidden));
-    collapsePanel.textContent = nextHidden ? '展开导图' : '收起导图';
-    if (!nextHidden) requestAnimationFrame(fitWidth);
+    collapsePanel.textContent = flatInterviewMap
+     ? (nextHidden ? '展开脉络' : '收起脉络')
+     : (nextHidden ? '展开导图' : '收起导图');
+    if (!nextHidden && !flatInterviewMap) requestAnimationFrame(fitWidth);
    });
   }
-  return () => { if (hasOpened) return; hasOpened = true; fitWidth(); };
+  return () => { if (hasOpened) return; hasOpened = true; if (!flatInterviewMap) fitWidth(); };
  }
 
  const chapterViews = ['learn', 'practice'];
@@ -1020,7 +1252,7 @@
   const linkedQuestion = requested.startsWith('problem-') ? requested.slice(8) : null;
   const initialQuestionId = questionIds.has(linkedQuestion) ? linkedQuestion : undefined;
   if (initialQuestionId) next = 'practice';
-  if (next === 'practice' && C.movedProblems && !C.questions.length) next = 'learn';
+  if (next === 'practice' && (readingOnly || (C.movedProblems && !C.questions.length))) next = 'learn';
   if (!chapterViews.includes(next)) next='learn';
   saveReadingPosition();
   pausePPF();
@@ -1081,7 +1313,9 @@
    const answeredLabel=scoredCount?`${answered.length}/${scoredCount}`:'—';
    const entries = C.classicProblems
     ? [[Object.keys(state.caseDrafts).length,'练习草稿'],[state.favorites.length,'收藏的题目']]
-    : [[state.reading.seen.length+'/'+C.lessons.sections.length,'本章已读'],[answeredLabel,'本章已答'],[scoredCount?correct:'—','最近答对']];
+    : readingOnly
+     ? [[state.reading.seen.length+'/'+C.lessons.sections.length,'本章已读'],[state.favorites.length,'本章收藏'],[Math.round((state.reading.seen.length/Math.max(1,C.lessons.sections.length))*100)+'%','阅读进度']]
+     : [[state.reading.seen.length+'/'+C.lessons.sections.length,'本章已读'],[answeredLabel,'本章已答'],[scoredCount?correct:'—','最近答对']];
    for(const [value,label] of entries) {
     const item=el('div');
     item.append(el('strong','',value),el('small','',label));
@@ -1134,7 +1368,9 @@
   }
   if(!state.favorites.length)wrap.append(el('p','muted',C.classicProblems
    ? '在答题时点击 ☆ 收藏题目。'
-   : '本章还没有收藏。阅读时点击知识点右侧的 ☆，或在答题时收藏题目。'));
+   : readingOnly
+    ? '本章还没有收藏。阅读时点击知识点右侧的 ☆ 即可加入收藏。'
+    : '本章还没有收藏。阅读时点击知识点右侧的 ☆，或在答题时收藏题目。'));
   state.favorites.forEach(id=>{
    const isConcept=id.startsWith('concept:'), item=isConcept?C.lessons.sections.find(s=>s.id===id.slice(8)):C.questions.find(q=>q.id===id);
    if(!item)return;
@@ -1188,7 +1424,51 @@
    : `<a href="${rootPrefix}index.html">总览</a><span>/</span><a href="${rootPrefix}${course.route}/index.html">${course.title}</a><span>/</span><span>第 ${chapter.number} 章</span>`;
   $('#chapter-title').textContent=chapter.title;
   $('#chapter-description').textContent=C.lessons.subtitle;
-  $('.chapter-exercise-count').textContent=C.questions.length?`${C.questions.length} 道练习`:'综合案例精讲';
+  if (readingOnly) {
+   $('.chapter-exercise-count').hidden = true;
+   $('.view-tabs').hidden = true;
+  } else {
+   $('.chapter-exercise-count').textContent=C.questions.length?`${C.questions.length} 道练习`:'综合案例精讲';
+  }
+  if (isInterview) {
+   const group = (course.chapterGroups || []).find(g => g.chapters.includes(chapter.id));
+   const eyebrow = el('div', 'interview-chapter-eyebrow');
+   if (group) eyebrow.append(el('span', 'interview-eyebrow-tag', group.title));
+   eyebrow.append(el('span', 'interview-eyebrow-note', `第 ${chapter.id} 章 · 共 ${C.lessons.sections.length} 个核心考点`));
+   $('#chapter-title').before(eyebrow);
+
+   const progress = $('.reading-progress');
+   const track = el('span', 'interview-progress-track');
+   track.setAttribute('aria-hidden', 'true');
+   const fill = el('span', 'interview-progress-fill');
+   fill.id = 'interview-progress-fill';
+   track.append(fill);
+   progress.append(track);
+
+   let figCount = 0, codeCount = 0, eqCount = 0, tblCount = 0;
+   for (const s of C.lessons.sections) {
+    figCount += (s.bodyHtml.match(/<figure\b/g) || []).length;
+    codeCount += (s.bodyHtml.match(/<pre>/g) || []).length;
+    eqCount += (s.bodyHtml.match(/class="interview-equation"/g) || []).length;
+    tblCount += (s.bodyHtml.match(/<table\b/g) || []).length;
+   }
+   const metaParts = [];
+   if (codeCount) metaParts.push(`${codeCount} 代码`);
+   if (figCount) metaParts.push(`${figCount} 图解`);
+   if (eqCount) metaParts.push(`${eqCount} 公式`);
+   if (tblCount) metaParts.push(`${tblCount} 对比表`);
+   if (metaParts.length) {
+    progress.append(el('span', 'interview-chapter-stats', metaParts.join(' · ')));
+   }
+
+   const searchInput = $('#lesson-search');
+   if (searchInput) searchInput.placeholder = '搜索本章知识点、术语、公式或代码…';
+   const filterCount = el('span', 'interview-filter-count');
+   filterCount.id = 'interview-filter-count';
+   $('#learn-toolbar')?.append(filterCount);
+   const topicHeading = $('#topic-heading');
+   if (topicHeading) topicHeading.textContent = `知识点索引 · ${C.lessons.sections.length}`;
+  }
   if (C.classicProblems) {
    $('[data-view="learn"]').textContent = '题目目录';
    $('[data-view="practice"]').textContent = '练习与自评';
@@ -1208,6 +1488,41 @@
    window.addEventListener('scroll',()=>{if(!readingTracking||view!=='learn')return;readingChanged=true;clearTimeout(readingTimer);readingTimer=setTimeout(saveReadingPosition,160);},{passive:true});
    window.addEventListener('pagehide',saveReadingPosition);
    renderLessons();
+   if (isInterview) {
+    const readyChapters = course.chapters.filter(ch => ch.ready);
+    const idx = readyChapters.findIndex(ch => ch.id === chapter.id);
+    const prev = idx > 0 ? readyChapters[idx - 1] : null;
+    const next = idx >= 0 && idx < readyChapters.length - 1 ? readyChapters[idx + 1] : null;
+    const nav = el('nav', 'interview-chapter-nav');
+    nav.setAttribute('aria-label', '章节翻页');
+    if (prev) {
+     const a = el('a', 'interview-nav-card is-prev');
+     a.href = `${prev.id}.html`;
+     a.append(el('span', 'interview-nav-dir', `← 上一章 · CH ${prev.id}`), el('strong', '', prev.title));
+     nav.append(a);
+    } else {
+     nav.append(el('span', 'interview-nav-spacer'));
+    }
+    const homeLink = el('a', 'interview-nav-index', '返回目录');
+    homeLink.href = 'index.html';
+    nav.append(homeLink);
+    if (next) {
+     const a = el('a', 'interview-nav-card is-next');
+     a.href = `${next.id}.html`;
+     a.append(el('span', 'interview-nav-dir', `下一章 · CH ${next.id} →`), el('strong', '', next.title));
+     nav.append(a);
+    } else {
+     nav.append(el('span', 'interview-nav-spacer'));
+    }
+    $('.reading-column')?.append(nav);
+   }
+   if (readingOnly) {
+    window.addEventListener('hashchange', () => {
+     let id;
+     try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+     if (document.getElementById(id)?.closest('.lesson-card')) jumpConcept(id);
+    });
+   }
    $('#lesson-search')?.addEventListener('input',event=>{lessonQuery=event.target.value;applyLessonFilter();});
    $$('[data-lesson-filter]').forEach(btn=>btn.addEventListener('click',()=>{
     lessonFilter=btn.dataset.lessonFilter;
@@ -1218,7 +1533,7 @@
    fitMapOnFirstOpen=renderMap();
   }
   if((chapter.visuals||[]).some(v=>v.type==='ppf'))initPPF();
-  mountQuiz();
+  if (!readingOnly) mountQuiz();
   updateProgress();
   let hash=location.hash.slice(1);
   try{hash=decodeURIComponent(hash);}catch{hash='';}

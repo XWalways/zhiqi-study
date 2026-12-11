@@ -225,6 +225,25 @@ function publishQuestions(questions) {
   });
 }
 
+function publishLessonFigures(course, sections) {
+  const source = path.join(root, 'courses', course.route, 'figures');
+  const filenames = new Set(fs.readdirSync(source, { withFileTypes: true })
+    .filter(entry => entry.isFile()).map(entry => entry.name));
+  const published = new Set();
+  for (const { id, bodyHtml } of sections) {
+    for (const [, src] of bodyHtml.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)) {
+      const figure = /^\.\/figures\/([a-z0-9-]+\.(?:gif|jpe?g|png|webp))$/.exec(src);
+      const name = figure?.[1];
+      if (!filenames.has(name)) {
+        throw new Error(`Invalid lesson figure in ${course.route}#${id}: ${src}`);
+      }
+      if (published.has(name)) continue;
+      published.add(name);
+      writeOut(`${course.route}/figures/${name}`, fs.readFileSync(path.join(source, name)));
+    }
+  }
+}
+
 function renderPage(relHtmlPath, pageType, payload, visuals = [], classicsPage) {
   const rootPrefix = rootPrefixFor(relHtmlPath);
   const chapterVersions = {
@@ -234,6 +253,7 @@ function renderPage(relHtmlPath, pageType, payload, visuals = [], classicsPage) 
     'computer/organization': '?v=organization-10',
     'computer/os': '?v=os-9',
     'computer/data-structures': '?v=data-structures-3',
+    'computer/interview': '?v=interview-10',
   };
   const chapterVersion = pageType === 'chapter' ? chapterVersions[payload.course.route] : '';
   const inlineTemplates = visuals
@@ -269,8 +289,9 @@ function renderPage(relHtmlPath, pageType, payload, visuals = [], classicsPage) 
     ? templateHtml.replace(/assets\/(styles\.css|quiz\.js|app\.js)"/g, `assets/$1${chapterVersion || '?v=chapter'}-chapter-layout"`)
     : templateHtml;
   return template
-    .replace('assets/styles.css"', 'assets/styles.css?v=site-16"')
-    .replace('assets/app.js"', 'assets/app.js?v=site-16"')
+    .replace('assets/styles.css"', 'assets/styles.css?v=site-25"')
+    .replace('assets/app.js"', 'assets/app.js?v=site-20"')
+    .replace('assets/quiz.js"', 'assets/quiz.js?v=site-25"')
     .replaceAll('<!--ROOT-->', rootPrefix)
     .replaceAll('<!--REPO_URL-->', siteConfig.repoUrl)
     .replace('<!--TITLE-->', () => escapeHtml(classicsPage ? `${classicsPage.title} · ${siteConfig.siteTitle}` : siteConfig.siteTitle))
@@ -345,7 +366,9 @@ for (const course of courses) {
       }));
     }
     const isClassicChapter = ch.id === course.classicChapter;
-    const questions = publishQuestions(isClassicChapter ? classicQuestions : readJson(`courses/${course.route}/chapters/${ch.id}-questions.json`));
+    const questions = course.readingOnly ? [] : publishQuestions(isClassicChapter
+      ? classicQuestions : readJson(`courses/${course.route}/chapters/${ch.id}-questions.json`));
+    if (course.route === 'computer/interview') publishLessonFigures(course, lessons.sections);
     let movedProblems;
     if (isClassicChapter) {
       const topics = new Map();

@@ -1,0 +1,278 @@
+{
+  "title": "Python",
+  "subtitle": "通过示例理解 Python 对象与协议、并发、内存和数组索引。",
+  "sections": [
+    {
+      "id": "async",
+      "title": "同步函数与异步函数",
+      "summary": "async def 定义协程函数，调用得到协程对象；await 或创建任务后由事件循环调度，阻塞调用会卡住同一线程的循环。",
+      "bodyHtml": "<p>同步函数和异步函数是两种不同的编程范式，核心区别在于任务执行流程的控制方式和对 I/O 操作的响应效率。</p>\n<p>同步函数：</p>\n<p>顺序执行：代码按编写顺序逐行执行，前一行执行完成后才会执行下一行。</p>\n<p>I/O阻塞：遇到 I/O 操作（如网络请求、文件读写）时，当前线程会挂起等待，直到操作完成。</p>\n<p>单线程行为：默认情况下，Python 使用同步单线程执行代码。</p>\n<pre><code class=\"language-python\">import time\n\ndef sync_task():\n    print(&quot;开始同步任务&quot;)\n    time.sleep(2)  # 模拟 I/O 阻塞\n    print(&quot;同步任务完成&quot;)\n\nstart = time.time()\nsync_task()\nsync_task()\nprint(f&quot;总耗时: {time.time() - start:.2f}秒&quot;)\n\n# 输出：\n# 开始同步任务\n# 同步任务完成\n# 开始同步任务\n# 同步任务完成\n# 总耗时: 4.01秒（两个任务各阻塞2秒，总时间累加）</code></pre>\n<p>异步函数：</p>\n<p>非阻塞 I/O：遇到 I/O 操作时，当前任务暂停并让出控制权，事件循环（Event Loop）会调度其他任务执行。</p>\n<p>并发执行：多个任务交替执行，单线程内实现“伪并行”，适用于 I/O 密集型场景。</p>\n<p>依赖 <code>async/await</code> 语法 ：需配合 <code>asyncio</code> 库和协程（Coroutine）使用。</p>\n<pre><code class=\"language-python\">import asyncio\nimport time\n\nasync def async_task():\n    print(&quot;开始异步任务&quot;)\n    await asyncio.sleep(2)  # 非阻塞等待\n    print(&quot;异步任务完成&quot;)\n\nasync def main():\n    # 创建两个任务并行执行\n    task1 = asyncio.create_task(async_task())\n    task2 = asyncio.create_task(async_task())\n    await task1\n    await task2\n\nstart = time.time()\nasyncio.run(main())\nprint(f&quot;总耗时: {time.time() - start:.2f}秒&quot;)\n\n# 输出：\n# 开始异步任务\n# 开始异步任务\n# 异步任务完成\n# 异步任务完成\n# 总耗时: 2.00秒（两个任务并行等待，总时间≈最长单任务时间）</code></pre>\n<table class=\"reference-table\">\n<thead>\n<tr>\n<th align=\"center\"><strong>特性</strong></th>\n<th><strong>同步函数</strong></th>\n<th><strong>异步函数</strong></th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\"><strong>执行方式</strong></td>\n<td>顺序执行，单线程阻塞</td>\n<td>交替执行，单线程非阻塞</td>\n</tr>\n<tr>\n<td align=\"center\"><strong>I/O 处理</strong></td>\n<td>阻塞线程，等待操作完成</td>\n<td>挂起任务，切换执行其他任务</td>\n</tr>\n<tr>\n<td align=\"center\"><strong>适用场景</strong></td>\n<td>CPU 密集型任务</td>\n<td>I/O 密集型任务（如网络请求）</td>\n</tr>\n<tr>\n<td align=\"center\"><strong>代码复杂度</strong></td>\n<td>简单直观</td>\n<td>需要理解协程、事件循环</td>\n</tr>\n<tr>\n<td align=\"center\"><strong>性能优势</strong></td>\n<td>无并发优化</td>\n<td>高并发，减少等待时间</td>\n</tr>\n<tr>\n<td align=\"center\"><strong>典型库</strong></td>\n<td><code>requests</code>, <code>open</code></td>\n<td><code>aiohttp</code>, <code>asyncpg</code></td>\n</tr>\n</tbody></table>\n<p>异步编程的关键概念</p>\n<p>协程（Coroutine）</p>\n<ul>\n<li>通过 <code>async def</code> 定义，返回一个协程对象。</li>\n<li>使用 <code>await</code> 挂起协程，等待异步操作完成。</li>\n</ul>\n<p>事件循环（Event Loop）</p>\n<ul>\n<li>负责调度协程的执行，管理任务队列。</li>\n<li>在异步程序中通过 <code>asyncio.run()</code> 自动创建。</li>\n</ul>\n<p>任务（Task）</p>\n<ul>\n<li>通过 <code>asyncio.create_task()</code> 将协程包装为任务，加入事件循环。</li>\n</ul>\n<p> 异步编程的适用场景</p>\n<ul>\n<li>高并发网络请求：如爬虫、API 调用。</li>\n<li>Web 服务器：如 FastAPI、Sanic 处理大量并发连接。</li>\n<li>实时数据处理：如聊天服务器、消息队列消费。</li>\n</ul>\n<p>注意事项</p>\n<ul>\n<li>避免混用同步/异步代码：在异步函数中调用同步阻塞代码（如 <code>time.sleep()</code>）会破坏并发性，应替换为异步版本（如 <code>await asyncio.sleep()</code>）。</li>\n<li>线程安全：异步编程本质是单线程，需避免共享资源的竞争条件。</li>\n<li>调试复杂性：异步代码的异常堆栈和调试可能更复杂。</li>\n</ul>\n<p>同步函数：简单直接，适合线性任务和 CPU 密集型场景。</p>\n<p>异步函数：高效处理高并发 I/O，但需掌握协程和事件循环机制。</p>\n<p>相关知识点 · <a href=\"./09.html#coroutines\">Python 协程与事件循环</a> · <a href=\"./09.html#threads-processes\">Python 线程与进程</a></p>"
+    },
+    {
+      "id": "coroutines",
+      "title": "Python 协程与事件循环",
+      "summary": "协程通过 await 在可等待对象未就绪时交还控制权，适合协调大量 I/O；取消、超时和异常也要被任务管理。",
+      "bodyHtml": "<p>Python 协程通过单线程异步调度和非阻塞 I/O 模型，显著提升了 I/O 密集型应用的性能和资源利用率</p>\n<table class=\"reference-table\">\n<thead>\n<tr>\n<th align=\"center\"><strong>维度</strong></th>\n<th><strong>协程</strong></th>\n<th><strong>多线程/多进程</strong></th>\n</tr>\n</thead>\n<tbody><tr>\n<td align=\"center\"><strong>调度主体</strong></td>\n<td>用户态（程序控制）</td>\n<td>操作系统内核</td>\n</tr>\n<tr>\n<td align=\"center\"><strong>内存占用</strong></td>\n<td>极低（≈KB 级）</td>\n<td>高（线程≈MB 级，进程更高）</td>\n</tr>\n<tr>\n<td align=\"center\"><strong>并发能力</strong></td>\n<td>单线程内数千协程</td>\n<td>受限于 CPU 核心数和内存</td>\n</tr>\n<tr>\n<td align=\"center\"><strong>适用场景</strong></td>\n<td>I/O 密集型（网络请求、文件操作）</td>\n<td>CPU 密集型（计算任务）</td>\n</tr>\n<tr>\n<td align=\"center\"><strong>典型问题</strong></td>\n<td>阻塞代码破坏并发性</td>\n<td>线程安全、死锁</td>\n</tr>\n</tbody></table>\n<p>Python 协程（Coroutine）是一种轻量级的并发编程模型，用于在单线程内高效处理大量 I/O 密集型任务。它通过 <code>async</code> 和 <code>await</code> 关键字实现异步编程，依赖事件循环（Event Loop）调度任务，避免线程切换的开销。以下是协程的核心概念、实现原理和实际应用：</p>\n<p><strong>定义</strong>：协程是用户态的“微线程”，由程序主动控制切换（非操作系统抢占式调度）。</p>\n<p><strong>特点</strong>：</p>\n<ul>\n<li>单线程内并发：无需多线程/多进程，通过任务切换高效利用 CPU。</li>\n<li>非阻塞 I/O：在等待 I/O 操作（如网络请求、文件读写）时挂起，释放资源给其他任务。</li>\n<li>低开销：协程切换成本极低（约 100ns，线程切换约 1–10μs）。</li>\n</ul>\n<p><strong><code>async def</code></strong> ：定义协程函数。</p>\n<pre><code class=\"language-python\">async def fetch_data():\n    print(&quot;Start fetching...&quot;)\n    await asyncio.sleep(2)  # 模拟I/O等待\n    print(&quot;Data fetched!&quot;)</code></pre>\n<p><strong><code>await</code></strong> ：挂起当前协程，等待异步操作完成。</p>\n<p><strong><code>asyncio.run()</code></strong> ：启动事件循环，执行协程。</p>\n<pre><code class=\"language-python\">import asyncio\nasyncio.run(fetch_data())  # 输出：Start fetching → (2秒后) → Data fetched!</code></pre>\n<p>事件循环（Event Loop）</p>\n<ul>\n<li>作用：调度协程的执行，监控 I/O 事件，决定何时恢复挂起的协程。</li>\n<li>运行流程 ：<ul>\n<li>将协程注册到事件循环。</li>\n<li>循环检查就绪任务，执行 <code>await</code> 后的代码。</li>\n<li>遇到阻塞操作时挂起，切换至其他任务。</li>\n</ul>\n</li>\n</ul>\n<p>典型的协程应用场景</p>\n<p>高并发网络请求</p>\n<pre><code class=\"language-python\">import aiohttp\nimport asyncio\n\nasync def fetch_url(url):\n    async with aiohttp.ClientSession() as session:\n        async with session.get(url) as response:\n            return await response.text()\n\nasync def main():\n    urls = [&quot;https://api.example.com/data1&quot;, &quot;https://api.example.com/data2&quot;]\n    tasks = [fetch_url(url) for url in urls]\n    results = await asyncio.gather(*tasks)  # 并发执行所有请求\n    print(results)\n\nasyncio.run(main())</code></pre>\n<p>异步文件操作</p>\n<pre><code class=\"language-python\">import aiofiles\nimport asyncio\n\nasync def write_file(filename, content):\n    async with aiofiles.open(filename, 'w') as f:\n        await f.write(content)\n\nasync def main():\n    await asyncio.gather(\n        write_file(&quot;file1.txt&quot;, &quot;Hello&quot;),\n        write_file(&quot;file2.txt&quot;, &quot;World&quot;)\n    )\n\nasyncio.run(main())</code></pre>\n<p>协程的底层原理</p>\n<p>生成器（Generator）的演进</p>\n<ul>\n<li>Python 3.4 之前：通过 <code>yield</code> 实现协程（如 <code>@asyncio.coroutine</code> 装饰器）。</li>\n<li>Python 3.5+：引入 <code>async</code>/<code>await</code> 语法，简化协程定义。</li>\n</ul>\n<p>协程状态机</p>\n<p>协程的生命周期包含以下状态：</p>\n<ol>\n<li>未启动（Pending）：协程被创建但未执行。</li>\n<li>运行中（Running）：正在执行代码。</li>\n<li>挂起（Suspended）：遇到 <code>await</code> 等待外部操作。</li>\n<li>完成（Done）：协程执行完毕或抛出异常。</li>\n</ol>\n<p>协程常见问题：</p>\n<p>问题 1：阻塞代码破坏并发</p>\n<pre><code class=\"language-python\">async def bad_task():\n    time.sleep(5)  # 同步阻塞代码，会冻结事件循环</code></pre>\n<p>修复方法：使用异步替代库（如 <code>asyncio.sleep</code> 替代 <code>time.sleep</code>）</p>\n<p>问题 2：未正确运行事件循环</p>\n<pre><code class=\"language-python\">async def task():\n    print(&quot;Running&quot;)\n\ntask()  # 直接调用协程函数不会执行</code></pre>\n<p>正确方法 ：必须通过 <code>asyncio.run()</code> 或事件循环启动。</p>\n<p>问题 3：未处理异常</p>\n<ul>\n<li>解决方案 ：使用 <code>try...except</code> 捕获协程内的异常。</li>\n</ul>\n<pre><code class=\"language-python\">async def safe_task():\n    try:\n        await risky_operation()\n    except Exception as e:\n        print(f&quot;Error: {e}&quot;)</code></pre>\n<p>性能优化技巧</p>\n<p>批量任务处理：使用 <code>asyncio.gather()</code> 或 <code>asyncio.as_completed()</code> 并发执行任务。</p>\n<p>限制并发量：通过信号量（<code>asyncio.Semaphore</code>）防止资源耗尽。</p>\n<pre><code class=\"language-python\">sem = asyncio.Semaphore(10)\nasync def limited_task(url):\n    async with sem:\n        await fetch_url(url)</code></pre>\n<p>结合多进程：用 <code>ProcessPoolExecutor</code> 处理 CPU 密集型任务。</p>\n<pre><code class=\"language-python\">from concurrent.futures import ProcessPoolExecutor\nimport asyncio\n\nasync def hybrid_task():\n    loop = asyncio.get_event_loop()\n    with ProcessPoolExecutor() as pool:\n        result = await loop.run_in_executor(pool, cpu_intensive_func, args)</code></pre>"
+    },
+    {
+      "id": "python2-python3",
+      "title": "Python 2 与 Python 3 的历史差异",
+      "summary": "迁移重点是文本与字节区分、除法规则、print 语法和迭代 API；维护现有 Python 3 代码时以目标小版本为准。",
+      "bodyHtml": "<table class=\"reference-table\">\n<thead>\n<tr>\n<th>语义</th>\n<th>Python 2</th>\n<th>Python 3</th>\n</tr>\n</thead>\n<tbody><tr>\n<td>打印</td>\n<td>print 语句</td>\n<td>print() 函数</td>\n</tr>\n<tr>\n<td>除法</td>\n<td>整数 3 / 2 的经典行为是 1</td>\n<td>3 / 2 得 1.5，3 // 2 得 1</td>\n</tr>\n<tr>\n<td>捕获异常</td>\n<td>旧语法可写 except Exception, exc</td>\n<td>except Exception as exc</td>\n</tr>\n<tr>\n<td>生成整数序列</td>\n<td>xrange 提供惰性的序列接口</td>\n<td>range 提供惰性的序列接口</td>\n</tr>\n<tr>\n<td>字符串</td>\n<td>str 是字节序列，unicode 表示文本</td>\n<td>str 表示 Unicode 文本，bytes 表示字节序列</td>\n</tr>\n<tr>\n<td>迭代</td>\n<td>itertools.imap、itertools.ifilter</td>\n<td>map、filter 返回迭代器</td>\n</tr>\n<tr>\n<td>控制台输入</td>\n<td>raw_input() 读取文本</td>\n<td>input() 读取文本</td>\n</tr>\n<tr>\n<td>声明元类</td>\n<td>类体里使用 <strong>metaclass</strong></td>\n<td>在类定义头使用 metaclass=</td>\n</tr>\n<tr>\n<td>字典顺序</td>\n<td>不保证插入顺序</td>\n<td>CPython 3.6 为实现行为，Python 3.7 起为语言保证</td>\n</tr>\n</tbody></table>\n<p>Python 3 的 str 是 Unicode 字符串，内部存储宽度取决于解释器实现和内容。网络或文件边界要明确以何种编码在 str 与 bytes 之间转换。Python 2 的语法用于理解旧代码。</p>"
+    },
+    {
+      "id": "for-loop",
+      "title": "Python 的 for 循环",
+      "summary": "for 先通过迭代协议得到迭代器，再逐次取值，遇到 StopIteration 结束；底层不依赖容器下标访问。",
+      "bodyHtml": "<p>Python 中的 <code>for</code> 循环是一种用于遍历可迭代对象（如列表、元组、字典、集合、字符串等）的循环结构。</p>\n<p>在循环开始之前，Python 会将可迭代对象转换为一个迭代器。迭代器是一个具有 <code>__iter__()</code> 和 <code>__next__()</code> 方法的对象，用于依次访问可迭代对象中的元素。</p>\n<p>循环开始时，Python 会调用迭代器的 <code>__next__()</code> 方法来获取下一个元素，并将其赋值给循环变量。</p>\n<p>如果迭代器中还有元素，则继续执行循环体中的代码块；如果迭代器中没有元素，则抛出 <code>StopIteration</code> 异常，循环结束。</p>\n<p>在每次迭代中，循环体中的代码块会被执行。可以使用循环变量来访问当前迭代的元素。</p>\n<p>当迭代器中没有更多元素时，循环结束。</p>"
+    },
+    {
+      "id": "metaclass",
+      "title": "元类",
+      "summary": "类创建实例，元类创建类；常见默认元类是 type。需要统一约束类定义时可考虑元类或更简单的类钩子。",
+      "bodyHtml": "<p>在 Python 中，元类（Metaclass）是一种用于创建类的类。换句话说，元类是类的模板，就像类是对象的模板一样。通过元类，可以控制类的创建过程，从而实现一些高级功能，如自定义类的行为、实现单例模式等。</p>\n<p>元类用于创建类对象。当我们定义一个类时，Python 会使用默认的元类 <code>type</code> 来创建这个类对象。元类是继承自 <code>type</code> 的类。</p>\n<p>当我们定义一个类时，Python 会使用指定的元类（默认是 <code>type</code>）来创建这个类对象。元类的 <code>__new__</code> 方法会在创建类时执行，用于定制类的创建过程。</p>\n<pre><code class=\"language-python\">class MyMeta(type):\n    def __new__(cls, name, bases, attrs):\n        # 在创建类时执行的代码\n        return super().__new__(cls, name, bases, attrs)\nclass MyClass(metaclass=MyMeta):\n    pass</code></pre>\n<p>元类的 <code>__new__</code> 方法用于创建类对象。它接收以下参数：</p>\n<ul>\n<li><code>cls</code>：元类本身。</li>\n<li><code>name</code>：类的名称。</li>\n<li><code>bases</code>：类的基类元组。</li>\n<li><code>attrs</code>：类的属性字典。</li>\n</ul>\n<p>单例模式是一种设计模式，用于确保一个类只有一个实例。通过元类，可以轻松实现单例模式。</p>\n<pre><code class=\"language-python\">class SingletonMeta(type):\n    _instances = {}\n\n    def __call__(cls, *args, **kwargs):\n        if cls not in cls._instances:\n            cls._instances[cls] = super().__call__(*args, **kwargs)\n        return cls._instances[cls]\n\nclass Singleton(metaclass=SingletonMeta):\n    pass\n\nobj1 = Singleton()\nobj2 = Singleton()\n\nprint(obj1 is obj2)  # 输出：True</code></pre>\n<p>元类和装饰器的区别：</p>\n<p>元类</p>\n<ul>\n<li>元类是在类创建时起作用，用于控制类的创建过程。</li>\n<li>元类是类的模板，用于创建类对象。</li>\n</ul>\n<p>类装饰器</p>\n<ul>\n<li>类装饰器是在类定义后起作用，用于修改类的行为。</li>\n<li>类装饰器是函数或对象，用于包装类对象。</li>\n</ul>"
+    },
+    {
+      "id": "closures",
+      "title": "闭包与延迟绑定",
+      "summary": "闭包引用外层作用域的变量绑定；循环中延迟读取可能得到同一个最终值，默认参数或工厂函数能绑定当前值。",
+      "bodyHtml": "<p>闭包是指有权访问另一个函数作用域中的变量的函数。简单来说，当一个嵌套函数引用了其外部函数的局部变量时，就形成了一个闭包。即使外部函数已经执行完毕，其局部变量的生命周期也会因为闭包的存在而得以延长。</p>\n<p>要形成一个闭包，需要满足以下几个条件：</p>\n<ol>\n<li>存在嵌套函数：即在一个函数内部定义另一个函数。</li>\n<li>内部函数引用外部函数的局部变量：内部函数需要访问外部函数作用域中的变量。</li>\n<li>外部函数返回内部函数：外部函数将内部函数作为返回值返回。</li>\n</ol>\n<pre><code class=\"language-python\">def outer_function(x):\n    def inner_function(y):\n        return x + y\n    return inner_function\n\n# 创建闭包实例\nclosure = outer_function(10)\n\n# 调用闭包\nresult = closure(5)\nprint(result)  # 输出 15</code></pre>\n<p>闭包的作用</p>\n<ul>\n<li>读取函数内部的变量：闭包可以让外部代码访问函数内部的局部变量，即使该函数已经执行完毕。</li>\n<li>让变量的值始终保持在内存中：由于闭包引用了外部函数的局部变量，这些变量不会随着外部函数的执行结束而被销毁，而是一直存在于内存中，从而可以实现数据的持久化。</li>\n</ul>\n<p>注意事项</p>\n<ul>\n<li>内存占用：由于闭包会使变量一直存在于内存中，可能会导致内存占用过高。如果闭包使用不当，可能会造成内存泄漏。</li>\n<li>变量绑定问题：在使用闭包时，需要注意变量的绑定时机。如果闭包内部引用的是循环变量，可能会出现所有闭包实例都使用循环的最后一个值的情况。可以通过将循环变量作为参数传递给内部函数来解决这个问题。</li>\n</ul>"
+    },
+    {
+      "id": "special-methods",
+      "title": "Python 特殊方法",
+      "summary": "解释 Python 语法如何调用协议，例如 len 调用 __len__、with 使用上下文管理方法、运算符由双方的相应方法协作。",
+      "bodyHtml": "<p>特殊方法（Special Method），是一些以双下划线开头和结尾的方法，例如 <code>__init__</code>、<code>__str__</code> 等。这些方法在特定的情况下会被 Python 解释器自动调用，用于实现一些特殊的功能。</p>\n<p><strong><code>__init__</code></strong> ：初始化方法，在创建对象时自动调用，用于初始化对象的属性。</p>\n<p><strong><code>__del__</code></strong> ：析构方法，在对象被销毁时自动调用，通常用于释放对象占用的资源。</p>\n<p><strong><code>__str__</code></strong> ：用于返回对象的字符串表示，通常用于用户友好的输出。当使用 <code>print</code> 函数或 <code>str()</code> 函数时会调用该方法。</p>\n<p><strong><code>__repr__</code></strong> ：用于返回对象的 “官方” 字符串表示，通常用于调试和开发环境。当使用 <code>repr()</code> 函数时会调用该方法。</p>\n<p><strong><code>__eq__</code></strong> ：用于定义对象的相等比较逻辑，当使用 <code>==</code> 运算符时会调用该方法。类似的还有 <code>__ne__</code>（不等于）、<code>__lt__</code>（小于）、<code>__le__</code>（小于等于）、<code>__gt__</code>（大于）、<code>__ge__</code>（大于等于）等方法。</p>\n<p><strong><code>__add__</code></strong> ：用于定义对象的加法运算逻辑，当使用 <code>+</code> 运算符时会调用该方法。</p>\n<p><strong><code>__len__</code></strong> ：用于返回对象的长度，当使用 <code>len()</code> 函数时会调用该方法。</p>\n<p><strong><code>__getitem__</code></strong> ：用于实现对象的索引访问，当使用 <code>[]</code> 运算符进行索引操作时会调用该方法。类似的还有 <code>__setitem__</code>（设置索引值）、<code>__delitem__</code>（删除索引值）等方法。</p>"
+    },
+    {
+      "id": "inheritance-encapsulation",
+      "title": "Python 继承和封装",
+      "summary": "继承复用行为并遵循方法解析顺序；封装依靠公开接口、属性与命名约定，双下划线改写用于减少子类冲突。",
+      "bodyHtml": "<p>继承是一种机制，允许一个类（称为子类）从另一个类（称为父类）继承属性和方法。子类可以重用父类的代码，并且可以扩展或覆盖父类的行为。</p>\n<pre><code class=\"language-python\"># 父类\nclass Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def speak(self):\n        pass\n\n# 子类\nclass Dog(Animal):\n    def speak(self):\n        return f&quot;{self.name} says Woof!&quot;\n\n# 子类\nclass Cat(Animal):\n    def speak(self):\n        return f&quot;{self.name} says Meow!&quot;\n\n# 测试\ndog = Dog(&quot;Buddy&quot;)\ncat = Cat(&quot;Whiskers&quot;)\n\nprint(dog.speak())  # 输出：Buddy says Woof!\nprint(cat.speak())  # 输出：Whiskers says Meow!</code></pre>\n<p>在 Python 中，<code>super()</code> 是一个内置函数，通常用于子类中，以便在子类方法中调用父类的同名方法。</p>\n<p>如</p>\n<pre><code class=\"language-python\">class Parent:\n    def __init__(self):\n        print(&quot;Parent class constructor&quot;)\n        self.parent_attribute = &quot;I am from Parent&quot;\n\nclass Child(Parent):\n    def __init__(self):\n        super().__init__()  # 调用父类的构造函数\n        print(&quot;Child class constructor&quot;)\n        self.child_attribute = &quot;I am from Child&quot;\n\n# 测试\nobj = Child()\n# 输出\n# Parent class constructor\n# Child class constructor</code></pre>\n<p>封装是将数据（属性）和操作数据的方法（函数）封装在一个类中，形成一个对象。封装的目的是隐藏对象的内部实现细节，只暴露必要的接口，从而保护数据的完整性和安全性。</p>\n<p>数据隐藏，python类通过将属性设置为私有（使用双下划线 <code>__</code> 开头），可以防止外部直接访问和修改，从而保护数据的完整性。</p>\n<p>接口暴露，通过提供公共方法（使用单下划线 <code>_</code> 或不使用下划线开头），可以控制对数据的访问和操作，确保数据的正确性和一致性。</p>\n<pre><code class=\"language-python\">class BankAccount:\n    def __init__(self, account_number, balance):\n        self._account_number = account_number  # 受保护的属性\n        self.__balance = balance  # 私有属性\n\n    # 公共方法：获取余额\n    def get_balance(self):\n        return self.__balance\n\n    # 公共方法：存款\n    def deposit(self, amount):\n        if amount &gt; 0:\n            self.__balance += amount\n            return True\n        return False\n\n    # 公共方法：取款\n    def withdraw(self, amount):\n        if 0 &lt; amount &lt;= self.__balance:\n            self.__balance -= amount\n            return True\n        return False\n\n# 测试\naccount = BankAccount(&quot;123456789&quot;, 1000)\n\nprint(account.get_balance())  # 输出：1000\naccount.deposit(500)\nprint(account.get_balance())  # 输出：1500\naccount.withdraw(200)\nprint(account.get_balance())  # 输出：1300\n\n# 尝试直接访问私有属性\n# print(account.__balance)  # 会报错：AttributeError</code></pre>"
+    },
+    {
+      "id": "gil",
+      "title": "CPython 的 GIL",
+      "summary": "默认带 GIL 的 CPython 同一时刻通常只有一条线程执行 Python 字节码；阻塞 I/O 和部分本地扩展可释放 GIL，自由线程构建需要另行讨论。",
+      "bodyHtml": "<p>GIL（Global Interpreter Lock，全局解释器锁）。在启用 GIL 的 CPython 解释器中，同一时刻通常只有一个线程能执行 Python 字节码。也就是说，即便在多核处理器上运行同一个带 GIL 的解释器，也只有一个线程能够获得 GIL 并执行字节码，其他线程需要等待 GIL 被释放才能执行。</p>\n<p>产生的原因：</p>\n<p>内存管理安全：Python 的内存管理不是线程安全的。Python 对象的引用计数是一种内存管理机制，当一个对象的引用计数变为 0 时，该对象会被回收。如果多个线程同时修改对象的引用计数，可能会导致引用计数错误，从而引发内存泄漏或程序崩溃。GIL 确保了同一时刻只有一个线程可以修改对象的引用计数，避免了这些问题。</p>\n<p>对多线程的影响</p>\n<ul>\n<li>CPU 密集型任务：对于 CPU 密集型任务（如大量的数值计算），由于 GIL 的存在，多线程并不能充分利用多核处理器的优势，甚至可能因为线程切换的开销而导致性能下降。例如，多个线程同时进行复杂的数学运算，由于同一时刻只有一个线程能执行，多线程的效率可能不如单线程。</li>\n<li>I/O 密集型任务：对于 I/O 密集型任务（如文件读写、网络请求），GIL 的影响相对较小。因为在进行 I/O 操作时，线程会释放 GIL，允许其他线程执行。所以在 I/O 密集型场景下，多线程可以提高程序的并发性能。</li>\n</ul>\n<p>相关知识点 · <a href=\"./09.html#threads-processes\">Python 线程与进程</a> · <a href=\"./09.html#concurrent-locks\">共享数据什么时候需要锁？</a></p>\n<p>版本例外：CPython 从 3.13 起提供可选的自由线程构建，GIL 可关闭，多个线程可以并行执行 Python 代码。某些扩展在导入时会重新启用 GIL；使用锁、队列等同步机制来保证共享数据语义。</p>"
+    },
+    {
+      "id": "threads-processes",
+      "title": "Python 线程与进程",
+      "summary": "线程共享地址空间，适合 I/O 并发；进程通常有独立地址空间，可并行运行 CPU 任务，但要考虑启动和序列化成本。",
+      "bodyHtml": "<p>多线程Multithreading是在同一进程内创建多个线程，每个线程执行不同的任务。由于线程共享同一进程的内存空间，它们之间的数据共享和通信相对容易。</p>\n<p>适用场景：I/O 密集型任务，如文件读写，网络请求等。全局解释器锁GIL限制了一个进程内同一时刻只有一个线程在执行Python字节码，这使得多线程在CPU密集型任务中无法充分利用多核CPU的优势。但也是由于多线程在等待 I/O 操作时可以释放 GIL，因此IO密集型任务适合使用多线程。</p>\n<pre><code class=\"language-python\">import threading\n\ndef task():\n    print(&quot;线程任务&quot;)\n\nthread = threading.Thread(target=task)\nthread.start()\nthread.join()\n</code></pre>\n<p>多进程Multiprocessing是创建多个独立的进程，每个进程拥有独立的内存空间和资源。进程间的数据共享需要通过进程间通信（IPC）机制，如队列、管道等。</p>\n<p>适用场景：CPU密集型任务，如复杂的数学计算，图像处理等。需要隔离的任务，进程间相互独立，互不干扰。可以充分利用多核CPU，每个进程可以在不同的 CPU 核心上运行，实现真正的并行。而且进程间隔离，一个进程崩溃不会影响其他进程，提高系统稳定性。但是多进程资源消耗大，进程创建和销毁的开销较大。进程间通信复杂，需要使用专门的机制，如队列、管道等，来实现进程间的数据共享。</p>\n<p>对于I/O 密集型任务，由于多线程在等待 I/O 操作时可以释放 GIL，适合使用多线程。</p>\n<p>对于CPU 密集型任务，由于 GIL 的存在，多线程无法充分利用多核 CPU，适合使用多进程。</p>\n<pre><code class=\"language-python\">from multiprocessing import Process\n\ndef task():\n    print(&quot;进程任务&quot;)\n\nprocess = Process(target=task)\nprocess.start()\nprocess.join()\n</code></pre>\n<p>多进程</p>\n<p> <code>map</code></p>\n<pre><code class=\"language-python\">from multiprocessing import Pool\n\ndef square(x):\n    return x * x\n\nwith Pool(4) as p:\n    results = p.map(square, [1, 2, 3, 4, 5])  # 阻塞，返回[1, 4, 9, 16, 25]</code></pre>\n<ul>\n<li>阻塞式执行：<code>map</code>会等待所有子进程完成任务后， 一次性返回所有结果 （列表形式）。</li>\n<li>内存占用高：结果列表会完整存储在内存中，适合数据量较小的场景。</li>\n<li>默认分块策略：自动将输入数据分块（<code>chunksize</code>），每个子进程处理一个块。</li>\n<li>保持顺序：结果的顺序与输入顺序严格一致。</li>\n</ul>\n<p><code>imap</code>方法</p>\n<pre><code class=\"language-python\">from multiprocessing import Pool\n\ndef square(x):\n    return x * x\n\nwith Pool(4) as p:\n    results_iter = p.imap(square, [1, 2, 3, 4, 5])  # 返回迭代器\n    for result in results_iter:\n        print(result)  # 逐个输出1, 4, 9, 16, 25</code></pre>\n<ul>\n<li>惰性生成（迭代器）：返回一个迭代器， 按任务完成顺序逐个产出结果 （默认按输入顺序，但可设置 <code>unordered</code>模式）。</li>\n<li>内存效率高：结果按需生成，适合处理大数据（避免一次性加载所有数据到内存）。</li>\n<li>可控性更强：允许通过 <code>chunksize</code>参数优化任务分配粒度。</li>\n<li>实时性：可以边处理边消费结果（如实时显示进度）。</li>\n</ul>\n<table class=\"reference-table\">\n<thead>\n<tr>\n<th><strong>维度</strong></th>\n<th><strong><code>map</code></strong></th>\n<th><strong><code>imap</code></strong></th>\n</tr>\n</thead>\n<tbody><tr>\n<td><strong>返回类型</strong></td>\n<td>列表（一次性返回所有结果）</td>\n<td>迭代器（逐个生成结果）</td>\n</tr>\n<tr>\n<td><strong>内存占用</strong></td>\n<td>高（所有结果存储在内存）</td>\n<td>低（结果按需生成）</td>\n</tr>\n<tr>\n<td><strong>执行模式</strong></td>\n<td>阻塞式（等待所有任务完成）</td>\n<td>非阻塞式（边处理边返回）</td>\n</tr>\n<tr>\n<td><strong>顺序保证</strong></td>\n<td>严格按输入顺序返回</td>\n<td>默认按输入顺序，<code>imap_unordered</code>不保证</td>\n</tr>\n<tr>\n<td><strong>适用场景</strong></td>\n<td>数据量小、需一次性获取全部结果</td>\n<td>数据量大、需实时处理或内存敏感场景</td>\n</tr>\n<tr>\n<td><strong>性能调优</strong></td>\n<td>自动分块，较少手动干预</td>\n<td>可通过 <code>chunksize</code>优化任务分配</td>\n</tr>\n</tbody></table>\n<p>参数 <code>chunksize</code> 的作用</p>\n<ul>\n<li><code>map</code>：自动计算分块大小（若未指定），通常为 <code>len(iterable) / (4 * pool_size)</code>。</li>\n<li><code>imap</code>：需手动指定 <code>chunksize</code>以平衡任务分配粒度：</li>\n<li>较小的 <code>chunksize</code>（如1）会增加通信开销，但负载更均衡。</li>\n<li>较大的 <code>chunksize</code>减少通信开销，但可能导致某些进程空闲。</li>\n</ul>\n<pre><code class=\"language-python\"># 使用imap并指定chunksize\nwith Pool(4) as p:\n    results = p.imap(square, range(1000), chunksize=10)  # 每10个数据为一个块</code></pre>\n<p><strong><code>map</code></strong> ：简单易用，适合数据量小、需一次性获取结果的场景。</p>\n<p><strong><code>imap</code></strong> ：灵活高效，适合大数据处理、实时反馈或内存敏感的任务。</p>\n<p>涉及计算扩展时，应先检查它是否会释放 GIL；NumPy 或深度学习框架中的原生算子可能已经并行。线程和进程的首选仍取决于实测的任务开销、内存共享需求和解释器构建。</p>\n<h5>多进程间共享数据的常用方式</h5>\n<ul>\n<li><strong><code>multiprocessing.Value</code> / <code>Array</code></strong>：基于底层共享内存映射（mmap / POSIX shm）共享基础 C 类型标量与定长数组，默认带进程锁保护，适合简单数值共享。</li>\n<li><strong><code>multiprocessing.shared_memory</code>（Python 3.8+）</strong>：直接分配命名共享内存块，可零拷贝映射到 <code>numpy.ndarray</code>，适合多进程数据加载器共享大张量或图像缓存。</li>\n<li><strong><code>multiprocessing.Manager</code></strong>：启动独立服务进程托管 <code>dict</code> / <code>list</code> 等任意 Python 对象，跨进程通过代理序列化通信，编程灵活但性能远低于共享内存。</li>\n<li><strong><code>Queue</code> / <code>Pipe</code></strong>：面向消息传递的生产者-消费者通信，通常比直接共享可变状态更安全易调试。</li>\n</ul>"
+    },
+    {
+      "id": "concurrent-locks",
+      "title": "共享数据什么时候需要锁？",
+      "summary": "存在并发写入且操作包含多个步骤时，应锁住完整临界区或换用消息传递；不同进程仅在显式共享状态时需要协调。",
+      "bodyHtml": "<table class=\"reference-table\">\n<thead>\n<tr>\n<th><strong>场景</strong></th>\n<th><strong>多线程</strong></th>\n<th><strong>多进程</strong></th>\n</tr>\n</thead>\n<tbody><tr>\n<td><strong>默认变量共享性</strong></td>\n<td>共享全局变量</td>\n<td>不共享全局变量（需显式共享内存）</td>\n</tr>\n<tr>\n<td><strong>竞争条件风险</strong></td>\n<td>高（需加锁）</td>\n<td>高（共享内存时需加锁）</td>\n</tr>\n<tr>\n<td><strong>原子操作支持</strong></td>\n<td>部分操作（如 <code>queue.Queue</code>）</td>\n<td>部分操作（如 <code>multiprocessing.Queue</code>）</td>\n</tr>\n<tr>\n<td><strong>典型锁类型</strong></td>\n<td><code>threading.Lock</code></td>\n<td><code>multiprocessing.Lock</code></td>\n</tr>\n</tbody></table>\n<p>一般原则：</p>\n<ul>\n<li>读操作：多线程/多进程同时读取共享变量无需加锁。</li>\n<li>写操作：多线程/多进程修改共享变量必须加锁。</li>\n<li>替代方案：优先使用线程/进程安全的数据结构（如队列、管道）替代直接操作共享变量。</li>\n<li>多线程 ：共享全局变量需加锁，避免竞争条件。</li>\n<li>多进程 ：默认不共享变量，若显式使用共享内存则需加锁。</li>\n</ul>\n<p>多线程加锁：当多个线程需要修改同一全局变量时，必须加锁 。</p>\n<pre><code class=\"language-python\">import threading\n\ncounter = 0\nlock = threading.Lock()\n\ndef safe_increment():\n    global counter\n    with lock:\n        counter += 1\n\nthreads = [threading.Thread(target=safe_increment) for _ in range(1000)]\nfor t in threads: t.start()\nfor t in threads: t.join()\nprint(counter)  # 输出1000</code></pre>\n<ul>\n<li><p>原因：即使启用 GIL，不同线程也会在多步操作之间交错，竞争修改共享数据仍可引发竞态。例如：</p>\n<pre><code class=\"language-python\">import threading\n\ncounter = 0  # 全局变量\n\ndef increment():\n    global counter\n    for _ in range(1000):\n        counter += 1  # 非原子操作，多线程同时修改会出错\n\nthreads = [threading.Thread(target=increment) for _ in range(10)]\nfor t in threads: t.start()\nfor t in threads: t.join()\nprint(counter)  # 可能小于10000</code></pre>\n</li>\n</ul>\n<p>解决方案：使用 <code>threading.Lock</code> 同步访问：</p>\n<pre><code class=\"language-python\">lock = threading.Lock()\ndef increment():\n    global counter\n    for _ in range(1000):\n        with lock:  # 加锁确保原子性\n            counter += 1</code></pre>\n<p>无需加锁的情况 ：</p>\n<ul>\n<li>多个线程只读取全局变量（无修改）。</li>\n<li>使用原子操作（如 <code>queue.Queue</code> 的 <code>put</code>/<code>get</code>）。</li>\n</ul>\n<p>多进程（Multiprocessing）</p>\n<p>多进程显式共享内存加锁</p>\n<pre><code class=\"language-python\">from multiprocessing import Process, Value, Lock\n\ndef safe_increment(counter, lock):\n    with lock:\n        counter.value += 1\n\nif __name__ == '__main__':\n    counter = Value('i', 0)\n    lock = Lock()\n    processes = [Process(target=safe_increment, args=(counter, lock)) for _ in range(1000)]\n    for p in processes: p.start()\n    for p in processes: p.join()\n    print(counter.value)  # 输出1000</code></pre>\n<ul>\n<li>是否需要加锁：当多个进程通过共享内存（如 <code>Value</code>、<code>Array</code>）访问同一变量时，必须加锁 。</li>\n<li>原因：每个进程有独立内存空间，默认不共享全局变量。若需共享，需显式使用共享内存，此时并发修改同样存在竞争条件。例如：<pre><code class=\"language-python\">from multiprocessing import Process, Value\n\ncounter = Value('i', 0)  # 共享内存变量\n\ndef increment(counter):\n    for _ in range(1000):\n        counter.value += 1  # 非原子操作，需加锁\n\nprocesses = [Process(target=increment, args=(counter,)) for _ in range(10)]\nfor p in processes: p.start()\nfor p in processes: p.join()\nprint(counter.value)  # 可能小于10000</code></pre>\n</li>\n</ul>\n<p>解决方案：使用 <code>multiprocessing.Lock</code></p>\n<pre><code class=\"language-python\">from multiprocessing import Lock\n\nlock = Lock()\ndef increment(counter):\n    for _ in range(1000):\n        with lock:\n            counter.value += 1</code></pre>\n<p>无需加锁的情况：</p>\n<ul>\n<li>各进程操作  独立的全局变量副本 （默认行为）。</li>\n<li>使用进程安全的数据结构（如 <code>multiprocessing.Queue</code>）。</li>\n</ul>"
+    },
+    {
+      "id": "identity-equality",
+      "title": "is 与 ==",
+      "summary": "is 比较对象身份，== 比较类型定义的相等性；判定 None 通常用 is None。",
+      "bodyHtml": "<p><code>==</code>用于比较两个对象的值是否相等，称之为等于运算符，从底层机制上来看，<code>==</code>会调用对象的 <code>__eq__()</code>方法，如果对象的类没有定义 <code>__eq__</code>，则默认比较对象的标识（即内存地址，此时行为类似 <code>is</code>）</p>\n<p><code>is</code>是身份运算符，用于比较两个对象的内存地址是否相同，即判断是否为同一个对象，从底层机制上来看，直接比较对象的内存地址，判断两个变量是否指向同一个对象，比如None等（单例对象：单例模式是一种设计模式，用于确保一个类只有一个实例，并提供一个全局访问点来访问这个实例）。</p>"
+    },
+    {
+      "id": "decorators",
+      "title": "函数装饰器",
+      "summary": "装饰器在定义时接收函数并替换绑定，包装函数可统一添加前置或后置行为，用 functools.wraps 保留元数据。",
+      "bodyHtml": "<p>函数修饰器（Decorator）是一种用于修改或增强函数行为的高级工具。它们允许在不修改原函数代码的情况下，为函数添加额外的功能。函数修饰器是一个函数，它接受另一个函数作为参数，并返回一个新的函数对象。修饰器通过 <code>@</code> 符号与被修饰的函数相关联。</p>\n<pre><code class=\"language-python\">def my_decorator(func):\n    def wrapper():\n        print(&quot;Something is happening before the function is called.&quot;)\n        func()\n        print(&quot;Something is happening after the function is called.&quot;)\n    return wrapper\n\n@my_decorator\ndef say_hello():\n    print(&quot;Hello!&quot;)\n\nsay_hello()\n\n\n# 依次输出：\n# Something is happening before the function is called.\n# Hello!\n# Something is happening after the function is called.</code></pre>\n<p>修饰器的原理是将被修饰的函数(<code>say_hello</code>)作为参数传递给修饰器函数(<code>my_decorator</code>)，并返回一个新的函数。新的函数可以在原函数执行前后添加额外的逻辑。</p>\n<p>以下是一些常见的 Python 函数修饰器：</p>\n<ul>\n<li><strong><code>@staticmethod</code></strong> ：将方法标记为静态方法，不需要实例化类即可调用。</li>\n<li><strong><code>@classmethod</code></strong> ：将方法标记为类方法，第一个参数是类本身（通常是 <code>cls</code>）。</li>\n<li><strong><code>@property</code></strong> ：将方法标记为属性，可以通过访问属性的方式来调用方法。</li>\n<li><strong><code>@cache</code></strong> ：用于缓存函数的结果，避免重复计算。</li>\n<li><strong><code>@torch.no_grad()</code></strong> ：用于临时关闭梯度计算，禁止单个函数或方法中所有张量操作的梯度计算。 在不需要计算梯度的操作中，可以节省计算资源并提高运行效率。</li>\n</ul>\n<p>修饰器的主要作用是：</p>\n<ul>\n<li>在函数执行前或执行后添加额外的逻辑。</li>\n<li>对函数的输入或输出进行修改。</li>\n</ul>\n<p>应用场景</p>\n<ul>\n<li>缓存函数结果</li>\n<li>输入验证</li>\n<li>日志记录</li>\n<li>性能分析</li>\n<li>事务管理</li>\n</ul>"
+    },
+    {
+      "id": "list-tuple",
+      "title": "列表与元组",
+      "summary": "列表可变，元组的元素绑定不可变；元组内部仍可包含可变对象，只有元素都可哈希时元组才能用于哈希键。",
+      "bodyHtml": "<p>列表可变，可以在创建列表后修改、添加或删除元素，<code>[]</code></p>\n<p>元组不可变，一旦创建，就不能修改其元素，<code>（）</code></p>\n<p>列表由于其可变性，列表在处理数据时可能占用更多的内存，并且在操作时（如添加或删除元素）可能需要更多的处理时间。</p>\n<p>元组由于其不可变性，元组在存储和访问上通常更高效，占用的内存更少。</p>\n<p>列表提供许多内置方法，如 <code>append()</code>、<code>extend()</code>、<code>insert()</code>、<code>remove()</code>、<code>pop()</code> 等，用于修改列表的元素。</p>\n<p>元组相对较少的方法，如 <code>count()</code> 和 <code>index()</code> 等，这些方法用于查询元组中的元素。</p>\n<p>列表适用于需要频繁修改数据的场景，如动态数据存储和处理。</p>\n<p>元组适用于不需要修改数据的场景，如存储常量数据或作为字典的键（因为字典的键必须是不可变的）。</p>"
+    },
+    {
+      "id": "list-dict",
+      "title": "列表与字典的查找效率",
+      "summary": "列表按下标直接访问，按值搜索可能遍历；字典用哈希和相等比较查找键，平均近似常数时间。",
+      "bodyHtml": "<p>在存储方式上，列表是有序的元素集合，可以包含任意类型的元素，如整数、浮点数、字符串、其他列表等。列表中的元素是按照线性顺序存储的，可以通过索引访问。字典是无序的键值对集合，每个键值对由一个键（key）和一个值（value）组成。键必须是不可变类型（如整数、字符串、元组等），且键是唯一的；值可以是任意类型。字典中的键值对是按照哈希表的方式存储的，可以通过键来访问对应的值。</p>\n<p>在访问方式上，列表通过索引访问元素，索引从 0 开始。例如，<code>list[0]</code> 表示访问列表中的第一个元素。列表还支持切片操作，可以获取子列表。字典通过键访问值，例如，<code>dict[key]</code> 表示访问字典中键为 <code>key</code> 的值。如果键不存在，会引发 <code>KeyError</code> 异常。字典还支持使用 <code>get()</code> 方法访问值，如果键不存在，可以返回一个默认值。</p>\n<p>数据操作，列表，可以使用 <code>append()</code> 方法在列表末尾添加元素，使用 <code>insert()</code> 方法在指定位置插入元素，使用 <code>remove()</code> 方法删除元素，使用 <code>pop()</code> 方法删除并返回指定位置的元素等，还可以使用 <code>extend()</code>延长列表。字典，可以使用 <code>update()</code> 方法添加或修改键值对，使用 <code>del</code> 语句删除键值对，使用 <code>pop()</code> 方法删除并返回指定键的值等。字典还支持使用 <code>keys()</code>、<code>values()</code> 和 <code>items()</code> 方法分别获取所有的键、值和键值对。</p>\n<p>内存占用和性能上，列表的内存占用相对较小，因为它是连续存储的。在访问元素时，列表的访问速度较快，因为可以通过索引直接定位到元素的位置。但是，在列表中间插入或删除元素时，可能需要移动大量的元素，性能较差。字典的内存占用相对较大，因为它是通过哈希表实现的，需要存储额外的哈希值和指针。在访问元素时，字典的访问速度较快，因为可以通过键直接定位到对应的值。但是，在字典中查找键时，如果哈希冲突较多，性能可能会下降。</p>\n<p>列表适用于存储有序的数据集合，如一组数字、字符串等。列表常用于需要按照顺序访问元素的场景，如遍历数据、排序数据等。</p>\n<p>字典适用于存储键值对数据，如数据库记录、配置信息等。字典常用于需要根据键快速查找值的场景，如查找某个学生的成绩、获取某个配置项的值等。</p>\n<h5>按值搜索和按键查找</h5>\n<p><code>list</code> 是一种有序的序列结构，通过索引进行查询的时间复杂度为 <code>O(1)</code>，但如果要根据值来查询元素的位置或者判断元素是否存在，需要遍历整个列表，复杂度位 <code>O(n)</code></p>\n<p><code>list</code> 是一个连续的内存块，元素按照插入的顺序依次存储。可以直接根据索引计算出元素在内存中的位置，但如果要根据值来查询元素的位置，Python 没有直接的方法找到该元素，只能从列表的第一个元素开始，逐个比较元素的值，直到找到目标元素或者遍历完整个列表</p>\n<p><code>dict</code> 是一种无序的键值对集合，通过键来查询对应的值，平均时间复杂度 <code>O(1)</code></p>\n<p>即使字典很大，查询操作通常也能快速完成。</p>\n<p><code>dict</code> 是基于哈希表（Hash Table）实现的。当向字典中插入一个键值对时，Python 会对键进行哈希计算，得到一个哈希值，然后根据这个哈希值将键值对存储在哈希表的相应位置。</p>"
+    },
+    {
+      "id": "dict-keys",
+      "title": "字典键的约束",
+      "summary": "字典键必须可哈希，并在存续期间符合哈希稳定和相等对象哈希一致的契约；不可变只是常用判断线索。",
+      "bodyHtml": "<p>字典是基于哈希表实现的。当你向字典中插入一个键值对时，Python 会对键进行哈希计算，得到一个哈希值，这个哈希值会被用来确定键值对在哈希表中的存储位置。当你查询一个键对应的值时，Python同样会对键进行哈希计算，得到相应的位置，然后在该位置查找目标键值对。</p>\n<p>查找依赖两个约束：键的哈希值在作为键期间保持稳定，且相等的对象必须具有相同的哈希。列表和字典不可作键，包含列表的元组也不行。普通自定义对象若只沿用身份比较与身份哈希，即使有可变属性也能作为键。若把可变字段投入哈希或相等判断，插入后再修改字段可能使该键无法通过正常查找找到。</p>\n<h5>CPython 字典的开放寻址与紧凑哈希表实现</h5>\n<ul>\n<li><strong>哈希冲突解决（开放寻址 + 伪随机探测）</strong>：CPython <code>dict</code> 不使用拉链法，而采用<strong>开放寻址法（Open Addressing）</strong>。插入或查找发生槽位冲突时，通过结合原始哈希高位的伪随机扰动序列（<code>perturb &gt;&gt;= 5; j = (5*j + 1 + perturb) &amp; mask</code>）探测下一个空闲槽，避免线性探测造成的连续聚集；装载因子超过 2/3 时自动扩容重建。</li>\n<li><strong>紧凑布局与插入有序（Python 3.7+ 成为语言规范）</strong>：CPython 3.6 起将哈希表拆分为稀疏整数索引数组 <code>indices</code> 和按插入顺序紧邻存放的键值条目数组 <code>entries</code>，既节省约 20% 内存、提升缓存命中率，又天然保持键的插入顺序。</li>\n</ul>"
+    },
+    {
+      "id": "memory-management",
+      "title": "Python 对象的内存管理",
+      "summary": "CPython 结合引用计数、循环垃圾回收和分配器；对象销毁后，内存可能仍留给 Python 进程重用。",
+      "bodyHtml": "<ul>\n<li><p>核心概念</p>\n<ul>\n<li>自动内存管理：Python使用自动内存管理机制，由Python解释器自动管理内存分配和回收，开发者无需手动分配和释放内存，从而减少了内存泄露和内存使用错误的风险。</li>\n<li>对象生命周期：在 Python中，对象的生命周期从对象创建开始，到对象不再使用时结束。Python 解释器会跟踪每个对象的引用计数，当对象的引用计数降为零时，对象将被销毁。</li>\n</ul>\n</li>\n<li><p>内存分配和回收</p>\n<ul>\n<li>内存分配器：Python 使用自己的内存分配器（如 <code>pymalloc</code>）来管理内存分配。对于小对象，<code>pymalloc</code> 会预先分配一大块内存，然后将其分割成较小的块来分配给对象。这样可以提高内存分配和回收的效率，减少内存碎片。</li>\n<li>引用计数：Python 主要通过引用计数来跟踪对象的生命周期。每个对象都有一个引用计数器，记录有多少个引用指向该对象。当引用计数器为零时，对象将被销毁。</li>\n<li>垃圾回收器：除了引用计数，Python 还有一个垃圾回收器来处理循环引用的问题。垃圾回收器使用标记-清除算法来识别和释放无法通过引用计数回收的内存。</li>\n</ul>\n</li>\n<li><p>内存池管理</p>\n<ul>\n<li>对象内存池：Python 对不同类型和大小的对象使用不同的内存池进行管理。例如，<code>pymalloc</code> 将内存分成多个池（arena、pool、block），每个池管理特定大小的内存块。这使得 Python 能够快速分配和回收小对象，减少内存碎片。</li>\n</ul>\n</li>\n<li><p>对象管理</p>\n<ul>\n<li>不可变对象和可变对象 ：Python 中的对象可以分为不可变对象和可变对象。不可变对象（如整数、字符串、元组）一旦创建就不能修改，它们的值只能通过重新创建对象来改变。可变对象（如列表、字典）可以在创建后修改，这会影响它们的内存管理方式。</li>\n<li>对象大小：Python 中的对象大小由其类型和包含的数据决定。例如，整数对象的大小相对较小，而字典对象的大小可能会随着键 - 值对的增加而动态增长。</li>\n</ul>\n</li>\n<li><p>内存泄漏的原因：内存泄漏通常是由于循环引用或对象被意外持有而导致的。例如，一个对象被多个引用持有，但程序不再需要这些对象时，它们仍然无法被垃圾回收。</p>\n</li>\n<li><p>Python 内存管理的优化</p>\n<ul>\n<li>使用高效的算法和数据结构：选择合适的数据结构可以显著减少内存使用。例如，使用生成器而不是列表推导式可以节省大量内存。</li>\n<li>及时释放资源：在使用资源（如文件、网络连接）时，应该及时关闭和释放资源，以避免内存泄漏。</li>\n<li>使用缓存：合理使用缓存可以减少对象的创建和销毁次数，提高内存使用效率。</li>\n</ul>\n</li>\n</ul>"
+    },
+    {
+      "id": "garbage-collection",
+      "title": "Python 如何处理引用环",
+      "summary": "单靠引用计数无法回收不可达的环，CPython 的循环垃圾收集器会跟踪并扫描可形成环的对象。",
+      "bodyHtml": "<p><strong>引用计数</strong>：在Python中，每个对象都有指向该对象的引用总数，一个对象会记录着引用自己的对象的个数，每增加1个引用，个数加1，每减少1个引用，个数减1。当检测到数据的引用计数变成0的时候，python解释器就认为这个数据是垃圾，进行垃圾回收，释放空间。引用计数并不能解决所有的问题，一旦出现了循环引用，那么，这些对象的引用次数永远都是大于0的。</p>\n<p><strong>标记清除机制</strong>用来解决引用计数带来的循环引用而无法释放内存的问题，循环可出现在能持有其他对象引用的容器、自定义实例、闭包等对象中 。首先为了追踪对象，需要每个容器对象维护两个额外的指针，用来将容器对象组成一个链表，指针分别指向前后两个容器对象，这样可以将对象的循环引用摘除，就可以得出两个对象的有效计数。</p>\n<p>分代回收机制是为提升垃圾回收的效率。基于“对象存在时间越长，越不可能在后面的程序中变成垃圾”的假设，提出分代回收机制。出于信任和效率，对于这样一些“寿命长”的对象，我们相信它们的存在价值，所以降低在垃圾回收中扫描它们的频率，分代回收是一种以空间换时间的操作方式。当某一代对象经历过垃圾回收，若依然存活，那么它就将被划分到下一代对象。</p>\n<p>具体回收代数和每代触发策略会随 CPython 版本和构建方式变化；可在运行环境用 gc.get_threshold()、gc.get_stats() 观察。此处的引用计数及循环收集是 CPython 实现细节。</p>"
+    },
+    {
+      "id": "slice",
+      "title": "Python 切片机制",
+      "summary": "切片含起点、终点和步长，终点不包含，负步长可逆序。内置列表切片产生浅拷贝，NumPy 基本切片通常是视图。",
+      "bodyHtml": "<p>在 Python 中，切片机制（slice）用于从序列（如列表、元组、字符串等）中提取子序列。它通过指定起始索引、结束索引以及步长来实现这一功能。</p>\n<ul>\n<li>索引从 0 开始，但 <code>start</code> 和 <code>stop</code> 的索引是半开区间 <code>[start, stop)</code>，即包含 <code>start</code>，但不包含 <code>stop</code>。</li>\n<li>切片操作的语法是：<code>sequence[start:stop:step]</code></li>\n<li><strong>start</strong> : 切片的起始索引（包含）。如果省略，则默认为0。</li>\n<li><strong>stop</strong> : 切片的结束索引（不包含）。如果省略，则默认为序列的长度。</li>\n<li><strong>step</strong> : 步长，即每次跳过的元素数目。如果省略，则默认为1，-1用于反转序列。</li>\n<li>如果 <code>start</code> 或 <code>stop</code> 超出范围，Python 会自动调整并返回安全的范围。</li>\n<li>负数索引的使用：<code>-1</code> 表示最后一个元素，<code>-2</code> 表示倒数第二个元素等。</li>\n<li>切片操作返回一个新对象，而不是修改原对象。</li>\n</ul>"
+    },
+    {
+      "id": "iterators-generators",
+      "title": "可迭代对象、迭代器与生成器",
+      "summary": "可迭代对象能提供迭代器，迭代器逐项返回结果；生成器在 yield 处挂起并保存状态，是一种迭代器。",
+      "bodyHtml": "<p>Iterator迭代器是一个能记住遍历位置的对象，实现两种方法，<code>__iter__()</code>返回迭代器自身，<code>__next__()</code>返回下一个元素，若没有元素则抛出 <code>StopIteration</code> 异常（必须）。</p>\n<p>只能向前遍历，不能回退或者重置</p>\n<p>数据按需生成，不会一次性占用内存</p>\n<p>一次性，遍历结束后再次调用 <code>next</code>会导致 <code>StopIteration</code>。</p>\n<p>示例代码：</p>\n<pre><code class=\"language-python\"># 自定义一个迭代器：生成 0~n 的平方数\nclass SquareIterator:\n    def __init__(self, n):\n        self.n = n\n        self.current = 0\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.current &gt;= self.n:\n            raise StopIteration\n        result = self.current ** 2\n        self.current += 1\n        return result\n\n# 使用迭代器\nsquares = SquareIterator(3)\nprint(next(squares))  # 0\nprint(next(squares))  # 1\nprint(next(squares))  # 4\n# next(squares)  # 抛出 StopIteration</code></pre>\n<p>生成器，使用 <code>yield</code>的函数创建生成器，生成器函数在调用时返回一个生成器对象，而不是直接执行函数体。</p>\n<p>在调用生成器运行的过程中，每次遇到 yield 时函数会暂停并保存当前所有的运行信息，返回 yield 的值, 并在下一次执行next()方法时从当前位置继续运行。内存高效，合处理大数据流或无限序列。</p>\n<p>调用一个生成器函数，返回的是一个迭代器对象。</p>\n<pre><code class=\"language-python\"># 生成器函数：生成 0~n 的平方数\ndef square_generator(n):\n    current = 0\n    while current &lt; n:\n        yield current ** 2\n        current += 1\n\n# 使用生成器\ngen = square_generator(3)\nprint(next(gen))  # 0\nprint(next(gen))  # 1\nprint(next(gen))  # 4\n# next(gen)  # 抛出 StopIteration\n\n# 生成器表达式（类似列表推导式）\ngen_expr = (x**2 for x in range(3))\nprint(list(gen_expr))  # [0, 1, 4]</code></pre>"
+    },
+    {
+      "id": "object-copy",
+      "title": "Python 的赋值、浅拷贝与深拷贝",
+      "summary": "赋值共享同一对象，浅拷贝更换外层容器，深拷贝递归处理成员。通过修改嵌套列表即可区分三者。",
+      "bodyHtml": "<p>对于不可变对象而言：不可变对象一旦创建，其值就不能被改变。如整数、字符串、元组等。</p>\n<p><code>num2 = num1</code> 只是将 <code>num1</code> 的值赋给了 <code>num2</code>，它们是两个独立的对象，修改 <code>num1</code> 不会影响 <code>num2</code></p>\n<pre><code class=\"language-python\"># 定义一个不可变对象\nnum1 = 10\n# 使用 = 进行赋值\nnum2 = num1\n# 修改 num1 的值\nnum1 = 20\nprint(num1)  # 输出: 20\nprint(num2)  # 输出: 10</code></pre>\n<p>不可变对象没有 <code>.copy()</code> 方法，因为它们本身不可变，不需要复制操作。</p>\n<p>对于可变对象，如列表、字典、集合等。</p>\n<p>当使用 <code>=</code> 进行赋值时，<code>list2</code> 只是 <code>list1</code> 的一个引用，它们指向同一个内存地址。因此，修改 <code>list1</code> 会影响 <code>list2</code>，反之亦然。</p>\n<pre><code class=\"language-python\"># 定义一个可变对象\nlist1 = [1, 2, 3]\n# 使用 = 进行赋值\nlist2 = list1\n# 修改 list1 的值\nlist1.append(4)\nprint(list1)  # 输出: [1, 2, 3, 4]\nprint(list2)  # 输出: [1, 2, 3, 4]</code></pre>\n<p><code>.copy()</code> 方法会创建一个新的对象，该对象的内容与原对象相同，但它们指向不同的内存地址。因此，修改 <code>list1</code> 不会影响 <code>list2</code>。</p>\n<pre><code class=\"language-python\"># 定义一个可变对象\nlist1 = [1, 2, 3]\n# 使用 .copy() 方法进行复制\nlist2 = list1.copy()\n# 修改 list1 的值\nlist1.append(4)\nprint(list1)  # 输出: [1, 2, 3, 4]\nprint(list2)  # 输出: [1, 2, 3]</code></pre>\n<h5>深拷贝与浅拷贝的选择</h5>\n<p>浅拷贝</p>\n<p>浅拷贝创建一个新的对象，但只复制原始对象的引用（即浅层结构），而不复制引用的对象本身。因此，如果原始对象中的元素是可变对象（如列表、字典等），那么浅拷贝后的对象和原始对象将共享这些可变元素。如 <code>=, copy.copy(), .copy(), [:]</code></p>\n<p>深拷贝创建一个新的对象，并且递归地复制原始对象中的所有元素，包括可变元素。因此，深拷贝后的对象和原始对象完全独立，互不影响 <code>copy.deepcopy()</code>。</p>\n<blockquote>\n<p>浅拷贝只会复制对象最外层的元素，而深拷贝则会递归的复制整个对象。</p>\n<p>浅拷贝只拷贝了最外围的对象本身，内部的元素都只是拷贝了一个引用而已 。也就是，把对象复制一遍，但是该对象中引用的其他对象我不复制，</p>\n<p>深拷贝：外围和内部元素都进行了拷贝对象本身，而不是引用。也就是，把对象复制一遍，并且该对象中引用的其他对象我也复制。</p>\n<p>普通的 a=b是浅拷贝，切片复制也是浅拷贝 。</p>\n</blockquote>\n<p>相关知识点 · <a href=\"./09.html#memory-management\">Python 对象的内存管理</a> · <a href=\"./09.html#list-tuple\">列表与元组</a></p>"
+    },
+    {
+      "id": "del-and-memory",
+      "title": "del 会怎样影响对象内存？",
+      "summary": "del 删除绑定或容器元素，其他引用仍可保持对象存活；对象回收与分配器把页交还操作系统是两个层次。",
+      "bodyHtml": "<p>删除变量时，如 <code>del a</code></p>\n<p>本质上是删除了变量到对象的引用，而不是直接删除对象本身。</p>\n<p>Python 使用引用计数和垃圾回收机制来管理对象的内存。每个对象都有一个引用计数，记录了有多少个变量引用了该对象。当引用计数变为 0 时，对象所占用的内存会被立即释放。</p>\n<pre><code class=\"language-python\">a = [1, 2, 3]  # 对象 [1, 2, 3] 的引用计数为 1\nb = a  # 对象 [1, 2, 3] 的引用计数为 2\ndel a  # 对象 [1, 2, 3] 的引用计数变为 1\ndel b  # 对象 [1, 2, 3] 的引用计数变为 0，内存被释放\n</code></pre>\n<p>除了引用计数，Python 还有垃圾回收机制来处理循环引用的情况。循环引用是指两个或多个对象相互引用，导致它们的引用计数永远不会变为 0。Python 的垃圾回收器会定期检测并清理这些循环引用的对象。</p>\n<pre><code class=\"language-python\">class A:\n    pass\n\nclass B:\n    pass\n\na = A()\nb = B()\na.b = b\nb.a = a  # 循环引用\ndel a\ndel b  # 此时对象 a 和 b 的引用计数不为 0，但垃圾回收器会处理</code></pre>\n<p>当从列表中删除元素时，如 <code>del a[idx]</code>，<code>a.pop(idx)</code>，Python 会调整列表的内部结构，并可能释放被删除元素所占用的内存。</p>\n<p>当从字典中删除键值对时，Python 会从字典的内部结构中移除该键值对，并可能释放相关的内存。</p>"
+    },
+    {
+      "id": "numpy-matmul",
+      "title": "NumPy 如何计算矩阵乘法？",
+      "summary": "先按运算 API 区分形状规则，再说明高效数值内核通常使用 BLAS、分块和向量化，具体路径依赖数组布局与构建配置。",
+      "bodyHtml": "<p>在 NumPy 中，最常用的方法是使用 <code>@</code> 运算符或 <code>np.matmul</code> 函数。</p>\n<pre><code class=\"language-python\">import numpy as np\n\na = np.array([[1, 2], [3, 4]])\nb = np.array([[5, 6], [7, 8]])\n\nresult = a @ b\nprint(result)  # 输出：[[19 22], [43 50]]</code></pre>\n<p> <code>np.dot</code> 是 NumPy 中的矩阵乘法函数</p>\n<pre><code class=\"language-python\">import numpy as np\n\na = np.array([[1, 2], [3, 4]])\nb = np.array([[5, 6], [7, 8]])\n\nresult = np.dot(a, b)\nprint(result)  # 输出：[[19 22], [43 50]]</code></pre>\n<p><code>np.matmul</code> 专门用于矩阵乘法</p>\n<pre><code class=\"language-python\">import numpy as np\n\na = np.array([[1, 2], [3, 4]])\nb = np.array([[5, 6], [7, 8]])\n\nresult = np.matmul(a, b)\nprint(result)  # 输出：[[19 22], [43 50]]</code></pre>"
+    },
+    {
+      "id": "numpy-image-rotation",
+      "title": "用 NumPy 实现图像旋转 90 度",
+      "summary": "逆时针旋转时，原图的列顺序变为输出从下到上的行顺序，原来的行变成列。可交换前两个轴后反转新的第一个轴，保留后面的通道维。",
+      "bodyHtml": "<h4 id=\"numpy-image-rotation-supplement-1\" class=\"lesson-detail\">从索引验证方向</h4>\n<p>若输入高为 <span class=\"interview-inline-math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>H</mi></mrow><annotation encoding=\"application/x-tex\">H</annotation></semantics></math></span>、宽为 <span class=\"interview-inline-math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>W</mi></mrow><annotation encoding=\"application/x-tex\">W</annotation></semantics></math></span>，逆时针结果满足 <span class=\"interview-inline-math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>Y</mi><mo stretchy=\"false\">[</mo><mi>i</mi><mo separator=\"true\">,</mo><mi>j</mi><mo stretchy=\"false\">]</mo><mo>=</mo><mi>X</mi><mo stretchy=\"false\">[</mo><mi>j</mi><mo separator=\"true\">,</mo><mi>W</mi><mo>−</mo><mn>1</mn><mo>−</mo><mi>i</mi><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">Y[i,j]=X[j,W-1-i]</annotation></semantics></math></span>，形状从 <span class=\"interview-inline-math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>H</mi><mo>×</mo><mi>W</mi></mrow><annotation encoding=\"application/x-tex\">H\\times W</annotation></semantics></math></span> 变为 <span class=\"interview-inline-math\"><math xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>W</mi><mo>×</mo><mi>H</mi></mrow><annotation encoding=\"application/x-tex\">W\\times H</annotation></semantics></math></span>。用非正方形小矩阵验证方向，避免方阵掩盖宽高互换错误。</p>\n<pre><code class=\"language-python\">import numpy as np\n\ndef rotate_ccw_90(image):\n    image = np.asarray(image)\n    if image.ndim not in (2, 3):\n        raise ValueError(&quot;expected H×W or H×W×C&quot;)\n    return image.swapaxes(0, 1)[::-1].copy()\n\nexample = np.array([[1, 2, 3], [4, 5, 6]])\nassert rotate_ccw_90(example).tolist() == [[3, 6], [2, 5], [1, 4]]</code></pre>\n<h5 id=\"numpy-image-rotation-supplement-2\" class=\"lesson-detail\">面试追问 · 为什么这里额外复制？</h5>\n<p>转置加逆序本可返回共享数据且含负步幅的视图。若后续库要求正步幅、连续内存或独立缓冲，则应复制。纯 NumPy 内部读写可按契约省去这次复制。</p>"
+    },
+    {
+      "id": "bisect",
+      "title": "bisect 与插入位置",
+      "summary": "bisect_left 返回第一个不小于目标的位置，bisect_right 返回第一个大于目标的位置。二分查找 O(log n)，列表插入仍需移动元素。",
+      "bodyHtml": "<p><code>bisect.bisect_left</code> 是 Python 中 <code>bisect</code> 模块提供的一个函数，用于在<strong>有序列表</strong>中高效查找目标值的 <strong>插入位置</strong> ，使得插入后列表依然保持有序。</p>\n<p>功能定义</p>\n<ul>\n<li>输入：一个有序列表（升序）和一个目标值。</li>\n<li>输出：返回一个索引 <code>i</code>，表示将目标值插入到列表的 <code>i</code> 位置时，列表仍保持有序。</li>\n<li>关键规则：<ul>\n<li>如果目标值已存在于列表中，返回其第一个匹配项的索引（即左侧插入）。</li>\n<li>如果目标值 不存在 ，返回第一个大于目标值的元素的索引。</li>\n</ul>\n</li>\n</ul>\n<pre><code class=\"language-python\">import bisect\n\nlst = [1, 3, 3, 5, 7]\nindex = bisect.bisect_left(lst, 3)  # 输出 1\nindex = bisect.bisect_left(lst, 4)  # 输出 3</code></pre>\n<p>算法原理：</p>\n<p><code>bisect_left</code> 基于<strong>二分查找算法</strong>实现，步骤如下：</p>\n<ol>\n<li>初始化左指针 <code>left = 0</code>，右指针 <code>right = len(lst)</code>。</li>\n<li>循环缩小范围，直到 <code>left &gt;= right</code>：<ul>\n<li>计算中间位置 <code>mid = (left + right) // 2</code>。</li>\n<li>比较中间元素 <code>lst[mid]</code> 与目标值：<ul>\n<li>若 <code>lst[mid] &lt; 目标值</code>，移动左指针 <code>left = mid + 1</code>。</li>\n<li>否则，移动右指针 <code>right = mid</code>。</li>\n</ul>\n</li>\n</ul>\n</li>\n<li>最终返回 <code>left</code>，即目标值的插入位置。</li>\n</ol>\n<table class=\"reference-table\">\n<thead>\n<tr>\n<th><strong>函数</strong></th>\n<th><strong>目标值存在时的行为</strong></th>\n<th><strong>示例（列表 <code>[1, 3, 3, 5]</code>）</strong></th>\n</tr>\n</thead>\n<tbody><tr>\n<td><code>bisect_left</code></td>\n<td>返回第一个匹配项的索引（左侧插入）</td>\n<td><code>bisect_left(lst, 3) → 1</code></td>\n</tr>\n<tr>\n<td><code>bisect_right</code></td>\n<td>返回最后一个匹配项的下一个索引（右侧插入）</td>\n<td><code>bisect_right(lst, 3) → 3</code></td>\n</tr>\n</tbody></table>"
+    },
+    {
+      "id": "pandas-indexing",
+      "title": "pandas 的 loc 与 iloc",
+      "summary": "loc 读标签，标签切片通常包含结束标签；iloc 读整数位置，切片采用左闭右开。",
+      "bodyHtml": "<p><code>loc</code>和 <code>iloc</code>是Pandas用于数据索引和选择的两种核心方法</p>\n<table class=\"reference-table\">\n<thead>\n<tr>\n<th><strong>特性</strong></th>\n<th><strong><code>loc</code></strong></th>\n<th><strong><code>iloc</code></strong></th>\n</tr>\n</thead>\n<tbody><tr>\n<td><strong>索引类型</strong></td>\n<td>基于<strong>标签（Label）</strong> （如行名、列名）</td>\n<td>基于<strong>整数位置（Integer Position）</strong></td>\n</tr>\n<tr>\n<td><strong>切片行为</strong></td>\n<td><strong>包含结束位置</strong> （如 <code>a:c</code> 包含 <code>c</code>）</td>\n<td><strong>不包含结束位置</strong> （如 <code>0:2</code> 选第0、1行）</td>\n</tr>\n<tr>\n<td><strong>输入格式</strong></td>\n<td>支持标签名、布尔数组、函数</td>\n<td>支持整数、布尔数组、函数</td>\n</tr>\n<tr>\n<td><strong>适用场景</strong></td>\n<td>索引标签明确或需要基于名称筛选时</td>\n<td>需要按绝对位置快速访问时</td>\n</tr>\n</tbody></table>\n<p><code>loc</code>通过标签名选择数据</p>\n<pre><code class=\"language-python\">import pandas as pd\n\ndf = pd.DataFrame({\n    'A': [1, 2, 3],\n    'B': ['X', 'Y', 'Z']\n}, index=['row1', 'row2', 'row3'])\n\n# 选择行标签为'row1'的行\nprint(df.loc['row1'])  # 输出：A=1, B='X'\n\n# 选择列标签为'B'的列\nprint(df.loc[:, 'B'])  # 输出：['X', 'Y', 'Z']</code></pre>\n<p><strong><code>iloc</code></strong> ：通过整数位置选择数据（从0开始计数）</p>\n<pre><code class=\"language-python\"># 选择第0行（无论索引名是什么）\nprint(df.iloc[0])      # 输出：A=1, B='X'\n\n# 选择第1列（索引为0的列是'A'，索引为1的列是'B'）\nprint(df.iloc[:, 1])   # 输出：['X', 'Y', 'Z']</code></pre>\n<p><strong><code>loc</code></strong> ：切片时包含结束位置。</p>\n<pre><code class=\"language-python\"># 选择行标签从'row1'到'row3'（包含row3）\nprint(df.loc['row1':'row3'])</code></pre>\n<p><strong><code>iloc</code></strong> ：切片不包含结束位置。</p>\n<pre><code class=\"language-python\"># 选择第0行到第1行（不包含第2行）\nprint(df.iloc[0:2])</code></pre>\n<p><strong><code>loc</code></strong> ：直接支持布尔条件筛选。</p>\n<pre><code class=\"language-python\"># 选择A列大于1的行\nprint(df.loc[df['A'] &gt; 1])</code></pre>\n<p><strong><code>iloc</code></strong> ：需结合布尔数组，但更适用于位置筛选。</p>\n<pre><code class=\"language-python\"># 筛选前两行\nmask = [True, True, False]\nprint(df.iloc[mask])</code></pre>\n<p><strong><code>loc</code></strong>：优先用于 <strong>基于标签的精确选择</strong> （如已知行名、列名）。<strong><code>iloc</code></strong>：优先用于 <strong>基于位置的快速访问</strong> （如已知行号、列号）。</p>"
+    },
+    {
+      "id": "string-quotes",
+      "title": "Python 的单引号、双引号与三引号",
+      "summary": "单、双引号都生成字符串；三引号允许跨行。仅当字符串位于模块、类或函数体的首条语句时才可成为文档字符串。",
+      "bodyHtml": "<p>单引号和双引号在功能上<strong>完全等价</strong> ，都用于定义单行字符串。</p>\n<p>包含单引号时用双引号，包含双引号时用单引号，主要目的是避免转义字符，如果字符串中同时包含单引号和双引号，需使用转义字符 <code>\\</code></p>\n<p><strong>三引号定义多行字符串</strong>：直接定义跨行字符串，保留换行符和缩进格式。保留原始格式：适用于长文本、SQL 查询、HTML 模板等场景，文档字符串（Docstring）：用于函数、类或模块的说明文档（按惯例使用 <code>&quot;&quot;&quot;</code>）</p>\n<table class=\"reference-table\">\n<thead>\n<tr>\n<th><strong>特性</strong></th>\n<th>单引号 <code>&#39;</code></th>\n<th>双引号 <code>&quot;</code></th>\n<th>三引号 <code>&#39;&#39;&#39;</code> 或 <code>&quot;&quot;&quot;</code></th>\n</tr>\n</thead>\n<tbody><tr>\n<td><strong>定义单行字符串</strong></td>\n<td>✔️</td>\n<td>✔️</td>\n<td>❌（但语法允许）</td>\n</tr>\n<tr>\n<td><strong>定义多行字符串</strong></td>\n<td>❌</td>\n<td>❌</td>\n<td>✔️</td>\n</tr>\n<tr>\n<td><strong>自动保留换行符</strong></td>\n<td>❌</td>\n<td>❌</td>\n<td>✔️</td>\n</tr>\n<tr>\n<td><strong>避免转义内部引号</strong></td>\n<td>✔️（内部可含双引号）</td>\n<td>✔️（内部可含单引号）</td>\n<td>✔️（内部可含任意引号）</td>\n</tr>\n<tr>\n<td><strong>典型用途</strong></td>\n<td>简单字符串、避免转义</td>\n<td>简单字符串、JSON 键值对</td>\n<td>多行文本、文档字符串</td>\n</tr>\n</tbody></table>"
+    }
+  ],
+  "mindmap": [
+    {
+      "label": "同步函数与异步函数",
+      "target": "async"
+    },
+    {
+      "label": "Python 协程与事件循环",
+      "target": "coroutines"
+    },
+    {
+      "label": "Python 2 与 Python 3 的历史差异",
+      "target": "python2-python3"
+    },
+    {
+      "label": "Python 的 for 循环",
+      "target": "for-loop"
+    },
+    {
+      "label": "元类",
+      "target": "metaclass"
+    },
+    {
+      "label": "闭包与延迟绑定",
+      "target": "closures"
+    },
+    {
+      "label": "Python 特殊方法",
+      "target": "special-methods"
+    },
+    {
+      "label": "Python 继承和封装",
+      "target": "inheritance-encapsulation"
+    },
+    {
+      "label": "CPython 的 GIL",
+      "target": "gil"
+    },
+    {
+      "label": "Python 线程与进程",
+      "target": "threads-processes"
+    },
+    {
+      "label": "共享数据什么时候需要锁？",
+      "target": "concurrent-locks"
+    },
+    {
+      "label": "is 与 ==",
+      "target": "identity-equality"
+    },
+    {
+      "label": "函数装饰器",
+      "target": "decorators"
+    },
+    {
+      "label": "列表与元组",
+      "target": "list-tuple"
+    },
+    {
+      "label": "列表与字典的查找效率",
+      "target": "list-dict"
+    },
+    {
+      "label": "字典键的约束",
+      "target": "dict-keys"
+    },
+    {
+      "label": "Python 对象的内存管理",
+      "target": "memory-management"
+    },
+    {
+      "label": "Python 如何处理引用环",
+      "target": "garbage-collection"
+    },
+    {
+      "label": "Python 切片机制",
+      "target": "slice"
+    },
+    {
+      "label": "可迭代对象、迭代器与生成器",
+      "target": "iterators-generators"
+    },
+    {
+      "label": "Python 的赋值、浅拷贝与深拷贝",
+      "target": "object-copy"
+    },
+    {
+      "label": "del 会怎样影响对象内存？",
+      "target": "del-and-memory"
+    },
+    {
+      "label": "NumPy 如何计算矩阵乘法？",
+      "target": "numpy-matmul"
+    },
+    {
+      "label": "用 NumPy 实现图像旋转 90 度",
+      "target": "numpy-image-rotation"
+    },
+    {
+      "label": "bisect 与插入位置",
+      "target": "bisect"
+    },
+    {
+      "label": "pandas 的 loc 与 iloc",
+      "target": "pandas-indexing"
+    },
+    {
+      "label": "Python 的单引号、双引号与三引号",
+      "target": "string-quotes"
+    }
+  ]
+}
