@@ -95,10 +95,258 @@
     card.append(label);
   }
 
+  function renderAnimationGraph(graph, index) {
+    const svgEl = (tag, attrs) => {
+      const item = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      for (const [key, value] of Object.entries(attrs)) item.setAttribute(key, value);
+      return item;
+    };
+    const height = Math.max(...graph.nodes.map(([, , , y]) => y)) + 30;
+    const svg = svgEl('svg', { viewBox: `0 0 360 ${height}`, class: 'ds-animation-graph', 'aria-hidden': 'true' });
+    const nodes = new Map(graph.nodes.map(([id, ...geometry]) => [id, geometry]));
+    const [currentNodes, currentEdges, nodeValues = {}] = graph.frames[index];
+    const marks = new Map(currentNodes.split(' ').map(mark => [mark.slice(1), mark[0]]));
+    const markedEdges = new Set(currentEdges);
+    graph.edges.forEach(([from, to, curve = 0], edgeIndex) => {
+      const [, ax, ay] = nodes.get(from);
+      const [, bx, by] = nodes.get(to);
+      const dx = bx - ax;
+      const dy = by - ay;
+      const length = Math.hypot(dx, dy);
+      const radius = 24;
+      const ux = dx / length;
+      const uy = dy / length;
+      const sx = ax + radius * ux;
+      const sy = ay + radius * uy;
+      const ex = bx - radius * ux;
+      const ey = by - radius * uy;
+      const cx = (ax + bx) / 2 - uy * curve;
+      const cy = (ay + by) / 2 + ux * curve;
+      const active = markedEdges.has(edgeIndex);
+      const group = svgEl('g', { class: active ? 'is-current' : '' });
+      group.append(svgEl('path', { d: `M ${sx} ${sy} Q ${cx} ${cy} ${ex} ${ey}` }));
+      if (graph.directed) {
+        const theta = Math.atan2(ey - cy, ex - cx) * 180 / Math.PI;
+        group.append(svgEl('path', { d: 'M -7 -4 L 0 0 L -7 4', transform: `translate(${ex} ${ey}) rotate(${theta})` }));
+      }
+      svg.append(group);
+    });
+    for (const [id, [label, x, y]] of nodes) {
+      const state = { '*': 'is-active', '+': 'is-done', '~': 'is-excluded' }[marks.get(id)] || '';
+      const node = svgEl('g', { transform: `translate(${x} ${y})`, class: 'ds-animation-node ' + state });
+      const labelNode = svgEl('text', { 'text-anchor': 'middle', dy: '.35em' });
+      labelNode.textContent = nodeValues[id] ?? label;
+      node.append(svgEl('circle', { r: '22' }), labelNode);
+      svg.append(node);
+    }
+    return svg;
+  }
+
+  function renderAnimation(parent, { kind, steps, graph, barAreas, preview, algoMoocAnimation, githubAnimation }) {
+    const rootPath = document.body.dataset.root || './';
+    const panel = el('section', 'ds-animation');
+    panel.setAttribute('aria-label', '算法动画图解');
+    const header = el('div', 'ds-animation-header');
+    header.append(el('h5', '', '算法动画图解'));
+    const example = el('div', 'ds-animation-example');
+    const stage = el('div', `ds-animation-stage ds-animation-stage--${kind}`);
+    stage.tabIndex = 0;
+    stage.setAttribute('role', 'region');
+    stage.setAttribute('aria-label', '当前步骤的图解');
+    const description = el('div', 'ds-animation-description');
+    description.setAttribute('aria-live', 'polite');
+    const navigation = el('div', 'ds-animation-nav');
+    const stepNav = el('div', 'ds-animation-steps');
+    stepNav.setAttribute('role', 'group');
+    stepNav.setAttribute('aria-label', '选择图解步骤');
+    const button = (label, handler, classes = 'button button-secondary') => {
+      const control = el('button', classes, label);
+      control.type = 'button';
+      control.addEventListener('click', handler);
+      return control;
+    };
+    let index = 0;
+    let visibleStep;
+    let timer;
+    function stop() {
+      clearTimeout(timer);
+      timer = undefined;
+      play.textContent = index === steps.length - 1 ? '重播' : '播放';
+    }
+    function goTo(next) {
+      index = next;
+      stop();
+      draw();
+    }
+    function draw() {
+      const [title, note, rows] = steps[index];
+      const previousRows = new Map(visibleStep === undefined
+        ? [] : steps[visibleStep][2].map(([label, values]) => [label, values.split(' ')]));
+      const stepping = visibleStep !== undefined && index !== visibleStep;
+      visibleStep = index;
+      stage.replaceChildren();
+      if (graph) stage.append(renderAnimationGraph(graph, index));
+      for (const [rowIndex, [label, values]] of rows.entries()) {
+        const row = el('div', 'ds-animation-row');
+        const cells = el('div', 'ds-animation-cells');
+        const tokens = values.split(' ');
+        const numericBars = kind === 'bars' && rowIndex === 0;
+        const max = numericBars ? Math.max(1, ...tokens.map(token => Number(token.replace(/^[*+~]/, '')))) : 1;
+        if (numericBars) cells.classList.add('ds-animation-bars');
+        if (kind === 'grid' && /^(?:第?\d+行|[行城]\d+|[a-z]行|空前缀|字符|列计数|列高)$/.test(label)) {
+          cells.classList.add('ds-animation-grid-row');
+        }
+        tokens.forEach((token, cellIndex) => {
+          const state = { '*': 'active', '+': 'done', '~': 'excluded' }[token[0]];
+          const value = (state ? token.slice(1) : token).replaceAll('_', ' ');
+          const cell = el('span', 'ds-animation-cell' + (state ? ` is-${state}` : ''), value);
+          if (stepping && (state === 'active' || state === 'done') && previousRows.get(label)?.[cellIndex] !== token) {
+            cell.classList.add('ds-animation-changed');
+          }
+          if (numericBars) {
+            cell.style.setProperty('--bar-height', Math.max(8, Number(value) / max * 96) + 'px');
+            cell.append(el('small', 'ds-animation-index', cellIndex + ''));
+          }
+          cells.append(cell);
+        });
+        if (numericBars && barAreas?.[index]) {
+          const [left, right, height, toCenter] = barAreas[index];
+          const area = el('span', 'ds-animation-area');
+          area.setAttribute('aria-hidden', 'true');
+          area.style.setProperty('--area-left', left);
+          area.style.setProperty('--area-span', right - left);
+          area.style.setProperty('--area-height', height / max * 96 + 'px');
+          if (toCenter) area.classList.add('to-center');
+          cells.append(area);
+        }
+        row.append(el('span', 'ds-animation-label', label), cells);
+        stage.append(row);
+      }
+      description.replaceChildren(
+        el('strong', '', `${index + 1} / ${steps.length} · ${title}`),
+        el('p', '', note),
+      );
+      stepButtons.forEach((control, i) => control.setAttribute('aria-current', i === index ? 'step' : 'false'));
+      previous.disabled = index === 0;
+      next.disabled = index === steps.length - 1;
+    }
+    function advance() {
+      if (!panel.isConnected || index === steps.length - 1) {
+        stop();
+        return;
+      }
+      index += 1;
+      draw();
+      if (index === steps.length - 1) stop();
+      else timer = setTimeout(advance, 1900);
+    }
+    const previous = button('上一步', () => goTo(index - 1));
+    const next = button('下一步', () => goTo(index + 1));
+    const play = button('播放', () => {
+      if (timer !== undefined) {
+        stop();
+        return;
+      }
+      if (index === steps.length - 1) goTo(0);
+      play.textContent = '暂停';
+      timer = setTimeout(advance, 1900);
+    }, 'button button-primary');
+    const stepButtons = steps.map(([title], i) => {
+      const control = button(String(i + 1), () => goTo(i), 'ds-animation-step');
+      control.setAttribute('aria-label', `第 ${i + 1} 步，${title}`);
+      stepNav.append(control);
+      return control;
+    });
+    navigation.append(previous, play, next);
+    example.append(stage, description, navigation, stepNav);
+    draw();
+    let video;
+    panel.append(header, example);
+    if (preview) {
+      const media = el('div', 'ds-animation-media');
+      const label = preview.sameProblem ? 'GitHub 同题动画' : '动画演示';
+      function select(showVideo) {
+        example.hidden = showVideo;
+        media.hidden = !showVideo;
+        sample.setAttribute('aria-pressed', String(!showVideo));
+        reference.setAttribute('aria-pressed', String(showVideo));
+        if (showVideo) {
+          stop();
+          if (!video.hasAttribute('src')) video.src = rootPath + preview.file;
+        } else {
+          video.pause();
+        }
+      }
+      const choices = el('div', 'ds-animation-switch');
+      choices.setAttribute('role', 'group');
+      choices.setAttribute('aria-label', '选择算法动画');
+      const sample = button('本站样例', () => select(false));
+      const reference = button(label, () => select(true));
+      choices.append(sample, reference);
+      header.append(choices);
+      video = el('video');
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = 'none';
+      video.poster = rootPath + preview.poster;
+      video.setAttribute('aria-label', preview.title);
+      const error = el('p', '', '视频暂时无法播放。');
+      error.setAttribute('role', 'status');
+      error.hidden = true;
+      video.addEventListener('error', () => {
+        error.hidden = false;
+      });
+      media.append(video, error);
+      panel.append(media);
+      select(false);
+    }
+    if (algoMoocAnimation || githubAnimation) {
+      const links = el('div', 'ds-animation-links');
+      for (const [label, href] of [
+        ['AlgoMooc 交互动画 ↗', algoMoocAnimation],
+        ['GitHub 同题 GIF ↗', githubAnimation],
+      ]) {
+        if (!href) continue;
+        const link = el('a', '', label);
+        link.href = href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        links.append(link);
+      }
+      panel.append(links);
+    }
+    parent.append(panel);
+    return () => {
+      stop();
+      video?.pause();
+    };
+  }
+
   function renderReasoning(feedback, question, headingTag, fallback) {
     feedback.append(el(headingTag, '', '解题思路'));
+    const stopAnimation = question.solutionAnimation && renderAnimation(feedback, question.solutionAnimation);
     const paragraphs = (question.explanationSupplement || fallback).split(/\n+/);
     paragraphs.forEach(paragraph => feedback.append(el('p', '', paragraph)));
+    if (question.solutionFigure) {
+      const { src, alt, caption } = question.solutionFigure;
+      const figure = el('figure', 'quiz-figure');
+      const region = el('div', 'quiz-figure-media ds-solution-diagram');
+      region.tabIndex = 0;
+      region.setAttribute('role', 'region');
+      region.setAttribute('aria-label', caption);
+      const image = el('img');
+      image.src = src;
+      image.alt = alt;
+      region.append(image);
+      figure.append(region, el('p', 'diagram-scroll-hint', '左右滑动查看完整图解。'), el('figcaption', '', caption));
+      if (stopAnimation) {
+        const staticDiagram = el('details', 'ds-animation-static');
+        staticDiagram.append(el('summary', '', '查看静态图解'), figure);
+        feedback.append(staticDiagram);
+      } else {
+        feedback.append(figure);
+      }
+    }
     if (question.solutionTable) renderTable(feedback, question.solutionTable);
     if (question.solutionExamples) {
       const examples = el('section', 'ds-code-example');
@@ -114,6 +362,7 @@
       examples.append(el('p', 'muted', '运行结果'), el('pre', 'quiz-code', question.solutionExamples.output));
       feedback.append(examples);
     }
+    return stopAnimation;
   }
 
   function updateCaseDraft(drafts, id, value) {
@@ -226,6 +475,54 @@
       group.items.push(question);
     }
     return [...groups.values(), other].filter(group => group.items.length);
+  }
+
+  function mountSolution(root, { questions, store, initialQuestionId }) {
+    const index = Math.max(0, questions.findIndex(question => question.id === initialQuestionId));
+    const question = questions[index];
+    const card = el('article', 'quiz-card');
+    const header = el('div', 'quiz-card-header');
+    const favorite = el('button', 'button button-secondary quiz-favorite');
+    favorite.type = 'button';
+    function refreshFavorite() {
+      const selected = store.get().favorites.includes(question.id);
+      favorite.textContent = selected ? '★ 已收藏' : '☆ 收藏此题';
+      favorite.setAttribute('aria-pressed', String(selected));
+    }
+    favorite.addEventListener('click', () => {
+      store.update(state => {
+        const at = state.favorites.indexOf(question.id);
+        if (at < 0) state.favorites.push(question.id);
+        else state.favorites.splice(at, 1);
+      });
+      refreshFavorite();
+    });
+    refreshFavorite();
+    header.append(el('span', '', [`第 ${index + 1} / ${questions.length} 题`,
+      question.leetcodeId && `LeetCode ${question.leetcodeId}`, question.algorithm, question.difficulty].filter(Boolean).join(' · ')), favorite);
+    card.append(header);
+    renderStem(card, question, 'h3', 'quiz-current-stem', 'quiz-stem');
+    const solution = el('div', 'quiz-feedback quiz-explanation');
+    const stopAnimation = renderReasoning(solution, question, 'h4', '');
+    renderBasis(solution, question);
+    const links = el('div', 'quiz-actions');
+    for (const [label, href] of [
+      ['上一题', index > 0 && `#problem-${questions[index - 1].id}`],
+      ['返回题目目录', '#learn'],
+      ['下一题', index + 1 < questions.length && `#problem-${questions[index + 1].id}`],
+      ['回看对应知识点', question.lessonHref],
+    ]) {
+      if (!href) continue;
+      const link = el('a', 'button button-secondary', label);
+      link.href = href;
+      links.append(link);
+    }
+    card.append(solution, links);
+    root.replaceChildren(card);
+    return () => {
+      stopAnimation?.();
+      root.replaceChildren();
+    };
   }
 
   function mount(root, config) {
@@ -792,7 +1089,7 @@
       cleanup() { destroyed = true; root.removeEventListener('click', handleClick); root.removeEventListener('change', handleChange); root.removeEventListener('input', handleInput); },
     };
   }
-  const api = { mount, mountInline, isScored, hasChoices, grade, recordAttempt, testSummary, submitTest, validateImport, groupTestQuestions, openQuestion(id) { return activeController ? activeController.openQuestion(id) : false; } };
+  const api = { mount, mountInline, mountSolution, isScored, hasChoices, grade, recordAttempt, testSummary, submitTest, validateImport, groupTestQuestions, openQuestion(id) { return activeController ? activeController.openQuestion(id) : false; } };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (global) global.StudyQuiz = api;
 })(typeof window !== 'undefined' ? window : typeof globalThis !== 'undefined' ? globalThis : this);

@@ -71,7 +71,7 @@ test('data structures is registered with ten built chapters, anchored outlines a
     for (const { sectionId, type } of chapter.visuals) {
       demos.push(type);
       assert.ok(lessons.sections.find(section => section.id === sectionId)?.bodyHtml.includes(`data-lesson-visual="${type}"`));
-      assert.match(read(`${route}/${chapter.id}.html`), /assets\/visuals\/data-structures-visuals\.js\?v=data-structures-3/);
+      assert.match(read(`${route}/${chapter.id}.html`), /assets\/visuals\/data-structures-visuals\.js\?v=data-structures-4/);
     }
   }
   assert.equal(demos.length, 7);
@@ -160,8 +160,8 @@ test('all annual, classic and simulated source questions are reconciled against 
   assert.equal([...references].filter(ref => ref.startsWith('year-')).length, 235);
   assert.equal([...references].filter(ref => ref.startsWith('topic-')).length, 299);
   assert.equal([...references].filter(ref => ref.startsWith('sim-')).length, 104);
-  assert.equal(questions.size, 708);
-  assert.equal(bilingualCases, 86);
+  assert.equal(questions.size, 758);
+  assert.equal(bilingualCases, 136);
   assert.ok(!fs.existsSync(path.join(dist, route, 'question-coverage.json')));
 });
 
@@ -172,15 +172,17 @@ test('chapter ten alone publishes the classic problems with links back to their 
   const byId = new Map(published.map(question => [question.id, question]));
   const earlier = allChapters.filter(data => data !== classic);
   const sourceUrls = new Set();
-  const diagramIds = new Set();
+  const diagramFiles = new Set();
+  const leetcode = new Set();
   assert.equal(payload(read(`${route}/index.html`)).classicProblems, undefined);
   assert.equal(catalog.length, 9);
   assert.deepEqual(catalog.flatMap(group => group.problems.map(problem => problem.id)), [...byId.keys()]);
-  for (const { chapter, lessons, questions, movedProblems, classicProblems } of earlier) {
+  for (const { chapter, lessons, questions, movedProblems, relatedProblems, classicProblems } of earlier) {
     assert.ok(questions.every(item => !item.catalogTitle));
     assert.equal(classicProblems, undefined);
     const problems = catalog.find(entry => entry.id === chapter.id).problems;
-    assert.deepEqual(movedProblems, problems.map(({ id, conceptId }) => ({ id, conceptId })));
+    assert.deepEqual(relatedProblems, problems.map(({ id, conceptId }) => ({ id, conceptId })));
+    assert.deepEqual(movedProblems, problems.filter(problem => problem.legacyMoved).map(({ id, conceptId }) => ({ id, conceptId })));
     for (const problem of problems) {
       const question = byId.get(problem.id);
       assert.equal(question.group, '经典算法题');
@@ -190,28 +192,98 @@ test('chapter ten alone publishes the classic problems with links back to their 
       assert.equal(question.lessonHref, `${chapter.id}.html#${question.lessonAnchor || question.conceptId}`);
       assert.match(problem.difficulty, /^(简单|中等|困难)$/);
       assert.equal(question.type, 'case');
-      assert.ok(question.prompts.length >= 2, problem.id);
+      assert.ok(question.algorithm && question.algorithm === problem.algorithm, problem.id);
       assert.ok([...question.explanationSupplement.matchAll(/\bO\(/g)].length >= 2, problem.id);
-      assert.match(question.source.basisUrl, /^https:\/\/(?:leetcode\.cn\/problems\/[a-z-]+\/|www\.nowcoder\.com\/practice\/[a-f\d]+)$/);
+      assert.match(question.source.basisUrl, /^https:\/\/(?:leetcode\.cn\/problems\/[a-z\d-]+\/|www\.nowcoder\.com\/practice\/[a-f\d]+)$/);
       assert.ok(!sourceUrls.has(question.source.basisUrl), problem.id);
       sourceUrls.add(question.source.basisUrl);
+      if (question.leetcodeId) {
+        assert.equal(problem.leetcodeId, question.leetcodeId);
+        assert.ok(!leetcode.has(question.leetcodeId), problem.id);
+        leetcode.add(question.leetcodeId);
+      }
+      const { file, alt, caption, src } = question.solutionFigure;
+      assert.equal(file, `${problem.id}.svg`);
+      assert.ok(!diagramFiles.has(file) && alt.length > 18 && caption, problem.id);
+      diagramFiles.add(file);
+      assert.match(src, /^data:image\/svg\+xml;base64,/);
+      const svg = Buffer.from(src.split(',')[1], 'base64').toString('utf8');
+      assert.match(svg, /^<svg\b[\s\S]+<\/svg>\s*$/);
+      assert.doesNotMatch(svg, /<(?:script|foreignObject|image)\b|\son[a-z]+=|\bhref\s*=/i);
       if (question.solutionTable) {
         const { caption, headers, rows } = question.solutionTable;
         assert.ok(caption && rows.length >= 2);
         assert.ok(rows.every(row => row.length === headers.length));
-        diagramIds.add(problem.id);
       }
       if (problem.id === 'ds-classic-number-of-islands') {
         assert.match(question.solutionExamples.output, /^DFS: 4\nBFS: 4$/);
       }
     }
   }
-  assert.equal(published.length, 30);
-  assert.equal(sourceUrls.size, 30);
+  assert.equal(published.length, 80);
+  assert.equal(published.filter(question => question.legacyMoved).length, 30);
+  assert.equal(sourceUrls.size, 80);
+  assert.equal(diagramFiles.size, 80);
   assert.equal([...sourceUrls].filter(url => url.includes('nowcoder')).length, 2);
-  for (const id of ['number-of-islands', 'rotting-oranges', '0-1-knapsack', 'complete-knapsack', 'edit-distance']) {
-    assert.ok(diagramIds.has(`ds-classic-${id}`), id);
+  const screenshotIds = [70,112,509,23,169,240,84,85,739,503,547,200,684,209,3,1004,1208,724,560,437,1248,1094,121,122,210,5,20,43,93,33,34,127,139,130,529,815,934,685,1102,531,533,113,332,337,213,123,62,63,361,1230,55,435,621,452,820,208,648];
+  assert.equal(screenshotIds.length, 57);
+  assert.ok(screenshotIds.every(id => leetcode.has(id)));
+  assert.equal(leetcode.size, 78);
+});
+
+test('all classic problems have playable traces and licensed reference clips are published locally', () => {
+  const { questions } = chapters().find(({ chapter }) => chapter.id === '10');
+  const previews = new Set();
+  let algoMoocLinks = 0;
+  let dualSources = 0;
+  assert.match(read('assets/data-structures/animations/FAANGPrep-LICENSE.txt'), /MIT License[\s\S]+Jackson Sebastian \/ FAANGPrep/);
+  for (const { id, leetcodeId, source, solutionAnimation: animation } of questions) {
+    assert.ok(animation.steps.length >= 2, id);
+    for (const [title, explanation, rows] of animation.steps) {
+      assert.ok(title && explanation && rows.length > 0, id);
+      assert.ok(rows.every(([label, cells]) => label && cells), id);
+    }
+    if (animation.graph) {
+      const { nodes, edges, frames } = animation.graph;
+      const nodeIds = new Set(nodes.map(([node]) => node));
+      assert.equal(frames.length, animation.steps.length, id);
+      assert.ok(edges.every(([from, to]) => from !== to && nodeIds.has(from) && nodeIds.has(to)), id);
+      for (const [marks, activeEdges, values] of frames) {
+        assert.ok(marks.split(' ').every(mark => /^[*+~]/.test(mark) && nodeIds.has(mark.slice(1))), id);
+        assert.ok(activeEdges.every(edge => Number.isInteger(edge) && edge >= 0 && edge < edges.length), id);
+        if (values) assert.ok(Object.keys(values).every(node => nodeIds.has(node)), id);
+      }
+    }
+    if (animation.algoMoocAnimation) {
+      const slug = source.basisUrl.split('/').at(-2);
+      assert.equal(animation.algoMoocAnimation, `https://www.algomooc.com/leetcode-animation/${slug}`, id);
+      algoMoocLinks++;
+    }
+    if (animation.githubAnimation) {
+      const url = new URL(animation.githubAnimation);
+      const number = String(leetcodeId).padStart(4, '0');
+      assert.equal(url.origin, 'https://github.com', id);
+      const segments = decodeURI(url.pathname).split('/');
+      assert.deepEqual(segments.slice(1, 4), ['MisterBooo', 'LeetCodeAnimation', 'blob'], id);
+      assert.match(segments[4], /^[a-f\d]{40}$/);
+      assert.equal(segments[5], 'problems');
+      assert.ok(segments[6].startsWith(`${number}-`), id);
+      assert.equal(segments[7], 'Animation');
+      assert.match(segments[8], /\.gif$/, id);
+      assert.ok(animation.algoMoocAnimation, id);
+      dualSources++;
+    }
+    if (animation.preview) {
+      const { file, poster, title, sameProblem } = animation.preview;
+      assert.ok(title && typeof sameProblem === 'boolean', id);
+      assert.equal(fs.readFileSync(path.join(dist, file)).subarray(4, 8).toString(), 'ftyp');
+      assert.equal(fs.readFileSync(path.join(dist, poster)).subarray(8, 12).toString(), 'WEBP');
+      previews.add(file);
+    }
   }
+  assert.equal(algoMoocLinks, 62);
+  assert.equal(dualSources, 12);
+  assert.equal(previews.size, 28);
 });
 
 test('ring queue fills, wraps to zero, retrieves in order and reports empty', () => {

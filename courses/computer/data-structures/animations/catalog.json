@@ -1,0 +1,1775 @@
+{
+  "previews": {
+    "activity-selection": "按最早结束时间选择相容区间",
+    "backtracking": "回溯中尝试选择与撤销",
+    "binary-search": "有序数组的二分查找与区间收缩",
+    "binary-search-pattern": "在旋转的升序数组中查找元素",
+    "breadth-first-search": "在无权图上用队列逐层搜索",
+    "climbing-stairs-dp": "爬楼梯的状态转移",
+    "dfs-flood-fill-pattern": "在网格上用深度优先搜索标记连通区域",
+    "disjoint-set": "并查集查找根与合并集合",
+    "doubly-linked-list": "双向链表节点的前后指针",
+    "dp-coin-change-pattern": "零钱兑换的动态规划表",
+    "edit-distance-dp": "编辑距离的二维状态表",
+    "fast-slow-pointers": "用两个指针遍历链表",
+    "fibonacci-dp": "斐波那契数列的递推",
+    "hash-map-pattern": "用哈希表找和为目标值的两项",
+    "heap-priority-queue": "堆与优先队列如何维护堆顶",
+    "intervals": "合并有交集的区间",
+    "knapsack-dp": "0/1 背包的物品与容量状态表",
+    "lcs-dp": "最长公共子序列的二维状态表",
+    "monotonic-stack-pattern": "用单调栈寻找下一次升温",
+    "permutations": "逐层选择并枚举排列",
+    "prefix-sum": "用前缀和求区间总和",
+    "sliding-window": "滑动窗口如何进出元素",
+    "stack": "栈的后进先出操作",
+    "subset-sum-dp": "用动态规划判断指定子集和是否可达",
+    "sweep-line": "扫描线如何按顺序处理区间端点",
+    "topological-sort-pattern": "拓扑排序如何处理依赖和入度",
+    "tree-traversal": "二叉树的递归遍历顺序",
+    "trie": "字典树的字符路径和词尾标记"
+  },
+  "problems": {
+    "ds-classic-container-with-most-water": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/container-with-most-water",
+      "kind": "bars",
+      "barAreas": [[0, 8, 1, true], [1, 8, 7, true], [1, 7, 3, true], [1, 6, 8, true]],
+      "referenceGif": "problems/0011-maxArea/Animation/maxArea.gif",
+      "steps": [
+        [
+          "试两端",
+          "高度只能取较短的 1，当前面积 8。把左端往里移，才有可能让短板变高。",
+          [["高度", "*1 8 6 2 5 4 8 3 *7"], ["下标", "左=0 右=8"], ["水面宽×高", "8×1=8"]]
+        ],
+        [
+          "更新最大值",
+          "左端移到下标 1，短板变成右边的 7，面积更新为 49。接下来移动右端。",
+          [["高度", "~1 *8 6 2 5 4 8 3 *7"], ["下标", "左=1 右=8"], ["水面宽×高", "+7×7=49"]]
+        ],
+        [
+          "验证下一对",
+          "右壁降到 3，面积只有 18。继续移动短板，保留此前发现的最大值 49。",
+          [["高度", "~1 *8 6 2 5 4 8 *3 ~7"], ["当前面积", "6×3=18"], ["最大面积", "+49"]]
+        ],
+        [
+          "遇到等高的两条线",
+          "右端又移到下标 6，左右两条线都是 8。宽度只剩 5，面积 40，仍小于 49。",
+          [["高度", "~1 *8 6 2 5 4 *8 ~3 ~7"], ["下标", "左=1 右=6"], ["当前面积", "5×8=40"], ["最大面积", "+49"]]
+        ]
+      ]
+    },
+    "ds-classic-majority-element": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/majority-element",
+      "kind": "path",
+      "referenceGif": "problems/0169-Majority-Element/Animation/Animation.gif",
+      "graph": {
+        "nodes": [["root", "整段", 180, 29], ["l", "左半", 105, 102], ["r", "右半", 255, 102]],
+        "edges": [["root", "l"], ["root", "r"]],
+        "frames": [["*root +l +r", [0, 1]], ["+l +r", [0, 1], {"l": "2", "r": "2"}], ["*root +l +r", [0, 1], {"root": "2", "l": "2", "r": "2"}]]
+      },
+      "steps": [
+        [
+          "切成两半",
+          "代码按半开区间取中点 2。一个全局多数元素至少在一半中也过半。",
+          [["原数组", "2 1 2 3 2"], ["左半", "2 1"], ["右半", "2 3 2"]]
+        ],
+        [
+          "候选上浮",
+          "左半的 2 与 1 平手，代码保留先出现的 2。右半的 2 出现两次，也返回 2。",
+          [["左半候选", "*2"], ["右半候选", "*2"], ["两边一致", "+2"]]
+        ],
+        [
+          "合并候选",
+          "左右候选相同，可以直接返回。回看原数组，2 出现 3 次，超过 5 个元素的一半。",
+          [["全数组", "+2 1 +2 3 +2"], ["答案", "+2"]]
+        ]
+      ]
+    },
+    "ds-classic-minimum-size-subarray-sum": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/minimum-size-subarray-sum",
+      "kind": "array",
+      "clip": {"name": "sliding-window", "sameProblem": false},
+      "referenceGif": "problems/0209-Minimum-Size-Subarray-Sum/Animation/Animation.gif",
+      "steps": [
+        [
+          "右扩到达门槛",
+          "前四项之和第一次达到 7，先把当前长度 4 记下来。",
+          [["原数组", "*2 *3 *1 *2 4 3"], ["和", "8"], ["最短", "4"]]
+        ],
+        [
+          "左移一步后变回不达标",
+          "去掉下标 0 的 2，窗口剩 [3,1,2]，和从 8 降为 6。右端还要继续向前。",
+          [["原数组", "~2 *3 *1 *2 4 3"], ["和", "6"], ["此前最短", "4"]]
+        ],
+        [
+          "窗口合格就缩",
+          "读到 4 后先达到 10。去掉 3 还剩 7，继续缩到失效之前可更新长度为 3。",
+          [["原数组", "~2 ~3 *1 *2 *4 3"], ["和", "7"], ["最短", "3"]]
+        ],
+        [
+          "窗口只剩两项",
+          "纳入最后的 3 后缩到 [4,3]，正好达到 7。本例最短是 2。",
+          [["原数组", "~2 ~3 ~1 ~2 +4 +3"], ["和", "7"], ["最短", "+2"]]
+        ]
+      ]
+    },
+    "ds-classic-max-consecutive-ones-iii": {
+      "kind": "array",
+      "clip": {"name": "sliding-window", "sameProblem": false},
+      "steps": [
+        [
+          "翻转额度刚好用完",
+          "扫到下标 4 时，窗口内有两个 0。都翻转后可得到长度 5 的一段 1。",
+          [["原数组", "+1 *0 *0 +1 +1 0 1"], ["预算", "已用2 /2"], ["最佳", "+5"]]
+        ],
+        [
+          "第三个零加入",
+          "下标 5 的 0 令窗口违规。移走左边的 1 并不会退还预算。",
+          [["原数组", "~1 *0 *0 1 1 *0 1"], ["预算", "已用3 /2"]]
+        ],
+        [
+          "移出第一个零",
+          "左端移过下标 1，窗口只剩两个 0。读到末尾也只能再得到长 5 的窗口。",
+          [["原数组", "~1 ~0 *0 +1 +1 *0 +1"], ["窗口", "下标2至6"], ["最佳", "+5"]]
+        ]
+      ]
+    },
+    "ds-classic-find-pivot-index": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/find-pivot-index",
+      "kind": "array",
+      "clip": {"name": "prefix-sum", "sameProblem": false},
+      "steps": [
+        [
+          "先算全体",
+          "本例总和为 28。查看下标 0 时，左边为空，右边等于 28−0−1。",
+          [["数组", "*1 7 3 6 5 6"], ["左和", "0"], ["右和", "27"]]
+        ],
+        [
+          "向右维护前缀",
+          "查下标 2 时，左半已有 1+7=8，右边 28−8−3=17，继续移动。",
+          [["数组", "+1 +7 *3 6 5 6"], ["左和", "8"], ["右和", "17"]]
+        ],
+        [
+          "左右相等",
+          "下标 3 左边是 1+7+3，右边是 5+6，恰好都等于 11。",
+          [["数组", "+1 +7 +3 *6 +5 +6"], ["左和", "+11"], ["右和", "+11"], ["答案", "+3"]]
+        ]
+      ]
+    },
+    "ds-classic-car-pooling": {
+      "kind": "array",
+      "clip": {"name": "sweep-line", "sameProblem": false},
+      "steps": [
+        [
+          "记下站点变化",
+          "上车记正、下车记负。同一站的变化先合并，两个行程分别覆盖 [1,5) 和 [3,7)。",
+          [["站点", "1 3 5 7"], ["差分", "+2 +3 −2 −3"], ["容量", "4"]]
+        ],
+        [
+          "第一批上车",
+          "到第 1 站时，车里从 0 人增至 2 人，没有超载。",
+          [["站点", "*1 3 5 7"], ["车内人数", "*2 — — —"], ["容量", "4"]]
+        ],
+        [
+          "第二批上车",
+          "第 3 站再上来 3 人，累计 5 已超过 4，可立即返回失败。",
+          [["站点", "+1 *3 5 7"], ["车内人数", "+2 *5 — —"], ["判断", "+超载"]]
+        ]
+      ]
+    },
+    "ds-classic-merge-two-sorted-lists": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/merge-two-sorted-lists",
+      "kind": "path",
+      "steps": [
+        [
+          "两条链表各有一个头",
+          "哨兵之后还没有节点。两个候选都等于 1，本例优先接第一条。",
+          [["A", "*1 3 5"], ["B", "*1 2 4"], ["结果", "哨兵"]]
+        ],
+        [
+          "较小头节点接到尾部",
+          "接完 A 的 1 后，A 的头是 3。B 的 1 和 2 可依次接上。",
+          [["A", "*3 5"], ["B", "*4"], ["结果", "哨兵 +1 +1 +2"]]
+        ],
+        [
+          "接上余段",
+          "依次接上 3 和 4 后 B 已空，A 剩下的 5 可以直接接到尾部。",
+          [["A", "空"], ["B", "空"], ["结果", "哨兵 +1 +1 +2 +3 +4 +5"]]
+        ]
+      ]
+    },
+    "ds-classic-remove-nth-node-from-end-of-list": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/remove-nth-node-from-end-of-list",
+      "kind": "path",
+      "clip": {"name": "fast-slow-pointers", "sameProblem": false},
+      "steps": [
+        [
+          "先拉开两条边",
+          "快指针先从哨兵走两步到 2，慢指针原地等待。",
+          [["链表", "*哨兵 1 *2 3 4 5"], ["慢", "哨兵"], ["快", "2"]]
+        ],
+        [
+          "保持间隔走到尾",
+          "快到 5 时慢到 3，两者之间仍有两条边。3 的后继就是要删的 4。",
+          [["链表", "哨兵 1 2 *3 ~4 *5"], ["慢", "3"], ["快", "5"]]
+        ],
+        [
+          "改写一条边",
+          "将 3 的 next 指到 5，哨兵的下一项作为结果头。",
+          [["链表", "哨兵 +1 +2 +3 +5"], ["删除", "4"]]
+        ]
+      ]
+    },
+    "ds-classic-merge-k-sorted-lists": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/merge-k-sorted-lists",
+      "kind": "path",
+      "steps": [
+        [
+          "从中间拆分链表组",
+          "以首尾下标取中点，左边是前两条链表，右边只有第三条。",
+          [["左组A", "1 5"], ["左组B", "2 4"], ["右组C", "0 3 6"]]
+        ],
+        [
+          "先归并左组",
+          "比较 A 和 B 的头节点，把较小者接到结果上。",
+          [["左结果", "+1 +2 +4 +5"], ["右结果", "0 3 6"]]
+        ],
+        [
+          "两边再次归并",
+          "先接右组的 0，再从两边依次取最小头节点，最后接上 6。",
+          [["归并结果", "+0 +1 +2 +3 +4 +5 +6"]]
+        ]
+      ]
+    },
+    "ds-classic-daily-temperatures": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/daily-temperatures",
+      "kind": "bars",
+      "clip": {"name": "monotonic-stack-pattern", "sameProblem": true},
+      "steps": [
+        [
+          "存放还没等到暖日的下标",
+          "73 进栈。看到下标 1 的 74 后，弹出下标 0，等待长度写入 1。",
+          [["温度", "+73 *74 75 71 69 72 76 73"], ["栈底→栈顶", "1"], ["答案", "1 · · · · · · ·"]]
+        ],
+        [
+          "局部回暖",
+          "第 5 天的 72 高于下标 4 和 3 的温度，分别结算 1 天和 2 天。它还不比 75 暖，所以下标 2 留栈。",
+          [["温度", "73 74 *75 +71 +69 *72 76 73"], ["栈底→栈顶", "2 5"], ["答案", "1 1 · +2 +1 · · ·"]]
+        ],
+        [
+          "第 6 天下一个更暖日",
+          "76 弹出下标 5 和 2，分别等了 1 天和 4 天。末尾仍留在栈中的两天答案为 0。",
+          [["温度", "73 74 +75 71 69 +72 *76 73"], ["最终答案", "1 1 +4 2 1 +1 0 0"]]
+        ]
+      ]
+    },
+    "ds-classic-largest-rectangle-in-histogram": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/largest-rectangle-in-histogram",
+      "kind": "bars",
+      "barAreas": [null, [3, 3, 6], [2, 3, 5], [0, 5, 1]],
+      "clip": {"name": "monotonic-stack-pattern", "sameProblem": false},
+      "referenceGif": "problems/0084-Largest-Rectangle-In-Histogram/Animation/84.gif",
+      "steps": [
+        [
+          "入栈的柱子等右边界",
+          "扫过下标 2、3 时，5 与 6 递增，都可先入栈。",
+          [["柱高", "2 1 *5 *6 2 3"], ["栈底→顶", "1 2 3"]]
+        ],
+        [
+          "遇到更矮的柱子",
+          "下标 4 高度为 2。弹出高度 6 时只覆盖下标 3，矩形面积为 6。",
+          [["柱高", "2 1 5 +6 *2 3"], ["已算面积", "6×1=6"]]
+        ],
+        [
+          "矮一层反而更宽",
+          "再弹出高度 5，左侧栈顶是下标 1。可覆盖下标 2 至 3，得到 5×2=10。",
+          [["柱高", "2 *1 +5 +6 *2 3"], ["最大面积", "+10"]]
+        ],
+        [
+          "末尾加一根高度为零的柱子",
+          "哨兵迫使栈内剩余柱子出栈。高度 1 可横跨全部六根柱子，面积是 6，最大值仍为 10。",
+          [["柱高", "+2 +1 +5 +6 +2 +3 *0"], ["收尾面积", "1×6=6"], ["最大面积", "+10"]]
+        ]
+      ]
+    },
+    "ds-classic-next-greater-element-ii": {
+      "kind": "array",
+      "clip": {"name": "monotonic-stack-pattern", "sameProblem": false},
+      "steps": [
+        [
+          "第一圈寻找右边的更大值",
+          "下标 1 的 2 弹出下标 0 的 1。末尾的 1 暂时还没遇到更大值。",
+          [["环形数组", "+1 *2 1"], ["待处理", "1 2"], ["结果", "2 · ·"]]
+        ],
+        [
+          "第二圈接回开头",
+          "回到下标 0 时两者等于 1，不能弹栈。绕到下标 1 时，才结算下标 2。",
+          [["环形数组", "1 *2 +1"], ["待处理", "1"], ["结果", "2 · +2"]]
+        ],
+        [
+          "最大元素没有答案",
+          "2 无法遇到更大的值，两圈结束还在栈中，保留默认 −1。",
+          [["最终结果", "+2 +−1 +2"]]
+        ]
+      ]
+    },
+    "ds-classic-sliding-window-maximum": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/sliding-window-maximum",
+      "kind": "array",
+      "referenceGif": "problems/0239-Sliding-Window-Maximum/Animation/Animation.gif",
+      "steps": [
+        [
+          "保留还能当最大值的下标",
+          "进入 3 时淘汰更早的 1。前三个值填满窗口后，队首 3 是最大值。",
+          [["窗口", "1 *3 −1"], ["队首至队尾", "3 −1"], ["输出", "+3"]]
+        ],
+        [
+          "最大值可以连续用两次",
+          "−3 进队尾。3 还在窗口内，所以第二个窗口最大值仍是 3。",
+          [["窗口", "*3 −1 −3"], ["队首至队尾", "3 −1 −3"], ["输出", "3 +3"]]
+        ],
+        [
+          "右端的 5 接管队列",
+          "旧队首 3 出窗，从队尾去掉较小的 −3 和 −1，之后按同样规则处理余项。",
+          [["窗口", "−1 −3 *5"], ["队首至队尾", "5"], ["输出", "3 3 +5"]]
+        ],
+        [
+          "大元素接连入队",
+          "纳入 6 时从队尾移走更小的 3、5，6 成为队首。纳入 7 时同理，最后一个窗口最大值为 7。",
+          [["窗口", "3 ~6 *7"], ["队首至队尾", "*7"], ["最终输出", "3 3 5 5 +6 +7"]]
+        ]
+      ]
+    },
+    "ds-classic-valid-parentheses": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/valid-parentheses",
+      "kind": "array",
+      "clip": {"name": "stack", "sameProblem": false},
+      "steps": [
+        [
+          "打开区间时记期待值",
+          "读到三个左括号依次入栈。此时最内层要先等到右圆括号。",
+          [["正例", "[ { *( ) } ]"], ["栈底到栈顶", "] } *)"]]
+        ],
+        [
+          "先关闭最里面一层",
+          "右圆括号匹配，弹出后还等着右花括号和右方括号。最终栈空。",
+          [["正例", "[ { ( +) *} ]"], ["处理情况", "+全部匹配"]]
+        ],
+        [
+          "交叉嵌套会冲突",
+          "反例下一项为右圆括号，但栈顶期待右方括号。读到这里就可返回失败。",
+          [["反例", "( [ *) ]"], ["栈底到栈顶", ") *]"], ["结果", "+不匹配"]]
+        ]
+      ]
+    },
+    "ds-classic-maximal-rectangle": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/maximal-rectangle",
+      "kind": "grid",
+      "clip": {"name": "monotonic-stack-pattern", "sameProblem": false},
+      "steps": [
+        [
+          "把第一行当底",
+          "连续 1 的高度从第一行开始累积，中间的 0 高度为零。",
+          [["第0行", "*1 *0 *1"], ["第1行", "1 1 1"], ["第2行", "1 1 1"], ["列高", "1 0 1"]]
+        ],
+        [
+          "第二行刷新列高",
+          "两侧延续成 2，中间从 1 起步。宽 3 的全 1 矩形高度受中柱限制。",
+          [["第0行", "1 0 1"], ["第1行", "*1 *1 *1"], ["第2行", "1 1 1"], ["列高", "2 1 2"]]
+        ],
+        [
+          "第三行作为底",
+          "柱高是 [3,2,3]。下两行三列都是 1，底边宽 3、高 2，面积 6。",
+          [["第0行", "1 0 1"], ["第1行", "+1 +1 +1"], ["第2行", "+1 +1 +1"], ["列高", "3 *2 3"], ["最大", "+6"]]
+        ]
+      ]
+    },
+    "ds-classic-lonely-pixel-i": {
+      "kind": "grid",
+      "steps": [
+        [
+          "统计行和列",
+          "第 0 行有一个 B，第 1 行有两个。三列各有一个 B。",
+          [["行0", "*B W W"], ["行1", "W *B *B"], ["行2", "W W W"], ["列计数", "1 1 1"]]
+        ],
+        [
+          "只留下行列均为 1 的 B",
+          "第 0 行第 0 列满足条件。第 1 行有两个黑格，整行不能贡献。",
+          [["行0", "+B W W"], ["行1", "W ~B ~B"], ["行2", "W W W"], ["总数", "+1"]]
+        ]
+      ]
+    },
+    "ds-classic-lonely-pixel-ii": {
+      "kind": "grid",
+      "steps": [
+        [
+          "相同行归成一组",
+          "模式 BBW 出现两次，模式 WWB 出现一次。目标次数是 2。",
+          [["行0", "*B *B W"], ["行1", "*B *B W"], ["行2", "W W B"], ["模式次数", "BBW→2 WWB→1"]]
+        ],
+        [
+          "筛列并检查已占满",
+          "第 0、1 列各有两个 B，全部来自两行 BBW。第 2 列只有一个 B。",
+          [["行0", "+B +B W"], ["行1", "+B +B W"], ["行2", "W W ~B"], ["列计数", "+2 +2 1"], ["答案", "+4"]]
+        ]
+      ]
+    },
+    "ds-classic-bomb-enemy": {
+      "kind": "grid",
+      "steps": [
+        [
+          "横向遇到墙就断开",
+          "看空格 (1,1)，同行左侧有一个 E。右侧的 E 被墙 W 挡住。",
+          [["行0", "0 E 0 0"], ["行1", "+E *0 ~W ~E"], ["行2", "0 0 E 0"], ["横向", "1"]]
+        ],
+        [
+          "纵向累计同列目标",
+          "(1,1) 向上碰到一个 E，向下只有空格，合起来杀伤 2。",
+          [["行0", "0 +E 0 0"], ["行1", "+E *0 ~W ~E"], ["行2", "0 0 E 0"], ["纵向", "1"], ["候选", "+2"]]
+        ],
+        [
+          "扫描其余空格",
+          "(2,0) 同样覆盖两个 E。全盘没有能覆盖三个的空格。",
+          [["行0", "0 E 0 0"], ["行1", "+E *0 ~W E"], ["行2", "*0 0 +E 0"], ["最多", "+2"]]
+        ]
+      ]
+    },
+    "ds-classic-longest-substring-without-repeating-characters": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/longest-substring-without-repeating-characters",
+      "kind": "array",
+      "clip": {"name": "sliding-window", "sameProblem": false},
+      "steps": [
+        [
+          "读完 a、b",
+          "两个字符都首次出现，窗口从 0 开始，当前长度为 2。",
+          [["字符", "*a *b b a"], ["左端", "0"], ["最大", "+2"]]
+        ],
+        [
+          "第二个 b 令窗口失效",
+          "旧 b 下标是 1，跳到下标 2 才能将它排出。",
+          [["字符", "~a ~b *b a"], ["左端", "2"], ["当前长度", "1"]]
+        ],
+        [
+          "旧 a 已在窗口外",
+          "最后的 a 可直接纳入。左端维持 2，不能退到旧 a 的后一格。",
+          [["字符", "~a ~b +b +a"], ["左端", "2"], ["最大", "+2"]]
+        ]
+      ]
+    },
+    "ds-classic-minimum-window-substring": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/minimum-window-substring",
+      "kind": "array",
+      "clip": {"name": "sliding-window", "sameProblem": false},
+      "steps": [
+        [
+          "先扩到覆盖目标",
+          "右端扫到 C 时首次集齐 A、B、C，得到 ADOBEC。",
+          [["源串", "*A *D *O *B *E *C O D E B A N C"], ["当前", "B、A、C齐全"], ["记录", "ADOBEC"]]
+        ],
+        [
+          "删掉前端后继续",
+          "去掉 A 后缺一个 A。右边再扫到 A 才能恢复覆盖，然后继续删掉多余字符。",
+          [["源串", "~A D O B E *C *O *D *E *B *A N C"], ["可缩到", "CODEBA"]]
+        ],
+        [
+          "截出更短答案",
+          "最后一个 C 加入后，可以将左端一直缩到下标 9 的 B，得到 BANC。",
+          [["源串", "~A ~D ~O ~B ~E ~C ~O ~D ~E +B +A +N +C"], ["最短", "+BANC"]]
+        ]
+      ]
+    },
+    "ds-classic-get-equal-substrings-within-budget": {
+      "kind": "array",
+      "clip": {"name": "sliding-window", "sameProblem": false},
+      "steps": [
+        [
+          "用费用替换字符",
+          "a→b、b→c、c→d 各花 1，d→f 花 2。只需在费用数组上找窗口。",
+          [["源串", "a b c d"], ["目标", "b c d f"], ["逐位费用", "1 1 1 2"], ["预算", "3"]]
+        ],
+        [
+          "前三项刚好合格",
+          "窗口 [0,2] 的总费用为 3，可转换出长度 3。",
+          [["逐位费用", "+1 +1 +1 2"], ["当前和", "3"], ["最佳", "+3"]]
+        ],
+        [
+          "第四项入窗后缩左端",
+          "总和一度变成 5，移走前两个 1 后变回 3，新窗口只有两项。",
+          [["逐位费用", "~1 ~1 *1 *2"], ["当前和", "3"], ["最佳", "+3"]]
+        ]
+      ]
+    },
+    "ds-classic-longest-palindromic-substring": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/longest-palindromic-substring",
+      "kind": "array",
+      "referenceGif": "problems/0005-Longest Palindromic Substring/Animation/LeetCode5.gif",
+      "steps": [
+        [
+          "先试单字符中心",
+          "以第一个 b 为奇数中心，左右是 c、b，无法同时纳入。此时只能得到长度 1 的回文。",
+          [["字符", "~c *b ~b d"], ["下标", "0 *1 2 3"], ["当前最长", "+b"]]
+        ],
+        [
+          "枚举中心",
+          "字符可能自己成一个单字符回文，也可能绕两个字符之间形成偶数回文。",
+          [["字符", "c *b *b d"], ["偶数中心", "下标1与2之间"]]
+        ],
+        [
+          "从中间往外",
+          "中心两边都是 b，可以收下。下一圈 c 和 d 不等，所以停止。",
+          [["字符", "~c +b +b ~d"], ["回文", "+bb"]]
+        ]
+      ]
+    },
+    "ds-classic-multiply-strings": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/multiply-strings",
+      "kind": "array",
+      "steps": [
+        [
+          "低位正好对齐",
+          "把两个数从个位向十位编号。下标之和决定乘积要加到哪一位。",
+          [["23（低到高）", "3 2"], ["17（低到高）", "7 1"], ["待填", "0 0 0 0"]]
+        ],
+        [
+          "累加四项贡献",
+          "个位得 3×7=21，十位得 2×7+3×1=17，百位得 2×1=2。",
+          [["临时数位", "*21 *17 *2 0"], ["顺序", "个 十 百 千"]]
+        ],
+        [
+          "把低位多出的十进给高位",
+          "21 写 1、十位加 2 得 19。十位写 9、百位加 1 得 3，逆序读 391。",
+          [["完整数位", "+1 +9 +3 ~0"], ["最终", "+391"]]
+        ]
+      ]
+    },
+    "ds-classic-word-break": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/word-break",
+      "kind": "path",
+      "clip": {"name": "breadth-first-search", "sameProblem": false},
+      "steps": [
+        [
+          "用切分边界做节点",
+          "从下标 0 匹配 leet，能直接到边界 4。",
+          [["边界", "*0 *4 8"], ["已切分", "leet"], ["队列", "4"]]
+        ],
+        [
+          "扩展到字符串末尾",
+          "下标 4 开始匹配 code，直接到边界 8，说明整个字符串可拆。",
+          [["边界", "+0 +4 +8"], ["已切分", "leet code"], ["判断", "+可以"]]
+        ]
+      ]
+    },
+    "ds-classic-implement-trie-prefix-tree": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/implement-trie-prefix-tree",
+      "kind": "path",
+      "clip": {"name": "trie", "sameProblem": false},
+      "steps": [
+        [
+          "插入 apple",
+          "路径从根走过 a、p、p、l、e，只有 e 处被设为词尾。",
+          [["路径", "根 a p p l +e★"], ["词尾", "apple"]]
+        ],
+        [
+          "经过 app 并不等于搜到完整词",
+          "查询能走到第二个 p，前缀匹配成功，但这里没有结束标记。",
+          [["路径", "根 a p *p l +e★"], ["search(app)", "false"], ["startsWith(app)", "+true"]]
+        ],
+        [
+          "把 app 单独插入",
+          "节点已存在，不必添加新边，只需为第二个 p 设置词尾标记。",
+          [["路径", "根 a p +p★ l +e★"], ["search(app)", "+true"]]
+        ]
+      ]
+    },
+    "ds-classic-short-encoding-of-words": {
+      "graph": {
+        "nodes": [["r", "根", 180, 25], ["e", "e", 105, 81], ["l", "l", 250, 81], ["m", "m", 105, 137], ["s", "l", 250, 137], ["i", "i", 105, 193], ["f", "e", 250, 193], ["t", "t", 105, 249], ["b", "b", 250, 249]],
+        "edges": [["r", "e"], ["r", "l"], ["e", "m"], ["l", "s"], ["m", "i"], ["s", "f"], ["i", "t"], ["f", "b"]],
+        "frames": [["*r +t +b", []], ["+e *m +t", [0, 2, 4, 6]], ["~m +t +b", [6, 7]]]
+      },
+      "kind": "path",
+      "clip": {"name": "trie", "sameProblem": false},
+      "steps": [
+        [
+          "把后缀变成前缀",
+          "time、me、bell 反向分别是 emit、em、lleb。",
+          [["time", "根 e m i t"], ["me", "根 e m"], ["bell", "根 l l e b"]]
+        ],
+        [
+          "短词停在内部节点",
+          "两个反向词共享 e→m。me 的终点还能走到 t，因此原词 me 可以从 time# 的中间读出。",
+          [["共享路径", "根 +e *m i +t"], ["需写入", "+time# +bell#"]]
+        ],
+        [
+          "只为叶子计长",
+          "两段各长 5。写成 time#bell# 共 10 个字符。",
+          [["参考串", "+time# +bell#"], ["位置说明", "me从下标2开始"], ["总长", "+10"]]
+        ]
+      ]
+    },
+    "ds-classic-replace-words": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/replace-words",
+      "kind": "path",
+      "clip": {"name": "trie", "sameProblem": false},
+      "steps": [
+        [
+          "从词首探路",
+          "cattle 匹配 c→a→t，t 处是已标记的完整词根。",
+          [["cattle", "根 *c *a +t★ ~t ~l ~e"], ["取词根", "+cat"]]
+        ],
+        [
+          "命中第一个词尾立即结束",
+          "rattled 同理匹配 rat，其余没有词根的词保留。",
+          [["rattled", "根 *r *a +t★ ~t ~l ~e ~d"], ["句子", "the +cat was +rat"]]
+        ]
+      ]
+    },
+    "ds-classic-lowest-common-ancestor-of-a-binary-tree": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/lowest-common-ancestor-of-a-binary-tree",
+      "graph": {
+        "nodes": [["a", "3", 180, 26], ["b", "5", 109, 94], ["c", "1", 251, 94], ["d", "6", 63, 163], ["e", "2", 155, 163]],
+        "edges": [["a", "b"], ["a", "c"], ["b", "d"], ["b", "e"]],
+        "frames": [["*b +d +e", [2, 3]], ["+b *e", [3]]]
+      },
+      "kind": "path",
+      "clip": {"name": "tree-traversal", "sameProblem": false},
+      "steps": [
+        [
+          "在两侧分别找到目标",
+          "节点 5 的左、右子树分别返回 6、2，两条搜索路径在 5 相遇。",
+          [["到6", "3 *5 +6"], ["到2", "3 *5 +2"], ["最近", "+5"]]
+        ],
+        [
+          "一个目标就在祖先处",
+          "查找 5 和 2 时先在路径上遇到 5。2 在它的分支中，所以答案仍是 5。",
+          [["路径", "3 +5 *2"], ["最近", "+5"]]
+        ]
+      ]
+    },
+    "ds-classic-binary-tree-maximum-path-sum": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/binary-tree-maximum-path-sum",
+      "graph": {
+        "nodes": [["a", "−10", 180, 26], ["b", "9", 109, 94], ["c", "20", 251, 94], ["d", "15", 205, 163], ["e", "7", 297, 163]],
+        "edges": [["a", "b"], ["a", "c"], ["c", "d"], ["c", "e"]],
+        "frames": [["*c +d +e", [2, 3]], ["*a +c +d ~e", [1, 2]], ["~a ~b +c +d +e", [2, 3]]]
+      },
+      "kind": "path",
+      "referenceGif": "problems/0124-Binary-Tree-Maximum-Path-Sum/Animation/124.gif",
+      "steps": [
+        [
+          "后序收集单臂贡献",
+          "15、7 都是正贡献。考虑以 20 为最高点时，可以同时接左右两条臂。",
+          [["两条臂", "+15 *20 +7"], ["该路径和", "42"], ["单臂来源", "左=15 右=7"], ["当前最高点", "*20"]]
+        ],
+        [
+          "向上只能带一侧",
+          "向 −10 汇报时，20 只带更长的 15，单臂为 35。",
+          [["报告路径", "−10 *20 +15"], ["舍弃", "7"], ["单臂", "35"], ["汇报给父节点", "+20+15=35"]]
+        ],
+        [
+          "根节点也参与比较",
+          "根候选 9−10+35=34，小于已有路径 15→20→7 的 42。",
+          [["根路径", "9 *−10 20 15"], ["最优路径", "+15 +20 +7"], ["答案", "+42"], ["不经过根", "+15+20+7=42"]]
+        ]
+      ]
+    },
+    "ds-classic-path-sum": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/path-sum",
+      "graph": {
+        "nodes": [["a", "5", 180, 26], ["b", "4", 109, 94], ["c", "8", 251, 94], ["d", "2", 63, 163], ["e", "3", 297, 163]],
+        "edges": [["a", "b"], ["a", "c"], ["b", "d"], ["c", "e"]],
+        "frames": [["+a *b", [0]], ["+a +b ~c *d ~e", [0, 2]]]
+      },
+      "kind": "path",
+      "steps": [
+        [
+          "从根扣预算",
+          "目标 11，经过根 5 后还需要 6。向左经过 4，变为还需要 2。",
+          [["向左", "*5 *4 2"], ["剩余", "11→6→2"]]
+        ],
+        [
+          "到了叶子才能确认",
+          "到叶 2 后剩余 0。另一条 5→8→3 的和为 16。",
+          [["命中", "+5 +4 +2"], ["另一支", "5 8 3"], ["结果", "+true"]]
+        ]
+      ]
+    },
+    "ds-classic-path-sum-iii": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/path-sum-iii",
+      "graph": {
+        "nodes": [["a", "1", 180, 26], ["b", "2", 110, 94], ["c", "3", 250, 94], ["d", "1", 65, 163]],
+        "edges": [["a", "b"], ["a", "c"], ["b", "d"]],
+        "frames": [["+a *b", [0]], ["+b *d", [2]], ["~a *c", []]]
+      },
+      "kind": "path",
+      "clip": {"name": "prefix-sum", "sameProblem": false},
+      "steps": [
+        [
+          "根之前计一个空前缀",
+          "目标为 3，走 1→2 时当前前缀为 3，寻找前缀 3−3=0，命中一次。",
+          [["左支", "1 *2"], ["路径前缀", "0 1 *3"], ["已发现", "+1"]]
+        ],
+        [
+          "增加一个节点可换起点",
+          "再向左走到 1 时当前前缀为 4，减 3 得 1，可从根的孩子 2 起算。",
+          [["左支", "1 +2 *1"], ["路径前缀", "0 *1 3 *4"], ["累计", "+2"]]
+        ],
+        [
+          "回溯后检查右支",
+          "撤销左支的前缀。走到右孩子 3 时仍可用根前缀 1，得到单节点路径 [3]。",
+          [["右支", "1 +3"], ["路径前缀", "0 *1 *4"], ["累计", "+3"]]
+        ]
+      ]
+    },
+    "ds-classic-path-sum-ii": {
+      "graph": {
+        "nodes": [["a", "5", 180, 26], ["b", "3", 110, 94], ["c", "3", 250, 94], ["d", "2", 65, 163], ["e", "2", 295, 163]],
+        "edges": [["a", "b"], ["a", "c"], ["b", "d"], ["c", "e"]],
+        "frames": [["+a +b *d", [0, 2]], ["*a ~b ~d", []], ["+a +c *e", [1, 3]]]
+      },
+      "kind": "path",
+      "clip": {"name": "backtracking", "sameProblem": false},
+      "steps": [
+        [
+          "沿左支累加",
+          "到 5→3→2 的叶子，路径和正好等于 10。先保存路径副本。",
+          [["路径", "+5 +3左 +2左"], ["路径和", "+10"], ["已保存", "1条"]]
+        ],
+        [
+          "回退到共同根",
+          "离开左叶和左孩子时分别弹出。否则右侧路径会混进左边的节点。",
+          [["当前", "+5"], ["已弹出", "2左 3左"], ["已保存", "1条"]]
+        ],
+        [
+          "右支也能成立",
+          "右子树走出另一条节点路径，数值序列相同，但两条都应保留。",
+          [["路径", "+5 +3右 +2右"], ["输出", "[5,3,2] [5,3,2]"]]
+        ]
+      ]
+    },
+    "ds-classic-house-robber-iii": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/house-robber-iii",
+      "graph": {
+        "nodes": [["a", "3", 180, 26], ["b", "2", 110, 94], ["c", "3", 250, 94], ["d", "3", 65, 163], ["e", "1", 295, 163]],
+        "edges": [["a", "b"], ["a", "c"], ["b", "d"], ["c", "e"]],
+        "frames": [["*d *e", []], ["*b *c +d +e", [2, 3]], ["*a ~b ~c +d +e", [0, 1]]]
+      },
+      "kind": "path",
+      "clip": {"name": "tree-traversal", "sameProblem": false},
+      "steps": [
+        [
+          "叶子报告两种收益",
+          "左叶 3 选为 3、不选为 0。右叶 1 选为 1、不选为 0。",
+          [["左叶", "选3 不选0"], ["右叶", "选1 不选0"]]
+        ],
+        [
+          "从两侧向上合成",
+          "左孩子 2 选为 2、不选为 3。右孩子 3 选为 3、不选为 1。",
+          [["左孩子", "选2 不选3"], ["右孩子", "选3 不选1"]]
+        ],
+        [
+          "比较选根与跳过根",
+          "选根是 3+3+1=7。不选根是 max(2,3)+max(3,1)=6，因此选根更好。",
+          [["根", "+选→7 不选→6"], ["所选", "根3 左叶3 右叶1"]]
+        ]
+      ]
+    },
+    "ds-classic-number-of-provinces": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/number-of-provinces",
+      "kind": "grid",
+      "clip": {"name": "disjoint-set", "sameProblem": false},
+      "steps": [
+        [
+          "初始每座城都是一组",
+          "城市矩阵对称，只考察右上半部，略过每城到自己的对角线。",
+          [["城0", "~1 *1 0"], ["城1", "~1 ~1 0"], ["城2", "~0 ~0 ~1"], ["分组", "0 1 2"]]
+        ],
+        [
+          "合并 0 与 1",
+          "(0,1) 是 1，其余上三角都是 0。把 0 和 1 的集合合起来，城市 2 保持独立。",
+          [["城0", "~1 +1 0"], ["城1", "~1 ~1 0"], ["城2", "~0 ~0 ~1"], ["分组", "+{0,1} +{2}"], ["省份", "+2"]]
+        ]
+      ]
+    },
+    "ds-classic-redundant-connection": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/redundant-connection",
+      "graph": {
+        "nodes": [["a", "1", 94, 30], ["b", "2", 244, 30], ["c", "3", 170, 119]],
+        "edges": [["a", "b"], ["b", "c"], ["a", "c"]],
+        "frames": [["+a +b +c", [0, 1]], ["*a +b *c", [2]]]
+      },
+      "kind": "path",
+      "clip": {"name": "disjoint-set", "sameProblem": false},
+      "steps": [
+        [
+          "依次加入两条边",
+          "1 与 2 合并，再合并 2 与 3，已有路径 1—2—3。",
+          [["连通分量", "+1 +2 +3"], ["已收的边", "1—2 2—3"]]
+        ],
+        [
+          "最后一条边闭环",
+          "检查 1—3 时两个端点已同组，这条边无需加入，正是应删的边。",
+          [["原有路径", "+1 +2 +3"], ["新边", "*1—3"], ["删除", "+[1,3]"]]
+        ]
+      ]
+    },
+    "ds-classic-redundant-connection-ii": {
+      "graph": {
+        "nodes": [["a", "1", 94, 30], ["b", "2", 244, 30], ["c", "3", 170, 119]],
+        "edges": [["a", "b"], ["b", "c"], ["a", "c"]],
+        "frames": [["*a *b +c", [1, 2]], ["+a +b +c", [0, 2]]],
+        "directed": true
+      },
+      "kind": "path",
+      "clip": {"name": "disjoint-set", "sameProblem": false},
+      "steps": [
+        [
+          "第 3 个点拥有两个父亲",
+          "1→3、2→3 都指向 3。在判环前暂停使用较晚出现的 2→3。",
+          [["第一条入边", "1 *3"], ["第二条入边", "2 *3"], ["暂跳过", "2→3"]]
+        ],
+        [
+          "用其余边做连通性检查",
+          "1—2、1—3 都合并成功。没有环，说明暂时跳过的边就可以删除。",
+          [["保留的边", "+1→2 +1→3"], ["删除", "+[2,3]"]]
+        ]
+      ]
+    },
+    "ds-classic-number-of-islands": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/number-of-islands",
+      "kind": "grid",
+      "clip": {"name": "dfs-flood-fill-pattern", "sameProblem": false},
+      "referenceGif": "problems/0200-Number-of-Islands/Animation/Animation.gif",
+      "steps": [
+        [
+          "扫到第一块陆地",
+          "只连上下左右。发现 (0,0) 就算一座岛，并立即标记，避免它下次被重复加入。",
+          [["第0行", "*1 1 0 0 0"], ["第1行", "1 1 0 1 0"], ["第2行", "0 0 1 0 0"], ["第3行", "0 0 0 1 1"], ["已发现", "1"]]
+        ],
+        [
+          "同两块邻居，取出顺序不同",
+          "展开 (0,0) 时按先下后右加入邻居。BFS 先取下方，DFS 先取右方。",
+          [["第0行", "+1 *1 0 0 0"], ["第1行", "*1 1 0 1 0"], ["第2行", "0 0 1 0 0"], ["第3行", "0 0 0 1 1"], ["BFS取出", "(1,0)"], ["DFS取出", "(0,1)"]]
+        ],
+        [
+          "下一次取出的坐标也不同",
+          "BFS 刚处理了 (1,0)，新增 (1,1) 排在队尾。DFS 刚处理了 (0,1)，新增 (1,1) 压在栈顶。",
+          [["第0行", "+1 +1 0 0 0"], ["第1行", "+1 *1 0 1 0"], ["第2行", "0 0 1 0 0"], ["第3行", "0 0 0 1 1"], ["BFS 队首→队尾", "*(0,1) (1,1)"], ["DFS 栈底→栈顶", "(1,0) *(1,1)"]]
+        ],
+        [
+          "搜完整座 A 岛",
+          "BFS 顺序是左上、左下、右上、右下。DFS 是左上、右上、右下、左下。两者标到的格子相同。",
+          [["第0行", "+A +A 0 0 0"], ["第1行", "+A +A 0 1 0"], ["第2行", "0 0 1 0 0"], ["第3行", "0 0 0 1 1"], ["已搜完", "+A"]]
+        ],
+        [
+          "回到外层扫描",
+          "斜角不能连接。分别找到 B、C、D 后，合计四座岛。",
+          [["第0行", "+A +A 0 0 0"], ["第1行", "+A +A 0 *B 0"], ["第2行", "0 0 *C 0 0"], ["第3行", "0 0 0 *D *D"], ["总数", "+4"]]
+        ]
+      ]
+    },
+    "ds-classic-rotting-oranges": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/rotting-oranges",
+      "kind": "grid",
+      "clip": {"name": "breadth-first-search", "sameProblem": false},
+      "steps": [
+        [
+          "两个传播源同时出发",
+          "两个坏橘子都在时间 0 入队，后面的传播按整分钟分层。",
+          [["第0行", "*2 1 1"], ["第1行", "1 1 0"], ["第2行", "0 1 *2"], ["分钟", "0"], ["新鲜", "5"]]
+        ],
+        [
+          "第 1 分钟新感染三格",
+          "左上向右、向下传播。右下只向左传播，右中是空格。",
+          [["第0行", "+2 *2 1"], ["第1行", "*2 1 0"], ["第2行", "0 *2 +2"], ["分钟", "1"], ["新鲜", "2"]]
+        ],
+        [
+          "第 2 分钟覆盖全部",
+          "右上和中心变坏。中心虽然同时接触多个坏源，也只感染一次。",
+          [["第0行", "+2 +2 *2"], ["第1行", "+2 *2 0"], ["第2行", "0 +2 +2"], ["分钟", "+2"], ["新鲜", "+0"]]
+        ]
+      ]
+    },
+    "ds-classic-word-ladder": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/word-ladder",
+      "kind": "path",
+      "clip": {"name": "breadth-first-search", "sameProblem": false},
+      "steps": [
+        [
+          "从起点出发",
+          "每次改一个字母，hit 第一层只找到词表中的 hot。层数从起点 1 开始。",
+          [["已知路径", "+hit *hot"], ["词数", "2"]]
+        ],
+        [
+          "向两条分支扩展",
+          "hot 可去 dot 和 lot。再下一层分别走到 dog 和 log。",
+          [["甲支", "hit hot dot *dog"], ["乙支", "hit hot lot *log"], ["词数", "4"]]
+        ],
+        [
+          "任一支首次到终点",
+          "dog、log 都能再改一个字符到 cog。队列按层取出，第一次找到的长度最短。",
+          [["一条最短路", "+hit +hot +dot +dog +cog"], ["答案", "+5"]]
+        ]
+      ]
+    },
+    "ds-classic-surrounded-regions": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/surrounded-regions",
+      "kind": "grid",
+      "clip": {"name": "dfs-flood-fill-pattern", "sameProblem": false},
+      "steps": [
+        [
+          "从边界寻找保留区域",
+          "底边的 O 可以直接通到边界。标记安全后查看它的上下左右，没有其他 O 相连。",
+          [["第0行", "X X X X"], ["第1行", "X O O X"], ["第2行", "X X O X"], ["第3行", "X *O X X"]]
+        ],
+        [
+          "只翻转未标记的 O",
+          "中间的三个 O 无法用四邻走到底边，将它们换为 X。底边 O 保持原样。",
+          [["第0行", "X X X X"], ["第1行", "X *X *X X"], ["第2行", "X X *X X"], ["第3行", "X +O X X"]]
+        ]
+      ]
+    },
+    "ds-classic-minesweeper": {
+      "kind": "grid",
+      "clip": {"name": "dfs-flood-fill-pattern", "sameProblem": false},
+      "steps": [
+        [
+          "点击左上角",
+          "检查所有合法邻格，中心的 M 在斜对角，也属于八邻域。",
+          [["第0行", "*E E E"], ["第1行", "E *M E"], ["第2行", "E E E"], ["相邻雷", "+1"]]
+        ],
+        [
+          "写入数字后停下",
+          "左上角有一颗邻雷，写 1。只有八邻都没雷时才继续把邻格入队。",
+          [["第0行", "+1 E E"], ["第1行", "E M E"], ["第2行", "E E E"], ["新入队", "+0格"]]
+        ]
+      ]
+    },
+    "ds-classic-bus-routes": {
+      "kind": "path",
+      "clip": {"name": "breadth-first-search", "sameProblem": false},
+      "steps": [
+        [
+          "从站 1 上车",
+          "站 1 只在 A 线。一次登车可以到达 2 或 7，排队等检查换乘。",
+          [["A线", "*1 2 *7"], ["B线", "3 6 7"], ["已乘", "1条"]]
+        ],
+        [
+          "到共享站换线",
+          "站 7 能上 B 线。遍历 B 线即可到站 6，总共乘了两条线。",
+          [["最少换乘路线", "+1 7 +6"], ["乘车", "A线 B线"], ["答案", "+2"]]
+        ]
+      ]
+    },
+    "ds-classic-shortest-bridge": {
+      "kind": "grid",
+      "clip": {"name": "dfs-flood-fill-pattern", "sameProblem": false},
+      "steps": [
+        [
+          "先标记第一座岛",
+          "DFS 从 (0,1) 出发。这座岛只有一个格，将它作为距离 0 的 BFS 起点。",
+          [["第0行", "· +岛A ·"], ["第1行", "· · ·"], ["第2行", "· · 岛B"], ["跨水", "0"]]
+        ],
+        [
+          "扩张一圈水",
+          "三个与 A 接壤的水格能在跨一格后抵达。格子入队时标记，避免多次访问。",
+          [["第0行", "*1 +岛A *1"], ["第1行", "· *1 ·"], ["第2行", "· · 岛B"], ["跨水", "1"]]
+        ],
+        [
+          "下一圈接触第二岛",
+          "从 (1,1) 跨到 (1,2) 后就能接触岛 B。两格水即够，最后走上陆地不计。",
+          [["第0行", "· +岛A ·"], ["第1行", "· +1 +2"], ["第2行", "· · *岛B"], ["最少", "+2"]]
+        ]
+      ]
+    },
+    "ds-classic-reconstruct-itinerary": {
+      "graph": {
+        "nodes": [["j", "JFK", 146, 30], ["k", "KUL", 276, 107], ["n", "NRT", 70, 121]],
+        "edges": [["j", "k"], ["j", "n", 22], ["n", "j", 22]],
+        "frames": [["*j +k", [0]], ["*j ~k *n", [1, 2]], ["+j +n +k", [0, 1, 2]]],
+        "directed": true
+      },
+      "kind": "path",
+      "steps": [
+        [
+          "先遍历字典序靠前的票",
+          "JFK→KUL 排在 JFK→NRT 前面，KUL 没有出边，先固定到逆序结果中。",
+          [["已用票", "JFK *KUL"], ["逆序结果", "*KUL"], ["未用票", "JFK→NRT NRT→JFK"]]
+        ],
+        [
+          "回头沿剩余机票走",
+          "走 JFK→NRT→JFK，后序依次写入返程 JFK、NRT、起点 JFK。",
+          [["剩余前进路线", "JFK NRT JFK"], ["逆序结果", "KUL +JFK +NRT +JFK"]]
+        ],
+        [
+          "倒过来读行程",
+          "KUL 处是死路，最终放在末尾。每张票在正确顺序中仍然恰好用一次。",
+          [["行程", "+JFK +NRT +JFK +KUL"]]
+        ]
+      ]
+    },
+    "ds-classic-path-with-maximum-minimum-value": {
+      "kind": "grid",
+      "clip": {"name": "heap-priority-queue", "sameProblem": false},
+      "steps": [
+        [
+          "从左上候选扩展",
+          "向右路径得分 min(8,5)=5，向下是 min(8,2)=2。最大堆先取右边。",
+          [["第0行", "+8 *5"], ["第1行", "*2 7"], ["堆首", "右上得分5"]]
+        ],
+        [
+          "沿得分更高的方向到终点",
+          "从右上的 5 走到右下的 7，路径分数仍是 5。绕下边至多为 2。",
+          [["第0行", "+8 +5"], ["第1行", "~2 *7"], ["入堆候选", "终点得分5 左下得分2"]]
+        ],
+        [
+          "终点出堆即最优",
+          "余下候选的得分至多是 2，而且加一格不会提高这条路的最小值。",
+          [["第0行", "+8 +5"], ["第1行", "~2 +7"], ["答案", "+5"]]
+        ]
+      ]
+    },
+    "ds-classic-course-schedule": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/course-schedule",
+      "kind": "path",
+      "clip": {"name": "topological-sort-pattern", "sameProblem": false},
+      "steps": [
+        [
+          "无先修要求的课进队",
+          "在 0→1→2 中，只有课程 0 入度为零，可以开始。",
+          [["依赖", "+0 1 2"], ["入度", "0 1 1"], ["队列", "*0"]]
+        ],
+        [
+          "学完一门解除一条依赖",
+          "移除 0 的出边后 1 入队，再学 2，所有课程均能完成。",
+          [["已学", "+0 +1 +2"], ["剩余入度", "0 0 0"]]
+        ],
+        [
+          "环里的课不能启动",
+          "若 0 和 1 相互依赖，两者入度都是 1，一开始队列便为空。",
+          [["相互依赖", "*0 *1 *0"], ["入度", "1 1"], ["结果", "+无法修完"]]
+        ]
+      ]
+    },
+    "ds-classic-course-schedule-ii": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/course-schedule-ii",
+      "graph": {
+        "nodes": [["a", "0", 180, 26], ["b", "1", 110, 94], ["c", "2", 250, 94], ["d", "3", 180, 163]],
+        "edges": [["a", "b"], ["a", "c"], ["b", "d"], ["c", "d"]],
+        "frames": [["*a", []], ["+a *b *c", [0, 1]], ["+a +b +c *d", [2, 3]]],
+        "directed": true
+      },
+      "kind": "array",
+      "clip": {"name": "topological-sort-pattern", "sameProblem": false},
+      "steps": [
+        [
+          "统计剩余先修数",
+          "0 无先修，可以入队。课程 1、2 各缺一门，3 缺两门。",
+          [["课程", "*0 1 2 3"], ["入度", "+0 1 1 2"], ["队列", "*0"], ["已学", "空"]]
+        ],
+        [
+          "完成课程 0",
+          "它的两个直接后继入度变成零。一种合法顺序是先将 1、再将 2 放进队列。",
+          [["课程", "+0 *1 *2 3"], ["入度", "0 +0 +0 2"], ["队列", "*1 *2"], ["已学", "+0"]]
+        ],
+        [
+          "等齐两门依赖",
+          "完成 1 时 3 仍缺 2。完成 2 时 3 入度才变为零，排在最后。",
+          [["课程", "+0 +1 +2 *3"], ["入度", "0 0 0 +0"], ["最终顺序", "+0 +1 +2 +3"]]
+        ]
+      ]
+    },
+    "ds-classic-find-first-and-last-position-of-element-in-sorted-array": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/find-first-and-last-position-of-element-in-sorted-array",
+      "kind": "array",
+      "clip": {"name": "binary-search", "sameProblem": false},
+      "steps": [
+        [
+          "左边界找第一项 ≥8",
+          "从 [0,6) 开始。中点 3 的值等于 8，保留左半并把右边界移到 3。最终左边界仍为 3。",
+          [["数组", "5 7 7 *8 8 10"], ["目标", "8"], ["左界", "+3"]]
+        ],
+        [
+          "右边界找第一项 >8",
+          "中点 3 的值不满足条件，所以重新查找时把左边界移到 4。第一个大于 8 的位置是 5。",
+          [["数组", "~5 ~7 ~7 ~8 *8 +10"], ["开区间右侧", "+5"]]
+        ],
+        [
+          "得到闭区间或判缺失",
+          "8 占下标 3、4。查 6 时首个 ≥6 的下标指向 7，值不匹配。",
+          [["数组", "5 *7 7 +8 +8 10"], ["查8", "+[3,4]"], ["查6", "+[−1,−1]"]]
+        ]
+      ]
+    },
+    "ds-classic-search-a-2d-matrix-ii": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/search-a-2d-matrix-ii",
+      "kind": "grid",
+      "steps": [
+        [
+          "从右上角开始",
+          "右上值 7 大于 6，此列下方都更大，整列可以舍去。",
+          [["行0", "1 4 *7"], ["行1", "2 5 ~9"], ["行2", "3 6 ~11"]]
+        ],
+        [
+          "第二列较小就往下",
+          "当前的 4 和下一行的 5 都小于 6。在各自的行内，左边更小，整行舍去。",
+          [["行0", "~1 ~4 ~7"], ["行1", "~2 *5 ~9"], ["行2", "3 6 ~11"]]
+        ],
+        [
+          "到达第 2 行第 1 列",
+          "这里正好是 6，搜索结束。",
+          [["行0", "~1 ~4 ~7"], ["行1", "~2 ~5 ~9"], ["行2", "3 +6 ~11"], ["命中", "+(2,1)"]]
+        ]
+      ]
+    },
+    "ds-classic-search-in-rotated-sorted-array": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/search-in-rotated-sorted-array",
+      "kind": "array",
+      "clip": {"name": "binary-search-pattern", "sameProblem": true},
+      "steps": [
+        [
+          "检查中点与有序侧",
+          "中点值为 7，左半 [4,5,6,7] 有序。0 不在其数值区间内。",
+          [["数组", "4 5 6 *7 0 1 2"], ["区间", "[0,6]"]]
+        ],
+        [
+          "只留右半",
+          "剩下 [0,1,2]，中点值 1。目标 0 在左侧有序段内，继续往左。",
+          [["数组", "~4 ~5 ~6 ~7 0 *1 2"], ["区间", "[4,6]"]]
+        ],
+        [
+          "最后剩下一个候选",
+          "新中点是下标 4，值就是 0。",
+          [["数组", "~4 ~5 ~6 ~7 +0 ~1 ~2"], ["下标", "+4"]]
+        ]
+      ]
+    },
+    "ds-classic-two-sum": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/two-sum",
+      "kind": "array",
+      "clip": {"name": "hash-map-pattern", "sameProblem": false},
+      "referenceGif": "problems/0001-Two-Sum/Animation/Animation.gif",
+      "steps": [
+        [
+          "查补数再登记",
+          "扫描下标 0 的 3，需要 4。表为空，先登记 3→0。",
+          [["下标", "*0 1 2 3"], ["数组", "*3 2 4 3"], ["需要", "4"], ["哈希表", "3→0"]]
+        ],
+        [
+          "第二项也没有配对",
+          "下标 1 的 2 需要 5，仍不在表中。把 2 的下标记进去。",
+          [["下标", "+0 *1 2 3"], ["数组", "+3 *2 4 3"], ["需要", "5"], ["哈希表", "3→0 2→1"]]
+        ],
+        [
+          "读到 4 时找到旧 3",
+          "需要的补数 3 已在表中，返回两者下标 [0,2]。",
+          [["下标", "+0 1 *2 3"], ["数组", "+3 2 +4 3"], ["命中", "+3→0"], ["答案", "+[0,2]"]]
+        ],
+        [
+          "把值的配对转换成下标",
+          "这题返回的是位置。旧项 3 从哈希表读出下标 0，当前的 4 下标为 2。",
+          [["下标", "+0 1 +2 3"], ["数值", "+3 2 +4 3"], ["返回", "+[0,2]"]]
+        ]
+      ]
+    },
+    "ds-classic-lru-cache": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/lru-cache",
+      "kind": "path",
+      "clip": {"name": "doubly-linked-list", "sameProblem": false},
+      "referenceGif": "problems/0146-LRU-Cache/Animation/Animation.gif",
+      "steps": [
+        [
+          "按访问先后排列",
+          "两次 put 后键 1 更久未用，键 2 最近使用。此后读取 1 命中 10。",
+          [["旧→新", "1 2"], ["读取", "*get(1)=10"]]
+        ],
+        [
+          "命中的键挪到尾端",
+          "读过 1 后，键 2 成为最久没用的那个。容量不变。",
+          [["旧→新", "*2 +1"], ["准备写入", "put(3,30)"]]
+        ],
+        [
+          "满了就淘汰最旧项",
+          "插入 3 时删除最久没访问的键 2，并从哈希表中删掉同一个键。",
+          [["旧→新", "+1 *3"], ["已淘汰", "~2"], ["哈希可查键", "+1 +3"]]
+        ],
+        [
+          "检查淘汰后的两次读取",
+          "get(2) 查表时未命中。get(3) 命中 30，键 3 已经在尾部，无需再次改变位置。",
+          [["旧→新", "+1 +3"], ["读取键", "~2 *3"], ["返回结果", "10 −1 +30"]]
+        ]
+      ]
+    },
+    "ds-classic-subarray-sum-equals-k": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/subarray-sum-equals-k",
+      "kind": "array",
+      "clip": {"name": "prefix-sum", "sameProblem": false},
+      "steps": [
+        [
+          "先记空前缀 0",
+          "前缀和依次是 0、1、0、2、3。以某位置结尾的子数组，寻找比当前前缀少 2 的旧点。",
+          [["数组", "1 −1 2 1"], ["前缀", "0 1 0 2 3"], ["目标", "2"]]
+        ],
+        [
+          "当前前缀 2 命中两个 0",
+          "可从开头到下标 2，也可单取下标 2 的值 2。旧前缀的频数都要保留。",
+          [["前缀", "+0 1 +0 *2 3"], ["新增", "+2段"]]
+        ],
+        [
+          "末尾再命中一个 1",
+          "3−2=1，对应区间 [−1,2,1]。总共得到三段。",
+          [["前缀", "0 +1 0 2 *3"], ["新增", "+1段"], ["答案", "+3"]]
+        ]
+      ]
+    },
+    "ds-classic-count-number-of-nice-subarrays": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/count-number-of-nice-subarrays",
+      "kind": "array",
+      "clip": {"name": "prefix-sum", "sameProblem": false},
+      "steps": [
+        [
+          "只记录奇偶",
+          "奇数当作 1，偶数当作 0。前缀记录已见奇数个数。",
+          [["原数组", "1 2 1 2"], ["奇偶位", "1 0 1 0"], ["奇数前缀", "0 1 1 2 2"]]
+        ],
+        [
+          "每个前缀 2 与旧 0 配对",
+          "从下标 0 开始，截到下标 2 或 3 都有两个奇数。",
+          [["奇数前缀", "+0 1 1 *2 *2"], ["合格区间", "+[0,2] +[0,3]"], ["答案", "+2"]]
+        ]
+      ]
+    },
+    "ds-classic-merge-intervals": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/merge-intervals",
+      "kind": "array",
+      "clip": {"name": "intervals", "sameProblem": true},
+      "steps": [
+        [
+          "先按起点排序",
+          "接下来每个新段都只需和最后的合并段比较。",
+          [["排序后", "[1,3] [2,6] [8,10] [10,12] [15,18]"]]
+        ],
+        [
+          "前两个互相覆盖",
+          "2≤3，前两个段连成 [1,6]。接下来的 8>6，需要新开一段。",
+          [["输入", "+[1,3] +[2,6] *[8,10] [10,12] [15,18]"], ["当前结果", "+[1,6] *[8,10]"]]
+        ],
+        [
+          "共享一个端点也合并",
+          "[8,10] 与 [10,12] 在 10 相接。剩下 [15,18] 独立。",
+          [["输入", "[1,3] [2,6] +[8,10] +[10,12] *[15,18]"], ["结果", "+[1,6] +[8,12] +[15,18]"]]
+        ]
+      ]
+    },
+    "ds-classic-kth-largest-element-in-an-array": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/kth-largest-element-in-an-array",
+      "kind": "array",
+      "clip": {"name": "heap-priority-queue", "sameProblem": false},
+      "referenceGif": "problems/0215-Kth-Largest-Element-in-an-Array/Animation/Animation.gif",
+      "graph": {
+        "nodes": [["t", "堆顶", 180, 26], ["l", "左", 112, 91], ["r", "右", 248, 91], ["ll", "左左", 65, 153]],
+        "edges": [["t", "l"], ["t", "r"], ["l", "ll"]],
+        "frames": [["*t", [0, 1], {"t": "1", "l": "2", "r": "3", "ll": "3"}], ["*t +ll", [0, 1, 2], {"t": "2", "l": "3", "r": "3", "ll": "4"}], ["+t", [0, 1], {"t": "4", "l": "5", "r": "5", "ll": "6"}]]
+      },
+      "steps": [
+        [
+          "堆只存四个候选",
+          "读完前四项后，小根堆的最小值是 1。下面用升序列出堆里的值，以便核对。",
+          [["扫描", "*3 *2 *3 *1 2 4 5 5 6"], ["堆中四项", "*1 2 3 3"]]
+        ],
+        [
+          "比堆顶大的值替换它",
+          "下一个 2 换下 1。遇到 4 时，再用 4 换掉一个 2。",
+          [["扫描", "3 2 3 1 +2 *4 5 5 6"], ["堆中四项", "*2 3 3 4"]]
+        ],
+        [
+          "读完后取堆顶",
+          "最终四大项为 4、5、5、6。最小的 4 正好是全数组第 4 大。",
+          [["堆中四项", "+4 5 5 6"], ["答案", "+4"]]
+        ]
+      ]
+    },
+    "ds-classic-climbing-stairs": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/climbing-stairs",
+      "kind": "array",
+      "clip": {"name": "climbing-stairs-dp", "sameProblem": true},
+      "referenceGif": "problems/0070-Climbing-Stairs/Animation/Animation.gif",
+      "steps": [
+        [
+          "站在第 0 或第 1 阶",
+          "第 0 阶可以什么都不做，第 1 阶只能迈一阶，所以两项先写 1。",
+          [["阶数", "0 1 2 3 4 5"], ["走法", "+1 +1 · · · ·"]]
+        ],
+        [
+          "最后一步有两种选择",
+          "到第 2 阶可以从第 0 阶走两步，也可从第 1 阶走一步，合计 2 种。",
+          [["阶数", "+0 +1 *2 3 4 5"], ["走法", "+1 +1 *2 · · ·"]]
+        ],
+        [
+          "每一项只读前面两项",
+          "到第 3 阶有 1+2=3 种，到第 4 阶有 2+3=5 种。每一步都在合并两个不同终点的走法。",
+          [["阶数", "0 1 +2 +3 *4 5"], ["走法", "1 1 +2 +3 *5 ·"]]
+        ],
+        [
+          "向后填出所有状态",
+          "到第 5 阶，从第 3 阶来的有 3 种，从第 4 阶来的有 5 种。",
+          [["阶数", "0 1 2 +3 +4 *5"], ["走法", "1 1 2 +3 +5 *8"]]
+        ]
+      ]
+    },
+    "ds-classic-house-robber": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/house-robber",
+      "kind": "array",
+      "steps": [
+        [
+          "每间房做两种选择",
+          "到第 2 间时，拿 7 比只拿第一间的 2 更划算。",
+          [["金额", "2 *7 9 3 1"], ["前 i 间最优", "2 +7 · · ·"]]
+        ],
+        [
+          "拿第 3 间时不能拿第 2 间",
+          "旧方案收益 7，拿第三间则为 2+9=11，保留 11。",
+          [["金额", "+2 ~7 *9 3 1"], ["前 i 间最优", "+2 7 *11 · ·"]]
+        ],
+        [
+          "再拿第 5 间",
+          "前四间最多仍是 11。拿第 5 间时接上前三间的 11，结果是 12。",
+          [["金额", "+2 ~7 +9 ~3 +1"], ["前 i 间最优", "2 7 11 11 +12"]]
+        ]
+      ]
+    },
+    "ds-classic-fibonacci-number": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/fibonacci-number",
+      "kind": "array",
+      "clip": {"name": "fibonacci-dp", "sameProblem": true},
+      "steps": [
+        [
+          "第一次访问向下展开",
+          "求 F(7) 先求 F(6)，一路到 F(1)、F(0)，它们是已知边界。",
+          [["下标", "+0 +1 2 3 4 *5 *6 *7"], ["值", "0 1 · · · · · ·"]]
+        ],
+        [
+          "把已求子问题存起来",
+          "F(6)=F(5)+F(4)。算完 F(6) 后，F(7) 还要 F(5)，此时可直接读缓存。",
+          [["下标", "0 1 2 3 4 +5 +6 *7"], ["值", "0 1 1 2 3 +5 +8 ·"]]
+        ],
+        [
+          "相加得到 13",
+          "只需求一次每个下标。F(7)=8+5。",
+          [["值", "0 1 1 2 3 +5 +8 +13"]]
+        ]
+      ]
+    },
+    "ds-classic-house-robber-ii": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/house-robber-ii",
+      "kind": "array",
+      "steps": [
+        [
+          "把相邻首尾拆开",
+          "0 与 2 在圆环上相邻，不能一起选。分成省略末项、或省略首项的两种情况。",
+          [["环形下标", "*0 1 *2"], ["金额", "*2 3 *2"]]
+        ],
+        [
+          "分别求两个线性最优",
+          "[2,3] 和 [3,2] 都只能选一间。两边的最优金额都等于 3。",
+          [["省略末项", "2 +3 ~2"], ["省略首项", "~2 +3 2"], ["最大", "+3"]]
+        ]
+      ]
+    },
+    "ds-classic-best-time-to-buy-and-sell-stock-iii": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/best-time-to-buy-and-sell-stock-iii",
+      "kind": "array",
+      "steps": [
+        [
+          "跟踪四种现金状态",
+          "首日价格 2，买后现金为 −2，卖后可为 0。状态按首次买、首次卖、再次买、再次卖排列。",
+          [["价格", "*2 5 1 6"], ["现金", "−2 0 −2 0"]]
+        ],
+        [
+          "先兑现 3，再以 1 买入",
+          "第 2 天以 5 卖出赚 3。第 3 天再买成本 1，二买状态的现金为 2。",
+          [["价格", "2 +5 *1 6"], ["现金", "−1 +3 *2 3"]]
+        ],
+        [
+          "以 6 完成第二笔",
+          "二买状态的现金 2 加卖价 6，二卖状态得到 8，超过单笔最多赚的 5。",
+          [["价格", "2 5 1 *6"], ["现金", "−1 5 2 +8"], ["利润", "+8"]]
+        ]
+      ]
+    },
+    "ds-classic-0-1-knapsack": {
+      "kind": "array",
+      "clip": {"name": "knapsack-dp", "sameProblem": false},
+      "steps": [
+        [
+          "每件只有一份",
+          "容量标为 0 到 6。精确装重只允许重量 0 起步，— 表示未能装成。",
+          [["容量", "0 1 2 3 4 5 6"], ["恰好装满", "+0 — — — — — —"]]
+        ],
+        [
+          "同一件只用旧状态",
+          "处理前三件后，重量恰好 2 的最优价值是 4。加入重量 4 的最后一件时，先算容量 6，再更新较小容量。",
+          [["容量", "0 1 +2 3 4 5 *6"], ["前三件的值", "0 2 +4 6 6 8 10"], ["最后一件", "重量4 价值7"]]
+        ],
+        [
+          "利用旧状态凑成重量 6",
+          "重量 2 的旧值 4 加最后一件价值 7 得 11，超过此前的 10。两种模型本例都得到 11。",
+          [["所选重量", "+2 +4"], ["所选价值", "+4 +7"], ["两种模型", "+11"]]
+        ]
+      ]
+    },
+    "ds-classic-partition-equal-subset-sum": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/partition-equal-subset-sum",
+      "kind": "array",
+      "clip": {"name": "subset-sum-dp", "sameProblem": false},
+      "steps": [
+        [
+          "总和折成半容量",
+          "[1,5,11,5] 总和是 22，若能凑出 11，剩下的项自然也是 11。",
+          [["数组", "1 5 11 5"], ["目标", "11"], ["起始可达", "+0"]]
+        ],
+        [
+          "从大容量倒着更新",
+          "先加入 1、5 后可达 0、1、5、6。加入 11 时从旧的 0 到 11，这一项只使用一次。",
+          [["可达", "+0 1 5 6 *11"], ["分组", "+[11] +[1,5,5]"]]
+        ],
+        [
+          "奇数总和无法平分",
+          "第二组 [1,2,3,5] 的总和是 11，不能平分成两组整数。",
+          [["反例", "1 2 3 5"], ["总和", "11"], ["结果", "+不能平分"]]
+        ]
+      ]
+    },
+    "ds-classic-complete-knapsack": {
+      "kind": "array",
+      "steps": [
+        [
+          "容量从小到大更新",
+          "用重量 2、价值 4 更新精确状态。容量 4 能直接使用本轮已算出的容量 2。",
+          [["容量", "0 1 +2 3 *4 5 6 7"], ["只用重量2", "0 — +4 — *8 — 12 —"]]
+        ],
+        [
+          "纳入重量 3 的物品",
+          "容量 7 读取容量 4 的 8，再加入一件价值 5 的物品，得到 13。",
+          [["容量", "0 1 2 3 +4 5 6 *7"], ["精确价值", "0 — 4 5 +8 9 12 *13"]]
+        ],
+        [
+          "读两种结果",
+          "重量 2 可用两次。重量至多为 7 和必须等于 7，最大价值均是 13。",
+          [["选的重量", "+2 +2 +3"], ["选的价值", "+4 +4 +5"], ["结果", "+13"]]
+        ]
+      ]
+    },
+    "ds-classic-coin-change": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/coin-change",
+      "kind": "array",
+      "clip": {"name": "dp-coin-change-pattern", "sameProblem": true},
+      "steps": [
+        [
+          "建立金额表",
+          "金额 0 需要零枚。金额 1、2 可用一元面额，金额 3、4 各有面值可单独凑出。",
+          [["金额", "0 1 2 3 4 5 6"], ["最少枚数", "+0 1 2 1 1 2 —"]]
+        ],
+        [
+          "比较最后一枚硬币",
+          "面额 1、3、4 分别从旧金额 5、3、2 转移，加一的结果是 3、2、3。",
+          [["最后一枚", "1 *3 4"], ["此前金额", "5 *3 2"], ["总枚数", "3 +2 3"]]
+        ],
+        [
+          "选较好的转移",
+          "金额 6 的结果是 2。两枚都是 3。",
+          [["金额", "0 1 2 +3 4 5 *6"], ["最少枚数", "0 1 2 +1 1 2 +2"]]
+        ]
+      ]
+    },
+    "ds-classic-longest-common-subsequence": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/longest-common-subsequence",
+      "kind": "grid",
+      "clip": {"name": "lcs-dp", "sameProblem": true},
+      "steps": [
+        [
+          "表格先填短前缀",
+          "列对应 ace 的长度 0 至 3，行对应 abcde。遇到两个 a 就从左上加一。",
+          [["字符", "∅ a c e"], ["空前缀", "0 0 0 0"], ["a行", "0 *1 1 1"]]
+        ],
+        [
+          "不同字符继承较优值",
+          "b 与 a、c、e 均不同，该行各格比较上方和左方。c 与 c 相同，左上角 1 加成 2。",
+          [["字符", "∅ a c e"], ["b行", "0 +1 1 1"], ["c行", "0 1 *2 2"]]
+        ],
+        [
+          "选择 a、c、e",
+          "e 与 e 匹配，取上一行上一列的 2 加一。如下三列递增的关键点构成 ace。",
+          [["字符", "∅ a c e"], ["a行", "0 +1 1 1"], ["c行", "0 1 +2 2"], ["d行", "0 1 +2 2"], ["e行", "0 1 2 *3"]]
+        ]
+      ]
+    },
+    "ds-classic-longest-increasing-subsequence": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/longest-increasing-subsequence",
+      "kind": "array",
+      "steps": [
+        [
+          "每项先自己成序列",
+          "第三个值 2 可以接在前面的 1 后面。扫描到第一个 2，局部长度变成 2。",
+          [["数组", "3 +1 *2 2 4"], ["结尾长度", "1 +1 *2 · ·"]]
+        ],
+        [
+          "相等不能相接",
+          "第二个 2 仍然只能从 1 接过来，自己的结尾长度也是 2。",
+          [["数组", "3 +1 ~2 *2 4"], ["结尾长度", "1 1 2 *2 ·"]]
+        ],
+        [
+          "末尾接到一个 2 后面",
+          "4 可接在任一 2 后，长度更新为 3。取所有结尾中的最大值。",
+          [["数组", "3 +1 +2 2 *4"], ["结尾长度", "1 1 +2 2 +3"]]
+        ]
+      ]
+    },
+    "ds-classic-toss-strange-coins": {
+      "kind": "array",
+      "steps": [
+        [
+          "零枚硬币只有零次正面",
+          "状态 j=0 的概率为 1，j=1 尚不可达，概率为 0。",
+          [["正面次数", "0 1"], ["初始概率", "+1.00 0.00"]]
+        ],
+        [
+          "投第一枚",
+          "正面概率 0.2。抛完后，零次、一次正面的概率分别是 0.8、0.2。",
+          [["正面次数", "0 1"], ["投完第一枚", "+0.80 +0.20"]]
+        ],
+        [
+          "第二枚从两条路径贡献",
+          "一次正面可来自旧一次接反面（0.20×0.5），或旧零次接正面（0.80×0.5），相加为 0.50。",
+          [["旧状态", "零次0.80 一次0.20"], ["贡献", "+0.40 +0.10"], ["恰一次", "+0.50"]]
+        ]
+      ]
+    },
+    "ds-classic-edit-distance": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/edit-distance",
+      "kind": "array",
+      "clip": {"name": "edit-distance-dp", "sameProblem": true},
+      "steps": [
+        [
+          "替换一个字符",
+          "kitten 与 sitten 只在首字母不同，替换 k 为 s。",
+          [["原串", "*k i t t e n"], ["目标", "*s i t t i n g"], ["当前", "+sitten"]]
+        ],
+        [
+          "再替换一次",
+          "位置 4 的 e 改为 i，字符串变成 sittin。",
+          [["原串", "s i t t *e n"], ["改变后", "s i t t +i n"], ["当前", "+sittin"]]
+        ],
+        [
+          "在末尾插入 g",
+          "在尾部增加 g 给出一种三步操作。完整 DP 比较删、插、换，表的终点也为 3。",
+          [["当前", "s i t t i n"], ["目标", "s i t t i n +g"], ["最小次数", "+3"]]
+        ]
+      ]
+    },
+    "ds-classic-minimum-path-sum": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/minimum-path-sum",
+      "kind": "grid",
+      "steps": [
+        [
+          "先把首行首列累加",
+          "边上只能从一个方向到达。左上是 1，首行累加为 1、4、5，首列为 1、2、6。",
+          [["行0", "+1 +4 +5"], ["行1", "+2 · ·"], ["行2", "+6 · ·"]]
+        ],
+        [
+          "比较上方与左方的代价",
+          "中心取 min(4,2)+5=7。右中取 min(5,7)+1=6。",
+          [["行0", "1 4 +5"], ["行1", "+2 *7 *6"], ["行2", "6 · ·"]]
+        ],
+        [
+          "填完后回看较小来源",
+          "终点代价 min(6,8)+1=7，沿右上两格后一路往下。",
+          [["行0", "+1 +4 +5"], ["行1", "2 7 +6"], ["行2", "6 8 *7"], ["答案", "+7"]]
+        ]
+      ]
+    },
+    "ds-classic-unique-paths": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/unique-paths",
+      "kind": "grid",
+      "steps": [
+        [
+          "边界只有一条走法",
+          "首行始终向右，首列始终向下。起点已经到达，也初始化为 1。",
+          [["行0", "+1 +1 +1"], ["行1", "+1 · ·"], ["行2", "+1 · ·"]]
+        ],
+        [
+          "每个内部格合并两路",
+          "中心从上方有 1 条，从左方有 1 条，因此为 2。",
+          [["行0", "1 +1 1"], ["行1", "+1 *2 ·"], ["行2", "1 · ·"]]
+        ],
+        [
+          "右下角得到 6 条",
+          "正上方和正左方各有 3 条路线，两组最后一步不同，可以直接相加。",
+          [["行0", "1 1 1"], ["行1", "1 2 +3"], ["行2", "1 +3 *6"], ["答案", "+6"]]
+        ]
+      ]
+    },
+    "ds-classic-unique-paths-ii": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/unique-paths-ii",
+      "kind": "grid",
+      "steps": [
+        [
+          "遇到障碍把可达数置零",
+          "中央原本能从上、左到达。但 (1,1) 是障碍，累计计数必须清零。",
+          [["行0", "1 1 1"], ["行1", "1 *0 ·"], ["行2", "1 · ·"]]
+        ],
+        [
+          "从上下边缘绕过去",
+          "两条路径沿右边和下边抵达目的地，终点把上方的 1 与左方的 1 相加。",
+          [["行0", "1 1 +1"], ["行1", "1 ~0 +1"], ["行2", "+1 +1 *2"], ["答案", "+2"]]
+        ]
+      ]
+    },
+    "ds-classic-jump-game": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/jump-game",
+      "kind": "bars",
+      "steps": [
+        [
+          "先看可达边界",
+          "数组 [2,3,1,1,4] 中，在下标 0 起跳最多到 2。下标 1 落在范围内，可继续扩张。",
+          [["跳距", "*2 3 +1 1 4"], ["当前最远", "2"]]
+        ],
+        [
+          "在下标 1 能跳到末尾",
+          "下标 1 的跳距为 3，最远可到 1+3=4，末尾可达。",
+          [["跳距", "2 *3 1 1 +4"], ["当前最远", "+4"]]
+        ],
+        [
+          "反例到达零后停住",
+          "[3,2,1,0,4] 的前四个起跳点最多都只能到 3，无法踏上位置 4。",
+          [["跳距", "3 2 1 *0 ~4"], ["当前最远", "3"], ["结果", "+不可达"]]
+        ]
+      ]
+    },
+    "ds-classic-best-time-to-buy-and-sell-stock": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/best-time-to-buy-and-sell-stock",
+      "kind": "bars",
+      "steps": [
+        [
+          "先记下每天以前的低价",
+          "下标 1 的价格为 1，比此前的 7 低，更新可用的买价。",
+          [["价格", "7 *1 5 3 6 4"], ["最低买价", "+1"]]
+        ],
+        [
+          "在后面比较卖价",
+          "下标 2 卖可赚 4，下标 4 卖可赚 5，末尾以 4 卖又降为 3。",
+          [["价格", "7 +1 5 3 *6 4"], ["买入", "1"], ["卖出", "6"], ["最佳", "+5"]]
+        ]
+      ]
+    },
+    "ds-classic-best-time-to-buy-and-sell-stock-ii": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/best-time-to-buy-and-sell-stock-ii",
+      "kind": "bars",
+      "steps": [
+        [
+          "相邻上涨可以累加",
+          "价格 1→5 上涨 4，5→3 下跌 2，不计。",
+          [["价格", "7 +1 +5 *3 6 4"], ["相邻差", "−6 +4 −2 +3 −2"], ["已赚", "4"]]
+        ],
+        [
+          "只保留两段正差",
+          "3→6 再赚 3。两笔持仓不重叠，最后总利润为 7。",
+          [["价格", "7 +1 +5 *3 *6 4"], ["两笔利润", "+4 +3"], ["答案", "+7"]]
+        ]
+      ]
+    },
+    "ds-classic-non-overlapping-intervals": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/non-overlapping-intervals",
+      "kind": "array",
+      "clip": {"name": "activity-selection", "sameProblem": false},
+      "steps": [
+        [
+          "先留结束最早的一段",
+          "按结束时间排。第一个是 [1,2]，后续起点为 2 的区间仍可衔接。",
+          [["候选", "+[1,2] [1,3] [2,3] [3,4]"], ["已留", "+[1,2]"]]
+        ],
+        [
+          "只有一段需要删除",
+          "[1,3] 与已选择的 [1,2] 重叠。可连续保留 [2,3] 和 [3,4]。",
+          [["候选", "+[1,2] ~[1,3] +[2,3] +[3,4]"], ["删除", "+1段"]]
+        ]
+      ]
+    },
+    "ds-classic-task-scheduler": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/task-scheduler",
+      "kind": "array",
+      "steps": [
+        [
+          "先给最高频任务占位",
+          "A 出现 3 次，两次 A 之间必须隔两个单位，所以从第一个 A 到最后一个 A 至少跨 7 格。",
+          [["位置", "1 2 3 4 5 6 7"], ["先放A", "*A · · *A · · *A"]]
+        ],
+        [
+          "用 B 填两段空位",
+          "两个 B 也需要分别间隔至少两个单位。填入两个冷却框的同一格，余下空位保留空闲。",
+          [["位置", "1 2 3 4 5 6 7"], ["可行方案", "+A +B ~空闲 +A +B ~空闲 +A"], ["时长", "+7"]]
+        ]
+      ]
+    },
+    "ds-classic-minimum-number-of-arrows-to-burst-balloons": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/minimum-number-of-arrows-to-burst-balloons",
+      "kind": "array",
+      "steps": [
+        [
+          "在最早结束的气球右端放箭",
+          "先看 [1,3]，箭在 3 同时击中 [2,5]。",
+          [["气球", "+[1,3] +[2,5] [5,7] [6,8]"], ["已发箭", "*3"]]
+        ],
+        [
+          "用下一支覆盖剩下两个",
+          "[5,7] 尚未命中，在 7 射第二箭可以顺便命中 [6,8]。",
+          [["气球", "+[1,3] +[2,5] *[5,7] *[6,8]"], ["箭的位置", "+3 +7"], ["答案", "+2"]]
+        ]
+      ]
+    },
+    "ds-classic-permutations": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/permutations",
+      "kind": "path",
+      "clip": {"name": "permutations", "sameProblem": true},
+      "steps": [
+        [
+          "沿着选择树向下",
+          "先选 1，再选 2。只剩未使用的 3，补成完整排列并保存。",
+          [["当前路径", "+1 +2 +3"], ["第一个", "[1,2,3]"]]
+        ],
+        [
+          "回到前缀 1",
+          "移除 3、2 并撤销它们的使用标记，才能试下一个分支。",
+          [["回到", "*1"], ["可选", "2 3"]]
+        ],
+        [
+          "交换选择顺序",
+          "这次从 [1] 先取 3，再取 2。继续从 2 和 3 作首项，最终得到六种排列。",
+          [["当前路径", "+1 +3 +2"], ["第二个", "[1,3,2]"], ["最终数量", "+6"]]
+        ]
+      ]
+    },
+    "ds-classic-restore-ip-addresses": {
+      "algoMoocAnimation": "https://www.algomooc.com/leetcode-animation/restore-ip-addresses",
+      "kind": "path",
+      "clip": {"name": "backtracking", "sameProblem": false},
+      "steps": [
+        [
+          "从左切一到三位",
+          "第一个片段可选 1、10 或 101。先取 1，然后尝试第二段从 0 开始。",
+          [["已选", "+1"], ["未使用", "*0 1 0 2 3"], ["可取", "0"]]
+        ],
+        [
+          "零开头只能取零本身",
+          "01、010 都带前导零，必须剪枝。剩下 1023 还要切两段。",
+          [["已选", "+1 +0"], ["拒绝", "~01 ~010"], ["未使用", "1 0 2 3"]]
+        ],
+        [
+          "检查余下段与取值范围",
+          "1.0.10.23 是其中一个合法切法。若剩余位数比待填段数少，或比它的 3 倍还多，就直接返回。",
+          [["合法", "+1 +0 +10 +23"], ["例如剪枝", "~1.0.1.023"]]
+        ]
+      ]
+    }
+  }
+}

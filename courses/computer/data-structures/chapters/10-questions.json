@@ -56,7 +56,125 @@
         ]
       ]
     },
-    "number": 1
+    "number": 1,
+    "algorithm": "双指针",
+    "legacyMoved": true,
+    "leetcodeId": 11,
+    "solutionFigure": {
+      "file": "ds-classic-container-with-most-water.svg",
+      "alt": "高度：1、8、6、2、5、4、8、3、7。丢短板：端点 (0,8)：宽 8 × 高 1；左指针右移至高度 8。最大：端点 (1,8)：宽 7 × 高 7、49",
+      "caption": "盛最多水的容器 · 样例推演"
+    }
+  },
+  {
+    "id": "ds-classic-majority-element",
+    "conceptId": "ds-design",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "多数元素",
+    "difficulty": "简单",
+    "leetcodeId": 169,
+    "algorithm": "分治 · 频数",
+    "stem": "数组 [2,1,2,3,2] 保证存在出现次数超过一半的元素。找出该元素。",
+    "explanationSupplement": "整个区间的多数必在至少一半中也是多数，否则两半合起来也不能过半。递归各取一个候选，比较候选在当前区间的实际次数。底层单元素直接当作候选。\n时间 O(n log n)，递归空间 O(log n)。",
+    "source": {
+      "basis": "LeetCode 169",
+      "basisUrl": "https://leetcode.cn/problems/majority-element/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-majority-element.svg",
+      "alt": "拆分：2、1；2、3、2。候选：左：任选并列候选；右：2。合并计数：2 出现 3 次、2",
+      "caption": "多数元素 · 样例推演"
+    },
+    "number": 2
+  },
+  {
+    "id": "ds-classic-minimum-size-subarray-sum",
+    "conceptId": "ds-sequential-list",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "长度最小的子数组",
+    "difficulty": "中等",
+    "leetcodeId": 209,
+    "algorithm": "滑动窗口",
+    "stem": "正整数 [2,3,1,2,4,3] 中，找总和至少 7 的最短连续区间长度。无解返回 0。",
+    "explanationSupplement": "正数保证加入新项不减小总和、删除旧项不增大总和。每次达标后一直缩到失效，记录每个右端能形成的最短窗口。\n时间 O(n)，空间 O(1)。",
+    "source": {
+      "basis": "LeetCode 209",
+      "basisUrl": "https://leetcode.cn/problems/minimum-size-subarray-sum/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-minimum-size-subarray-sum.svg",
+      "alt": "第一次达标：[2,3,1,2]、总和 8。继续向右：[2,4,3] → [4,3]。最短：和 7、长度 2",
+      "caption": "长度最小的子数组 · 样例推演"
+    },
+    "number": 3
+  },
+  {
+    "id": "ds-classic-max-consecutive-ones-iii",
+    "conceptId": "ds-sequential-list",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "最大连续 1 的个数 III",
+    "difficulty": "中等",
+    "leetcodeId": 1004,
+    "algorithm": "滑动窗口",
+    "stem": "数组 [1,0,0,1,1,0,1] 可至多翻转两个 0。求最长的连续 1 长度。",
+    "explanationSupplement": "将 0 的代价设为 1，1 的代价设为 0。窗口里 0 超过预算就缩左端。合法窗口的所有 0 都可以翻转。\n时间 O(n)，映射成本数组使用 O(n) 空间。",
+    "source": {
+      "basis": "LeetCode 1004",
+      "basisUrl": "https://leetcode.cn/problems/max-consecutive-ones-iii/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-max-consecutive-ones-iii.svg",
+      "alt": "原数组：1、0、0、1、1、0、1。选择窗口：[0,0,1,1]；左指针跳过旧 0 后选下标 2 至 6。结果：窗口 [0,1,1,0,1]、长度 5",
+      "caption": "最大连续 1 的个数 III · 样例推演"
+    },
+    "number": 4
+  },
+  {
+    "id": "ds-classic-find-pivot-index",
+    "conceptId": "ds-sequential-list",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "寻找数组的中心下标",
+    "difficulty": "简单",
+    "leetcodeId": 724,
+    "algorithm": "前缀和",
+    "stem": "在 [1,7,3,6,5,6] 找最靠左的中心下标，使其左边和右边的总和相等。",
+    "explanationSupplement": "先求总和。扫描时维护当前项之前的前缀和，右边和等于总和减左和再减当前值。相等立即返回。\n时间 O(n)，空间 O(1)。",
+    "source": {
+      "basis": "LeetCode 724",
+      "basisUrl": "https://leetcode.cn/problems/find-pivot-index/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-find-pivot-index.svg",
+      "alt": "数组：1、7、3、6、5、6。下标 3：左 1+7+3=11；右 5+6=11。匹配：下标 3",
+      "caption": "寻找数组的中心下标 · 样例推演"
+    },
+    "number": 5
+  },
+  {
+    "id": "ds-classic-car-pooling",
+    "conceptId": "ds-sequential-list",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "拼车",
+    "difficulty": "中等",
+    "leetcodeId": 1094,
+    "algorithm": "差分 · 扫描线",
+    "stem": "载客记录为 (2,1,5)、(3,3,7)，每项分别表示人数、上车站、下车站。容量 4，判断是否超载。",
+    "explanationSupplement": "每次行程占用半开区间 [上车,下车)。只记录两个站点上的人数变化，同站上下车汇总为净变化。按站点顺序累加检查容量。\n有 n 条记录时，时间 O(n log n)，空间 O(n)。",
+    "source": {
+      "basis": "LeetCode 1094",
+      "basisUrl": "https://leetcode.cn/problems/car-pooling/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-car-pooling.svg",
+      "alt": "站点：1:+2、3:+3、5:−2、7:−3。逐站人数：2、5、3、0。判断：站点 3 有 5 人、超过 4",
+      "caption": "拼车 · 样例推演"
+    },
+    "number": 6
   },
   {
     "id": "ds-classic-merge-two-sorted-lists",
@@ -81,7 +199,15 @@
         }
       ]
     },
-    "number": 2
+    "number": 7,
+    "algorithm": "链表 · 双指针",
+    "legacyMoved": true,
+    "leetcodeId": 21,
+    "solutionFigure": {
+      "file": "ds-classic-merge-two-sorted-lists.svg",
+      "alt": "两条链：1 → 3 → 5；1 → 2 → 4。交替接尾：两头都是 1 时先取左；接着取 1、2、3、4。新链：1 → 1 → 2 → 3 → 4 → 5",
+      "caption": "合并两个有序链表 · 样例推演"
+    }
   },
   {
     "id": "ds-classic-remove-nth-node-from-end-of-list",
@@ -130,7 +256,37 @@
         ]
       ]
     },
-    "number": 3
+    "number": 8,
+    "algorithm": "链表 · 快慢指针",
+    "legacyMoved": true,
+    "leetcodeId": 19,
+    "solutionFigure": {
+      "file": "ds-classic-remove-nth-node-from-end-of-list.svg",
+      "alt": "原链：哨兵 → 1 → 2 → 3 → 4 → 5。建立间距：快指针先走 2 步；快到 5 时，慢在 3。改链接：跳过 4：3 → 5、1 → 2 → 3 → 5",
+      "caption": "删除链表的倒数第 N 个节点 · 样例推演"
+    }
+  },
+  {
+    "id": "ds-classic-merge-k-sorted-lists",
+    "conceptId": "ds-linked-list",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "合并 K 个升序链表",
+    "difficulty": "困难",
+    "leetcodeId": 23,
+    "algorithm": "链表 · 分治归并",
+    "stem": "合并三条有序链表 [1,5]、[2,4]、[0,3,6]。要求复用节点，返回合并后的升序链表。",
+    "explanationSupplement": "把链表按编号对半拆开，左右分别合并，再像普通二路归并那样选最小头节点并接到尾部。每轮每个节点最多被扫描一次，空链表直接返回另一侧。\n时间 O(N log(k+1))，除输入节点外递归空间 O(log(k+1))。",
+    "source": {
+      "basis": "LeetCode 23",
+      "basisUrl": "https://leetcode.cn/problems/merge-k-sorted-lists/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-merge-k-sorted-lists.svg",
+      "alt": "原始链表：1 → 5；2 → 4；0 → 3 → 6。第一层：2 → 4 与 0 → 3 → 6 → 0 → 2 → 3 → 4 → 6。最终：0、1、2、3、4、5、6",
+      "caption": "合并 K 个升序链表 · 样例推演"
+    },
+    "number": 9
   },
   {
     "id": "ds-classic-daily-temperatures",
@@ -174,7 +330,59 @@
         ]
       ]
     },
-    "number": 4
+    "number": 10,
+    "algorithm": "单调栈",
+    "legacyMoved": true,
+    "leetcodeId": 739,
+    "solutionFigure": {
+      "file": "ds-classic-daily-temperatures.svg",
+      "alt": "待更暖：第 3 天 71、第 4 天 69。第 5 天到达：72 > 69：弹 4；72 > 71：弹 3。填写答案：第 4 天等 1 天、第 3 天等 2 天",
+      "caption": "每日温度 · 样例推演"
+    }
+  },
+  {
+    "id": "ds-classic-largest-rectangle-in-histogram",
+    "conceptId": "ds-stack",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "柱状图中最大的矩形",
+    "difficulty": "困难",
+    "leetcodeId": 84,
+    "algorithm": "单调栈",
+    "stem": "柱高 [2,1,5,6,2,3]，每柱宽 1。求横跨连续柱子的最大矩形面积。",
+    "explanationSupplement": "每根柱作为矩形的最低高度，宽度由两侧不能跨越的位置决定。遇见更矮的柱就结算栈顶。较早的同高柱最终能一起计入后来的同高柱。\n时间 O(n)，栈空间 O(n)。",
+    "source": {
+      "basis": "LeetCode 84",
+      "basisUrl": "https://leetcode.cn/problems/largest-rectangle-in-histogram/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-largest-rectangle-in-histogram.svg",
+      "alt": "柱高：2、1、5、6、2、3。右界到达：下标 4 的 2 触发弹出 6 和 5。最大矩形：高度 5、区间 [2,3]、面积 10",
+      "caption": "柱状图中最大的矩形 · 样例推演"
+    },
+    "number": 11
+  },
+  {
+    "id": "ds-classic-next-greater-element-ii",
+    "conceptId": "ds-stack",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "下一个更大元素 II",
+    "difficulty": "中等",
+    "leetcodeId": 503,
+    "algorithm": "单调栈 · 环形数组",
+    "stem": "环 [1,2,1]。找每个位置顺时针遇到的首个严格更大值，没有则写 −1。",
+    "explanationSupplement": "模拟两遍扫描，用取模绕回开头。第一遍将未解决的下标入栈，两遍都可以弹出栈顶、记录当前较大的值。\n时间 O(n)，栈空间 O(n)。",
+    "source": {
+      "basis": "LeetCode 503",
+      "basisUrl": "https://leetcode.cn/problems/next-greater-element-ii/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-next-greater-element-ii.svg",
+      "alt": "第一圈：0:1、1:2、2:1。结算：1:2 解决 0；绕回后 1:2 又解决 2。答案：2、−1、2",
+      "caption": "下一个更大元素 II · 样例推演"
+    },
+    "number": 12
   },
   {
     "id": "ds-classic-sliding-window-maximum",
@@ -228,7 +436,15 @@
         ]
       ]
     },
-    "number": 5
+    "number": 13,
+    "algorithm": "滑动窗口 · 单调队列",
+    "legacyMoved": true,
+    "leetcodeId": 239,
+    "solutionFigure": {
+      "file": "ds-classic-sliding-window-maximum.svg",
+      "alt": "当前窗口：3、-1、-3。纳入 5：-1、-3、5；旧下标 1 已出窗，尾部两项都小于 5。队首：只留 5、最大值 5",
+      "caption": "滑动窗口最大值 · 样例推演"
+    }
   },
   {
     "id": "ds-classic-valid-parentheses",
@@ -247,7 +463,121 @@
       "basis": "LeetCode 20 · 热题 100",
       "basisUrl": "https://leetcode.cn/problems/valid-parentheses/"
     },
-    "number": 6
+    "number": 14,
+    "algorithm": "字符串 · 栈",
+    "legacyMoved": true,
+    "leetcodeId": 20,
+    "solutionFigure": {
+      "file": "ds-classic-valid-parentheses.svg",
+      "alt": "输入：[ { ( ) } ]。依次匹配：读左括号压栈；读 )、}、] 依次弹出 (、{、[。空栈：合法；对 ([)]，读到 ) 时栈顶为 [，不合法",
+      "caption": "有效的括号 · 样例推演"
+    }
+  },
+  {
+    "id": "ds-classic-maximal-rectangle",
+    "conceptId": "ds-array-matrix",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "最大矩形",
+    "difficulty": "困难",
+    "leetcodeId": 85,
+    "algorithm": "单调栈 · 矩阵",
+    "stem": "矩阵三行为 101、111、111。求全为 1 的最大矩形面积。",
+    "explanationSupplement": "把每一行当作底边。同一列的连续 1 高度遇 0 清零、遇 1 加一。对每行得到的柱状图做一次单调栈并取最大。\n时间 O(mn)，辅助空间 O(n)，n 为列数。",
+    "source": {
+      "basis": "LeetCode 85",
+      "basisUrl": "https://leetcode.cn/problems/maximal-rectangle/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-maximal-rectangle.svg",
+      "alt": "原矩阵：1、0、1；1、1、1；1、1、1。逐行高度：[1,0,1]、[2,1,2]、[3,2,3]。末行结算：最低 2、宽 3、面积 6",
+      "caption": "最大矩形 · 样例推演"
+    },
+    "number": 15
+  },
+  {
+    "id": "ds-classic-lonely-pixel-i",
+    "conceptId": "ds-array-matrix",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "孤独像素 I",
+    "difficulty": "中等",
+    "leetcodeId": 531,
+    "algorithm": "矩阵 · 行列计数",
+    "stem": "网格 BWW、WBB、WWW 中，数出行和列都只有一个黑格的黑像素。",
+    "explanationSupplement": "第一次遍历计算行、列黑格数。第二次检查黑格是否同时满足两个计数等于 1。白格都不计入。\n时间 O(mn)，空间 O(m+n)。",
+    "source": {
+      "basis": "LeetCode 531",
+      "basisUrl": "https://leetcode.cn/problems/lonely-pixel-i/",
+      "alternate": [
+        {
+          "label": "公开题解参考",
+          "url": "https://leetcode.doocs.org/en/lc/531/"
+        }
+      ]
+    },
+    "solutionFigure": {
+      "file": "ds-classic-lonely-pixel-i.svg",
+      "alt": "矩阵：B、W、W；W、B、B；W、W、W。计数：行 1,2,0；列 1,1,1。命中：只有 (0,0)、1",
+      "caption": "孤独像素 I · 样例推演"
+    },
+    "number": 16
+  },
+  {
+    "id": "ds-classic-lonely-pixel-ii",
+    "conceptId": "ds-array-matrix",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "孤独像素 II",
+    "difficulty": "中等",
+    "leetcodeId": 533,
+    "algorithm": "矩阵 · 行模式哈希",
+    "stem": "矩阵 BBW、BBW、WWB，target=2。要求所在行和列恰有两个 B，而且这些列中的黑格所在行必须完全相同。求满足条件的黑格数。",
+    "explanationSupplement": "把完全相同的行作为一个模式，统计出现次数。若一个模式恰好出现 target 次，且该行和所查列的黑格数都等于 target，这些相同行就已经占满该列的黑格。\n平均时间 O(mn)，辅助空间 O(mn)。",
+    "source": {
+      "basis": "LeetCode 533",
+      "basisUrl": "https://leetcode.cn/problems/lonely-pixel-ii/",
+      "alternate": [
+        {
+          "label": "公开题解参考",
+          "url": "https://leetcode.doocs.org/en/lc/533/"
+        }
+      ]
+    },
+    "solutionFigure": {
+      "file": "ds-classic-lonely-pixel-ii.svg",
+      "alt": "行模式：BBW×2、WWB×1。列计数：2、2、1。有效：前两列均被两行 BBW 占满、4",
+      "caption": "孤独像素 II · 样例推演"
+    },
+    "number": 17
+  },
+  {
+    "id": "ds-classic-bomb-enemy",
+    "conceptId": "ds-array-matrix",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "轰炸敌人",
+    "difficulty": "中等",
+    "leetcodeId": 361,
+    "algorithm": "矩阵扫描 · 分段计数",
+    "stem": "棋盘 0E00、E0WE、00E0，0 是空格、E 是目标、W 是墙。从任一空格沿同行、同列统计目标，遇墙停止。最多覆盖几个？",
+    "explanationSupplement": "由墙切开的连续线段内，每个空格可以覆盖同样多的同行或同列目标。只在遇到新段时重算该段的数量，空格用行段和列段的数量相加。\n时间 O(mn)，辅助空间 O(n)，n 为列数。",
+    "source": {
+      "basis": "LeetCode 361",
+      "basisUrl": "https://leetcode.cn/problems/bomb-enemy/",
+      "alternate": [
+        {
+          "label": "公开题解参考",
+          "url": "https://leetcode.doocs.org/en/lc/361/"
+        }
+      ]
+    },
+    "solutionFigure": {
+      "file": "ds-classic-bomb-enemy.svg",
+      "alt": "网格：0、E、0、0；E、0、W、E；0、0、E、0。观察中心 (1,1)：该行墙左一段有 1 个 E；该列贯通有 1 个 E。最优：两个方向合计 2",
+      "caption": "轰炸敌人 · 样例推演"
+    },
+    "number": 18
   },
   {
     "id": "ds-classic-longest-substring-without-repeating-characters",
@@ -301,7 +631,15 @@
         ]
       ]
     },
-    "number": 7
+    "number": 19,
+    "algorithm": "滑动窗口",
+    "legacyMoved": true,
+    "leetcodeId": 3,
+    "solutionFigure": {
+      "file": "ds-classic-longest-substring-without-repeating-characters.svg",
+      "alt": "原串：a、b、b、a。第二个 b 到达：旧 b 的下标为 1；左端跳到 2，窗口只留 b。再读 a：窗口 ba、最长 2",
+      "caption": "无重复字符的最长子串 · 样例推演"
+    }
   },
   {
     "id": "ds-classic-minimum-window-substring",
@@ -345,7 +683,169 @@
         ]
       ]
     },
-    "number": 8
+    "number": 20,
+    "algorithm": "滑动窗口 · 字符计数",
+    "legacyMoved": true,
+    "leetcodeId": 76,
+    "solutionFigure": {
+      "file": "ds-classic-minimum-window-substring.svg",
+      "alt": "目标：A、B、C。首次满足：ADOBEC；继续向右寻找更短的合格窗口。缩到最后：BANC、长度 4",
+      "caption": "最小覆盖子串 · 样例推演"
+    }
+  },
+  {
+    "id": "ds-classic-get-equal-substrings-within-budget",
+    "conceptId": "ds-strings",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "尽可能使字符串相等",
+    "difficulty": "中等",
+    "leetcodeId": 1208,
+    "algorithm": "滑动窗口",
+    "stem": "把 abcd 的连续一段变成 bcdf 的对应片段，字符修改成本是编码差的绝对值。总预算 3，求最长长度。",
+    "explanationSupplement": "先把每个位置转成非负成本。两个边界都只向前移动。总成本超预算时从左删，留下当前右端能形成的最长合法窗口。\n时间 O(n)，映射成本数组使用 O(n) 空间。",
+    "source": {
+      "basis": "LeetCode 1208",
+      "basisUrl": "https://leetcode.cn/problems/get-equal-substrings-within-budget/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-get-equal-substrings-within-budget.svg",
+      "alt": "对齐：abcd、bcdf。差值：1、1、1、2。预算 3：[1,1,1]、最长 3",
+      "caption": "尽可能使字符串相等 · 样例推演"
+    },
+    "number": 21
+  },
+  {
+    "id": "ds-classic-longest-palindromic-substring",
+    "conceptId": "ds-strings",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "最长回文子串",
+    "difficulty": "中等",
+    "leetcodeId": 5,
+    "algorithm": "中心扩展",
+    "stem": "在字符串 cbbd 中找最长的连续回文片段。",
+    "explanationSupplement": "任何回文都能围绕一个字符或两个字符之间扩张。枚举奇、偶中心，左右相等时向外扩，首次失败后的内部仍是回文。\n时间 O(n²)，除结果串外空间 O(1)。",
+    "source": {
+      "basis": "LeetCode 5",
+      "basisUrl": "https://leetcode.cn/problems/longest-palindromic-substring/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-longest-palindromic-substring.svg",
+      "alt": "输入：c、b、b、d。偶数中心：b ← 中心 → b；c 与 d 不相等，停止。答案：bb",
+      "caption": "最长回文子串 · 样例推演"
+    },
+    "number": 22
+  },
+  {
+    "id": "ds-classic-multiply-strings",
+    "conceptId": "ds-strings",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "字符串相乘",
+    "difficulty": "中等",
+    "leetcodeId": 43,
+    "algorithm": "竖式乘法 · 字符串",
+    "stem": "两个非负整数字符串 \"23\"、\"17\"。不用大整数转换，返回乘积字符串。",
+    "explanationSupplement": "从低位向高位给数字编号。同一对数位的乘积贡献到 i+j 位。先把所有贡献记在格子中，再从低位逐格进位，最后去掉前导零。\n时间 O(mn)，空间 O(m+n)。",
+    "source": {
+      "basis": "LeetCode 43",
+      "basisUrl": "https://leetcode.cn/problems/multiply-strings/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-multiply-strings.svg",
+      "alt": "数位贡献：个位 3×7=21；十位 2×7+3×1=17；百位 2×1=2。进位：低到高：21,17,2 → 1,19,2 → 1,9,3。读回：391",
+      "caption": "字符串相乘 · 样例推演"
+    },
+    "number": 23
+  },
+  {
+    "id": "ds-classic-word-break",
+    "conceptId": "ds-strings",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "单词拆分",
+    "difficulty": "中等",
+    "leetcodeId": 139,
+    "algorithm": "BFS · 可达下标",
+    "stem": "用字典 {leet,code} 判断 leetcode 能否完全拆成字典单词，单词可重复使用。",
+    "explanationSupplement": "下标 i 表示前 i 个字符已经切好。对每个字典词，若从 i 开始匹配则连到 i+词长。每个边界只入队一次，能到串末尾就成功。\n时间 O(n·D·L)，空间 O(n)，D 为词数，L 为最大词长。",
+    "source": {
+      "basis": "LeetCode 139",
+      "basisUrl": "https://leetcode.cn/problems/word-break/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-word-break.svg",
+      "alt": "切分边界：0、4、8。BFS 扩展：0 — leet → 4 — code → 8。结果：到达串尾、true",
+      "caption": "单词拆分 · 样例推演"
+    },
+    "number": 24
+  },
+  {
+    "id": "ds-classic-implement-trie-prefix-tree",
+    "conceptId": "ds-strings",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "实现 Trie（前缀树）",
+    "difficulty": "中等",
+    "leetcodeId": 208,
+    "algorithm": "字典树",
+    "stem": "插入 apple，检查 app 是否为完整词和是否为前缀。再插入 app 并重新检查是否为完整词。",
+    "explanationSupplement": "字符对应树边。完整词搜索除了能走完整条路径，还要求终点被标记为词尾；前缀查询只要求路径存在。\n单次操作时间 O(L)，总存储 O(S)，L 为本次词长、S 为已插入字符总数。",
+    "source": {
+      "basis": "LeetCode 208",
+      "basisUrl": "https://leetcode.cn/problems/implement-trie-prefix-tree/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-implement-trie-prefix-tree.svg",
+      "alt": "插入 apple：根 → a → p → p → l → e✓。查 app：路径存在、词尾未标记。插入 app 后：app 的终点也打勾、完整词",
+      "caption": "实现 Trie（前缀树） · 样例推演"
+    },
+    "number": 25
+  },
+  {
+    "id": "ds-classic-short-encoding-of-words",
+    "conceptId": "ds-strings",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "单词的压缩编码",
+    "difficulty": "中等",
+    "leetcodeId": 820,
+    "algorithm": "反向字典树",
+    "stem": "单词 [time,me,bell] 用 # 分隔写进一个参考串，每个词可以从某段的中间读到 #。求最短参考串长度。",
+    "explanationSupplement": "可被更长词的后缀覆盖的词无需单独写入。把单词反向插入字典树，较短后缀成为较长词路径的前缀。去重后只计算叶节点的原词长度加一。\n时间 O(S)，空间 O(S)，S 为全部字符数。",
+    "source": {
+      "basis": "LeetCode 820",
+      "basisUrl": "https://leetcode.cn/problems/short-encoding-of-words/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-short-encoding-of-words.svg",
+      "alt": "反转：emit、em、lleb。共享路径：根 → e → m：me 不是叶；继续 i → t：time 是叶。编码：time#bell#、长度 10",
+      "caption": "单词的压缩编码 · 样例推演"
+    },
+    "number": 26
+  },
+  {
+    "id": "ds-classic-replace-words",
+    "conceptId": "ds-strings",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "单词替换",
+    "difficulty": "中等",
+    "leetcodeId": 648,
+    "algorithm": "字典树 · 最短前缀",
+    "stem": "用词根 cat、bat、rat 替换句子 the cattle was rattled 中具有这些前缀的词，同一词选最短词根。",
+    "explanationSupplement": "把词根放进 Trie。沿原词查找，第一个命中的词尾就是最短前缀。遇见缺边或拼完整个词仍未命中时保留原词。\n时间 O(S+T)，额外空间 O(S)，S 为词根总长度、T 为句子长度。",
+    "source": {
+      "basis": "LeetCode 648",
+      "basisUrl": "https://leetcode.cn/problems/replace-words/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-replace-words.svg",
+      "alt": "词根：cat、bat、rat。查词：cattle：c→a→t✓；rattled：r→a→t✓。结果：the cat was rat",
+      "caption": "单词替换 · 样例推演"
+    },
+    "number": 27
   },
   {
     "id": "ds-classic-lowest-common-ancestor-of-a-binary-tree",
@@ -364,7 +864,15 @@
       "basis": "LeetCode 236 · 热题 100",
       "basisUrl": "https://leetcode.cn/problems/lowest-common-ancestor-of-a-binary-tree/"
     },
-    "number": 9
+    "number": 28,
+    "algorithm": "树 · 后序 DFS",
+    "legacyMoved": true,
+    "leetcodeId": 236,
+    "solutionFigure": {
+      "file": "ds-classic-lowest-common-ancestor-of-a-binary-tree.svg",
+      "alt": "树枝：3 → 5 → 6；3 → 5 → 2；3 → 1。子树回传：左支找到 6、右支找到 2。首个汇合：节点 5、最近公共祖先",
+      "caption": "二叉树的最近公共祖先 · 样例推演"
+    }
   },
   {
     "id": "ds-classic-binary-tree-maximum-path-sum",
@@ -409,7 +917,169 @@
         ]
       ]
     },
-    "number": 10
+    "number": 29,
+    "algorithm": "树形动态规划",
+    "legacyMoved": true,
+    "leetcodeId": 124,
+    "solutionFigure": {
+      "file": "ds-classic-binary-tree-maximum-path-sum.svg",
+      "alt": "节点 20 的两侧：15 → 20 ← 7。本地路径：15 → 20 → 7、合计 42。向父节点上传：只能取一侧继续：20+15=35",
+      "caption": "二叉树中的最大路径和 · 样例推演"
+    }
+  },
+  {
+    "id": "ds-classic-path-sum",
+    "conceptId": "ds-traversal",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "路径总和",
+    "difficulty": "简单",
+    "leetcodeId": 112,
+    "algorithm": "递归 · 树",
+    "stem": "树根 5 的孩子为 4、8。节点 4 的左孩子是叶子 2，节点 8 的右孩子是叶子 3。是否有根到叶的路径和等于 11？",
+    "explanationSupplement": "把递归参数理解为剩余预算。每到一层，从预算扣掉当前节点值。只有叶子能决定是否走完，内部节点即使刚好用完预算仍要继续。\n时间 O(n)，递归空间 O(h)，h 为树高。",
+    "source": {
+      "basis": "LeetCode 112",
+      "basisUrl": "https://leetcode.cn/problems/path-sum/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-path-sum.svg",
+      "alt": "起点：预算 11、5。向下：选 4：余 2；选 8：余 −2。命中：5 → 4 → 2、11",
+      "caption": "路径总和 · 样例推演"
+    },
+    "number": 30
+  },
+  {
+    "id": "ds-classic-path-sum-iii",
+    "conceptId": "ds-traversal",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "路径总和 III",
+    "difficulty": "中等",
+    "leetcodeId": 437,
+    "algorithm": "树 DFS · 路径前缀和",
+    "stem": "树根 1，左孩子 2 的左孩子为 1，右孩子为 3。只走父到子，起点和终点可为任意节点。问和为 3 的路径数。",
+    "explanationSupplement": "沿 DFS 维护当前根到节点路径的前缀频数。遇到新前缀 P，用旧的 P−target 数出以本节点结尾的路径。离开节点时撤销它的前缀，防止跨到另一支。\n平均时间 O(n)，同时保留的前缀与栈为 O(h)。",
+    "source": {
+      "basis": "LeetCode 437",
+      "basisUrl": "https://leetcode.cn/problems/path-sum-iii/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-path-sum-iii.svg",
+      "alt": "树分支：左：1 → 2 → 1；右：1 → 3。匹配段：左路 [1,2]、[2,1]；右路 [3]。计数：3 条",
+      "caption": "路径总和 III · 样例推演"
+    },
+    "number": 31
+  },
+  {
+    "id": "ds-classic-path-sum-ii",
+    "conceptId": "ds-traversal",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "路径总和 II",
+    "difficulty": "中等",
+    "leetcodeId": 113,
+    "algorithm": "树 DFS · 回溯",
+    "stem": "树根 5 的左右孩子都为 3，各有一个叶子 2。找出所有根到叶总和为 10 的路径，每条按经过的值输出。",
+    "explanationSupplement": "维护当前路径和值，访问节点时压入，返回时弹出。仅在叶子处检查目标；命中时保存路径副本，相同值序列也可能来自不同节点。\n搜索本身 O(n)，复制结果另用 O(Rh) 时间，临时空间 O(h)。",
+    "source": {
+      "basis": "LeetCode 113",
+      "basisUrl": "https://leetcode.cn/problems/path-sum-ii/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-path-sum-ii.svg",
+      "alt": "根：5。两条真实分支：左：5 → 3 → 2；右：5 → 3 → 2。结果：两条都在叶子命中、和 10",
+      "caption": "路径总和 II · 样例推演"
+    },
+    "number": 32
+  },
+  {
+    "id": "ds-classic-house-robber-iii",
+    "conceptId": "ds-traversal",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "打家劫舍 III",
+    "difficulty": "中等",
+    "leetcodeId": 337,
+    "algorithm": "树形动态规划",
+    "stem": "树根 3，左孩子 2 的孩子为 3，右孩子 3 的孩子为 1。父子不能同时选，求最大总值。",
+    "explanationSupplement": "后序计算每个点的选与不选。选当前点必须跳过两个孩子，不选则左右孩子可各自取较优状态。根取两者最大。\n时间 O(n)，递归空间 O(h)。",
+    "source": {
+      "basis": "LeetCode 337",
+      "basisUrl": "https://leetcode.cn/problems/house-robber-iii/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-house-robber-iii.svg",
+      "alt": "两侧状态：左子树：选 2；不选 3；右子树：选 3；不选 1。根的两种选择：选根 3+3+1；不选根 3+3。答案：7",
+      "caption": "打家劫舍 III · 样例推演"
+    },
+    "number": 33
+  },
+  {
+    "id": "ds-classic-number-of-provinces",
+    "conceptId": "ds-disjoint",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "省份数量",
+    "difficulty": "中等",
+    "leetcodeId": 547,
+    "algorithm": "并查集 · 连通分量",
+    "stem": "城市矩阵 [[1,1,0],[1,1,0],[0,0,1]] 中 1 表示直连。求连通分量数。",
+    "explanationSupplement": "每城先独立成组。无向矩阵对称，只扫上三角。每次把两个不同组接在一起，分量数减一。\n时间 O(n² α(n))，空间 O(n)。",
+    "source": {
+      "basis": "LeetCode 547",
+      "basisUrl": "https://leetcode.cn/problems/number-of-provinces/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-number-of-provinces.svg",
+      "alt": "初始：城市 0、城市 1、城市 2。合并：0 与 1 直连；{0,1}、{2}。结果：2 个组",
+      "caption": "省份数量 · 样例推演"
+    },
+    "number": 34
+  },
+  {
+    "id": "ds-classic-redundant-connection",
+    "conceptId": "ds-disjoint",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "冗余连接",
+    "difficulty": "中等",
+    "leetcodeId": 684,
+    "algorithm": "并查集 · 判环",
+    "stem": "一棵无向树加入一条边后得到 [[1,2],[2,3],[1,3]]。找出可以删除且在输入中最后出现的边。",
+    "explanationSupplement": "按输入顺序加边。两端已经连通时，新边会将路径闭合成环。由于只加入了一条额外边，首次合并失败的就是环中最后出现的边。\n时间 O(n α(n))，空间 O(n)。",
+    "source": {
+      "basis": "LeetCode 684",
+      "basisUrl": "https://leetcode.cn/problems/redundant-connection/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-redundant-connection.svg",
+      "alt": "前两条边：1 — 2 — 3。第三条边：1 与 3 已同根；第三条边闭合成环。答案：删 [1,3]",
+      "caption": "冗余连接 · 样例推演"
+    },
+    "number": 35
+  },
+  {
+    "id": "ds-classic-redundant-connection-ii",
+    "conceptId": "ds-disjoint",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "冗余连接 II",
+    "difficulty": "困难",
+    "leetcodeId": 685,
+    "algorithm": "并查集 · 有向入度",
+    "stem": "原本是一棵有根有向树，再加入一条边。给定 [[1,2],[1,3],[2,3]]，应删哪条边才能恢复有根树？有多个答案取最后出现者。",
+    "explanationSupplement": "先找拥有两个父节点的点。暂不加入它第二条入边，再用并查集检测其余边是否闭环。如果仍有环，删第一条入边；否则删第二条。没有双亲时，删最后完成环的边。\n时间 O(n α(n))，空间 O(n)。",
+    "source": {
+      "basis": "LeetCode 685",
+      "basisUrl": "https://leetcode.cn/problems/redundant-connection-ii/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-redundant-connection-ii.svg",
+      "alt": "双亲：3 ← 1；3 ← 2。先跳过后入边：[2,3]；剩余 1→2、1→3 无环。答案：删 [2,3]",
+      "caption": "冗余连接 II · 样例推演"
+    },
+    "number": 36
   },
   {
     "id": "ds-classic-number-of-islands",
@@ -473,7 +1143,15 @@
         ]
       ]
     },
-    "number": 11
+    "number": 37,
+    "algorithm": "四邻网格 · DFS / BFS",
+    "legacyMoved": true,
+    "leetcodeId": 200,
+    "solutionFigure": {
+      "file": "ds-classic-number-of-islands.svg",
+      "alt": "用字母标连通分量：A、A、·、·、·；A、A、·、B、·；·、·、C、·、·；·、·、·、D、D。种子：每遇未标记陆地，就完整访问一座岛。结果：A、B、C、D、4 座岛",
+      "caption": "岛屿数量（DFS / BFS） · 样例推演"
+    }
   },
   {
     "id": "ds-classic-rotting-oranges",
@@ -517,7 +1195,175 @@
         ]
       ]
     },
-    "number": 12
+    "number": 38,
+    "algorithm": "网格 · 多源 BFS",
+    "legacyMoved": true,
+    "leetcodeId": 994,
+    "solutionFigure": {
+      "file": "ds-classic-rotting-oranges.svg",
+      "alt": "时刻 0：源点 (0,0) 与 (2,2)。第 1 分钟：新腐烂 (0,1)、(1,0)、(2,1)。第 2 分钟：新腐烂 (0,2)、(1,1)、清空新鲜格",
+      "caption": "腐烂的橘子（多源 BFS） · 样例推演"
+    }
+  },
+  {
+    "id": "ds-classic-word-ladder",
+    "conceptId": "ds-graph-traverse",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "单词接龙",
+    "difficulty": "困难",
+    "leetcodeId": 127,
+    "algorithm": "BFS · 最短路",
+    "stem": "从 hit 变到 cog，每次修改一个字母且结果须在字典 [hot,dot,dog,lot,log,cog] 中。最短序列有几个单词？无解返回 0。",
+    "explanationSupplement": "把单词视为点。只生成每一位改成 26 个字母的候选，在字典中命中就入队并移出未访问集合。第一次到终点即最短。\n平均时间 O(N·26·L²)，空间 O(NL)，L 为词长。",
+    "source": {
+      "basis": "LeetCode 127",
+      "basisUrl": "https://leetcode.cn/problems/word-ladder/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-word-ladder.svg",
+      "alt": "第 1 层：hit。扩展：hot → {dot,lot} → {dog,log}。首次抵达：cog、第 5 层",
+      "caption": "单词接龙 · 样例推演"
+    },
+    "number": 39
+  },
+  {
+    "id": "ds-classic-surrounded-regions",
+    "conceptId": "ds-graph-traverse",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "被围绕的区域",
+    "difficulty": "中等",
+    "leetcodeId": 130,
+    "algorithm": "多源 BFS · 边界",
+    "stem": "棋盘 XXXX / XOOX / XXOX / XOXX。把无法通过四邻连接到边界的 O 翻为 X。",
+    "explanationSupplement": "反向保护从边界出发能到达的 O。把它们标为安全并扩展，扫描结束后只有尚未标记的 O 需要翻转。\n时间 O(mn)，空间 O(mn)。",
+    "source": {
+      "basis": "LeetCode 130",
+      "basisUrl": "https://leetcode.cn/problems/surrounded-regions/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-surrounded-regions.svg",
+      "alt": "初始：XXXX；XOOX；XXOX；XOXX。边界起点：第 3 行第 1 列的 O 可保留。翻转后：XXXX；XXXX；XXXX；XOXX",
+      "caption": "被围绕的区域 · 样例推演"
+    },
+    "number": 40
+  },
+  {
+    "id": "ds-classic-minesweeper",
+    "conceptId": "ds-graph-traverse",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "扫雷游戏",
+    "difficulty": "中等",
+    "leetcodeId": 529,
+    "algorithm": "BFS · 八邻域",
+    "stem": "棋盘三行为 EEE、EME、EEE，点击左上角。E 为未翻开的空格，M 为雷。输出更新后的棋盘。",
+    "explanationSupplement": "点到雷写 X。点到空格时统计八邻雷数，有雷则写出数量并停止扩展，零雷才将未翻开的空邻居入队。入队时记住坐标，防止重复处理。\n时间 O(mn)，空间 O(mn)。",
+    "source": {
+      "basis": "LeetCode 529",
+      "basisUrl": "https://leetcode.cn/problems/minesweeper/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-minesweeper.svg",
+      "alt": "初始：E、E、E；E、M、E；E、E、E。点击左上：相邻 (1,1) 有雷、记作 1。更新：1、E、E；E、M、E；E、E、E",
+      "caption": "扫雷游戏 · 样例推演"
+    },
+    "number": 41
+  },
+  {
+    "id": "ds-classic-bus-routes",
+    "conceptId": "ds-graph-traverse",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "公交路线",
+    "difficulty": "困难",
+    "leetcodeId": 815,
+    "algorithm": "BFS · 公交线路",
+    "stem": "A 线 [1,2,7]，B 线 [3,6,7]。从站 1 到站 6，最少乘坐几条线路？",
+    "explanationSupplement": "预先记下每个站的线路。BFS 的一层对应再坐一条线。每条线路只扩展一次，车上遇到未见过的站才加入下一层。\n设总停靠记录为 S，平均时间 O(S)，空间 O(S)。",
+    "source": {
+      "basis": "LeetCode 815",
+      "basisUrl": "https://leetcode.cn/problems/bus-routes/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-bus-routes.svg",
+      "alt": "起点：站 1、0 条线。第一层：A 线 → 站 1、2、7。第二层：站 7 转 B 线 → 站 6、2 条线",
+      "caption": "公交路线 · 样例推演"
+    },
+    "number": 42
+  },
+  {
+    "id": "ds-classic-shortest-bridge",
+    "conceptId": "ds-graph-traverse",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "最短的桥",
+    "difficulty": "中等",
+    "leetcodeId": 934,
+    "algorithm": "DFS + 多源 BFS",
+    "stem": "网格 [[0,1,0],[0,0,0],[0,0,1]] 恰有两座四邻岛。最少把几格水改成陆地才能连通？",
+    "explanationSupplement": "先 DFS 标记第一座岛，再以该岛所有格子作为距离 0 的 BFS 起点。每跨一格水距离加一。首次接触未标记陆地就返回已经跨过的水格数。\n时间 O(mn)，空间 O(mn)。",
+    "source": {
+      "basis": "LeetCode 934",
+      "basisUrl": "https://leetcode.cn/problems/shortest-bridge/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-shortest-bridge.svg",
+      "alt": "网格：0、A、0；0、0、0；0、0、B。逐层扩展：第 0 层 A；第 1 层水；第 2 层水。接到 B：桥经过两个水格、2",
+      "caption": "最短的桥 · 样例推演"
+    },
+    "number": 43
+  },
+  {
+    "id": "ds-classic-reconstruct-itinerary",
+    "conceptId": "ds-graph-traverse",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "重新安排行程",
+    "difficulty": "困难",
+    "leetcodeId": 332,
+    "algorithm": "欧拉路径 · 后序回填",
+    "stem": "机票 JFK→KUL、JFK→NRT、NRT→JFK 各用一次。从 JFK 出发，找字典序最小的有效行程。",
+    "explanationSupplement": "每站的后继逆序排序，弹栈先用最小机票。走到没有出边时，把站写入逆序结果，再返回拼接尚未走完的回路。这样不会被字典序较小的死路卡住。\n时间 O(E log E)，空间 O(E)。",
+    "source": {
+      "basis": "LeetCode 332",
+      "basisUrl": "https://leetcode.cn/problems/reconstruct-itinerary/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-reconstruct-itinerary.svg",
+      "alt": "出发点：JFK 的候选 KUL、NRT。逆序回填：先碰到死路 KUL，把它放在结尾；再接 JFK→NRT→JFK 回路。正确行程：JFK、NRT、JFK、KUL",
+      "caption": "重新安排行程 · 样例推演"
+    },
+    "number": 44
+  },
+  {
+    "id": "ds-classic-path-with-maximum-minimum-value",
+    "conceptId": "ds-shortest",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "得分最高的路径",
+    "difficulty": "中等",
+    "leetcodeId": 1102,
+    "algorithm": "最大堆 · 瓶颈路径",
+    "stem": "网格 [[8,5],[2,7]]。从左上走到右下，路径得分是沿途最小格值，求最大得分。",
+    "explanationSupplement": "维护每格当前已知的最大瓶颈值，扩展新格时取旧得分和新格值的较小者。最大堆先处理得分最高的候选，路径扩展只会令得分下降，故终点出堆即最优。\n时间 O(mn log(mn))，空间 O(mn)。",
+    "source": {
+      "basis": "LeetCode 1102",
+      "basisUrl": "https://leetcode.cn/problems/path-with-maximum-minimum-value/",
+      "alternate": [
+        {
+          "label": "公开题解参考",
+          "url": "https://leetcode.doocs.org/en/lc/1102/"
+        }
+      ]
+    },
+    "solutionFigure": {
+      "file": "ds-classic-path-with-maximum-minimum-value.svg",
+      "alt": "候选格：8、5；2、7。比较路径：向右再下：min(8,5,7)=5；向下再右：min(8,2,7)=2。终点出堆：最大瓶颈 5",
+      "caption": "得分最高的路径 · 样例推演"
+    },
+    "number": 45
   },
   {
     "id": "ds-classic-course-schedule",
@@ -559,7 +1405,37 @@
         ]
       ]
     },
-    "number": 13
+    "number": 46,
+    "algorithm": "拓扑排序 · BFS",
+    "legacyMoved": true,
+    "leetcodeId": 207,
+    "solutionFigure": {
+      "file": "ds-classic-course-schedule.svg",
+      "alt": "初始：0 → 1 → 2；入度：0、1、1。依次解锁：出队 0、出队 1、出队 2。对比环：0 ↔ 1；无零入度节点，不能完成",
+      "caption": "课程表（拓扑排序） · 样例推演"
+    }
+  },
+  {
+    "id": "ds-classic-course-schedule-ii",
+    "conceptId": "ds-topology",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "课程表 II",
+    "difficulty": "中等",
+    "leetcodeId": 210,
+    "algorithm": "拓扑排序 · BFS",
+    "stem": "四门课中 1、2 依赖 0，3 依赖 1 和 2。用一组合法顺序返回课程编号。有环则返回空。",
+    "explanationSupplement": "建从先修课到后续课的边，入度就是剩余前置条件数。每次取一门入度为零的课，删除其出边。取不全就说明剩余课程互相阻塞。\n时间 O(V+E)，空间 O(V+E)。",
+    "source": {
+      "basis": "LeetCode 210",
+      "basisUrl": "https://leetcode.cn/problems/course-schedule-ii/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-course-schedule-ii.svg",
+      "alt": "依赖图：0 → 1 → 3；0 → 2 → 3。零入度队列：[0] → [1,2] → [3]。合法顺序：0、1、2、3",
+      "caption": "课程表 II · 样例推演"
+    },
+    "number": 47
   },
   {
     "id": "ds-classic-find-first-and-last-position-of-element-in-sorted-array",
@@ -601,7 +1477,59 @@
         ]
       ]
     },
-    "number": 14
+    "number": 48,
+    "algorithm": "二分边界",
+    "legacyMoved": true,
+    "leetcodeId": 34,
+    "solutionFigure": {
+      "file": "ds-classic-find-first-and-last-position-of-element-in-sorted-array.svg",
+      "alt": "数组下标：0、1、2、3、4、5；5、7、7、8、8、10。折半找边界：首个 ≥8 为 3；首个 >8 为 5。答案：区间 [3, 5−1]、[3,4]",
+      "caption": "在排序数组中查找元素的第一个和最后一个位置 · 样例推演"
+    }
+  },
+  {
+    "id": "ds-classic-search-a-2d-matrix-ii",
+    "conceptId": "ds-array-search",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "搜索二维矩阵 II",
+    "difficulty": "中等",
+    "leetcodeId": 240,
+    "algorithm": "矩阵消元",
+    "stem": "矩阵 [[1,4,7],[2,5,9],[3,6,11]] 每行每列都递增。判断 6 是否出现。",
+    "explanationSupplement": "右上角同时是该行最大值和该列最小值。比目标大时整列舍弃，比目标小时整行舍弃。每次减少一个候选维度。\n时间 O(m+n)，额外空间 O(1)。",
+    "source": {
+      "basis": "LeetCode 240",
+      "basisUrl": "https://leetcode.cn/problems/search-a-2d-matrix-ii/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-search-a-2d-matrix-ii.svg",
+      "alt": "右上起点：1、4、[7]；2、5、9；3、6、11。消去：7 大于 6，左移到 4；4、5 小于 6，分别向下。命中：第 2 行、第 1 列、6",
+      "caption": "搜索二维矩阵 II · 样例推演"
+    },
+    "number": 49
+  },
+  {
+    "id": "ds-classic-search-in-rotated-sorted-array",
+    "conceptId": "ds-array-search",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "搜索旋转排序数组",
+    "difficulty": "中等",
+    "leetcodeId": 33,
+    "algorithm": "二分查找",
+    "stem": "无重复升序数组旋转后为 [4,5,6,7,0,1,2]，查找 0 的下标。找不到返回 −1。",
+    "explanationSupplement": "每次检查中点，两侧至少有一侧仍是完整升序。判断目标是否落在有序侧的值域，留下可能的一半。\n时间 O(log n)，空间 O(1)。",
+    "source": {
+      "basis": "LeetCode 33",
+      "basisUrl": "https://leetcode.cn/problems/search-in-rotated-sorted-array/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-search-in-rotated-sorted-array.svg",
+      "alt": "候选数组：4、5、6、[7]、0、1、2。舍弃左半：0 不在 [4,7]；在右段继续二分。命中：0、下标 4",
+      "caption": "搜索旋转排序数组 · 样例推演"
+    },
+    "number": 50
   },
   {
     "id": "ds-classic-two-sum",
@@ -620,7 +1548,15 @@
       "basis": "LeetCode 1 · 热题 100",
       "basisUrl": "https://leetcode.cn/problems/two-sum/"
     },
-    "number": 15
+    "number": 51,
+    "algorithm": "哈希 · 补数",
+    "legacyMoved": true,
+    "leetcodeId": 1,
+    "solutionFigure": {
+      "file": "ds-classic-two-sum.svg",
+      "alt": "按序读入：3、2、4、3。处理下标 2：当前 4；查补数 7−4=3，哈希命中旧下标 0。结果：下标 [0,2]、3+4=7",
+      "caption": "两数之和 · 样例推演"
+    }
   },
   {
     "id": "ds-classic-lru-cache",
@@ -679,7 +1615,59 @@
         ]
       ]
     },
-    "number": 16
+    "number": 52,
+    "algorithm": "哈希 · 双向链表",
+    "legacyMoved": true,
+    "leetcodeId": 146,
+    "solutionFigure": {
+      "file": "ds-classic-lru-cache.svg",
+      "alt": "容量 2：键位从旧到新：1 → 2。访问键 1 后：2 → 1、1 移到最新端。插入 3：淘汰 2、缓存 1 → 3",
+      "caption": "LRU 缓存 · 样例推演"
+    }
+  },
+  {
+    "id": "ds-classic-subarray-sum-equals-k",
+    "conceptId": "ds-hashing",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "和为 K 的子数组",
+    "difficulty": "中等",
+    "leetcodeId": 560,
+    "algorithm": "前缀和 · 哈希",
+    "stem": "统计 [1,−1,2,1] 中总和为 2 的连续子数组。",
+    "explanationSupplement": "结束于当前项的和等于当前前缀减旧前缀。查询旧的 P−k 的频数再登记 P。负数会破坏和的单调性，所以用前缀配对。\n平均时间 O(n)，空间 O(n)。",
+    "source": {
+      "basis": "LeetCode 560",
+      "basisUrl": "https://leetcode.cn/problems/subarray-sum-equals-k/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-subarray-sum-equals-k.svg",
+      "alt": "前缀：0、1、0、2、3。前缀 2：配两次旧 0；前缀 3 配一次旧 1。数量：2 + 1、3",
+      "caption": "和为 K 的子数组 · 样例推演"
+    },
+    "number": 53
+  },
+  {
+    "id": "ds-classic-count-number-of-nice-subarrays",
+    "conceptId": "ds-hashing",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "统计优美子数组",
+    "difficulty": "中等",
+    "leetcodeId": 1248,
+    "algorithm": "前缀和 · 哈希",
+    "stem": "统计 [1,2,1,2] 中恰好有两个奇数的连续子数组。",
+    "explanationSupplement": "奇数映射成 1，偶数映射成 0。目标变为找连续区间中 1 的总数，通过配对前缀和来计数。\n平均时间 O(n)，空间 O(n)。",
+    "source": {
+      "basis": "LeetCode 1248",
+      "basisUrl": "https://leetcode.cn/problems/count-number-of-nice-subarrays/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-count-number-of-nice-subarrays.svg",
+      "alt": "标记：1、0、1、0。前缀：0、1、1、2、2。配对：两个右前缀 2 都可配起点 0、2 个",
+      "caption": "统计优美子数组 · 样例推演"
+    },
+    "number": 54
   },
   {
     "id": "ds-classic-merge-intervals",
@@ -698,7 +1686,15 @@
       "basis": "LeetCode 56 · 热题 100",
       "basisUrl": "https://leetcode.cn/problems/merge-intervals/"
     },
-    "number": 17
+    "number": 55,
+    "algorithm": "排序 · 区间合并",
+    "legacyMoved": true,
+    "leetcodeId": 56,
+    "solutionFigure": {
+      "file": "ds-classic-merge-intervals.svg",
+      "alt": "排序后：[1,3]、[2,6]、[8,10]、[10,12]、[15,18]。有交集即扩张：前两段 → [1,6]；共用端点 10 → [8,12]。输出：[1,6]、[8,12]、[15,18]",
+      "caption": "合并区间 · 样例推演"
+    }
   },
   {
     "id": "ds-classic-kth-largest-element-in-an-array",
@@ -747,7 +1743,15 @@
         ]
       ]
     },
-    "number": 18
+    "number": 56,
+    "algorithm": "小根堆",
+    "legacyMoved": true,
+    "leetcodeId": 215,
+    "solutionFigure": {
+      "file": "ds-classic-kth-largest-element-in-an-array.svg",
+      "alt": "保留最大四项：读完后堆中是 4、5、5、6。堆顶规则：新值大于堆顶才替换；堆里的最小值是全局第 4 大。结果：4",
+      "caption": "数组中的第 K 个最大元素 · 样例推演"
+    }
   },
   {
     "id": "ds-classic-climbing-stairs",
@@ -766,7 +1770,15 @@
       "basis": "LeetCode 70 · 热题 100",
       "basisUrl": "https://leetcode.cn/problems/climbing-stairs/"
     },
-    "number": 19
+    "number": 57,
+    "algorithm": "线性动态规划",
+    "legacyMoved": true,
+    "leetcodeId": 70,
+    "solutionFigure": {
+      "file": "ds-classic-climbing-stairs.svg",
+      "alt": "到达第 5 阶：从第 4 阶走 1 步；从第 3 阶走 2 步。已知方案数：第 3 阶 3 种、第 4 阶 5 种。总方案：3+5、8",
+      "caption": "爬楼梯 · 样例推演"
+    }
   },
   {
     "id": "ds-classic-house-robber",
@@ -832,7 +1844,81 @@
         ]
       ]
     },
-    "number": 20
+    "number": 58,
+    "algorithm": "线性动态规划",
+    "legacyMoved": true,
+    "leetcodeId": 198,
+    "solutionFigure": {
+      "file": "ds-classic-house-robber.svg",
+      "alt": "金额：2、7、9、3、1。状态：处理到各间的最大额：2、7、11、11、12。最优：选第 1、3、5 间、总额 12",
+      "caption": "打家劫舍 · 样例推演"
+    }
+  },
+  {
+    "id": "ds-classic-fibonacci-number",
+    "conceptId": "ds-dp-linear",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "斐波那契数",
+    "difficulty": "简单",
+    "leetcodeId": 509,
+    "algorithm": "记忆化递归",
+    "stem": "已知 F(0)=0、F(1)=1，且 F(n)=F(n−1)+F(n−2)。计算 F(7)。",
+    "explanationSupplement": "直接递归会反复计算 F(5) 等子问题。计算每个下标后将值记下来，下次命中缓存立即返回。边界 n=0、1 无需继续展开。\n时间 O(n)，缓存和递归栈共 O(n)。",
+    "source": {
+      "basis": "LeetCode 509",
+      "basisUrl": "https://leetcode.cn/problems/fibonacci-number/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-fibonacci-number.svg",
+      "alt": "递归分解：F(7) → F(6) + F(5)。缓存复用：F(6) 已经求过 F(5)。返回：F(6)=8、F(5)=5、F(7)=13",
+      "caption": "斐波那契数 · 样例推演"
+    },
+    "number": 59
+  },
+  {
+    "id": "ds-classic-house-robber-ii",
+    "conceptId": "ds-dp-linear",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "打家劫舍 II",
+    "difficulty": "中等",
+    "leetcodeId": 213,
+    "algorithm": "线性 DP · 拆环",
+    "stem": "金额 [2,3,2] 排成圆环，相邻不能同选。求最大收入。",
+    "explanationSupplement": "首尾邻接，因此任何合法方案至少遗漏首项或末项之一。分别对这两个线性范围做打家劫舍，取较大结果。\n时间 O(n)，额外空间 O(1)。",
+    "source": {
+      "basis": "LeetCode 213",
+      "basisUrl": "https://leetcode.cn/problems/house-robber-ii/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-house-robber-ii.svg",
+      "alt": "首尾相邻：2 — 3 — 2；两侧的 2 邻接。拆成两段：[2,3] → 3；[3,2] → 3。最优：3",
+      "caption": "打家劫舍 II · 样例推演"
+    },
+    "number": 60
+  },
+  {
+    "id": "ds-classic-best-time-to-buy-and-sell-stock-iii",
+    "conceptId": "ds-dp-linear",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "买卖股票的最佳时机 III",
+    "difficulty": "困难",
+    "leetcodeId": 123,
+    "algorithm": "状态机 DP",
+    "stem": "价格 [2,5,1,6]，至多完成两笔交易。卖出之前不能再买，求最大利润。",
+    "explanationSupplement": "分别记录首次买入后、首次卖出后、再次买入后、再次卖出后的最优现金。每天尝试维持旧值或完成一次状态转移。同一天价差为零，顺序更新仍表示至多两次交易。\n时间 O(n)，空间 O(1)。",
+    "source": {
+      "basis": "LeetCode 123",
+      "basisUrl": "https://leetcode.cn/problems/best-time-to-buy-and-sell-stock-iii/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-best-time-to-buy-and-sell-stock-iii.svg",
+      "alt": "第一次交易：2 → 5、利润 3。第二次交易：1 → 6、利润 5。累计：3+5、8",
+      "caption": "买卖股票的最佳时机 III · 样例推演"
+    },
+    "number": 61
   },
   {
     "id": "ds-classic-0-1-knapsack",
@@ -916,7 +2002,14 @@
         ]
       ]
     },
-    "number": 21
+    "number": 62,
+    "algorithm": "0/1 背包",
+    "legacyMoved": true,
+    "solutionFigure": {
+      "file": "ds-classic-0-1-knapsack.svg",
+      "alt": "容量和物品：容量 6；(1,2)、(2,4)、(3,4)、(4,7)。处理最后一件：正好余 2 个容量；上一轮容量 2 的最优价值为 4。最优：重量 2+4、价值 4+7=11",
+      "caption": "01 背包（小偷选物品） · 样例推演"
+    }
   },
   {
     "id": "ds-classic-partition-equal-subset-sum",
@@ -935,7 +2028,15 @@
       "basis": "LeetCode 416 · 热题 100",
       "basisUrl": "https://leetcode.cn/problems/partition-equal-subset-sum/"
     },
-    "number": 22
+    "number": 63,
+    "algorithm": "0/1 背包 · 可达性",
+    "legacyMoved": true,
+    "leetcodeId": 416,
+    "solutionFigure": {
+      "file": "ds-classic-partition-equal-subset-sum.svg",
+      "alt": "总和：1+5+11+5=22、目标 11。转移：从大容量向小容量扫；第三项单独得到 11。分成两组：[11]、[1,5,5]",
+      "caption": "分割等和子集 · 样例推演"
+    }
   },
   {
     "id": "ds-classic-complete-knapsack",
@@ -1003,7 +2104,14 @@
         ]
       ]
     },
-    "number": 23
+    "number": 64,
+    "algorithm": "完全背包",
+    "legacyMoved": true,
+    "solutionFigure": {
+      "file": "ds-classic-complete-knapsack.svg",
+      "alt": "正序更新：重 2、价值 4，可重复选；dp[2]=4 → dp[4]=8 → dp[6]=12。容量 7：在已有重量 4 上再放重 3、价值 5。最优：4+4+5、13",
+      "caption": "完全背包（每种物品不限件数） · 样例推演"
+    }
   },
   {
     "id": "ds-classic-coin-change",
@@ -1051,7 +2159,15 @@
         ]
       ]
     },
-    "number": 24
+    "number": 65,
+    "algorithm": "完全背包 · 动态规划",
+    "legacyMoved": true,
+    "leetcodeId": 322,
+    "solutionFigure": {
+      "file": "ds-classic-coin-change.svg",
+      "alt": "目标 6：面额 1、3、4。转移：从 5 加 1：2+1 枚；从 3 加 3：1+1 枚；从 2 加 4：2+1 枚。最少：3+3、2 枚",
+      "caption": "零钱兑换 · 样例推演"
+    }
   },
   {
     "id": "ds-classic-longest-common-subsequence",
@@ -1099,7 +2215,15 @@
         ]
       ]
     },
-    "number": 25
+    "number": 66,
+    "algorithm": "二维动态规划",
+    "legacyMoved": true,
+    "leetcodeId": 1143,
+    "solutionFigure": {
+      "file": "ds-classic-longest-common-subsequence.svg",
+      "alt": "字符串：a、b、c、d、e；a、c、e。匹配路径：a → c → e；每次尾部相同由左上角加 1。结果：ace、长度 3",
+      "caption": "最长公共子序列 · 样例推演"
+    }
   },
   {
     "id": "ds-classic-longest-increasing-subsequence",
@@ -1118,7 +2242,43 @@
       "basis": "LeetCode 300 · 热题 100",
       "basisUrl": "https://leetcode.cn/problems/longest-increasing-subsequence/"
     },
-    "number": 26
+    "number": 67,
+    "algorithm": "序列动态规划",
+    "legacyMoved": true,
+    "leetcodeId": 300,
+    "solutionFigure": {
+      "file": "ds-classic-longest-increasing-subsequence.svg",
+      "alt": "输入：3、1、2、2、4。每个下标结尾的最优长度：1、1、2、2、3。一组最优子序列：1 → 2 → 4、长度 3",
+      "caption": "最长递增子序列 · 样例推演"
+    }
+  },
+  {
+    "id": "ds-classic-toss-strange-coins",
+    "conceptId": "ds-dp-sequence",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "抛掷硬币",
+    "difficulty": "中等",
+    "leetcodeId": 1230,
+    "algorithm": "概率动态规划",
+    "stem": "两枚独立硬币的正面概率分别为 0.2、0.5。每枚投一次，恰有一次正面的概率是多少？",
+    "explanationSupplement": "用 dp[j] 记录恰好 j 次正面的概率。新硬币反面沿用 j 次，正面从旧 j−1 次转入，按概率加权。沿 j 倒序更新，让较小下标仍保持上一轮值。\n时间 O(n(k+1))，额外空间 O(k+1)。",
+    "source": {
+      "basis": "LeetCode 1230",
+      "basisUrl": "https://leetcode.cn/problems/toss-strange-coins/",
+      "alternate": [
+        {
+          "label": "公开题解参考",
+          "url": "https://leetcode.doocs.org/en/lc/1230/"
+        }
+      ]
+    },
+    "solutionFigure": {
+      "file": "ds-classic-toss-strange-coins.svg",
+      "alt": "初始：dp[0]=1、dp[1]=0。第一枚 p：0.2=0.8、0.2。第二枚 p：0.5=0.8×0.5 + 0.2×0.5、0.500000",
+      "caption": "抛掷硬币 · 样例推演"
+    },
+    "number": 68
   },
   {
     "id": "ds-classic-edit-distance",
@@ -1162,7 +2322,15 @@
         ]
       ]
     },
-    "number": 27
+    "number": 69,
+    "algorithm": "二维动态规划",
+    "legacyMoved": true,
+    "leetcodeId": 72,
+    "solutionFigure": {
+      "file": "ds-classic-edit-distance.svg",
+      "alt": "源串与目标：kitten → sitting。最优改法：kitten → sitten → sittin → sitting。操作：替换、替换、插入、共 3 步",
+      "caption": "编辑距离 · 样例推演"
+    }
   },
   {
     "id": "ds-classic-minimum-path-sum",
@@ -1210,7 +2378,59 @@
         ]
       ]
     },
-    "number": 28
+    "number": 70,
+    "algorithm": "网格动态规划",
+    "legacyMoved": true,
+    "leetcodeId": 64,
+    "solutionFigure": {
+      "file": "ds-classic-minimum-path-sum.svg",
+      "alt": "原网格：1、3、1；1、5、1；4、2、1。累计最小代价：1、4、5；2、7、6；6、8、7。右下角：取上 6 与左 8 的较小值，再加 1、7",
+      "caption": "最小路径和 · 样例推演"
+    }
+  },
+  {
+    "id": "ds-classic-unique-paths",
+    "conceptId": "ds-dp-grid",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "不同路径",
+    "difficulty": "中等",
+    "leetcodeId": 62,
+    "algorithm": "网格动态规划",
+    "stem": "从 3 行 3 列网格左上到右下，只能右移或下移。求路径条数。",
+    "explanationSupplement": "当前格的路径只能从上或左来到，两个来源互斥，相加即可。按行从左到右写时，数组同列的旧值正是上一行。\n时间 O(mn)，滚动数组 O(n)。",
+    "source": {
+      "basis": "LeetCode 62",
+      "basisUrl": "https://leetcode.cn/problems/unique-paths/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-unique-paths.svg",
+      "alt": "行 0：1、1、1。行 1：1、2、3。行 2：1、3、6",
+      "caption": "不同路径 · 样例推演"
+    },
+    "number": 71
+  },
+  {
+    "id": "ds-classic-unique-paths-ii",
+    "conceptId": "ds-dp-grid",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "不同路径 II",
+    "difficulty": "中等",
+    "leetcodeId": 63,
+    "algorithm": "网格动态规划 · 障碍",
+    "stem": "网格 [[0,0,0],[0,1,0],[0,0,0]] 中间有障碍，只能向右或向下走。求左上到右下路径数。",
+    "explanationSupplement": "沿用上方加左方的递推。遇到障碍必须把当前列清零，切断上一行遗留的计数。起点若被挡住也会自动归零。\n时间 O(mn)，额外空间 O(n)。",
+    "source": {
+      "basis": "LeetCode 63",
+      "basisUrl": "https://leetcode.cn/problems/unique-paths-ii/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-unique-paths-ii.svg",
+      "alt": "第一行：1、1、1。第二行：1、障碍 0、1。第三行：1、1、2",
+      "caption": "不同路径 II · 样例推演"
+    },
+    "number": 72
   },
   {
     "id": "ds-classic-jump-game",
@@ -1229,7 +2449,125 @@
       "basis": "LeetCode 55 · 热题 100",
       "basisUrl": "https://leetcode.cn/problems/jump-game/"
     },
-    "number": 29
+    "number": 73,
+    "algorithm": "贪心 · 可达边界",
+    "legacyMoved": true,
+    "leetcodeId": 55,
+    "solutionFigure": {
+      "file": "ds-classic-jump-game.svg",
+      "alt": "输入：2、3、1、1、4。扩张最远位置：从下标 0 到 2；再看下标 1，最远推进到 4。结果：覆盖末尾、true；另例 [3,2,1,0,4] 卡在下标 3",
+      "caption": "跳跃游戏 · 样例推演"
+    }
+  },
+  {
+    "id": "ds-classic-best-time-to-buy-and-sell-stock",
+    "conceptId": "ds-greedy",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "买卖股票的最佳时机",
+    "difficulty": "简单",
+    "leetcodeId": 121,
+    "algorithm": "前缀最小值 · 贪心",
+    "stem": "价格 [7,1,5,3,6,4]。只允许先买后卖一笔，求最大利润。",
+    "explanationSupplement": "枚举卖出日，只需要它之前最低买入价。卖出收益和历史最优比较，随后再把今天纳入最低价候选。不交易收益为 0。\n时间 O(n)，空间 O(1)。",
+    "source": {
+      "basis": "LeetCode 121",
+      "basisUrl": "https://leetcode.cn/problems/best-time-to-buy-and-sell-stock/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-best-time-to-buy-and-sell-stock.svg",
+      "alt": "价格：7、1、5、3、6、4。卖出价 6：前缀最低 1、6−1。最大利润：5",
+      "caption": "买卖股票的最佳时机 · 样例推演"
+    },
+    "number": 74
+  },
+  {
+    "id": "ds-classic-best-time-to-buy-and-sell-stock-ii",
+    "conceptId": "ds-greedy",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "买卖股票的最佳时机 II",
+    "difficulty": "中等",
+    "leetcodeId": 122,
+    "algorithm": "相邻差分 · 贪心",
+    "stem": "价格 [7,1,5,3,6,4]。可多次交易，任一时刻只能持有一股。求最大收益。",
+    "explanationSupplement": "一段持有的收益等于这段相邻差价之和，因此可把连续上涨合起来赚取，跳过所有下跌。保留所有正差即最优。\n时间 O(n)，空间 O(1)。",
+    "source": {
+      "basis": "LeetCode 122",
+      "basisUrl": "https://leetcode.cn/problems/best-time-to-buy-and-sell-stock-ii/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-best-time-to-buy-and-sell-stock-ii.svg",
+      "alt": "相邻日差：−6、+4、−2、+3、−2。选择：赚 1→5 与 3→6。总收益：4+3、7",
+      "caption": "买卖股票的最佳时机 II · 样例推演"
+    },
+    "number": 75
+  },
+  {
+    "id": "ds-classic-non-overlapping-intervals",
+    "conceptId": "ds-greedy",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "无重叠区间",
+    "difficulty": "中等",
+    "leetcodeId": 435,
+    "algorithm": "区间贪心",
+    "stem": "区间 [[1,2],[2,3],[1,3],[3,4]]，端点相接视为不重叠。最少删除几个区间？",
+    "explanationSupplement": "最少删除等价于最多保留。总选结束最早的可用区间，给后面留下最大余地。将任一最优方案的首段换成它，也不会撞上之后的段。\n时间 O(n log n)，样例采用排序副本，空间 O(n)。",
+    "source": {
+      "basis": "LeetCode 435",
+      "basisUrl": "https://leetcode.cn/problems/non-overlapping-intervals/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-non-overlapping-intervals.svg",
+      "alt": "按右端排序：[1,2]、[2,3]、[1,3]、[3,4]。保留：[1,2] → [2,3] → [3,4]。删掉：仅 [1,3]、1",
+      "caption": "无重叠区间 · 样例推演"
+    },
+    "number": 76
+  },
+  {
+    "id": "ds-classic-task-scheduler",
+    "conceptId": "ds-greedy",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "任务调度器",
+    "difficulty": "中等",
+    "leetcodeId": 621,
+    "algorithm": "计数 · 贪心调度",
+    "stem": "任务 AAABB，两个相同任务间至少隔两个单位。允许空闲，求最短总时间。",
+    "explanationSupplement": "最高频为 f，达到最高频的种类数为 t。排好前 f−1 个长度为 n+1 的冷却框，最后一批放 t 项。任务足够多可填满框内空格，总时长还至少为任务总数。\n时间 O(N)，额外空间 O(1)，字母种类最多 26。",
+    "source": {
+      "basis": "LeetCode 621",
+      "basisUrl": "https://leetcode.cn/problems/task-scheduler/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-task-scheduler.svg",
+      "alt": "最高频：A×3、B×2。安排：A、B、空；A、B、空；A。时长：max(5,2×3+1)、7",
+      "caption": "任务调度器 · 样例推演"
+    },
+    "number": 77
+  },
+  {
+    "id": "ds-classic-minimum-number-of-arrows-to-burst-balloons",
+    "conceptId": "ds-greedy",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "用最少数量的箭引爆气球",
+    "difficulty": "中等",
+    "leetcodeId": 452,
+    "algorithm": "区间贪心",
+    "stem": "四个气球投影为 [1,3]、[2,5]、[5,7]、[6,8]。一支箭选一个横坐标，命中覆盖该点的所有闭区间。最少几支？",
+    "explanationSupplement": "按右端升序，首次遇到未覆盖区间时在右端放一支箭。这个位置能命中当前区间，并让它尽可能靠右以覆盖后续区间。左端等于箭位置时也被覆盖。\n时间 O(n log n)，排序副本占空间 O(n)。",
+    "source": {
+      "basis": "LeetCode 452",
+      "basisUrl": "https://leetcode.cn/problems/minimum-number-of-arrows-to-burst-balloons/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-minimum-number-of-arrows-to-burst-balloons.svg",
+      "alt": "排序后：[1,3]、[2,5]、[5,7]、[6,8]。射击：x=3 覆盖前两段；x=7 覆盖后两段。共计：2 支",
+      "caption": "用最少数量的箭引爆气球 · 样例推演"
+    },
+    "number": 78
   },
   {
     "id": "ds-classic-permutations",
@@ -1278,6 +2616,36 @@
         ]
       ]
     },
-    "number": 30
+    "number": 79,
+    "algorithm": "回溯 · 选择树",
+    "legacyMoved": true,
+    "leetcodeId": 46,
+    "solutionFigure": {
+      "file": "ds-classic-permutations.svg",
+      "alt": "初始：候选 1、2、3。分支：先选 1 与 2，再选 3 → [1,2,3]；撤销 2，改选 3 → [1,3,2]。完整枚举：每层只选未使用元素、共 6 个排列",
+      "caption": "全排列 · 样例推演"
+    }
+  },
+  {
+    "id": "ds-classic-restore-ip-addresses",
+    "conceptId": "ds-backtracking",
+    "group": "经典算法题",
+    "type": "case",
+    "catalogTitle": "复原 IP 地址",
+    "difficulty": "中等",
+    "leetcodeId": 93,
+    "algorithm": "回溯 · 剪枝",
+    "stem": "把字符串 101023 切成四段，返回所有 IPv4 地址。每段在 0 至 255 之间，除单独的 0 外不能有前导零。",
+    "explanationSupplement": "每层从起点取一到三位，检查范围和前导零，再递归下一段。当剩余字符不足以填满剩余段，或剩余字符太多，就停止。\n时间 O(3⁴)，额外栈空间 O(4)，均不计最终输出。",
+    "source": {
+      "basis": "LeetCode 93",
+      "basisUrl": "https://leetcode.cn/problems/restore-ip-addresses/"
+    },
+    "solutionFigure": {
+      "file": "ds-classic-restore-ip-addresses.svg",
+      "alt": "起点：101023。一条分支：1、0、10、23；另一条：101、0、2、3。剪枝：01 有前导零；256 超出范围",
+      "caption": "复原 IP 地址 · 样例推演"
+    },
+    "number": 80
   }
 ]

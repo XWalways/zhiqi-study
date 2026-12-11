@@ -252,8 +252,8 @@ function renderPage(relHtmlPath, pageType, payload, visuals = [], classicsPage) 
     'computer/database': '?v=database-5',
     'computer/organization': '?v=organization-10',
     'computer/os': '?v=os-9',
-    'computer/data-structures': '?v=data-structures-3',
-    'computer/interview': '?v=interview-10',
+    'computer/data-structures': '?v=data-structures-4',
+    'computer/interview': '?v=interview-12',
   };
   const chapterVersion = pageType === 'chapter' ? chapterVersions[payload.course.route] : '';
   const inlineTemplates = visuals
@@ -369,8 +369,13 @@ for (const course of courses) {
     const questions = course.readingOnly ? [] : publishQuestions(isClassicChapter
       ? classicQuestions : readJson(`courses/${course.route}/chapters/${ch.id}-questions.json`));
     if (course.route === 'computer/interview') publishLessonFigures(course, lessons.sections);
-    let movedProblems;
+    let movedProblems, relatedProblems;
     if (isClassicChapter) {
+      const animationDir = `courses/${course.route}/animations`;
+      const animationPath = 'assets/data-structures/animations';
+      const { previews, problems } = readJson(`${animationDir}/catalog.json`);
+      const publishedClips = new Set();
+      writeOut(`${animationPath}/FAANGPrep-LICENSE.txt`, read(`${animationDir}/FAANGPrep-LICENSE.txt`));
       const topics = new Map();
       for (const group of classicGroups) {
         for (const { conceptId, topic } of group.problems) {
@@ -382,14 +387,61 @@ for (const course of courses) {
         const topic = topics.get(question.conceptId);
         if (!topic) throw new Error(`Missing source lesson for classic problem ${question.id}`);
         question.lessonHref = `${topic.chapterId}.html#${question.lessonAnchor || topic.id}`;
+        const animation = problems[question.id];
+        if (!animation || !['array', 'bars', 'grid', 'path'].includes(animation.kind) ||
+            !Array.isArray(animation.steps) || animation.steps.length < 2) {
+          throw new Error(`Missing animation steps for ${question.id}`);
+        }
+        if (animation.algoMoocAnimation && !/^https:\/\/www\.algomooc\.com\/leetcode-animation\/[a-z\d-]+$/.test(animation.algoMoocAnimation)) {
+          throw new Error(`Invalid AlgoMooc animation reference for ${question.id}`);
+        }
+        const { clip, referenceGif, ...visual } = animation;
+        if (referenceGif) {
+          const problemNumber = String(question.leetcodeId).padStart(4, '0');
+          if (!question.leetcodeId || !referenceGif.startsWith(`problems/${problemNumber}-`) ||
+              !/^problems\/\d+-[a-z\d _-]+\/Animation\/[a-z\d _-]+\.gif$/i.test(referenceGif)) {
+            throw new Error(`Invalid GitHub animation reference for ${question.id}`);
+          }
+          const asset = referenceGif.split('/').map(encodeURIComponent).join('/');
+          visual.githubAnimation = `https://github.com/MisterBooo/LeetCodeAnimation/blob/e853d7a5a893292b9d4636c78c080daf11552c81/${asset}`;
+        }
+        if (clip) {
+          const { name, sameProblem } = clip;
+          if (!/^[a-z\d-]+$/.test(name) || !previews[name]) throw new Error(`Unknown animation ${name}`);
+          if (!publishedClips.has(name)) {
+            for (const ext of ['mp4', 'webp']) {
+              writeOut(`${animationPath}/${name}.${ext}`, fs.readFileSync(path.join(root, animationDir, `${name}.${ext}`)));
+            }
+            publishedClips.add(name);
+          }
+          visual.preview = {
+            title: previews[name],
+            sameProblem,
+            file: `${animationPath}/${name}.mp4`,
+            poster: `${animationPath}/${name}.webp`,
+          };
+        }
+        question.solutionAnimation = visual;
+        const diagram = question.solutionFigure;
+        if (!diagram?.alt || !diagram?.caption || !/^ds-classic-[a-z\d-]+\.svg$/.test(diagram.file)) {
+          throw new Error(`Missing solution diagram for ${question.id}`);
+        }
+        const svg = read(`courses/${course.route}/figures/${diagram.file}`);
+        if (/<(?:script|foreignObject|image)\b|\son[a-z]+=|\bhref\s*=/i.test(svg)) {
+          throw new Error(`Unsafe solution diagram for ${question.id}`);
+        }
+        question.solutionFigure = { ...diagram, src: `data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}` };
       }
     } else if (course.classicChapter) {
       const topics = new Map(lessons.sections.map(({ id, title }) => [id, title]));
       const problems = classicQuestions.filter(({ conceptId }) => topics.has(conceptId))
-        .map(({ id, catalogTitle, conceptId, difficulty }) => ({ id, title: catalogTitle, conceptId, topic: topics.get(conceptId), difficulty }));
+        .map(({ id, catalogTitle, conceptId, difficulty, leetcodeId, algorithm, legacyMoved }) => ({
+          id, title: catalogTitle, conceptId, topic: topics.get(conceptId), difficulty, leetcodeId, algorithm, legacyMoved,
+        }));
       if (problems.length) {
         classicGroups.push({ id: ch.id, title: ch.title, questionCount: questions.length, problems });
-        movedProblems = problems.map(({ id, conceptId }) => ({ id, conceptId }));
+        relatedProblems = problems.map(({ id, conceptId }) => ({ id, conceptId }));
+        movedProblems = problems.filter(problem => problem.legacyMoved).map(({ id, conceptId }) => ({ id, conceptId }));
       }
     }
     if (course.route === 'computer/data-structures') {
@@ -411,7 +463,7 @@ for (const course of courses) {
     const rel = `${course.route}/${ch.id}.html`;
     const chapterData = { ...ch, visuals };
     writeOut(rel, renderPage(rel, 'chapter', {
-      site: siteData, course, chapter: chapterData, lessons, questions, movedProblems,
+      site: siteData, course, chapter: chapterData, lessons, questions, movedProblems, relatedProblems,
       classicProblems: isClassicChapter ? classicGroups : undefined,
     }, visuals));
     builtChapters++;
